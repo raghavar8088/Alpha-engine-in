@@ -704,7 +704,13 @@ def _load_b3(name: str = "iv_spec_b3.json") -> None:
                       for r in s["rules"]]
         s["vague"] = [[v[0], tuple(v[1]), v[2], v[3]] for v in s.get("vague", [])]
         STRATEGIES.append(s)
-    NOT_CODED.extend(tuple(x) for x in d["not_coded"])
+    rows = [tuple(x) for x in d["not_coded"]]
+    at = {n[0]: k for k, n in enumerate(NOT_CODED)}
+    for x in rows:                           # a later set re-reading an earlier not-coded method: its verdict replaces
+        if x[0] in at:                       # that record in place (same id, the new reason); new ids are added
+            NOT_CODED[at[x[0]]] = x
+        else:
+            NOT_CODED.append(x)
     READ_NOTES.update(d.get("read_notes") or {})
     SCREENED.update(d.get("screened") or {})
     KNOWLEDGE_ONLY.update(d.get("knowledge_only") or {})
@@ -712,6 +718,10 @@ def _load_b3(name: str = "iv_spec_b3.json") -> None:
     if sup:
         NOT_CODED[:] = [n for n in NOT_CODED if n[0] not in sup]
         SUPERSEDED.update(sup)
+    m = __import__("re").fullmatch(r"iv_spec_s(\d\d)\.json", name)
+    if m:                                    # what each set file holds, for the page's per-set tables
+        SET_ROWS["set" + m.group(1)] = {"coded": [s["id"] for s in d["strategies"]], "not_coded": [x[0] for x in rows],
+                                        "relisted": [x[0] for x in rows if x[0] in at], "supersedes": dict(sup)}
 
 
 # ══ the 20-set plan (13 Dec 2026, the owner's ask "100 more"): set 01 Neeraj Joshi's playlists, sets 02-04 the read
@@ -721,6 +731,7 @@ def _load_b3(name: str = "iv_spec_b3.json") -> None:
 
 KNOWLEDGE_ONLY: dict = {}
 SUPERSEDED: dict = {}        # earlier not-coded method id -> the set's strategy that completes it (that row then leaves NOT_CODED)
+SET_ROWS: dict = {}          # "setNN" -> the ids its file codes, lists as not coded (re-listed: an earlier id re-read) and supersedes
 _load_b3()
 for _f in sorted(__import__("pathlib").Path(__file__).resolve().parent.glob("iv_spec_s[0-9][0-9].json")):
     _load_b3(_f.name)

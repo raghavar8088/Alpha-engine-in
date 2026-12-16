@@ -500,15 +500,19 @@ def _run_iv2(db, books, live_day, final, errors: dict, touched: set) -> tuple[in
         errors["feed NIFTY_OPT"] = f"no recorded option chain since {first - timedelta(days=14)} in {O.CHAIN_DIR}"
         return 0, None
     last_t = int(days[-1].t[-1]) if len(days[-1].t) else None
-    ctx, picks = IV.CONTEXT(days)
+    ctx, picks = IV.CONTEXT(days, since=first.isoformat())    # the days before `first` are indicator history only
     pool = [m for m in O.pool_of(days, picks) if m.chain_date >= first.isoformat()]
     caches = {id(m): {} for m in pool}
     n_docs = 0
     for a, market, v, start in books:
         try:
             docs = []
+            mine = ctx.get(a.id) or {}                        # {date: {contract: ...}}: what this book's own context picked
             for m in pool:
                 if m.chain_date < start.isoformat():
+                    continue
+                if m.contract not in (mine.get(m.chain_date) or {}):     # another book's contract: this book has no order on
+                    R.note_signals(f"{a.id}|{market}", m, [], [], {})    # it (its "no setup yet" status note stays the same)
                     continue
                 tr, _ = R.run_yc(a.id, market, m, caches[id(m)], {"ctx": ctx}, since_t=_yc_start(a)[0])
                 docs += [d for d in R.yc_docs(tr, m, a.id, market, False, live_day) if d["date"] >= start.isoformat()]

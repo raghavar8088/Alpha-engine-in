@@ -793,7 +793,7 @@
   },
   {
    "set": "S04",
-   "what": "incomplete methods judged by eye, part 2, plus the Bank Nifty ones (on NIFTY)",
+   "what": "incomplete methods judged by eye, part 2, plus the Bank Nifty ones (on NIFTY) and 8 that were blocked for a 1-minute candle or the index VWAP",
    "methods": [
     {
      "id": "FNT-1",
@@ -1118,9 +1118,81 @@
       "YYw4c_4AtAY"
      ],
      "why": "whether RSI holds 60 and price holds the 13 EMA is judged by eye, the put side needs an undefined downtrend and has no stated stop, and every example is on Bank Nifty"
+    },
+    {
+     "id": "VGD-1",
+     "method": "vinay gaddad: ORB 9:15-9:30 with VWAP and volume above its 20-bar average on one 5-minute close, 20-30% premium target or 14:45",
+     "channel": "vinay gaddad",
+     "videos": [
+      "r_Te-gevqQs"
+     ],
+     "why": "filed as blocked by an earlier batch (NIFTY's index has no volume and its VWAP needs futures volume, which the app does not record); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "ECU-1",
+     "method": "Ecom Udaan: the 9:15-9:30 range broken by a 5-minute candle above VWAP, 9:30-11:00 only",
+     "channel": "Ecom Udaan",
+     "videos": [
+      "RmkQUmRuwwQ"
+     ],
+     "why": "filed as blocked by an earlier batch (it needs VWAP (index volume is not recorded)); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "BTS-1",
+     "method": "BTST & STBT: Tradetron NIFTY 1-minute MACD crossover with Stochastic %K over %D and the previous candle's high broken, ATM option, +10 / -9 points",
+     "channel": "BTST & STBT",
+     "videos": [
+      "gmv0OOK4ad8"
+     ],
+     "why": "filed as blocked by an earlier batch (it needs 1-minute MACD, Stochastic and the previous 1-minute candle's high and low; the recorder keeps one NIFTY print a minute); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "MWM-3",
+     "method": "Markets With Mack: 9:15 1-minute candle gap scalp - on a 0.4% gap, its high or low broken by 9:25, stop beyond its far end, 1.5x the risk",
+     "channel": "Markets With Mack",
+     "videos": [
+      "xDA4B8pZkMs"
+     ],
+     "why": "filed as blocked by an earlier batch (its trigger is the 9:15 1-minute candle's high and low, which the recorder does not keep (one NIFTY print a minute)); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "MWM-4",
+     "method": "Markets With Mack: expiry-day 3 PM hero-zero VWAP leg - a 15:00-15:10 cross of the futures chart's VWAP buys the ATM option, 30% stop",
+     "channel": "Markets With Mack",
+     "videos": [
+      "Yd9Kx78oej0"
+     ],
+     "why": "filed as blocked by an earlier batch (the trigger is a VWAP cross read on the NIFTY futures chart, and the desk has no futures or index volume to compute it); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "STM-2",
+     "method": "Stock Menthol: Quick Flip Scalper - the 9:15-9:30 box, a 1-minute hammer or engulfing candle outside it broken, target the box's far side",
+     "channel": "Stock Menthol",
+     "videos": [
+      "I00ZqVg4BPA"
+     ],
+     "why": "filed as blocked by an earlier batch (it trades 1-minute candle highs and lows, which the recorder does not keep (one NIFTY print a minute)); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "TCM-1",
+     "method": "Trader CA Mohit: 5 EMA two-timeframe line break - a line at a 5-minute red candle's open above the 5 EMA, a 1-minute candle crossing it, 1:4",
+     "channel": "Trader CA Mohit",
+     "videos": [
+      "F5ebrUuTgA0"
+     ],
+     "why": "filed as blocked by an earlier batch (its trigger is a break of a 1-minute candle's high or low, and the recorder keeps one NIFTY print a minute, not 1-minute highs and lows); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "QSP-1",
+     "method": "Quantsapp: Nifty 1-hour range breakout for option buying",
+     "channel": "Quantsapp",
+     "videos": [
+      "kJmx5KcXGh0"
+     ],
+     "why": "filed as blocked by an earlier batch (its trend filter reads futures open-interest history, which the desk does not have); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
     }
    ],
-   "count": 36
+   "count": 44
   },
   {
    "set": "S05",

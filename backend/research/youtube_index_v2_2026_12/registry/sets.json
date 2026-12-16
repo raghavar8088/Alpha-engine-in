@@ -3,5 +3,10 @@
   "start": "2026-12-13T12:54:09+00:00",
   "title": "Neeraj Joshi's two playlists",
   "what": "Neeraj Joshi's playlists \"Options Trading for Beginners (FREE COURSE)\" and \"Trading Strategies\": 39 videos read in full, 33 methods coded on NIFTY options"
+ },
+ "set02": {
+  "start": "2026-12-16T15:23:50+00:00",
+  "title": "Methods that missed one piece",
+  "what": "51 methods batches 1-3 had read but left incomplete because one piece was missing (the stop, the exit, a time, the strike or a setting): 48 videos re-read in full, 40 methods completed with the plan's fixed defaults and coded on NIFTY options, 12 refused with the reason"
  }
 }

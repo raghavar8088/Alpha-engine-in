@@ -80,7 +80,13 @@ def _key(day, strike, cp, exp_i=0):
 
 
 def _mids(day, key) -> np.ndarray:
-    return np.array([mid(day, key, i) for i in range(len(day.t))])
+    """mid() at every minute of the day, as one array operation (the same numbers; a premium chart asks for hundreds)."""
+    a, n = day.q.get(key), len(day.t)
+    if a is None or len(a) < n:
+        return np.array([mid(day, key, i) for i in range(n)])
+    b, k = a[:n, 1], a[:n, 2]
+    ok = np.isfinite(b) & np.isfinite(k) & (b > 0) & (k >= b)
+    return np.where(ok, (b + k) / 2.0, np.nan).astype(float)
 
 
 def _minute_vol(day, key) -> np.ndarray:
@@ -1151,17 +1157,19 @@ def context_fns() -> dict:
     return out
 
 
-def CONTEXT(days, only=None):
+def CONTEXT(days, only=None, since=None):
     """(context, picks) of every strategy here over the given NIFTY chain days: context = {sid: {date: {contract: info
     (premium-chart) or [legs] (index-chart)}}}, picks = {date: {contract, ...}} (the contract-days the pool needs).
-    only: a set of strategy ids to build (the checks build one strategy at a time); None = all."""
+    only: a set of strategy ids to build (the checks build one strategy at a time); None = all. since: an ISO date - the
+    days before it are history for the indicators only, no decision of theirs is built (the desk replays only its
+    unsealed days; each day's decisions are built from the days up to it, so the later days' are the same); None = all."""
     fns = context_fns()
     ctx_: dict = {sid: {} for sid in fns}
     picks: dict = {}
     use = [fn for sid, fn in fns.items() if only is None or sid in only]
     _MEMO.clear()
     for di, day in enumerate(days):
-        if not len(day.t) or not day.exp:
+        if not len(day.t) or not day.exp or (since is not None and day.date < since):
             continue
         for fn in use:
             try:

@@ -7,7 +7,8 @@ strategy, run under the head of iv_b3.py; how a snippet is written: the head of 
 3. Fills: every buy at or above the recorded ask of its entry minute, every sale at or below the bid of its exit minute,
    costs charged, nothing traded on the previous session's warm-up quotes (iv_checks.fills).
 4. Look-ahead: the chain cut at random minutes (and at --at clock times on every day) as the desk sees it live; every
-   signal and closed trade known before the cut must equal the full run's (iv_checks' rule).
+   signal and closed trade of the cut day known before the cut must equal the full run's, and each day's decisions built
+   without the later days must equal the full walk's (iv_checks' rules).
 
     python -X utf8 -I iv_try.py <snippet.py | SID> [--cuts 40] [--seed 11] [--at 09:22,09:47] [--out file.json] [--legs 12]
                                 [--head D:/tmp/iv2/s01/s01_head.py]
@@ -170,19 +171,19 @@ def main() -> None:
         day = days[di]
         lo, hi = int(day.t[0]) + 5 * 60, int(day.t[-1]) - 5 * 60
         plan.append((di, rnd.randrange(lo, hi)))
-    bad, n_pend = [], 0
+    bad, n_pend = [{"day": d, "cut": "later days dropped"} for d in C.later_days(days, sid)], 0
     t0 = time.time()
     for di, cut_t in plan:
         day = days[di]
         cdays = days[:di] + [C.cut_day(day, cut_t)]
         lim_t = cut_t - 60
-        cs, ct, _, cp = C.book(cdays, sid, day.date)
+        cs, ct, _, cp = C.book(cdays, sid, day.date, since=day.date)
         n_pend += len(cp)
         orphan = {q for q in cp if not any(t[0] == q[0] and t[1] == q[1] and t[2] == q[2] and t[4] == q[3] for t in ft)}
         pend = {(q[0], q[1], q[2]) for q in cp}
-        want_s = {s[:6] for s in fs if s[6] is not None and s[6] < lim_t and s[1] <= day.date}
+        want_s = {s[:6] for s in fs if s[6] is not None and s[6] < lim_t and s[1] == day.date}
         got_s = {s[:6] for s in cs if s[6] is not None and s[6] < lim_t}
-        want_t = {t for t in ft if t[3] < lim_t and t[1] <= day.date and (t[0], t[1], t[2]) not in pend}
+        want_t = {t for t in ft if t[3] < lim_t and t[1] == day.date and (t[0], t[1], t[2]) not in pend}
         got_t = {t for t in ct if t[3] < lim_t}
         if orphan or want_s != got_s or want_t != got_t:
             bad.append({"day": day.date, "cut": time.strftime("%H:%M", time.gmtime(cut_t + 19800)),

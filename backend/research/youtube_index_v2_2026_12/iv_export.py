@@ -1,6 +1,9 @@
-"""App data of the Index option buying Version 2 study: frontend/app/premium-strategies/indexV2Data.ts (every channel,
-every video read, the coded strategies with their rules, quotes, video times, code checks and backtest, the methods
-without an account and why). Run after iv_quotes.py, iv_checks.py and iv_backtest.py.
+"""App data of the Index option buying Version 2 study: frontend/app/premium-strategies/indexV2Data.ts (the counts, the
+sets and every strategy's id, batch and channel) and iv2/<batch>.ts beside it, one file per batch of the study (the coded
+strategies with their rules, quotes, video times, code checks and backtest, the methods without an account and why, every
+video read, the 100 channels) and iv2/kb/<topic>.ts (the option-buying knowledge base), which the page loads only when
+that part of the write-up is opened. Run after
+iv_quotes.py, iv_checks.py and iv_backtest.py.
 
     python -I iv_export.py [paper start ISO, default the desk's YCI2 start]
 """
@@ -18,6 +21,7 @@ sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[2]
 LAB = ROOT / "youtube-video-explainer-reviewed" / "evidence"
 OUT = ROOT / "frontend" / "app" / "premium-strategies" / "indexV2Data.ts"
+PARTS = OUT.parent / "iv2"                # one data file per batch
 DEFAULT_START = "2026-12-02T03:45:00Z"
 SEARCH_START = "2026-12-04T03:45:00Z"     # batch 2 (the YouTube search): added to the desk on 3 Dec at night
 SEARCH3_START = "2026-12-07T03:45:00Z"    # batch 3 (the wider search): added to the desk on 6 Dec, first session Mon 7 Dec
@@ -25,6 +29,10 @@ BATCH_OF = {"picks_S5": "search", "picks_S6": "search3"}   # pick files of the s
 # the 20-set plan (13 Dec 2026): catalogue/picks_setNN.tsv holds set NN's videos (batch "setNN"); registry/sets.json
 # each set's title, what it covers and its paper start (the deploy time: the desk never back-fills)
 SETS = json.loads((HERE / "registry" / "sets.json").read_text(encoding="utf-8")) if (HERE / "registry" / "sets.json").exists() else {}
+# sets 02-04 re-read methods earlier batches filed incomplete: registry/sets_plan.json lists each one's method ids
+_PLAN = HERE / "registry" / "sets_plan.json"
+PLAN_METHODS = {"set" + s["set"][1:]: s["methods"] for s in (json.loads(_PLAN.read_text(encoding="utf-8"))["sets"]
+                                                              if _PLAN.exists() else []) if s.get("methods")}
 KB = ROOT / "backend" / "research" / "option_buying_kb" / "kb.json"
 
 
@@ -35,6 +43,10 @@ def batch_of(stem: str) -> str:
 import iv_quotes as Q  # noqa: E402
 import iv_spec as SP  # noqa: E402
 import iv_strategies as IS  # noqa: E402
+
+
+def slug(topic: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
 
 
 def manifest(v: str) -> dict:
@@ -177,15 +189,52 @@ def main() -> None:
         for b in {p["batch"] for p in picks if p["batch"].startswith("set") and p["v"] in {v["v"] for v in x["videos"]}}:
             nc_of.setdefault(b, []).append(x)
     sets = []
+    nc_by_id = {x["id"]: x for x in not_coded}
+    sup_of = getattr(SP, "SUPERSEDED", {})
     for b, info in sorted(SETS.items()):
         vids = [x for x in search if x["batch"] == b]
         coded = [s for s in strategies if s["batch"] == b]
         og = Counter(s["origin"] for s in coded)
-        sets.append({"id": b, "title": info.get("title", b), "what": info.get("what", ""), "start": info["start"],
-                     "videos": len(vids), "read": sum(1 for x in vids if not x["what"].startswith(("not read", "captions saved"))),
-                     "coded": len(coded), "creator": og.get("creator", 0), "completed": og.get("completed", 0),
-                     "moved": og.get("moved", 0) + og.get("moved+completed", 0), "movedCompleted": og.get("moved+completed", 0),
-                     "notCoded": len(nc_of.get(b, [])), "knowledge": sum(x["knowledge"] for x in vids)})
+        row = {"id": b, "title": info.get("title", b), "what": info.get("what", ""), "start": info["start"],
+               "videos": len(vids),
+               # read by a reader (in full, or its method parts); screened = only scored from its captions, not read
+               "read": sum(1 for x in vids if x["id"] in cites or x["id"] in READ_NOTES or x["id"] in KNOWLEDGE_ONLY),
+               "screened": sum(1 for x in vids if x["id"] in SCREENED),
+               "coded": len(coded), "creator": og.get("creator", 0), "completed": og.get("completed", 0),
+               "moved": og.get("moved", 0) + og.get("moved+completed", 0), "movedCompleted": og.get("moved+completed", 0),
+               "notCoded": len(nc_of.get(b, [])), "knowledge": sum(x["knowledge"] for x in vids)}
+        plan = PLAN_METHODS.get(b)
+        if plan:                                        # sets 02-04: earlier methods re-read and completed (no new videos)
+            rows = getattr(SP, "SET_ROWS", {}).get(b, {})
+            by_sid = {s["id"]: s for s in coded}
+            out = []
+            for pm in plan:
+                sid = sup_of.get(pm["id"]) if sup_of.get(pm["id"]) in by_sid else None
+                nc = nc_by_id.get(pm["id"])
+                out.append({"id": pm["id"], "name": pm["method"], "channel": pm["channel"], "v": pm["videos"][0],
+                            "title": vmeta(pm["videos"][0])["title"], "sid": sid,
+                            "origin": by_sid[sid]["origin"] if sid else None, "newName": by_sid[sid]["name"] if sid else None,
+                            "status": "coded" if sid else (nc["status"] if nc else "incomplete"),
+                            "reason": "" if sid else (nc["reason"] if nc else pm["why"]),
+                            "reread": bool(sid) or pm["id"] in rows.get("relisted", [])})
+            planned = {o["sid"] for o in out if o["sid"]}
+            for s in coded:                             # a further method found in the same videos
+                if s["id"] not in planned:
+                    out.append({"id": s["id"], "name": s["name"], "channel": s["channel"], "v": s["video"], "title": s["title"],
+                                "sid": s["id"], "origin": s["origin"], "newName": s["name"], "status": "coded",
+                                "reason": "a further method found in the same video", "reread": True})
+            for nid in rows.get("not_coded", []):
+                if nid not in {o["id"] for o in out} and nid in nc_by_id:
+                    x = nc_by_id[nid]
+                    out.append({"id": nid, "name": x["name"], "channel": x["channel"], "v": x["videos"][0]["v"] if x["videos"] else "",
+                                "title": x["videos"][0]["title"] if x["videos"] else "", "sid": None, "origin": None, "newName": None,
+                                "status": x["status"], "reason": x["reason"], "reread": True})
+            pv = list(dict.fromkeys(pm["videos"][0] for pm in plan))
+            row |= {"unit": "methods", "methods": out, "planned": len(plan), "videos": len(pv),
+                    "read": len({o["v"] for o in out if o["reread"]} & set(pv)),
+                    "notCoded": sum(1 for o in out if not o["sid"]),
+                    "knowledge": sum(1 for e in kb if e.get("set") == "S" + b[3:])}
+        sets.append(row)
     meta = {"built": SP.BUILT, "paperStart": start, "channels": len(reg), "channelsFound": sum(1 for r in reg.values() if r.get("pick")),
             "channelsWithPicks": len(by_key), "videos": len(early), "read": n_read, "captioned": n_captioned, "coded": len(strategies),
             "listVideos": sum(1 for p in picks if p["batch"] == "list"), "searchVideos": len(s2),
@@ -204,12 +253,14 @@ def main() -> None:
             "capital": 1_000_000, "source": IS.SOURCE, "module": "/prelive?index=v2",
             "chain": (bt.get("_meta") or {}).get("chain"), "sizing": (bt.get("_meta") or {}).get("sizing"),
             "costs": (bt.get("_meta") or {}).get("costs")}
-    head = ("// GENERATED by backend/research/youtube_index_v2_2026_12/iv_export.py - do not edit by hand.\n"
+    gen = "// GENERATED by backend/research/youtube_index_v2_2026_12/iv_export.py - do not edit by hand.\n"
+    head = (gen +
             "// Index option buying, Version 2 (the owner's 100-channel list for NIFTY 50, Bank Nifty and Sensex option buying, 1 Dec\n"
-            "// 2026): every channel, every video read, the strategies found with their rules (E stated / I inferred / A our\n"
-            "// assumption, each stated rule with its quote and video time), the code checks and the backtest on the recorded option\n"
-            "// chain, and what was not coded and why. Each coded strategy paper trades Rs 10 lakh on the app's recorded NIFTY\n"
-            "// option quotes (desk source youtube_index_v2).\n\n"
+            "// 2026, two YouTube searches and the 20-set plan of 13 Dec): the counts, the sets and every strategy's id, batch and\n"
+            "// channel. The write-up itself - the rules (E stated / I inferred / A our assumption, each stated rule with its quote\n"
+            "// and video time), the code checks, the backtest on the recorded option chain, what was not coded and why, every video\n"
+            "// read - is in ./iv2, one file per batch, loaded when that part of the page is opened (IV_LOAD). Each coded strategy\n"
+            "// paper trades Rs 10 lakh on the app's recorded NIFTY option quotes (desk source youtube_index_v2).\n\n"
             "export type IvTime = { v: string; t: string };\n"
             "export type IvRule = { kind: string; label: string; tag: \"E\" | \"I\" | \"A\"; text: string; quote: string; times: IvTime[] };\n"
             "export type IvStrategy = { id: string; version: string; batch: string; name: string; full: string; status: string; readiness: string;\n"
@@ -227,17 +278,72 @@ def main() -> None:
             "  focus: string; earlier: string; uncertain: boolean; videos: IvVideo[]; coded: string[]; skipped: string };\n"
             "export type IvSearch = { id: string; batch: string; title: string; channel: string; uploaded: string; minutes: number; captions: string;\n"
             "  what: string; coded: string[]; knowledge: number };\n"
-            "export type IvSet = { id: string; title: string; what: string; start: string; videos: number; read: number; coded: number;\n"
-            "  creator: number; completed: number; moved: number; movedCompleted: number; notCoded: number; knowledge: number };\n\n")
+            "export type IvSetMethod = { id: string; name: string; channel: string; v: string; title: string; sid: string | null;\n"
+            "  origin: string | null; newName: string | null; status: string; reason: string; reread: boolean };\n"
+            "/** One of the plan's sets: its counts (the rows are in its IvBatch). `unit` methods = it re-read earlier methods. */\n"
+            "export type IvSet = { id: string; title: string; what: string; start: string; videos: number; read: number; screened: number; coded: number;\n"
+            "  creator: number; completed: number; moved: number; movedCompleted: number; notCoded: number; knowledge: number;\n"
+            "  unit?: \"methods\"; planned?: number };\n"
+            "/** One batch's part of the write-up. */\n"
+            "export type IvBatch = { id: string; strategies: IvStrategy[]; notCoded: IvNotCoded[]; search: IvSearch[]; methods: IvSetMethod[];\n"
+            "  channels: IvChannel[] };\n"
+            "/** One point of the option-buying knowledge base: what a speaker says, with his words and the moment (not a tested fact). */\n"
+            "export type IvPoint = { id: string; set: string; kind: string; claim: string; detail: string; use: string; channel: string;\n"
+            "  v: string; t: string; quote: string };\n\n")
     sets_out = meta.pop("sets")                         # typed on its own (IvSet[]), not inferred inside IV_META
+    ids = ["list", "search", "search3", *(x["id"] for x in sets_out)]
+    set_methods = {x["id"]: x.pop("methods", []) for x in sets_out}
+    # a method without an account is shown with the batch its first video was picked in
+    of_video: dict = {}
+    for p in picks:
+        of_video.setdefault(p["v"], p["batch"])
+    parts = {b: {"id": b, "strategies": [s for s in strategies if s["batch"] == b],
+                 "notCoded": [x for x in not_coded if next((of_video[v["v"]] for v in x["videos"] if v["v"] in of_video), "list") == b],
+                 "search": [x for x in search if x["batch"] == b], "methods": set_methods.get(b, []),
+                 "channels": channels if b == "list" else []} for b in ids}
+    lost = {s["id"] for s in strategies} - {s["id"] for d in parts.values() for s in d["strategies"]}
+    lost |= {x["id"] for x in not_coded} - {x["id"] for d in parts.values() for x in d["notCoded"]}
+    lost |= {x["id"] for x in search} - {x["id"] for d in parts.values() for x in d["search"]}
+    if lost:
+        raise SystemExit(f"rows of no batch: {sorted(lost)[:10]}")
+    by_topic: dict = {}                                 # the knowledge base, one file per topic
+    for e in kb:
+        by_topic.setdefault(e["topic"], []).append({"id": e["id"], "set": e["set"], "kind": e["kind"], "claim": e["claim"], "detail": e["detail"],
+                                                    "use": e["use"], "channel": e["channel"], "v": e["video"], "t": e["time"], "quote": e["quote"]})
+    topics = sorted(((x, len(v)) for x, v in by_topic.items()), key=lambda x: x[0].lower())
     body = (f"export const IV_META = {json.dumps(meta, ensure_ascii=False)};\n"
             f"export const IV_SETS: IvSet[] = {json.dumps(sets_out, ensure_ascii=False, indent=1)};\n"
-            f"export const IV: IvStrategy[] = {json.dumps(strategies, ensure_ascii=False, indent=1)};\n"
-            f"export const IV_NOT: IvNotCoded[] = {json.dumps(not_coded, ensure_ascii=False, indent=1)};\n"
-            f"export const IV_CHANNELS: IvChannel[] = {json.dumps(channels, ensure_ascii=False, indent=1)};\n"
-            f"export const IV_SEARCH: IvSearch[] = {json.dumps(search, ensure_ascii=False, indent=1)};\n")
+            "/** Every coded strategy: [id, batch, channel]. */\n"
+            "export const IV_BOOKS: [string, string, string][] = [\n"
+            + "".join(f" {json.dumps([s['id'], s['batch'], s['channel']], ensure_ascii=False)},\n" for s in strategies) + "];\n"
+            "/** The write-up's files, one per batch. */\n"
+            "export const IV_LOAD: Record<string, () => Promise<{ default: IvBatch }>> = {\n"
+            + "".join(f"  {b}: () => import(\"./iv2/{b}\"),\n" for b in ids) + "};\n"
+            "/** The knowledge base's topics: [file, topic, points]. */\n"
+            "export const IV_KB: [string, string, number][] = [\n"
+            + "".join(f" {json.dumps([slug(x), x, n], ensure_ascii=False)},\n" for x, n in topics) + "];\n"
+            "export const IV_KB_LOAD: Record<string, () => Promise<{ default: IvPoint[] }>> = {\n"
+            + "".join(f"  \"{slug(x)}\": () => import(\"./iv2/kb/{slug(x)}\"),\n" for x, _n in topics) + "};\n")
     OUT.write_text(head + body, encoding="utf-8", newline="\n")
-    print(f"written {OUT} ({len(strategies)} coded, {len(not_coded)} not coded, {len(channels)} channels, {len(picks)} picks, {n_read} read)")
+    PARTS.mkdir(exist_ok=True)
+    sizes = {}
+    for b, d in parts.items():
+        txt = (gen + f"// The Version 2 write-up's batch \"{b}\" (see ../indexV2Data.ts).\n"
+               "import type { IvBatch } from \"../indexV2Data\";\n\n"
+               f"const batch: IvBatch = {json.dumps(d, ensure_ascii=False, indent=1)};\n\nexport default batch;\n")
+        (PARTS / f"{b}.ts").write_text(txt, encoding="utf-8", newline="\n")
+        sizes[b] = round(len(txt.encode("utf-8")) / 1024)
+    (PARTS / "kb").mkdir(exist_ok=True)
+    for x, rows in by_topic.items():
+        txt = (gen + f"// The option-buying knowledge base, topic \"{x}\" (backend/research/option_buying_kb/kb.json).\n"
+               "import type { IvPoint } from \"../../indexV2Data\";\n\n"
+               f"const points: IvPoint[] = {json.dumps(rows, ensure_ascii=False, indent=1)};\n\nexport default points;\n")
+        (PARTS / "kb" / f"{slug(x)}.ts").write_text(txt, encoding="utf-8", newline="\n")
+    for f in PARTS.glob("*.ts"):
+        if f.stem not in parts:
+            print("not one of the batches any more (delete it by hand):", f)
+    print(f"written {OUT} ({round(OUT.stat().st_size / 1024)} KB; {len(strategies)} coded, {len(not_coded)} not coded, {len(channels)} channels, "
+          f"{len(picks)} picks, {n_read} read) and iv2/ in KB: {sizes}")
     (HERE / "analyses").mkdir(exist_ok=True)
 
 

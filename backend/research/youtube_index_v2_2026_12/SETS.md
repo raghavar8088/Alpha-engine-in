@@ -9,9 +9,9 @@ and method id per set) is `registry/sets_plan.json`.
 | Set | What | Size | Status |
 |---|---|---|---|
 | 01 | Neeraj Joshi's playlists "Options Trading for Beginners (FREE COURSE)" (19 videos) and "Trading Strategies" (23); 3 are in both | 39 videos | done 13 Dec: 33 books, paper from 18:24 IST |
-| 02 | Incomplete methods missing one stated piece (the stop, the exit, a time, the strike or a setting) | 51 methods | waiting |
+| 02 | Incomplete methods missing one stated piece (the stop, the exit, a time, the strike or a setting) | 51 methods | done 16 Dec: 40 books, paper from 20:53 IST |
 | 03 | Incomplete methods whose levels, trendlines or zones are judged by eye, part 1 | 30 methods | waiting |
-| 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) | 36 methods | waiting |
+| 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 8 once-blocked methods the 16 Dec defaults settle | 44 methods | waiting |
 | 05-19 | The searched videos no study has read, best title score first (`iv_pick.score`) | 108 videos each | waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
@@ -29,8 +29,9 @@ read in full only when a method shows.
    - `completed`: a real method with a gap we fill. The book is labelled **"Rules completed by us"**.
    - `moved`: a method shown on stocks or Bank Nifty whose logic does not depend on the instrument, moved to NIFTY
      options (levels from NIFTY's own candles, never rescaled points). It can also be `moved+completed`.
-   - `not_codable`: concept only, option selling, futures or positional trading, or data the desk lacks (index VWAP or
-     volume, true 1-minute candle shapes, Greeks, IV, VIX, stock options). The reason is recorded.
+   - `not_codable`: concept only, option selling, futures or positional trading, or data the desk lacks (index volume,
+     Greeks, IV, VIX, stock options). The reason is recorded. 1-minute candles and index VWAP no longer block a method:
+     see the two defaults of 16 Dec below.
 3. **The completion defaults** are fixed for every set and are never tuned on results:
    - Strike: the current weekly expiry's ATM call (the put for a short signal).
    - Entry window: the first closed candle to 15:00; at most 3 trades a day; one position at a time.
@@ -44,6 +45,51 @@ read in full only when a method shows.
    - Trend by eye: NIFTY above its 50 EMA = up (calls only), below = down (puts only).
    - Candle patterns use the standard definitions. A missing timeframe is 5 minutes. Missing indicator settings are the
      platform defaults (EMA 9/21, RSI 14, MACD 12/26/9, Supertrend 10/3, Bollinger 20/2, ADX 14, Stochastic 14/3/3).
+   - Added in set 02, for gaps set 01 did not meet:
+     - Several variants or settings offered: the one presented first, unless the creator says which one he uses.
+     - A range of values ("stop 30-40 points", "1:1.5 to 1:2"): the first value stated.
+     - Contradictory statements: the one his worked examples follow, else the first stated.
+     - An optional step ("you may book half"): not taken.
+     - A daily-chart filter needing more history than the desk keeps (about nine sessions): the 60-minute chart, same
+       settings. An entry decided on the daily chart is swing trading and is not coded.
+     - "Avoid a sideways market" with no measure: no trade while ADX (14) is under 20.
+     - "Big / strong candle" with no measure: a body at least twice the average of the previous 10 and at least 60% of
+       its range. "Small candles": a body under that average.
+     - A volume or VWAP confirmation on the index (NIFTY has neither) is dropped when it is a secondary filter, and the
+       card says so. A method built on index volume is not coded. One built on VWAP
+       is, since 16 Dec (see below).
+     - Points stated for Bank Nifty or Sensex: rescaled by the price ratio in his own example, else by 0.45 (Bank Nifty)
+       or 0.31 (Sensex), to the nearest 5 points.
+   - Added in sets 03-04 (16 Dec 2026), for what creators judge by eye; fixed before any result was seen. T is the trading
+     timeframe, ATR is ATR (14) on T, and "at a level" means within 0.05% of NIFTY (about 12 points):
+     - Levels or zones on a level chart the creator names (15 minutes, 1 hour): that chart's two newest confirmed 5-bar
+       fractal highs and lows. With no level chart: the previous day's high and low plus the 09:15-09:30 range, as before.
+     - Breakout: a close beyond the level. Retest: the first later candle that comes back to the level and closes beyond it
+       again; a close back through it first cancels it. Bounce: a candle touching the level that closes back on its side.
+     - Fake-out, trap or stop hunt: a wick beyond the level with a close back inside, or a close back inside within three
+       candles of a close beyond.
+     - Trendline: through the last two confirmed fractal highs when the newer is lower (its upward break buys a call), or
+       the last two fractal lows when the newer is higher (its downward break buys a put); a break is a close beyond it.
+     - Structure break: a close beyond the last confirmed opposite fractal. Fair value gap: the standard three candles.
+     - Consolidation: today's last 6 closed candles within 2 x ATR, growing while candles close inside; a close beyond
+       breaks it.
+     - "Swing" stop: today's newest confirmed fractal beyond the entry, else the last five closed candles' extreme.
+     - "Trend or sharp move before": the close is at least 2 x ATR beyond the close 10 candles earlier. "Stop too big":
+       over 2 x ATR. A flat average moved less than 0.25 x ATR over 5 candles; a rising one at least that much.
+     - "Narrow" CPR or opening range: narrower than the average of the previous 5 sessions' (wide: wider).
+     - On the option's own chart: high volume is at least twice the previous 10 candles' average; a momentum minute rises at
+       least twice the average absolute change of the previous 10 minutes. Open-interest build-up: the named strikes' OI
+       (else the ATM pair's) rising over the named window (else the last 15 minutes).
+     - India VIX or another missing feed: that filter is dropped.
+     These are code in each set file's shared helpers (tested for look-ahead), so every book means the same thing by them.
+   - Added on 16 Dec 2026, for two things batches 1-3 filed as "blocked":
+     - **A 1-minute candle** is read as its body. The recorder keeps one NIFTY print a minute, so the candle opens at the
+       previous minute's print and closes at its own. Engulfing and star patterns are defined on those prints. Patterns
+       that need wicks (hammer, pin bar, shooting star, doji) are read on 3-minute candles.
+     - **VWAP as the core of a method** (a cross, a bounce, a retest of it on the NIFTY spot or futures chart) is read on
+       the ATM option's own chart, whose volume the desk records: the call's for a call, the put's for a put.
+   - The line between completing and inventing: a gap in the stop, target, exit, time, strike, a setting or a vague
+     threshold is filled; the entry trigger itself is never invented. If it cannot be read, the method is not coded.
    Each default a book uses is listed on its card as an A rule ("our assumption"), next to the creator's E (stated) and
    I (inferred) rules.
 4. **Duplicates.** Only a NIFTY option-buying book with the same method counts as a duplicate. A method the desk trades
@@ -52,8 +98,10 @@ read in full only when a method shows.
    skipped.
 5. **Code and check.** One function per method in `iv_sNN.py` (set NN), loaded by `iv_opt.set_modules()` and
    registered by `iv_strategies.py` with its origin. Each passes the look-ahead check (the chain cut at random, seed 23,
-   and at fixed morning minutes: every decision before a cut unchanged) and the fill check. The backtest on the recorded
-   chain is reported, never used to choose or tune a book.
+   and at fixed morning minutes: every decision before a cut unchanged) and the fill check. Since set 02 a cut rebuilds
+   only its own day, and every day's decisions are also rebuilt with all later days removed, so the check stays fast with
+   hundreds of books; two strategies written to cheat on purpose are still caught. The backtest on the recorded chain is
+   reported, never used to choose or tune a book.
 6. **Paper.** Each coded method paper trades its own Rs 10 lakh account on the desk (source `youtube_index_v2`, the
    same collection as batches 1-3), from the moment its set is deployed (`registry/sets.json` holds each set's start).
    Paper only: no order ever reaches a broker. The deploy (`deploy_set.sh NN`, kept with the study's scratch tools) proves
@@ -62,7 +110,9 @@ read in full only when a method shows.
    sizing, mistakes, indicators, candles and so on) goes into `backend/research/option_buying_kb/kb.json` with its quote
    and video time; `kb_build.py` checks the quotes and writes `KB.md`, which ends with what our own books measured.
 8. **Page.** Premium Strategies > Indian Market > Version 2 and Index Option Buying > Version 2: a chip per set, the
-   tags "Rules completed by us" and "Moved to NIFTY options", the set's video table and the 20-set summary.
+   tags "Rules completed by us" and "Moved to NIFTY options", the set's video table and the 20-set summary. Since set 02
+   each batch's cards are a file of their own (`frontend/app/premium-strategies/iv2/`), loaded when its chip is opened,
+   and the page carries the knowledge base of step 7, by topic, with each point's video and time.
 
 ## Results by set
 
@@ -110,3 +160,46 @@ read in full only when a method shows.
     (NJO-31).
 - **Rollback:** `bash deploy_set.sh 01 rollback 20261213T125222Z` (backup `~/backups/premium-paper-20261213T125222Z-s01`
   on the box).
+
+### Set 02: the methods that missed one piece (done Wed 16 Dec 2026; paper from 20:53 IST)
+
+- **Read:** 48 videos re-read in full. 523 knowledge points went into `option_buying_kb` (1,008 in all). One method's video
+  (NBT-1) has no captions and was not re-read.
+- **Coded: 40 books** (`iv_s02.py`; records in `iv_spec_s02.json`), from 40 of the 51 methods. 34 are `completed`. 6 are
+  `moved+completed` (OP2-03, STB-01, SWS-02, TNT-01, TST-03, TTS-01). None states every rule itself.
+- **Refused: 12 methods**, 10 from the plan and 2 more met on the way (ANG-6, KSG-2).
+  - 4 are blocked: KBT-1 (a paid "smart data" line), ZBT-2 (India VIX and advance-decline), NKS-1 (one of its two
+    trigger lines is never named) and KSG-1 (two anchored VWAP lines; the 16 Dec VWAP default may settle it, so set 04
+    looks again).
+  - 5 are incomplete, because the entry itself is not stated or cannot be read: ASK-1, VPF-1, SIN-1, KSG-2, ADB-1.
+  - 2 are concepts (OPT-1, ANG-6) and 1 is not option buying (TOS-1).
+- **Checks:** all 40 books passed:
+  - the look-ahead check (60 random cuts with seed 23, plus 09:31, 10:01, 11:16, 13:31 and 14:46 on every day) and the
+    same decisions with later days removed,
+  - the fill check, and signals = trades in every book,
+  - all 1,582 quotes of the study re-found in the captions.
+
+  On the box, the deploy proved the 98 earlier books give the same fills before and after, and 38 of the 40 new books
+  traded on the desk's own latest sessions.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 21 of 40 positive, 17 negative, 2 with no trade; median +0.46%; 1,396 trades.
+  - Best: ROS-04 +24.3%, SAM-01 +23.8%, TST-03 +21.0%, STC-01 +18.3%, TGS-01 +14.7%.
+  - Worst: STB-01 -8.7%, TSC-01 -8.1%, TCM-02 -8.1%, CSP-04 -7.8%, BBT-01 -6.2%.
+  - 38 sessions is a short sample, and the best of 40 books looks good partly by luck.
+  - MWM-05 and P2D-02 never traded. Seven more traded 7 times or fewer: PVC-02 (1), TNT-01 (2), PHN-07 (3), SAH-02 (4),
+    SBO-01 (5), OMJ-01 (6), TTS-01 (6). Nothing was loosened.
+- **Where a book differs from its video** (each is on its card):
+  - TCH-05 and DHN-04 are coded same-day although the video's example ran longer; their hourly averages warm up on six
+    sessions. MYT-01's hourly EMA 50 is used from its 40th candle.
+  - BBT-01's daily DMI is read on the 60-minute chart. PHN-09's own trend script is replaced by the EMA 50. ZEB-01's VWAP
+    check is dropped.
+  - OMJ-01 leaves at 15:14, not 15:25. PRB-09's 80-point gap rule skips 19 of the 38 sessions.
+  - DTS-01 and TCM-02 state no minimum stop, so some stops are very near (TCM-02's median is 7 NIFTY points).
+  - PVC-02, CSP-04 and TGS-01 rest on partly garbled captions.
+  - KRA-01: the results the creator claims belong to a later set of settings the video never reads out.
+- **The desk's loop was made faster the same evening** (`premium-paper-service/cycle.py`, 20:55 IST). It now builds only
+  the sessions a contract needs and skips contracts a book has no order on. The fills are identical (9,835 documents
+  compared locally, 1,139 on the box), and the index books' part of a cycle fell from 3.8 s to 0.5 s.
+- **Rollback, in this order:** the loop first (`deploy_cycle.sh rollback 20261216T152439Z`), because it calls an argument
+  the older `iv_opt.py` lacks; then the set (`bash deploy_set.sh 02 rollback 20261216T152151Z`, backup
+  `~/backups/premium-paper-20261216T152151Z-s02` on the box).

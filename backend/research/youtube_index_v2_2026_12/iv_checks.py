@@ -2,8 +2,10 @@
 performance). Writes results/checks.json.
 
 1. Look-ahead (truncation) test: the chain is cut at random minutes as the desk sees it live (the cut day's snapshots
-   after the cut and every later day dropped); the context and the pool are rebuilt from the cut chain; every signal
-   and every closed trade known before the cut must equal the full run's, field by field.
+   after the cut and every later day dropped); the cut day's context and pool are rebuilt from the cut chain; every
+   signal and every closed trade of that day known before the cut must equal the full run's, field by field. And each
+   day's decisions built from the chain up to that day must equal the full walk's (later_days), so no day's depend on
+   a later day (which is why a cut only needs its own day rebuilt).
 2. Fill test: every buy fills at or above the recorded ask of its entry minute; every sale at or below the recorded
    bid of its exit minute (a resting target never above the bid that reached it); costs are charged; no trade is
    taken on the previous session's warm-up quotes.
@@ -39,11 +41,12 @@ def cut_day(day, cut_t):
     return O.ChainDay(day.date, day.t[:n], day.spot[:n], day.vix[:n], day.exp, {k: a[:n] for k, a in day.q.items()})
 
 
-def book(days, sid, live_date=None):
+def book(days, sid, live_date=None, since=None):
     """Signals and trades of one strategy. `live_date`: the cut day, which the desk sees as still running - a trade
     'closed' by time on that day's last recorded row of its contract is still open there (runner.docs_from marks it so),
-    so it is not a closed trade (a contract whose quotes stop early, e.g. after leaving the recorded strike window)."""
-    ctx, picks = OP.CONTEXT(days, only={sid})        # this strategy's context only: the others cannot change its book
+    so it is not a closed trade (a contract whose quotes stop early, e.g. after leaving the recorded strike window).
+    `since`: only the days from that date on (the earlier ones are the indicators' history)."""
+    ctx, picks = OP.CONTEXT(days, only={sid}, since=since)   # this strategy's context only: the others cannot change its book
     pool = O.pool_of(days, picks)
     sigs, trades, raw, pending = set(), set(), [], set()
     for m in pool:
@@ -60,6 +63,28 @@ def book(days, sid, live_date=None):
                         t.reason))
             raw.append((m, t))
     return sigs, trades, raw, pending
+
+
+def _canon(x):
+    if isinstance(x, dict):
+        return {repr(k): _canon(v) for k, v in sorted(x.items(), key=lambda kv: repr(kv[0]))}
+    if isinstance(x, (list, tuple)):
+        return [_canon(v) for v in x]
+    return sorted(map(repr, x)) if isinstance(x, (set, frozenset)) else repr(x)
+
+
+def later_days(days, sid) -> list:
+    """The dates whose decisions or picked contracts differ when built from the chain up to that day only (none may)."""
+    full, picks = OP.CONTEXT(days, only={sid})
+    out = []
+    for di, day in enumerate(days):
+        if not len(day.t) or not day.exp:
+            continue
+        one, p1 = OP.CONTEXT(days[:di + 1], only={sid}, since=day.date)
+        if _canon((full.get(sid) or {}).get(day.date) or {}) != _canon((one.get(sid) or {}).get(day.date) or {}) \
+                or _canon(picks.get(day.date) or set()) != _canon(p1.get(day.date) or set()):
+            out.append(day.date)
+    return out
 
 
 def fills(raw) -> tuple[int, list]:
@@ -96,6 +121,10 @@ def main() -> None:
         print(f"{sid}: full run {len(full[sid][0])} signals, {len(full[sid][1])} trades", flush=True)
     n_pending: Counter = Counter()
     bad: dict = {}
+    for sid in only:
+        for d in later_days(days, sid):
+            bad.setdefault(sid, []).append((d, "decisions change when later days are known", [], []))
+    print(f"each day's decisions without the later days: {sum(1 for s in only if s not in bad)} of {len(only)} the same", flush=True)
     t0 = time.time()
     plan = []                                        # (day index, cut epoch): random, or fixed IST clock times on every day
     fixed = [x for x in os.getenv("IV_CUTS_AT", "").split(",") if x]
@@ -120,7 +149,7 @@ def main() -> None:
         lim = cut_t - 60
         for sid in only:
             fs, ft, _, _ = full[sid]
-            cs, ct, _, cp = book(cdays, sid, day.date)
+            cs, ct, _, cp = book(cdays, sid, day.date, since=day.date)
             # a trade the live view still shows open (its contract's last recorded quote is its 'time' exit, so its close
             # waits for the session's end) is the same trade as the full run's: same contract, entry minute and price
             n_pending[sid] += len(cp)
@@ -130,9 +159,9 @@ def main() -> None:
             pend = {(p[0], p[1], p[2]) for p in cp}
             # a signal counts once its fill minute is known (a decision whose contract has no newer quote yet waits for
             # it, live and in replay alike); the fill minute itself is not compared (the cut run may not have it yet)
-            want_s = {s[:6] for s in fs if s[6] is not None and s[6] < lim and s[1] <= day.date}
+            want_s = {s[:6] for s in fs if s[6] is not None and s[6] < lim and s[1] == day.date}
             got_s = {s[:6] for s in cs if s[6] is not None and s[6] < lim}
-            want_t = {t for t in ft if t[3] < lim and t[1] <= day.date and (t[0], t[1], t[2]) not in pend}
+            want_t = {t for t in ft if t[3] < lim and t[1] == day.date and (t[0], t[1], t[2]) not in pend}
             got_t = {t for t in ct if t[3] < lim}
             if want_s != got_s or want_t != got_t:
                 bad.setdefault(sid, []).append((day.date, time.strftime("%H:%M", time.gmtime(cut_t + 19800)),
