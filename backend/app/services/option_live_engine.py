@@ -6,7 +6,6 @@ option live trading ... live trading from the Angel One live data with the real 
 Live Trading module"). The same day the owner chose its six strategies, each with its own On/Off switch and lots,
 like the Delta Exchange desk:
 
-    AT2-03  NIFTY_OPTS  VWAP straddle: the ATM straddle sold below its VWAP, bought back above it (AlgoTest)
     AX-03   NIFTY       9:30-10:00 range break, fixed 25-point scalp (AbhishekXTrades)
     FP-01   NIFTY       Spot touches the daily pivot, R1 or S1: 60-point bracket, ATM option proxy (FessorPro)
     G39-01  BANKNIFTY   Morning reversal candle at a level, 5-minute index, to 12:00 (PKR Trading)
@@ -24,6 +23,11 @@ backtest on the recorded option chain ("add this strategies for the live trading
 
 Their backtest made money only in some timings, after deep falls, and much of it on expiry-day options; they too
 start OFF.
+
+OPTION BUYING ONLY since 16 Dec 2026: the owner's sixth strategy, AT2-03 (NIFTY_OPTS, AlgoTest's VWAP straddle), SOLD an
+at-the-money straddle; he had it taken off this desk ("remove this strategy from the live and paper trading in this
+module") before it ever traded here. BUY_ONLY refuses any paper trade that would open by selling an option; the selling
+code below (margin, a straddle's legs together) stays, tested, for if he ever asks for a seller again.
 
 WHERE THE TRADES COME FROM. The Premium paper desk (premium-paper-service) writes each paper trade to `premium_trades`
 in the box's own MongoDB (premium_paper._database). This desk copies the trades the paper account took (qty > 0) of a
@@ -43,8 +47,8 @@ WHAT IS BOUGHT OR SOLD
     at-the-money PUT, of the nearest expiry (the next one on an expiry day: SKIP_EXPIRY_DAY). The position follows
     the paper trade's index stop and target on Angel's live index.
   * Contract books (NIFTY_OPT bought, NIFTY_OPTS sold): the same contract as the paper trade, bought or sold, held to
-    the paper trade's premium stop and target on Angel's live option price. AT2-03's straddle is two paper trades,
-    one per leg; both are checked for margin together and sold together.
+    the paper trade's premium stop and target on Angel's live option price. A straddle is two paper trades, one per
+    leg; both are checked for margin together and sold together. Selling needs BUY_ONLY off: no strategy sells today.
   * NIFTY_SCALP books: the same contract the scalping desk bought, bought, and sold when the scalping desk sells it
     (no stop or target of this desk's own: MARKETS exit_levels False). That desk checks its premium target and stop only
     at each cycle, so its paper exits often pass them; following its close keeps the real trade the paper's trade, as
@@ -159,8 +163,6 @@ UNDERLYINGS: dict[str, dict] = {
 }
 
 PICKS: tuple[Pick, ...] = (
-    Pick("AT2-03", "NIFTY_OPTS", "VWAP straddle: the ATM straddle sold on a 5-minute close of its combined premium "
-         "below its VWAP, bought back on a close above it, re-entered", "AlgoTest"),
     Pick("AX-03", "NIFTY", "9:30-10:00 range break, fixed 25-point scalp", "AbhishekXTrades"),
     Pick("FP-01", "NIFTY", "Spot touches the daily pivot, R1 or S1: 60-point OCO bracket (ATM option proxy), 1:1, "
          "one a day", "FessorPro"),
@@ -200,6 +202,7 @@ ORDER_TYPE = os.getenv("OPTION_LIVE_ORDER_TYPE", "LIMIT").strip().upper()
 PRODUCT = "INTRADAY"
 MAX_LOTS = int(os.getenv("OPTION_LIVE_MAX_LOTS", "20"))      # the stepper's top: one order stays under the freeze qty
 SKIP_EXPIRY_DAY = os.getenv("OPTION_LIVE_SKIP_EXPIRY_DAY", "on").strip().lower() not in ("off", "0", "false", "no")
+BUY_ONLY = True                                   # the owner, 16 Dec 2026: no strategy here opens by selling an option
 COSTS_TTL_S = 120.0
 FUNDS_TTL_S = 20.0
 PAPER_STATS_TTL_S = 300.0
@@ -1037,11 +1040,13 @@ async def _take_entries() -> dict:
         item = {"t": t, "pick": pick, "claim": f"copy|{t['id']}", "why": None, "final": True, "contract": None}
         if pick.kind == "contract":
             parsed = parse_paper_symbol(t["sym"])
-            if parsed is None:
+            item["leg"] = "BUY" if t["side"] > 0 else "SELL"
+            if BUY_ONLY and item["leg"] == "SELL":
+                item["why"] = "it opens by SELLING an option; this desk only buys options"
+            elif parsed is None:
                 item["why"] = f"cannot read the paper contract '{t['sym']}'"
             else:
                 item["contract"], item["why"] = await find_contract(*parsed)
-            item["leg"] = "BUY" if t["side"] > 0 else "SELL"
         else:
             item["leg"] = "BUY"
         plan.append(item)

@@ -18,7 +18,6 @@ export interface LotCost {
   ce_price: number | null;
   pe_price: number | null;
   premium_per_lot: number | null;
-  margin_per_lot?: number | null;
   what: string;
 }
 

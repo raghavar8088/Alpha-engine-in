@@ -1240,6 +1240,29 @@ async def start_option_live() -> None:
         logger.exception("Indian Market Option Live Trading loop did not start")
 
 
+# Indian Market Option Live Trading > Paper Trades (16 Dec 2026; /api/option-paper): PAPER MONEY ONLY - every strategy of
+# that desk that BUYS options, on its own Rs 50,000 paper account, 1 lot a trade, always on. Its own engine, collections and loop: it never
+# sends an order and never writes the live desk's records. app/services/option_paper_engine.py. A failure here must not
+# stop the app or the live desk.
+try:
+    from app.api.routes.option_paper import router as option_paper_router
+    app.include_router(option_paper_router)
+except Exception:  # noqa: BLE001
+    logger.exception("could not load the Option Paper Trades router")
+
+
+@app.on_event("startup")
+async def start_option_paper() -> None:
+    try:
+        from app.services import option_paper_engine as _op
+        if _op.ENABLED:
+            await _op.ensure_indexes()
+            asyncio.create_task(_op.loop())
+            logger.info("Option Paper Trades loop started: %d paper accounts", len(_op.PICKS))
+    except Exception:  # noqa: BLE001 - a startup hook never stops the app
+        logger.exception("Option Paper Trades loop did not start")
+
+
 @app.on_event("startup")
 async def start_news_intraday() -> None:
     """The News-Based Intraday Trading engine (Main Control key news_intraday); off without its database."""

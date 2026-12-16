@@ -378,12 +378,17 @@ def positions():
 section("THE STRATEGIES AND THEIR SWITCHES")
 
 books = {p.book for p in OL.PICKS}
-want = {"AT2-03|NIFTY_OPTS", "AX-03|NIFTY", "FP-01|NIFTY", "G39-01|BANKNIFTY", "UP-01|NIFTY", "TS-02|NIFTY"}
-check("the owner's six books (12 Dec 2026) are the desk's strategies", want <= books, sorted(books))
+want = {"AX-03|NIFTY", "FP-01|NIFTY", "G39-01|BANKNIFTY", "UP-01|NIFTY", "TS-02|NIFTY"}
+check("the owner's five option-buying books of 12 Dec 2026 are the desk's strategies", want <= books, sorted(books))
+check("no strategy that sells options (AT2-03 was taken off on 16 Dec 2026)", "AT2-03|NIFTY_OPTS" not in books
+      and not any(p.mkt == "NIFTY_OPTS" for p in OL.PICKS) and OL.BUY_ONLY is True)
+try:
+    run(OL.set_strategy("AT2-03|NIFTY_OPTS", on=True))
+    check("AT2-03 cannot be switched on", False)
+except OL.OptionLiveError:
+    check("AT2-03 cannot be switched on", True)
 check("every book's market is one the desk can trade", all(p.mkt in OL.MARKETS for p in OL.PICKS))
-check("AT2-03 is a sold-contract book; the other five are index books",
-      OL.PICKS_BY_BOOK["AT2-03|NIFTY_OPTS"].kind == "contract"
-      and all(OL.PICKS_BY_BOOK[b].kind == "index" for b in want - {"AT2-03|NIFTY_OPTS"}))
+check("those five are index books", all(OL.PICKS_BY_BOOK[b].kind == "index" for b in want))
 
 fresh()
 s = run(OL.settings_map())
@@ -752,11 +757,28 @@ o = ANGEL.sent()[0] if ANGEL.sent() else {}
 check("Bank Nifty: the monthly ATM call, 100-point strikes, 2 lots of 30",
       o.get("tradingsymbol") == "BANKNIFTY29DEC2664200CE" and o.get("quantity") == "60", o)
 
-section("THE STRADDLE: AT2-03 SELLS BOTH LEGS")
+section("BUYING ONLY; AND THE SELLING PATH, KEPT TESTED FOR IF IT IS EVER TURNED BACK ON")
 
+SELLER = OL.Pick("AT2-03", "NIFTY_OPTS", "VWAP straddle", "AlgoTest")       # on the desk only inside this section
+PICKS_AS_SHIPPED = OL.PICKS
+OL.PICKS = PICKS_AS_SHIPPED + (SELLER,)
+OL.PICKS_BY_BOOK[SELLER.book] = SELLER
+t0 = epoch("09:59", sec=2)
 fresh()
 on("AT2-03|NIFTY_OPTS")
-t0 = epoch("09:59", sec=2)
+paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 CE", -1, 225.25, 332.96, None, t0)
+paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 PE", -1, 100.40, 156.68, None, t0, qty=130.0)
+quote("NIFTY15DEC2625600CE", 226.0)
+quote("NIFTY15DEC2625600PE", 100.0)
+ANGEL.cash = 900_000.0
+run(OL.tick())
+check("even with the money and the switch ON, a signal that opens by SELLING is refused, and says why",
+      ANGEL.sent() == [] and ANGEL.margin_calls == [] and len(OL.state_coll.docs) == 2
+      and all("SELLING" in d["decision"] for d in OL.state_coll.docs), [d["decision"] for d in OL.state_coll.docs])
+
+OL.BUY_ONLY = False
+fresh()
+on("AT2-03|NIFTY_OPTS")
 ce = paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 CE", -1, 225.25, 332.96, None, t0)
 pe = paper("AT2-03", "NIFTY_OPTS", "NIFTY 15DEC26 25600 PE", -1, 100.40, 156.68, None, t0, qty=130.0)
 quote("NIFTY15DEC2625600CE", 226.0, bid=225.5, ask=226.5)
@@ -808,6 +830,9 @@ ANGEL.mode = "refuse"
 run(OL.tick())
 check("Angel refuses the first leg: the second is not sent", len(ANGEL.sent()) == 1
       and any("another leg" in d["decision"] for d in OL.state_coll.docs))
+OL.BUY_ONLY = True
+OL.PICKS = PICKS_AS_SHIPPED
+del OL.PICKS_BY_BOOK[SELLER.book]
 
 section("THE OWNER'S CONTROLS")
 

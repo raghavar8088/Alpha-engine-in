@@ -1,8 +1,8 @@
 "use client";
 
-// Indian Market Option Live Trading (12 Dec 2026, the owner's ask): REAL MONEY on Angel One. Six Premium Strategies
-// books copied into real NFO option orders: an index book's long buys the at-the-money call and its short the put;
-// AT2-03 sells the at-the-money straddle. Each strategy has its own switch and lots, like the Delta Exchange desk, and
+// Indian Market Option Live Trading (12 Dec 2026, the owner's ask): REAL MONEY on Angel One. Premium Strategies books
+// copied into real NFO option orders: an index book's long buys the at-the-money call and its short the put. Option
+// buying only since 16 Dec 2026 (AT2-03, a straddle seller, was taken off). Each strategy has its own switch and lots, like the Delta Exchange desk, and
 // starts OFF. Backend: app/services/option_live_engine.py, /api/option-live.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -47,7 +47,7 @@ const dayTime = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString("en-IN", { timeZone: IST, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : "—";
 
 const MKT: Record<string, string> = {
-  NIFTY: "NIFTY", BANKNIFTY: "BANKNIFTY", NIFTY_OPT: "NIFTY options", NIFTY_OPTS: "NIFTY options sold",
+  NIFTY: "NIFTY", BANKNIFTY: "BANKNIFTY", NIFTY_OPT: "NIFTY options",
   NIFTY_SCALP: "NIFTY 50 Option Scalping",   // 14 Dec 2026: two strategies of that desk, copied contract for contract
 };
 
@@ -109,12 +109,6 @@ function lotLine(s: Strategy, lots: number): { v: string; g: string } | null {
   const c = s.cost;
   if (!c) return null;
   const qty = lots * c.lot_size;
-  if (s.mkt === "NIFTY_OPTS") {
-    return {
-      v: `${num(qty)} qty a leg · margin ≈ ${c.margin_per_lot ? inr(c.margin_per_lot * lots) : "—"}`,
-      g: `premium in ≈ ${c.premium_per_lot ? inr(c.premium_per_lot * lots) : "—"} (ATM ${num(c.strike)} straddle)`,
-    };
-  }
   return {
     v: `${num(qty)} qty · ≈ ${c.premium_per_lot ? inr(c.premium_per_lot * lots) : "—"} premium`,
     g: `ATM ${num(c.strike)} call or put, ${c.expiry}`,
@@ -290,7 +284,7 @@ export default function OptionLiveTradingPage() {
         title="Indian Market Option Live Trading"
         subtitle={"REAL MONEY on Angel One. Copies Premium Strategies paper trades of the strategies switched on below into real NFO option "
           + "orders, a few minutes after each paper entry: a Nifty or Bank Nifty book's long buys the at-the-money call and its short the "
-          + "put; AT2-03 sells the at-the-money straddle. Each position closes when its paper trade closes, at the paper stop or target "
+          + "put: option buying only. Each position closes when its paper trade closes, at the paper stop or target "
           + "on Angel's live prices, or at the desk's square-off. The two NIFTY 50 Option Scalping strategies buy the very option that "
           + "desk buys, seconds after it, and sell it when that desk sells (or at the square-off). Every strategy starts OFF."}
         actions={
@@ -426,12 +420,12 @@ export default function OptionLiveTradingPage() {
             </div>
             <p className="ol-foot">
               {`Trading: ON copies the strategy's next paper trade into a real order (switching on asks once). Lots: a trade's size, 1 to ${desk.max_lots}; `
-                + "under the lots, what that many lots costs now (the at-the-money option's premium, or for AT2-03 the margin Angel's own calculator "
-                + `quotes for selling both legs${s.costs_at ? `, read ${hm(s.costs_at)}` : ""}). An index book buys the nearest expiry's at-the-money `
+                + "under the lots, what that many lots costs now (the at-the-money option's premium"
+                + `${s.costs_at ? `, read ${hm(s.costs_at)}` : ""}). Every strategy here only buys options. An index book buys the nearest expiry's at-the-money `
                 + `option${desk.skip_expiry_day ? ", the next expiry's on an expiry day" : ""}. A paper trade is copied within ${desk.copy_window_min} `
                 + "minutes of its entry, unless the price has run more than half its stop distance (it waits) or is already beyond its stop or at its "
                 + "target (it is skipped). Orders are marketable limits a little beyond the best price; one not filled in 30 seconds is cancelled. "
-                + "Capital invested = premium paid, or the margin of a sold leg; Return % = net P&L ÷ capital invested. Paper record = the paper "
+                + "Capital invested = the premium paid; Return % = net P&L ÷ capital invested. Paper record = the paper "
                 + "account's own closed trades, at its own sizes."}
               {" Daily performance, Monthly performance and Equity curve: a strategy's net P&L after Angel's charges on each IST day it closed "
                 + "a real trade, as the Daily P&L table's \"By strategy\" shows it, so they add up to its Net P&L; a day's return is on its capital "

@@ -137,6 +137,21 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Indian Market Option Live Trading (2026-12-16, the owner's ask): Paper Trades - PAPER money, every
+        // strategy of that desk that buys options, on its own Rs 50,000 paper account, 1 lot a trade. Its own address, not under
+        // /option-live-trading, so the real-money desk's switch never shows on it. The live desk's square, dashed: the
+        // same desk on paper.
+        href: "/option-paper-trading",
+        label: "Paper Trades",
+        child: true,
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" strokeDasharray="3 2.4" />
+            <path d="M8 15.5l3-4 2.5 2 3-4.5" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.
