@@ -398,6 +398,114 @@ const points: IvPoint[] = [
   "v": "Yd9Kx78oej0",
   "t": "00:12:16",
   "quote": "is stretajee ko ham log tabhee tred karenge jab eksapaayaree kaa din hogaa"
+ },
+ {
+  "id": "KB-1644",
+  "set": "S05",
+  "kind": "number",
+  "claim": "For buying the ATM option on opening-range signals: breakouts worked best 3-4 days before expiry, retests on expiry day or the day before, reversals 1 or 3 days before; two days before expiry was the worst for reversals and retests.",
+  "detail": "His 2020-2026 NIFTY back-test, before brokerage, taxes and slippage, one lot.",
+  "use": "Add a days-to-expiry filter to opening-range strategies and test it per setup.",
+  "channel": "Trading with Groww",
+  "v": "-vVYU3-ZmFs",
+  "t": "00:08:52",
+  "quote": "brekaaaut pe eksapaayaree se teen yaa chaar din pahale"
+ },
+ {
+  "id": "KB-1674",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "On expiry day or near expiry an option buyer should avoid out-of-the-money strikes completely, and on expiry day should prefer in-the-money over at-the-money.",
+  "detail": "Out-of-the-money is dangerous for buyers; sellers and hedgers may use it.",
+  "use": "On expiry day buy ATM or in the money only.",
+  "channel": "Bengaluru Trader Club",
+  "v": "91VnLZTcE-s",
+  "t": "00:13:03",
+  "quote": "ಅಂದಾಗ ಔಟ್ ಆಫ್ ದ ಮನಿ ಆಲ್ವೇಸ್ ಡೇಂಜರ್ ಆಗಿರುತ್ತೆ"
+ },
+ {
+  "id": "KB-1711",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "Trading next week's options instead of the current week gives a better success rate.",
+  "detail": "His reason is less time decay in the 1-2 hour holding time.",
+  "use": "Test next-week contracts for slow targets.",
+  "channel": "Telugu Stock Channel",
+  "v": "CwkNWyyRpqo",
+  "t": "00:11:11",
+  "quote": "ఈ వీక్ ది కాకుండా నెక్స్ట్ వీక్ ఆప్షన్స్ గనుక ట్రేడ్ చేస్తే"
+ },
+ {
+  "id": "KB-1720",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "On expiry day a buyer can buy deep in-the-money puts for a short view; the option seller should only take directional positions on a narrow CPR.",
+  "detail": "He warns that selling a straddle blindly on a narrow-CPR expiry day hits the stop loss.",
+  "use": "Weekly expiry-day directional buys on a narrow CPR.",
+  "channel": "Dhan Tamil",
+  "v": "E6rzSjH2F-c",
+  "t": "00:12:32",
+  "quote": "டீப் இன் த மணில வாங்கிக்கலாம்"
+ },
+ {
+  "id": "KB-1756",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "On expiry day both the call and the put just beyond the spot are cheap enough (about 10 on NIFTY, 40-50 on Bank Nifty) that buying both caps the loss at the two premiums.",
+  "detail": "Example lot of 75: two premiums of 10 each is a Rs 1,500 maximum loss.",
+  "use": "Expiry-day strangle buy gated on both premiums being under a small number.",
+  "channel": "Profit2day",
+  "v": "GFS5bRiJp_E",
+  "t": "00:03:35",
+  "quote": "kee kol put donon kee hee andar 10 honee chaahie"
+ },
+ {
+  "id": "KB-1776",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Do not take the expiry-day trade in the morning; wait until about 2 PM because premiums are inflated and theta works fast.",
+  "detail": "He sits out until 2:00 and then buys the ATM option.",
+  "use": "A late-day expiry window (from about 14:00) for premium trades.",
+  "channel": "Option Sailor",
+  "v": "iKYo-NWTHAc",
+  "t": "00:02:43",
+  "quote": "2:00 baje tak sirph maarket ko dekhie"
+ },
+ {
+  "id": "KB-1806",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "Results of the same option-buying signal differ strongly by days to expiry; on 0 and 1 DTE his EMA-cross test lost, and far from expiry the delta is small.",
+  "detail": "He tested 0, 1 and 4 DTE; he judged the strategy negative with a large drawdown.",
+  "use": "Do not run a cross strategy on every expiry day; test by DTE.",
+  "channel": "AlgoTest",
+  "v": "mu6ipQUmw9M",
+  "t": "00:23:11",
+  "quote": "aise karate-karate lets se ki main isako 4DTE pe chek karataa hoon"
+ },
+ {
+  "id": "KB-1823",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "For the expiry-day blast buy the out-of-the-money option, not deep: about Rs 10-15 on NIFTY and about Rs 25-30 on Sensex.",
+  "detail": "He says neither at-the-money nor in-the-money.",
+  "use": "Strike choice by premium level on expiry day.",
+  "channel": "Angel One for Traders",
+  "v": "RMcfCNnZtpo",
+  "t": "00:05:40",
+  "quote": "jyaadaa deep bhee naheen jaanaa hai"
+ },
+ {
+  "id": "KB-1879",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "For a late-session trade he picks the monthly option because the weekly option's decay in the last hour is higher.",
+  "detail": "He trades Bank Nifty with ATM monthly options; the desk only has weekly chains.",
+  "use": "Treat the last hour as decay-heavy for weekly options; use a tight stop.",
+  "channel": "Dhan Tamil",
+  "v": "YMXtjMSIClc",
+  "t": "00:03:53",
+  "quote": "நம்ம வந்து மன்த்லி ஆப்ஷன்ஸ் தான் எடுக்கறோமே தவிர"
  }
 ];
 

@@ -650,6 +650,102 @@ const points: IvPoint[] = [
   "v": "Yd9Kx78oej0",
   "t": "00:26:14",
   "quote": "aid d manee opshan kee deltaa kee vailyoo 0.5 hotee hai"
+ },
+ {
+  "id": "KB-1651",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "For a directional option bet he buys the call one strike in the money on a buy signal (the put one strike in the money on a sell signal).",
+  "detail": "He picks a round strike; in the example NIFTY near 22,700 and strike 22,600.",
+  "use": "One-strike-ITM variant of the ATM rule.",
+  "channel": "SAHI",
+  "v": "1pjSgZDQNJ4",
+  "t": "00:12:18",
+  "quote": "eteeem maainas too kol ko baay karanaa hai"
+ },
+ {
+  "id": "KB-1672",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "An option buyer should choose in-the-money (or at-the-money) strikes: they are more liquid and their premium follows the index better than out-of-the-money ones.",
+  "detail": "His reason: liquidity and good premium momentum in the money.",
+  "use": "Default strike for buying: ATM or one strike in the money.",
+  "channel": "Bengaluru Trader Club",
+  "v": "91VnLZTcE-s",
+  "t": "00:08:45",
+  "quote": "ಆಪ್ಷನ್ ಬೈಯರ್ ಆಗಿದ್ರೆ ನೀವು ಆಲ್ವೇಸ್ ಇನ್ ದ ಮನಿ ಐಟಿಎಂಸ್ ಅನ್ನ ನೀವು ಚೂಸ್ ಮಾಡ್ಕೊಂಡು ಟ್ರೇಡ್ ಮಾಡಬೇಕಾಗುತ್ತೆ"
+ },
+ {
+  "id": "KB-1681",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "He advises buying strikes with 60-70% delta (in the money): on a Friday about Rs 300-400, nearer expiry Rs 250-300.",
+  "detail": "Deep in the money (82% delta) cost about Rs 700, too much for a small account.",
+  "use": "A test variant: one strike in the money instead of ATM for buying books.",
+  "channel": "Analysis Academy",
+  "v": "_stNnCgvLdE",
+  "t": "00:18:22",
+  "quote": "60 టు 70% డెల్టా వాల్యూ ఉన్న స్ట్రైక్ ప్రైసెస్ ని సెలెక్ట్ చేసుకోండి"
+ },
+ {
+  "id": "KB-1710",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "For an opening-range option buy, choose in-the-money, not ATM or OTM, because the target takes 1-2 hours and decay hurts the others.",
+  "detail": "He says moves after 10:00 shrink as volatility falls, so a target needs an hour or two.",
+  "use": "Use ITM strikes for 1:2 intraday trades that need time.",
+  "channel": "Telugu Stock Channel",
+  "v": "CwkNWyyRpqo",
+  "t": "00:11:11",
+  "quote": "కచ్చితంగా మనం కుదిరినంత వరకు ఇన్ ది మనీ ఆప్షన్ సెలెక్ట్ చేసుకుంటూ ఉండాలి"
+ },
+ {
+  "id": "KB-1800",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "Buy out-of-the-money strikes (50-150 points away) only when a major level has broken and a 100-200 point move is expected, especially on expiry day.",
+  "detail": "He says OTM is the only way to a multiple of the premium; in-the-money gives small profits.",
+  "use": "An OTM variant on strong-trend days only.",
+  "channel": "Trade Talks by Sunil Mathai",
+  "v": "m3RLzT5yYr8",
+  "t": "00:12:14",
+  "quote": "ഞാൻ ഓടിഎം ലോഡ് ചെയ്യുക എന്നുള്ളതാണ് ഓപ്ഷൻ ബൈ"
+ },
+ {
+  "id": "KB-1816",
+  "set": "S05",
+  "kind": "number",
+  "claim": "Option premiums of Rs 150-170 are used as the watch band for both the call and the put before 09:30.",
+  "detail": "He says exactly 150 is never available, so a band is used.",
+  "use": "Choose strikes by premium band, not by distance from ATM.",
+  "channel": "The Manager Midhun",
+  "v": "QZXZ5FwIFf4",
+  "t": "00:07:09",
+  "quote": "150 170 റുപ്പീസ് പ്രീമിയം ഉള്ള കോൾ ഓപ്ഷനും പുട്ട് ഓപ്ഷനും വാച്ച് ലിസ്റ്റിൽ ആഡ് ചെയ്യുക"
+ },
+ {
+  "id": "KB-1850",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Pick the strike nearest to the first 5-minute candle's close and use that option's own chart.",
+  "detail": "Bank Nifty's first close near 45,03x gave the 45,000 strike.",
+  "use": "Choose the ATM from the first 5-minute close.",
+  "channel": "Mangesh magical trading",
+  "v": "ujMVWxdji3I",
+  "t": "00:01:39",
+  "quote": "so nearest strike price would be 45,000"
+ },
+ {
+  "id": "KB-1880",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "The ATM strike is enough for the last-hour trade because the ATM seldom shifts; a big move is needed to change it.",
+  "detail": "He uses the broker's scalper tool with ATM set as default.",
+  "use": "Use the ATM at signal time.",
+  "channel": "Dhan Tamil",
+  "v": "YMXtjMSIClc",
+  "t": "00:03:46",
+  "quote": "ஜெனரலா வந்து ஏடிஎம் ஆப்ஷன்ஸே போகுது"
  }
 ];
 

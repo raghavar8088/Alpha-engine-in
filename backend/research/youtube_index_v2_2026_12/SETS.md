@@ -12,7 +12,8 @@ and method id per set) is `registry/sets_plan.json`.
 | 02 | Incomplete methods missing one stated piece (the stop, the exit, a time, the strike or a setting) | 51 methods | done 16 Dec: 40 books, paper from 20:53 IST |
 | 03 | Incomplete methods whose levels, trendlines or zones are judged by eye, part 1 | 30 methods | done 16 Dec: 29 books, paper from 21:42 IST |
 | 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | done 16 Dec: 40 books, paper from 22:08 IST |
-| 05-19 | The searched videos no study has read, best title score first (`iv_pick.score`) | 108 videos each | waiting |
+| 05 | The searched videos no study has read, best title score first (`iv_pick.score`): the first 108 | 108 videos | done 16 Dec: 68 books, paper from 22:26 IST |
+| 06-19 | The next ones in that order | 108 videos each | waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
 The 1,723 unread searched videos less the ones in set 01's playlists leave 1,714 for sets 05-20. Titles scored -99
@@ -266,3 +267,43 @@ read in full only when a method shows.
     creator's.
 - **Rollback:** `bash deploy_set.sh 04 rollback 20261216T163528Z` (backup
   `~/backups/premium-paper-20261216T163528Z-s04` on the box).
+
+### Set 05: the first 108 of the new videos (done Wed 16 Dec 2026; paper from 22:26 IST)
+
+- **Read:** 108 videos from 64 channels that no earlier study had opened, the best-titled of the 1,714. 84 were read (79 in
+  full, 5 in the parts that hold a method) and 24 screened from their captions because they hardly speak of an entry or a
+  stop. 242 new knowledge points went into `option_buying_kb` (1,885 in all).
+- **Coded: 68 books** (`iv_s05.py`; records in `iv_spec_s05.json`) from 58 of the videos and 44 channels: 3 `creator`
+  (ALG-04, DDN-07, P2D-04), 42 `completed` and 23 `moved+completed`.
+- **Refused: 31 methods,** each with its reason: 12 incomplete (the trigger cannot be read), 9 not option buying (selling,
+  spreads or swing trades), 6 the same as a book we have, 3 need data the desk lacks, 1 only a concept. Another 12 videos
+  hold no method, only knowledge points.
+- **Checks:** all 68 books passed the look-ahead check (60 random cuts with seed 23, the five fixed minutes on every day,
+  and later days removed) and the fill check. Signals = trades in every book. All 2,880 quotes of the study were
+  re-found. On the box, the deploy proved the 207 earlier books give the same fills before and after.
+- **Every book's code was also read against its video.** Seven were corrected before the deploy:
+  - SRI-04 looked for the price gap on the wrong side of the swing low, so it could never trade.
+  - PRB-12, ALA-01 and TCI-04 waited for a candle to close, where the creator enters as soon as price touches or breaks
+    the level (TCI-04: above the pin bar or morning star).
+  - ROS-05 had a stop of ours. The creator says he uses no target and no stop, so it leaves on the RSI cross or at 15:14.
+  - GRW-04 missed a price that jumps from one side of the range to the other. DHN-06 had a wrong sentence on its card.
+  - The rule from now on: "as soon as it breaks" or "as it touches" is read on NIFTY's own prints, never on a close.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 33 of 68 positive, 30 negative, 5 without a trade; median of the 63 that traded +1.3%; 2,939 trades.
+  - Best: TCH-07 +46.6%, WLE-01 +45.5%, BUL-02 +35.4%, STM-03 +33.0%, RBM-01 +20.2%.
+  - Worst: EQS-04 -24.9%, NTP-01 -16.6%, GRW-04 -12.0%, HTR-01 -11.1%, PLE-02 -10.3%.
+  - 38 sessions is a short sample, and the best of 68 books looks good partly by luck.
+  - No trade at all: AOF-01, DHN-07, DHT-03, P2D-03 and P2D-04. Their conditions are rare: on P2D-04's six expiry days the
+    call and the put were never both at Rs 10 or less in its window. STP-02 and GRW-02 traded once, TGU-01 3 times. Nothing
+    was loosened.
+- **Where a book differs from its video, or rests on our reading** (each is on its card):
+  - Our levels (previous day's high and low, opening range, fractals) where the creator judges by eye: BUL-01, BUL-02,
+    STM-03, KSA-01, DHT-04, TCI-04, SRI-01 and others.
+  - SRI-01 to SRI-06 come from one video on ICT methods and are moved to NIFTY. Limit orders are read as touches, with a stop
+    of at least 0.05%. SRI-03 follows every gap of the day; SRI-05's sweep must be the next hourly candle.
+  - DDN-06 uses EMA 10 over SMA 30 in place of a paid indicator. NMN-01 leaves out the futures-VWAP set-up, and NTP-02 the
+    volume check. SAH-03 buys only the bought leg of the creator's spread.
+  - TSC-02 buys next week's option one strike in the money, as the creator says.
+  - PLE-01 books half and then moves the stop to cost. KML-04 holds 8 minutes. PRB-12's touch zone is 0.05%.
+  - GTR-01 rests on garbled captions: trust it least.
+- **Rollback:** `bash deploy_set.sh 05 rollback 20261216T165350Z` (backup `~/backups/premium-paper-20261216T165350Z-s05` on the box).

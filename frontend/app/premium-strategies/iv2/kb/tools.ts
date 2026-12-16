@@ -530,6 +530,30 @@ const points: IvPoint[] = [
   "v": "wrmdlFVLztU",
   "t": "00:11:57",
   "quote": "bat hamane isako otomet kar diyaa ek indiketar ke throo"
+ },
+ {
+  "id": "KB-1648",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "After an option position is closed, check that no target or stop-loss order is left pending: a leftover order can open a new, unwanted position.",
+  "detail": "He shows target and stop orders as separate pending orders that must be cancelled if you exit by hand.",
+  "use": "In any simulated or live engine, cancel the opposite bracket leg on exit.",
+  "channel": "Dhan Tamil",
+  "v": "0irYw6EzAUg",
+  "t": "00:08:31",
+  "quote": "நீங்க ஒன்ஸ் உங்க ட்ரேடு கம்ப்ளீட் ஆயிடுச்சு நான் எக்ஸட் பண்ணிட்டேன் அப்படின்னா"
+ },
+ {
+  "id": "KB-1780",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "The same strategy gives different profit, maximum loss and drawdown in different periods (a week against a full month), so a result over a few days says little.",
+  "detail": "His example is a 9:20 short straddle with a 30% leg stop tested on 1-10 April and then on all of March.",
+  "use": "Test every set over several months and compare per-month results before trusting one.",
+  "channel": "Kotak Neo",
+  "v": "jn3WAWcQbvg",
+  "t": "00:03:37",
+  "quote": "har manth aapako dipharent rijalts milegaa"
  }
 ];
 

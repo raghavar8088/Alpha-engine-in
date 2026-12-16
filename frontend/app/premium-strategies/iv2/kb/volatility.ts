@@ -206,6 +206,18 @@ const points: IvPoint[] = [
   "v": "w8zSzTqFzdM",
   "t": "00:26:37",
   "quote": "inplaaid voletilitee agar barh jaaegaa aur aap vo barhe hue inplaaid voletilitee men khareed lete ho"
+ },
+ {
+  "id": "KB-1817",
+  "set": "S05",
+  "kind": "number",
+  "claim": "On NIFTY 15-minute data of one year to Nov 2023 the index moved more than 75 points within 1 hour only 17.56% of the time, within 3 hours 51% of the time, and the day's high-low range exceeded 75 points 95% of the time.",
+  "detail": "The 75 points equals the average expiry-day 9:30 straddle premium; he uses it to show why sellers lose.",
+  "use": "For buyers: on an expiry day a move of more than the straddle premium is common within the day but rare within one hour; time-limit a buy accordingly.",
+  "channel": "Saketh Ramakrishna",
+  "v": "r9hR8ejl_44",
+  "t": "00:03:05",
+  "quote": "there is a 95% chance that the market range is going to be wider than 75 points"
  }
 ];
 

@@ -770,6 +770,42 @@ const points: IvPoint[] = [
   "v": "Yd9Kx78oej0",
   "t": "00:21:36",
   "quote": "aapake total kaipital kaa 1 se 2% hee"
+ },
+ {
+  "id": "KB-1647",
+  "set": "S05",
+  "kind": "number",
+  "claim": "One lot of an ATM NIFTY option costs about Rs 8,000-10,000 in premium; a credit spread needs Rs 50,000-60,000 margin and a debit spread Rs 40,000.",
+  "detail": "His estimate at then-current levels.",
+  "use": "Capital check per lot.",
+  "channel": "Trading with Groww",
+  "v": "-vVYU3-ZmFs",
+  "t": "00:07:55",
+  "quote": "ek lot eteeem opshan kaa preemiyam lagabhag 8,000 se 10,000 hotaa hai"
+ },
+ {
+  "id": "KB-1797",
+  "set": "S05",
+  "kind": "number",
+  "claim": "Only 5% of total capital is put into the option-buying account, so the daily maximum loss is that 5%.",
+  "detail": "His own practice; the other 95% stays in the bank.",
+  "use": "Size the paper book at a small share of total equity.",
+  "channel": "Trade Talks by Sunil Mathai",
+  "v": "m3RLzT5yYr8",
+  "t": "00:04:19",
+  "quote": "ഞാൻ എൻറെ ക്യാപ്പിറ്റലിന്റെ 5 ശതമാനം മാത്രമേ ഓപ്ഷൻ ബൈക്ക് ഉപയോഗിക്കുന്നുള്ളൂ"
+ },
+ {
+  "id": "KB-1834",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Size lots from the rupee risk you accept and the distance to the stop, not the other way round.",
+  "detail": "He fixes Rs 500 or Rs 1000 of risk and places the lots against it.",
+  "use": "Fixed-rupee-risk position sizing.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "ty8UlThRwQE",
+  "t": "00:07:11",
+  "quote": "aapake risk hai usake saamane aapako lot khare karane hote hain"
  }
 ];
 

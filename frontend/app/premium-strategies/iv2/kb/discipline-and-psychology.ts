@@ -1502,6 +1502,18 @@ const points: IvPoint[] = [
   "v": "zXZnZRL9dXw",
   "t": "00:21:48",
   "quote": "60% ke straaik ret par aap chaloge"
+ },
+ {
+  "id": "KB-1744",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "A day may give no setup at all; the setup is to be waited for, not forced.",
+  "detail": "He says only a minority of traders keep to waiting for the setup.",
+  "use": "Allow zero-trade days.",
+  "channel": "EQUITY STAR",
+  "v": "FFmE06DTfjk",
+  "t": "00:14:16",
+  "quote": "din bhar men koee setaap banegaa hee naheen"
  }
 ];
 

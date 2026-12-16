@@ -266,6 +266,102 @@ const points: IvPoint[] = [
   "v": "zXZnZRL9dXw",
   "t": "00:35:14",
   "quote": "anales end antil aaee get a sving main usako shipht naheen karoongee"
+ },
+ {
+  "id": "KB-1709",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "The first of three trailing-stop techniques is to trail the stop with swing highs and swing lows; he says trailing works on options, futures and any instrument and best in a big trend.",
+  "detail": "The captions do not show the other two techniques.",
+  "use": "Candidate trail: the last confirmed swing low (high for a put).",
+  "channel": "Groww Tamil",
+  "v": "COQ3XFK0JV0",
+  "t": "00:01:47",
+  "quote": "so the three different techniques left first technique using swinger and swing low"
+ },
+ {
+  "id": "KB-1730",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Hold the trade until price closes through the moving average on the trading timeframe, then exit.",
+  "detail": "His first trailing method; it works best when the entry itself was built on that same moving average.",
+  "use": "An exit on a close beyond the entry's own EMA.",
+  "channel": "HOLD with Priyank",
+  "v": "EM0OgLTOVzA",
+  "t": "00:09:16",
+  "quote": "jab tak praais aise eeemae ko brek naheen karegaa tab tak main is tred ko hold rakhoongaa"
+ },
+ {
+  "id": "KB-1731",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Book half the position at the first target, then move the stop only to the entry price.",
+  "detail": "He says he does not trail the whole position; partial booking means the whole risk is gone if price returns.",
+  "use": "Half booking at target 1 with stop to cost for the rest.",
+  "channel": "HOLD with Priyank",
+  "v": "EM0OgLTOVzA",
+  "t": "00:17:15",
+  "quote": "main hameshaa paarshiyal prophit buking karataa hoon"
+ },
+ {
+  "id": "KB-1732",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Trailing the stop below every 5-minute candle low gets you stopped on the next dip, because that low is where liquidity sits.",
+  "detail": "He argues previous candle highs and lows are liquidity zones that price takes before it moves on.",
+  "use": "A tight candle-low trail is a baseline to compare against wider trails.",
+  "channel": "HOLD with Priyank",
+  "v": "EM0OgLTOVzA",
+  "t": "00:10:43",
+  "quote": "har 5 minat kee kaindal stik ke lo ke neeche main apanaa stop los lagaataa chalaa jaaoongaa"
+ },
+ {
+  "id": "KB-1779",
+  "set": "S05",
+  "kind": "fact",
+  "claim": "An ATR trailing stop works like Supertrend but is a continuous trailing stop based on the average true range.",
+  "detail": "He notes it differs from Supertrend in not giving a flip signal.",
+  "use": "ATR trailing stop is an exit candidate to test.",
+  "channel": "Dhan ⚡",
+  "v": "j9aNxuPv3zw",
+  "t": "00:02:53",
+  "quote": "ye kanteenyooasalee treling stop los detaa rahegaa besd on d eteeaar evarej too renj"
+ },
+ {
+  "id": "KB-1833",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "After the first target, trail the stop just under the low of the 1-minute candles to catch the top or bottom of the move.",
+  "detail": "He books part at the initial target and then trails the rest aggressively on the 1-minute chart.",
+  "use": "A trailing exit on the previous 1-minute low after a partial booking.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "ty8UlThRwQE",
+  "t": "00:09:21",
+  "quote": "1 minat kaindal jisakaa bhee lo hotaa hai usake paas men jaake stop los ko ham trel kar sakate hain"
+ },
+ {
+  "id": "KB-1855",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Do not trail the stop on a small profit; allow at least a 20% buffer of premium gain before moving the stop to cost.",
+  "detail": "Moving to cost after only +8 on a 120 option gets hit by normal noise.",
+  "use": "Start the trail only after +20% premium.",
+  "channel": "Nitin Murarka Nifty ke Nishanebaaz",
+  "v": "uVy1w9CdXvw",
+  "t": "00:28:19",
+  "quote": "treling stop los bahut chhote prophit aane ke baad naheen lagaanaa chaahie"
+ },
+ {
+  "id": "KB-1865",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Move the stop to entry when the trade reaches 1:1; a return to entry then closes it flat.",
+  "detail": "He counts such trades as break-even: of 101 test trades 57 won, 18 lost, 26 broke even (his count).",
+  "use": "Add a break-even rule at +1R.",
+  "channel": "Trade Hunter",
+  "v": "vILrdWWuOjY",
+  "t": "00:03:41",
+  "quote": "jab apanaa 1:1 pe taaraget aa jaaegaa to main jo bhee apanaa stop los hai"
  }
 ];
 

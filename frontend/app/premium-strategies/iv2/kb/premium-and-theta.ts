@@ -638,6 +638,114 @@ const points: IvPoint[] = [
   "v": "YYw4c_4AtAY",
   "t": "00:09:32",
   "quote": "100 point opshans men kaaphee hotaa hai momentam se paisaa banaane ke lie"
+ },
+ {
+  "id": "KB-1673",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Out-of-the-money options lose premium fast as time passes; if the index does not reach their strike by the close they can go to zero.",
+  "detail": "Example: a 100-rupee call 100 points out of the money melting to nothing on expiry day.",
+  "use": "Avoid out-of-the-money buys, especially late in the day and on expiry.",
+  "channel": "Bengaluru Trader Club",
+  "v": "91VnLZTcE-s",
+  "t": "00:10:58",
+  "quote": "ಓಟಿಎಂಸ್ ಅಲ್ಲಿ ಪ್ರೀಮಿಯಂ ಡಿಕೆ ಅನ್ನೋದು ತುಂಬಾ ಜಾಸ್ತಿ ಆಗುತ್ತೆ"
+ },
+ {
+  "id": "KB-1689",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "In a sideways market option premiums do not rise even when price moves, so buying fails.",
+  "detail": "His reasoning for selling on such days.",
+  "use": "Skip option buying when the day's range is small.",
+  "channel": "Upsurge Club",
+  "v": "avF_dFZzkwk",
+  "t": "00:39:28",
+  "quote": "opshans ke preemiyam jo honge naa vo barhenge hee naheen"
+ },
+ {
+  "id": "KB-1775",
+  "set": "S05",
+  "kind": "number",
+  "claim": "On a monthly expiry day the ATM premium fell from Rs 132 in the morning to Rs 61 by 2 PM, less than half.",
+  "detail": "His example is the 30 January ATM put; he says morning premiums are inflated and decay fast because expiry is that evening.",
+  "use": "Expect an expiry-day ATM premium to roughly halve between the open and 2 PM; entries late in the day are cheaper.",
+  "channel": "Option Sailor",
+  "v": "iKYo-NWTHAc",
+  "t": "00:03:16",
+  "quote": "morning men kitanaa thaa? ₹132 aur ab kitanaa hai? sirph ₹61"
+ },
+ {
+  "id": "KB-1796",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "A rising combined call+put (straddle) premium through the morning marks an option-buying day; a straddle that drops and then jumps back signals a big move coming.",
+  "detail": "Example: 200 in the morning, 150 by noon, back to 220 in half an hour.",
+  "use": "Build a straddle-premium trend filter from the recorded chain.",
+  "channel": "Trade Talks by Sunil Mathai",
+  "v": "m3RLzT5yYr8",
+  "t": "00:10:50",
+  "quote": "ഏതോ ഒരു വലിയ മൂവമെന്റ് വരാനിരിക്കുന്നുണ്ട് മക്കളെ നോക്കി വെച്ചോളൂ"
+ },
+ {
+  "id": "KB-1803",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "OTM trades on expiry are risky: the premium can go to zero fast if the move goes against you.",
+  "detail": "He repeats that the premium goes to zero in no time against the analysis.",
+  "use": "Prefer ATM over OTM on expiry-day buys.",
+  "channel": "Traders Guide",
+  "v": "mATwe9Bt0Nc",
+  "t": "00:03:55",
+  "quote": "OTM trades are risky on expiry days because chances for the price to go to zero are higher"
+ },
+ {
+  "id": "KB-1819",
+  "set": "S05",
+  "kind": "fact",
+  "claim": "With low VIX, near-the-money premiums are low, so far-out-of-the-money options of about Rs 15 are the sweet spot for sellers; a Rs 2 option can spike to Rs 15-20 in a gamma move.",
+  "detail": "He describes sudden 500-point NIFTY spikes that multiply cheap options.",
+  "use": "For buyers: cheap far-OTM options can multiply on a spike, but the odds are low; ATM stays the plan's default.",
+  "channel": "Saketh Ramakrishna",
+  "v": "r9hR8ejl_44",
+  "t": "00:05:05",
+  "quote": "an option which is trading at 10 Rupees is suddenly spiking up to 18 rupees 20 rupees"
+ },
+ {
+  "id": "KB-1822",
+  "set": "S05",
+  "kind": "fact",
+  "claim": "On expiry day after 2 PM an at-the-money option may trade near Rs 30 against about Rs 100 on a normal day while its delta stays near 0.5, so a 50-point index move can give about 90% return on it.",
+  "detail": "His example: Rs 30 to 55 on 50 points; a 100-point move gives 30 to 80.",
+  "use": "Cheap expiry-day options give big percentage gains per index point.",
+  "channel": "Angel One for Traders",
+  "v": "RMcfCNnZtpo",
+  "t": "00:04:11",
+  "quote": "bat kyonki eksapaayaree vaale din jab opshan itanaa kam ho jaataa hai aur deltaa sem rahataa hai"
+ },
+ {
+  "id": "KB-1835",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "On a volatile day the option's stop and target both come fast; in a sideways market time decay hurts an option buyer.",
+  "detail": "He says there is little chance to sit long in a volatile day, and a sideways option buy suffers time decay.",
+  "use": "Prefer buying on volatile days; expect short holds.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "ty8UlThRwQE",
+  "t": "00:07:53",
+  "quote": "saaidavej maarket men opshan baaing ke baad men ek irojan hotee hai"
+ },
+ {
+  "id": "KB-1871",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Because time value decays, buy options for the shortest possible time and use the 5-minute chart; the longer you hold, the more time value works against you.",
+  "detail": "",
+  "use": "Prefer short holding periods for long options.",
+  "channel": "Kunal Saraogi",
+  "v": "xjRAvTc8RIs",
+  "t": "00:05:15",
+  "quote": "jitane lanbe samay tak ke opshan ko aap rakhenge itanaa taaim vailyoo"
  }
 ];
 

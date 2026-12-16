@@ -1082,6 +1082,90 @@ const points: IvPoint[] = [
   "v": "zXZnZRL9dXw",
   "t": "00:03:31",
   "quote": "vo edavaantej hai vo sabase baraa disaedavaantej bhee hai"
+ },
+ {
+  "id": "KB-1655",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "A close just beyond a zone that is followed by a wick back into the zone is a fake breakout (trap) and often reverses.",
+  "detail": "He calls it a liquidity trap and says many traders enter on that first close.",
+  "use": "A fake-breakout filter or an opposite-side trigger.",
+  "channel": "Bullish Bull Master",
+  "v": "3I3cOPrUaNk",
+  "t": "00:03:11",
+  "quote": "ham bolate hain phek brekaaaut bul traip"
+ },
+ {
+  "id": "KB-1746",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Buying after the Muhurat open has been the losing side: the gap is already in the price and the session drifted lower in five of six years.",
+  "detail": "He says those who entered after the opening saw the reverse of the gap.",
+  "use": "Do not chase the gap on such a short session.",
+  "channel": "Trading with Groww",
+  "v": "FitQGO6g27U",
+  "t": "00:00:05",
+  "quote": "lekin jinhonne opaning ke baad entree lee, unake lie kahaanee ultee thee"
+ },
+ {
+  "id": "KB-1798",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Never average a losing option trade; add quantity only when the trade is in profit and keeps a higher-high structure.",
+  "detail": "He starts with one or two lots and scales on profit.",
+  "use": "Pyramiding on profit only; no averaging down.",
+  "channel": "Trade Talks by Sunil Mathai",
+  "v": "m3RLzT5yYr8",
+  "t": "00:07:53",
+  "quote": "ലോസിലോട്ട് പോകുന്നട് ട്രേഡുകൾ ഒരിക്കലും ആവറേജ് ചെയ്യില്ല എന്ന് മാത്രമല്ല"
+ },
+ {
+  "id": "KB-1807",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Option buying on a plain indicator cross carries a large drawdown because of theta (decay) unless trades are cut by filters.",
+  "detail": "He says an option buyer loses to decay and so wants fewer trades.",
+  "use": "Use few, filtered trades.",
+  "channel": "AlgoTest",
+  "v": "mu6ipQUmw9M",
+  "t": "00:24:27",
+  "quote": "main kam se kam tred karanaa chaahataa hoon"
+ },
+ {
+  "id": "KB-1821",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Once in a trade, do not sell out early just because a new candle appears to turn; wait for the stop or the EMA exit.",
+  "detail": "Beginners' common error.",
+  "use": "Hold to the rule exit, no discretionary early exit.",
+  "channel": "EQUITY STAR",
+  "v": "rDuKNiBLQUI",
+  "t": "00:10:35",
+  "quote": "ham log nikalenge ye stop los hit hogaa tab"
+ },
+ {
+  "id": "KB-1860",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "Indicators used in isolation lose money; combine trend, momentum and signal indicators.",
+  "detail": "He says most beginners lose because each indicator is used alone and recommends back testing first.",
+  "use": "Prefer multi-filter entries.",
+  "channel": "RSI Pro",
+  "v": "vb0Aj5wcPhI",
+  "t": "00:04:42",
+  "quote": "Most beginners lose money because they use indicators in isolation"
+ },
+ {
+  "id": "KB-1877",
+  "set": "S05",
+  "kind": "warning",
+  "claim": "The option market has many components (delta, theta, vega, gamma) and futures can trade at a discount; learn with a mentor and paper trade first.",
+  "detail": "Closing warning of the video.",
+  "use": "Keep new ideas on paper trading, as the desk does.",
+  "channel": "Zebu",
+  "v": "yhyq2tvDcSo",
+  "t": "00:10:04",
+  "quote": "ஆப்ஷன் ஸ்பேஸ் கொஞ்சம் டேஞ்சரஸ் ஸ்பேஸ்"
  }
 ];
 

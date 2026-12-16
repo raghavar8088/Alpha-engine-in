@@ -290,6 +290,30 @@ const points: IvPoint[] = [
   "v": "Yd9Kx78oej0",
   "t": "00:09:06",
   "quote": "paanch gunaa, 15 sekand, 20 sekand, 30 sekand, 40 sekand ke andar ho sakataa hai"
+ },
+ {
+  "id": "KB-1680",
+  "set": "S05",
+  "kind": "number",
+  "claim": "An at-the-money option has about 50% delta, so a 100-point NIFTY move gives it about 50 points; out-of-the-money strikes have under 40%.",
+  "detail": "His worked example: spot 86 points, ATM option only 44 points, ITM 56.",
+  "use": "When converting a NIFTY-point target to an option gain, scale by about 0.5 for ATM (the desk sizes as if the option risks half the index points).",
+  "channel": "Analysis Academy",
+  "v": "_stNnCgvLdE",
+  "t": "00:16:54",
+  "quote": "50% ఆఫ్ ద మోమెంటం అట్ ద మనీ స్ట్రైక్ ప్రైసెస్ మూమెంటం చేస్తుందన్నమాట"
+ },
+ {
+  "id": "KB-1763",
+  "set": "S05",
+  "kind": "fact",
+  "claim": "An at-the-money option moves about half of the underlying's rupee move (delta about 0.5): a Rs 10 stock move is about Rs 5 on the option.",
+  "detail": "He uses this to take the same percentage exit on the option as on the stock.",
+  "use": "Convert an index point target into an expected ATM premium target at about half.",
+  "channel": "Strategy in minutes",
+  "v": "h5w_bZPUfvo",
+  "t": "00:11:55",
+  "quote": "koee stok ₹10 oopar jaataa hai to opshans men ₹5 jaataa hai"
  }
 ];
 

@@ -350,6 +350,30 @@ const points: IvPoint[] = [
   "v": "Av74JhFObSQ",
   "t": "00:08:37",
   "quote": "brokar agar 2 sekand agar slo kar degaa aapakaa entree ko"
+ },
+ {
+  "id": "KB-1737",
+  "set": "S05",
+  "kind": "number",
+  "claim": "One-lot scalps do not pay: a trade costs about Rs 60-70 in brokerage, scalps earn 2-15 points, and wins of Rs 400 against a Rs 1,100 loss show the effect of costs.",
+  "detail": "His own worked arithmetic for a one-lot trader; he advises a larger lot.",
+  "use": "Charge full costs in a scalping backtest; one lot at a few points a trade loses to brokerage.",
+  "channel": "Stock Learners",
+  "v": "EogS4USN65g",
+  "t": "00:08:24",
+  "quote": "to ek lot vaale tred ko skailp par naheen bannaa chaahie"
+ },
+ {
+  "id": "KB-1759",
+  "set": "S05",
+  "kind": "fact",
+  "claim": "STT of 0.125% is charged only on index options that expire in the money and are not sold before expiry; out-of-the-money expiries pay none, and index options are cash settled.",
+  "detail": "So the position must be closed before 3:30 PM when one leg is in the money.",
+  "use": "Always close in-the-money legs before expiry; flat by 15:14 on the desk.",
+  "channel": "Profit2day",
+  "v": "GFS5bRiJp_E",
+  "t": "00:23:00",
+  "quote": "aaeeteeem ke andar 0.125% aur oteeem ke andar koee bhee esateetee aapako naheen lagatee hai"
  }
 ];
 

@@ -494,6 +494,66 @@ const points: IvPoint[] = [
   "v": "kJmx5KcXGh0",
   "t": "00:06:54",
   "quote": "ovaa gir rahaa hai aur praais saath men oopar barh rahaa hai to ye aapakaa short kavaring hai"
+ },
+ {
+  "id": "KB-1787",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "When NIFTY moves but the option premium does not move with it, the market is about to stay sideways; a bigger premium move than index move means the market is ready to move.",
+  "detail": "He watches both the call and the put premium.",
+  "use": "Use premium agreement as a filter against traps.",
+  "channel": "Raj B M | Finance Educator",
+  "v": "KZhijQ06vHE",
+  "t": "00:02:39",
+  "quote": "jab ham kol aur put ke preemiyam ko objarv karanaa seekh jaate hain"
+ },
+ {
+  "id": "KB-1829",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "A support exists at a strike where put OI is much larger than call OI (put sellers defend it); resistance is the reverse.",
+  "detail": "His example: 42 lakh put against 30 lakh call at the strike nearest to price, and 50 lakh against 11 lakh one strike lower.",
+  "use": "Compute per-strike put/call OI ratios as support / resistance levels.",
+  "channel": "Dhan Tamil",
+  "v": "TEcypPshygs",
+  "t": "00:03:26",
+  "quote": "சப்போர்ட் எப்படி கிரியேட் ஆகும்னா நமக்கு புட் செல்லர்ஸ் அவங்க இருந்தாங்க அப்படின்னா"
+ },
+ {
+  "id": "KB-1830",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Exit when the OI at the nearest strike flips: put OI falling (33 to 28 lakh) while call OI rises (29 to 36 lakh) means the support is gone.",
+  "detail": "He says this exit would have cut the stop loss against a drop.",
+  "use": "Use the OI change at the ATM strike as an exit signal.",
+  "channel": "Dhan Tamil",
+  "v": "TEcypPshygs",
+  "t": "00:09:01",
+  "quote": "29 லட்சம் இருந்த கால்கான ஓபன் இன்ட்ரஸ்ட் வந்து இந்த இடத்துல 36 லட்சமா மாறி இருக்கு"
+ },
+ {
+  "id": "KB-1869",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "The strike with the biggest open interest in calls (or puts) is a barrier: price breaking through it hurts the option writers and can start a fast move.",
+  "detail": "He reads it from the NSE option chain, one for upside (calls) and one for downside (puts).",
+  "use": "Use the max-OI strike as a level for breakout filters.",
+  "channel": "Kunal Saraogi",
+  "v": "xjRAvTc8RIs",
+  "t": "00:02:32",
+  "quote": "aisaa star jahaan par bahut maisiv kol raaiting huee ho"
+ },
+ {
+  "id": "KB-1876",
+  "set": "S05",
+  "kind": "claim",
+  "claim": "He reads direction from option prices: when the deep in-the-money put costs about 40% more than twice the at-the-money call (delta about 0.5), he reads that big players are buying puts and expects a fall.",
+  "detail": "Example: NIFTY near 22,929, ATM call Rs 127, the 23,300 put Rs 403; the market then fell to about 21,743. A second case on the 24th: 25% gap.",
+  "use": "A possible direction filter from the recorded chain: compare an ITM option's premium with the ATM premium scaled by delta.",
+  "channel": "Zebu",
+  "v": "yhyq2tvDcSo",
+  "t": "00:02:45",
+  "quote": "இந்த ஆப்ஷன் பிரைசிங் உங்களுக்கு ஒரு விஷயம் சொல்லும்"
  }
 ];
 

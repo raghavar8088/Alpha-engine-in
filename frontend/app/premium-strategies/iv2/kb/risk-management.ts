@@ -974,6 +974,66 @@ const points: IvPoint[] = [
   "v": "zXZnZRL9dXw",
   "t": "00:27:58",
   "quote": "agar aapako lagataa hai ki yah risk jyaadaa hai to main naheen loongee"
+ },
+ {
+  "id": "KB-1703",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Take at most two trades a day.",
+  "detail": "His count for this set-up.",
+  "use": "Daily trade cap of 2 for level books.",
+  "channel": "Trade with Sanchit",
+  "v": "Bsl_3OCY4KQ",
+  "t": "00:09:05",
+  "quote": "aapako din ke maiksimam do tred lene hain"
+ },
+ {
+  "id": "KB-1713",
+  "set": "S05",
+  "kind": "number",
+  "claim": "With a 1:2 reward, a 40% win rate still profits: 4 wins of 60 and 6 losses of 30 points leaves +60 points over 10 trades.",
+  "detail": "His arithmetic, before costs.",
+  "use": "Judge the strategy on payoff, not only win rate.",
+  "channel": "Telugu Stock Channel",
+  "v": "CwkNWyyRpqo",
+  "t": "00:09:48",
+  "quote": "మీరు రూల్స్ ని ఫాలో అవ్వడం కంటే కూడా ఈ 1:2 రిస్క్ రివార్డ్ లో జస్ట్ 40% సక్సెస్ రేట్ ఉన్నా కూడా మీరు ప్రాఫిటబుల్ గానే ఉంటారు"
+ },
+ {
+  "id": "KB-1717",
+  "set": "S05",
+  "kind": "number",
+  "claim": "Risk 2-3% of capital per trade (his 1 lakh example: 2,000-3,000), not 10 to 20 times that.",
+  "detail": "He says traders in practice multiply their loss limit.",
+  "use": "Sizing sanity check.",
+  "channel": "Dr. Harish shahi market expert",
+  "v": "d7eSIyO58C8",
+  "t": "00:09:13",
+  "quote": "ek tred men los jo hai 2 se 3% honaa chaahie aapakee total kaipital kaa"
+ },
+ {
+  "id": "KB-1738",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Fix a daily risk and a daily target; he says one bad scalping day can wipe out ten green ones.",
+  "detail": "He suggests a daily loss limit of about five percent of the account style and withdrawing profit.",
+  "use": "A daily loss limit is a capital-protection rule, not an entry rule.",
+  "channel": "Stock Learners",
+  "v": "EogS4USN65g",
+  "t": "00:03:49",
+  "quote": "aapakaa de risk phiks honaa chaahie"
+ },
+ {
+  "id": "KB-1774",
+  "set": "S05",
+  "kind": "rule",
+  "claim": "Take at most three trades in a day on one setup (four at the most), and after two winners cut the size for the third and fourth.",
+  "detail": "Because overconfidence raises the chance of stops.",
+  "use": "Daily trade cap of 3 for RSI setups.",
+  "channel": "Anant Ladha",
+  "v": "iHU6NB1QP-8",
+  "t": "00:06:01",
+  "quote": "ek din men ek setaap ke oopar teen tred se oopar naheen lenee hai"
  }
 ];
 
