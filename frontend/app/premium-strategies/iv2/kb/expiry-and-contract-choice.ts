@@ -506,6 +506,114 @@ const points: IvPoint[] = [
   "v": "YMXtjMSIClc",
   "t": "00:03:53",
   "quote": "நம்ம வந்து மன்த்லி ஆப்ஷன்ஸ் தான் எடுக்கறோமே தவிர"
+ },
+ {
+  "id": "KB-1967",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "In his test the strategy lost on one weekday (Tuesday in the transcript, Friday in his words), so he excludes it.",
+  "detail": "Day-of-week result, taken from a back-test.",
+  "use": "Test a per-weekday filter.",
+  "channel": "Strategic Stocks",
+  "v": "HOhYoHy9hcI",
+  "t": "00:08:14",
+  "quote": "phraaide to bilkul bhee jo hai straitejee men ghusanaa naheen"
+ },
+ {
+  "id": "KB-2001",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "His back-test of this morning option scalp earned on expiry day and 1, 3, 4 days before; 2 days before expiry lost, so he skipped it.",
+  "detail": "His claim from AlgoTest runs; the result is not shown in detail.",
+  "use": "Add a days-to-expiry filter to morning momentum buys and test it per day.",
+  "channel": "CashParency Tv",
+  "v": "L5vP15JHBuc",
+  "t": "00:04:40",
+  "quote": "eksapaayaree ke eksapaayaree se 2 din pahale ham tred naheen karenge"
+ },
+ {
+  "id": "KB-2013",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "On an expiry day with price pinned between the OI walls, option buyers lose completely even if price reaches their target, because time decay eats the premium.",
+  "detail": "He says only sellers (a short strangle) can reasonably profit in such conditions and a long strangle should never be taken.",
+  "use": "Skip expiry-afternoon buys when the pin condition holds.",
+  "channel": "Dhan Malayalam",
+  "v": "lraoUgsLn4w",
+  "t": "00:16:55",
+  "quote": "ആർക്കാണ് നഷ്ടം ഓപ്ഷൻ ബയേഴ്സിന് പൂർണമായിട്ടും നഷ്ടമായിരിക്കും"
+ },
+ {
+  "id": "KB-2025",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "A Friday-entry ATM straddle buy held over the weekend was tested after the expiry day moved from Thursday to Tuesday and still worked, because it depends on the weekend event risk, not on the expiry day.",
+  "detail": "His back-test from 2024 (about 8 months of the new expiry), with and without costs; drawdown was high.",
+  "use": "Event-based overnight logic is not day-of-expiry dependent; not usable intraday.",
+  "channel": "AlgoTest",
+  "v": "o3b_w2L2Kcw",
+  "t": "00:06:13",
+  "quote": "stretajee kaa jo lojik thaa"
+ },
+ {
+  "id": "KB-2067",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "Expiry day is the best day for a buyer: sellers fear a rise most on expiry day, when the premium left is only time value.",
+  "detail": "Example: a Rs 30 premium sold on expiry day turns to 50 on a small move, so sellers exit in panic and the premium jumps; he trades Nifty on Tuesday and Sensex on Thursday.",
+  "use": "Test expiry-day-only variants of buying strategies.",
+  "channel": "DeepakWadhwa.Official",
+  "v": "TZexmTH9JfE",
+  "t": "00:08:29",
+  "quote": "opshan selar ko sabase jyaadaa dar kab lagataa hai eksapaayaree de pe"
+ },
+ {
+  "id": "KB-2070",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "For buying in a last-15-minute rush he prefers expiry day because premiums are small and a move can multiply them.",
+  "detail": "He adds that the biggest multiples (10x to 50x the stop) come only now and then, a good burst once in three to five days.",
+  "use": "Supports the cheap, near-expiry option as the vehicle for late-day momentum strategies.",
+  "channel": "Trading Chanakya",
+  "v": "TzIHOkJW2mM",
+  "t": "00:08:34",
+  "quote": "eksapaayaree de ke lie jyaadaa betar hai"
+ },
+ {
+  "id": "KB-2103",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "Trade intraday only on expiry day and the day before; the other days of the week mostly give losses, so keep brokerage and capital for those two days.",
+  "detail": "With the Tuesday weekly expiry he says to focus on Monday and Tuesday.",
+  "use": "Day-of-week filter: expiry day and the day before.",
+  "channel": "OPTIONS GURU TAMIL",
+  "v": "ybhLVa71A1A",
+  "t": "00:04:32",
+  "quote": "இன்ட்ராடே டிரேட் பண்ணனும்னா எக்ஸ்பைரி அன்னைக்கு இல்ல எக்ஸ்பெரிக்கு முந்தன நாள்ல இருந்து"
+ },
+ {
+  "id": "KB-2105",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "On expiry day he says the weekly sellers who took positions the Friday before, and the daily sellers of the previous close, must square off, which he uses to explain strong moves.",
+  "detail": "His own theory from a Tamil trader; no measured result.",
+  "use": "Idea only: examine the previous-close ATM strike's call and put on expiry day.",
+  "channel": "TamilStock",
+  "v": "yPB8eNh3sng",
+  "t": "00:08:37",
+  "quote": "போன வாரம் வெள்ளிக்கிழமையில பொசிஷன் எடுத்த வீக்லி செல்லர்ஸும் இன்னைக்கு அவங்களுடைய பொசிஷன கக்ளோஸ் பண்ணனும்"
+ },
+ {
+  "id": "KB-2109",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "When the weekly expiry is one day away, buy the next expiry instead, because theta works against a one-day option.",
+  "detail": "He moved a 14 Aug expiry trade to 21 Aug.",
+  "use": "Roll to the next weekly expiry on the day before expiry for hold-all-day buys.",
+  "channel": "PaisaToBanega Gujarati",
+  "v": "ZllP2npMtQ8",
+  "t": "00:08:51",
+  "quote": "એક્સપાયરી જમ્પ કરી દેવાય"
  }
 ];
 

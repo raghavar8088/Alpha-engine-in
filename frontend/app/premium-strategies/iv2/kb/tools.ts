@@ -554,6 +554,90 @@ const points: IvPoint[] = [
   "v": "jn3WAWcQbvg",
   "t": "00:03:37",
   "quote": "har manth aapako dipharent rijalts milegaa"
+ },
+ {
+  "id": "KB-1987",
+  "set": "S06",
+  "kind": "fact",
+  "claim": "In the Indian context TradingView has no historical options data, so option strategies cannot be backtested there.",
+  "detail": "It also tests one symbol at a time and has no in-sample/out-of-sample split.",
+  "use": "Option strategies must be tested on the desk's own recorded chain, not on TradingView.",
+  "channel": "In The Money by Zerodha",
+  "v": "K31xH-6g9Vc",
+  "t": "00:19:34",
+  "quote": "in an Indian context, we don't have historical options data"
+ },
+ {
+  "id": "KB-1997",
+  "set": "S06",
+  "kind": "fact",
+  "claim": "A no-code tool can fix the strike at 09:16 for the whole day, or roll to the current ATM at every signal; he prefers trading the current ATM at the moment of the signal.",
+  "detail": "Rolling vs fixed strike choice in the algo builder; he trades the call-option chart's signals on the option chart itself.",
+  "use": "Choose the strike at the signal minute, not at the open, when the day moves 200 points.",
+  "channel": "AlgoTest",
+  "v": "kpIole_S3kQ",
+  "t": "00:20:05",
+  "quote": "main yahaan par apanee ek kol van lot pojeeshan sel opshan taaip kol"
+ },
+ {
+  "id": "KB-2010",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "A Renko chart drops time and filters market noise: a new brick forms only when price moves a full brick, so sideways minutes make no signal.",
+  "detail": "He sets the brick by ATR (14); his example brick on Bank Nifty is 42 points, 3 bricks = about 120 points of move.",
+  "use": "Renko-style books need a fixed brick (ATR) built from prints.",
+  "channel": "Intraday trader",
+  "v": "lKNFzkriHig",
+  "t": "00:02:49",
+  "quote": "rinkoo chaart ek aisaa chaart hai jo briks ke isamen kam karataa hai"
+ },
+ {
+  "id": "KB-2022",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "In Streak, indicator conditions typed without the index symbol apply to the option's chart, not to the Nifty chart; the creator says the platform has glitches and he prefers TradingView signals.",
+  "detail": "Conditions on the put option's chart use 'crosses above' because buying the put needs the put's premium to rise.",
+  "use": "When coding a Streak-style rule, say which chart the indicator is on; a put rule on the put's premium inverts the Nifty direction.",
+  "channel": "CashParency Tv",
+  "v": "MZCoYwz5kpU",
+  "t": "00:05:16",
+  "quote": "to put ke chaart men jab bhee yah kandeeshans maich hogaa to opshans baay hogaa"
+ },
+ {
+  "id": "KB-2087",
+  "set": "S06",
+  "kind": "fact",
+  "claim": "Charting software shows candle times at the candle's start: the 15-minute candle that closed at 9:30 is labelled 9:15, and a 5-minute candle labelled 10:15 closed at 10:20.",
+  "detail": "Helpful when matching the 15- and 5-minute charts.",
+  "use": "Align 5- and 15-minute bars by start times.",
+  "channel": "RAJESH MATIA",
+  "v": "Xa-ibDIpho0",
+  "t": "00:05:39",
+  "quote": "apane voch ke saath maich kar lenaa hai"
+ },
+ {
+  "id": "KB-2088",
+  "set": "S06",
+  "kind": "fact",
+  "claim": "A stop-loss order has a trigger price that waits at the broker; at the trigger an SL-M order goes to the exchange as a market order and fills near the trigger, while an SL order goes in as a limit order and may not fill if the price gaps through its limit.",
+  "detail": "Zerodha Kite; the stop and the target do not cancel each other, so the other must be cancelled by hand (or use a GTT OCO order).",
+  "use": "Model a stop as a market-type exit with slippage, not a guaranteed price.",
+  "channel": "Apna Trader",
+  "v": "xDf2uz_2YJw",
+  "t": "00:03:34",
+  "quote": "jab tak trigar naheen hotaa hai vah brokar ke paas rahate hain"
+ },
+ {
+  "id": "KB-2099",
+  "set": "S06",
+  "kind": "fact",
+  "claim": "When a back-test has a candle that hits both stop and target, he assumes the stop was hit first, the conservative choice.",
+  "detail": "A rule an AI back-test agent asked him to settle; applies when only candle data is available.",
+  "use": "Use the same stop-first rule when both levels sit inside one candle.",
+  "channel": "AI and Algos by Dhan",
+  "v": "y3oRQ62jC2A",
+  "t": "00:06:40",
+  "quote": "agar ek hee kaindal ne stop los aur taaraget hit kiyaa thaa to maanegaa ki pahale stop los hit kiyaa gayaa hai"
  }
 ];
 

@@ -21703,7 +21703,7 @@ const batch: IvBatch = {
  ],
  "notCoded": [
   {
-   "id": "GRW-5",
+   "id": "GRW-9",
    "name": "Trading with Groww: Credit spread / debit spread versions of the same signals",
    "channel": "Trading with Groww",
    "videos": [
@@ -21717,7 +21717,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "BUL-3",
+   "id": "BUL-5",
    "name": "Bullish Bull Master: Pre-breakout retest",
    "channel": "Bullish Bull Master",
    "videos": [
@@ -21731,7 +21731,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "BUL-4",
+   "id": "BUL-6",
    "name": "Bullish Bull Master: Trend retest",
    "channel": "Bullish Bull Master",
    "videos": [
@@ -21745,7 +21745,7 @@ const batch: IvBatch = {
    "duplicateOf": "BUL-01"
   },
   {
-   "id": "ZEB-2",
+   "id": "ZEB-5",
    "name": "Zebu: Gap-up open: daily pivot levels plus a VWAP / volume-average cross on 3-minute candles",
    "channel": "Zebu",
    "videos": [
@@ -21759,7 +21759,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "AAC-1",
+   "id": "AAC-2",
    "name": "Analysis Academy: 9:15 candle high break used as an example entry",
    "channel": "Analysis Academy",
    "videos": [
@@ -21773,7 +21773,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "THU-3",
+   "id": "THU-6",
    "name": "Trade Hunter: 9/21 EMA cross, pullback candle touching the EMA, entry on the pullback candle's break; stop at the swing point, 1:2",
    "channel": "Trade Hunter",
    "videos": [
@@ -21787,7 +21787,7 @@ const batch: IvBatch = {
    "duplicateOf": "THU-01"
   },
   {
-   "id": "THU-4",
+   "id": "THU-7",
    "name": "Trade Hunter: Re-entry on the next touch of the moving average (indicator 'P3' triangles)",
    "channel": "Trade Hunter",
    "videos": [
@@ -21801,7 +21801,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "TCI-5",
+   "id": "TCI-8",
    "name": "TRADING CAFE INDIA: Daily-chart swing reversals (stop 2-3 candles, 1:3)",
    "channel": "TRADING CAFE INDIA",
    "videos": [
@@ -21815,7 +21815,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "TDD-3",
+   "id": "TDD-5",
    "name": "Trade With Dr Devendra: Fibonacci on the 5-minute red bar plus Renko breakout",
    "channel": "Trade With Dr Devendra",
    "videos": [
@@ -21829,7 +21829,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "CHA-1",
+   "id": "CHA-2",
    "name": "chartengineer: Yellow/black candle then opposite-colour candle with the indicator pane agreeing, 3 minutes, 1:3",
    "channel": "chartengineer",
    "videos": [
@@ -21843,7 +21843,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "DBT-1",
+   "id": "DBT-2",
    "name": "Delta Bull Trading Academy: Expiry-day straddle / strangle selling inside the 9:15-9:45 range with RSI 40-60, exit on range break",
    "channel": "Delta Bull Trading Academy",
    "videos": [
@@ -21857,7 +21857,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "SIN-3",
+   "id": "SIN-5",
    "name": "Strategy in minutes: Breakfast strategy: top stock of the strongest (weakest) sector entered at 09:21, 1% stop and target",
    "channel": "Strategy in minutes",
    "videos": [
@@ -21871,7 +21871,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "ALA-2",
+   "id": "ALA-5",
    "name": "Anant Ladha: Double trap: buying cluster on his indicator plus a W pattern (M pattern for sells) at support or resistance",
    "channel": "Anant Ladha",
    "videos": [
@@ -21885,7 +21885,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "ALA-3",
+   "id": "ALA-6",
    "name": "Anant Ladha: Swing: RSI(10) under 30 with NIFTY above its 200 EMA, trail after 7 days",
    "channel": "Anant Ladha",
    "videos": [
@@ -21899,7 +21899,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "OSA-1",
+   "id": "OSA-2",
    "name": "Option Sailor: Monthly expiry 2 PM futures + ATM put hedge + next-month call sold",
    "channel": "Option Sailor",
    "videos": [
@@ -21913,7 +21913,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "SIN-4",
+   "id": "SIN-6",
    "name": "Strategy in minutes: Daily Supertrend flat-then-swing-high-breakout swing on stocks, exit under 23 EMA",
    "channel": "Strategy in minutes",
    "videos": [
@@ -21927,7 +21927,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "DHT-5",
+   "id": "DHT-6",
    "name": "Dhan Tamil: Fibonacci retracement entry with first and second targets",
    "channel": "Dhan Tamil",
    "videos": [
@@ -21941,7 +21941,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "SIM-2",
+   "id": "SIM-4",
    "name": "The Simple Trade: 15-minute opening range, 1-minute close beyond it, stop the range's other end",
    "channel": "The Simple Trade",
    "videos": [
@@ -21955,7 +21955,7 @@ const batch: IvBatch = {
    "duplicateOf": "TTR-03"
   },
   {
-   "id": "TCH-8",
+   "id": "TCH-15",
    "name": "Trader Chitra: R3/S3 reversal: red (green) rejection candle, break of its low (high), stop its far end, target S1/R1",
    "channel": "Trader Chitra",
    "videos": [
@@ -21969,7 +21969,7 @@ const batch: IvBatch = {
    "duplicateOf": "TCH-03"
   },
   {
-   "id": "TRA-1",
+   "id": "TRA-2",
    "name": "Trade Talks by Sunil Mathai: View-based option buying with major S/R, ADR levels and scaling on strength",
    "channel": "Trade Talks by Sunil Mathai",
    "videos": [
@@ -21983,7 +21983,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "DOF-1",
+   "id": "DOF-3",
    "name": "DeepakWadhwa.Official: EMA 10/20 cross, reverse on every cross, daily chart",
    "channel": "DeepakWadhwa.Official",
    "videos": [
@@ -21997,7 +21997,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "SRA-1",
+   "id": "SRA-2",
    "name": "Saketh Ramakrishna: Short strangle of 15-rupee options at 10:39 / 11:39 with 7-point stops and 1:1 trailing",
    "channel": "Saketh Ramakrishna",
    "videos": [
@@ -22011,7 +22011,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "BKM-1",
+   "id": "BKM-4",
    "name": "Bazaar Ke Mahir: 21 EMA 5 minutes: a close beyond the EMA, a counter-colour candle within 3 candles that does not close back across, entry on the break of its low (high), stop its far end, 1.5R, half at the first target, trail on EMA close",
    "channel": "Bazaar Ke Mahir",
    "videos": [
@@ -22025,7 +22025,7 @@ const batch: IvBatch = {
    "duplicateOf": "TMM-01"
   },
   {
-   "id": "TCI-6",
+   "id": "TCI-9",
    "name": "TRADING CAFE INDIA: 1-minute put scalp on a trendline / zone break at his institutional zones",
    "channel": "TRADING CAFE INDIA",
    "videos": [
@@ -22039,7 +22039,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "MMT-1",
+   "id": "MMT-2",
    "name": "Mangesh magical trading: Buy the ATM option at the SP premium level after the index passes the first 5-minute candle's high + 0.261% (low - 0.261%) and holds for 30 minutes",
    "channel": "Mangesh magical trading",
    "videos": [
@@ -22053,7 +22053,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "NMN-2",
+   "id": "NMN-5",
    "name": "Nitin Murarka Nifty ke Nishanebaaz: Bounce at the NIFTY futures' VWAP",
    "channel": "Nitin Murarka Nifty ke Nishanebaaz",
    "videos": [
@@ -22067,7 +22067,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "SRI-7",
+   "id": "SRI-9",
    "name": "Smart Risk: Change in the state of delivery (CISD)",
    "channel": "Smart Risk",
    "videos": [
@@ -22081,7 +22081,7 @@ const batch: IvBatch = {
    "duplicateOf": "SRI-03"
   },
   {
-   "id": "SRI-8",
+   "id": "SRI-10",
    "name": "Smart Risk: Power of three (accumulation, manipulation, distribution)",
    "channel": "Smart Risk",
    "videos": [
@@ -22095,7 +22095,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "LMN-4",
+   "id": "LMN-5",
    "name": "Lemonn: Short OTM-3 strangle at 9:16 with 40% stop, 70% target and re-entries",
    "channel": "Lemonn",
    "videos": [
@@ -22109,7 +22109,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "ZEB-3",
+   "id": "ZEB-6",
    "name": "Zebu: Direction from the price of a deep ITM put against the delta-scaled ATM call, with a hedged call/put position",
    "channel": "Zebu",
    "videos": [
@@ -22123,7 +22123,7 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "PLE-3",
+   "id": "PLE-7",
    "name": "Price Lesson हिंदी: Fake breakout identified by volume bars (breakout up with rising volume, retest on bigger red volume, break of the swing low)",
    "channel": "Price Lesson हिंदी",
    "videos": [
@@ -22134,6 +22134,118 @@ const batch: IvBatch = {
    ],
    "status": "blocked",
    "reason": "The chart method [02:32]-[05:24] is built on the volume bars of the breakout, retest and break candles, and NIFTY has no index volume; the plan's option-chart substitute applies only to VWAP, so it is not coded.",
+   "duplicateOf": null
+  },
+  {
+   "id": "DT2-1",
+   "name": "DAY TRADER తెలుగు 2.0: CPR / pivot-point trading (width, trend, CPR with price action)",
+   "channel": "DAY TRADER తెలుగు 2.0",
+   "videos": [
+    {
+     "v": "0am8TRvU3mw",
+     "title": "CPR (Price Action Indicator) & PIVOT POINTS"
+    }
+   ],
+   "status": "incomplete",
+   "reason": "The chapters name the topics [02:18]-[27:58], but the caption text is garbled (Telugu run through a Hindi recogniser: 'sentral bord topar topar ... gautam buddh kee betee') and no entry, stop or target can be read; inventing them from the title would invent the trigger.",
+   "duplicateOf": null
+  },
+  {
+   "id": "TCH-13",
+   "name": "Trading Chanakya: Reliance wheel (sell puts, take delivery, sell calls)",
+   "channel": "Trading Chanakya",
+   "videos": [
+    {
+     "v": "4EDvmdi9KFs",
+     "title": "\"Reliance Wheel Strategy Backtested | Shocking 6-Month Results!\""
+    }
+   ],
+   "status": "not_buying",
+   "reason": "Sells puts and calls on one stock and holds shares [04:10]-[05:35]; not NIFTY option buying.",
+   "duplicateOf": null
+  },
+  {
+   "id": "GRW-8",
+   "name": "Trading with Groww: Expiry-day Rs 10 strangle sale at 09:20 with per-leg stop",
+   "channel": "Trading with Groww",
+   "videos": [
+    {
+     "v": "8LjEHW1ykHc",
+     "title": "How to Build a 70% Win Rate Strategy for Expiry Days? | ft. Sourabh Sisodiya"
+    }
+   ],
+   "status": "not_buying",
+   "reason": "Sells a call and a put near Rs 10 each at 09:20 and holds with a stop [05:05]-[08:38]; his filter (the opening ATM option's first-candle low not broken) only decides which side to keep selling [15:44]-[18:38]; he never buys an option.",
+   "duplicateOf": null
+  },
+  {
+   "id": "DDN-14",
+   "name": "Upsurge Club: Weekly option selling at the India VIX peak with CPR range and hourly Supertrend stop",
+   "channel": "Upsurge Club",
+   "videos": [
+    {
+     "v": "aW28AmX60gc",
+     "title": "Powerful Options Trading Strategy using SuperTrend | ft. Milind Upasani"
+    }
+   ],
+   "status": "not_buying",
+   "reason": "Sells puts and calls far from the index for time decay [03:46]-[17:57]; hourly Supertrend only limits the short position [20:44].",
+   "duplicateOf": null
+  },
+  {
+   "id": "DDN-15",
+   "name": "Upsurge Club: Option buying when India VIX turns up through its 20-period average",
+   "channel": "Upsurge Club",
+   "videos": [
+    {
+     "v": "aW28AmX60gc",
+     "title": "Powerful Options Trading Strategy using SuperTrend | ft. Milind Upasani"
+    }
+   ],
+   "status": "blocked",
+   "reason": "The buy side is only 'look for an opportunity when IV has started trending upwards' on a 5-minute India VIX chart [05:01]-[08:09]; the trigger is India VIX, which the desk does not have, and the price-action part is unspecified; a VIX filter may be dropped but here it is the whole trigger.",
+   "duplicateOf": null
+  },
+  {
+   "id": "RCO-1",
+   "name": "Riley Coleman: Trailing stop styles (ATR, EMA 21, swing structure)",
+   "channel": "Riley Coleman",
+   "videos": [
+    {
+     "v": "DR6-62VUA7k",
+     "title": "3 PROVEN Trailing Stop loss Strategies that MAXIMIZE Profits"
+    }
+   ],
+   "status": "concept",
+   "reason": "Only exits after an entry the speaker does not define (he enters reversals at resistance by eye) [00:00]-[10:36]; no entry event.",
+   "duplicateOf": null
+  },
+  {
+   "id": "CPS-1",
+   "name": "Chart Padhna Sikho: Open interest and OI change as support / resistance bias",
+   "channel": "Chart Padhna Sikho",
+   "videos": [
+    {
+     "v": "fnV3TnPwcMs",
+     "title": "Option Chain Secrets: Open Interest & OI Change Strategy | Option Chain Analysis (Hindi)"
+    }
+   ],
+   "status": "concept",
+   "reason": "No entry event: he states the trade is taken on price action ('tred hameshaa kaindalastik ke besis se') and shows none [24:35]; OI only marks the side and level.",
+   "duplicateOf": null
+  },
+  {
+   "id": "NTP-6",
+   "name": "Nifty Trading by Prabhat Sir G: BTST gap prediction from candle close versus Renko close at 15:25-15:30",
+   "channel": "Nifty Trading by Prabhat Sir G",
+   "videos": [
+    {
+     "v": "UOjF9ECAZyk",
+     "title": "gap up and gap down strategy | btst trading strategy | btst options trading strategy | gap theory"
+    }
+   ],
+   "status": "not_buying",
+   "reason": "The order is placed at 15:25-15:30 and held overnight to catch the next morning's gap [07:43]-[08:29]; the desk is flat by 15:14, so this is positional (BTST). The Renko box is also a 'one-week average' he never defines.",
    "duplicateOf": null
   }
  ],
@@ -22146,7 +22258,7 @@ const batch: IvBatch = {
    "uploaded": "2023-04-02",
    "minutes": 18,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "TCH-07: coded, paper trading; TCH-8: already read / on the desk · 3 points in the option-buying knowledge base",
+   "what": "TCH-07: coded, paper trading; TCH-15: already read / on the desk · 3 points in the option-buying knowledge base",
    "coded": [
     "TCH-07"
    ],
@@ -22188,7 +22300,7 @@ const batch: IvBatch = {
    "uploaded": "2026-04-01",
    "minutes": 13,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "DHT-5: rules incomplete (kept inactive) · 1 points in the option-buying knowledge base",
+   "what": "DHT-6: rules incomplete (kept inactive) · 1 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 1
   },
@@ -22238,9 +22350,9 @@ const batch: IvBatch = {
    "uploaded": "2025-07-04",
    "minutes": 48,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 5.1; videos under 8 rarely hold a method)",
+   "what": "DDN-14: not option buying (selling, futures or positional); DDN-15: needs data the desk lacks · 2 points in the option-buying knowledge base",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 2
   },
   {
    "id": "GTmmzjCsFwQ",
@@ -22292,7 +22404,7 @@ const batch: IvBatch = {
    "uploaded": "2026-07-27",
    "minutes": 12,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TDD-02: coded, paper trading; TDD-3: rules incomplete (kept inactive) · 2 points in the option-buying knowledge base",
+   "what": "TDD-02: coded, paper trading; TDD-5: rules incomplete (kept inactive) · 2 points in the option-buying knowledge base",
    "coded": [
     "TDD-02"
    ],
@@ -22334,9 +22446,9 @@ const batch: IvBatch = {
    "uploaded": "2026-02-06",
    "minutes": 24,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 6.9; videos under 8 rarely hold a method)",
+   "what": "NTP-6: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 1
   },
   {
    "id": "mu6ipQUmw9M",
@@ -22389,7 +22501,7 @@ const batch: IvBatch = {
    "uploaded": "2025-05-24",
    "minutes": 28,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "BKM-1: already read / on the desk · 4 points in the option-buying knowledge base",
+   "what": "BKM-4: already read / on the desk · 4 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 4
   },
@@ -22415,7 +22527,7 @@ const batch: IvBatch = {
    "uploaded": "2025-10-18",
    "minutes": 13,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "SRI-01: coded, paper trading; SRI-02: coded, paper trading; SRI-03: coded, paper trading; SRI-04: coded, paper trading; SRI-05: coded, paper trading; SRI-06: coded, paper trading; SRI-7: already read / on the desk; SRI-8: rules incomplete (kept inactive) · 4 points in the option-buying knowledge base",
+   "what": "SRI-01: coded, paper trading; SRI-02: coded, paper trading; SRI-03: coded, paper trading; SRI-04: coded, paper trading; SRI-05: coded, paper trading; SRI-06: coded, paper trading; SRI-9: already read / on the desk; SRI-10: rules incomplete (kept inactive) · 4 points in the option-buying knowledge base",
    "coded": [
     "SRI-01",
     "SRI-02",
@@ -22500,7 +22612,7 @@ const batch: IvBatch = {
    "uploaded": "2025-05-30",
    "minutes": 11,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "OSA-1: not option buying (selling, futures or positional) · 2 points in the option-buying knowledge base",
+   "what": "OSA-2: not option buying (selling, futures or positional) · 2 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 2
   },
@@ -22512,7 +22624,7 @@ const batch: IvBatch = {
    "uploaded": "2022-03-12",
    "minutes": 40,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.7; videos under 8 rarely hold a method)",
+   "what": "DT2-1: rules incomplete (kept inactive)",
    "coded": [],
    "knowledge": 0
   },
@@ -22524,9 +22636,9 @@ const batch: IvBatch = {
    "uploaded": "2025-11-26",
    "minutes": 21,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 4.8; videos under 8 rarely hold a method)",
+   "what": "read in full: no tradable method (tutorial); its option-buying points are in the knowledge base - Tutorial on backtesting a Supertrend strategy in TradingView with Claude-written Pine Script and trade-log analysis; the Supertrend is only the demo. · 1 points in the option-buying knowledge base",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 1
   },
   {
    "id": "DR6-62VUA7k",
@@ -22536,9 +22648,9 @@ const batch: IvBatch = {
    "uploaded": "2022-11-06",
    "minutes": 12,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 3.8; videos under 8 rarely hold a method)",
+   "what": "RCO-1: no testable rule · 3 points in the option-buying knowledge base",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 3
   },
   {
    "id": "ZZmdF9hDEAw",
@@ -22548,7 +22660,7 @@ const batch: IvBatch = {
    "uploaded": "2024-09-14",
    "minutes": 11,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "PLE-02: coded, paper trading; PLE-3: needs data the desk lacks · 4 points in the option-buying knowledge base",
+   "what": "PLE-02: coded, paper trading; PLE-7: needs data the desk lacks · 4 points in the option-buying knowledge base",
    "coded": [
     "PLE-02"
    ],
@@ -22576,7 +22688,7 @@ const batch: IvBatch = {
    "uploaded": "2023-11-03",
    "minutes": 25,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "SRA-1: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
+   "what": "SRA-2: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -22614,9 +22726,12 @@ const batch: IvBatch = {
    "uploaded": "2024-04-25",
    "minutes": 4,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.7; videos under 8 rarely hold a method)",
-   "coded": [],
-   "knowledge": 0
+   "what": "PLE-05: coded, paper trading; PLE-06: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "PLE-05",
+    "PLE-06"
+   ],
+   "knowledge": 2
   },
   {
    "id": "d-wgk7Z01E0",
@@ -22652,7 +22767,7 @@ const batch: IvBatch = {
    "uploaded": "2023-12-22",
    "minutes": 14,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "ALA-01: coded, paper trading; ALA-3: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
+   "what": "ALA-01: coded, paper trading; ALA-6: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
    "coded": [
     "ALA-01"
    ],
@@ -22680,7 +22795,7 @@ const batch: IvBatch = {
    "uploaded": "2026-11-19",
    "minutes": 10,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "GRW-02: coded, paper trading; GRW-03: coded, paper trading; GRW-04: coded, paper trading; GRW-5: not option buying (selling, futures or positional) · 4 points in the option-buying knowledge base",
+   "what": "GRW-02: coded, paper trading; GRW-03: coded, paper trading; GRW-04: coded, paper trading; GRW-9: not option buying (selling, futures or positional) · 4 points in the option-buying knowledge base",
    "coded": [
     "GRW-02",
     "GRW-03",
@@ -22710,7 +22825,7 @@ const batch: IvBatch = {
    "uploaded": "2026-05-15",
    "minutes": 12,
    "captions": "YouTube auto-captions (ta-orig)",
-   "what": "ZEB-3: rules incomplete (kept inactive) · 2 points in the option-buying knowledge base",
+   "what": "ZEB-6: rules incomplete (kept inactive) · 2 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 2
   },
@@ -22736,9 +22851,11 @@ const batch: IvBatch = {
    "uploaded": "2025-07-22",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 5.0; videos under 8 rarely hold a method)",
-   "coded": [],
-   "knowledge": 0
+   "what": "NMN-03: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "NMN-03"
+   ],
+   "knowledge": 2
   },
   {
    "id": "udtKYmO4mk4",
@@ -22774,7 +22891,7 @@ const batch: IvBatch = {
    "uploaded": "2025-07-20",
    "minutes": 34,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TCI-04: coded, paper trading; TCI-5: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
+   "what": "TCI-04: coded, paper trading; TCI-8: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
    "coded": [
     "TCI-04"
    ],
@@ -22788,7 +22905,7 @@ const batch: IvBatch = {
    "uploaded": "2025-12-03",
    "minutes": 29,
    "captions": "YouTube auto-captions (ml-orig)",
-   "what": "TRA-1: rules incomplete (kept inactive) · 6 points in the option-buying knowledge base",
+   "what": "TRA-2: rules incomplete (kept inactive) · 6 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 6
   },
@@ -22800,7 +22917,7 @@ const batch: IvBatch = {
    "uploaded": "2026-10-10",
    "minutes": 16,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "DOF-1: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
+   "what": "DOF-3: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 1
   },
@@ -22812,7 +22929,7 @@ const batch: IvBatch = {
    "uploaded": "2025-10-17",
    "minutes": 19,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "ALA-2: rules incomplete (kept inactive) · 2 points in the option-buying knowledge base",
+   "what": "ALA-5: rules incomplete (kept inactive) · 2 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 2
   },
@@ -22848,9 +22965,9 @@ const batch: IvBatch = {
    "uploaded": "2026-02-23",
    "minutes": 26,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 1.5; videos under 8 rarely hold a method)",
+   "what": "CPS-1: no testable rule · 3 points in the option-buying knowledge base",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 3
   },
   {
    "id": "u8nMH9YVEL8",
@@ -22944,7 +23061,7 @@ const batch: IvBatch = {
    "uploaded": "2026-02-21",
    "minutes": 21,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "SIN-4: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
+   "what": "SIN-6: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 1
   },
@@ -22970,7 +23087,7 @@ const batch: IvBatch = {
    "uploaded": "2026-11-16",
    "minutes": 28,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "THU-3: already read / on the desk; THU-4: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
+   "what": "THU-6: already read / on the desk; THU-7: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -23049,7 +23166,7 @@ const batch: IvBatch = {
    "uploaded": "2022-12-30",
    "minutes": 24,
    "captions": "YouTube auto-captions (te-orig)",
-   "what": "AAC-1: no testable rule · 3 points in the option-buying knowledge base",
+   "what": "AAC-2: no testable rule · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -23073,7 +23190,7 @@ const batch: IvBatch = {
    "uploaded": "2026-10-09",
    "minutes": 38,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "NMN-01: coded, paper trading; NMN-2: needs data the desk lacks · 8 points in the option-buying knowledge base",
+   "what": "NMN-01: coded, paper trading; NMN-5: needs data the desk lacks · 8 points in the option-buying knowledge base",
    "coded": [
     "NMN-01"
    ],
@@ -23101,7 +23218,7 @@ const batch: IvBatch = {
    "uploaded": "2025-07-29",
    "minutes": 15,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TCI-6: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
+   "what": "TCI-9: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -23207,7 +23324,7 @@ const batch: IvBatch = {
    "uploaded": "2026-09-08",
    "minutes": 18,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "SIN-3: needs data the desk lacks · 3 points in the option-buying knowledge base",
+   "what": "SIN-5: needs data the desk lacks · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -23233,7 +23350,7 @@ const batch: IvBatch = {
    "uploaded": "2026-10-16",
    "minutes": 11,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "ZEB-2: rules incomplete (kept inactive) · 1 points in the option-buying knowledge base",
+   "what": "ZEB-5: rules incomplete (kept inactive) · 1 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 1
   },
@@ -23259,7 +23376,7 @@ const batch: IvBatch = {
    "uploaded": "2024-02-14",
    "minutes": 10,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "MMT-1: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
+   "what": "MMT-2: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -23297,7 +23414,7 @@ const batch: IvBatch = {
    "uploaded": "2026-10-13",
    "minutes": 10,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 2.2; videos under 8 rarely hold a method)",
+   "what": "read in full: no tradable method (tutorial) - A promotional walk-through of AlgoTest's backtesting platform and its research-analyst algo marketplace; no strategy rules are taught.",
    "coded": [],
    "knowledge": 0
   },
@@ -23335,9 +23452,9 @@ const batch: IvBatch = {
    "uploaded": "2026-05-02",
    "minutes": 37,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.1; videos under 8 rarely hold a method)",
+   "what": "GRW-8: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 3
   },
   {
    "id": "CwkNWyyRpqo",
@@ -23387,8 +23504,10 @@ const batch: IvBatch = {
    "uploaded": "2023-03-13",
    "minutes": 19,
    "captions": "YouTube captions (hi)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 5.2; videos under 8 rarely hold a method)",
-   "coded": [],
+   "what": "BTS-02: coded, paper trading",
+   "coded": [
+    "BTS-02"
+   ],
    "knowledge": 0
   },
   {
@@ -23413,7 +23532,7 @@ const batch: IvBatch = {
    "uploaded": "2025-06-23",
    "minutes": 9,
    "captions": "YouTube auto-captions (ta-orig)",
-   "what": "SIM-2: already read / on the desk · 2 points in the option-buying knowledge base",
+   "what": "SIM-4: already read / on the desk · 2 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 2
   },
@@ -23425,7 +23544,7 @@ const batch: IvBatch = {
    "uploaded": "2024-04-21",
    "minutes": 9,
    "captions": "YouTube auto-captions (te-orig)",
-   "what": "DBT-1: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
+   "what": "DBT-2: not option buying (selling, futures or positional) · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },
@@ -23463,7 +23582,7 @@ const batch: IvBatch = {
    "uploaded": "2026-08-07",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "LMN-4: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
+   "what": "LMN-5: not option buying (selling, futures or positional) · 1 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 1
   },
@@ -23487,7 +23606,7 @@ const batch: IvBatch = {
    "uploaded": "2026-10-25",
    "minutes": 8,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "BUL-01: coded, paper trading; BUL-02: coded, paper trading; BUL-3: rules incomplete (kept inactive); BUL-4: already read / on the desk · 3 points in the option-buying knowledge base",
+   "what": "BUL-01: coded, paper trading; BUL-02: coded, paper trading; BUL-5: rules incomplete (kept inactive); BUL-6: already read / on the desk · 3 points in the option-buying knowledge base",
    "coded": [
     "BUL-01",
     "BUL-02"
@@ -23516,7 +23635,7 @@ const batch: IvBatch = {
    "uploaded": "2025-04-26",
    "minutes": 24,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 6.7; videos under 8 rarely hold a method)",
+   "what": "TCH-13: not option buying (selling, futures or positional)",
    "coded": [],
    "knowledge": 0
   },
@@ -23528,7 +23647,7 @@ const batch: IvBatch = {
    "uploaded": "2022-12-02",
    "minutes": 26,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "CHA-1: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
+   "what": "CHA-2: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
    "coded": [],
    "knowledge": 3
   },

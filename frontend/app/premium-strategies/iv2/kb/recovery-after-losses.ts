@@ -122,6 +122,18 @@ const points: IvPoint[] = [
   "v": "R4KmCIubaYE",
   "t": "00:01:05",
   "quote": "dis treding sistam ij maay go too van jahaan par main apane loses lekar jaataa hoon"
+ },
+ {
+  "id": "KB-1925",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "Do not trade a day when you are unsure of the market; option buying money is lost faster than it is recovered.",
+  "detail": "He says a zeroed Rs 200 option takes 2-3 days to recover.",
+  "use": "Daily loss pause.",
+  "channel": "Pushkar Raj Thakur: Stock Market Educator 📈",
+  "v": "_P-imGNAUNY",
+  "t": "00:11:16",
+  "quote": "jis din aapako konphidens naheen hai"
  }
 ];
 

@@ -374,6 +374,18 @@ const points: IvPoint[] = [
   "v": "GFS5bRiJp_E",
   "t": "00:23:00",
   "quote": "aaeeteeem ke andar 0.125% aur oteeem ke andar koee bhee esateetee aapako naheen lagatee hai"
+ },
+ {
+  "id": "KB-1933",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "A backtest should include brokerage, taxes and slippage before its profit is believed.",
+  "detail": "He turns on taxes and charges, a per-lot brokerage and slippage in the tool and says live trading has these costs; for sold options he suggests 0.5 to 1 percent slippage.",
+  "use": "Keep the paper fills at the recorded ask and bid (already costly) and add the desk's fees to every strategy comparison.",
+  "channel": "AlgoTest",
+  "v": "aWD8LnzI8hs",
+  "t": "00:23:01",
+  "quote": "taikses bhee hain, slipej bhee aap daal sakate hain"
  }
 ];
 

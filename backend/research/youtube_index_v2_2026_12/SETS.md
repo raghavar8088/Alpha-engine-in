@@ -13,7 +13,8 @@ and method id per set) is `registry/sets_plan.json`.
 | 03 | Incomplete methods whose levels, trendlines or zones are judged by eye, part 1 | 30 methods | done 16 Dec: 29 books, paper from 21:42 IST |
 | 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | done 16 Dec: 40 books, paper from 22:08 IST |
 | 05 | The searched videos no study has read, best title score first (`iv_pick.score`): the first 108 | 108 videos | done 16 Dec: 68 books, paper from 22:26 IST |
-| 06-19 | The next ones in that order | 108 videos each | waiting |
+| 06 | The next 108 in that order, and Set 05's 12 videos that had only been screened | 120 videos | done 17 Dec: 81 books, paper from 01:31 IST |
+| 07-19 | The next ones in that order | 108 videos each | waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
 The 1,723 unread searched videos less the ones in set 01's playlists leave 1,714 for sets 05-20. Titles scored -99
@@ -340,3 +341,41 @@ enters at once. So the entry words of every book of the sets that only enters at
   were re-found. The other 270 books' backtest is unchanged, and on the box they give the same fills before and after.
 - **Rollback:** `bash deploy_fix.sh rollback 20261216T172308Z` (backup `~/backups/premium-paper-20261216T172308Z-fix` on the
   box).
+
+### Set 06: the next 108 new videos (done Thu 17 Dec 2026; paper from 01:31 IST)
+
+- **Read:** 100 of the 108 planned videos read from their captions, 8 screened out (no intraday method in the captions), plus
+  12 videos of Set 05 that had only been screened: 112 reading records from 88 channels.
+- **81 strategies** from 64 videos and 53 channels: 3 `creator` (ATN-02, CSP-08, TAD-01), 62 `completed`, 16 `moved+completed`.
+  Four come from Set 05's 12 videos (BTS-02, NMN-03, PLE-05, PLE-06).
+- **Refused: 52 methods,** each with its reason: 19 incomplete, 15 not option buying (selling, spreads, swing or overnight
+  trades), 8 only a concept, 6 need data the desk lacks, 4 the same as a book we have.
+- **232 knowledge points** added to `option_buying_kb` (2,117 now).
+- **Every book's code was read against its video, rule by rule.** 33 of the 81 were corrected before the deploy, and five
+  strategies the first reading had missed were added (TLE-04, TLE-05, GYA-02, DAT-02, DAT-03). What was wrong, by kind:
+  - the moment of entry or exit: a close where the creator acts at the touch, or the reverse (BHE-01, SKA-01, STB-02, GYO-01,
+    PGU-01's stop and others);
+  - a stop or target of ours beside the creator's own, or his own number replaced (TIN-01, TRI-03, STB-04, YTT-02 and others);
+  - his own levels, candles or chart left out: PRT-04 and PRT-05 (yesterday's close, today's high), TRS-01 (out at the previous
+    high or the next gap), DHS-02 (his own reversal candles), ECU-03 (the 2 o'clock candle), NTP-04 (the run is read on Heikin
+    Ashi candles and an opposite set-up turns the position);
+  - a step or a second way in that was dropped: AWC-02, PRT-02, SAH-04, the TLE, GYA and DAT families.
+- **Checks:** all 81 passed the look-ahead check (60 random cuts with seed 23, nine fixed minutes on every day from 09:21 on,
+  and later days removed) and the fill check. The random cuts found one fault that a backtest hides: PRT-02 stayed silent until
+  the 09:15-09:30 range was known, so live it would have missed its earliest trades. It was fixed, and then all 356 books were
+  tested at 09:21, 09:25, 09:28 and 09:30: none differs. Signals = trades in every book. All 3,565 quotes of the study were re-found. On the box,
+  the deploy proved the 275 earlier books give the same fills before and after.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 36 of 81 positive, 45 negative, 0 without a trade; median of the 81 that traded -0.5%; 3,241 trades.
+  - Best: AWC-01 +50.9%, ITR-01 +41.0%, GYA-02 +39.9%, STS-02 +26.9%, YTT-03 +23.6%.
+  - Worst: ATN-02 -28.1%, GYA-01 -20.0%, RMA-01 -19.5%, GGY-01 -17.4%, CSP-08 -15.2%.
+  - 38 sessions is a short sample, and the best of 81 books looks good partly by luck.
+  - Few trades: ADC-01 2, BHE-01 2, BTI-01 2, CTR-01 2, E2C-03 1, ECU-03 4, NTI-02 1, PGU-01 2. Their stated conditions are rare; nothing was loosened.
+- **Where a book differs from its video, or rests on our reading** (each is on its card):
+  - Our levels (previous day's high and low, opening range, fractals) where the creator judges by eye: DAT-01 to DAT-03, MPR-01,
+    BTI-01, STB-02, STB-03, PRT-01 to PRT-03 and others.
+  - The option's own VWAP stands in for the index VWAP, which needs a volume NIFTY lacks: CSO-01, NTS-01, SKA-01, AWC-01.
+  - PRT-01 does not halve its size against the previous trend, as the creator does. NTP-04 and PRT-04's optional half bookings
+    are not taken.
+  - TAD-01 buys the call and the put together at 15:00 on expiry day and is sold by 15:14.
+- **Rollback:** `bash deploy_set.sh 06 rollback 20261216T195725Z` (backup `~/backups/premium-paper-20261216T195725Z-s06` on the box).

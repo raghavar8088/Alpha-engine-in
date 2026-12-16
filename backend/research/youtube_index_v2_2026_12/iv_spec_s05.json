@@ -13927,7 +13927,7 @@
  ],
  "not_coded": [
   [
-   "GRW-5",
+   "GRW-9",
    "Trading with Groww: Credit spread / debit spread versions of the same signals",
    "Trading with Groww",
    [
@@ -13938,7 +13938,7 @@
    null
   ],
   [
-   "BUL-3",
+   "BUL-5",
    "Bullish Bull Master: Pre-breakout retest",
    "Bullish Bull Master",
    [
@@ -13949,7 +13949,7 @@
    null
   ],
   [
-   "BUL-4",
+   "BUL-6",
    "Bullish Bull Master: Trend retest",
    "Bullish Bull Master",
    [
@@ -13960,7 +13960,7 @@
    "BUL-01"
   ],
   [
-   "ZEB-2",
+   "ZEB-5",
    "Zebu: Gap-up open: daily pivot levels plus a VWAP / volume-average cross on 3-minute candles",
    "Zebu",
    [
@@ -13971,7 +13971,7 @@
    null
   ],
   [
-   "AAC-1",
+   "AAC-2",
    "Analysis Academy: 9:15 candle high break used as an example entry",
    "Analysis Academy",
    [
@@ -13982,7 +13982,7 @@
    null
   ],
   [
-   "THU-3",
+   "THU-6",
    "Trade Hunter: 9/21 EMA cross, pullback candle touching the EMA, entry on the pullback candle's break; stop at the swing point, 1:2",
    "Trade Hunter",
    [
@@ -13993,7 +13993,7 @@
    "THU-01"
   ],
   [
-   "THU-4",
+   "THU-7",
    "Trade Hunter: Re-entry on the next touch of the moving average (indicator 'P3' triangles)",
    "Trade Hunter",
    [
@@ -14004,7 +14004,7 @@
    null
   ],
   [
-   "TCI-5",
+   "TCI-8",
    "TRADING CAFE INDIA: Daily-chart swing reversals (stop 2-3 candles, 1:3)",
    "TRADING CAFE INDIA",
    [
@@ -14015,7 +14015,7 @@
    null
   ],
   [
-   "TDD-3",
+   "TDD-5",
    "Trade With Dr Devendra: Fibonacci on the 5-minute red bar plus Renko breakout",
    "Trade With Dr Devendra",
    [
@@ -14026,7 +14026,7 @@
    null
   ],
   [
-   "CHA-1",
+   "CHA-2",
    "chartengineer: Yellow/black candle then opposite-colour candle with the indicator pane agreeing, 3 minutes, 1:3",
    "chartengineer",
    [
@@ -14037,7 +14037,7 @@
    null
   ],
   [
-   "DBT-1",
+   "DBT-2",
    "Delta Bull Trading Academy: Expiry-day straddle / strangle selling inside the 9:15-9:45 range with RSI 40-60, exit on range break",
    "Delta Bull Trading Academy",
    [
@@ -14048,7 +14048,7 @@
    null
   ],
   [
-   "SIN-3",
+   "SIN-5",
    "Strategy in minutes: Breakfast strategy: top stock of the strongest (weakest) sector entered at 09:21, 1% stop and target",
    "Strategy in minutes",
    [
@@ -14059,7 +14059,7 @@
    null
   ],
   [
-   "ALA-2",
+   "ALA-5",
    "Anant Ladha: Double trap: buying cluster on his indicator plus a W pattern (M pattern for sells) at support or resistance",
    "Anant Ladha",
    [
@@ -14070,7 +14070,7 @@
    null
   ],
   [
-   "ALA-3",
+   "ALA-6",
    "Anant Ladha: Swing: RSI(10) under 30 with NIFTY above its 200 EMA, trail after 7 days",
    "Anant Ladha",
    [
@@ -14081,7 +14081,7 @@
    null
   ],
   [
-   "OSA-1",
+   "OSA-2",
    "Option Sailor: Monthly expiry 2 PM futures + ATM put hedge + next-month call sold",
    "Option Sailor",
    [
@@ -14092,7 +14092,7 @@
    null
   ],
   [
-   "SIN-4",
+   "SIN-6",
    "Strategy in minutes: Daily Supertrend flat-then-swing-high-breakout swing on stocks, exit under 23 EMA",
    "Strategy in minutes",
    [
@@ -14103,7 +14103,7 @@
    null
   ],
   [
-   "DHT-5",
+   "DHT-6",
    "Dhan Tamil: Fibonacci retracement entry with first and second targets",
    "Dhan Tamil",
    [
@@ -14114,7 +14114,7 @@
    null
   ],
   [
-   "SIM-2",
+   "SIM-4",
    "The Simple Trade: 15-minute opening range, 1-minute close beyond it, stop the range's other end",
    "The Simple Trade",
    [
@@ -14125,7 +14125,7 @@
    "TTR-03"
   ],
   [
-   "TCH-8",
+   "TCH-15",
    "Trader Chitra: R3/S3 reversal: red (green) rejection candle, break of its low (high), stop its far end, target S1/R1",
    "Trader Chitra",
    [
@@ -14136,7 +14136,7 @@
    "TCH-03"
   ],
   [
-   "TRA-1",
+   "TRA-2",
    "Trade Talks by Sunil Mathai: View-based option buying with major S/R, ADR levels and scaling on strength",
    "Trade Talks by Sunil Mathai",
    [
@@ -14147,7 +14147,7 @@
    null
   ],
   [
-   "DOF-1",
+   "DOF-3",
    "DeepakWadhwa.Official: EMA 10/20 cross, reverse on every cross, daily chart",
    "DeepakWadhwa.Official",
    [
@@ -14158,7 +14158,7 @@
    null
   ],
   [
-   "SRA-1",
+   "SRA-2",
    "Saketh Ramakrishna: Short strangle of 15-rupee options at 10:39 / 11:39 with 7-point stops and 1:1 trailing",
    "Saketh Ramakrishna",
    [
@@ -14169,7 +14169,7 @@
    null
   ],
   [
-   "BKM-1",
+   "BKM-4",
    "Bazaar Ke Mahir: 21 EMA 5 minutes: a close beyond the EMA, a counter-colour candle within 3 candles that does not close back across, entry on the break of its low (high), stop its far end, 1.5R, half at the first target, trail on EMA close",
    "Bazaar Ke Mahir",
    [
@@ -14180,7 +14180,7 @@
    "TMM-01"
   ],
   [
-   "TCI-6",
+   "TCI-9",
    "TRADING CAFE INDIA: 1-minute put scalp on a trendline / zone break at his institutional zones",
    "TRADING CAFE INDIA",
    [
@@ -14191,7 +14191,7 @@
    null
   ],
   [
-   "MMT-1",
+   "MMT-2",
    "Mangesh magical trading: Buy the ATM option at the SP premium level after the index passes the first 5-minute candle's high + 0.261% (low - 0.261%) and holds for 30 minutes",
    "Mangesh magical trading",
    [
@@ -14202,7 +14202,7 @@
    null
   ],
   [
-   "NMN-2",
+   "NMN-5",
    "Nitin Murarka Nifty ke Nishanebaaz: Bounce at the NIFTY futures' VWAP",
    "Nitin Murarka Nifty ke Nishanebaaz",
    [
@@ -14213,7 +14213,7 @@
    null
   ],
   [
-   "SRI-7",
+   "SRI-9",
    "Smart Risk: Change in the state of delivery (CISD)",
    "Smart Risk",
    [
@@ -14224,7 +14224,7 @@
    "SRI-03"
   ],
   [
-   "SRI-8",
+   "SRI-10",
    "Smart Risk: Power of three (accumulation, manipulation, distribution)",
    "Smart Risk",
    [
@@ -14235,7 +14235,7 @@
    null
   ],
   [
-   "LMN-4",
+   "LMN-5",
    "Lemonn: Short OTM-3 strangle at 9:16 with 40% stop, 70% target and re-entries",
    "Lemonn",
    [
@@ -14246,7 +14246,7 @@
    null
   ],
   [
-   "ZEB-3",
+   "ZEB-6",
    "Zebu: Direction from the price of a deep ITM put against the delta-scaled ATM call, with a hedged call/put position",
    "Zebu",
    [
@@ -14257,7 +14257,7 @@
    null
   ],
   [
-   "PLE-3",
+   "PLE-7",
    "Price Lesson हिंदी: Fake breakout identified by volume bars (breakout up with rising volume, retest on bigger red volume, break of the swing low)",
    "Price Lesson हिंदी",
    [
@@ -14270,25 +14270,13 @@
  ],
  "read_notes": {},
  "screened": {
-  "aW28AmX60gc": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 5.1; videos under 8 rarely hold a method)",
-  "UOjF9ECAZyk": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 6.9; videos under 8 rarely hold a method)",
-  "0am8TRvU3mw": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.7; videos under 8 rarely hold a method)",
-  "K31xH-6g9Vc": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 4.8; videos under 8 rarely hold a method)",
-  "DR6-62VUA7k": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 3.8; videos under 8 rarely hold a method)",
-  "I4mJ6-gPJOo": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.7; videos under 8 rarely hold a method)",
-  "ZFMwPPEM1Qw": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 5.0; videos under 8 rarely hold a method)",
   "udtKYmO4mk4": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 6.3; videos under 8 rarely hold a method)",
   "gK9tTZOt94Y": "screened from its captions, not read in full: only 66 words are spoken",
-  "fnV3TnPwcMs": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 1.5; videos under 8 rarely hold a method)",
   "nIGI2NOcIpE": "screened from its captions, not read in full: only 7 words are spoken",
   "QdyGbie_zg8": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.9; videos under 8 rarely hold a method)",
   "dA_lGJajcLg": "screened from its captions, not read in full: only 4 words are spoken",
-  "XKRSlu4K91w": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 2.2; videos under 8 rarely hold a method)",
-  "8LjEHW1ykHc": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.1; videos under 8 rarely hold a method)",
   "I2RYXgtVJZw": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 7.0; videos under 8 rarely hold a method)",
-  "YhZEW_Cvf9s": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 5.2; videos under 8 rarely hold a method)",
-  "IFdTzYExWJ8": "screened from its captions, not read in full: only 11 words are spoken",
-  "4EDvmdi9KFs": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 6.7; videos under 8 rarely hold a method)"
+  "IFdTzYExWJ8": "screened from its captions, not read in full: only 11 words are spoken"
  },
  "knowledge_only": {
   "0irYw6EzAUg": "read in full: no tradable method (tutorial); its option-buying points are in the knowledge base - A Dhan mobile app tutorial on placing a target and stop loss by dragging them on the chart after an option buy; no entry method.",

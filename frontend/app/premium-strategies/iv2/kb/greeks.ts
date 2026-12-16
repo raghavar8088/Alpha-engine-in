@@ -314,6 +314,18 @@ const points: IvPoint[] = [
   "v": "h5w_bZPUfvo",
   "t": "00:11:55",
   "quote": "koee stok ₹10 oopar jaataa hai to opshans men ₹5 jaataa hai"
+ },
+ {
+  "id": "KB-2060",
+  "set": "S06",
+  "kind": "fact",
+  "claim": "Gamma is highest at the money and falls as the strike moves away; an option that turns at-the-money gets a sudden jump in gamma and delta, which makes its premium spike.",
+  "detail": "His worked example: spot 25000, delta 0.50, gamma 0.008, a 100-point move adds about 0.08 to delta.",
+  "use": "Expiry-day ATM options are the fastest movers; a strategy can expect largest premium moves when price sits at the strike.",
+  "channel": "The Brain Titans",
+  "v": "TqEPH5IBqtY",
+  "t": "00:03:43",
+  "quote": "et d manee opshans kaa gaamaa sabase jyaadaa hotaa hai"
  }
 ];
 

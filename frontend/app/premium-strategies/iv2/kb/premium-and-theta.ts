@@ -746,6 +746,66 @@ const points: IvPoint[] = [
   "v": "xjRAvTc8RIs",
   "t": "00:05:15",
   "quote": "jitane lanbe samay tak ke opshan ko aap rakhenge itanaa taaim vailyoo"
+ },
+ {
+  "id": "KB-1916",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "On expiry days a far option can jump from Rs 4 to Rs 200 in a single candle (18 April 2024) or a Rs 50 option to 1,500 (a Sensex expiry): premium is not a safe measure of distance.",
+  "detail": "He uses it to warn sellers; for buyers it shows how fast cheap expiry options can re-price.",
+  "use": "Cheap OTM expiry-day buying has a fat right tail; the desk's ATM choice does not reach for it.",
+  "channel": "Trading with Groww",
+  "v": "8LjEHW1ykHc",
+  "t": "00:22:30",
+  "quote": "aapake stop loses janp ho sakate hain"
+ },
+ {
+  "id": "KB-1920",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "Holding an option buyer's trade in a sideways Indian market is the largest risk because the premium melts.",
+  "detail": "He compares the premium to ice cream melting; a scalper takes the target quickly.",
+  "use": "Prefer short holding periods; time-stop trades that go nowhere.",
+  "channel": "Stock Burner",
+  "v": "_8K8WCnKMJQ",
+  "t": "00:32:16",
+  "quote": "preemiyam aapakee aaisakreem kee tarah pighal jaatee hai"
+ },
+ {
+  "id": "KB-1991",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "He says a zero-to-hero entry and exit can happen in a single 5-minute candle, with the premium tripling.",
+  "detail": "On the day shown a call went from about 20 to 80 within 20 minutes.",
+  "use": "On expiry afternoons expect holding times of one to three candles; use a tight time stop.",
+  "channel": "Trading With Rai Sahab",
+  "v": "K_I2bpPl4U8",
+  "t": "00:14:17",
+  "quote": "is kaindal men aapakaa entree bhee hotaa hai aur isee kaindal men aapakaa egjit bhee ho jaaegaa"
+ },
+ {
+  "id": "KB-2026",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "Holding bought options overnight can lose the whole premium if the market gaps against you; maximum drawdown and its duration were the highest of his strategies.",
+  "detail": "BTST option buying.",
+  "use": "Reason to stay intraday (flat by 15:14).",
+  "channel": "AlgoTest",
+  "v": "o3b_w2L2Kcw",
+  "t": "00:06:55",
+  "quote": "ho sakataa hai aap kol leke gae ho aur agale din maarket gaip daaun kar de"
+ },
+ {
+  "id": "KB-2061",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "On expiry day a premium that has already spiked falls back as soon as price moves off the strike and gamma shrinks, so do not buy after the spike.",
+  "detail": "Wait until the gamma effect fades and the premium is normal before entering.",
+  "use": "Filter: no entry into a premium that has just shot up on expiry afternoon.",
+  "channel": "The Brain Titans",
+  "v": "TqEPH5IBqtY",
+  "t": "00:05:56",
+  "quote": "isalie kabhee bhee is tarah ke barhe hue preemiyam par opshan ko khareedanaa naheen chaahie"
  }
 ];
 

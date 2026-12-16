@@ -1034,6 +1034,42 @@ const points: IvPoint[] = [
   "v": "iHU6NB1QP-8",
   "t": "00:06:01",
   "quote": "ek din men ek setaap ke oopar teen tred se oopar naheen lenee hai"
+ },
+ {
+  "id": "KB-1901",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "A loss limit watched every second can be exceeded when the price gaps fast; his first trade lost Rs 2200 against a Rs 1000 limit.",
+  "detail": "He says a minute-level view cannot show this.",
+  "use": "Do not assume a stop fills at its level on expiry afternoons; test with the next bid.",
+  "channel": "TradeTonic",
+  "v": "4ov64DlJvYk",
+  "t": "00:10:40",
+  "quote": "bat kabhee-kabhee praais itanee jaldee moovament karataa hai ki aapakaa us point pe bhee aapakaa los trigar naheen hogaa"
+ },
+ {
+  "id": "KB-2009",
+  "set": "S06",
+  "kind": "number",
+  "claim": "Size trades for 1:3 risk to reward: with 50% accuracy 15 losing days of 100 and 15 winning days of 300 leave a profit.",
+  "detail": "His arithmetic.",
+  "use": "Target 3R.",
+  "channel": "Dr. Harish shahi market expert",
+  "v": "lFKPFlYZISg",
+  "t": "00:09:51",
+  "quote": "lot saaij hameshaa yaad rakhanaa aapako 1:3 ke reshyo men lenaa"
+ },
+ {
+  "id": "KB-2074",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "Take at most two trades a day in the same condition; a third stop-out means the move is going the other way.",
+  "detail": "Applies to the reversal setup.",
+  "use": "Cap trades at 2.",
+  "channel": "The Chart Soldier",
+  "v": "Uhzm74zHQmI",
+  "t": "00:12:31",
+  "quote": "do se jyaadaa kisee bhee kandeeshan men tred plaan naheen karanaa hai"
  }
 ];
 

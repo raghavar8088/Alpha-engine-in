@@ -386,6 +386,18 @@ const points: IvPoint[] = [
   "v": "CqtUmfWumiE",
   "t": "00:00:58",
   "quote": "இன்ட்ராடே ஆப்ஷன் என்ின் வாழ்க்கை கடினமானது"
+ },
+ {
+  "id": "KB-2057",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "An option buyer wins only when the market moves one way; up, down and sideways are about a third each, so buyers win about 33% and time value kills sideways days.",
+  "detail": "His claim.",
+  "use": "Avoid balanced days.",
+  "channel": "Sanjay Kathuria",
+  "v": "TK6eM3YL_VQ",
+  "t": "00:03:20",
+  "quote": "isalie opshan bayar ke lie vining probebilitee olavej baayar jahaan se vo baay karate hain 33% hee probebilitee hotee hai"
  }
 ];
 

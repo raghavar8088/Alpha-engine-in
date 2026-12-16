@@ -1166,6 +1166,54 @@ const points: IvPoint[] = [
   "v": "yhyq2tvDcSo",
   "t": "00:10:04",
   "quote": "ஆப்ஷன் ஸ்பேஸ் கொஞ்சம் டேஞ்சரஸ் ஸ்பேஸ்"
+ },
+ {
+  "id": "KB-1889",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "An entry on a wick through the first candle's high gets trapped: price pokes above, buyers enter, and it falls straight back; wait for the candle to close.",
+  "detail": "His example on a 15-minute candle at 09:20: a long wick above the high and then a quick fall hit the stops of those who bought without a close.",
+  "use": "Compare touch entries with close entries on the opening-range breakout.",
+  "channel": "Ecom Udaan",
+  "v": "-EX_QauPRYA",
+  "t": "00:06:43",
+  "quote": "vee need klojing not jast taching"
+ },
+ {
+  "id": "KB-2023",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "Of 1,120 strategies he tested, only one was slightly profitable; his demo showed 133 trades at a 35% win rate and he does not recommend it.",
+  "detail": "A year of back-testing of educational demos; the opening-range breakout on Nifty was negative.",
+  "use": "Treat simple opening-range and indicator demos as low-prior.",
+  "channel": "CashParency Tv",
+  "v": "MZCoYwz5kpU",
+  "t": "00:04:08",
+  "quote": "ye 1120 stretajees test karane"
+ },
+ {
+  "id": "KB-2089",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "A limit stop-loss order does not execute if the market jumps past its limit price; use a stop-loss market order when the exit must happen.",
+  "detail": "His example: trigger 1800 with a limit of 1800.",
+  "use": "Option stops on illiquid strikes should assume the bid, not the trigger price.",
+  "channel": "Apna Trader",
+  "v": "xDf2uz_2YJw",
+  "t": "00:04:56",
+  "quote": "agar 1800 kaa praais hogaa to vo egjeekyoot ho jaaegaa 1800 kaa praais naheen hogaa to egjeekyoot naheen hogaa"
+ },
+ {
+  "id": "KB-2104",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "A strategy whose risk is far bigger than its reward looks fine in two examples but a year of tests showed only about +3% before costs, below a fixed deposit.",
+  "detail": "His test of 2025: average about Rs 39 a week before brokerage and taxes.",
+  "use": "Always back-test over a full year with costs before trusting a rule.",
+  "channel": "TradBuilder",
+  "v": "YjUtIQ4NLsc",
+  "t": "00:09:14",
+  "quote": "yah stretajee sirph 3%ej kaa pojitiv dikhaa rahee hai poore saal men"
  }
 ];
 

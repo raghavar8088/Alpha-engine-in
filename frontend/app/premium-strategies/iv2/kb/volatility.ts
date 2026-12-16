@@ -218,6 +218,42 @@ const points: IvPoint[] = [
   "v": "r9hR8ejl_44",
   "t": "00:03:05",
   "quote": "there is a 95% chance that the market range is going to be wider than 75 points"
+ },
+ {
+  "id": "KB-1899",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "Nifty is less likely to move 300-500 points in a day than Sensex, since its 50 stocks in many sectors offset each other, so index buyers on Nifty see fewer large days.",
+  "detail": "He says a day with Sensex 300-500 points is easy while a Nifty move of 50-100 points is already hard, and that the two indices are about 98% correlated in direction.",
+  "use": "Do not scale Sensex-style big-move targets onto Nifty; keep NIFTY targets small relative to its day range.",
+  "channel": "Dhan Telugu",
+  "v": "3Sc09CwDqG4",
+  "t": "00:04:49",
+  "quote": "ఈ కోరిలేషన్ ఫ్యాక్టర్ మనకి 98% గా ఉండడం వల్ల"
+ },
+ {
+  "id": "KB-1931",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "For buying, he waits for India VIX to start trending up (crossing above its 20-period average on a 5-minute chart); for selling, he waits for the VIX peak and only then sells.",
+  "detail": "He says rising IV lifts option premiums even when price moves against the option, so it favours buyers.",
+  "use": "A volatility-rising regime filter for buying, if a VIX series is ever recorded; the desk has none now.",
+  "channel": "Upsurge Club",
+  "v": "aW28AmX60gc",
+  "t": "00:05:40",
+  "quote": "agar aap baay saaid ke pleyar hain, luk phor en aporchunitee vhen aaeevee"
+ },
+ {
+  "id": "KB-2003",
+  "set": "S06",
+  "kind": "warning",
+  "claim": "Option premiums have stopped moving in the last weeks of December, so option buying earns less.",
+  "detail": "He says premiums do not follow the index move at that time of year (low volatility, expiry-week effect) and suggests avoiding option buying then.",
+  "use": "A volatility regime filter: premium response to index moves.",
+  "channel": "CashParency Tv",
+  "v": "L5vP15JHBuc",
+  "t": "00:09:28",
+  "quote": "aajakal preemiyam moov naheen ho rahe hain to opshan baaing avoyad kar do"
  }
 ];
 

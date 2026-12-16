@@ -806,6 +806,54 @@ const points: IvPoint[] = [
   "v": "ty8UlThRwQE",
   "t": "00:07:11",
   "quote": "aapake risk hai usake saamane aapako lot khare karane hote hain"
+ },
+ {
+  "id": "KB-1902",
+  "set": "S06",
+  "kind": "number",
+  "claim": "About Rs 13,000 of margin is shown for his 10-lot pair, which is a defined-risk buy (maximum loss = premium paid).",
+  "detail": "His simulator's estimate.",
+  "use": "Premium paid is the risk limit for buys.",
+  "channel": "TradeTonic",
+  "v": "4ov64DlJvYk",
+  "t": "00:03:35",
+  "quote": "end maiksimam los sem jitanaa hamane preemiyam diyaa utanaa hamaaraa sem los bhee rahataa hai"
+ },
+ {
+  "id": "KB-2031",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "When confirmation is only half (zone broken, 9:15 candle not yet), size down to a quarter to half of the usual lots and use shorter targets.",
+  "detail": "A 10-lot trader goes to 2-3 lots at the 50% stage and adds only at 100%.",
+  "use": "Scale quantity by how many confirmations are present.",
+  "channel": "Coastal Traders",
+  "v": "OUKiaP44KTs",
+  "t": "00:05:08",
+  "quote": "50% ಅಲ್ಲಿ ಇದ್ದಾಗ ನಿಮ್ಮ ಕ್ವಾಂಟಿಟಿಯನ್ನ ಕಮ್ಮಿ ಮಾಡ್ಕೊಬೇಕು"
+ },
+ {
+  "id": "KB-2043",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "Trade full size when the break is with the previous trend and half size when it is against it.",
+  "detail": "He says this raises accuracy and gives better money management.",
+  "use": "Size multiplier 1.0 / 0.5 by 50-EMA trend side.",
+  "channel": "Pushkar Raj Thakur: Stock Market Educator",
+  "v": "rIHcv2fdom8",
+  "t": "00:04:08",
+  "quote": "preeviyas trend thaa yahaan pe ham log thoraa saa kam kvaantitee tred karenge"
+ },
+ {
+  "id": "KB-2079",
+  "set": "S06",
+  "kind": "claim",
+  "claim": "He doubles and triples lots after losing trades (maximum 3 lots) and caps the day at three trades.",
+  "detail": "A martingale on option buying; he only tests it on paper first and does not claim results.",
+  "use": "A sizing variant to test; remember a long losing run is the risk.",
+  "channel": "Nicholas Trading Strategy",
+  "v": "vJV-5v3AyxE",
+  "t": "00:09:58",
+  "quote": "suppose one trade is lost now straight we are buying two lot"
  }
 ];
 

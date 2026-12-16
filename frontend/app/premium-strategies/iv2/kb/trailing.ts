@@ -362,6 +362,18 @@ const points: IvPoint[] = [
   "v": "vILrdWWuOjY",
   "t": "00:03:41",
   "quote": "jab apanaa 1:1 pe taaraget aa jaaegaa to main jo bhee apanaa stop los hai"
+ },
+ {
+  "id": "KB-2095",
+  "set": "S06",
+  "kind": "rule",
+  "claim": "With several lots, book 50% at the fixed 1:2 target and trail the other 50%; a single-lot trader should respect the target and not trail.",
+  "detail": "Trailing lets a big move be captured but misses the fixed target.",
+  "use": "Management variant for crossover scalps.",
+  "channel": "Dhan Marathi",
+  "v": "XlpVWg-JK3c",
+  "t": "00:09:33",
+  "quote": "50% kvaantitee mhanaje 50% lot yaalaa kaadhale have risk rivordalaa"
  }
 ];
 
