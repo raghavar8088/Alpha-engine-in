@@ -10,8 +10,8 @@ and method id per set) is `registry/sets_plan.json`.
 |---|---|---|---|
 | 01 | Neeraj Joshi's playlists "Options Trading for Beginners (FREE COURSE)" (19 videos) and "Trading Strategies" (23); 3 are in both | 39 videos | done 13 Dec: 33 books, paper from 18:24 IST |
 | 02 | Incomplete methods missing one stated piece (the stop, the exit, a time, the strike or a setting) | 51 methods | done 16 Dec: 40 books, paper from 20:53 IST |
-| 03 | Incomplete methods whose levels, trendlines or zones are judged by eye, part 1 | 30 methods | waiting |
-| 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 8 once-blocked methods the 16 Dec defaults settle | 44 methods | waiting |
+| 03 | Incomplete methods whose levels, trendlines or zones are judged by eye, part 1 | 30 methods | done 16 Dec: 29 books, paper from 21:42 IST |
+| 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | waiting |
 | 05-19 | The searched videos no study has read, best title score first (`iv_pick.score`) | 108 videos each | waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
@@ -203,3 +203,31 @@ read in full only when a method shows.
 - **Rollback, in this order:** the loop first (`deploy_cycle.sh rollback 20261216T152439Z`), because it calls an argument
   the older `iv_opt.py` lacks; then the set (`bash deploy_set.sh 02 rollback 20261216T152151Z`, backup
   `~/backups/premium-paper-20261216T152151Z-s02` on the box).
+
+### Set 03: levels judged by eye, part 1 (done Wed 16 Dec 2026; paper from 21:42 IST)
+
+- **Read:** 30 videos re-read in full. 296 knowledge points went into `option_buying_kb` (1,304 in all).
+- **Coded: 29 books** (`iv_s03.py`; records in `iv_spec_s03.json`): 27 of the 30 planned methods and 2 more found in the
+  same videos. 28 are `completed`; CSP-05 states every rule itself (`creator`).
+- **Two refusals overturned** by the 16 Dec defaults: LMN-03 (a 1-minute engulfing) and PRJ-01 (a VWAP breakout, read on
+  the ATM call's own chart).
+- **Refused: 5 methods.** TCI-2 (a hidden zone indicator) and TWJ-2 (weekly levels, positional) are blocked. MGK-1 and
+  INH-1 never state an entry. POS-4 is option selling.
+- **Checks:** all 29 books passed the look-ahead check (60 random cuts with seed 23, the five fixed morning and afternoon
+  minutes on every day, and later days removed) and the fill check. Signals = trades in every book. All 1,897 quotes of
+  the study were re-found. On the box, the deploy proved the 138 earlier books give the same fills before and after.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 19 of 29 positive, 8 negative, 2 with no trade; median +1.61%; 1,084 trades.
+  - Best: TME-01 +23.6%, DEV-02 +20.1%, BOB-01 +17.1%, MMR-02 +15.1%, PRJ-01 +10.7%.
+  - Worst: DHV-01 -22.7%, KML-01 -10.5%, LWM-02 -6.0%, TCI-03 -4.9%, DEV-01 -3.6%.
+  - 38 sessions is a short sample, and the best of 29 books looks good partly by luck.
+  - ANG-03 and E2C-01 never traded, because several rare conditions must meet. POS-03 traded 2 times, ANG-02 4, TWJ-01 4
+    and P2D-01 9. Nothing was loosened.
+- **Lowest-confidence readings** (each is on its card): TCI-03 and MTJ-01 (the opening range's trap side), TWJ-01 (the
+  signal candle at a Camarilla level), TTA-01 (only the put side is shown; the call is its mirror), TPL-01 (a 5-point
+  stop on one print a minute), TDR-01 (its CPR and order-block checks are dropped), DEV-01 (a paid Renko tool is replaced
+  by fractals), ANG-03, E2C-01 (put side only), MMR-02 and P2D-01.
+- **Shared helpers made faster** before the deploy: fractals are worked out once per chart instead of at every minute.
+  74,248 answers and the orders of all 29 books were identical; the set's context time fell from 21.9 s to 4.7 s.
+- **Rollback:** `bash deploy_set.sh 03 rollback 20261216T161033Z` (backup
+  `~/backups/premium-paper-20261216T161033Z-s03` on the box).

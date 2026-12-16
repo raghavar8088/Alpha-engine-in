@@ -434,6 +434,102 @@ const points: IvPoint[] = [
   "v": "yO2Ca7O5lVc",
   "t": "00:01:37",
   "quote": "+ 200 oke see - 200 oke main kee spot ek 40000"
+ },
+ {
+  "id": "KB-1016",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He mentions buying in-the-money options on such moves, with gains of 500-600 rupees on a Rs 50 option in a day.",
+  "detail": "Said loosely; no strike rule.",
+  "use": "Context only.",
+  "channel": "Trade With Jitesh",
+  "v": "-J0jxkNZkBs",
+  "t": "00:04:20",
+  "quote": "in d manee baay karate ho kaheen naa kaheen 50 pe"
+ },
+ {
+  "id": "KB-1043",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "For this reversal setup pick a strike under Rs 100, around Rs 70-90.",
+  "detail": "He wants a cheap, beaten-down out-of-the-money option with its volume dried up.",
+  "use": "Scan options with a premium of about 70-100 for the reversal.",
+  "channel": "Angel One",
+  "v": "ALkq386ALz8",
+  "t": "00:01:55",
+  "quote": "ke neeche kaa straaik 80 70 80 90 ke aasapaas kaa straaik honaa chaahie"
+ },
+ {
+  "id": "KB-1078",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "The strike can be changed to in-the-money or out-of-the-money as a modification.",
+  "detail": "He offers this alongside disabling the trail or adding a target of 50-70 points.",
+  "use": "Test ITM and OTM variants of the same breakout as separate books.",
+  "channel": "Techno Charts",
+  "v": "cxYZF69n280",
+  "t": "00:01:48",
+  "quote": "modiphikeshan aap ye kar sakate ho ki idhar aapane straaik praais jo hai vo chenj kar liyaa"
+ },
+ {
+  "id": "KB-1100",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He picks strikes by premium (both near the same price) rather than by moneyness.",
+  "detail": "Whether the strike is ITM, ATM or OTM does not matter to him; Bank Nifty needs a different premium level.",
+  "use": "A premium-based strike chooser.",
+  "channel": "Angel One",
+  "v": "FrS5SvgxDg8",
+  "t": "00:01:50",
+  "quote": "naheen pataa karanaa hai ki v opshan in d manee hai aaut oph d manee"
+ },
+ {
+  "id": "KB-1106",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Buy an ITM or ATM strike; do not buy OTM options to save money.",
+  "detail": "An OTM option does not move as much even when the market goes your way; many lose with OTM.",
+  "use": "Use ATM (or ITM) strikes in the strategy builder.",
+  "channel": "Bull Of Bengal",
+  "v": "gHkdcSDmX9I",
+  "t": "00:17:33",
+  "quote": "তাই আউট অফ দা মানি একদম নেবেন না হয় ইন দা মানি নিন"
+ },
+ {
+  "id": "KB-1183",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Choose the option by premium (nearest Rs 180) instead of by strike distance; 180 usually lands in the money.",
+  "detail": "He tried other in-the-money and out-of-the-money choices and found the 180 premium gave the better back-test.",
+  "use": "Pick strikes by a premium level so the stop in points means the same risk each day.",
+  "channel": "CashParency Tv",
+  "v": "qpP5vEY_1yY",
+  "t": "00:07:47",
+  "quote": "kyonki mostalee 180 in d manee aa jaataa hai"
+ },
+ {
+  "id": "KB-1253",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Buy ATM or slightly ITM options; far OTM options move too little.",
+  "detail": "An ITM option's delta is about 0.6-0.7 (captions garbled), so a 100-point NIFTY move gives roughly Rs 70; an OTM option's delta is about 0.2-0.3 and gives only Rs 30.",
+  "use": "ATM / one-strike ITM only in the strategy builder.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:24:29",
+  "quote": "to usakaa jo deltaa hogaa vo bahut kam hogaa"
+ },
+ {
+  "id": "KB-1271",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Prefer options in the 100-150 premium range; go deep ITM or to the next expiry when the near expiry has no premium.",
+  "detail": "On the day before expiry the ATM premium is too small to trade.",
+  "use": "A premium band for strike choice.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "wqBdp6fwwGY",
+  "t": "00:00:48",
+  "quote": "kyonki kal eksapaayaree aur et d manee ke paas men koee opshans men preemiyam avelebal naheen hai"
  }
 ];
 

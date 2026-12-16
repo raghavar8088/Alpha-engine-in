@@ -314,6 +314,30 @@ const points: IvPoint[] = [
   "v": "psP0c66cuAE",
   "t": "00:00:19",
   "quote": "So this is a monthly strategy"
+ },
+ {
+  "id": "KB-1188",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He tests the weekly expiry (NIFTY weekly expiry existed in his test period) and finds removing the expiry day improves the result.",
+  "detail": "In his optimisation he drops expiry-day trades and adds 1 to 3 days before expiry as tested sets.",
+  "use": "Check expiry-day trades as a separate regime in any back-test.",
+  "channel": "CashParency Tv",
+  "v": "qpP5vEY_1yY",
+  "t": "00:13:32",
+  "quote": "agar van de too eksapaayaree men ham tred kar rahe hain"
+ },
+ {
+  "id": "KB-1258",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Take the NEXT weekly expiry rather than the one about to expire, so a good trend can be trailed.",
+  "detail": "Example: with the current expiry on 15 July he buys the 23 or 24 July put.",
+  "use": "Use the next weekly chain, not the current one, for trend-following buys.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:17:00",
+  "quote": "to aap jo hai isake nekst eksapaayaree kaa jo hai vo leejiegaa"
  }
 ];
 

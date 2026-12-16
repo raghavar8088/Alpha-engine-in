@@ -793,7 +793,7 @@
   },
   {
    "set": "S04",
-   "what": "incomplete methods judged by eye, part 2, plus the Bank Nifty ones (on NIFTY) and 8 that were blocked for a 1-minute candle or the index VWAP",
+   "what": "incomplete methods judged by eye, part 2, plus the Bank Nifty ones (on NIFTY) and 9 that were blocked for a 1-minute candle or the index VWAP",
    "methods": [
     {
      "id": "FNT-1",
@@ -1190,9 +1190,18 @@
       "kJmx5KcXGh0"
      ],
      "why": "filed as blocked by an earlier batch (its trend filter reads futures open-interest history, which the desk does not have); unlocked by the 1-minute and VWAP defaults of 16 Dec 2026"
+    },
+    {
+     "id": "KSG-1",
+     "method": "Kumar Singh: the first candle's open and close lines, the second candle's side gives the view",
+     "channel": "Kumar Singh",
+     "videos": [
+      "NxhzUWzXGKE"
+     ],
+     "why": "re-read in set 02 and filed as blocked (two anchored VWAP lines: NIFTY has no volume); unlocked by the VWAP default of 16 Dec 2026"
     }
    ],
-   "count": 44
+   "count": 45
   },
   {
    "set": "S05",

@@ -36,7 +36,7 @@ export type IvBatch = { id: string; strategies: IvStrategy[]; notCoded: IvNotCod
 export type IvPoint = { id: string; set: string; kind: string; claim: string; detail: string; use: string; channel: string;
   v: string; t: string; quote: string };
 
-export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 161, "read": 160, "captioned": 159, "coded": 138, "listVideos": 98, "searchVideos": 63, "searchRead": 61, "searchCoded": 11, "searchHits": 821, "searchNew": 673, "searchQueries": 32, "search3Videos": 420, "search3Screened": 400, "search3Read": 88, "search3Coded": 47, "search3Start": "2026-12-07T03:45:00Z", "search3Hits": 2120, "search3New": 1782, "search3Queries": 85, "notCoded": 188, "blocked": 32, "duplicates": 24, "concept": 54, "incomplete": 72, "notBuying": 6, "setsCoded": 73, "kbPoints": 1008, "kbVideos": 87, "checked": 138, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
+export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 161, "read": 160, "captioned": 159, "coded": 167, "listVideos": 98, "searchVideos": 63, "searchRead": 61, "searchCoded": 11, "searchHits": 821, "searchNew": 673, "searchQueries": 32, "search3Videos": 420, "search3Screened": 400, "search3Read": 88, "search3Coded": 47, "search3Start": "2026-12-07T03:45:00Z", "search3Hits": 2120, "search3New": 1782, "search3Queries": 85, "notCoded": 163, "blocked": 34, "duplicates": 24, "concept": 54, "incomplete": 44, "notBuying": 7, "setsCoded": 102, "kbPoints": 1304, "kbVideos": 117, "checked": 167, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
 export const IV_SETS: IvSet[] = [
  {
   "id": "set01",
@@ -71,6 +71,24 @@ export const IV_SETS: IvSet[] = [
   "knowledge": 523,
   "unit": "methods",
   "planned": 51
+ },
+ {
+  "id": "set03",
+  "title": "Levels judged by eye, part 1",
+  "what": "30 methods batches 1-3 had read but left incomplete because their levels, trendlines or patterns are judged by eye: 30 videos re-read in full, 29 strategies completed with the plan's fixed definitions and coded on NIFTY options, 5 methods refused with the reason",
+  "start": "2026-12-16T16:12:49+00:00",
+  "videos": 30,
+  "read": 30,
+  "screened": 0,
+  "coded": 29,
+  "creator": 1,
+  "completed": 28,
+  "moved": 0,
+  "movedCompleted": 0,
+  "notCoded": 5,
+  "knowledge": 296,
+  "unit": "methods",
+  "planned": 30
  }
 ];
 /** Every coded strategy: [id, batch, channel]. */
@@ -213,6 +231,35 @@ export const IV_BOOKS: [string, string, string][] = [
  ["TTP-01", "set02", "Train to Trade T2T with Pinak"],
  ["TTS-01", "set02", "Trading Techstreet"],
  ["ZEB-01", "set02", "Zebu"],
+ ["ANG-02", "set03", "Angel One"],
+ ["ANG-03", "set03", "Angel One"],
+ ["ANG-07", "set03", "Angel One"],
+ ["BJJ-01", "set03", "Bharat Jhunjhunwala"],
+ ["BOB-01", "set03", "Bull Of Bengal"],
+ ["CSP-05", "set03", "CashParency Tv"],
+ ["DEV-01", "set03", "Trade With Dr Devendra"],
+ ["DEV-02", "set03", "Trade With Dr Devendra"],
+ ["DHV-01", "set03", "Dhruv is Trading"],
+ ["E2C-01", "set03", "Equity2Commodity"],
+ ["KML-01", "set03", "Kamlainstitute"],
+ ["KML-02", "set03", "Kamlainstitute"],
+ ["LMN-03", "set03", "Lemonn"],
+ ["LWM-02", "set03", "Learn With Mishan"],
+ ["LWM-03", "set03", "Learn With Mishan"],
+ ["MMR-02", "set03", "Market Maharathi - ( By Sujeet Singh )"],
+ ["MTJ-01", "set03", "MTJ"],
+ ["P2D-01", "set03", "Profit2day"],
+ ["POS-02", "set03", "Power of Stocks (Subasish Pani)"],
+ ["POS-03", "set03", "Power of Stocks (Subasish Pani)"],
+ ["PRJ-01", "set03", "Prajwaltrades01"],
+ ["TCI-03", "set03", "TRADING CAFE INDIA"],
+ ["TDR-01", "set03", "Trading Direction"],
+ ["TME-01", "set03", "TradeMaster Edutech"],
+ ["TNC-01", "set03", "Techno Charts"],
+ ["TPL-01", "set03", "Traders Paradise Live"],
+ ["TTA-01", "set03", "Trading Tamil"],
+ ["TWJ-01", "set03", "Trade With Jitesh"],
+ ["UPS-01", "set03", "Upsurge Club"],
 ];
 /** The write-up's files, one per batch. */
 export const IV_LOAD: Record<string, () => Promise<{ default: IvBatch }>> = {
@@ -221,32 +268,33 @@ export const IV_LOAD: Record<string, () => Promise<{ default: IvBatch }>> = {
   search3: () => import("./iv2/search3"),
   set01: () => import("./iv2/set01"),
   set02: () => import("./iv2/set02"),
+  set03: () => import("./iv2/set03"),
 };
 /** The knowledge base's topics: [file, topic, points]. */
 export const IV_KB: [string, string, number][] = [
- ["basics", "basics", 29],
- ["buying-vs-selling", "buying vs selling", 28],
- ["candles-and-price-action", "candles and price action", 79],
- ["costs-and-brokers", "costs and brokers", 22],
- ["discipline-and-psychology", "discipline and psychology", 81],
- ["entry-timing", "entry timing", 66],
- ["expiry-and-contract-choice", "expiry and contract choice", 26],
- ["greeks", "greeks", 20],
- ["indicators-and-settings", "indicators and settings", 79],
- ["mistakes-to-avoid", "mistakes to avoid", 49],
- ["option-chain-and-oi", "option chain and OI", 26],
- ["position-sizing-and-capital", "position sizing and capital", 46],
- ["premium-and-theta", "premium and theta", 41],
+ ["basics", "basics", 36],
+ ["buying-vs-selling", "buying vs selling", 31],
+ ["candles-and-price-action", "candles and price action", 121],
+ ["costs-and-brokers", "costs and brokers", 27],
+ ["discipline-and-psychology", "discipline and psychology", 104],
+ ["entry-timing", "entry timing", 100],
+ ["expiry-and-contract-choice", "expiry and contract choice", 28],
+ ["greeks", "greeks", 21],
+ ["indicators-and-settings", "indicators and settings", 94],
+ ["mistakes-to-avoid", "mistakes to avoid", 69],
+ ["option-chain-and-oi", "option chain and OI", 33],
+ ["position-sizing-and-capital", "position sizing and capital", 54],
+ ["premium-and-theta", "premium and theta", 45],
  ["recovery-after-losses", "recovery after losses", 10],
- ["risk-management", "risk management", 61],
- ["stop-loss", "stop loss", 61],
- ["strike-selection", "strike selection", 36],
- ["targets-and-exits", "targets and exits", 72],
- ["time-of-day", "time of day", 41],
- ["tools", "tools", 27],
- ["trailing", "trailing", 12],
- ["trend-and-market-regime", "trend and market regime", 82],
- ["volatility", "volatility", 14],
+ ["risk-management", "risk management", 68],
+ ["stop-loss", "stop loss", 86],
+ ["strike-selection", "strike selection", 44],
+ ["targets-and-exits", "targets and exits", 96],
+ ["time-of-day", "time of day", 57],
+ ["tools", "tools", 36],
+ ["trailing", "trailing", 18],
+ ["trend-and-market-regime", "trend and market regime", 109],
+ ["volatility", "volatility", 17],
 ];
 export const IV_KB_LOAD: Record<string, () => Promise<{ default: IvPoint[] }>> = {
   "basics": () => import("./iv2/kb/basics"),

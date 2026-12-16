@@ -266,6 +266,66 @@ const points: IvPoint[] = [
   "v": "YdQOakZD9IA",
   "t": "00:32:40",
   "quote": "isamen koee bhee kost, slipej mainne naheen aid kie"
+ },
+ {
+  "id": "KB-1073",
+  "set": "S03",
+  "kind": "number",
+  "claim": "Brokerage and charges come to about Rs 80 per lot round trip for him; heavy for a small account scalping 10-30 times a day.",
+  "detail": "Rs 20 to place, Rs 20 to exit, plus charges: about Rs 80 a lot; with a Rs 10,000-15,000 account the costs eat the profits.",
+  "use": "Include per-lot costs in any scalping backtest.",
+  "channel": "Traders Paradise Live",
+  "v": "BxaxP9q67bI",
+  "t": "00:14:07",
+  "quote": "80 rupees kaa aapako par lod brokarej lagataa hai"
+ },
+ {
+  "id": "KB-1079",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Back-test with slippage (0.5 point, then 1 point per side) and with taxes and charges on.",
+  "detail": "He says live and back-test matched at 0.5 slippage for one of his other strategies but gives no guarantee.",
+  "use": "Add at least half a point of slippage and full charges to every back-test.",
+  "channel": "Techno Charts",
+  "v": "cxYZF69n280",
+  "t": "00:03:05",
+  "quote": "minimam besik slipej daal denge"
+ },
+ {
+  "id": "KB-1153",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "Fewer trades cut brokerage as well as stress.",
+  "detail": "He learnt it slowly after a period of overtrading.",
+  "use": "Charge costs per trade in every test; a cap on trades is also a cost control.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:02:31",
+  "quote": "Due to this the brokerage is reduced Due to this your tension is reduced"
+ },
+ {
+  "id": "KB-1186",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "Slippage and charges eat most of an option-buying algo's back-test profit.",
+  "detail": "He shows profit falling a lot when 5% slippage, taxes and brokerage are added, and says the profit is much larger without it.",
+  "use": "Always back-test with ask/bid fills and charges; never trust a zero-slippage result.",
+  "channel": "CashParency Tv",
+  "v": "qpP5vEY_1yY",
+  "t": "00:11:14",
+  "quote": "kaaphee prophit khaa jaataa hai"
+ },
+ {
+  "id": "KB-1256",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "STT and brokerage can turn a small apparent profit into a loss.",
+  "detail": "Said about slow, cheap OTM options that do not move.",
+  "use": "Include STT and brokerage in every paper trade.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:24:45",
+  "quote": "prophit dikh rahaa hai esateetee brokarej kat ke vo los men badal jaaegaa"
  }
 ];
 

@@ -338,6 +338,42 @@ const points: IvPoint[] = [
   "v": "psP0c66cuAE",
   "t": "00:01:23",
   "quote": "in case of a down move, there is no risk at all"
+ },
+ {
+  "id": "KB-1074",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "Option buyers gain when premium spikes quickly; spikes hurt option sellers.",
+  "detail": "He says Bank Nifty has big sudden candles and delta spikes that suit option buyers, but NIFTY is the safer instrument for practice.",
+  "use": "Practice on NIFTY; use bursts for buying only with a stop.",
+  "channel": "Traders Paradise Live",
+  "v": "BxaxP9q67bI",
+  "t": "00:16:00",
+  "quote": "niftee batar hai bikoz yahaan pe aapako yoo no ekadam se baraa los naheen hogaa"
+ },
+ {
+  "id": "KB-1173",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "At a resistance do not buy a put, sell a call; buy options only where a level breaks.",
+  "detail": "At a level the market may just go sideways, which pays the seller; a breakdown pays the put buyer.",
+  "use": "Option buying: trade breaks of levels, not touches of them.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:41:57",
+  "quote": "In resistance hit option is never purchased Over there it will be more profitable to option sell"
+ },
+ {
+  "id": "KB-1178",
+  "set": "S03",
+  "kind": "number",
+  "claim": "Selling 500 quantity of a NIFTY call needed about Rs 11 lakh of margin, while buying the same 500 cost about Rs 24,000 (Rs 48 each).",
+  "detail": "October 2023 figures from his order screen.",
+  "use": "Compare returns on capital, not only rupees, when weighing selling against buying.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:42:10",
+  "quote": "Somewhere around 11,00,000 will be required"
  }
 ];
 

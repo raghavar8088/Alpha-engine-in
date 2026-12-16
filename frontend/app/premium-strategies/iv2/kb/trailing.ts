@@ -146,6 +146,78 @@ const points: IvPoint[] = [
   "v": "wqHoKfMqPNg",
   "t": "00:07:31",
   "quote": "jab tak maarket sentar laain se jab tak emaeseedee donon laain oopar hai"
+ },
+ {
+  "id": "KB-1076",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Trail the premium stop 25 points for every 25 points gained: at +25 the stop is at cost, at +100 it is at +75.",
+  "detail": "The initial stop is 25 points; the stop only moves up.",
+  "use": "A step trail equal to the stop size locks in profit without a target.",
+  "channel": "Techno Charts",
+  "v": "cxYZF69n280",
+  "t": "00:01:30",
+  "quote": "meraa stop los jo hai vo 75 points pe aa jaaegaa"
+ },
+ {
+  "id": "KB-1147",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "First reduce risk as the trade moves, then let the profitable position run.",
+  "detail": "He moved the stop up so the risk fell from about Rs 68,000 to about Rs 47,000 while the profit grew; he kept the target open.",
+  "use": "Trail the stop quickly after the entry; keep the target open on a strong day.",
+  "channel": "Trading Cafe India",
+  "v": "OT67Y6yUl8c",
+  "t": "00:07:28",
+  "quote": "sabase pahale to risk ko kam karate jaanaa aur usake saamane prophitebal pojeeshan ko ran karane denaa"
+ },
+ {
+  "id": "KB-1148",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "In scalping, trail close behind a trade that moves your way and book on a momentum candle.",
+  "detail": "He calls flexibility the most important scalping rule: when momentum looks exhausted, book and exit.",
+  "use": "Exit on an exhaustion candle; otherwise trail behind.",
+  "channel": "Trading Cafe India",
+  "v": "OT67Y6yUl8c",
+  "t": "00:11:15",
+  "quote": "jaise hee tred aapake daayarekshan men jaate dikh rahaa hai, trel karake paas aao"
+ },
+ {
+  "id": "KB-1189",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He tried trailing the stop to 18 once 20 points are reached; the effect was small.",
+  "detail": "He says there was not a big difference after adding 5% slippage and charges.",
+  "use": "A trailing stop on a 20-point target is not worth adding in a first version.",
+  "channel": "CashParency Tv",
+  "v": "qpP5vEY_1yY",
+  "t": "00:12:25",
+  "quote": "to jab bhee 20 point aae to vee vaant too trel 18"
+ },
+ {
+  "id": "KB-1212",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Once the next high breaks, move the first entry's stop up under the new low.",
+  "detail": "He also adds positions at the new higher low and tells viewers they can hold for four to five days as swing trading (not coded).",
+  "use": "Trail the stop to each newly confirmed swing low.",
+  "channel": "Trading Direction",
+  "v": "SAvakD1MRhw",
+  "t": "00:04:17",
+  "quote": "pahale jo entree yahaan pe lie the usakaa stop los yahaan pe trel kar sakate hain"
+ },
+ {
+  "id": "KB-1269",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Trail the stop only after a fresh breakout, to the base of the breakout candle.",
+  "detail": "Between the initial stop and the first fresh breakout the position is left alone.",
+  "use": "Event-based trailing.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "wqBdp6fwwGY",
+  "t": "00:01:31",
+  "quote": "usake baad treling tab karanee hai jab ek phresh brekaaaut aataa hai"
  }
 ];
 

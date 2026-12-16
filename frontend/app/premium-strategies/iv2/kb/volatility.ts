@@ -170,6 +170,42 @@ const points: IvPoint[] = [
   "v": "utpVjURS8Mo",
   "t": "00:19:37",
   "quote": "viks viks bahut jyaadaa lo hai to vo thoraa konphident naheen de"
+ },
+ {
+  "id": "KB-1034",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "At India VIX of 25-26 he says uncertainty is very high and stops become large.",
+  "detail": "He calls VIX 26 'anasartenitee bahut jyaadaa' in the opening minute and says stops grow when VIX is 26.",
+  "use": "On high-VIX days shrink the lot size or move to the lower timeframe.",
+  "channel": "Lemonn",
+  "v": "2AVwrXEAr8I",
+  "t": "00:08:11",
+  "quote": "hamen chhote stop loses chaahie"
+ },
+ {
+  "id": "KB-1157",
+  "set": "S03",
+  "kind": "number",
+  "claim": "A gap of 20-40 NIFTY points suits the gap-and-go scalp better than one of 50-70 points.",
+  "detail": "With NIFTY near 19,500 he calls 50-70 points 'a very big gap up' and says the trade would have worked better with a smaller one.",
+  "use": "Test a cap on the opening gap (about 0.2% of NIFTY) for trades in the gap's direction.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:12:39",
+  "quote": "If it would have opened 20 or 30 or 40 rupees then it would have worked very well"
+ },
+ {
+  "id": "KB-1262",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "Do not buy options right before big events: implied volatility is high and drops afterwards.",
+  "detail": "RBI announcements, the budget, a big company's results make buyers pay inflated premiums; vega is the Greek for this.",
+  "use": "Skip event days (needs a calendar the desk lacks).",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:26:37",
+  "quote": "inplaaid voletilitee agar barh jaaegaa aur aap vo barhe hue inplaaid voletilitee men khareed lete ho"
  }
 ];
 

@@ -242,6 +242,18 @@ const points: IvPoint[] = [
   "v": "PreUHNtMAPs",
   "t": "00:09:48",
   "quote": "vah 40 yaa 50 point hee oopar neeche ho gayaa"
+ },
+ {
+  "id": "KB-1254",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "An option's delta tracks the underlying; a higher delta follows it more closely.",
+  "detail": "He recommends trading options with a strong delta, i.e. ITM or ATM.",
+  "use": "Prefer higher-delta strikes for index moves.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:23:45",
+  "quote": "jo deltaa hotaa hai opshan kaa vo praais ko traik karataa hai"
  }
 ];
 

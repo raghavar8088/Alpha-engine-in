@@ -350,6 +350,90 @@ const points: IvPoint[] = [
   "v": "YdQOakZD9IA",
   "t": "00:02:05",
   "quote": "ham us kaindal ko pahale devalap hone dete hain"
+ },
+ {
+  "id": "KB-1015",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "He claims the weekly levels give 1,200-2,000 points of momentum a week and the combination raises accuracy to about 90%.",
+  "detail": "All from hand-picked charts on screen (Nifty, Bank Nifty, HDFC Bank); no statistics; he sells a paid Telegram group.",
+  "use": "Unverified; test on the desk's data.",
+  "channel": "Trade With Jitesh",
+  "v": "-J0jxkNZkBs",
+  "t": "00:00:02",
+  "quote": "kaheen naa kaheen aap is maarket men ekyooresee apanaa 90 par plas kar sakate ho"
+ },
+ {
+  "id": "KB-1084",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "A scalp is a trade held from seconds up to about 10 minutes, capturing one or two candles' move.",
+  "detail": "She says even a hold of 10 minutes counts as scalping.",
+  "use": "Time-limited exits for scalps.",
+  "channel": "Kamlainstitute",
+  "v": "fJ_PTOfj2vY",
+  "t": "00:00:41",
+  "quote": "ham ek yaa do kaindal kaa phataak se moovament kaipchar karake us tred se baahar aa jaate hain"
+ },
+ {
+  "id": "KB-1093",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "Option buying is a bet on price movement and options can move 10-20 points within 5-10 minutes.",
+  "detail": "That speed is why options are traded for short moves, but it only helps when the underlying has momentum.",
+  "use": "Short-term momentum entries.",
+  "channel": "Angel One",
+  "v": "FrS5SvgxDg8",
+  "t": "00:00:41",
+  "quote": "10 20 kaa moovament opshan men aap vidan 5 minats vidan 10 minats ke andar dekh sakate hain"
+ },
+ {
+  "id": "KB-1101",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Buying an option pays only if the market moves your way and moves with some speed.",
+  "detail": "A call needs the market to rise, a put to fall; a market that drifts slowly your way still gives no profit.",
+  "use": "Require a trending day before any option buy.",
+  "channel": "Bull Of Bengal",
+  "v": "gHkdcSDmX9I",
+  "t": "00:02:10",
+  "quote": "আপনাকে অপশন বাইং এ প্রফিটেবল হতে গেলে আপনার দিকেই মার্কেটকে মুভ করতে হবে"
+ },
+ {
+  "id": "KB-1104",
+  "set": "S03",
+  "kind": "number",
+  "claim": "He quotes SEBI research that 93% of traders lose money.",
+  "detail": "Said as a reason to be careful with option buying.",
+  "use": "Context only; supports strict filters and few trades.",
+  "channel": "Bull Of Bengal",
+  "v": "gHkdcSDmX9I",
+  "t": "00:02:53",
+  "quote": "সেবির রিসার্চ বলছে যে 93% মানুষ লস করে"
+ },
+ {
+  "id": "KB-1220",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "A scalper works only on the 5- or 1-minute chart; above 5 minutes the premium decays while he waits.",
+  "detail": "He argues NIFTY trades about 6 hours a day, and a 30-35 minute timeframe leaves an option buyer sitting in theta.",
+  "use": "Keep timeframes for scalping at 5 minutes or less and time-limit the trade.",
+  "channel": "Trade With Dr Devendra",
+  "v": "sQ39_9fZLD8",
+  "t": "00:01:33",
+  "quote": "skailping men 5 minat se oopar ke taaim phrems kaa istemaal ham naheen karenge"
+ },
+ {
+  "id": "KB-1296",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "He says the 3-drive setup forms on the 1-minute chart two to three times a day in some index or stock, and works in options too.",
+  "detail": "An unverified claim; no statistics are given.",
+  "use": "Treat the frequency as untested; count the real signals on NIFTY.",
+  "channel": "Upsurge Club",
+  "v": "ygk0xsV8pSc",
+  "t": "00:00:02",
+  "quote": "yah indeks men bhee kaam karegaa, stoks men bhee kaam karegaa"
  }
 ];
 

@@ -2263,20 +2263,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "POS-10",
-   "name": "Power of Stocks' option-buying course, episode 10 (live trading)",
-   "channel": "Power of Stocks (Subasish Pani)",
-   "videos": [
-    {
-     "v": "Qofnwi8BpWk",
-     "title": "Option Buying Course By Power of Stocks | EP-10 | English Subtitle |"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "a live session of price-action entries (two candles of one colour, an opposite candle, its break; 1-minute until about 9:30 then 5-minute; Rs 10 premium stops, 1:2) judged candle by candle on screen",
-   "duplicateOf": null
-  },
-  {
    "id": "DHN-1",
    "name": "Dhan's 1-hour option-buying masterclass: hourly MACD and 10/30/100 moving averages for direction, a 5-minute trigger above the signal candle, slightly out-of-the-money options, 10:00-14:30",
    "channel": "Dhan",
@@ -2332,20 +2318,6 @@ const batch: IvBatch = {
    "duplicateOf": "PC-05"
   },
   {
-   "id": "BJJ-1",
-   "name": "Bharat Jhunjhunwala's 200 EMA strategy for option buyers: the 200 EMA sets calls or puts, wait for the pullback, enter on the break of its trendline / base / double-top neckline, ATM or slightly ITM, 1:2 then trail on the 10-20 EMA",
-   "channel": "Bharat Jhunjhunwala",
-   "videos": [
-    {
-     "v": "w8zSzTqFzdM",
-     "title": "200 EMA Trading Strategy for Option Buyers: When to Buy Calls vs Puts"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the entry is a trendline, base or double top drawn by eye (as in his timing video, read by the shortlist as BJ-04)",
-   "duplicateOf": null
-  },
-  {
    "id": "TCI-2",
    "name": "Trading Cafe India: 'Super Strategy Reveal' (100 lots live)",
    "channel": "Trading Cafe India",
@@ -2355,22 +2327,8 @@ const batch: IvBatch = {
      "title": "I Bought 100 Lots in Nifty LIVE — Super Strategy Reveal"
     }
    ],
-   "status": "incomplete",
-   "reason": "a live one-minute pattern trade with targets set on the chart; no stated rule",
-   "duplicateOf": null
-  },
-  {
-   "id": "TDR-1",
-   "name": "Trading Direction: the 9:20 AM option-buying setup (Anil Hanegave)",
-   "channel": "Trading Direction",
-   "videos": [
-    {
-     "v": "SAvakD1MRhw",
-     "title": "The ONLY 9:20 AM Option Buying Strategy You Need? Entry, SL & Risk Rules by Anil Hanegave"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "shown on stocks (M&M, Jio Financial) with weekly and daily CPR and candle strength judged by eye; no index rule with sizes",
+   "status": "blocked",
+   "reason": "Set 03 re-read in full: Re-read in full. The entry is stated in words: a base that had formed breaks down, the pullback to it shows a pin bar, a seller zone appears as a red patch on that pin bar, and the trade is taken when a lower low confirms [00:50, 01:32, 14:55, 15:06]. But (1) the 'seller zone' is the red patch drawn by his own paid platform indicator ('TCI ke leval kaa jo indiketar', the Tradestrom dashboard) [09:16, 14:49, 15:06], which he never defines: he says the explanation is in another video 'on the dashboard'; the zone is part of the trigger, so no default level (fractals, previous day's range) is his zone and putting one in would invent the trigger. (2) The confirmation candle is a 1-minute pin bar and a 'lower low' candle on the 1-minute chart; NIFTY prints once a minute on our desk, so a 1-minute candle has no wick or shape and a pin bar cannot be built. (3) The stop ('one candle', 60 points, a zone [01:19, 05:19]) and the target (the day's 23,500 level, left open) rest on the same zone, and the live trade is one trade shown with a trailed stop, not a rule set. The brief's defaults settle by-eye levels and patterns but not an unexplained indicator output or a wick-shaped 1-minute candle, so the method stays not codable, as hidden and data-blocked.",
    "duplicateOf": null
   },
   {
@@ -2533,7 +2491,7 @@ const batch: IvBatch = {
     }
    ],
    "status": "incomplete",
-   "reason": "support and resistance from the previous day judged on the chart",
+   "reason": "Set 03 re-read in full: The whole talk is market psychology on Bank Nifty / Sensex examples (59,000, 58,500, 79,000, 78,500). He explains that after a big gap the previous day's chart is to be set aside and the new chart followed [04:24-05:08], that the market 'makes a trap' where both buyers and sellers come [15:49], and that he then bought puts on a breakdown of a 'base' / support the market had made [09:22-10:44]. But no event on the chart is named that makes him enter: the base, the support, the 'zone' and the round numbers are all read live, the size of the gap that counts is not given ('big'), no stop, target or exit is stated (he cuts the trade when profit 'is covered'), and the instruments are Bank Nifty and Sensex, not NIFTY. The brief's level defaults can fill a level, but the trigger itself (which break, after which gap, under which trap) would have to be invented, which is not allowed. The earlier 'incomplete' reason (support and resistance from the previous day judged on the chart) is therefore not settled: the levels could be defaulted, the entry could not.",
    "duplicateOf": null
   },
   {
@@ -2548,20 +2506,6 @@ const batch: IvBatch = {
    ],
    "status": "incomplete",
    "reason": "Set 02 re-read in full: Unreadable. The whole transcript (1,290 words) was read in order: almost every line is repeated 'sabsakraaib' (subscribe) noise mixed with random words, so no entry trigger, stop, target, strike, timeframe or time can be read. What can be read: fragments of live option commentary - 'ham going phor short' [00:02:12], a 3000 call and 3200 put [00:12:28], 'why would I short the option' [00:12:34], far call and put [00:13:56], something starting around 1 o'clock [00:14:37] - which hint at short options (selling) more than buying; a general remark to either wait and watch or take only the risk you are comfortable with [00:06:11, 00:06:21]; and a complaint that Telegram followers trade randomly [00:13:28]. The description only advertises a paid community, a 'Sniper Indicator' and a 'Brahmastra Strategy'. What cannot be read: the method itself. The earlier reason (garbled subscribe prompts) stands.",
-   "duplicateOf": null
-  },
-  {
-   "id": "LWM-2",
-   "name": "Learn With Mishan: Nifty Options Masterclass #3 (first touch and cross-and-retest of levels, 10-point stop, 25-point target)",
-   "channel": "Learn With Mishan",
-   "videos": [
-    {
-     "v": "UTIQMV8dpVo",
-     "title": "Nifty Options Masterclass #3 || Entry Method and Strategy || LWM #scalping  #nifty #learntrading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the levels are drawn by eye; the magic pivot video (LWM-01) is the channel's complete method",
    "duplicateOf": null
   },
   {
@@ -2632,20 +2576,6 @@ const batch: IvBatch = {
    ],
    "status": "blocked",
    "reason": "Set 02 re-read in full: Read in full and sounded out, the method is: only on expiry day [00:06:45, 00:16:35], on a 3-minute chart [00:07:52], NIFTY must close above two lines after falling [00:08:14, 00:08:59] (signals came at 11:45, can come at 9:45 or 10:45 [00:09:03]); he mentions the futures' closing [00:11:19]; the stop is a close back below the first line [00:11:24]; the strike is the one with the lowest premium, least 'air' (time value) [00:09:22, 00:10:20]; half out when it doubles [00:13:30, 00:13:33], the rest at double to triple [00:13:39]; at most Rs 2,000 of a Rs 20,000 account [00:15:33]. The entry's core cannot be built: the first line, heard as 'vivek' and 'vivaah', is most likely VWAP (it is also the stop line), which needs volume that the NIFTY index lacks (no futures data on the desk), so VWAP is the core, not a secondary filter; the second line is heard as 'tveet', 'vark', 'pet' and 'dimaag' and cannot be identified (perhaps a 20-period average, but that would be invented). The earlier reason (too garbled to read the rules) is now narrowed: the exits, sizing, timeframe and day are readable; the two lines that trigger the entry are not, and the readable one is VWAP.",
-   "duplicateOf": null
-  },
-  {
-   "id": "TME-1",
-   "name": "TradeMaster Edutech: price action in option trading",
-   "channel": "TradeMaster Edutech",
-   "videos": [
-    {
-     "v": "OcQQWRV7pyw",
-     "title": "Price Action trading strategies | price action trading course | Price action in option trading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "support / resistance zones and retests judged by eye",
    "duplicateOf": null
   },
   {
@@ -2899,48 +2829,6 @@ const batch: IvBatch = {
    "duplicateOf": "DDN-01"
   },
   {
-   "id": "ANG-1",
-   "name": "Angel One: momentum-based option buying (2024): compare the call and the put near Rs 100 and buy the one breaking out",
-   "channel": "Angel One",
-   "videos": [
-    {
-     "v": "FrS5SvgxDg8",
-     "title": "Momentum based Options Buying || Decide whether to Buy Call or Put after the market opens?"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the breakout level and the exits are judged on the chart",
-   "duplicateOf": null
-  },
-  {
-   "id": "ANG-2",
-   "name": "Angel One: momentum option-buying setup (2025): a momentum candle on the option's 1-minute chart above VWAP, a 5-point stop, quick exit",
-   "channel": "Angel One",
-   "videos": [
-    {
-     "v": "LtCBAgiAllI",
-     "title": "Momentum Option Buying Setup || High Strike Rate Option Scalping Strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the momentum candle is judged by eye and no target is given",
-   "duplicateOf": null
-  },
-  {
-   "id": "ANG-3",
-   "name": "Angel One: the CVDT reversal option-buying setup",
-   "channel": "Angel One",
-   "videos": [
-    {
-     "v": "ALkq386ALz8",
-     "title": "CVDT Setup || Reversal Option Buying Setup || Price Action Based"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "a beaten-down strike, drying volume and a trap judged on the chart; no stop or target sizes",
-   "duplicateOf": null
-  },
-  {
    "id": "SBL-1",
    "name": "Be Sensibull: option buying vs selling (ROI, profit and risk)",
    "channel": "Be Sensibull",
@@ -3039,20 +2927,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "TPL-1",
-   "name": "Traders Paradise: option scalping on 15-minute levels (levels marked on 15 minutes, entries on 1 minute, target the next level)",
-   "channel": "Traders Paradise Live",
-   "videos": [
-    {
-     "v": "BxaxP9q67bI",
-     "title": "Option Scalping Strategy | Complete Guide for Option Scalping"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the support and resistance levels are marked by eye; the stop is 5-10 NIFTY points with no rule for the entry candle",
-   "duplicateOf": null
-  },
-  {
    "id": "VOT-2",
    "name": "Voice of Traders: a long call butterfly on the monthly expiry, plus open-interest and PCR reading in Spider software",
    "channel": "Voice of Traders by Spider Software",
@@ -3095,20 +2969,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "TTA-1",
-   "name": "Trading Tamil: NIFTY scalping on 1-hour zones, a 5-minute trendline and a spinning top, 15-20 points",
-   "channel": "Trading Tamil - Azar",
-   "videos": [
-    {
-     "v": "ltpoMxAY88s",
-     "title": "Nifty 50 Scalping Strategy using Trendline |spinning Top Trick! | Simple Technical Analysis in Tamil"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the zones and the trendline are drawn by eye and no stop is given",
-   "duplicateOf": null
-  },
-  {
    "id": "SLT-1",
    "name": "SRILAKSHMI Trading Academy: one SENSEX 83,000 call trade (75 points) and trading emotions",
    "channel": "SRILAKSHMI Trading Academy",
@@ -3134,20 +2994,6 @@ const batch: IvBatch = {
    ],
    "status": "incomplete",
    "reason": "Odia speech with Hindi auto-captions, mostly garbled: no stop or exit can be read (and Bank Nifty)",
-   "duplicateOf": null
-  },
-  {
-   "id": "MTJ-1",
-   "name": "MTJ: the opening range (the first 15 minutes up to an hour), narrow and wide ranges, breakouts and failed-breakout traps",
-   "channel": "MTJ",
-   "videos": [
-    {
-     "v": "lZxWDU1IjAY",
-     "title": "Secret of Opening range in nifty and Bank nifty"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the range's length is chosen by eye and no stop or target is given",
    "duplicateOf": null
   },
   {
@@ -3347,20 +3193,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "BOB-1",
-   "name": "Bull Of Bengal: on a narrow-CPR day, a green trigger candle's breakout and a close above its high buys (bearish mirror), stop at its low, first target the next pivot level",
-   "channel": "Bull Of Bengal",
-   "videos": [
-    {
-     "v": "gHkdcSDmX9I",
-     "title": "Option Buying কীভাবে করবো?🔥Best Intraday Trading Strategy Bangla | Stock Market | Bull Of Bengal"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "how narrow a 'narrow CPR' must be is judged by eye, and part 1 (not in the list) holds the base rules",
-   "duplicateOf": null
-  },
-  {
    "id": "SNM-1",
    "name": "Study Nifty Malayalam: a weekly hedge - buy the ATM put, a one-step ITM put and NIFTY futures the day after expiry; exit at +5%, cut at -10%",
    "channel": "Study Nifty Malayalam",
@@ -3386,6 +3218,20 @@ const batch: IvBatch = {
    ],
    "status": "concept",
    "reason": "an interview: discretionary direction calls, no stated rules",
+   "duplicateOf": null
+  },
+  {
+   "id": "POS-4",
+   "name": "Power of Stocks (Subasish Pani): Power of Stocks selling at the first resistance: sell the NIFTY call (Rs 62) when price first reaches a resistance on the 15-minute chart, stop Rs 72, target Rs 50 (option selling)",
+   "channel": "Power of Stocks (Subasish Pani)",
+   "videos": [
+    {
+     "v": "Qofnwi8BpWk",
+     "title": "Option Buying Course By Power of Stocks | EP-10 | English Subtitle |"
+    }
+   ],
+   "status": "not_buying",
+   "reason": "Set 03: His third trade of the day sells (he says 'sort') the 19,500 call at a resistance and buys it back lower [42:13, 48:51]: option selling, outside this study. His reason (an option is never bought at a resistance) is kept as knowledge.",
    "duplicateOf": null
   }
  ],
@@ -3418,11 +3264,14 @@ const batch: IvBatch = {
      "uploaded": "2023-10-05",
      "minutes": 55,
      "captions": "YouTube captions (en-US)",
-     "what": "POS-10: rules incomplete (kept inactive)",
+     "what": "POS-02: coded, paper trading; POS-03: coded, paper trading; POS-4: not option buying (selling, futures or positional)",
      "why": "Option Buying Course EP-10 (55 min, the longest and most viewed later episode)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "POS-02",
+    "POS-03"
+   ],
    "skipped": ""
   },
   {
@@ -3556,11 +3405,13 @@ const batch: IvBatch = {
      "uploaded": "2026-11-04",
      "minutes": 30,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "BJJ-1: rules incomplete (kept inactive)",
+     "what": "BJJ-01: coded, paper trading",
      "why": "entry timing: '200 EMA strategy for option buyers: when to buy calls vs puts' (the shortlist read his other timing video, BJ-04)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "BJJ-01"
+   ],
    "skipped": ""
   },
   {
@@ -3580,7 +3431,7 @@ const batch: IvBatch = {
      "uploaded": "2026-06-01",
      "minutes": 18,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "TCI-2: rules incomplete (kept inactive)",
+     "what": "TCI-2: needs data the desk lacks",
      "why": "'Super Strategy Reveal' (NIFTY option buying, 100 lots)"
     },
     {
@@ -3741,11 +3592,13 @@ const batch: IvBatch = {
      "uploaded": "2026-07-29",
      "minutes": 14,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "TDR-1: rules incomplete (kept inactive)",
+     "what": "TDR-01: coded, paper trading",
      "why": "the owner's pointer: the 9:20 AM option-buying strategy, entry, stop and risk rules (Anil Hanegave)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "TDR-01"
+   ],
    "skipped": ""
   },
   {
@@ -4119,11 +3972,13 @@ const batch: IvBatch = {
      "uploaded": "2023-06-29",
      "minutes": 17,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "TPL-1: rules incomplete (kept inactive)",
+     "what": "TPL-01: coded, paper trading",
      "why": "the owner's pointer: an option-buying lesson (complete option scalping guide)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "TPL-01"
+   ],
    "skipped": ""
   },
   {
@@ -4217,7 +4072,7 @@ const batch: IvBatch = {
      "uploaded": "2026-08-30",
      "minutes": 16,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "LWM-2: rules incomplete (kept inactive)",
+     "what": "LWM-02: coded, paper trading; LWM-03: coded, paper trading",
      "why": "Nifty Options Masterclass #3: entry method and strategy"
     },
     {
@@ -4231,7 +4086,9 @@ const batch: IvBatch = {
     }
    ],
    "coded": [
-    "LWM-01"
+    "LWM-01",
+    "LWM-02",
+    "LWM-03"
    ],
    "skipped": ""
   },
@@ -4396,11 +4253,13 @@ const batch: IvBatch = {
      "uploaded": "2021-05-07",
      "minutes": 28,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "TME-1: rules incomplete (kept inactive)",
+     "what": "TME-01: coded, paper trading",
      "why": "the owner's pointer: price action in option trading"
     }
    ],
-   "coded": [],
+   "coded": [
+    "TME-01"
+   ],
    "skipped": ""
   },
   {
@@ -4790,11 +4649,13 @@ const batch: IvBatch = {
      "uploaded": "2024-02-17",
      "minutes": 20,
      "captions": "YouTube auto-captions (ml-orig)",
-     "what": "MTJ-1: rules incomplete (kept inactive)",
+     "what": "MTJ-01: coded, paper trading",
      "why": "the owner's pointer (a NIFTY option-buying session): the opening range in Nifty and Bank Nifty"
     }
    ],
-   "coded": [],
+   "coded": [
+    "MTJ-01"
+   ],
    "skipped": ""
   },
   {
@@ -5088,11 +4949,13 @@ const batch: IvBatch = {
      "uploaded": "2025-04-05",
      "minutes": 7,
      "captions": "YouTube auto-captions (ta-orig)",
-     "what": "TTA-1: rules incomplete (kept inactive)",
+     "what": "TTA-01: coded, paper trading",
      "why": "a Nifty 50 scalping strategy with a trendline (the channel match is unconfirmed)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "TTA-01"
+   ],
    "skipped": ""
   },
   {
@@ -5200,11 +5063,13 @@ const batch: IvBatch = {
      "uploaded": "2025-10-23",
      "minutes": 35,
      "captions": "YouTube auto-captions (bn-orig)",
-     "what": "BOB-1: rules incomplete (kept inactive)",
+     "what": "BOB-01: coded, paper trading",
      "why": "the owner's pointer: intraday option buying (Bengali)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "BOB-01"
+   ],
    "skipped": ""
   },
   {
@@ -5587,7 +5452,7 @@ const batch: IvBatch = {
      "uploaded": "2024-02-12",
      "minutes": 11,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "ANG-1: rules incomplete (kept inactive)",
+     "what": "ANG-07: coded, paper trading",
      "why": "the owner's pointer: momentum-based option buying, call or put after the open"
     },
     {
@@ -5596,11 +5461,14 @@ const batch: IvBatch = {
      "uploaded": "2025-09-29",
      "minutes": 10,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "ANG-2: rules incomplete (kept inactive)",
+     "what": "ANG-02: coded, paper trading",
      "why": "momentum option-buying setup, high strike-rate scalping"
     }
    ],
-   "coded": [],
+   "coded": [
+    "ANG-02",
+    "ANG-07"
+   ],
    "skipped": ""
   },
   {
@@ -5620,11 +5488,13 @@ const batch: IvBatch = {
      "uploaded": "2025-10-08",
      "minutes": 12,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "ANG-3: rules incomplete (kept inactive)",
+     "what": "ANG-03: coded, paper trading",
      "why": "the owner's pointer: a price-action reversal option-buying setup (CVDT)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "ANG-03"
+   ],
    "skipped": ""
   },
   {

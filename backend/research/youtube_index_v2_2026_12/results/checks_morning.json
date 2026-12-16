@@ -100,7 +100,7 @@
   "differs": []
  },
  "_meta": {
-  "built": "2026-12-16T15:20:15+00:00",
+  "built": "2026-12-16T16:09:52+00:00",
   "chain": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
  },
  "AMT-01": {
@@ -2248,6 +2248,458 @@
   "fills_ok": true,
   "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
   "pending_at_cut": 23,
+  "differs": []
+ },
+ "ANG-02": {
+  "signals": 4,
+  "trades": 4,
+  "reasons": {
+   "time": 1,
+   "exit_signal": 3
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 3,
+  "differs": []
+ },
+ "ANG-03": {
+  "signals": 0,
+  "trades": 0,
+  "reasons": {},
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 0,
+  "differs": []
+ },
+ "ANG-07": {
+  "signals": 109,
+  "trades": 109,
+  "reasons": {
+   "exit_signal": 106,
+   "time": 3
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 42,
+  "differs": []
+ },
+ "BJJ-01": {
+  "signals": 13,
+  "trades": 13,
+  "reasons": {
+   "exit_signal": 9,
+   "time": 4
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 14,
+  "differs": []
+ },
+ "BOB-01": {
+  "signals": 14,
+  "trades": 14,
+  "reasons": {
+   "exit_signal": 12,
+   "be_stop": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 14,
+  "differs": []
+ },
+ "CSP-05": {
+  "signals": 47,
+  "trades": 47,
+  "reasons": {
+   "exit_signal": 47
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 13,
+  "differs": []
+ },
+ "DEV-01": {
+  "signals": 36,
+  "trades": 36,
+  "reasons": {
+   "exit_signal": 36
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 1,
+  "differs": []
+ },
+ "DEV-02": {
+  "signals": 59,
+  "trades": 59,
+  "reasons": {
+   "exit_signal": 56,
+   "stop": 2,
+   "time": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 32,
+  "differs": []
+ },
+ "DHV-01": {
+  "signals": 35,
+  "trades": 35,
+  "reasons": {
+   "exit_signal": 33,
+   "stop": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 12,
+  "differs": []
+ },
+ "E2C-01": {
+  "signals": 0,
+  "trades": 0,
+  "reasons": {},
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 0,
+  "differs": []
+ },
+ "KML-01": {
+  "signals": 49,
+  "trades": 49,
+  "reasons": {
+   "exit_signal": 49
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 4,
+  "differs": []
+ },
+ "KML-02": {
+  "signals": 45,
+  "trades": 45,
+  "reasons": {
+   "exit_signal": 40,
+   "time": 5
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 19,
+  "differs": []
+ },
+ "LMN-03": {
+  "signals": 72,
+  "trades": 72,
+  "reasons": {
+   "exit_signal": 72
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 10,
+  "differs": []
+ },
+ "LWM-02": {
+  "signals": 78,
+  "trades": 78,
+  "reasons": {
+   "exit_signal": 78
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 12,
+  "differs": []
+ },
+ "LWM-03": {
+  "signals": 54,
+  "trades": 54,
+  "reasons": {
+   "exit_signal": 54
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 4,
+  "differs": []
+ },
+ "MMR-02": {
+  "signals": 26,
+  "trades": 26,
+  "reasons": {
+   "exit_signal": 19,
+   "time": 5,
+   "stop": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 24,
+  "differs": []
+ },
+ "MTJ-01": {
+  "signals": 48,
+  "trades": 48,
+  "reasons": {
+   "exit_signal": 48
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 13,
+  "differs": []
+ },
+ "P2D-01": {
+  "signals": 9,
+  "trades": 9,
+  "reasons": {
+   "exit_signal": 7,
+   "time": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 9,
+  "differs": []
+ },
+ "POS-02": {
+  "signals": 56,
+  "trades": 56,
+  "reasons": {
+   "target": 22,
+   "stop": 33,
+   "exit_signal": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 14,
+  "differs": []
+ },
+ "POS-03": {
+  "signals": 2,
+  "trades": 2,
+  "reasons": {
+   "exit_signal": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 1,
+  "differs": []
+ },
+ "PRJ-01": {
+  "signals": 60,
+  "trades": 60,
+  "reasons": {
+   "time": 8,
+   "exit_signal": 52
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 43,
+  "differs": []
+ },
+ "TCI-03": {
+  "signals": 24,
+  "trades": 24,
+  "reasons": {
+   "exit_signal": 22,
+   "time": 1,
+   "be_stop": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 14,
+  "differs": []
+ },
+ "TDR-01": {
+  "signals": 24,
+  "trades": 24,
+  "reasons": {
+   "exit_signal": 24
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 5,
+  "differs": []
+ },
+ "TME-01": {
+  "signals": 45,
+  "trades": 45,
+  "reasons": {
+   "time": 5,
+   "exit_signal": 39,
+   "stop": 1
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 24,
+  "differs": []
+ },
+ "TNC-01": {
+  "signals": 53,
+  "trades": 53,
+  "reasons": {
+   "exit_signal": 53
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 40,
+  "differs": []
+ },
+ "TPL-01": {
+  "signals": 84,
+  "trades": 84,
+  "reasons": {
+   "exit_signal": 82,
+   "time": 2
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 9,
+  "differs": []
+ },
+ "TTA-01": {
+  "signals": 13,
+  "trades": 13,
+  "reasons": {
+   "exit_signal": 13
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 1,
+  "differs": []
+ },
+ "TWJ-01": {
+  "signals": 4,
+  "trades": 4,
+  "reasons": {
+   "exit_signal": 4
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 1,
+  "differs": []
+ },
+ "UPS-01": {
+  "signals": 21,
+  "trades": 21,
+  "reasons": {
+   "exit_signal": 16,
+   "time": 1,
+   "be_stop": 4
+  },
+  "lookahead_ok": true,
+  "cuts": 186,
+  "seed": 5,
+  "fill_problems": 0,
+  "fills_ok": true,
+  "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)",
+  "pending_at_cut": 6,
   "differs": []
  }
 }

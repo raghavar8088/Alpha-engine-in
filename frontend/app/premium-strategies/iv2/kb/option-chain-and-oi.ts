@@ -314,6 +314,90 @@ const points: IvPoint[] = [
   "v": "MAtM4xqLzS4",
   "t": "00:10:28",
   "quote": "இந்த நிப்டிய பின்னாடி இருந்து இயக்கக்கூடிய கால் அண்ட் புட் ரைட்டர்ஸ் அவங்களுடைய பொசிஷன பொறுத்தா"
+ },
+ {
+  "id": "KB-1044",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "A beaten-down strike has made lower highs and lower lows and then gone sideways.",
+  "detail": "A rising strike is traded with other setups; this one catches the reversal from a down-trend.",
+  "use": "Use the option's own trend as a pre-filter.",
+  "channel": "Angel One",
+  "v": "ALkq386ALz8",
+  "t": "00:02:58",
+  "quote": "koee bhee straaik daaun trend men honee chaahie. pitee huee straaik honee chaahie"
+ },
+ {
+  "id": "KB-1047",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Compare the option's chart with NIFTY's: whichever shows more excitement shows where demand is.",
+  "detail": "In his examples the option broke its high far more strongly than NIFTY, or the option had a green candle while NIFTY had a red one.",
+  "use": "Use relative strength of the option over the index as a signal.",
+  "channel": "Angel One",
+  "v": "ALkq386ALz8",
+  "t": "00:05:00",
+  "quote": "kyaa niphtee men aur opshans men kis men jyaadaa eksaaitament dekhane ko mil rahee hai"
+ },
+ {
+  "id": "KB-1096",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Momentum on an option shows as big green candles, big rising volume and a break of important swing levels, all three together.",
+  "detail": "One or two of them is not enough: with big candles and volume but no level break he waited and the setup failed.",
+  "use": "Three-part momentum test on an option chart.",
+  "channel": "Angel One",
+  "v": "FrS5SvgxDg8",
+  "t": "00:03:55",
+  "quote": "sekand cheej big volyooms raaijing volyooms end thard ij levals kaa brekaaaut"
+ },
+ {
+  "id": "KB-1114",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Divergence: when the option breaks its high but NIFTY has not broken its own, the option's demand is stronger than the index and momentum is positive.",
+  "detail": "For a put the same with a put option high and NIFTY's low.",
+  "use": "Compare the option's break against the index's.",
+  "channel": "Angel One",
+  "v": "LtCBAgiAllI",
+  "t": "00:02:30",
+  "quote": "aur opshan ne haaee brek kar diyaa hai kol opshan ne to matalab aapakaa momentam daayavarjens men pojitiv"
+ },
+ {
+  "id": "KB-1193",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Check the open-interest build-up before selling the market: a long build-up means no sell trade.",
+  "detail": "He reads the 15-minute OI build-up of Bank Nifty futures from his broker's chart.",
+  "use": "Add an OI-direction filter to a directional short.",
+  "channel": "Equity2Commodity",
+  "v": "r9rpXQSo-0E",
+  "t": "00:03:07",
+  "quote": "agar aapakaa long bildaap hai to sel saaid kee taraph naheen jaanaa hai"
+ },
+ {
+  "id": "KB-1194",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "A trade needs a transfer of power from buyers to sellers visible in the OI build-up.",
+  "detail": "Buyers should look weak and sellers strong; if the build-up does not support, he skips even when price conditions are met.",
+  "use": "Require OI confirmation as a veto.",
+  "channel": "Equity2Commodity",
+  "v": "r9rpXQSo-0E",
+  "t": "00:03:20",
+  "quote": "saare kandeeshans ko setisphaaee karane ke baavajood bhee yahaan pe ham treding avoid karenge"
+ },
+ {
+  "id": "KB-1272",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He reads the option chain to see where big players are positioned: the majority of smart money sells options.",
+  "detail": "In a consolidation, many aggressive put writers and few call sellers suggested a call breakout; he books on a strong option-price move.",
+  "use": "OI by strike as a direction input (needs rules).",
+  "channel": "TRADING CAFE INDIA",
+  "v": "wqBdp6fwwGY",
+  "t": "00:08:00",
+  "quote": "ab mejoritee smaart manee jo hotaa hai ye opshan seling ke saath karataa hai"
  }
 ];
 

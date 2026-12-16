@@ -326,6 +326,114 @@ const points: IvPoint[] = [
   "v": "psP0c66cuAE",
   "t": "00:11:30",
   "quote": "Now for our Options School audience, we have a tie-up with StockMock"
+ },
+ {
+  "id": "KB-1051",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "The setup uses the 1-minute candles of the option itself, with NIFTY's chart on the side for the comparison.",
+  "detail": "He says the divergence has to be watched in real time, not after the chart is complete.",
+  "use": "The desk needs the option and NIFTY series on the same clock.",
+  "channel": "Angel One",
+  "v": "ALkq386ALz8",
+  "t": "00:03:32",
+  "quote": "ye 1 minat taaim phrem kee kaindals hain"
+ },
+ {
+  "id": "KB-1065",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "He claims 7,000 rupees in 15 minutes on one day and shows no record.",
+  "detail": "One chosen day, no stop-outs or losses shown.",
+  "use": "Treat as an anecdote.",
+  "channel": "Dhruv is Trading",
+  "v": "b6b6MXpU2eo",
+  "t": "00:00:01",
+  "quote": "jisase mainne 15 minat men ₹7000 kamaae hain"
+ },
+ {
+  "id": "KB-1083",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "The back-test shows about 47% winners over 222 trades with a drawdown of about 20% of capital; he sells a file export and an indicator and trades live in his group.",
+  "detail": "No live record of this strategy is shown, only another strategy's live match.",
+  "use": "Treat the back-test as unaudited.",
+  "channel": "Techno Charts",
+  "v": "cxYZF69n280",
+  "t": "00:06:31",
+  "quote": "ek ek lot men hamane 000 ke aasapaas banaayaa huaa hai"
+ },
+ {
+  "id": "KB-1132",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He combines the opening range with pivot levels and the average daily range (ADR) before taking a trade: wait for the pivot above the range to break, or buy the next pullback.",
+  "detail": "A Fibonacci retracement of the rally showed the pullback ending at about 23%.",
+  "use": "Pivot levels as extra confirmation targets.",
+  "channel": "MTJ",
+  "v": "lZxWDU1IjAY",
+  "t": "00:15:41",
+  "quote": "പിവോട്ട് ലെവൽ അല്ലെങ്കിൽ എഡിആർ ലെവൽസ് ഒക്കെ യൂസ് ചെയ്തിട്ടാണ് ഞാൻ ട്രേഡുകൾ കൺസിഡർ ചെയ്യുന്നത്"
+ },
+ {
+  "id": "KB-1158",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "In the first one or two minutes browser and phone charts can be wrong; use an installed charting application for opening scalps.",
+  "detail": "His web chart looked disturbed at the open and he missed his planned entry (Rs 42-44) and got Rs 48. After 5-6 minutes he sees no difference.",
+  "use": "Do not trust the first minute's candle on a web feed; check the data source before trading 09:15-09:17.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:06:27",
+  "quote": "first 1 minute is very important So for that generally I prefer installed application"
+ },
+ {
+  "id": "KB-1190",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "He shows about 53% winners in the back-test and sells a lifetime indicator for 1299 and a course; results come from his own platform run.",
+  "detail": "No live record is shown.",
+  "use": "Treat the win rate as an unaudited back-test claim.",
+  "channel": "CashParency Tv",
+  "v": "qpP5vEY_1yY",
+  "t": "00:00:28",
+  "quote": "vin ret jo hai vo 53% hai"
+ },
+ {
+  "id": "KB-1219",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "He sells a book and a paid CPR indicator and promises a free stock screener in the comments; the video shows only chosen charts.",
+  "detail": "The CPR indicator version 3 is the confirmation tool he uses; its rules are not given.",
+  "use": "Treat success claims as unproven; the paper book must prove the pattern alone.",
+  "channel": "Trading Direction",
+  "v": "SAvakD1MRhw",
+  "t": "00:00:03",
+  "quote": "main gaarantee detaa hoon is kors ko pooraa dekhate hain to aapako kliyar samajh men aaegaa"
+ },
+ {
+  "id": "KB-1285",
+  "set": "S03",
+  "kind": "claim",
+  "claim": "He claims the back-tested strategy lost in no month from 2019 onward, with small trades and large profit.",
+  "detail": "Platform back-test shown on screen, no costs or slippage discussed, and the video promotes the platform through affiliate links.",
+  "use": "Unverified; treat as a promotion.",
+  "channel": "MANGARAJKAR",
+  "v": "xqSG7BoeYtU",
+  "t": "00:09:11",
+  "quote": "2019 tak isamen kisee math men los naheen diyaa hai hamen chhote hain lekin prophit bare-bare hain"
+ },
+ {
+  "id": "KB-1286",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "He back-tests over the last 1, 2, 3 and 4 years and reads the winning percentage per period.",
+  "detail": "A multi-year back-test report is produced by the platform.",
+  "use": "Check a rule over several windows.",
+  "channel": "MANGARAJKAR",
+  "v": "xqSG7BoeYtU",
+  "t": "00:00:06",
+  "quote": "kee laast van eyar too eyar three eyar phor eyar"
  }
 ];
 

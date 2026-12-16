@@ -554,6 +554,102 @@ const points: IvPoint[] = [
   "v": "utpVjURS8Mo",
   "t": "00:24:50",
   "quote": "prophits ko turant kaat ke bhaag jaaoge loses ko baraa hold karane lag jaaoge"
+ },
+ {
+  "id": "KB-1038",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Cut quantity by 30% from noon to 2 pm and by about 70% from 2 to 3:30 pm.",
+  "detail": "In the last phase news and desperate retail traders come in, and he says his largest losses came there.",
+  "use": "Scale lots down in the afternoon.",
+  "channel": "Lemonn",
+  "v": "2AVwrXEAr8I",
+  "t": "00:09:41",
+  "quote": "main apanee kvaantitee ko jo hai naa main baay 30% ridyoos kar letaa hoon"
+ },
+ {
+  "id": "KB-1080",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Position sizing is the most important rule in option buying because that is where the risk of ruin is highest.",
+  "detail": "He says the historical drawdown may double, so keep capital for 2 to 3 times the worst drawdown and put only a part of the portfolio (for example 2 lakh of 10 lakh) in the strategy.",
+  "use": "Size the book on 2-3 times the back-tested drawdown, never on the average.",
+  "channel": "Techno Charts",
+  "v": "cxYZF69n280",
+  "t": "00:05:08",
+  "quote": "isake andar risk oph roin sabase jyaadaa hotaa hai"
+ },
+ {
+  "id": "KB-1091",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Trade only one lot with this strategy; practise for a week first.",
+  "detail": "She says even five trading days a week with one lot can give a good return; practice before going live.",
+  "use": "Fixed 1-lot size for small capital.",
+  "channel": "Kamlainstitute",
+  "v": "fJ_PTOfj2vY",
+  "t": "00:10:25",
+  "quote": "lekin sirph ek lot ke saath hee tred lenaa"
+ },
+ {
+  "id": "KB-1149",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "A large quantity brings slippage and shortens the time in the trade.",
+  "detail": "On 100 lots he saw a slippage of about Rs 34,000 against Rs 14,000 booked; the larger the quantity, the less time he can stay in.",
+  "use": "Include slippage in costs; do not scale lots without it.",
+  "channel": "Trading Cafe India",
+  "v": "OT67Y6yUl8c",
+  "t": "00:13:57",
+  "quote": "baree kvaantitee hai to slipas aate hain chhote-bare"
+ },
+ {
+  "id": "KB-1150",
+  "set": "S03",
+  "kind": "fact",
+  "claim": "A bigger quantity means a shorter holding time because the same move must be handled more actively.",
+  "detail": "He says this is obvious from observation.",
+  "use": "Plan shorter holds when lots are many.",
+  "channel": "Trading Cafe India",
+  "v": "OT67Y6yUl8c",
+  "t": "00:13:14",
+  "quote": "jitanee baree kvaantitee hogee naa utanaa tred men rahane kaa samay jo hai aur kam hote jaaegaa"
+ },
+ {
+  "id": "KB-1187",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Use at least 2 to 4 lots so the profit stays visible after brokerage.",
+  "detail": "He says a larger lot size gives viewable returns against fixed brokerage and slippage in the test.",
+  "use": "Fixed per-order costs matter less at larger lot sizes.",
+  "channel": "CashParency Tv",
+  "v": "qpP5vEY_1yY",
+  "t": "00:07:29",
+  "quote": "minimam laaik do yaa teen teen yaa chaar lot se aap tred kar sakate ho"
+ },
+ {
+  "id": "KB-1204",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Risk 1-2% of capital in one trade (Rs 500-1,000 on Rs 50,000).",
+  "detail": "Do not put all capital into one buy; a stop hit should be a small loss.",
+  "use": "Fixed-risk position sizing.",
+  "channel": "Market Maharathi - ( By Sujeet Singh )",
+  "v": "RNJ9obMJ4WE",
+  "t": "00:12:00",
+  "quote": "1% se 2% ke beech kaa hee risk lenaa hai prati tred"
+ },
+ {
+  "id": "KB-1260",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Risk only 1-2% of capital on one trade.",
+  "detail": "At 1% a trader survives about 100 losing trades, at 2% about 50; risking 10-15% on one trade can end the account.",
+  "use": "Size so a stop costs at most 1-2% of capital.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:25:15",
+  "quote": "aapako apane kaipital kaa 1 se 2% se jyaadaa risk naheen lenaa hai"
  }
 ];
 

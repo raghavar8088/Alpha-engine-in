@@ -494,6 +494,54 @@ const points: IvPoint[] = [
   "v": "U3_aSvNEk1Q",
   "t": "00:03:25",
   "quote": "opshan baayar ke lie theetaa dee ke bahut baraa dushman hai"
+ },
+ {
+  "id": "KB-1094",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Buy options only when there is momentum; without it theta decay eats the premium even if the price creeps your way.",
+  "detail": "As expiry nears, premiums decay and fall if the price moves slowly.",
+  "use": "A momentum filter before every option buy.",
+  "channel": "Angel One",
+  "v": "FrS5SvgxDg8",
+  "t": "00:02:10",
+  "quote": "opshan baaing men tabhee beniphit hogaa jab aapako niphtee yaa baink niphtee men momentam"
+ },
+ {
+  "id": "KB-1102",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "Theta (time) decay eats a slow, sleepy move even when it goes in your direction.",
+  "detail": "If the market creeps up all day, the call buyer exits at a loss or at no profit.",
+  "use": "Prefer fast moves; a slow-drift filter or a time stop helps.",
+  "channel": "Bull Of Bengal",
+  "v": "gHkdcSDmX9I",
+  "t": "00:02:10",
+  "quote": "থিটা ডিকে এটাকে আবার অনেকে টাইম ডিকেও বলে"
+ },
+ {
+  "id": "KB-1172",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "A bought option loses premium while the market has no momentum, and quickly when it turns back.",
+  "detail": "His call stayed short of the target near NIFTY 19,545 and would decay fast under 19,530 (expiry day).",
+  "use": "Add a time stop, or require momentum, for long options on expiry day.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:31:32",
+  "quote": "In option buying this is the issue Premium decays a bit if the market did not do momentum"
+ },
+ {
+  "id": "KB-1257",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "Time decay (theta) is the biggest enemy of the option buyer.",
+  "detail": "Time kills the premium, so he wants a fast move and exits a trade that goes sideways.",
+  "use": "A time stop for trades that do not move.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:00:02",
+  "quote": "sabase baraa dushman opshan baaing kaa jo hotaa hai vo taaim"
  }
 ];
 

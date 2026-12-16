@@ -734,6 +734,90 @@ const points: IvPoint[] = [
   "v": "YdQOakZD9IA",
   "t": "00:30:10",
   "quote": "haayar ekyooresee kaa matalab ye naheen ki haayar prophit hogaa"
+ },
+ {
+  "id": "KB-1056",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "He calls the trade a risky one and takes it only because the set-up formed.",
+  "detail": "He does not state a stop; the profit of about Rs 32,000 is one trade, his own figure.",
+  "use": "Do not use a single win as evidence; add a defined stop.",
+  "channel": "Prajwaltrades01",
+  "v": "AmXKcxrVhFU",
+  "t": "00:08:39",
+  "quote": "thoraa aaj riskee tred jaroor thaa lekin vahaan pe tred banataa thaa"
+ },
+ {
+  "id": "KB-1081",
+  "set": "S03",
+  "kind": "warning",
+  "claim": "Do not run an option-buying strategy unless your capital can take two to three times its historical drawdown.",
+  "detail": "He says the real drawdown can reach much more than the 3,000-4,000 shown.",
+  "use": "Set the book's capital from the maximum drawdown times 2-3.",
+  "channel": "Techno Charts",
+  "v": "cxYZF69n280",
+  "t": "00:05:13",
+  "quote": "jab tak etaleest jo historikal dro daaun kaa * 2 * 3 taaims hit naheen hotaa"
+ },
+ {
+  "id": "KB-1154",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Fix the day's maximum loss in rupees before the first trade.",
+  "detail": "His plan for the day is Rs 20,000 of risk, split over two or three trades of about Rs 5,000-10,000 each.",
+  "use": "Size each trade from a daily loss budget divided by the planned number of trades.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:02:44",
+  "quote": "Let's say in trade plan today we will take risk of 20,000"
+ },
+ {
+  "id": "KB-1177",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "An extra trade outside the plan is allowed only while the day's risk is not used up.",
+  "detail": "If the daily risk is safe take it, note the outcome and learn; if not, no trade.",
+  "use": "Gate every further entry on the remaining daily loss budget.",
+  "channel": "Power of Stocks (Subasish Pani)",
+  "v": "Qofnwi8BpWk",
+  "t": "00:32:12",
+  "quote": "Just ask yourself that is your risk per day is saved"
+ },
+ {
+  "id": "KB-1225",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "A correct entry should turn green within about a minute; if it turns red, do not add leverage.",
+  "detail": "An entry that is red from the start is a warning.",
+  "use": "Exit early (or size down) if the option is under the fill within a minute of entry.",
+  "channel": "Trade With Dr Devendra",
+  "v": "sQ39_9fZLD8",
+  "t": "00:08:41",
+  "quote": "agar vah red ho rahee hai to aapako usamen eksesiv levarej naheen karanaa hai"
+ },
+ {
+  "id": "KB-1261",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "After two losses in a row in one day, stop, close the terminal and review what went wrong.",
+  "detail": "Two straight losses mean you or the market is off that day.",
+  "use": "A daily stop of 2 consecutive losses.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "w8zSzTqFzdM",
+  "t": "00:26:00",
+  "quote": "doosaraa agar ek din men aapako do lagaataar los ho rahe hain"
+ },
+ {
+  "id": "KB-1293",
+  "set": "S03",
+  "kind": "rule",
+  "claim": "Win the small battles: do not hope for one big trade, take small profits repeatedly.",
+  "detail": "He says the occasional large winner will cover the stops; he says such a trade can be worth 3R, 4R or 5R.",
+  "use": "Judge the strategy on many small trades, not a single big one.",
+  "channel": "Upsurge Club",
+  "v": "ygk0xsV8pSc",
+  "t": "00:21:02",
+  "quote": "ek baar baraa kamaane kaa mat socho"
  }
 ];
 

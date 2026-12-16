@@ -3175,62 +3175,6 @@ const batch: IvBatch = {
  ],
  "notCoded": [
   {
-   "id": "KML-1",
-   "name": "Kamlainstitute: 9 EMA scalping on 5 minutes - a candle crossing the 9 EMA, a second breaking it, stop at the first's low",
-   "channel": "Kamlainstitute",
-   "videos": [
-    {
-     "v": "fJ_PTOfj2vY",
-     "title": "Nifty 1 Lot Setup | 9 EMA Scalping Strategy (Beginner Friendly)"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the target is only '1:2 or 1:3' and the 15-minute trend and the sideways filter are judged by eye",
-   "duplicateOf": null
-  },
-  {
-   "id": "DEV-1",
-   "name": "Dr Devendra: 1-minute option-buying scalps at a 5-minute structure's 50% level",
-   "channel": "Trade With Dr Devendra",
-   "videos": [
-    {
-     "v": "sQ39_9fZLD8",
-     "title": "Option Buying Scalping Strategy | Nifty & Sensex 1 Min / 5 Min SetupScalping"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the structure and its levels are drawn by hand",
-   "duplicateOf": null
-  },
-  {
-   "id": "DHV-1",
-   "name": "Dhruv is Trading: liquidity points, a market-structure shift and a 50% zone on 15 minutes",
-   "channel": "Dhruv is Trading",
-   "videos": [
-    {
-     "v": "b6b6MXpU2eo",
-     "title": "Best Intraday Liquidity Trading Strategy 2025 | Nifty Options | Hindi"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "liquidity, swings and the structure shift are judged on the chart",
-   "duplicateOf": null
-  },
-  {
-   "id": "P2D-1",
-   "name": "Profit2day: the 9:15-10:15 candle against yesterday's close (gap fill before 14:00)",
-   "channel": "Profit2day",
-   "videos": [
-    {
-     "v": "Tb8bZbsPgfI",
-     "title": "9:15 से 10:15 ⚫️ Candle नहीं पासों की मशीन बोलो इसको | Nifty Banknifty Secret candle Strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "no stop, and the level the market should reach is not defined",
-   "duplicateOf": null
-  },
-  {
    "id": "VGD-1",
    "name": "vinay gaddad: ORB 9:15-9:30 with VWAP and volume above its 20-bar average on one 5-minute close, 20-30% premium target or 14:45",
    "channel": "vinay gaddad",
@@ -3273,20 +3217,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "DEV-2",
-   "name": "Dr Devendra: the 9:45 15-minute setup",
-   "channel": "Trade With Dr Devendra",
-   "videos": [
-    {
-     "v": "0pWbe-Z-5Lg",
-     "title": "Advanced 09:45 Strategy for Nifty & Bank Nifty | 15-Min Option Trading Setup"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "formations and breakouts judged by eye",
-   "duplicateOf": null
-  },
-  {
    "id": "ECU-1",
    "name": "Ecom Udaan: the 9:15-9:30 range broken by a 5-minute candle above VWAP, 9:30-11:00 only",
    "channel": "Ecom Udaan",
@@ -3298,34 +3228,6 @@ const batch: IvBatch = {
    ],
    "status": "blocked",
    "reason": "it needs VWAP (index volume is not recorded)",
-   "duplicateOf": null
-  },
-  {
-   "id": "E2C-1",
-   "name": "Equity2Commodity: the 9:15-9:20 strategy with open-interest build-up",
-   "channel": "Equity2Commodity",
-   "videos": [
-    {
-     "v": "r9rpXQSo-0E",
-     "title": "9:15-9:20 TRADING STRATEGY INTRADAY | TRADING STRATEGY FOR OPTIONS| INTRADAY NIFTY TRADING STRATEGY"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the OI build-up and 'power transfer' are judged",
-   "duplicateOf": null
-  },
-  {
-   "id": "PRJ-1",
-   "name": "Prajwaltrades01: VWAP trades at hand-drawn levels",
-   "channel": "Prajwaltrades01",
-   "videos": [
-    {
-     "v": "AmXKcxrVhFU",
-     "title": "Intraday Profit 32,000 | Vwap strategy power | Nifty 50 Trading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the levels are drawn by hand",
    "duplicateOf": null
   },
   {
@@ -3343,20 +3245,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "MMR-1",
-   "name": "Market Maharathi: daily trend with a 15-minute Stochastic (7, 3, 2) at support and resistance",
-   "channel": "Market Maharathi - ( By Sujeet Singh )",
-   "videos": [
-    {
-     "v": "RNJ9obMJ4WE",
-     "title": "MY OPTION BUYING SETUP | ऑप्शन Buy करने का आसान तरीका | OPTION BUYING STRATEGY |#optionstrading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the trend and the support and resistance are judged on the chart",
-   "duplicateOf": null
-  },
-  {
    "id": "TCH-2",
    "name": "Trading Chanakya: pivots and Supertrend for selling ATM options",
    "channel": "Trading Chanakya",
@@ -3368,62 +3256,6 @@ const batch: IvBatch = {
    ],
    "status": "concept",
    "reason": "option selling, not buying",
-   "duplicateOf": null
-  },
-  {
-   "id": "UPS-1",
-   "name": "Upsurge Club with Priyank Sharma: 1-minute scalping, stop hunts and the 3-drive pattern",
-   "channel": "Upsurge Club",
-   "videos": [
-    {
-     "v": "ygk0xsV8pSc",
-     "title": "1 Minute SCALPING Strategy in Nifty | ft. Priyank Sharma"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the patterns are judged on the chart",
-   "duplicateOf": null
-  },
-  {
-   "id": "LMN-1",
-   "name": "Lemonn: 1-minute 10/20 or 20/50 EMA by India VIX, crossover then pullback",
-   "channel": "Lemonn",
-   "videos": [
-    {
-     "v": "2AVwrXEAr8I",
-     "title": "Win 8 Out of 10 Trades — 1-Min Nifty Scalping Setup"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the pullback entry is where the market 'pauses', judged live",
-   "duplicateOf": null
-  },
-  {
-   "id": "TCI-3",
-   "name": "Trading Cafe India: 1-minute range breakouts for option buying",
-   "channel": "TRADING CAFE INDIA",
-   "videos": [
-    {
-     "v": "wqBdp6fwwGY",
-     "title": "1 Minute Range Breakout Strategy For Option Buying"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the ranges are drawn live",
-   "duplicateOf": null
-  },
-  {
-   "id": "TNC-1",
-   "name": "Techno Charts: the option's 9:17-9:35 range breakout in AlgoTest, 25-point stop and trail",
-   "channel": "Techno Charts",
-   "videos": [
-    {
-     "v": "cxYZF69n280",
-     "title": "9:35 AM Option Buying Strategy | Algotrading in Algotest"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the premium picked at 9:17 is heard as Rs 1, Rs 10 and Rs 50",
    "duplicateOf": null
   },
   {
@@ -3469,34 +3301,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "TWJ-1",
-   "name": "Trade With Jitesh: Camarilla H3/L3 reversals and H4/L4 breakouts with the weekly CPR, hourly",
-   "channel": "Trade With Jitesh",
-   "videos": [
-    {
-     "v": "-J0jxkNZkBs",
-     "title": "The Most Powerful Strategy For Intraday for Nifty and Bank Nifty | Camarilla + CPR intraday Strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the entries are judged at the levels",
-   "duplicateOf": null
-  },
-  {
-   "id": "CSP-5",
-   "name": "CashParency: the Rs 180 (ITM) NIFTY option momentum algo in AlgoTest",
-   "channel": "CashParency Tv",
-   "videos": [
-    {
-     "v": "qpP5vEY_1yY",
-     "title": "best algorithmic trading strategy for Nifty option buying | algorithmic trading strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the entry time, stop and target are on screen, not spoken",
-   "duplicateOf": null
-  },
-  {
    "id": "SIN-1",
    "name": "Strategy in minutes: the '9:20 time machine' candles",
    "channel": "Strategy in minutes",
@@ -3508,20 +3312,6 @@ const batch: IvBatch = {
    ],
    "status": "incomplete",
    "reason": "Set 02 re-read in full: The whole method hangs on the time candle: the 5-minute candle at one of two time stamps that their 'Time Machine' indicator prints on a panel at 9:20 (example 11:30 and 14:15) [00:01:38-00:01:53, 00:02:32, 00:07:46]. He says the times come out of the code [00:07:59] and never says how they are worked out; the indicator and the course are sold through the description link [00:17:43]. Everything after the time candle is stated: green close above its high = signal, entry only on the break of a 0.01% buffer line beyond the signal candle [00:03:32-00:06:32], retracement candles re-arm the buffer [00:06:55], ATM or one strike ITM, never OTM [00:08:35-00:09:16], stop at the lowest point of the previous 12 five-minute candles or a two-red-two-green swing inside them [00:20:14-00:21:38], first target at least 1:2 [00:12:43], trailing to cost optional [00:13:17-00:14:13], exit at the next time stamp [00:15:30] or by 3:10 PM [00:16:43-00:16:59]. The earlier reason (the candle times are not given) is confirmed after the whole transcript: without the times there is no entry candle, and using his example times (11:30 / 14:15), a fixed clock time or every candle would invent the entry trigger. Recorded in full so it can be coded if the timing rule is ever published.",
-   "duplicateOf": null
-  },
-  {
-   "id": "KML-2",
-   "name": "Kamlainstitute: 20 EMA and pivots on 5 minutes, retest and a strong candle",
-   "channel": "Kamlainstitute",
-   "videos": [
-    {
-     "v": "X6AuARByQZo",
-     "title": "👉 Nifty 1 Lot Strategy 🔥 | 20 EMA + Pivot Points Se Daily Profit Kaise Kare😱"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the retest and the 'strong candle' are judged",
    "duplicateOf": null
   },
   {
@@ -3549,7 +3339,7 @@ const batch: IvBatch = {
     }
    ],
    "status": "incomplete",
-   "reason": "the settings are on screen only (563 words of captions)",
+   "reason": "Set 03 re-read in full: He builds a NIFTY option-buying strategy on the Quantman platform and shows a back-test, but the captions never say what makes the strategy enter: he only picks the instrument, a period of 14 and an 18/19 table value, and the entry and exit conditions are dragged on screen without being spoken [04:19-11:55]. The single-sentence trigger cannot be written; nothing is invented.",
    "duplicateOf": null
   },
   {
@@ -3719,6 +3509,20 @@ const batch: IvBatch = {
    "status": "incomplete",
    "reason": "Set 02: Only summarised here from his other video [00:08:13-00:08:53, 00:10:38, 00:21:15]: the call entry (a green candle closing above the green colour DEMA 21 and one confirming candle) and the DEMA flip as the exit are stated, but what makes the DEMA green or red, the put entry, the stop and the timeframe are left to that other video; the one-minute chart he uses has no candle colour on the desk. Recorded so a later set can read his DEMA video.",
    "duplicateOf": null
+  },
+  {
+   "id": "TWJ-2",
+   "name": "Trade With Jitesh: Trade With Jitesh weekly CPR + weekly Camarilla on the 1-hour chart: swing trades of 1,200-2,000 points a week",
+   "channel": "Trade With Jitesh",
+   "videos": [
+    {
+     "v": "-J0jxkNZkBs",
+     "title": "The Most Powerful Strategy For Intraday for Nifty and Bank Nifty | Camarilla + CPR intraday Strategy"
+    }
+   ],
+   "status": "blocked",
+   "reason": "Set 03: The method he teaches first uses the WEEKLY CPR and the weekly Camarilla levels on a 1-hour chart, with trades held for days ('1500 points in a week') [07:00-09:45]; the desk has no weekly levels and no long history, and the trades are positional. The daily-level 5-minute version is coded in TWJ-1.",
+   "duplicateOf": null
   }
  ],
  "search": [
@@ -3782,9 +3586,11 @@ const batch: IvBatch = {
    "uploaded": "2025-08-16",
    "minutes": 6,
    "captions": "YouTube captions (hi)",
-   "what": "DHV-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "DHV-01: coded, paper trading",
+   "coded": [
+    "DHV-01"
+   ],
+   "knowledge": 9
   },
   {
    "id": "NCtuhOhyYc8",
@@ -3808,9 +3614,11 @@ const batch: IvBatch = {
    "uploaded": "2025-08-24",
    "minutes": 31,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "UPS-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "UPS-01: coded, paper trading",
+   "coded": [
+    "UPS-01"
+   ],
+   "knowledge": 10
   },
   {
    "id": "9PZ80V3L59I",
@@ -3860,9 +3668,11 @@ const batch: IvBatch = {
    "uploaded": "2026-11-03",
    "minutes": 9,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "PRJ-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "PRJ-01: coded, paper trading",
+   "coded": [
+    "PRJ-01"
+   ],
+   "knowledge": 5
   },
   {
    "id": "bRC_IPcuhwI",
@@ -3914,9 +3724,11 @@ const batch: IvBatch = {
    "uploaded": "2026-05-20",
    "minutes": 16,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "DEV-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "DEV-01: coded, paper trading",
+   "coded": [
+    "DEV-01"
+   ],
+   "knowledge": 11
   },
   {
    "id": "Tb8bZbsPgfI",
@@ -3926,9 +3738,11 @@ const batch: IvBatch = {
    "uploaded": "2023-01-19",
    "minutes": 20,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "P2D-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "P2D-01: coded, paper trading",
+   "coded": [
+    "P2D-01"
+   ],
+   "knowledge": 9
   },
   {
    "id": "Ow3YkBfuanA",
@@ -3950,9 +3764,11 @@ const batch: IvBatch = {
    "uploaded": "2026-01-20",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "KML-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "KML-01: coded, paper trading",
+   "coded": [
+    "KML-01"
+   ],
+   "knowledge": 9
   },
   {
    "id": "Vn1flQ9rAss",
@@ -3976,9 +3792,11 @@ const batch: IvBatch = {
    "uploaded": "2025-10-06",
    "minutes": 18,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TCI-3: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "TCI-03: coded, paper trading",
+   "coded": [
+    "TCI-03"
+   ],
+   "knowledge": 10
   },
   {
    "id": "jppmjKx9GOc",
@@ -4002,9 +3820,11 @@ const batch: IvBatch = {
    "uploaded": "2026-11-27",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "MMR-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "MMR-02: coded, paper trading",
+   "coded": [
+    "MMR-02"
+   ],
+   "knowledge": 9
   },
   {
    "id": "_IiquET-V5o",
@@ -4028,9 +3848,11 @@ const batch: IvBatch = {
    "uploaded": "2026-04-10",
    "minutes": 14,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "LMN-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "LMN-03: coded, paper trading",
+   "coded": [
+    "LMN-03"
+   ],
+   "knowledge": 11
   },
   {
    "id": "vgb-ygb6isM",
@@ -4134,9 +3956,11 @@ const batch: IvBatch = {
    "uploaded": "2024-07-12",
    "minutes": 15,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TWJ-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "TWJ-01: coded, paper trading; TWJ-2: needs data the desk lacks",
+   "coded": [
+    "TWJ-01"
+   ],
+   "knowledge": 8
   },
   {
    "id": "RmkQUmRuwwQ",
@@ -4206,9 +4030,11 @@ const batch: IvBatch = {
    "uploaded": "2023-04-08",
    "minutes": 25,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "DEV-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "DEV-02: coded, paper trading",
+   "coded": [
+    "DEV-02"
+   ],
+   "knowledge": 15
   },
   {
    "id": "6R7SG54FhT8",
@@ -4244,9 +4070,11 @@ const batch: IvBatch = {
    "uploaded": "2022-11-07",
    "minutes": 8,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "E2C-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "E2C-01: coded, paper trading",
+   "coded": [
+    "E2C-01"
+   ],
+   "knowledge": 7
   },
   {
    "id": "wg55bLjOco4",
@@ -4296,9 +4124,11 @@ const batch: IvBatch = {
    "uploaded": "2025-08-30",
    "minutes": 16,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "CSP-5: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "CSP-05: coded, paper trading",
+   "coded": [
+    "CSP-05"
+   ],
+   "knowledge": 9
   },
   {
    "id": "ixaEPjs9eAA",
@@ -4320,9 +4150,11 @@ const batch: IvBatch = {
    "uploaded": "2024-12-05",
    "minutes": 8,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TNC-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "TNC-01: coded, paper trading",
+   "coded": [
+    "TNC-01"
+   ],
+   "knowledge": 9
   },
   {
    "id": "tOP5TjGFhoA",
@@ -4356,9 +4188,11 @@ const batch: IvBatch = {
    "uploaded": "2026-03-15",
    "minutes": 20,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "KML-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "KML-02: coded, paper trading",
+   "coded": [
+    "KML-02"
+   ],
+   "knowledge": 10
   },
   {
    "id": "ejQiprVeitI",
@@ -4396,7 +4230,7 @@ const batch: IvBatch = {
    "captions": "YouTube auto-captions (hi-orig)",
    "what": "MGK-1: rules incomplete (kept inactive)",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 2
   },
   {
    "id": "z2Lydo9p7N4",
