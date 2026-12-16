@@ -5789,11 +5789,11 @@
    "cites": [],
    "status": "coded",
    "market": "NIFTY options",
-   "name": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: a green close above its high buys the ATM call (red below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
+   "name": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: the first print above its high buys the ATM call (below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
    "timeframes": [
     "15m"
    ],
-   "summary": "Prabhat Sir marks the high and low of the previous day's last 15-minute candle (15:15-15:30), the quarter-hour he says belongs to big players planning the next day, and trades its break on the next day's 15-minute chart; a high breaks only with a green candle and a low only with a red one. If the 9:15 candle itself makes the break he does not enter, because the first 15 minutes trap retail traders, but waits for that candle's own high (low) to break; any later breakout candle is entered directly. The stop is the breakout candle's other end, taken only when a 15-minute candle closes beyond it; half is booked at 1:1 and the rest trailed in profit. He skips the method, or trades it small, on a gap of about 80-100 NIFTY points or more. His five NIFTY examples all reach at least 1:1 in his telling. Both sides are coded on NIFTY.",
+   "summary": "Prabhat Sir marks the high and low of the previous day's last 15-minute candle (15:15-15:30), the quarter-hour he says belongs to big players planning the next day, and trades its break on the next day's 15-minute chart; a high breaks only with a green candle and a low only with a red one. If the 9:15 candle itself makes the break he does not enter, because the first 15 minutes trap retail traders, but waits for that candle's own high (low) to break; any later breakout candle is entered directly, the moment the level breaks. The stop is the breakout candle's other end, taken only when a 15-minute candle closes beyond it; half is booked at 1:1 and the rest trailed in profit. He skips the method, or trades it small, on a gap of about 80-100 NIFTY points or more. His five NIFTY examples all reach at least 1:1 in his telling. Both sides are coded on NIFTY.",
    "rules": [
     {
      "kind": "timeframe",
@@ -5883,6 +5883,19 @@
       [
        "VMgd1_xxhac",
        "00:12:43"
+      ]
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "Later candle: as soon as it breaks",
+     "tag": "E",
+     "text": "From the second candle on there is no condition: as soon as the level breaks, enter right there.",
+     "quote": "jaise hee brek huaa ham yaheen pe entree maarenge",
+     "times": [
+      [
+       "VMgd1_xxhac",
+       "00:16:09"
       ]
      ]
     },
@@ -5995,9 +6008,17 @@
     },
     {
      "kind": "entry",
-     "label": "Later candle: at its close",
+     "label": "Later candle: at the break",
      "tag": "A",
-     "text": "Completed by us: he enters 'directly' on the break, but also says a high breaks only with a green candle, and a 15-minute candle shows its colour when it closes. So from the 9:30 candle on, a green candle that closes above the high buys the call at that close, and a red one that closes below the low buys the put.",
+     "text": "Completed by us: from the 9:30 candle on, after a 15-minute candle has closed at or inside the level, the first NIFTY one-minute print above the high buys the call and the first below the low buys the put. If the price is beyond the level already (a gap, or it broke while another trade was open), the break is made by the first candle of the right colour, as in his examples at 16:53 and 18:58; it enters at that candle's close, which shows the colour.",
+     "quote": "",
+     "times": []
+    },
+    {
+     "kind": "stop",
+     "label": "Stop of a candle still forming",
+     "tag": "A",
+     "text": "Completed by us: entered inside a 15-minute candle, the stop is still that breakout candle's low (high for a put), known when it closes, so the stop and 1:1 are read from that close on. If its first print is the break and stays its lowest, the low of the candle before it is used. The position is sized on the candle's low so far.",
      "quote": "",
      "times": []
     },
@@ -6037,7 +6058,7 @@
      "kind": "management",
      "label": "Trades and re-entries",
      "tag": "A",
-     "text": "Completed by us: entries from 9:30 to 15:00, at most 3 trades a day, one position at a time (the plan's defaults). A break while a trade is open, or on the candle that ends it, is not traded; the next candle of the right colour that closes beyond the level can be. After a trade its side waits for a 15-minute close back at or through its level (the close that ends the trade counts) before a new breakout candle can enter.",
+     "text": "Completed by us: entries from 9:30 to 15:00, at most 3 trades a day, one position at a time (the plan's defaults). A break while a trade is open, or on the candle that ends it, is not traded; the next candle of the right colour that closes beyond the level can be. After a trade its side waits for a 15-minute close back at or through its level (the close that ends the trade counts) before a new break can enter.",
      "quote": "",
      "times": []
     },
@@ -6065,8 +6086,8 @@
       "VMgd1_xxhac",
       "00:12:43"
      ],
-     "enter 'directly' on the breakout, but a break needs a green (red) candle, which is known only at its close",
-     "entry at the close of the green (red) 15-minute candle that closes beyond the level"
+     "he enters 'directly', as soon as it breaks, but also says a break needs a green (red) candle",
+     "the first print beyond the level after a close at or inside it; if the price was beyond it already, the close of the first candle of the right colour"
     ],
     [
      "aadhaa kvaantitee ko esael trel karate hue aap jaa sakate hain",

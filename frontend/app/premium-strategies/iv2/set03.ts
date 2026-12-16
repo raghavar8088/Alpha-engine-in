@@ -5060,7 +5060,7 @@ const batch: IvBatch = {
      "kind": "entry",
      "label": "Cross and retest",
      "tag": "A",
-     "text": "Completed by us: a cross is a 5-minute candle that opens at or under a level and closes above it (opens at or over it and closes below it for a put); the level is armed once a day. The retest (the plan's default) is the first later 5-minute candle whose low is at or under the level plus 0.05% (high at or over the level minus 0.05% for a put) and that closes beyond the level again; the entry is decided at its close. A close back through the level before that cancels it. It trades only when the retest candle's 50 EMA side agrees with the direction. If several levels retest at once the nearest to the close is taken.",
+     "text": "Completed by us: a cross is a 5-minute candle that opens at or under a level and closes above it (opens at or over it and closes below it for a put); the level is armed once a day. He enters 'as soon as the next candle takes the retest', so the retest is the first later NIFTY one-minute print back at or through the level, and the entry is that print. A print more than 0.05% through the level has broken it back and is no retest; that, a retest against the 50 EMA side and one while a position is open use the level up without a trade. If one print retests several levels the nearest is taken.",
      "quote": "",
      "times": []
     },
@@ -5124,151 +5124,164 @@ const batch: IvBatch = {
      },
      "why": "he says 1:2 but his stop and target are 10 and 25 points",
      "coded": "the stated 10 and 25 points are used"
+    },
+    {
+     "term": "jaise hee nekst kaindal yahaan par reeitest legee meree yahaan par entree ho jaaegee",
+     "at": {
+      "v": "UTIQMV8dpVo",
+      "t": "00:10:56"
+     },
+     "why": "how near the price must come for a retest",
+     "coded": "the first one-minute print back at or through the level, at most 0.05% through it"
     }
    ],
    "duplicateCheck": "None: LS-05 sweeps round-number levels and closes back inside; this method is a first touch or a cross-and-retest with a fixed 10-point stop and 25-point target. LWM-01 is this channel's magic-pivot method.",
    "checks": {
     "lookahead": true,
     "fills": true,
-    "signals": 78,
-    "trades": 78,
-    "cuts": 246,
+    "signals": 82,
+    "trades": 82,
+    "cuts": 3223,
     "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
    },
    "backtest": {
-    "trades": 78,
-    "wins": 34,
-    "win_rate": 43.6,
-    "net": -60242.56,
-    "return_pct": -6.024,
-    "profit_factor": 0.85,
-    "max_dd_pct": 12.69,
-    "days_traded": 31,
+    "trades": 82,
+    "wins": 26,
+    "win_rate": 31.7,
+    "net": -151691.07,
+    "return_pct": -15.169,
+    "profit_factor": 0.68,
+    "max_dd_pct": 16.49,
+    "days_traded": 32,
     "green_days": 12,
     "curve": [
      [
       "2026-10-06",
-      986488.29
+      976929.9
      ],
      [
       "2026-10-08",
-      992958.67
+      978052.31
+     ],
+     [
+      "2026-10-09",
+      983586.85
      ],
      [
       "2026-10-12",
-      975036.78
+      962783.8
      ],
      [
       "2026-10-13",
-      986748.39
+      995935.84
      ],
      [
       "2026-10-14",
-      968529.72
+      982220.56
      ],
      [
       "2026-10-15",
-      976099.93
+      1010997.32
      ],
      [
       "2026-10-16",
-      1004785.18
+      1015805.84
      ],
      [
       "2026-10-19",
-      971902.4
+      977714.44
      ],
      [
       "2026-10-21",
-      967590.76
+      972611.25
      ],
      [
       "2026-10-22",
-      966129.23
+      971914.44
      ],
      [
       "2026-10-23",
-      964214.11
+      975481.82
      ],
      [
       "2026-10-26",
-      950488.11
+      962678.15
      ],
      [
       "2026-10-27",
-      895825.63
+      969915.79
      ],
      [
       "2026-10-28",
-      889374.84
+      960192.3
      ],
      [
       "2026-10-29",
-      905625.25
+      985545.1
      ],
      [
       "2026-10-30",
-      909272.9
+      978665.59
      ],
      [
       "2026-11-02",
-      904398.49
+      987875.58
      ],
      [
       "2026-11-03",
-      886881.38
+      926883.86
      ],
      [
       "2026-11-04",
-      883462.0
+      932111.3
      ],
      [
       "2026-11-05",
-      877259.27
+      915454.79
      ],
      [
       "2026-11-06",
-      905764.7
+      910271.27
      ],
      [
       "2026-11-09",
-      943366.25
+      928323.29
      ],
      [
       "2026-11-11",
-      940841.32
+      917965.86
      ],
      [
       "2026-11-12",
-      931022.68
+      916366.19
      ],
      [
       "2026-11-13",
-      923073.05
+      909868.79
      ],
      [
       "2026-11-16",
-      911867.51
+      888049.37
      ],
      [
       "2026-11-17",
-      932526.06
+      880932.08
      ],
      [
       "2026-11-20",
-      921708.42
+      856363.22
      ],
      [
       "2026-11-26",
-      934134.21
+      853287.85
      ],
      [
       "2026-11-27",
-      937241.0
+      856884.94
      ],
      [
       "2026-11-30",
-      939757.44
+      848308.93
      ]
     ]
    },
@@ -5282,8 +5295,8 @@ const batch: IvBatch = {
    "id": "LWM-03",
    "version": "v1",
    "batch": "set03",
-   "name": "Rising line through the last two higher 5-minute fractal lows on NIFTY: a later touch closing green above it buys the ATM call; stop the touch low, at most 15 points; target 25 points",
-   "full": "Rising line through the last two higher 5-minute fractal lows on NIFTY: a later touch closing green above it buys the ATM call; stop the touch low, at most 15 points; target 25 points",
+   "name": "Rising line through the last two higher 5-minute fractal lows on NIFTY: the third touch, the first print back at the line, buys the ATM call; stop 15 points, target 25 points",
+   "full": "Rising line through the last two higher 5-minute fractal lows on NIFTY: the third touch, the first print back at the line, buys the ATM call; stop 15 points, target 25 points",
    "status": "coded",
    "readiness": "assumptions",
    "channel": "Learn With Mishan",
@@ -5321,6 +5334,19 @@ const batch: IvBatch = {
       {
        "v": "UTIQMV8dpVo",
        "t": "00:03:26"
+      }
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "Enter at the third touch",
+     "tag": "E",
+     "text": "The entry is always to be made at the third touch of the trend line.",
+     "quote": "thard tach par aapako apanee entree banaanee hai",
+     "times": [
+      {
+       "v": "UTIQMV8dpVo",
+       "t": "00:03:35"
       }
      ]
     },
@@ -5375,7 +5401,7 @@ const batch: IvBatch = {
      "kind": "entry",
      "label": "The third touch",
      "tag": "A",
-     "text": "Completed by us: the first two touches are the two fractal lows; the third touch is the first later closed 5-minute candle whose low is at or under the line plus 0.05% and that closes above the line and is green (the plan's pullback-to-an-average default). The entry is decided at that candle's close. A close under the line voids it, and each line gives one entry at most, also when a position is open and the touch is passed over.",
+     "text": "Completed by us: the first two touches are the two fractal lows; the third touch is the first NIFTY one-minute print that comes down from above to within 0.05% of the line (he calls the touch area a zone), and the entry is that print. A print more than 0.05% under the line, or a 5-minute close under it, breaks the line; each line gives one entry at most, also when a position is open and the touch is passed over.",
      "quote": "",
      "times": []
     },
@@ -5383,7 +5409,7 @@ const batch: IvBatch = {
      "kind": "stop",
      "label": "Stop",
      "tag": "A",
-     "text": "Completed by us: the stop is the touch candle's low, but never more than 15 NIFTY points under the entry (his limit); a NIFTY print at or under it sells the position.",
+     "text": "Completed by us: the stop is 15 NIFTY points under the entry, the most he allows, which puts it under the line; a NIFTY print at or under it sells the position.",
      "quote": "",
      "times": []
     },
@@ -5427,141 +5453,157 @@ const batch: IvBatch = {
       "v": "UTIQMV8dpVo",
       "t": "00:03:26"
      },
-     "why": "the third touch is the entry, but which candle on it is not said",
-     "coded": "the first later candle that touches the line and closes green above it"
+     "why": "the third touch is the entry, but how near the price must come is not said",
+     "coded": "the first one-minute print that comes down to within 0.05% of the line"
     }
    ],
    "duplicateCheck": "None: no book on the desk trades a third touch of a rising 5-minute fractal-low line with a 15-point-capped stop and a 25-point target.",
    "checks": {
     "lookahead": true,
     "fills": true,
-    "signals": 54,
-    "trades": 54,
-    "cuts": 246,
+    "signals": 68,
+    "trades": 68,
+    "cuts": 3223,
     "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
    },
    "backtest": {
-    "trades": 54,
-    "wins": 26,
-    "win_rate": 48.1,
-    "net": 16146.6,
-    "return_pct": 1.615,
-    "profit_factor": 1.06,
-    "max_dd_pct": 9.39,
-    "days_traded": 28,
-    "green_days": 15,
+    "trades": 68,
+    "wins": 23,
+    "win_rate": 33.8,
+    "net": -137674.84,
+    "return_pct": -13.767,
+    "profit_factor": 0.61,
+    "max_dd_pct": 15.29,
+    "days_traded": 32,
+    "green_days": 13,
     "curve": [
      [
       "2026-10-06",
-      996732.3
+      1000207.29
      ],
      [
       "2026-10-07",
-      1006607.93
+      985217.84
+     ],
+     [
+      "2026-10-08",
+      977564.55
      ],
      [
       "2026-10-09",
-      1017357.51
+      978122.26
+     ],
+     [
+      "2026-10-12",
+      970519.29
      ],
      [
       "2026-10-13",
-      1052459.68
+      1010680.3
      ],
      [
       "2026-10-14",
-      1057588.46
+      1008081.34
      ],
      [
       "2026-10-15",
-      1062913.69
+      994195.03
      ],
      [
       "2026-10-16",
-      1048993.04
+      968867.95
      ],
      [
       "2026-10-19",
-      1037888.14
+      956881.4
+     ],
+     [
+      "2026-10-21",
+      946028.36
      ],
      [
       "2026-10-22",
-      1052545.45
+      937112.96
      ],
      [
       "2026-10-23",
-      1049815.4
+      937257.15
      ],
      [
       "2026-10-26",
-      1064301.86
+      936055.32
+     ],
+     [
+      "2026-10-27",
+      936064.54
      ],
      [
       "2026-10-28",
-      1072351.12
+      930295.82
      ],
      [
       "2026-10-29",
-      1075850.49
+      932749.92
      ],
      [
       "2026-10-30",
-      1069498.39
+      920524.44
      ],
      [
       "2026-11-03",
-      1093595.54
-     ],
-     [
-      "2026-11-04",
-      1112811.93
+      959871.71
      ],
      [
       "2026-11-05",
-      1114839.83
+      966266.8
      ],
      [
       "2026-11-06",
-      1121294.19
+      972620.81
      ],
      [
       "2026-11-09",
-      1072266.18
+      909969.28
      ],
      [
       "2026-11-11",
-      1067233.16
+      909905.63
      ],
      [
       "2026-11-12",
-      1060720.22
+      911479.53
      ],
      [
       "2026-11-13",
-      1050858.6
+      921536.92
      ],
      [
       "2026-11-16",
-      1047869.73
+      919794.43
      ],
      [
       "2026-11-17",
-      1044130.41
+      887442.05
      ],
      [
       "2026-11-19",
-      1047767.91
+      890418.19
      ],
      [
       "2026-11-20",
-      1028704.94
+      872777.5
+     ],
+     [
+      "2026-11-26",
+      864302.2
      ],
      [
       "2026-11-27",
-      1016014.56
+      856152.4
      ],
      [
       "2026-11-30",
-      1016146.6
+      862325.16
      ]
     ]
    },
@@ -11032,13 +11074,13 @@ const batch: IvBatch = {
   },
   {
    "id": "LWM-03",
-   "name": "Rising line through the last two higher 5-minute fractal lows on NIFTY: a later touch closing green above it buys the ATM call; stop the touch low, at most 15 points; target 25 points",
+   "name": "Rising line through the last two higher 5-minute fractal lows on NIFTY: the third touch, the first print back at the line, buys the ATM call; stop 15 points, target 25 points",
    "channel": "Learn With Mishan",
    "v": "UTIQMV8dpVo",
    "title": "Nifty Options Masterclass #3 || Entry Method and Strategy || LWM #scalping  #nifty #learntrading",
    "sid": "LWM-03",
    "origin": "completed",
-   "newName": "Rising line through the last two higher 5-minute fractal lows on NIFTY: a later touch closing green above it buys the ATM call; stop the touch low, at most 15 points; target 25 points",
+   "newName": "Rising line through the last two higher 5-minute fractal lows on NIFTY: the third touch, the first print back at the line, buys the ATM call; stop 15 points, target 25 points",
    "status": "coded",
    "reason": "a further method found in the same video",
    "reread": true

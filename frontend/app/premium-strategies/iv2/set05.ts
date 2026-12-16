@@ -6635,7 +6635,7 @@ const batch: IvBatch = {
    "minutes": 10,
    "summary": "The second setup of Groww's NIFTY opening-range back-test marks the first 30 minutes; price breaks out, comes back to test the range and that retest is the entry, only on narrow-range days and only when the retest comes within an hour of the breakout. For option buying the best days were expiry day or the day before. The stop is a 1-minute close beyond the range's other end, the exit 3:29 PM; fixed targets did worse. Coded on NIFTY with both sides.",
    "timeframes": [
-    "5m",
+    "1m",
     "30m"
    ],
    "cites": [],
@@ -6650,6 +6650,19 @@ const batch: IvBatch = {
       {
        "v": "-vVYU3-ZmFs",
        "t": "00:01:14"
+      }
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "The retest is the entry",
+     "tag": "E",
+     "text": "Price breaks out, comes back and tests the range, and that is the entry.",
+     "quote": "renj ko test karataa hai aur vahee aapakee entree hai",
+     "times": [
+      {
+       "v": "-vVYU3-ZmFs",
+       "t": "00:01:20"
       }
      ]
     },
@@ -6764,7 +6777,7 @@ const batch: IvBatch = {
      "kind": "setup",
      "label": "Breakout and retest",
      "tag": "A",
-     "text": "Completed by us: breakout = the first 5-minute candle after the range (starting at 09:45 or later) that closes beyond the range's high (low); retest = the first later 5-minute candle of the day that comes back to the level (low at or under high + 0.05% for a long; mirror) and closes back beyond it, with its close at most 60 minutes after the breakout candle's close (the plan's breakout / retest definitions; 5 minutes is the plan's default timeframe); the option is bought at that retest close. A close back through the level before the retest cancels it. Both sides are watched and the first retest of the day is the one trade; entries before 15:00 only.",
+     "text": "Completed by us: breakout = the first NIFTY one-minute print beyond the range's high (low) after 09:45, read as in the same test's first set-up (GRW-02); retest = the first later print back at or through that edge, at most 60 minutes after the breakout print, and the option is bought at that print, because he calls the retest the entry. A print more than 0.05% through the edge is a failed breakout, not a retest. Each side's first breakout is watched, and the first retest of the day is the one trade; entries before 15:00 only.",
      "quote": "",
      "times": []
     },
@@ -6827,43 +6840,48 @@ const batch: IvBatch = {
      },
      "why": "counting unit",
      "coded": "trading days before the current expiry (0 or 1)"
+    },
+    {
+     "term": "renj ko test karataa hai aur vahee aapakee entree hai",
+     "at": {
+      "v": "-vVYU3-ZmFs",
+      "t": "00:01:20"
+     },
+     "why": "on which candle the breakout and the test are read",
+     "coded": "on the one-minute prints, at most 0.05% through the edge"
     }
    ],
    "duplicateCheck": "Nearest: TSC-01 (narrow first 5-minute candle from 9:25, green close above it after the retest, 2R) and MOS-01. This one uses the 30-minute range, a retest within 1 hour, a 1-minute close stop, no target and the expiry-day filter: different.",
    "checks": {
     "lookahead": true,
     "fills": true,
-    "signals": 4,
-    "trades": 4,
-    "cuts": 246,
+    "signals": 3,
+    "trades": 3,
+    "cuts": 3223,
     "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
    },
    "backtest": {
-    "trades": 4,
-    "wins": 2,
-    "win_rate": 50.0,
-    "net": -13058.39,
-    "return_pct": -1.306,
-    "profit_factor": 0.14,
-    "max_dd_pct": 1.51,
-    "days_traded": 4,
-    "green_days": 2,
+    "trades": 3,
+    "wins": 1,
+    "win_rate": 33.3,
+    "net": -12052.63,
+    "return_pct": -1.205,
+    "profit_factor": 0.28,
+    "max_dd_pct": 1.66,
+    "days_traded": 3,
+    "green_days": 1,
     "curve": [
      [
-      "2026-10-16",
-      1001107.99
-     ],
-     [
       "2026-10-27",
-      994088.7
+      991852.28
      ],
      [
       "2026-11-16",
-      985989.1
+      983372.29
      ],
      [
       "2026-11-17",
-      986941.61
+      987947.37
      ]
     ]
    },

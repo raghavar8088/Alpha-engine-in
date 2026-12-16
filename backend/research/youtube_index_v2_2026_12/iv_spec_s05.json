@@ -4363,7 +4363,7 @@
    "market": "NIFTY options",
    "name": "30-minute opening-range retest on NIFTY: on narrow-range days, expiry day or the day before, a retest within 1 hour of the breakout buys the ATM call (put); stop a 1-minute close at the range's other end, no target, out 15:14",
    "timeframes": [
-    "5m",
+    "1m",
     "30m"
    ],
    "summary": "The second setup of Groww's NIFTY opening-range back-test marks the first 30 minutes; price breaks out, comes back to test the range and that retest is the entry, only on narrow-range days and only when the retest comes within an hour of the breakout. For option buying the best days were expiry day or the day before. The stop is a 1-minute close beyond the range's other end, the exit 3:29 PM; fixed targets did worse. Coded on NIFTY with both sides.",
@@ -4378,6 +4378,19 @@
       [
        "-vVYU3-ZmFs",
        "00:01:14"
+      ]
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "The retest is the entry",
+     "tag": "E",
+     "text": "Price breaks out, comes back and tests the range, and that is the entry.",
+     "quote": "renj ko test karataa hai aur vahee aapakee entree hai",
+     "times": [
+      [
+       "-vVYU3-ZmFs",
+       "00:01:20"
       ]
      ]
     },
@@ -4492,7 +4505,7 @@
      "kind": "setup",
      "label": "Breakout and retest",
      "tag": "A",
-     "text": "Completed by us: breakout = the first 5-minute candle after the range (starting at 09:45 or later) that closes beyond the range's high (low); retest = the first later 5-minute candle of the day that comes back to the level (low at or under high + 0.05% for a long; mirror) and closes back beyond it, with its close at most 60 minutes after the breakout candle's close (the plan's breakout / retest definitions; 5 minutes is the plan's default timeframe); the option is bought at that retest close. A close back through the level before the retest cancels it. Both sides are watched and the first retest of the day is the one trade; entries before 15:00 only.",
+     "text": "Completed by us: breakout = the first NIFTY one-minute print beyond the range's high (low) after 09:45, read as in the same test's first set-up (GRW-02); retest = the first later print back at or through that edge, at most 60 minutes after the breakout print, and the option is bought at that print, because he calls the retest the entry. A print more than 0.05% through the edge is a failed breakout, not a retest. Each side's first breakout is watched, and the first retest of the day is the one trade; entries before 15:00 only.",
      "quote": "",
      "times": []
     },
@@ -4555,6 +4568,15 @@
      ],
      "counting unit",
      "trading days before the current expiry (0 or 1)"
+    ],
+    [
+     "renj ko test karataa hai aur vahee aapakee entree hai",
+     [
+      "-vVYU3-ZmFs",
+      "00:01:20"
+     ],
+     "on which candle the breakout and the test are read",
+     "on the one-minute prints, at most 0.05% through the edge"
     ]
    ],
    "duplicateCheck": "Nearest: TSC-01 (narrow first 5-minute candle from 9:25, green close above it after the retest, 2R) and MOS-01. This one uses the 30-minute range, a retest within 1 hour, a 1-minute close stop, no target and the expiry-day filter: different."

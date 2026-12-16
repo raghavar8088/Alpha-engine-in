@@ -3553,7 +3553,7 @@
      "kind": "entry",
      "label": "Cross and retest",
      "tag": "A",
-     "text": "Completed by us: a cross is a 5-minute candle that opens at or under a level and closes above it (opens at or over it and closes below it for a put); the level is armed once a day. The retest (the plan's default) is the first later 5-minute candle whose low is at or under the level plus 0.05% (high at or over the level minus 0.05% for a put) and that closes beyond the level again; the entry is decided at its close. A close back through the level before that cancels it. It trades only when the retest candle's 50 EMA side agrees with the direction. If several levels retest at once the nearest to the close is taken.",
+     "text": "Completed by us: a cross is a 5-minute candle that opens at or under a level and closes above it (opens at or over it and closes below it for a put); the level is armed once a day. He enters 'as soon as the next candle takes the retest', so the retest is the first later NIFTY one-minute print back at or through the level, and the entry is that print. A print more than 0.05% through the level has broken it back and is no retest; that, a retest against the 50 EMA side and one while a position is open use the level up without a trade. If one print retests several levels the nearest is taken.",
      "quote": "",
      "times": []
     },
@@ -3617,6 +3617,15 @@
      ],
      "he says 1:2 but his stop and target are 10 and 25 points",
      "the stated 10 and 25 points are used"
+    ],
+    [
+     "jaise hee nekst kaindal yahaan par reeitest legee meree yahaan par entree ho jaaegee",
+     [
+      "UTIQMV8dpVo",
+      "00:10:56"
+     ],
+     "how near the price must come for a retest",
+     "the first one-minute print back at or through the level, at most 0.05% through it"
     ]
    ],
    "duplicateCheck": "None: LS-05 sweeps round-number levels and closes back inside; this method is a first touch or a cross-and-retest with a fixed 10-point stop and 25-point target. LWM-01 is this channel's magic-pivot method."
@@ -3630,7 +3639,7 @@
    "cites": [],
    "status": "coded",
    "market": "NIFTY options",
-   "name": "Rising line through the last two higher 5-minute fractal lows on NIFTY: a later touch closing green above it buys the ATM call; stop the touch low, at most 15 points; target 25 points",
+   "name": "Rising line through the last two higher 5-minute fractal lows on NIFTY: the third touch, the first print back at the line, buys the ATM call; stop 15 points, target 25 points",
    "timeframes": [
     "5m"
    ],
@@ -3659,6 +3668,19 @@
       [
        "UTIQMV8dpVo",
        "00:03:26"
+      ]
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "Enter at the third touch",
+     "tag": "E",
+     "text": "The entry is always to be made at the third touch of the trend line.",
+     "quote": "thard tach par aapako apanee entree banaanee hai",
+     "times": [
+      [
+       "UTIQMV8dpVo",
+       "00:03:35"
       ]
      ]
     },
@@ -3713,7 +3735,7 @@
      "kind": "entry",
      "label": "The third touch",
      "tag": "A",
-     "text": "Completed by us: the first two touches are the two fractal lows; the third touch is the first later closed 5-minute candle whose low is at or under the line plus 0.05% and that closes above the line and is green (the plan's pullback-to-an-average default). The entry is decided at that candle's close. A close under the line voids it, and each line gives one entry at most, also when a position is open and the touch is passed over.",
+     "text": "Completed by us: the first two touches are the two fractal lows; the third touch is the first NIFTY one-minute print that comes down from above to within 0.05% of the line (he calls the touch area a zone), and the entry is that print. A print more than 0.05% under the line, or a 5-minute close under it, breaks the line; each line gives one entry at most, also when a position is open and the touch is passed over.",
      "quote": "",
      "times": []
     },
@@ -3721,7 +3743,7 @@
      "kind": "stop",
      "label": "Stop",
      "tag": "A",
-     "text": "Completed by us: the stop is the touch candle's low, but never more than 15 NIFTY points under the entry (his limit); a NIFTY print at or under it sells the position.",
+     "text": "Completed by us: the stop is 15 NIFTY points under the entry, the most he allows, which puts it under the line; a NIFTY print at or under it sells the position.",
      "quote": "",
      "times": []
     },
@@ -3765,8 +3787,8 @@
       "UTIQMV8dpVo",
       "00:03:26"
      ],
-     "the third touch is the entry, but which candle on it is not said",
-     "the first later candle that touches the line and closes green above it"
+     "the third touch is the entry, but how near the price must come is not said",
+     "the first one-minute print that comes down to within 0.05% of the line"
     ]
    ],
    "duplicateCheck": "None: no book on the desk trades a third touch of a rising 5-minute fractal-low line with a 15-point-capped stop and a 25-point target."

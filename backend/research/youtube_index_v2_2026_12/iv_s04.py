@@ -1153,7 +1153,7 @@ fts01, fts01_x = _place2("FTS-01")
 
 
 # ── HPL-03 Priyank's candle range strategy: the first 15-minute range, a breakout (two closes, then the swing) or a fake-out (back inside, then the swing) on 5 minutes ─
-META_HPL03 = dict(sid="HPL-03", name="NIFTY 15-min range on 5 min: two closes beyond it then a close past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
+META_HPL03 = dict(sid="HPL-03", name="NIFTY 15-min range on 5 min: two closes beyond it then the first print past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
                   chan="HOLD with Priyank", video="HqkQjPZyplM", tfs=(1,), limits="L3", origin="completed")
 
 HPL03_BACK = 3                          # a fake-out: back inside within 3 candles of the close beyond the range (A: the plan's fake-out default)
@@ -1172,50 +1172,61 @@ def _hpl03_ctx(ctx_, picks, days, di):
     taken = {1: False, -1: False}                      # one trade a side a day (22:57)
     used = set()                                       # a setup (kind, side) gives its signal once (A)
     runlen, runstart, lastout, reent = {1: 0, -1: 0}, {1: -1, -1: -1}, {1: -9, -1: -9}, {1: None, -1: None}
-    for n, (j, d) in enumerate(bars):                  # e: the side of the range edge a candle closes beyond (1: above the high)
-        if int(ist[d]) >= B2_LAST_ENTRY or (taken[1] and taken[-1]):
+    n, arms = -1, []                                   # the last closed candle; (side, swing) of the breakouts waiting for a print past it
+    for i in range(len(day.t)):
+        if int(ist[i]) >= B2_LAST_ENTRY or (taken[1] and taken[-1]):
             break
-        if int(b.start[j]) < T(9, 30):                 # nothing in the first 15 minutes (12:00); the first entries come after 09:30 (A)
+        s, sig, j = float(day.spot[i]), None, (bars[n][0] if n >= 0 else -1)
+        for sd, lvl in arms:                           # the breakout: "as soon as it breaks this low we enter at once" (24:10), the first print past it
+            if np.isfinite(s) and ("b", sd) not in used and sd * (s - lvl) > 0:
+                used.add(("b", sd))
+                sig = (sd, s)
+                break
+        while n + 1 < len(bars) and bars[n + 1][1] <= i:   # the candles this print closes; e: the side of the range edge (1: above the high)
+            n += 1
+            jj = bars[n][0]
+            if int(b.start[jj]) < T(9, 30):            # nothing in the first 15 minutes (12:00); the first entries come after 09:30 (A)
+                continue
+            c = float(b.c[jj])
+            for e in (1, -1):
+                edge = hi if e > 0 else lo
+                if e * (c - edge) > 0:                 # a close beyond the range
+                    runlen[e] += 1
+                    runstart[e] = jj if runlen[e] == 1 else runstart[e]
+                    lastout[e], reent[e] = n, None
+                else:
+                    runlen[e] = 0
+                    if reent[e] is None and 0 < n - lastout[e] <= HPL03_BACK:
+                        reent[e] = jj                  # back inside within 3 candles: a fake-out of that edge, traded the other way (16:17; A)
+            arms = []
+            for sd in (1, -1):                         # sd: the side of the trade (call 1)
+                swings = _frac_list(b, jj, sd > 0)[::-1]   # the confirmed fractal highs (lows for a put), oldest first (15:14; A: 5-bar fractals)
+                if runlen[sd] >= 2:                    # two closes beyond the range make the breakout (14:47); the first swing formed beyond it
+                    fr = [x for x in swings if x[0] >= runstart[sd] and sd * (x[1] - (hi if sd > 0 else lo)) > 0]
+                    arms += [(sd, fr[0][1])] if fr else []
+                if sig is None and reent[-sd] is not None and ("f", sd) not in used:   # the fake-out: the first swing formed after the candle back
+                    fr = [x for x in swings if x[0] > reent[-sd]]                      # inside (09:50); its break is a close past it (20:45)
+                    if fr and sd * (c - fr[0][1]) > 0:
+                        used.add(("f", sd))
+                        sig, j = (sd, c), jj
+        if sig is None:
             continue
-        c = float(b.c[j])
-        for e in (1, -1):
-            edge = hi if e > 0 else lo
-            if e * (c - edge) > 0:                     # a close beyond the range
-                runlen[e] += 1
-                runstart[e] = j if runlen[e] == 1 else runstart[e]
-                lastout[e], reent[e] = n, None
-            else:
-                runlen[e] = 0
-                if reent[e] is None and 0 < n - lastout[e] <= HPL03_BACK:
-                    reent[e] = j                       # back inside within 3 candles: a fake-out of that edge, traded the other way (16:17; A)
-        cands = []
-        for sd in (1, -1):                             # sd: the side of the trade (call 1)
-            swings = _frac_list(b, j, sd > 0)[::-1]    # the confirmed fractal highs (lows for a put), oldest first (15:14; A: 5-bar fractals)
-            if runlen[sd] >= 2 and ("b", sd) not in used:      # two closes beyond the range make the breakout (14:47)
-                fr = [x for x in swings if x[0] >= runstart[sd] and sd * (x[1] - (hi if sd > 0 else lo)) > 0]
-                if fr and sd * (c - fr[0][1]) > 0:     # the first swing formed beyond the range, a close past it (15:20)
-                    cands.append(("b", sd))
-            if reent[-sd] is not None and ("f", sd) not in used:   # the fake-out: the first swing formed after the candle back inside (09:50)
-                fr = [x for x in swings if x[0] > reent[-sd]]
-                if fr and sd * (c - fr[0][1]) > 0:
-                    cands.append(("f", sd))
-        for kind, sd in cands[:1]:                     # the setup that completes first (A)
-            used.add((kind, sd))
-            if taken[sd] or d <= busy or trades >= 3:
-                continue
-            stop = _swing_stop(b, j, sd, c)            # the last confirmed swing on the other side (24:14; A: the plan's swing stop)
-            risk = sd * (c - stop)
-            if not risk > 0:
-                continue
-            if last is not None and d == busy + 1 and _key(day, _atm(day, d), "C" if sd > 0 else "P") == last:
-                continue                               # the desk cannot buy back a contract in the minute its sale fills
-            i_out = _spot_exit(day, d, sd, stop, c + HPL03_MULT * sd * risk)   # the whole position at 1.5R (22:01; A), else the desk's 15:14
-            k = _atm_leg(ctx_, picks, "HPL-03", day, d, sd, i_out, risk)   # the current weekly ATM call / put (A)
-            if k is None:
-                continue
-            trades += 1
-            taken[sd] = True
-            busy, last = (i_out if i_out is not None else len(day.t)), k
+        sd, c = sig
+        if taken[sd] or i <= busy or trades >= 3:
+            continue
+        stop = _swing_stop(b, j, sd, c)                # the last confirmed swing on the other side (24:14; A: the plan's swing stop)
+        risk = sd * (c - stop)
+        if not risk > 0:
+            continue
+        if last is not None and i == busy + 1 and _key(day, _atm(day, i), "C" if sd > 0 else "P") == last:
+            continue                                   # the desk cannot buy back a contract in the minute its sale fills
+        i_out = _spot_exit(day, i, sd, stop, c + HPL03_MULT * sd * risk)   # the whole position at 1.5R (22:01; A), else the desk's 15:14
+        k = _atm_leg(ctx_, picks, "HPL-03", day, i, sd, i_out, risk)   # the current weekly ATM call / put (A)
+        if k is None:
+            continue
+        trades += 1
+        taken[sd] = True
+        busy, last = (i_out if i_out is not None else len(day.t)), k
 
 
 hpl03, hpl03_x = _place2("HPL-03")

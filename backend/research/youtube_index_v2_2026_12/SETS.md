@@ -89,6 +89,11 @@ read in full only when a method shows.
        that need wicks (hammer, pin bar, shooting star, doji) are read on 3-minute candles.
      - **VWAP as the core of a method** (a cross, a bounce, a retest of it on the NIFTY spot or futures chart) is read on
        the ATM option's own chart, whose volume the desk records: the call's for a call, the put's for a put.
+   - Added on 16 Dec 2026, for the moment of entry:
+     - When the creator enters **"as soon as it breaks"**, **at the touch**, or calls **the retest itself** the entry, it is
+       read on NIFTY's own one-minute prints: the first print beyond the level, or back at it (at most 0.05% through it).
+     - A plain "breaks" with nothing more stays a candle's close beyond the level. So does a break that the same video
+       defines by a closing, even if it later says "as soon as it breaks".
    - The line between completing and inventing: a gap in the stop, target, exit, time, strike, a setting or a vague
      threshold is filled; the entry trigger itself is never invented. If it cannot be read, the method is not coded.
    Each default a book uses is listed on its card as an A rule ("our assumption"), next to the creator's E (stated) and
@@ -183,7 +188,7 @@ read in full only when a method shows.
   On the box, the deploy proved the 98 earlier books give the same fills before and after, and 38 of the 40 new books
   traded on the desk's own latest sessions.
 - **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
-  - 21 of 40 positive, 17 negative, 2 with no trade; median +0.46%; 1,396 trades.
+  - 21 of 40 positive, 17 negative, 2 with no trade; median +0.46%; 1,399 trades (with PRB-09 as corrected, see below).
   - Best: ROS-04 +24.3%, SAM-01 +23.8%, TST-03 +21.0%, STC-01 +18.3%, TGS-01 +14.7%.
   - Worst: STB-01 -8.7%, TSC-01 -8.1%, TCM-02 -8.1%, CSP-04 -7.8%, BBT-01 -6.2%.
   - 38 sessions is a short sample, and the best of 40 books looks good partly by luck.
@@ -218,9 +223,10 @@ read in full only when a method shows.
   minutes on every day, and later days removed) and the fill check. Signals = trades in every book. All 1,897 quotes of
   the study were re-found. On the box, the deploy proved the 138 earlier books give the same fills before and after.
 - **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
-  - 19 of 29 positive, 8 negative, 2 with no trade; median +1.61%; 1,084 trades.
+  - 18 of 29 positive, 9 negative, 2 with no trade; median +1.28%; 1,102 trades (with LWM-02 and LWM-03 as corrected, see
+    below).
   - Best: TME-01 +23.6%, DEV-02 +20.1%, BOB-01 +17.1%, MMR-02 +15.1%, PRJ-01 +10.7%.
-  - Worst: DHV-01 -22.7%, KML-01 -10.5%, LWM-02 -6.0%, TCI-03 -4.9%, DEV-01 -3.6%.
+  - Worst: DHV-01 -22.7%, LWM-02 -15.2%, LWM-03 -13.8%, KML-01 -10.5%, TCI-03 -4.9%.
   - 38 sessions is a short sample, and the best of 29 books looks good partly by luck.
   - ANG-03 and E2C-01 never traded, because several rare conditions must meet. POS-03 traded 2 times, ANG-02 4, TWJ-01 4
     and P2D-01 9. Nothing was loosened.
@@ -250,7 +256,7 @@ read in full only when a method shows.
   - CAK-01 had a condition of ours that contradicted the creator's own pullback candle. Removed.
   - ECU-01 lacked the creator's second window (13:30-15:00). Added.
 - **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
-  - 29 of 40 positive, 11 negative; median +4.53%; 1,479 trades.
+  - 29 of 40 positive, 11 negative; median +4.53%; 1,479 trades (with HPL-03 as corrected, see below).
   - Best: TCH-04 +46.8%, VGD-01 +32.4%, TCM-01 +26.5%, TCH-03 +16.5%, LTE-01 +15.7%.
   - Worst: BTS-01 -16.7%, STM-02 -13.7%, EQD-01 -11.8%, IOA-02 -11.4%, FTS-01 -10.4%.
   - 38 sessions is a short sample, and the best of 40 books looks good partly by luck.
@@ -287,9 +293,10 @@ read in full only when a method shows.
     the level (TCI-04: above the pin bar or morning star).
   - ROS-05 had a stop of ours. The creator says he uses no target and no stop, so it leaves on the RSI cross or at 15:14.
   - GRW-04 missed a price that jumps from one side of the range to the other. DHN-06 had a wrong sentence on its card.
-  - The rule from now on: "as soon as it breaks" or "as it touches" is read on NIFTY's own prints, never on a close.
+  - This led to the moment-of-entry rule (step 3 above) and to the corrections below.
 - **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
-  - 33 of 68 positive, 30 negative, 5 without a trade; median of the 63 that traded +1.3%; 2,939 trades.
+  - 33 of 68 positive, 30 negative, 5 without a trade; median of the 63 that traded +1.3%; 2,938 trades (with
+    GRW-03 as corrected, see below).
   - Best: TCH-07 +46.6%, WLE-01 +45.5%, BUL-02 +35.4%, STM-03 +33.0%, RBM-01 +20.2%.
   - Worst: EQS-04 -24.9%, NTP-01 -16.6%, GRW-04 -12.0%, HTR-01 -11.1%, PLE-02 -10.3%.
   - 38 sessions is a short sample, and the best of 68 books looks good partly by luck.
@@ -307,3 +314,29 @@ read in full only when a method shows.
   - PLE-01 books half and then moves the stop to cost. KML-04 holds 8 minutes. PRB-12's touch zone is 0.05%.
   - GTR-01 rests on garbled captions: trust it least.
 - **Rollback:** `bash deploy_set.sh 05 rollback 20261216T165350Z` (backup `~/backups/premium-paper-20261216T165350Z-s05` on the box).
+
+### Corrections to sets 02-05 (Wed 16 Dec 2026, 22:55 IST, before any of these books had traded)
+
+Set 05's reading showed a kind of mistake no automatic check can find: waiting for a candle to close where the creator
+enters at once. So the entry words of every book of the sets that only enters at a candle's close were read again, and Set
+02's 40 books were compared with their videos once more. Five books were corrected:
+
+| Book | The creator's words | Now | 38-session test, before and after |
+|---|---|---|---|
+| PRB-09 (set 02) | "as soon as it breaks we enter right here" (16:09) | a later candle is entered on the first print beyond yesterday's last 15 minutes | +4.1% (19 trades), +14.0% (22) |
+| LWM-02 (set 03) | "as soon as the next candle takes the retest, my entry is made" (10:56) | the retest is the first print back at the level | -6.0% (78), -15.2% (82) |
+| LWM-03 (set 03) | "make your entry at the third touch" (03:26) | the first print back at the rising line; the stop is his 15 points | +1.6% (54), -13.8% (68) |
+| HPL-03 (set 04) | "as soon as it breaks this low we enter at once" (24:14) | the breakout half enters on the first print past the swing; the fake-out half still waits for the close, as in his example | +9.0% (40), +10.0% (40) |
+| GRW-03 (set 05) | "it comes back and tests the range, and that is your entry" (01:20) | the first print back at the range within an hour of the first print beyond it | -1.3% (4), -1.2% (3) |
+
+- **Two of the five test worse this way and stay corrected:** the rule is the creator's, and no result chooses a rule here.
+- **Looked at and left alone:**
+  - HPL-04 and PRB-06, because their videos define the break by a closing (17:15 and 14:05), and LTE-01, whose video only
+    says "breaks".
+  - DTS-01: the "minimum 24 points" of its stop is not a rule, because his own examples use 17 to 30 points.
+  - KKH-01's exit on either line and CSP-03's stop: the captions allow two readings, and the cards say which one is used.
+  - NJO-26 (set 01), which already trades; its card states the reading.
+- **Checks:** 3,000 random cuts and six fixed minutes a day found no look-ahead in the five. All 2,884 quotes of the study
+  were re-found. The other 270 books' backtest is unchanged, and on the box they give the same fills before and after.
+- **Rollback:** `bash deploy_fix.sh rollback 20261216T172308Z` (backup `~/backups/premium-paper-20261216T172308Z-fix` on the
+  box).

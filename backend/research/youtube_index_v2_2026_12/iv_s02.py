@@ -1370,8 +1370,8 @@ phn09, phn09_x = _place2("PHN-09")
 
 
 # ── PRB-09 Nifty Trading by Prabhat Sir: the previous day's 15:15-15:30 candle broken on 15 minutes, half at 1R, the rest trailed ─
-META_PRB09 = dict(sid="PRB-09", name="Previous day's 15:15-15:30 candle on NIFTY 15 minutes: a green close above its high buys the ATM call (red "
-                  "below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
+META_PRB09 = dict(sid="PRB-09", name="Previous day's 15:15-15:30 candle on NIFTY 15 minutes: the first print above its high buys the ATM call "
+                  "(below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
                   chan="Nifty Trading by Prabhat Sir", video="VMgd1_xxhac", tfs=(1,), limits="L3", origin="completed")
 
 PRB09_GAP = 80.0                        # a gap of "80 to 100 points" (21:31) or more: no trade that day (22:13; A: the first value)
@@ -1406,34 +1406,56 @@ def _prb09_ctx(ctx_, picks, days, di):
     trig = float(b.h[0] if first > 0 else b.l[0])      # when its own high (11:17) or low (10:41) breaks
     ready, ended = {1: True, -1: True}, {1: -1, -1: -1}
     trades, busy, n = 0, -1, 0                         # n: the last candle closed
-    for i in range(bars[0][1], len(day.t)):
+    fresh = {1: float(b.c[0]) <= PH, -1: float(b.c[0]) >= PL}   # the last close at or inside the level, and no print beyond it since
+    for i in range(bars[0][1] + 1, len(day.t)):
         if int(ist[i]) >= B2_LAST_ENTRY or trades >= 3:   # 09:30-15:00, 3 trades a day (A)
             break
-        new = False
-        while n + 1 < len(bars) and bars[n + 1][1] <= i:
-            n, new = n + 1, True
-            for k, lvl in ((1, PH), (-1, PL)):         # after a side's trade it waits for a close back at or through its level
-                if i >= ended[k] and k * (float(b.c[bars[n][0]]) - lvl) <= 0:   # (A; the close that ends the trade counts)
-                    ready[k] = True
-        s, j, side = float(day.spot[i]), bars[n][0], 0
+        s, side, live = float(day.spot[i]), 0, False
         if first and np.isfinite(s) and first * (s - trig) > 0:
             side, s_in, stop = first, s, float(b.l[0] if first > 0 else b.h[0])   # its other end the stop (10:41, 11:17)
             first = 0                                  # used once, also when another trade is open (A)
-        elif new:                                      # any later candle: directly (12:43; A: at its close, which shows its colour)
+        for k, lvl in ((1, PH), (-1, PL)):             # any later candle: "as soon as it breaks we enter right here" (13:26, 16:05): the first
+            if np.isfinite(s) and fresh[k] and k * (s - lvl) > 0:   # print beyond the level since the last close at or inside it
+                fresh[k] = False
+                if not side and k != first and ready[k]:   # (not while the 9:15 candle's trigger on that side is waiting; A)
+                    side, s_in, live = k, s, True
+        while n + 1 < len(bars) and bars[n + 1][1] <= i:
+            n += 1
+            j = bars[n][0]
+            for k, lvl in ((1, PH), (-1, PL)):         # after a side's trade it waits for a close back at or through its level
+                fresh[k] = k * (float(b.c[j]) - lvl) <= 0
+                if fresh[k] and i >= ended[k]:         # (A; the close that ends the trade counts)
+                    ready[k] = True
             k = 1 if up[j] else -1 if dn[j] else 0
-            if k and k != first and ready[k]:          # (not while the 9:15 candle's trigger on that side is waiting; A)
-                side, s_in, stop = k, float(b.c[j]), float(b.l[j] if k > 0 else b.h[j])   # the breakout candle's low (16:13),
-        if not side or i <= busy:                      # for the put its high (13:21); one position at a time (A)
+            if not side and k and k != first and ready[k]:   # the price was beyond the level already (a gap, or a trade was open): the first
+                side, s_in, stop = k, float(b.c[j]), float(b.l[j] if k > 0 else b.h[j])   # candle of the right colour (16:53, 18:58), at its
+        if not side or i <= busy:                      # close, which shows the colour (A); one position at a time (A)
             continue
-        R = side * (s_in - stop)
-        i_sl = next((d for q, d in bars[n + 1:] if side * (b.c[q] - b.o[q]) < 0 and side * (b.c[q] - stop) < 0), None)
-        # ^ the stop never on a touch (10:53): a red 15-minute close below it for a call (11:23), a green one above for a put (13:26)
-        i_tr = _trail1r(day, b, bars, n, side, s_in, -side * np.inf, R)   # the rest trailed (14:08; A: the plan's trail), the stop
-        outs = [x for x in (i_sl, i_tr) if x is not None]                 # then in profit (19:55)
-        i_out = min(outs) if outs else None            # else the desk's 15:14 close (A)
-        i_half = _first(day, i, i_out if i_out is not None else len(day.t) - 1, lambda x: side * (x - s_in) >= R)
-        # ^ half booked at 1:1 (14:08), his whole target with the trailed rest (14:16)
-        if _atm_leg(ctx_, picks, "PRB-09", day, i, side, i_out, R, i_half=i_half) is None:   # a call for the up side (16:09)
+        ok = lambda v: side * (s_in - v) > 0           # noqa: E731  a stop must lie behind the entry
+        m = n if int(ist[i]) < int(b.start[bars[n][0]]) + 15 else n + 1   # live: the breakout candle; its low (put: high) is the stop (16:13)
+        if live:
+            jp = bars[m - 1][0]                        # if its first print is the break and stays its low: the candle before it (A)
+            before = float(b.l[jp] if side > 0 else b.h[jp])
+            x = [float(v) for v in day.spot[bars[m - 1][1] + 1:i + 1] if np.isfinite(v)]
+            now = (min(x) if side > 0 else max(x)) if x else s_in
+            size = side * (s_in - (now if ok(now) else before))   # sized on the candle so far
+            if m < len(bars):
+                stop = float(b.l[bars[m][0]] if side > 0 else b.h[bars[m][0]])
+                stop = stop if ok(stop) else before
+        i_out = i_half = None
+        if not live or m < len(bars):                  # the stop and 1:1 are read from the breakout candle's close on, when its low is known (A)
+            R = side * (s_in - stop)
+            size = size if live else R
+            rest = bars[m:] if live else bars[n + 1:]
+            i_sl = next((d for q, d in rest[live:] if side * (b.c[q] - b.o[q]) < 0 and side * (b.c[q] - stop) < 0), None)
+            # ^ the stop never on a touch (10:53): a red 15-minute close below it for a call (11:23), a green one above for a put (13:26)
+            i_tr = _trail1r(day, b, [(-1, i)] + rest, 0, side, s_in, -side * np.inf, R)   # the rest trailed (14:08; A: the plan's trail),
+            outs = [x for x in (i_sl, i_tr) if x is not None]                            # the stop then in profit (19:55)
+            i_out = min(outs) if outs else None        # else the desk's 15:14 close (A)
+            i_half = _first(day, max(i, bars[m][1] - 1) if live else i, i_out if i_out is not None else len(day.t) - 1,
+                            lambda x: side * (x - s_in) >= R)
+            # ^ half booked at 1:1 (14:08), his whole target with the trailed rest (14:16)
+        if _atm_leg(ctx_, picks, "PRB-09", day, i, side, i_out, size, i_half=i_half) is None:   # a call for the up side (16:09)
             continue
         trades += 1
         ready[side] = False

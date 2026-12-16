@@ -1847,28 +1847,25 @@ def _grw03_ctx(ctx_, picks, days, di):
     if r is None or w is None or not w < 1.0:          # a narrow range: narrower than the average of the previous 5 sessions' (01:20; A)
         return
     H, L, d0 = r
-    b = _series(days, di, 5, n_prev=0)                 # 5-minute candles (A)
     ist = _ist_min(day)
-    bars = [(j, d) for j, d in _closed_today(b) if int(b.start[j]) >= T(9, 45)]   # the candles after the range (A)
-    ev = []
-    for side, X in ((1, H), (-1, L)):
-        n0 = next((n for n, (j, d) in enumerate(bars) if side * (float(b.c[j]) - X) > 0), None)   # a close beyond the range (01:14; A)
-        if n0 is None:
+    out = {1: None, -1: None}                          # each side's first breakout (its snapshot), -1 once it is used up (A)
+    for i in range(d0 + 1, len(day.t)):
+        if int(ist[i]) >= B2_LAST_ENTRY:
+            return
+        s = float(day.spot[i])
+        if not np.isfinite(s):
             continue
-        n = _retest(b, bars, n0, X, side)              # back to the level and closing beyond it again (01:14; A)
-        if n is not None and int(ist[bars[n][1]]) - int(ist[bars[n0][1]]) <= GRW03_WITHIN:    # within an hour of the breakout (01:26)
-            ev.append((n, side))
-    for n, side in sorted(ev):                         # one trade a day (A)
-        j, d = bars[n]
-        if int(ist[d]) >= B2_LAST_ENTRY:
-            return
-        s = float(day.spot[d])
-        stop = L if side > 0 else H                    # the range's other end (03:15)
-        if not np.isfinite(s) or not side * (s - stop) > 0:
-            return
-        i_out = _first(day, d, len(day.t) - 1, lambda x, st=stop, sd=side: sd * (x - st) < 0)   # a 1-minute print (close) beyond it sells (03:15; A)
-        _atm_leg(ctx_, picks, "GRW-03", day, d, side, i_out, abs(s - stop))   # the current weekly ATM call / put; else the desk's 15:14 (03:21; A)
-        return
+        for side, X, stop in ((1, H, L), (-1, L, H)):  # the stop: the range's other end (03:15)
+            if out[side] is None:
+                if side * (s - X) > 0:                 # the breakout: the first 1-minute print beyond the range (01:14; A: as in the test's first set-up)
+                    out[side] = i
+            elif out[side] >= 0 and side * (s - X) <= 0:   # back at the range: "it comes back and tests the range and that is your entry" (01:14)
+                wait, out[side] = int(ist[i]) - int(ist[out[side]]), -1
+                if wait > GRW03_WITHIN or side * (s - X) < -TOL * X or not side * (s - stop) > 0:
+                    continue                           # within an hour of the breakout (01:26); more than 0.05% through it has failed (A)
+                i_out = _first(day, i, len(day.t) - 1, lambda x, st=stop, sd=side: sd * (x - st) < 0)   # a 1-minute print (close) beyond it sells (03:15; A)
+                _atm_leg(ctx_, picks, "GRW-03", day, i, side, i_out, abs(s - stop))   # the current weekly ATM call / put; else the desk's 15:14 (03:21; A)
+                return                                 # one trade a day (A)
 
 
 grw03, grw03_x = _place2("GRW-03")

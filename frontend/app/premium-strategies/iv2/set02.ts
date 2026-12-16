@@ -8179,8 +8179,8 @@ const batch: IvBatch = {
    "id": "PRB-09",
    "version": "v1",
    "batch": "set02",
-   "name": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: a green close above its high buys the ATM call (red below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
-   "full": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: a green close above its high buys the ATM call (red below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
+   "name": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: the first print above its high buys the ATM call (below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
+   "full": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: the first print above its high buys the ATM call (below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
    "status": "coded",
    "readiness": "assumptions",
    "channel": "Nifty Trading by Prabhat Sir",
@@ -8189,7 +8189,7 @@ const batch: IvBatch = {
    "title": "Last 15 Minutes Trading Strategy | Market Crash | Reversal Trading | Intraday | Nifty Trading",
    "uploaded": "2025-12-21",
    "minutes": 23,
-   "summary": "Prabhat Sir marks the high and low of the previous day's last 15-minute candle (15:15-15:30), the quarter-hour he says belongs to big players planning the next day, and trades its break on the next day's 15-minute chart; a high breaks only with a green candle and a low only with a red one. If the 9:15 candle itself makes the break he does not enter, because the first 15 minutes trap retail traders, but waits for that candle's own high (low) to break; any later breakout candle is entered directly. The stop is the breakout candle's other end, taken only when a 15-minute candle closes beyond it; half is booked at 1:1 and the rest trailed in profit. He skips the method, or trades it small, on a gap of about 80-100 NIFTY points or more. His five NIFTY examples all reach at least 1:1 in his telling. Both sides are coded on NIFTY.",
+   "summary": "Prabhat Sir marks the high and low of the previous day's last 15-minute candle (15:15-15:30), the quarter-hour he says belongs to big players planning the next day, and trades its break on the next day's 15-minute chart; a high breaks only with a green candle and a low only with a red one. If the 9:15 candle itself makes the break he does not enter, because the first 15 minutes trap retail traders, but waits for that candle's own high (low) to break; any later breakout candle is entered directly, the moment the level breaks. The stop is the breakout candle's other end, taken only when a 15-minute candle closes beyond it; half is booked at 1:1 and the rest trailed in profit. He skips the method, or trades it small, on a gap of about 80-100 NIFTY points or more. His five NIFTY examples all reach at least 1:1 in his telling. Both sides are coded on NIFTY.",
    "timeframes": [
     "15m"
    ],
@@ -8283,6 +8283,19 @@ const batch: IvBatch = {
       {
        "v": "VMgd1_xxhac",
        "t": "00:12:43"
+      }
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "Later candle: as soon as it breaks",
+     "tag": "E",
+     "text": "From the second candle on there is no condition: as soon as the level breaks, enter right there.",
+     "quote": "jaise hee brek huaa ham yaheen pe entree maarenge",
+     "times": [
+      {
+       "v": "VMgd1_xxhac",
+       "t": "00:16:09"
       }
      ]
     },
@@ -8395,9 +8408,17 @@ const batch: IvBatch = {
     },
     {
      "kind": "entry",
-     "label": "Later candle: at its close",
+     "label": "Later candle: at the break",
      "tag": "A",
-     "text": "Completed by us: he enters 'directly' on the break, but also says a high breaks only with a green candle, and a 15-minute candle shows its colour when it closes. So from the 9:30 candle on, a green candle that closes above the high buys the call at that close, and a red one that closes below the low buys the put.",
+     "text": "Completed by us: from the 9:30 candle on, after a 15-minute candle has closed at or inside the level, the first NIFTY one-minute print above the high buys the call and the first below the low buys the put. If the price is beyond the level already (a gap, or it broke while another trade was open), the break is made by the first candle of the right colour, as in his examples at 16:53 and 18:58; it enters at that candle's close, which shows the colour.",
+     "quote": "",
+     "times": []
+    },
+    {
+     "kind": "stop",
+     "label": "Stop of a candle still forming",
+     "tag": "A",
+     "text": "Completed by us: entered inside a 15-minute candle, the stop is still that breakout candle's low (high for a put), known when it closes, so the stop and 1:1 are read from that close on. If its first print is the break and stays its lowest, the low of the candle before it is used. The position is sized on the candle's low so far.",
      "quote": "",
      "times": []
     },
@@ -8437,7 +8458,7 @@ const batch: IvBatch = {
      "kind": "management",
      "label": "Trades and re-entries",
      "tag": "A",
-     "text": "Completed by us: entries from 9:30 to 15:00, at most 3 trades a day, one position at a time (the plan's defaults). A break while a trade is open, or on the candle that ends it, is not traded; the next candle of the right colour that closes beyond the level can be. After a trade its side waits for a 15-minute close back at or through its level (the close that ends the trade counts) before a new breakout candle can enter.",
+     "text": "Completed by us: entries from 9:30 to 15:00, at most 3 trades a day, one position at a time (the plan's defaults). A break while a trade is open, or on the candle that ends it, is not traded; the next candle of the right colour that closes beyond the level can be. After a trade its side waits for a 15-minute close back at or through its level (the close that ends the trade counts) before a new break can enter.",
      "quote": "",
      "times": []
     },
@@ -8465,8 +8486,8 @@ const batch: IvBatch = {
       "v": "VMgd1_xxhac",
       "t": "00:12:43"
      },
-     "why": "enter 'directly' on the breakout, but a break needs a green (red) candle, which is known only at its close",
-     "coded": "entry at the close of the green (red) 15-minute candle that closes beyond the level"
+     "why": "he enters 'directly', as soon as it breaks, but also says a break needs a green (red) candle",
+     "coded": "the first print beyond the level after a close at or inside it; if the price was beyond it already, the close of the first candle of the right colour"
     },
     {
      "term": "aadhaa kvaantitee ko esael trel karate hue aap jaa sakate hain",
@@ -8491,19 +8512,19 @@ const batch: IvBatch = {
    "checks": {
     "lookahead": true,
     "fills": true,
-    "signals": 19,
-    "trades": 19,
-    "cuts": 246,
+    "signals": 22,
+    "trades": 22,
+    "cuts": 3223,
     "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
    },
    "backtest": {
-    "trades": 19,
-    "wins": 12,
-    "win_rate": 63.2,
-    "net": 41029.03,
-    "return_pct": 4.103,
-    "profit_factor": 1.43,
-    "max_dd_pct": 6.07,
+    "trades": 22,
+    "wins": 14,
+    "win_rate": 63.6,
+    "net": 140061.44,
+    "return_pct": 14.006,
+    "profit_factor": 2.22,
+    "max_dd_pct": 3.51,
     "days_traded": 15,
     "green_days": 11,
     "curve": [
@@ -8529,43 +8550,43 @@ const batch: IvBatch = {
      ],
      [
       "2026-10-16",
-      1078082.67
+      1033452.99
      ],
      [
       "2026-10-19",
-      1073886.93
+      1031355.12
      ],
      [
       "2026-10-23",
-      1080183.81
+      1067462.87
      ],
      [
       "2026-10-27",
-      1065680.28
+      1115501.74
      ],
      [
       "2026-10-29",
-      1085553.26
+      1135374.72
      ],
      [
       "2026-10-30",
-      1092603.67
+      1142425.13
      ],
      [
       "2026-11-09",
-      1065699.38
+      1127091.43
      ],
      [
       "2026-11-17",
-      1073399.61
+      1134791.66
      ],
      [
       "2026-11-26",
-      1026259.12
+      1125291.53
      ],
      [
       "2026-11-27",
-      1041029.03
+      1140061.44
      ]
     ]
    },
@@ -17130,7 +17151,7 @@ const batch: IvBatch = {
    "title": "Last 15 Minutes Trading Strategy | Market Crash | Reversal Trading | Intraday | Nifty Trading",
    "sid": "PRB-09",
    "origin": "completed",
-   "newName": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: a green close above its high buys the ATM call (red below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
+   "newName": "Previous day's 15:15-15:30 candle on NIFTY 15 minutes: the first print above its high buys the ATM call (below its low: put), a 9:15 break only past its own high (low); half at 1R, the rest trailed",
    "status": "coded",
    "reason": "",
    "reread": true

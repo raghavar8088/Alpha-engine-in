@@ -2550,7 +2550,7 @@
    "cites": [],
    "status": "coded",
    "market": "NIFTY options",
-   "name": "NIFTY 15-min range on 5 min: two closes beyond it then a close past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
+   "name": "NIFTY 15-min range on 5 min: two closes beyond it then the first print past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
    "timeframes": [
     "15m",
     "5m"
@@ -2606,6 +2606,19 @@
       [
        "HqkQjPZyplM",
        "00:15:20"
+      ]
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "Breakout: as soon as it breaks",
+     "tag": "E",
+     "text": "After the two closes, as soon as the swing low (high) breaks, enter the trade at once.",
+     "quote": "jaise hee is lo ko brek karegee",
+     "times": [
+      [
+       "HqkQjPZyplM",
+       "00:24:14"
       ]
      ]
     },
@@ -2699,7 +2712,7 @@
      "kind": "setup",
      "label": "Swing",
      "tag": "A",
-     "text": "Completed by us: 'the swing high (low) that forms' is the plan's 5-candle fractal on the 5-minute chart, known two candles after it; only confirmed ones are used, and a break is a 5-minute close beyond it.",
+     "text": "Completed by us: 'the swing high (low) that forms' is the plan's 5-candle fractal on the 5-minute chart, known two candles after it; only confirmed ones are used.",
      "quote": "",
      "times": []
     },
@@ -2707,7 +2720,7 @@
      "kind": "entry",
      "label": "Breakout",
      "tag": "A",
-     "text": "Completed by us: after two consecutive 5-minute closes above the range high, the first fractal high above the range high formed from the first of those candles on is the swing; the first later 5-minute close above it buys the ATM call at that close. The put mirrors it below the range low. A close back inside ends the run of closes.",
+     "text": "Completed by us: after two consecutive 5-minute closes above the range high, the first fractal high above the range high formed from the first of those candles on is the swing; the first later NIFTY one-minute print above it buys the ATM call, because he enters as soon as it breaks. The put mirrors it below the range low. A close back inside ends the run of closes.",
      "quote": "",
      "times": []
     },
@@ -2715,7 +2728,7 @@
      "kind": "entry",
      "label": "Fake-out",
      "tag": "A",
-     "text": "Completed by us: a 5-minute close above the range high followed within the next 3 candles by a close at or under it (the plan's fake-out) is traded as a put: the first fractal low formed after that candle back inside is the swing, and the first later 5-minute close below it buys the ATM put at that close. The call mirrors it from a close under the range low. Each setup gives its signal once; where two complete on the same candle the first listed (breakout) is used.",
+     "text": "Completed by us: a 5-minute close above the range high followed within the next 3 candles by a close at or under it (the plan's fake-out) is traded as a put: the first fractal low formed after that candle back inside is the swing, and the first later 5-minute close below it buys the ATM put at that close (here his 5-minute example waits for the close, 20:30). The call mirrors it from a close under the range low. Each setup gives its signal once; where two complete on the same candle the first listed (breakout) is used.",
      "quote": "",
      "times": []
     },

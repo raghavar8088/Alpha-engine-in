@@ -1476,22 +1476,11 @@ def _lwm02_ctx(ctx_, picks, days, di):
     for i in range(len(day.t)):
         if int(ist[i]) >= B2_LAST_ENTRY:               # entries to 15:00
             break
-        cand_b = None
         while nb < len(bars) and bars[nb][1] <= i:     # candles closed by this print
             j, d = bars[nb]
             nb += 1
             side_tr = int(tr[j])
             c, o = float(b.c[j]), float(b.o[j])
-            fired = []
-            for L, sd in list(armed.items()):          # a retest: the candle comes back to the level and closes beyond it (10:56; A: the plan's default)
-                if sd * (c - L) <= 0:
-                    del armed[L]                       # a close back through the level cancels it (A)
-                elif _touches(float(b.h[j]), float(b.l[j]), L, sd):
-                    del armed[L]
-                    fired.append((abs(c - L), L, sd))
-            fired = [x for x in fired if x[2] == side_tr]   # only with the 50 EMA side (A)
-            if fired:
-                cand_b = (min(fired)[2], c)            # several at once: the nearest level (A)
             lo, hi = min(o, c), max(o, c)
             for L in sorted(set(_lwm02_grid(lo, hi) + [x for x in extras if lo <= x <= hi])):
                 if L in used_b:
@@ -1503,8 +1492,16 @@ def _lwm02_ctx(ctx_, picks, days, di):
                     armed[L] = -1
                     used_b.add(L)
         s = float(day.spot[i])
-        cand_a = None
+        cand_a = cand_b = None
         if np.isfinite(s):
+            back = []
+            for L, sd in list(armed.items()):          # the retest: "as soon as the next candle takes the retest here, my entry is made" (10:56):
+                if sd * (s - L) <= 0:                  # the first later print back at the level
+                    del armed[L]
+                    if sd == side_tr and sd * (s - L) >= -TOL * L:   # with the 50 EMA side; more than 0.05% through it is no retest (A)
+                        back.append((abs(s - L), L, sd))
+            if back:
+                cand_b = (min(back)[2], s)             # several at once: the nearest level (A)
             if sp is None:                             # the day's first print: a level it sits on counts as touched (A)
                 for L in set(_lwm02_grid(s, s) + [x for x in extras if x == s]):
                     touched.add(L)
@@ -1538,8 +1535,8 @@ lwm02, lwm02_x = _place2("LWM-02")
 
 
 # ── LWM-03 Learn With Mishan: the third touch of a rising trend line through two higher lows, stop under it (at most 15 points), target 25 ──
-META_LWM03 = dict(sid="LWM-03", name="Rising line through the last two higher 5-minute fractal lows on NIFTY: a later touch closing green above "
-                  "it buys the ATM call; stop the touch low, at most 15 points; target 25 points",
+META_LWM03 = dict(sid="LWM-03", name="Rising line through the last two higher 5-minute fractal lows on NIFTY: the third touch, the "
+                  "first print back at the line, buys the ATM call; stop 15 points, target 25 points",
                   chan="Learn With Mishan", video="UTIQMV8dpVo", tfs=(1,), limits="L3", origin="completed")
 
 LWM03_STOP_MAX = 15.0                   # a stop of no more than 15 points (03:41)
@@ -1553,40 +1550,36 @@ def _lwm03_ctx(ctx_, picks, days, di):
     ist = _ist_min(day)
     if not len(day.t) or int(ist[0]) != T(9, 15) or int((b.off < 0).sum()) < LWM03_WARM:
         return                                         # a day whose first print is not at 09:15 is not traded (A)
-    used = set()                                       # lines already voided or traded: one entry per line (03:26; A)
+    used = set()                                       # lines already broken or traded: one entry per line (03:26; A)
     trades, busy, last = 0, -1, None
-    for j, d in _closed_today(b):
-        if trades >= 3 or int(ist[d]) >= B2_LAST_ENTRY:   # entries to 15:00, 3 trades a day (A)
+    bars, n, line, sp = _closed_today(b), -1, None, float("nan")   # line: (its two lows, its value at the candle still open); sp: the last print
+    for i in range(len(day.t)):
+        if trades >= 3 or int(ist[i]) >= B2_LAST_ENTRY:   # entries to 15:00, 3 trades a day (A)
             break
-        fr = _frac_list(b, j - 1, False)[:2]           # the last two confirmed fractal lows before this candle (A: the plan's swing default)
-        if len(fr) < 2:
-            continue
-        (q2, p2), (q1, p1) = fr
-        key = (q1, q2)
-        if key in used or int(b.off[q1]) < -1 or not p2 > p1 or j <= q2 + 2:   # a rising line from today or the previous session (06:48);
-            continue                                   # only candles after the second low is confirmed (A)
-        v = p2 + (p2 - p1) / (q2 - q1) * (j - q2)      # the line's value at this candle (A: bars counted straight through the night)
-        c = float(b.c[j])
-        if c < v:                                      # a close under the line voids it (A)
-            used.add(key)
-            continue
-        if not (_touches(float(b.h[j]), float(b.l[j]), v, 1) and c > v and c > float(b.o[j])):   # the third touch: the candle comes back to
-            continue                                   # the line and closes green above it (03:26; A)
-        used.add(key)                                  # one entry per line, also when a position is open (A)
-        if d <= busy:
-            continue
-        stop = max(float(b.l[j]), c - LWM03_STOP_MAX)  # under the line = the touch candle's low, at most 15 points (03:41, 07:52; A)
-        risk = c - stop
-        if not risk > 0:
-            continue
-        if last is not None and d == busy + 1 and _key(day, _atm(day, d), "C") == last:
-            continue                                   # the desk cannot buy back a contract in the minute its sale fills
-        i_out = _spot_exit(day, d, 1, stop, c + LWM03_TGT)   # target 25 points (07:52); else the desk's 15:14 (A)
-        k = _atm_leg(ctx_, picks, "LWM-03", day, d, 1, i_out, risk)   # the current weekly ATM call; calls only (06:48; A)
-        if k is None:
-            continue
-        trades += 1
-        busy, last = (i_out if i_out is not None else len(day.t)), k
+        s, touch = float(day.spot[i]), False
+        if np.isfinite(s):
+            if line is not None and line[0] not in used:
+                v = line[1]
+                touch = sp > v * (1 + TOL) >= s >= v * (1 - TOL)   # "make your entry at the third touch" (03:26): the first print that comes
+                if touch or s < v * (1 - TOL):         # down to the line (within 0.05% of it, his "zone", 05:12; A); further under it: broken (A)
+                    used.add(line[0])                  # one entry per line, also when a position is open (A)
+            sp = s
+        if touch and i > busy and not (last is not None and i == busy + 1 and _key(day, _atm(day, i), "C") == last):
+            # ^ the desk cannot buy back a contract in the minute its sale fills
+            i_out = _spot_exit(day, i, 1, s - LWM03_STOP_MAX, s + LWM03_TGT)   # the stop under the line, 15 points under the entry (03:41,
+            k = _atm_leg(ctx_, picks, "LWM-03", day, i, 1, i_out, LWM03_STOP_MAX)   # 07:52; A: the most he allows); target 25 points (07:52),
+            if k is not None:                          # else the desk's 15:14 (A); the current weekly ATM call; calls only (06:48; A)
+                trades += 1
+                busy, last = (i_out if i_out is not None else len(day.t)), k
+        while n + 1 < len(bars) and bars[n + 1][1] <= i:   # a candle has closed: the line for the prints of the next one
+            n += 1
+            j = bars[n][0]
+            if line is not None and float(b.c[j]) < line[1]:   # a close under the line breaks it (A)
+                used.add(line[0])
+            fr, line = _frac_list(b, j, False)[:2], None   # the last two confirmed fractal lows (A: the plan's swing default)
+            if len(fr) == 2 and int(b.off[fr[1][0]]) >= -1 and fr[0][1] > fr[1][1]:   # a rising line from today or the previous session (06:48)
+                (q2, p2), (q1, p1) = fr
+                line = ((q1, q2), p2 + (p2 - p1) / (q2 - q1) * (j + 1 - q2))   # its value at the next candle (A: counted straight through the night)
 
 
 lwm03, lwm03_x = _place2("LWM-03")

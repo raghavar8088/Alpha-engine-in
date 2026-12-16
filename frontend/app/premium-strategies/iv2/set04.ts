@@ -3748,8 +3748,8 @@ const batch: IvBatch = {
    "id": "HPL-03",
    "version": "v1",
    "batch": "set04",
-   "name": "NIFTY 15-min range on 5 min: two closes beyond it then a close past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
-   "full": "NIFTY 15-min range on 5 min: two closes beyond it then a close past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
+   "name": "NIFTY 15-min range on 5 min: two closes beyond it then the first print past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
+   "full": "NIFTY 15-min range on 5 min: two closes beyond it then the first print past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
    "status": "coded",
    "readiness": "assumptions",
    "channel": "HOLD with Priyank",
@@ -3814,6 +3814,19 @@ const batch: IvBatch = {
       {
        "v": "HqkQjPZyplM",
        "t": "00:15:20"
+      }
+     ]
+    },
+    {
+     "kind": "entry",
+     "label": "Breakout: as soon as it breaks",
+     "tag": "E",
+     "text": "After the two closes, as soon as the swing low (high) breaks, enter the trade at once.",
+     "quote": "jaise hee is lo ko brek karegee",
+     "times": [
+      {
+       "v": "HqkQjPZyplM",
+       "t": "00:24:14"
       }
      ]
     },
@@ -3907,7 +3920,7 @@ const batch: IvBatch = {
      "kind": "setup",
      "label": "Swing",
      "tag": "A",
-     "text": "Completed by us: 'the swing high (low) that forms' is the plan's 5-candle fractal on the 5-minute chart, known two candles after it; only confirmed ones are used, and a break is a 5-minute close beyond it.",
+     "text": "Completed by us: 'the swing high (low) that forms' is the plan's 5-candle fractal on the 5-minute chart, known two candles after it; only confirmed ones are used.",
      "quote": "",
      "times": []
     },
@@ -3915,7 +3928,7 @@ const batch: IvBatch = {
      "kind": "entry",
      "label": "Breakout",
      "tag": "A",
-     "text": "Completed by us: after two consecutive 5-minute closes above the range high, the first fractal high above the range high formed from the first of those candles on is the swing; the first later 5-minute close above it buys the ATM call at that close. The put mirrors it below the range low. A close back inside ends the run of closes.",
+     "text": "Completed by us: after two consecutive 5-minute closes above the range high, the first fractal high above the range high formed from the first of those candles on is the swing; the first later NIFTY one-minute print above it buys the ATM call, because he enters as soon as it breaks. The put mirrors it below the range low. A close back inside ends the run of closes.",
      "quote": "",
      "times": []
     },
@@ -3923,7 +3936,7 @@ const batch: IvBatch = {
      "kind": "entry",
      "label": "Fake-out",
      "tag": "A",
-     "text": "Completed by us: a 5-minute close above the range high followed within the next 3 candles by a close at or under it (the plan's fake-out) is traded as a put: the first fractal low formed after that candle back inside is the swing, and the first later 5-minute close below it buys the ATM put at that close. The call mirrors it from a close under the range low. Each setup gives its signal once; where two complete on the same candle the first listed (breakout) is used.",
+     "text": "Completed by us: a 5-minute close above the range high followed within the next 3 candles by a close at or under it (the plan's fake-out) is traded as a put: the first fractal low formed after that candle back inside is the swing, and the first later 5-minute close below it buys the ATM put at that close (here his 5-minute example waits for the close, 20:30). The call mirrors it from a close under the range low. Each setup gives its signal once; where two complete on the same candle the first listed (breakout) is used.",
      "quote": "",
      "times": []
     },
@@ -3986,159 +3999,159 @@ const batch: IvBatch = {
     "fills": true,
     "signals": 40,
     "trades": 40,
-    "cuts": 246,
+    "cuts": 3223,
     "days": "2026-10-05 to 2026-11-30 (38 recorded sessions)"
    },
    "backtest": {
     "trades": 40,
-    "wins": 21,
-    "win_rate": 52.5,
-    "net": 90184.53,
-    "return_pct": 9.018,
-    "profit_factor": 1.53,
-    "max_dd_pct": 4.61,
+    "wins": 20,
+    "win_rate": 50.0,
+    "net": 100023.71,
+    "return_pct": 10.002,
+    "profit_factor": 1.57,
+    "max_dd_pct": 4.75,
     "days_traded": 35,
-    "green_days": 21,
+    "green_days": 20,
     "curve": [
      [
       "2026-10-05",
-      1004038.87
+      981818.69
      ],
      [
       "2026-10-06",
-      1004857.66
+      983418.35
      ],
      [
       "2026-10-07",
-      973566.25
+      955697.03
      ],
      [
       "2026-10-08",
-      990604.2
+      973338.37
      ],
      [
       "2026-10-09",
-      990710.34
+      973379.45
      ],
      [
       "2026-10-12",
-      1008825.25
+      991494.36
      ],
      [
       "2026-10-13",
-      1031986.33
+      1010479.88
      ],
      [
       "2026-10-14",
-      1050942.54
+      1029436.09
      ],
      [
       "2026-10-15",
-      1050674.0
+      1028852.01
      ],
      [
       "2026-10-19",
-      1062147.95
+      1040377.34
      ],
      [
       "2026-10-21",
-      1080147.77
+      1058766.8
      ],
      [
       "2026-10-22",
-      1066764.27
+      1046499.99
      ],
      [
       "2026-10-23",
-      1081007.74
+      1059051.34
      ],
      [
       "2026-10-26",
-      1075525.28
+      1053568.88
      ],
      [
       "2026-10-27",
-      1069743.17
+      1047981.95
      ],
      [
       "2026-10-28",
-      1078867.1
+      1057105.88
      ],
      [
       "2026-10-29",
-      1089110.49
+      1071654.49
      ],
      [
       "2026-10-30",
-      1103959.05
+      1086503.05
      ],
      [
       "2026-11-02",
-      1079352.46
+      1061517.26
      ],
      [
       "2026-11-03",
-      1080718.64
+      1083346.97
      ],
      [
       "2026-11-04",
-      1092524.23
+      1095152.56
      ],
      [
       "2026-11-05",
-      1103686.83
+      1109445.24
      ],
      [
       "2026-11-06",
-      1092120.82
+      1097879.23
      ],
      [
       "2026-11-11",
-      1081670.33
+      1087428.74
      ],
      [
       "2026-11-12",
-      1079240.06
+      1084998.47
      ],
      [
       "2026-11-13",
-      1054019.39
+      1056778.1
      ],
      [
       "2026-11-16",
-      1064413.37
+      1067172.08
      ],
      [
       "2026-11-17",
-      1060043.85
+      1065426.56
      ],
      [
       "2026-11-18",
-      1053026.06
+      1060653.35
      ],
      [
       "2026-11-19",
-      1062063.15
+      1069586.34
      ],
      [
       "2026-11-20",
-      1074858.01
+      1090862.82
      ],
      [
       "2026-11-25",
-      1066693.14
+      1082743.5
      ],
      [
       "2026-11-26",
-      1058007.46
+      1074057.82
      ],
      [
       "2026-11-27",
-      1066448.15
+      1083656.58
      ],
      [
       "2026-11-30",
-      1090184.53
+      1100023.71
      ]
     ]
    },
@@ -14087,7 +14100,7 @@ const batch: IvBatch = {
    "title": "Candle Range Strategy समझो बिलकुल आसान तरीके से! Intraday Strategy by Priyank Sharma",
    "sid": "HPL-03",
    "origin": "completed",
-   "newName": "NIFTY 15-min range on 5 min: two closes beyond it then a close past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
+   "newName": "NIFTY 15-min range on 5 min: two closes beyond it then the first print past the first swing, or a close beyond, back inside within 3 candles, then a close past the first swing, buys the ATM call/put; swing stop, 1.5R",
    "status": "coded",
    "reason": "",
    "reread": true
