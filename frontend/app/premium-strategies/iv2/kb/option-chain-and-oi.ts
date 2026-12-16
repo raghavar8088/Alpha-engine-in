@@ -398,6 +398,102 @@ const points: IvPoint[] = [
   "v": "wqBdp6fwwGY",
   "t": "00:08:00",
   "quote": "ab mejoritee smaart manee jo hotaa hai ye opshan seling ke saath karataa hai"
+ },
+ {
+  "id": "KB-1419",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "The levels are tied to the 50-point strike spacing: for the index to move 150 points it must cross several strikes' worth of premium.",
+  "detail": "His reason for 25-point steps.",
+  "use": "Use the strike spacing as the step basis.",
+  "channel": "OPTION TAMIL TRADER",
+  "v": "GqRgJ3VMi70",
+  "t": "00:21:04",
+  "quote": "ஒவ்வொரு ஸ்ட்ரைக்குக்கு வந்து இன்டர்வல் என்ன இருக்கு 50 50 பாயிண்ட் இருக்கு"
+ },
+ {
+  "id": "KB-1439",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Prepare watch lists of calls and puts 500 points either side of the previous close before the open.",
+  "detail": "For NIFTY strikes 50 apart that is about 10 strikes each way; for Sensex about 1000 points either side at 100-point steps. He says there is no time to build them after the open.",
+  "use": "Pre-load the chain strikes around the previous close.",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "v": "Jnd4NNItgR0",
+  "t": "00:06:07",
+  "quote": "aap jahaan pe kharee hai naa usakaa 500 pahale"
+ },
+ {
+  "id": "KB-1441",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "A strike showing double its average volume in the first 15 minutes marks a big player entering.",
+  "detail": "He reads a volume bar of twice the average, green, as institutional buying he wants to follow, and says retail is usually trapped.",
+  "use": "Use first-candle option volume against its recent average as a signal.",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "v": "Jnd4NNItgR0",
+  "t": "00:12:10",
+  "quote": "ritelar hameshaa maarket men traip hote hain"
+ },
+ {
+  "id": "KB-1517",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Read the previous day's option open interest the evening before, not the live chain in the morning.",
+  "detail": "He plans the next expiry day after 19:30 from the day's closing OI: the strikes where the big sellers sit are the day's support and resistance, and the first hour's live chain only confuses.",
+  "use": "A strategy can store the previous session's closing OI per strike as the day's levels.",
+  "channel": "Vibhor Varshney",
+  "v": "rlaE1SruPZw",
+  "t": "00:23:17",
+  "quote": "morning men oaaee chenj naheen dekhanaa hai"
+ },
+ {
+  "id": "KB-1518",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Support = the strike with the highest put OI, resistance = the strike with the highest call OI; use the one nearest the market close.",
+  "detail": "He marks the two biggest put-OI strikes as supports and the nearest call-OI strikes as resistance.",
+  "use": "Level builder for gap-day trades on the ATM +-12 strikes.",
+  "channel": "Vibhor Varshney",
+  "v": "rlaE1SruPZw",
+  "t": "00:26:14",
+  "quote": "haaeeest oaaee in put haaeeest oaaee in kol"
+ },
+ {
+  "id": "KB-1519",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "When the market breaks a support strike, the put sellers there are stopped out and the put premium rises.",
+  "detail": "His logic: option sellers' stop losses, not buyers' exits, move the premium.",
+  "use": "Use a close beyond the highest-OI strike as the move's trigger on the option chart.",
+  "channel": "Vibhor Varshney",
+  "v": "rlaE1SruPZw",
+  "t": "00:38:08",
+  "quote": "jab saport toot jaataa hai vo kyaa banataa hai"
+ },
+ {
+  "id": "KB-1609",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "Option sellers who must carry positions start hedging after 3:00 pm to avoid overnight gaps, which feeds late moves.",
+  "detail": "His reasoning: sellers buy options to hedge, so late-day moves can be sharp.",
+  "use": "A rationale for restricting entries to the last half-hour of expiry day.",
+  "channel": "Markets With Mack",
+  "v": "Yd9Kx78oej0",
+  "t": "00:06:01",
+  "quote": "agar unako apane opshan seling vaale treds ko kairee karanaa hai vo haij karanaa chaaloo karate hain"
+ },
+ {
+  "id": "KB-1638",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Futures OI: OI falling while the price rises is short covering.",
+  "detail": "Price up with OI up is long build-up; OI down with price down is long unwinding; price down with OI up is short build-up.",
+  "use": "Dropped here (no futures OI feed); recorded for a later filter.",
+  "channel": "Quantsapp",
+  "v": "kJmx5KcXGh0",
+  "t": "00:06:54",
+  "quote": "ovaa gir rahaa hai aur praais saath men oopar barh rahaa hai to ye aapakaa short kavaring hai"
  }
 ];
 

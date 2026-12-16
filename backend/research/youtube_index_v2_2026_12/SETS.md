@@ -11,7 +11,7 @@ and method id per set) is `registry/sets_plan.json`.
 | 01 | Neeraj Joshi's playlists "Options Trading for Beginners (FREE COURSE)" (19 videos) and "Trading Strategies" (23); 3 are in both | 39 videos | done 13 Dec: 33 books, paper from 18:24 IST |
 | 02 | Incomplete methods missing one stated piece (the stop, the exit, a time, the strike or a setting) | 51 methods | done 16 Dec: 40 books, paper from 20:53 IST |
 | 03 | Incomplete methods whose levels, trendlines or zones are judged by eye, part 1 | 30 methods | done 16 Dec: 29 books, paper from 21:42 IST |
-| 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | waiting |
+| 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | done 16 Dec: 40 books, paper from 22:08 IST |
 | 05-19 | The searched videos no study has read, best title score first (`iv_pick.score`) | 108 videos each | waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
@@ -231,3 +231,38 @@ read in full only when a method shows.
   74,248 answers and the orders of all 29 books were identical; the set's context time fell from 21.9 s to 4.7 s.
 - **Rollback:** `bash deploy_set.sh 03 rollback 20261216T161033Z` (backup
   `~/backups/premium-paper-20261216T161033Z-s03` on the box).
+
+### Set 04: levels judged by eye, part 2 (done Wed 16 Dec 2026; paper from 22:08 IST)
+
+- **Read:** 41 videos re-read in full. 339 new knowledge points went into `option_buying_kb` (1,643 in all).
+- **Coded: 40 books** (`iv_s04.py`; records in `iv_spec_s04.json`) from 40 of the 45 methods. 35 are `completed` and 5 are
+  `moved+completed` (AOL-01, CAK-01, HTI-02, SIN-02, SMV-01).
+- **Refused: 5 methods.** CSP-2 (two Supertrends whose settings the captions garble), UPT-1 (a paid indicator's signal) and
+  OTA-1 (levels without a trade rule) are incomplete. FNT-1 (a 10-15 second trade at the open) and VVS-1 (yesterday's
+  open interest) need data the desk does not record.
+- **Checks:** all 40 books passed the look-ahead check (60 random cuts with seed 23, the five fixed minutes on every day,
+  and later days removed) and the fill check. Signals = trades in every book. All 2,311 quotes of the study were
+  re-found. On the box, the deploy proved the 167 earlier books give the same fills before and after.
+- **Every book's code was also read against its record.** This found what the automatic checks cannot:
+  - TCH-03 bought when NIFTY had **not** broken the reversal candle (a reversed comparison). Fixed and tested again; the
+    entry lines of every set were then searched for the same mistake, and none was left.
+  - CAK-01 had a condition of ours that contradicted the creator's own pullback candle. Removed.
+  - ECU-01 lacked the creator's second window (13:30-15:00). Added.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 29 of 40 positive, 11 negative; median +4.53%; 1,479 trades.
+  - Best: TCH-04 +46.8%, VGD-01 +32.4%, TCM-01 +26.5%, TCH-03 +16.5%, LTE-01 +15.7%.
+  - Worst: BTS-01 -16.7%, STM-02 -13.7%, EQD-01 -11.8%, IOA-02 -11.4%, FTS-01 -10.4%.
+  - 38 sessions is a short sample, and the best of 40 books looks good partly by luck.
+  - AOL-01, CAK-01 and MWM-04 traded once; JBD-02 and TNT-02 3 times; HPL-04 5 times. Nothing was loosened.
+- **Where a book differs from its video, or rests on our reading** (each is on its card):
+  - Filters dropped because the desk has no such data: QSP-01 (open interest), VGD-01 (volume), SIN-02 (its gates; it also
+    never holds overnight).
+  - Our numbers for things judged by eye: AOL-01's zone (45 points), APT-02's crosses within 3 candles, CAU-01's EMA gap
+    (0.25 ATR), PRB-07's zone (1 ATR), CAK-01's RSI bands (60-63 and 37-40), STM-02 and TNT-02's 5-session average range.
+  - IOA-01 and IOA-02 use stop buffers of 2 and 5 points. BTS-01's day limits are +30.8 and -24.6 points.
+  - HTI-02 buys calls only. MWM-04 books half where the video books 30%. LTE-01 books half only at a level 0.5-2R away.
+  - JBD-02's stop limit (2 ATR) skips most of its signals (57 of 66). KSG-01 skips when a call and a put signal together.
+  - ROS-02's trigger can carry over to the next session. SMV-01 rests on garbled captions: only the pattern is the
+    creator's.
+- **Rollback:** `bash deploy_set.sh 04 rollback 20261216T163528Z` (backup
+  `~/backups/premium-paper-20261216T163528Z-s04` on the box).

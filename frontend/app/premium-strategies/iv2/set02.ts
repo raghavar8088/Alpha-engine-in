@@ -16858,8 +16858,8 @@ const batch: IvBatch = {
    "sid": null,
    "origin": null,
    "newName": null,
-   "status": "blocked",
-   "reason": "Set 02 re-read in full: The two lines are not the first candle's fixed open and close (the earlier reading) but TradingView anchored VWAPs anchored on the first candle, one with source = open and one with source = close [00:01:47-00:01:59, 00:03:43-00:03:57], which move with price and volume through the day [00:04:31]; he says himself the anchored VWAP depends on volume and cannot be used on assets that do not disclose volume (Sensex, midcap, bitcoin) [00:21:15-00:21:31]. NIFTY on the desk has no volume, so the core lines cannot be built; replacing them with the first candle's fixed open and close would invent the entry level. Also his chart is NIFTY 1-minute [00:02:20], where the desk has one print a minute (no candle open / close). The earlier gap ('no stop or target sizes') is answered by his words: stop at the open-source VWAP line [00:06:50-00:07:05], target booked when the colour DEMA 21 turns colour [00:08:13-00:09:34] - but the VWAP blocks the method.",
+   "status": "incomplete",
+   "reason": "no stop or target sizes",
    "reread": true
   },
   {

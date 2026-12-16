@@ -542,6 +542,102 @@ const points: IvPoint[] = [
   "v": "w8zSzTqFzdM",
   "t": "00:00:02",
   "quote": "sabase baraa dushman opshan baaing kaa jo hotaa hai vo taaim"
+ },
+ {
+  "id": "KB-1361",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "If the market does not move, the option's value starts to bleed away.",
+  "detail": "A trade that would have been a profit in cash can become a loss in the option because time decay drives it to the stop.",
+  "use": "Add a time stop or momentum requirement for option entries.",
+  "channel": "Upsurge - Tamil",
+  "v": "CqtUmfWumiE",
+  "t": "00:01:07",
+  "quote": "சந்தை நகரவில்லை என்றால் ஆப்ஷன் மதிப்பு ஊருக தொடங்கும்"
+ },
+ {
+  "id": "KB-1374",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "A 70-point index move was worth about 40-50 rupees of premium on a deep in-the-money option.",
+  "detail": "He quotes this as the size of a moves captured by an in-the-money option from an example entry at 26194.",
+  "use": "Roughly 0.6-0.7 delta for a deep ITM strike when planning targets.",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "v": "cxWEkjP7gVQ",
+  "t": "00:15:41",
+  "quote": "70 point matalab aap preemiyam ko bhee dekhenge agar phullee aaeeteeem pe ham kaam karane ke lie jaaenge"
+ },
+ {
+  "id": "KB-1493",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "Premiums are decayed after 2 pm on expiry day, so a hero-zero costs little.",
+  "detail": "His past Sensex trade bought at Rs 80-85 and rose to 150 (about 90%); he claims 3x-5x on earlier expiries. These are his own claims.",
+  "use": "Do not treat his claimed results as measured.",
+  "channel": "Market Breakout Live",
+  "v": "PpkcgSNT1b8",
+  "t": "00:01:44",
+  "quote": "end main parsanalee 2:00 baje ke baad hee karataa hoon"
+ },
+ {
+  "id": "KB-1500",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "On Friday and Monday the premium loses value anyway; on expiry-week days the move gives much more.",
+  "detail": "He contrasts Thursday expiry momentum with Friday/Monday theta decay.",
+  "use": "Prefer the expiry-week days for momentum buys.",
+  "channel": "Art of Option Learning (Ghanshyam)",
+  "v": "qrsZS1emKZ0",
+  "t": "00:14:55",
+  "quote": "phraaide aur mande ko to vaise bhee preemiyam kamee bharataa hai"
+ },
+ {
+  "id": "KB-1526",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "On expiry day the premium decays through the day; around 14:00-14:30 a Rs 2 option can spike to 20-40 and fall back, trapping buyers.",
+  "detail": "He says do not expect a Rs 40 option to reach 100 with only half an hour left.",
+  "use": "Do not chase late-day expiry spikes.",
+  "channel": "Vibhor Varshney",
+  "v": "rlaE1SruPZw",
+  "t": "00:15:38",
+  "quote": "aadhaa ghante men vo opshan 40 kaa 100 naheen hone vaalaa"
+ },
+ {
+  "id": "KB-1535",
+  "set": "S04",
+  "kind": "warning",
+  "claim": "In the sideways midday period an option buyer loses premium to time decay even when the market goes nowhere.",
+  "detail": "Even a correct view earns nothing there.",
+  "use": "Add a no-trade midday block for buying.",
+  "channel": "Ecom Udaan",
+  "v": "RmkQUmRuwwQ",
+  "t": "00:08:28",
+  "quote": "bhale hee maarket vaheen kaa vaheen rahe lekin aapakaa preemiyam dake ho jaataa hai"
+ },
+ {
+  "id": "KB-1607",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "At 3:00 pm on expiry day almost all time value is gone; the ATM option costs about Rs 10-20, even Rs 5.",
+  "detail": "With only half an hour left, time decay is about 99% complete.",
+  "use": "Expiry-day ATM premiums at 15:00 are tiny, so a small index move multiplies them.",
+  "channel": "Markets With Mack",
+  "v": "Yd9Kx78oej0",
+  "t": "00:07:59",
+  "quote": "preemiyam dake 99% ho jaataa hai"
+ },
+ {
+  "id": "KB-1622",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "About 100 index points of momentum is enough to make money in options.",
+  "detail": "He means momentum moves of 100 points on Bank Nifty; the points are Bank Nifty's.",
+  "use": "Rescale to NIFTY if used as a minimum move.",
+  "channel": "Coach Aman Kumar",
+  "v": "YYw4c_4AtAY",
+  "t": "00:09:32",
+  "quote": "100 point opshans men kaaphee hotaa hai momentam se paisaa banaane ke lie"
  }
 ];
 

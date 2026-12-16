@@ -434,6 +434,102 @@ const points: IvPoint[] = [
   "v": "xqSG7BoeYtU",
   "t": "00:00:06",
   "quote": "kee laast van eyar too eyar three eyar phor eyar"
+ },
+ {
+  "id": "KB-1311",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "He says broker scanners can list candle patterns, open-low / open-high, RSI extremes and 52-week highs and lows.",
+  "detail": "He recommends such scanners for stock trading; this part is about stocks and a broker's platform.",
+  "use": "Open-low / open-high are standard scanner tags.",
+  "channel": "ROSHAN MISHRA 07",
+  "v": "15D1kef8X54",
+  "t": "00:06:01",
+  "quote": "aap logon ko jo kaindalastik paitarn bataayaa hoon"
+ },
+ {
+  "id": "KB-1340",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "Zerodha Streak lets you build a rule-based strategy and backtest it on contracts.",
+  "detail": "He backtests with 10 contracts and can download the trade list.",
+  "use": "Backtest an idea before paper trading.",
+  "channel": "CashParency TV",
+  "v": "8y5oByEb3ik",
+  "t": "00:13:44",
+  "quote": "ham yahaan par kvaantitee 10 kontraikts ke saath kaam kar rahe hain"
+ },
+ {
+  "id": "KB-1351",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He claims a 98-99% success rate and says he now rarely uses the method.",
+  "detail": "The claim is his own and unsupported; he says the method is for education only and not to be copied.",
+  "use": "Do not treat the claimed hit rate as evidence.",
+  "channel": "Fin Tricks",
+  "v": "Av74JhFObSQ",
+  "t": "00:00:12",
+  "quote": "isakaa ekyooresee hai 98 too 99 par do ek baar ye phel ho jaate hain"
+ },
+ {
+  "id": "KB-1358",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Trade only assets with high volume and good liquidity.",
+  "detail": "Low liquidity brings unreal price gaps, large spreads and slippage.",
+  "use": "Prefer liquid contracts; on the desk ATM weekly strikes.",
+  "channel": "Equity Decode",
+  "v": "cFekF2qg328",
+  "t": "00:00:46",
+  "quote": "jis eset par aap tred kar rahe hain usamen haaee treding volyoom aur gud likviditee honee chaahie"
+ },
+ {
+  "id": "KB-1413",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "Tradetron can build the whole strategy with a condition builder and position builder, one set for calls and one for puts.",
+  "detail": "Each set has its own entry conditions, position and exit conditions plus a universal exit.",
+  "use": "A template for turning a rule list into an algo.",
+  "channel": "BTST & STBT",
+  "v": "gmv0OOK4ad8",
+  "t": "00:13:10",
+  "quote": "to ye set too kaa bhee pojeeshan bildar men pojeeshan men hamane bild kiyaa"
+ },
+ {
+  "id": "KB-1447",
+  "set": "S04",
+  "kind": "warning",
+  "claim": "Option premiums cannot be backtested far back; check day by day going forward.",
+  "detail": "He says six-month-old option premiums are not available, so test on the live days as they come, and the setup does not appear daily.",
+  "use": "Build the test on recorded chain days only.",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "v": "Jnd4NNItgR0",
+  "t": "00:33:23",
+  "quote": "dekhie preemiyam men naa bahut jyaadaa baik testing naheen kar sakate"
+ },
+ {
+  "id": "KB-1548",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Backtest the last one or two months of charts before trading.",
+  "detail": "He says to check whether the day goes your way or hits the stop.",
+  "use": "Test on the desk's recorded days.",
+  "channel": "Rich Traders",
+  "v": "SazY5tYUaHU",
+  "t": "00:05:45",
+  "quote": "pichhale 1 2 maheene ke jitane bhee chaart hain unako baik test karanaa hai"
+ },
+ {
+  "id": "KB-1587",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He sells an indicator that draws the buy and sell arrows automatically.",
+  "detail": "A promotion; no results shown beyond hand-picked chart examples.",
+  "use": "Treat his examples as selected, not tested.",
+  "channel": "Smart & Easy Trade",
+  "v": "wrmdlFVLztU",
+  "t": "00:11:57",
+  "quote": "bat hamane isako otomet kar diyaa ek indiketar ke throo"
  }
 ];
 

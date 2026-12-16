@@ -218,6 +218,54 @@ const points: IvPoint[] = [
   "v": "wqBdp6fwwGY",
   "t": "00:01:31",
   "quote": "usake baad treling tab karanee hai jab ek phresh brekaaaut aataa hai"
+ },
+ {
+  "id": "KB-1454",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Book one lot and trail the other by swing highs on a trend day.",
+  "detail": "On a trending day he trails the stop under swing highs to gain more than 1:2; he warns not to be greedy.",
+  "use": "An optional trail by fractal swings for the runner.",
+  "channel": "Learn 2 Earn",
+  "v": "JUYiDIIz0KY",
+  "t": "00:12:02",
+  "quote": "you try to trail the stop loss for swing high so that you can be safe"
+ },
+ {
+  "id": "KB-1565",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "When the trade works she says to keep trailing the profit; if the target is not reached, book by your risk-reward ratio.",
+  "detail": "She leaves the trail unspecified.",
+  "use": "Trail after +1R with the default rule.",
+  "channel": "Trader Chitra",
+  "v": "svp49UtXxLg",
+  "t": "00:12:58",
+  "quote": "if the trade is going in your favor we have to always trail the profit"
+ },
+ {
+  "id": "KB-1601",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "When 1:1 is reached the stop is moved to cost, so a reversal costs nothing.",
+  "detail": "After that he lets the trader book at 1:1.5 or trail toward 1:2, 1:3, 1:4.",
+  "use": "Break-even at +1R.",
+  "channel": "Markets With Mack",
+  "v": "xDA4B8pZkMs",
+  "t": "00:19:12",
+  "quote": "aapako apane stop los ko kost pe le aanaa hai"
+ },
+ {
+  "id": "KB-1627",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Move the stop only when a new swing forms; until then keep the original stop.",
+  "detail": "After the first booking the stop goes to each new swing high or low.",
+  "use": "Fractal-based trailing without a break-even move.",
+  "channel": "Jyoti Budhia",
+  "v": "zXZnZRL9dXw",
+  "t": "00:35:14",
+  "quote": "anales end antil aaee get a sving main usako shipht naheen karoongee"
  }
 ];
 

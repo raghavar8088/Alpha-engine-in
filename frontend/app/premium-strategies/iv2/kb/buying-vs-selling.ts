@@ -374,6 +374,18 @@ const points: IvPoint[] = [
   "v": "Qofnwi8BpWk",
   "t": "00:42:10",
   "quote": "Somewhere around 11,00,000 will be required"
+ },
+ {
+  "id": "KB-1360",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "Intraday option buyers have the hardest life, because time works against them.",
+  "detail": "He contrasts swing / positional traders, who have the whole night to decide, with intraday option buyers who must exit by 3:15 pm.",
+  "use": "Intraday option strategies must beat theta within the session.",
+  "channel": "Upsurge - Tamil",
+  "v": "CqtUmfWumiE",
+  "t": "00:00:58",
+  "quote": "இன்ட்ராடே ஆப்ஷன் என்ின் வாழ்க்கை கடினமானது"
  }
 ];
 

@@ -530,6 +530,126 @@ const points: IvPoint[] = [
   "v": "wqBdp6fwwGY",
   "t": "00:00:48",
   "quote": "kyonki kal eksapaayaree aur et d manee ke paas men koee opshans men preemiyam avelebal naheen hai"
+ },
+ {
+  "id": "KB-1362",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Choose the ATM strike or the nearest; two or three strikes in or out of the money are acceptable but ATM is best.",
+  "detail": "He says the choice is the trader's, and the indicator is run on that option's own chart.",
+  "use": "ATM is the base strike.",
+  "channel": "Upsurge - Tamil",
+  "v": "CqtUmfWumiE",
+  "t": "00:05:04",
+  "quote": "ஏடிஎம் அல்லது அதற்கு அருகில் உள்ள ஸ்டரைக்கை தேர்வு செய்யுங்கள்"
+ },
+ {
+  "id": "KB-1382",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Trade the at-the-money option; never more than two strikes out of the money.",
+  "detail": "Going two strikes away lowers the amount invested and keeps the volatility similar, so the stop is smaller.",
+  "use": "Keep the strike within two steps of ATM.",
+  "channel": "Strategy in minutes",
+  "v": "DbI6bz7QnyI",
+  "t": "00:21:07",
+  "quote": "do se jyaadaa straaik praais door mat jaanaa"
+ },
+ {
+  "id": "KB-1412",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "The algo buys a call (or put) on NIFTY 50 for the current week, one lot, with a normal strike choice.",
+  "detail": "No ITM or OTM offset is used.",
+  "use": "Use the nearest-to-ATM current-week strike.",
+  "channel": "BTST & STBT",
+  "v": "gmv0OOK4ad8",
+  "t": "00:10:21",
+  "quote": "pee karate taaip kol andar niphtee 50 normal eteeem karent veek"
+ },
+ {
+  "id": "KB-1417",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Do this on the ATM strike; do not apply it to far OTM strikes.",
+  "detail": "He says OTM looks give wrong ideas; look at a strike near the money.",
+  "use": "ATM option only.",
+  "channel": "OPTION TAMIL TRADER",
+  "v": "GqRgJ3VMi70",
+  "t": "00:12:47",
+  "quote": "இத நீங்க வந்து ஓடிஎம்ல எல்லாம் பா்காதீங்க"
+ },
+ {
+  "id": "KB-1445",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "In-the-money and at-the-money options carry more volatility and so more volume.",
+  "detail": "In his walk-through the strikes nearer the money showed larger volume bars than the far ones.",
+  "use": "Prefer strikes near ATM when ranking strikes by volume.",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "v": "Jnd4NNItgR0",
+  "t": "00:27:08",
+  "quote": "aaeeteeem eteeem jisako bolate hain usamen voletilitee"
+ },
+ {
+  "id": "KB-1486",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Buy a call and a put together so that their premiums total Rs 20-30 on NIFTY and Rs 60-80 on Sensex.",
+  "detail": "ATM straddle if it fits, else go 50 points (NIFTY) or 100 points (Sensex) out on both sides; he says the range is his preference, not a fixed rule.",
+  "use": "Choose the pair by the sum of premiums.",
+  "channel": "Market Breakout Live",
+  "v": "PpkcgSNT1b8",
+  "t": "00:03:06",
+  "quote": "kol aur put donon kaa preemiyam total milaakar ke 20 se"
+ },
+ {
+  "id": "KB-1509",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "The trade is taken in at-the-money options, while the chart read is the index chart.",
+  "detail": "Applies to NIFTY and Bank Nifty weekly options.",
+  "use": "Read the signal on the index and buy the ATM strike.",
+  "channel": "vinay gaddad",
+  "v": "r_Te-gevqQs",
+  "t": "00:01:18",
+  "quote": "tred et d manee opshan men hotaa hai. indeks men naheen"
+ },
+ {
+  "id": "KB-1555",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Buy in-the-money options for a scalp.",
+  "detail": "She says the at-the-money option has a delta of 0.5 and an in-the-money option 0.6-0.8, so it follows the index move more closely than an out-of-the-money one.",
+  "use": "Choose ATM or one step ITM for short scalps.",
+  "channel": "Kamlainstitute",
+  "v": "sL9kAT2a0KA",
+  "t": "00:19:17",
+  "quote": "hameshaa aapako aaeeteeem par hee jaanaa hai"
+ },
+ {
+  "id": "KB-1598",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Buy the at-the-money option; choosing between strikes costs time in a scalp.",
+  "detail": "He says deciding call or put, ITM or ATM takes so long that the move is gone.",
+  "use": "Fix the strike rule in advance (ATM).",
+  "channel": "Markets With Mack",
+  "v": "xDA4B8pZkMs",
+  "t": "00:17:58",
+  "quote": "et d manee kol baay karenge"
+ },
+ {
+  "id": "KB-1610",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Buy the at-the-money option (or one strike in the money), never out of the money.",
+  "detail": "ATM delta is about 0.5 and can go to 0.6-0.7 on the move; an OTM option's delta of 0.05-0.1 only reaches 0.3 and does too little.",
+  "use": "Fix ATM as the strike for expiry-day hero-zero.",
+  "channel": "Markets With Mack",
+  "v": "Yd9Kx78oej0",
+  "t": "00:26:14",
+  "quote": "aid d manee opshan kee deltaa kee vailyoo 0.5 hotee hai"
  }
 ];
 

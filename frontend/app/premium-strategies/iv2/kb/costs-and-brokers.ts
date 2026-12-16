@@ -326,6 +326,30 @@ const points: IvPoint[] = [
   "v": "w8zSzTqFzdM",
   "t": "00:24:45",
   "quote": "prophit dikh rahaa hai esateetee brokarej kat ke vo los men badal jaaegaa"
+ },
+ {
+  "id": "KB-1341",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Switch brokerage on in the backtest, because profits change a lot after costs.",
+  "detail": "He shows the net result after charges.",
+  "use": "Always include costs in tests.",
+  "channel": "CashParency TV",
+  "v": "8y5oByEb3ik",
+  "t": "00:14:02",
+  "quote": "brokarej lagaakar hamen kitanaa prophit ho rahaa hai"
+ },
+ {
+  "id": "KB-1348",
+  "set": "S04",
+  "kind": "warning",
+  "claim": "A slow internet or a broker delay of 2-3 seconds destroys a seconds-long scalp.",
+  "detail": "He recommends a PC with the strike's chart open, so you can exit on the chart at once; the entry may fill after the reversal.",
+  "use": "Fills at the first minute need execution assumptions on the desk.",
+  "channel": "Fin Tricks",
+  "v": "Av74JhFObSQ",
+  "t": "00:08:37",
+  "quote": "brokar agar 2 sekand agar slo kar degaa aapakaa entree ko"
  }
 ];
 

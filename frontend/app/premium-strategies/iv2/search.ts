@@ -3175,20 +3175,6 @@ const batch: IvBatch = {
  ],
  "notCoded": [
   {
-   "id": "VGD-1",
-   "name": "vinay gaddad: ORB 9:15-9:30 with VWAP and volume above its 20-bar average on one 5-minute close, 20-30% premium target or 14:45",
-   "channel": "vinay gaddad",
-   "videos": [
-    {
-     "v": "r_Te-gevqQs",
-     "title": "ORB + VWAP + VOLUME: NIFTY AND BANK NIFTY OPTIONS 3-CONDITION INTRADAY SETUP HINDI VERSION"
-    }
-   ],
-   "status": "blocked",
-   "reason": "NIFTY's index has no volume and its VWAP needs futures volume, which the app does not record",
-   "duplicateOf": null
-  },
-  {
    "id": "OP2-1",
    "name": "Options 2.0: two Supertrends agreeing on Bank Nifty's 15-minute chart, 300-point targets",
    "channel": "Options 2.0",
@@ -3214,34 +3200,6 @@ const batch: IvBatch = {
    ],
    "status": "concept",
    "reason": "entries on candle closes judged live",
-   "duplicateOf": null
-  },
-  {
-   "id": "ECU-1",
-   "name": "Ecom Udaan: the 9:15-9:30 range broken by a 5-minute candle above VWAP, 9:30-11:00 only",
-   "channel": "Ecom Udaan",
-   "videos": [
-    {
-     "v": "RmkQUmRuwwQ",
-     "title": "15 Minutes Morning  Breakout Trading Setup 🔥 | Nifty & Bank Nifty Strategy for Intraday (Hindi)"
-    }
-   ],
-   "status": "blocked",
-   "reason": "it needs VWAP (index volume is not recorded)",
-   "duplicateOf": null
-  },
-  {
-   "id": "KSG-1",
-   "name": "Kumar Singh: the first candle's open and close lines, the second candle's side gives the view",
-   "channel": "Kumar Singh",
-   "videos": [
-    {
-     "v": "NxhzUWzXGKE",
-     "title": "First Candle Trading Strategy for Nifty & Bank Nifty | High Accuracy"
-    }
-   ],
-   "status": "blocked",
-   "reason": "Set 02 re-read in full: The two lines are not the first candle's fixed open and close (the earlier reading) but TradingView anchored VWAPs anchored on the first candle, one with source = open and one with source = close [00:01:47-00:01:59, 00:03:43-00:03:57], which move with price and volume through the day [00:04:31]; he says himself the anchored VWAP depends on volume and cannot be used on assets that do not disclose volume (Sensex, midcap, bitcoin) [00:21:15-00:21:31]. NIFTY on the desk has no volume, so the core lines cannot be built; replacing them with the first candle's fixed open and close would invent the entry level. Also his chart is NIFTY 1-minute [00:02:20], where the desk has one print a minute (no candle open / close). The earlier gap ('no stop or target sizes') is answered by his words: stop at the open-source VWAP line [00:06:50-00:07:05], target booked when the colour DEMA 21 turns colour [00:08:13-00:09:34] - but the VWAP blocks the method.",
    "duplicateOf": null
   },
   {
@@ -3284,20 +3242,6 @@ const batch: IvBatch = {
    ],
    "status": "concept",
    "reason": "stocks, positional",
-   "duplicateOf": null
-  },
-  {
-   "id": "FTS-1",
-   "name": "Fearless Trader Shivam: levels, breakouts and retests for NIFTY, Bank Nifty and Sensex",
-   "channel": "Fearless Trader Shivam",
-   "videos": [
-    {
-     "v": "p-6BDQWo5tY",
-     "title": "I Finally Discovered Best Nifty Option Trading Strategy for 2027 | Bank nifty | Sensex Option Buying"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "levels and retests judged on the chart",
    "duplicateOf": null
   },
   {
@@ -3380,8 +3324,8 @@ const batch: IvBatch = {
      "title": "9:15 Nifty Strategy | Earn Money in  Morning Momentum | Bank nifty Daily Strategy"
     }
    ],
-   "status": "incomplete",
-   "reason": "the entries and exits are judged",
+   "status": "blocked",
+   "reason": "Set 04 re-read in full: The entry is stated (buy the put at the 9:15 open, no waiting [00:02, 05:43]), but the whole method is a hold of 10-15 seconds with an exit 'within 5 seconds' if a profit shows, and an immediate exit if the market climbs above the opening price [01:40, 02:00, 06:37]; the profit is the first 25 NIFTY points of the fall in the first seconds of the session [02:48]. The desk's recorder keeps one NIFTY print and one option quote per minute, so neither the entry second, the 5-15 second exit nor the stop 'above the open' can be read; rewriting the hold as one minute would be a different strategy (he says the reversal can come 'within two to three seconds' [07:42, 08:37]), and the exit time is stated, so no default may replace it. Earlier reason 'the entries and exits are judged' is also true: which days are 'gap-up' or 'bearish trend into a resistance zone' is by eye [03:44, 09:17], and he says he now rarely uses it [07:03] and that it is for education only [10:05]. Not coded.",
    "duplicateOf": null
   },
   {
@@ -3464,8 +3408,8 @@ const batch: IvBatch = {
      "title": "Profitable Option Buyer ki secret Strategy (No Fake P&L) | Bank nifty Intraday Option Buying"
     }
    ],
-   "status": "incomplete",
-   "reason": "the levels are judged, and it is Bank Nifty",
+   "status": "blocked",
+   "reason": "Set 04 re-read in full: Read in full (47 minutes). What is stated: levels from the PREVIOUS day's open interest (the two strikes with the most put OI = supports, the strikes with the most call OI = resistances, the one nearest the close first) [25:44-28:38]; no option chain in the first hour 09:15-10:15 [22:56]; on a big gap past the support the guest waits for the first 5-minute candle [29:19-30:46]; then 'the operator candle' under the support gives the put entry on the NEXT candle, with the stop at the operator candle's high and a first target at the next support zone [32:11, 40:02-41:26]. The entry trigger is that 'operator candle' (a coloured candle printed by the guest's GTE indicator, offered free in his telegram community, its rule never given: 'vo aapako hamaaree phree kamyunitee men mil jaaegaa' [33:32]). Without it we would have to invent what makes him enter, which the brief forbids; the gap and the first-candle close are only the preconditions. The levels part alone IS defined (previous day's OI), but the 'by eye' judgement the earlier pass named is not the real gap: the missing piece is the hidden indicator. The video is also on Sensex and NIFTY expiry days (the Bank Nifty of the title is only mentioned), so it would otherwise have been codable on NIFTY. Trades a day: one morning trade plus at most one in the afternoon on expiry days [02:52].",
    "duplicateOf": null
   },
   {
@@ -3493,7 +3437,7 @@ const batch: IvBatch = {
     }
    ],
    "status": "incomplete",
-   "reason": "the levels are arithmetic on the open; the trade rules are not stated",
+   "reason": "Set 04 re-read in full: Read in full (28 minutes, Tamil). What is stated and fully mechanical: take one strike, read the call's and the put's OPEN premium (from the broker terminal or NSE, not the chart); level 0 = (call open + put open) / 2; further levels = level 0 +-25 points, +-50, +-75 (he says 50-point steps may be used when the range is wide) [03:44-08:47, 13:15-15:59, 18:07-19:32, 22:58-24:28]; he shows that the option premiums 'meet' near level 0 and turn at the next levels, and that 'whichever option goes above the 92 level jumps' [11:01-11:49]; the levels exist because strikes are 50 points apart [20:56-21:37]; first-5-minute candle close is when the levels can be taken [09:31-10:14]. NIFTY only [06:31]. What is NOT stated: the entry trigger (he says 'the first entries can be taken here, I will teach how as we go' [12:34]), the stop, the target, the exit, the strike to use (he shows 24700 and then 600 / 650 as examples) and which of the many touches is traded; the whole video is a description of where the premiums stopped on two days. The nearest sentence to a trigger ('the option that gets above the average line jumps') is an observation after the fact, not an entry rule, and coding it would invent the entry, which the brief forbids. The desk does have each option's open premium and 1-minute mid prices, so a future version with a stated entry could be coded. Not codable now: incomplete.",
    "duplicateOf": null
   },
   {
@@ -3562,9 +3506,11 @@ const batch: IvBatch = {
    "uploaded": "2026-11-21",
    "minutes": 27,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "FTS-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "FTS-01: coded, paper trading",
+   "coded": [
+    "FTS-01"
+   ],
+   "knowledge": 11
   },
   {
    "id": "rlaE1SruPZw",
@@ -3574,9 +3520,9 @@ const batch: IvBatch = {
    "uploaded": "2026-03-25",
    "minutes": 47,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "VVS-1: rules incomplete (kept inactive)",
+   "what": "VVS-1: needs data the desk lacks",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 15
   },
   {
    "id": "b6b6MXpU2eo",
@@ -3642,8 +3588,10 @@ const batch: IvBatch = {
    "uploaded": "2025-03-01",
    "minutes": 29,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "KSG-1: needs data the desk lacks; KSG-2: rules incomplete (kept inactive)",
-   "coded": [],
+   "what": "KSG-01: coded, paper trading; KSG-2: rules incomplete (kept inactive)",
+   "coded": [
+    "KSG-01"
+   ],
    "knowledge": 9
   },
   {
@@ -3970,9 +3918,11 @@ const batch: IvBatch = {
    "uploaded": "2026-01-30",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "ECU-1: needs data the desk lacks",
-   "coded": [],
-   "knowledge": 0
+   "what": "ECU-01: coded, paper trading",
+   "coded": [
+    "ECU-01"
+   ],
+   "knowledge": 10
   },
   {
    "id": "GtnDIxniDkc",
@@ -4006,9 +3956,11 @@ const batch: IvBatch = {
    "uploaded": "2026-12-02",
    "minutes": 9,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "VGD-1: needs data the desk lacks",
-   "coded": [],
-   "knowledge": 0
+   "what": "VGD-01: coded, paper trading",
+   "coded": [
+    "VGD-01"
+   ],
+   "knowledge": 11
   },
   {
    "id": "jipuENyoLgQ",
@@ -4264,9 +4216,9 @@ const batch: IvBatch = {
    "uploaded": "2023-12-27",
    "minutes": 12,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "FNT-1: rules incomplete (kept inactive)",
+   "what": "FNT-1: needs data the desk lacks",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 6
   },
   {
    "id": "YTpOS3uzMh0",
@@ -4356,7 +4308,7 @@ const batch: IvBatch = {
    "captions": "YouTube auto-captions (ta-orig)",
    "what": "OTA-1: rules incomplete (kept inactive)",
    "coded": [],
-   "knowledge": 0
+   "knowledge": 8
   }
  ],
  "methods": [],

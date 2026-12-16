@@ -2332,20 +2332,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "AOL-1",
-   "name": "Art of Option Learning: the LDCHL Bank Nifty strategy (yesterday's low, close, high levels)",
-   "channel": "Art of Option Learning (Ghanshyam)",
-   "videos": [
-    {
-     "v": "qrsZS1emKZ0",
-     "title": "Bank Nifty Secret LDCHL Trading Strategy !! My All Time Hit Option Trading Strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "level reactions read on the chart; no stated entry trigger, stop or target sizes",
-   "duplicateOf": null
-  },
-  {
    "id": "AOL-2",
    "name": "Art of Option Learning: the Bank Nifty opening strategy part 2 (the 9:20 candle and the round-figure filter)",
    "channel": "Art of Option Learning (Ghanshyam)",
@@ -2769,21 +2755,7 @@ const batch: IvBatch = {
     }
    ],
    "status": "incomplete",
-   "reason": "the auto-captions are garbled",
-   "duplicateOf": null
-  },
-  {
-   "id": "QSP-1",
-   "name": "Quantsapp: Nifty 1-hour range breakout for option buying",
-   "channel": "Quantsapp",
-   "videos": [
-    {
-     "v": "kJmx5KcXGh0",
-     "title": "Nifty 1 Hour Range Breakout se Option Buying (Hindi) | Quantsapp"
-    }
-   ],
-   "status": "blocked",
-   "reason": "its trend filter reads futures open-interest history, which the desk does not have",
+   "reason": "Set 04 re-read in full: Read in full (17 minutes). Readable: it is a Streak (Zerodha) backtest on Bank Nifty options with a 5-minute chart [02:48]; the idea is two Supertrend indicators, 'if both Supertrends give a green signal together we enter, and if any one Supertrend gives a sell signal we exit' [01:28]; a quantity of 10 contracts, brokerage on [13:49]; the final part of the video says the first version had too few signals and he tries changes (a percentage stop, other conditions) [12:18-16:40]. NOT readable, and the trigger depends on them: the two Supertrends' periods and multipliers (the captions give only fragments like 'ten' and '1020' [00:01-03:30]), the 'entry conditions' he adds (fragments of an RSI or Stochastic condition, 'previous close', a 5-minute cross [03:30-06:32]), the exit conditions, the stop and target numbers (a percent stop 'four' against 'five' [15:12] only). The brief forbids guessing a number that the trigger depends on, and one default (Supertrend 10/3 twice) would make the two indicators identical. The description only says 'super trend strategy'. The method is the shape of a codable one (two-Supertrend agreement) but its settings and filters are unreadable: not codable. It is also on Bank Nifty options and the video itself ends by saying the tested version was not good.",
    "duplicateOf": null
   },
   {
@@ -2983,20 +2955,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "SMV-1",
-   "name": "Stock Market Vidyalay: Bank Nifty triple-candlestick patterns (three white soldiers / three black crows) on 15 minutes",
-   "channel": "Stock Market Vidyalay Odia",
-   "videos": [
-    {
-     "v": "cVQ_LvEYEZI",
-     "title": "Banknifty Option Buying Strategy In Odia - Option Trading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "Odia speech with Hindi auto-captions, mostly garbled: no stop or exit can be read (and Bank Nifty)",
-   "duplicateOf": null
-  },
-  {
    "id": "KBT-1",
    "name": "LearnTradingWith KB: a 'smart data' line and an EMA crossover on a 10-minute option chart, targets 10-15 points",
    "channel": "LearnTradingWith KB",
@@ -3133,7 +3091,7 @@ const batch: IvBatch = {
     }
    ],
    "status": "incomplete",
-   "reason": "the indicator's rules are not shown (a link to it)",
+   "reason": "Set 04 re-read in full: The entry trigger is the signal ('green dot') of the speaker's own proprietary, paid indicator, JIMM, whose calculation is never explained (the video says 'click the link below' for it [01:38] and only the two parameters 40 and 120 are given [03:27, 03:37]). Whether a dot appears depends on code nobody can read, so the trigger cannot be rebuilt by us or by a default; the brief's list of 'hidden or paid indicator' is met. The stated parts are only wrapper rules: trade the ATM (or near-ATM) option, check the hourly chart of that option for a green dot, then the 5-minute chart [03:18, 05:04, 06:04, 07:21, 09:03], take 10-12% profit [06:45, 08:19]. The stop is not stated, the sell signal's dot is unexplained, and the examples are on Bank Nifty (July) and crude oil. Not coded.",
    "duplicateOf": null
   },
   {
@@ -3656,7 +3614,7 @@ const batch: IvBatch = {
      "uploaded": "2022-12-24",
      "minutes": 25,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "AOL-1: rules incomplete (kept inactive)",
+     "what": "AOL-01: coded, paper trading",
      "why": "Ghanshyam's LDCHL Bank Nifty option-buying strategy (1.2M views)"
     },
     {
@@ -3669,7 +3627,9 @@ const batch: IvBatch = {
      "why": "his Bank Nifty opening option-buying strategy"
     }
    ],
-   "coded": [],
+   "coded": [
+    "AOL-01"
+   ],
    "skipped": ""
   },
   {
@@ -5013,11 +4973,13 @@ const batch: IvBatch = {
      "uploaded": "2023-09-03",
      "minutes": 12,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "SMV-1: rules incomplete (kept inactive)",
+     "what": "SMV-01: coded, paper trading",
      "why": "the owner's pointer: Bank Nifty option-buying strategy (Odia)"
     }
    ],
-   "coded": [],
+   "coded": [
+    "SMV-01"
+   ],
    "skipped": ""
   },
   {
@@ -5355,7 +5317,7 @@ const batch: IvBatch = {
      "uploaded": "2024-07-29",
      "minutes": 18,
      "captions": "YouTube auto-captions (hi-orig)",
-     "what": "QSP-1: needs data the desk lacks",
+     "what": "QSP-01: coded, paper trading",
      "why": "a NIFTY 1-hour range breakout for option buying (Hindi)"
     },
     {
@@ -5368,7 +5330,9 @@ const batch: IvBatch = {
      "why": "the owner's pointer: NIFTY and Bank Nifty option buying with a hedge"
     }
    ],
-   "coded": [],
+   "coded": [
+    "QSP-01"
+   ],
    "skipped": ""
   },
   {

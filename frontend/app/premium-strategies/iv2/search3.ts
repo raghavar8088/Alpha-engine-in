@@ -17329,20 +17329,6 @@ const batch: IvBatch = {
    "duplicateOf": "TMM-01"
   },
   {
-   "id": "BTS-1",
-   "name": "BTST & STBT: Tradetron NIFTY 1-minute MACD crossover with Stochastic %K over %D and the previous candle's high broken, ATM option, +10 / -9 points",
-   "channel": "BTST & STBT",
-   "videos": [
-    {
-     "v": "gmv0OOK4ad8",
-     "title": "MACD STRATEGY TRADETRON | MACD CROSSOVER OPTION BUYING STRATEGY | #tradtron | #justdoalgo"
-    }
-   ],
-   "status": "blocked",
-   "reason": "it needs 1-minute MACD, Stochastic and the previous 1-minute candle's high and low; the recorder keeps one NIFTY print a minute",
-   "duplicateOf": null
-  },
-  {
    "id": "HMA-2",
    "name": "Himanshu Arora: NIFTY 2-minute Ichimoku cloud and Supertrend 10,3 - a close above both, the signal candle's high broken, out on a flip or 30 points",
    "channel": "Himanshu Arora",
@@ -17354,48 +17340,6 @@ const batch: IvBatch = {
    ],
    "status": "blocked",
    "reason": "its 2-minute candles would be two prints each with no true high or low, too coarse for the Ichimoku cloud and the signal-candle break",
-   "duplicateOf": null
-  },
-  {
-   "id": "MWM-3",
-   "name": "Markets With Mack: 9:15 1-minute candle gap scalp - on a 0.4% gap, its high or low broken by 9:25, stop beyond its far end, 1.5x the risk",
-   "channel": "Markets With Mack",
-   "videos": [
-    {
-     "v": "xDA4B8pZkMs",
-     "title": "9:15-9:16AM 1 Minute Scalping Strategy | Gap up and Gap Down Trading Strategy | Momentum Scalping"
-    }
-   ],
-   "status": "blocked",
-   "reason": "its trigger is the 9:15 1-minute candle's high and low, which the recorder does not keep (one NIFTY print a minute)",
-   "duplicateOf": null
-  },
-  {
-   "id": "MWM-4",
-   "name": "Markets With Mack: expiry-day 3 PM hero-zero VWAP leg - a 15:00-15:10 cross of the futures chart's VWAP buys the ATM option, 30% stop",
-   "channel": "Markets With Mack",
-   "videos": [
-    {
-     "v": "Yd9Kx78oej0",
-     "title": "3PM Hero Zero Trade | Hero Zero Strategy | Hero Zero Expiry Trading Strategy"
-    }
-   ],
-   "status": "blocked",
-   "reason": "the trigger is a VWAP cross read on the NIFTY futures chart, and the desk has no futures or index volume to compute it",
-   "duplicateOf": null
-  },
-  {
-   "id": "STM-2",
-   "name": "Stock Menthol: Quick Flip Scalper - the 9:15-9:30 box, a 1-minute hammer or engulfing candle outside it broken, target the box's far side",
-   "channel": "Stock Menthol",
-   "videos": [
-    {
-     "v": "I00ZqVg4BPA",
-     "title": "How to Place a Trade at 9:15 AM | Scalping Strategy"
-    }
-   ],
-   "status": "blocked",
-   "reason": "it trades 1-minute candle highs and lows, which the recorder does not keep (one NIFTY print a minute)",
    "duplicateOf": null
   },
   {
@@ -17427,20 +17371,6 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "TCM-1",
-   "name": "Trader CA Mohit: 5 EMA two-timeframe line break - a line at a 5-minute red candle's open above the 5 EMA, a 1-minute candle crossing it, 1:4",
-   "channel": "Trader CA Mohit",
-   "videos": [
-    {
-     "v": "F5ebrUuTgA0",
-     "title": "Simple 5 EMA Scalping Strategy || Best 5 EMA Setup for Nifty Options Trading"
-    }
-   ],
-   "status": "blocked",
-   "reason": "its trigger is a break of a 1-minute candle's high or low, and the recorder keeps one NIFTY print a minute, not 1-minute highs and lows",
-   "duplicateOf": null
-  },
-  {
    "id": "VPD-3",
    "name": "Virendra Pandey: positional gamma-blast straddle - after a 30-minute spot low breaks, that strike's next-week call and put on 15 minutes with an EMA",
    "channel": "Virendra Pandey",
@@ -17452,398 +17382,6 @@ const batch: IvBatch = {
    ],
    "status": "blocked",
    "reason": "a positional trade held for days in next-week or monthly options, which this intraday desk cannot hold; the exit is also left to the trader and the EMA length is garbled",
-   "duplicateOf": null
-  },
-  {
-   "id": "ANG-4",
-   "name": "Angel One: NIFTY 5 minutes, ADX above 25 with price clear of the Williams Alligator lines, a stop order above the first small pullback, 1:2",
-   "channel": "Angel One",
-   "videos": [
-    {
-     "v": "29hrdG83WtM",
-     "title": "ADX +  Williams Alligator Indicator Strategy || Options Trading Strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "price being clear of the Alligator lines, the pullback and the swing stop are judged by eye, the entry trigger is described several ways and the one exit he instructs is an undefined trail",
-   "duplicateOf": null
-  },
-  {
-   "id": "APT-2",
-   "name": "Apna Trader: EMA 9/20 crossover with RSI 14 crossing 50 on 3 or 5 minutes, a call or put on the cross, stop at the base behind the entry, 1.5-2x",
-   "channel": "Apna Trader",
-   "videos": [
-    {
-     "v": "f9e8q2U-Ow4",
-     "title": "RSI Trading Strategy - RSI and EMA Trading Strategy for Intraday"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the stop is a base behind the entry pointed at on the chart with no rule, so the 1.5x or 2x target built on it is not fixed either",
-   "duplicateOf": null
-  },
-  {
-   "id": "CAU-1",
-   "name": "CA Akshatha Udupa: NIFTY 15-minute EMA 10/20 crossover with Supertrend agreeing, entry on a pullback to the 10 EMA, out on a Supertrend flip",
-   "channel": "CA Akshatha Udupa",
-   "videos": [
-    {
-     "v": "tGohbtv4ICY",
-     "title": "EMA + SUPERTREND Intraday Strategy 🔥 | Entry, Exit & Stop Loss Explained"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the entry is price coming near the 10 or 20 EMA with no distance or touch rule, and the EMAs must open a good gap after the cross, a filter judged by eye",
-   "duplicateOf": null
-  },
-  {
-   "id": "CAK-1",
-   "name": "Coach Aman Kumar: 15-minute RSI holding 60 and price holding the 13 EMA, then a buy above the first green 5-minute candle, stop at the pullback low, 1:2",
-   "channel": "Coach Aman Kumar",
-   "videos": [
-    {
-     "v": "YYw4c_4AtAY",
-     "title": "Master RSI Trading Strategy: High Accuracy Price Action & Nifty Technical Analysis"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "whether RSI holds 60 and price holds the 13 EMA is judged by eye, the put side needs an undefined downtrend and has no stated stop, and every example is on Bank Nifty",
-   "duplicateOf": null
-  },
-  {
-   "id": "EQD-1",
-   "name": "Equity Decode: NIFTY 1-minute RSI scalp - RSI 20 above RSI 100 with Supertrend agreeing, RSI 20 crossing its 14 average, stop at the Supertrend, 1:2",
-   "channel": "Equity Decode",
-   "videos": [
-    {
-     "v": "cFekF2qg328",
-     "title": "1 Minute Intraday Trading Setup | RSI Scalping Strategy in Hindi"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the sideways filter he calls very important (lines too close, a flat average) is judged by eye, the wait for confirmation after a Supertrend flip has no rule and the Supertrend settings are not given",
-   "duplicateOf": null
-  },
-  {
-   "id": "EQS-2",
-   "name": "EQUITY STAR: NIFTY 30-minute opening candle and a 5-minute body fair value gap - its third candle's high or low broken, stop at the gap, 1:2",
-   "channel": "EQUITY STAR",
-   "videos": [
-    {
-     "v": "kpoMjIMhSwk",
-     "title": "30 Minute Scalping Strategy | Option Buying for Beginners"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the 30-minute candle is the required confirmation of the side but how it decides is never said, the gap is defined two ways and the stop is a choice between two levels",
-   "duplicateOf": null
-  },
-  {
-   "id": "HPL-3",
-   "name": "HOLD with Priyank: first 15-minute candle range on NIFTY - a breakout or a fake-out, then the break of a swing high or low, 1.5R then the range's far side",
-   "channel": "HOLD with Priyank",
-   "videos": [
-    {
-     "v": "HqkQjPZyplM",
-     "title": "Candle Range Strategy समझो बिलकुल आसान तरीके से! Intraday Strategy by Priyank Sharma"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the stop is only pointed at on the chart, never given in words or numbers, and the entry is a swing high or low with no definition, with several entry techniques left to choice",
-   "duplicateOf": null
-  },
-  {
-   "id": "HPL-4",
-   "name": "HOLD with Priyank Live: first 15-minute range fake-out, then the break of a swing low or high; stop at the fake-out extreme, 1.5R then the range's far side",
-   "channel": "HOLD with Priyank Live",
-   "videos": [
-    {
-     "v": "1Y0j0-khWJ4",
-     "title": "Candle Range Strategy | 09:15 Entry & 10:15 Exit | Works in Every Market"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the trigger is the break of any swing low or high picked on the chart with no definition, the entry chart is left to choice (5, 3 or 1 minute) and the stop is only pointed at",
-   "duplicateOf": null
-  },
-  {
-   "id": "HPL-5",
-   "name": "HOLD with Priyank Live: first 15-minute range breakout on two closes, then a buy above the swing high left by a pullback, stop at its swing low, 1.5R",
-   "channel": "HOLD with Priyank Live",
-   "videos": [
-    {
-     "v": "1Y0j0-khWJ4",
-     "title": "Candle Range Strategy | 09:15 Entry & 10:15 Exit | Works in Every Market"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the entry needs a proper swing high or low after the breakout, which is never defined and is accepted or rejected by eye in his examples; the trail for a second target is left to the viewer",
-   "duplicateOf": null
-  },
-  {
-   "id": "HTI-2",
-   "name": "How to invest: previous-day-high breakout, then the retest of the old high as support (his perfect entry)",
-   "channel": "How to invest",
-   "videos": [
-    {
-     "v": "TlEv5kTEDNU",
-     "title": "Previous Day High Breakout Strategy से हर महीने करो अच्छी कमाई?"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the support zone's width and the bounce off it are judged by eye, with an optional bullish pattern",
-   "duplicateOf": null
-  },
-  {
-   "id": "IOA-1",
-   "name": "INDIAN OPTION TRADING ACADEMY: NIFTY 10-minute pivot cross - a close above the day's pivot, the next candle above it buys a call, stop 2-3 points below",
-   "channel": "INDIAN OPTION TRADING ACADEMY",
-   "videos": [
-    {
-     "v": "eYDWa9olk1U",
-     "title": "PIVOT POINTS TRADING STRATEGY ! 90% ACCURACY."
-    }
-   ],
-   "status": "incomplete",
-   "reason": "no target or exit is stated for the pivot-cross trade (R1 and R2 are only what the chart did), the hold is discretionary and the stop buffer varies between 2-3 and 5 points",
-   "duplicateOf": null
-  },
-  {
-   "id": "IOA-2",
-   "name": "INDIAN OPTION TRADING ACADEMY: pivot rejection reversal - price stalls at R1 or S1 and reversal candles form, stop 5 points beyond the swing, the pivot then S1",
-   "channel": "INDIAN OPTION TRADING ACADEMY",
-   "videos": [
-    {
-     "v": "eYDWa9olk1U",
-     "title": "PIVOT POINTS TRADING STRATEGY ! 90% ACCURACY."
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the trigger is a stall or rejection at R1 (or a big green candle at S1) judged on the chart, with no measurable entry condition",
-   "duplicateOf": null
-  },
-  {
-   "id": "JBD-2",
-   "name": "Jyoti Budhia: 5-minute MACD cross above zero, RSI above 50 and price above the 61 EMA, stop at the swing, half at 1R, a quarter at 2R, trail",
-   "channel": "Jyoti Budhia",
-   "videos": [
-    {
-     "v": "zXZnZRL9dXw",
-     "title": "Intraday Trading Strategy Using MACD, RSI & 61 EMA"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the hard stop that sets R is a swing picked by eye (also given as the day low or previous low), trades with too big a stop are skipped by feel, and the trail follows swings by eye",
-   "duplicateOf": null
-  },
-  {
-   "id": "KML-3",
-   "name": "Kamlainstitute: NIFTY 5-minute 9/15 EMA breakout - a big candle crossing both, the next closing past it without touching them, stop at its low, 1:2",
-   "channel": "Kamlainstitute",
-   "videos": [
-    {
-     "v": "sL9kAT2a0KA",
-     "title": "9 EMA + 15 EMA Strategy 📈 | Easy Intraday Trading for Beginners"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the required flat-EMA (30-degree slope) filter is judged by eye, a too-large stop is skipped with no threshold, and the exit is largely discretionary",
-   "duplicateOf": null
-  },
-  {
-   "id": "LTE-1",
-   "name": "Learn 2 Earn: NIFTY 5-minute 9:35 and 9:40 two-candle range breakout - a call above, a put below, stop at the far side, 1:2, one trade a day",
-   "channel": "Learn 2 Earn",
-   "videos": [
-    {
-     "v": "JUYiDIIz0KY",
-     "title": "Nifty 50 Intraday Option buying Strategy | Simple Trading Strategy for Beginners"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "he says not to fix 1:2 but to set the target by nearby support and resistance judged by eye, a required check before each trade, and his examples move the stop to such levels",
-   "duplicateOf": null
-  },
-  {
-   "id": "MBL-2",
-   "name": "Market Breakout Live: expiry-day hero-zero booking ladder - parts of a straddle or strangle booked at +50%, 2x, +150% and 3x, a runner kept for 5-10x",
-   "channel": "Market Breakout Live",
-   "videos": [
-    {
-     "v": "PpkcgSNT1b8",
-     "title": "Master Hero Zero Trade Strategy for Expiry Day | NIFTY SENSEX Options"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the levels are given but not the quantity booked at each, nor when the runner kept for a 5-10x move is sold",
-   "duplicateOf": null
-  },
-  {
-   "id": "MBL-3",
-   "name": "Market Breakout Live: expiry-day single-side booking - when one leg rises 3-4x, book it and hold the decayed other leg for a reversal",
-   "channel": "Market Breakout Live",
-   "videos": [
-    {
-     "v": "PpkcgSNT1b8",
-     "title": "Master Hero Zero Trade Strategy for Expiry Day | NIFTY SENSEX Options"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the trigger is a choice between 3x and 4x, and the kept cheap leg has no stated exit, which is left to judgement",
-   "duplicateOf": null
-  },
-  {
-   "id": "PRB-6",
-   "name": "Nifty Trading by Prabhat Sir: 10:30 biggest-candle breakout - the largest 15-minute candle of 9:15-10:30, a 15-minute close beyond it, stop at the far end, 1:1",
-   "channel": "Nifty Trading by Prabhat Sir",
-   "videos": [
-    {
-     "v": "7S0LdaGeVNU",
-     "title": "10.30 Trading Strategy for Nifty & Sensex | Reversal Trading | Market Crash | Perfect Entry Setup"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "in a sharp rally he switches to the plain 9:15-10:30 high and low (judged by eye), the long and short stops contradict each other and entry is both on a close and on the break",
-   "duplicateOf": null
-  },
-  {
-   "id": "PRB-7",
-   "name": "Nifty Trading by Prabhat Sir: first-hour open/close zone - after 10:15 a 15-minute close beyond it buys a call or put, stop at the opposite level, at least 2:1",
-   "channel": "Nifty Trading by Prabhat Sir",
-   "videos": [
-    {
-     "v": "cxWEkjP7gVQ",
-     "title": "1 Hours Trading Strategy | Market Crash | Reversal Trading | Intraday Strategy | Nifty Trading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "2:1 is only a floor followed by an undefined trail, and whether the stop fires on a touch or on a 15-minute close depends on a zone width judged by eye",
-   "duplicateOf": null
-  },
-  {
-   "id": "PRB-8",
-   "name": "Nifty Trading by Prabhat Sir: first 15-minute option candle - a green premium candle on twice its average volume bought at 9:30, stop at its low, 1:2",
-   "channel": "Nifty Trading by Prabhat Sir",
-   "videos": [
-    {
-     "v": "Jnd4NNItgR0",
-     "title": "First 15 Minutes Strike Price Strategy | Nifty & Sensex | Market Crash | Perfect Intraday Setup"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the twice-average volume test is eyeballed on his own instruction, the strike is picked by eye among several, and the entry time and the exit after 1:2 are left open",
-   "duplicateOf": null
-  },
-  {
-   "id": "RCT-1",
-   "name": "Rich Traders: NIFTY 9:15 open-low or open-high - the first 5-minute candle's high or low broken after it closes, stop at its other end, 1:2",
-   "channel": "Rich Traders",
-   "videos": [
-    {
-     "v": "SazY5tYUaHU",
-     "title": "Nifty 9:15 Operator Logic! 🚨 | Best Option Trading Strategy"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the breakout applies only when the first candle is not too big, a size judged by eye, and the pullback branch and the previous-day filter that go with it are not mechanical",
-   "duplicateOf": null
-  },
-  {
-   "id": "ROS-2",
-   "name": "ROSHAN MISHRA 07: 20 EMA and RSI 50 on 15 minutes - a close above the EMA with RSI above 50, its high broken buys a call, stop at its low, 1:2",
-   "channel": "ROSHAN MISHRA 07",
-   "videos": [
-    {
-     "v": "15D1kef8X54",
-     "title": "RSI + EMA Trading Strategy | सबसे आसान Intraday Trading Setup | Beginners के लिए"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the instrument is never named, the signal candle is not uniquely defined, the long stop in his example is a swing low chosen by eye and an unfilled trigger is carried to the next day",
-   "duplicateOf": null
-  },
-  {
-   "id": "SET-2",
-   "name": "Smart & Easy Trade: one-candle breakout - a close beyond the previous candle's high or low, stop at its other end, 1:2, only at key areas",
-   "channel": "Smart & Easy Trade",
-   "videos": [
-    {
-     "v": "wrmdlFVLztU",
-     "title": "First 5 Minute Candle Breakout Strategy | Simple Intraday Setup for Nifty & BankNifty"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the signal counts only at support, resistance, supply-demand, fair value gap or order-block areas drawn by eye, and the timeframe is left open",
-   "duplicateOf": null
-  },
-  {
-   "id": "SIN-2",
-   "name": "Strategy in minutes: 1:15 PM 30-minute candle reversal - after a strong trend, the 13:15 candle's low broken buys a put, stop at its high, 1:1",
-   "channel": "Strategy in minutes",
-   "videos": [
-    {
-     "v": "DbI6bz7QnyI",
-     "title": "The 1:15 PM Candle Strategy for Intraday & BTST Trading"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the strong prior trend and the 3-4% daily move that select the trade are judged by eye and sized for stocks, the Supertrend gate was the interviewer's question and losing trades are carried overnight",
-   "duplicateOf": null
-  },
-  {
-   "id": "TCH-3",
-   "name": "Trader Chitra: NIFTY 5-minute Camarilla reversal - at S3 (R3) the next candle breaks the previous high (low), stop at the swing, target R1 (S1)",
-   "channel": "Trader Chitra",
-   "videos": [
-    {
-     "v": "svp49UtXxLg",
-     "title": "Camarilla Pivot Point intraday Trading Strategy || NIFTY & BANKNIFTY"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the reversal at the level is a pin bar or rejection candle picked by eye, the swing stop is chosen on the chart and the setup has no stated expiry",
-   "duplicateOf": null
-  },
-  {
-   "id": "TCH-4",
-   "name": "Trader Chitra: NIFTY 5-minute Camarilla breakout - past R4 (S4) the next candle breaks the previous high (low), stop at the swing, target R5 (S5)",
-   "channel": "Trader Chitra",
-   "videos": [
-    {
-     "v": "svp49UtXxLg",
-     "title": "Camarilla Pivot Point intraday Trading Strategy || NIFTY & BANKNIFTY"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the swing stop is only pointed at on the chart, the breakout is not defined as a touch or a close, and she requires a trail with no rule",
-   "duplicateOf": null
-  },
-  {
-   "id": "TRI-2",
-   "name": "Trader Insights: daily central pivot and a 10-period moving average on NIFTY - a close above both bought at the close, stop at its low, 2R",
-   "channel": "Trader Insights",
-   "videos": [
-    {
-     "v": "wRx6nNCkib8",
-     "title": "Modified Pivot Points + 10 Moving Average Strategy | Abhishek Kar | Nifty Strategy | Backtested"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the candle timeframe is never spoken (it is set on screen only), and the short-side case is cut by a caption gap with its stop given as a choice",
-   "duplicateOf": null
-  },
-  {
-   "id": "TNT-2",
-   "name": "Trading Notes: first 15-minute box, a hammer or inverted hammer outside it after a sharp move, the next candle's break entered, target the box",
-   "channel": "Trading Notes",
-   "videos": [
-    {
-     "v": "NMUd0oX_7Pg",
-     "title": "The SIMPLE \"First 15 Minutes Strategy\" That Will Turn You Into a CONSISTENT Trader"
-    }
-   ],
-   "status": "incomplete",
-   "reason": "the hammer is never defined beyond a long lower wick and must come after a clear sharp move judged by eye",
    "duplicateOf": null
   },
   {
@@ -18094,9 +17632,11 @@ const batch: IvBatch = {
    "uploaded": "2025-05-06",
    "minutes": 11,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TCM-1: needs data the desk lacks",
-   "coded": [],
-   "knowledge": 0
+   "what": "TCM-01: coded, paper trading",
+   "coded": [
+    "TCM-01"
+   ],
+   "knowledge": 8
   },
   {
    "id": "L3bDI4v_PrI",
@@ -18170,9 +17710,11 @@ const batch: IvBatch = {
    "uploaded": "2023-05-10",
    "minutes": 14,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "TRI-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "TRI-02: coded, paper trading",
+   "coded": [
+    "TRI-02"
+   ],
+   "knowledge": 7
   },
   {
    "id": "7aWj2e77B5Y",
@@ -18206,11 +17748,12 @@ const batch: IvBatch = {
    "uploaded": "2026-03-16",
    "minutes": 14,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "SET-01: coded, paper trading; SET-2: rules incomplete (kept inactive)",
+   "what": "SET-01: coded, paper trading; SET-02: coded, paper trading",
    "coded": [
-    "SET-01"
+    "SET-01",
+    "SET-02"
    ],
-   "knowledge": 0
+   "knowledge": 6
   },
   {
    "id": "OIDyBMjN-7M",
@@ -18248,9 +17791,11 @@ const batch: IvBatch = {
    "uploaded": "2025-08-12",
    "minutes": 10,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "CAK-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "CAK-01: coded, paper trading",
+   "coded": [
+    "CAK-01"
+   ],
+   "knowledge": 8
   },
   {
    "id": "Dshh_3me5MQ",
@@ -18382,11 +17927,13 @@ const batch: IvBatch = {
    "uploaded": "2026-09-19",
    "minutes": 51,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "HPL-01: coded, paper trading; HPL-4: rules incomplete (kept inactive); HPL-5: rules incomplete (kept inactive)",
+   "what": "HPL-01: coded, paper trading; HPL-04: coded, paper trading; HPL-05: coded, paper trading",
    "coded": [
-    "HPL-01"
+    "HPL-01",
+    "HPL-04",
+    "HPL-05"
    ],
-   "knowledge": 0
+   "knowledge": 10
   },
   {
    "id": "D2kv4ytMmQE",
@@ -18408,11 +17955,12 @@ const batch: IvBatch = {
    "uploaded": "2025-12-19",
    "minutes": 28,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "MWM-01: coded, paper trading; MWM-4: needs data the desk lacks",
+   "what": "MWM-01: coded, paper trading; MWM-04: coded, paper trading",
    "coded": [
-    "MWM-01"
+    "MWM-01",
+    "MWM-04"
    ],
-   "knowledge": 0
+   "knowledge": 11
   },
   {
    "id": "BflzbPlAb9s",
@@ -18434,9 +17982,11 @@ const batch: IvBatch = {
    "uploaded": "2026-03-20",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "APT-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "APT-02: coded, paper trading",
+   "coded": [
+    "APT-02"
+   ],
+   "knowledge": 8
   },
   {
    "id": "xDBsFGQHVlI",
@@ -18522,9 +18072,11 @@ const batch: IvBatch = {
    "uploaded": "2024-08-06",
    "minutes": 7,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "ANG-4: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "ANG-04: coded, paper trading",
+   "coded": [
+    "ANG-04"
+   ],
+   "knowledge": 9
   },
   {
    "id": "Kwu0kFIH9g4",
@@ -18558,9 +18110,11 @@ const batch: IvBatch = {
    "uploaded": "2026-10-14",
    "minutes": 14,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "CAU-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "CAU-01: coded, paper trading",
+   "coded": [
+    "CAU-01"
+   ],
+   "knowledge": 10
   },
   {
    "id": "hogk6_GmRKE",
@@ -18582,9 +18136,11 @@ const batch: IvBatch = {
    "uploaded": "2025-03-08",
    "minutes": 39,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "JBD-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "JBD-02: coded, paper trading",
+   "coded": [
+    "JBD-02"
+   ],
+   "knowledge": 10
   },
   {
    "id": "6MWQ44PrAow",
@@ -18812,9 +18368,11 @@ const batch: IvBatch = {
    "uploaded": "2025-11-24",
    "minutes": 27,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "MWM-3: needs data the desk lacks",
-   "coded": [],
-   "knowledge": 0
+   "what": "MWM-03: coded, paper trading",
+   "coded": [
+    "MWM-03"
+   ],
+   "knowledge": 11
   },
   {
    "id": "xGHKhmqR_O0",
@@ -19004,9 +18562,11 @@ const batch: IvBatch = {
    "uploaded": "2025-10-30",
    "minutes": 9,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "ROS-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "ROS-02: coded, paper trading",
+   "coded": [
+    "ROS-02"
+   ],
+   "knowledge": 7
   },
   {
    "id": "uy-YE3e88e4",
@@ -19076,9 +18636,12 @@ const batch: IvBatch = {
    "uploaded": "2020-10-31",
    "minutes": 8,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "IOA-1: rules incomplete (kept inactive); IOA-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "IOA-01: coded, paper trading; IOA-02: coded, paper trading",
+   "coded": [
+    "IOA-01",
+    "IOA-02"
+   ],
+   "knowledge": 6
   },
   {
    "id": "3yQu1sGcH2E",
@@ -19213,9 +18776,12 @@ const batch: IvBatch = {
    "uploaded": "2023-02-20",
    "minutes": 19,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "TCH-3: rules incomplete (kept inactive); TCH-4: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "TCH-03: coded, paper trading; TCH-04: coded, paper trading",
+   "coded": [
+    "TCH-03",
+    "TCH-04"
+   ],
+   "knowledge": 10
   },
   {
    "id": "DbI6bz7QnyI",
@@ -19225,9 +18791,11 @@ const batch: IvBatch = {
    "uploaded": "2026-11-10",
    "minutes": 22,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "SIN-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "SIN-02: coded, paper trading",
+   "coded": [
+    "SIN-02"
+   ],
+   "knowledge": 8
   },
   {
    "id": "ImxNPa0nH1o",
@@ -19471,9 +19039,11 @@ const batch: IvBatch = {
    "uploaded": "2026-03-20",
    "minutes": 23,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "PRB-6: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "PRB-06: coded, paper trading",
+   "coded": [
+    "PRB-06"
+   ],
+   "knowledge": 7
   },
   {
    "id": "B0dkebWIk_4",
@@ -19813,11 +19383,12 @@ const batch: IvBatch = {
    "uploaded": "2026-03-31",
    "minutes": 15,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "TNT-01: coded, paper trading; TNT-2: rules incomplete (kept inactive)",
+   "what": "TNT-01: coded, paper trading; TNT-02: coded, paper trading",
    "coded": [
-    "TNT-01"
+    "TNT-01",
+    "TNT-02"
    ],
-   "knowledge": 13
+   "knowledge": 21
   },
   {
    "id": "S9QkD473bCc",
@@ -19891,9 +19462,11 @@ const batch: IvBatch = {
    "uploaded": "2026-07-18",
    "minutes": 26,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "HPL-3: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "HPL-03: coded, paper trading",
+   "coded": [
+    "HPL-03"
+   ],
+   "knowledge": 9
   },
   {
    "id": "esneuP3G-qc",
@@ -20098,9 +19671,11 @@ const batch: IvBatch = {
    "uploaded": "2026-02-02",
    "minutes": 21,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "KML-3: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "KML-03: coded, paper trading",
+   "coded": [
+    "KML-03"
+   ],
+   "knowledge": 9
   },
   {
    "id": "z-qktlPAw7E",
@@ -20272,9 +19847,11 @@ const batch: IvBatch = {
    "uploaded": "2026-05-17",
    "minutes": 9,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "STM-2: needs data the desk lacks",
-   "coded": [],
-   "knowledge": 0
+   "what": "STM-02: coded, paper trading",
+   "coded": [
+    "STM-02"
+   ],
+   "knowledge": 8
   },
   {
    "id": "KD2564rxu9o",
@@ -20703,11 +20280,13 @@ const batch: IvBatch = {
    "uploaded": "2026-07-26",
    "minutes": 21,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "MBL-01: coded, paper trading; MBL-2: rules incomplete (kept inactive); MBL-3: rules incomplete (kept inactive)",
+   "what": "MBL-01: coded, paper trading; MBL-02: coded, paper trading; MBL-03: coded, paper trading",
    "coded": [
-    "MBL-01"
+    "MBL-01",
+    "MBL-02",
+    "MBL-03"
    ],
-   "knowledge": 0
+   "knowledge": 9
   },
   {
    "id": "_MoUacCkc_4",
@@ -20741,9 +20320,11 @@ const batch: IvBatch = {
    "uploaded": "2026-03-27",
    "minutes": 7,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "RCT-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "RCT-01: coded, paper trading",
+   "coded": [
+    "RCT-01"
+   ],
+   "knowledge": 7
   },
   {
    "id": "A47MKDm0ip4",
@@ -20791,9 +20372,11 @@ const batch: IvBatch = {
    "uploaded": "2026-03-14",
    "minutes": 17,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "LTE-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "LTE-01: coded, paper trading",
+   "coded": [
+    "LTE-01"
+   ],
+   "knowledge": 9
   },
   {
    "id": "E-Es_MjgeGI",
@@ -21554,9 +21137,11 @@ const batch: IvBatch = {
    "uploaded": "2026-01-08",
    "minutes": 23,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "PRB-7: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "PRB-07: coded, paper trading",
+   "coded": [
+    "PRB-07"
+   ],
+   "knowledge": 8
   },
   {
    "id": "cfxNX4l9IEE",
@@ -21664,11 +21249,12 @@ const batch: IvBatch = {
    "uploaded": "2022-10-15",
    "minutes": 20,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "HTI-01: coded, paper trading; HTI-2: rules incomplete (kept inactive)",
+   "what": "HTI-01: coded, paper trading; HTI-02: coded, paper trading",
    "coded": [
-    "HTI-01"
+    "HTI-01",
+    "HTI-02"
    ],
-   "knowledge": 11
+   "knowledge": 15
   },
   {
    "id": "3GcZzUDowfY",
@@ -22044,9 +21630,11 @@ const batch: IvBatch = {
    "uploaded": "2025-06-22",
    "minutes": 29,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "EQS-2: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "EQS-02: coded, paper trading",
+   "coded": [
+    "EQS-02"
+   ],
+   "knowledge": 8
   },
   {
    "id": "092oKksI7jc",
@@ -22156,9 +21744,11 @@ const batch: IvBatch = {
    "uploaded": "2026-01-30",
    "minutes": 9,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "EQD-1: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "EQD-01: coded, paper trading",
+   "coded": [
+    "EQD-01"
+   ],
+   "knowledge": 8
   },
   {
    "id": "OXEHbEYybAU",
@@ -22753,9 +22343,11 @@ const batch: IvBatch = {
    "uploaded": "2023-10-06",
    "minutes": 22,
    "captions": "YouTube captions (hi)",
-   "what": "BTS-1: needs data the desk lacks",
-   "coded": [],
-   "knowledge": 0
+   "what": "BTS-01: coded, paper trading",
+   "coded": [
+    "BTS-01"
+   ],
+   "knowledge": 7
   },
   {
    "id": "aO82qABCZTM",
@@ -22991,9 +22583,11 @@ const batch: IvBatch = {
    "uploaded": "2026-01-21",
    "minutes": 34,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "PRB-8: rules incomplete (kept inactive)",
-   "coded": [],
-   "knowledge": 0
+   "what": "PRB-08: coded, paper trading",
+   "coded": [
+    "PRB-08"
+   ],
+   "knowledge": 10
   },
   {
    "id": "cYv4nsUms8s",

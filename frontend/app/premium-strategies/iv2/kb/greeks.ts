@@ -254,6 +254,42 @@ const points: IvPoint[] = [
   "v": "w8zSzTqFzdM",
   "t": "00:23:45",
   "quote": "jo deltaa hotaa hai opshan kaa vo praais ko traik karataa hai"
+ },
+ {
+  "id": "KB-1314",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "An option moves by its delta times the index move.",
+  "detail": "He uses a delta of 0.7 for an ITM option as the example.",
+  "use": "Scale spot targets by the strike's delta when judging the option's reward-to-risk.",
+  "channel": "HOLD with Priyank Live",
+  "v": "1Y0j0-khWJ4",
+  "t": "00:15:01",
+  "quote": "1 1 barhegaa to vo to 0.7 hee barhegaa naa"
+ },
+ {
+  "id": "KB-1556",
+  "set": "S04",
+  "kind": "number",
+  "claim": "At-the-money delta is about 0.5 and in-the-money 0.6 to 0.8.",
+  "detail": "Out-of-the-money delta is much lower, so the option moves less than the index.",
+  "use": "Use delta to scale index targets to option moves.",
+  "channel": "Kamlainstitute",
+  "v": "sL9kAT2a0KA",
+  "t": "00:19:17",
+  "quote": "aaeeteeem kaa hameshaa deltaa 0.5 rahataa hai to usake oopar 0.6 0.7 0.8 deltaa rahataa"
+ },
+ {
+  "id": "KB-1608",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "Gamma spikes on expiry day after 3:00 pm and can multiply a premium five times within 15 to 40 seconds.",
+  "detail": "Delta changes so fast near expiry that a Rs 10-15 ATM option can run to Rs 100.",
+  "use": "Explains why a late-day ATM option can gain several hundred percent on a small move.",
+  "channel": "Markets With Mack",
+  "v": "Yd9Kx78oej0",
+  "t": "00:09:06",
+  "quote": "paanch gunaa, 15 sekand, 20 sekand, 30 sekand, 40 sekand ke andar ho sakataa hai"
  }
 ];
 

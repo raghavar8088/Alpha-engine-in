@@ -338,6 +338,66 @@ const points: IvPoint[] = [
   "v": "w8zSzTqFzdM",
   "t": "00:17:00",
   "quote": "to aap jo hai isake nekst eksapaayaree kaa jo hai vo leejiegaa"
+ },
+ {
+  "id": "KB-1446",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "He trades only NIFTY and Sensex, not Bank Nifty, because Bank Nifty has only a monthly expiry and less volatility.",
+  "detail": "NIFTY strikes are 50 apart; Sensex strikes 100 apart.",
+  "use": "Weekly NIFTY chain is the right instrument for a daily intraday method.",
+  "channel": "Nifty Trading by Prabhat Sir",
+  "v": "Jnd4NNItgR0",
+  "t": "00:01:40",
+  "quote": "ham baink niphtee kee bhee baat naheen kar rahe"
+ },
+ {
+  "id": "KB-1485",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Hero-zero trades are for the expiry day only, from about 2 pm.",
+  "detail": "He says that after 2 pm the premiums have decayed a lot and a big move before the close often turns Rs 2-10 options into Rs 50-100.",
+  "use": "Restrict the pair to the expiry day, entry from 14:00.",
+  "channel": "Market Breakout Live",
+  "v": "PpkcgSNT1b8",
+  "t": "00:01:39",
+  "quote": "Hero jeero tred aapako eksapaayaree de par hee karanaa hotaa hai"
+ },
+ {
+  "id": "KB-1501",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "On expiry day even an 80-point move gives a good option gain; on other days a 100-point move lifts the premium only about 15-20.",
+  "detail": "He compares premium rise on expiry day vs a normal day.",
+  "use": "Expect larger premium response on expiry day.",
+  "channel": "Art of Option Learning (Ghanshyam)",
+  "v": "qrsZS1emKZ0",
+  "t": "00:13:02",
+  "quote": "eksapaayaree vaale din agar 80 point bhee mujhe mil jaae"
+ },
+ {
+  "id": "KB-1527",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "He trades only on expiry days and takes at most about two trades a day (one in the morning, one in the afternoon).",
+  "detail": "Other days he only watches the chart; about 8-10 trades a month.",
+  "use": "Expiry-day-only books with 1-2 trades a day.",
+  "channel": "Vibhor Varshney",
+  "v": "rlaE1SruPZw",
+  "t": "00:03:18",
+  "quote": "main sirph eksapaayaree de pe ab tred karataa hoon"
+ },
+ {
+  "id": "KB-1606",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Trade this only on the expiry day of the index (weekly or monthly), mainly NIFTY and Sensex.",
+  "detail": "Bank Nifty, Nifty and Sensex are the ones he recommends.",
+  "use": "Gate the strategy by expiry day.",
+  "channel": "Markets With Mack",
+  "v": "Yd9Kx78oej0",
+  "t": "00:12:16",
+  "quote": "is stretajee ko ham log tabhee tred karenge jab eksapaayaree kaa din hogaa"
  }
 ];
 

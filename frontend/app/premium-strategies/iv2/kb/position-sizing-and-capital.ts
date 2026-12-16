@@ -650,6 +650,126 @@ const points: IvPoint[] = [
   "v": "w8zSzTqFzdM",
   "t": "00:25:15",
   "quote": "aapako apane kaipital kaa 1 se 2% se jyaadaa risk naheen lenaa hai"
+ },
+ {
+  "id": "KB-1319",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Halve the risk on a second trade on the other side of the range.",
+  "detail": "If the first trade risked 2% of capital, the second after the first stops out or finishes risks 1%; for example five lots become two.",
+  "use": "Reduce size on re-entries after the morning's trapped traders have left.",
+  "channel": "HOLD with Priyank Live",
+  "v": "1Y0j0-khWJ4",
+  "t": "00:21:38",
+  "quote": "agar aapane yahaan par risk maan leejie 2% kaa lagaayaa thaa to yahaan par risk 1% lagaaiegaa"
+ },
+ {
+  "id": "KB-1357",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Risk at most 1% of trading capital on a trade.",
+  "detail": "He says proper risk management is what makes any strategy profitable.",
+  "use": "Size by a 1% loss per trade.",
+  "channel": "Equity Decode",
+  "v": "cFekF2qg328",
+  "t": "00:08:27",
+  "quote": "har tred men maiksimam los aapake treding kaipital kaa sirph 1% honaa chaahie"
+ },
+ {
+  "id": "KB-1465",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "One trade a day is enough.",
+  "detail": "He says one trade in the morning is sufficient to make the day's profit for an intraday trader.",
+  "use": "Cap the count at one trade a day on this setup.",
+  "channel": "EQUITY STAR",
+  "v": "kpoMjIMhSwk",
+  "t": "00:27:29",
+  "quote": "ek tred aapako saphishient hotaa hai din ke prophit banaane ke lie"
+ },
+ {
+  "id": "KB-1483",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "After a first winning trade the day can end; a second trade, if any, uses less quantity; after a loss one more trade only.",
+  "detail": "He says never more trades than that and never force the second trade.",
+  "use": "Cap trades at two and shrink the second.",
+  "channel": "Fearless Trader Shivam",
+  "v": "p-6BDQWo5tY",
+  "t": "00:23:25",
+  "quote": "kam kvaantitee se aap agalaa tred chaaho to le sakate ho"
+ },
+ {
+  "id": "KB-1492",
+  "set": "S04",
+  "kind": "warning",
+  "claim": "Keep the position size constant and not large, since a zero is always possible.",
+  "detail": "He says increasing quantity after a loss, or buying a huge lottery quantity, makes losses unaffordable.",
+  "use": "Fixed lots per trade, no scaling after losses.",
+  "channel": "Market Breakout Live",
+  "v": "PpkcgSNT1b8",
+  "t": "00:19:22",
+  "quote": "aapako apanee pojeeshan saaijing ko kaanstent rakhanaa hai"
+ },
+ {
+  "id": "KB-1497",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Trade the full usual quantity with the day's trend and half of it against the trend.",
+  "detail": "Trend is judged from whether yesterday closed red or green.",
+  "use": "Size rule for books with a trend filter.",
+  "channel": "Art of Option Learning (Ghanshyam)",
+  "v": "qrsZS1emKZ0",
+  "t": "00:12:12",
+  "quote": "jo bhee apojit daayarekshan kaa tred aapako lenaa hai vo kvaantitee kam karake lenaa hai"
+ },
+ {
+  "id": "KB-1513",
+  "set": "S04",
+  "kind": "number",
+  "claim": "Start with one lot, which is 65 quantity in Nifty and 30 in Bank Nifty, for 15 to 20 disciplined days before adding.",
+  "detail": "More lots only after that and only with fewer trades.",
+  "use": "Paper-test at one lot before scaling.",
+  "channel": "vinay gaddad",
+  "v": "r_Te-gevqQs",
+  "t": "00:05:29",
+  "quote": "niphtee men 65 kvaantitee, baink niphtee men 30 kvaantitee"
+ },
+ {
+  "id": "KB-1579",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "He adds quantity on the retest bounce or on a bullish pattern.",
+  "detail": "An optional discretionary step to raise the profit.",
+  "use": "Possible scale-in; not part of the base rule.",
+  "channel": "How to invest",
+  "v": "TlEv5kTEDNU",
+  "t": "00:13:52",
+  "quote": "agar riset karate hain maarket to aap dobaaraa se bhee kuchh kvaantitee isamen aid kar sakate ho"
+ },
+ {
+  "id": "KB-1603",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Backtest on 6-12 months of data and trade at least 20 trades with one lot before scaling.",
+  "detail": "Build confidence on one lot first.",
+  "use": "Start new books at one lot for a sample of about 20 trades.",
+  "channel": "Markets With Mack",
+  "v": "xDA4B8pZkMs",
+  "t": "00:26:02",
+  "quote": "kam se kam 20 baar pharst 20 taaims naa ek lot se tred keejie"
+ },
+ {
+  "id": "KB-1613",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "Risk only 1-2% of total capital on this trade and only money you can lose entirely, because zero is common.",
+  "detail": "He says he started with Rs 10,000 and warns against putting large capital for a 5-7x dream.",
+  "use": "Small fixed risk per hero-zero trade.",
+  "channel": "Markets With Mack",
+  "v": "Yd9Kx78oej0",
+  "t": "00:21:36",
+  "quote": "aapake total kaipital kaa 1 se 2% hee"
  }
 ];
 

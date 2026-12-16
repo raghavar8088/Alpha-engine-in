@@ -434,6 +434,126 @@ const points: IvPoint[] = [
   "v": "ygk0xsV8pSc",
   "t": "00:00:02",
   "quote": "yah indeks men bhee kaam karegaa, stoks men bhee kaam karegaa"
+ },
+ {
+  "id": "KB-1390",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He claims about 90% accuracy and promotes a course.",
+  "detail": "Only chart walk-throughs are shown, no count of trades; the video also invites viewers to open an account through his link.",
+  "use": "Treat the accuracy as unverified.",
+  "channel": "INDIAN OPTION TRADING ACADEMY",
+  "v": "eYDWa9olk1U",
+  "t": "00:00:07",
+  "quote": "jisakee ekyooresee aap samajhoge to 90% hai"
+ },
+ {
+  "id": "KB-1421",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He says the option whose premium gets above the midpoint will jump.",
+  "detail": "An after-the-fact observation on one day, not an entry rule.",
+  "use": "Possible hypothesis only.",
+  "channel": "OPTION TAMIL TRADER",
+  "v": "GqRgJ3VMi70",
+  "t": "00:11:49",
+  "quote": "இந்த 92 அப்படின்ற லெவலுக்கு மேல யாரு வராங்களோ அவங்கதான் வந்து என்ன ஆவாங்க ஜம்ப் ஆவாங்க"
+ },
+ {
+  "id": "KB-1456",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He claims three or four successful days a week.",
+  "detail": "His own claim; he adds that no strategy works 100% and the trendy days are the opportunities.",
+  "use": "Treat as unverified.",
+  "channel": "Learn 2 Earn",
+  "v": "JUYiDIIz0KY",
+  "t": "00:15:44",
+  "quote": "weekly definitely you are going to have three or four days successful"
+ },
+ {
+  "id": "KB-1458",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He says this strategy works only on NIFTY 50.",
+  "detail": "He says other segments and stocks must be backtested before use; he trades it on NIFTY 50.",
+  "use": "Confine the method to NIFTY.",
+  "channel": "EQUITY STAR",
+  "v": "kpoMjIMhSwk",
+  "t": "00:00:37",
+  "quote": "yah jo stretajee hai yah onalee niphtee 50 men kaam karataa hai"
+ },
+ {
+  "id": "KB-1505",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "He claims 8 to 9 out of 10 zone-exit positions work.",
+  "detail": "His own words, no record shown.",
+  "use": "Treat as a claim only.",
+  "channel": "Art of Option Learning (Ghanshyam)",
+  "v": "qrsZS1emKZ0",
+  "t": "00:10:40",
+  "quote": "mujhe 10 men se aath baar nau baar ye pojeeshan men saksesaphul"
+ },
+ {
+  "id": "KB-1531",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "The host claims about 21 crore earned in 3 years from option selling and 60,000 best day, 20,000 worst day.",
+  "detail": "These are his own figures and unverified; the strategy shown is promoted with a paid indicator and a workshop.",
+  "use": "Treat the performance as a claim only.",
+  "channel": "Vibhor Varshney",
+  "v": "rlaE1SruPZw",
+  "t": "00:00:35",
+  "quote": "3 saal men mainne niyaralee 21 karor kamaae hue"
+ },
+ {
+  "id": "KB-1577",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "Her examples ended in profits or at cost, her own claim.",
+  "detail": "She says that in her back tests either profits or no profit no loss came up; no figures are shown.",
+  "use": "Treat as unverified.",
+  "channel": "CA Akshatha Udupa",
+  "v": "tGohbtv4ICY",
+  "t": "00:07:04",
+  "quote": "you will most probably end up in no profit no loss zone"
+ },
+ {
+  "id": "KB-1592",
+  "set": "S04",
+  "kind": "claim",
+  "claim": "The tester's NIFTY futures backtest of 100 trades: 49 wins, about +44% in 3.97 months with a 6.9% maximum drawdown.",
+  "detail": "Futures, not options; his own backtest.",
+  "use": "Claim only; re-test on options.",
+  "channel": "Trader Insights",
+  "v": "wRx6nNCkib8",
+  "t": "00:11:19",
+  "quote": "jaise aap dekh sakate ho 43.84% jen maiks godaaun jast -6.9% in 3.9728 manths"
+ },
+ {
+  "id": "KB-1594",
+  "set": "S04",
+  "kind": "fact",
+  "claim": "The strategy is described for futures, option buying or option selling on NIFTY.",
+  "detail": "The original author allowed all three.",
+  "use": "Applicable to option buying.",
+  "channel": "Trader Insights",
+  "v": "wRx6nNCkib8",
+  "t": "00:01:50",
+  "quote": "aapako niftee men opshan vaain karo opshan seling karo yaa phyoochar karo"
+ },
+ {
+  "id": "KB-1604",
+  "set": "S04",
+  "kind": "rule",
+  "claim": "The setup is for index options (NIFTY, Bank Nifty, Sensex), never for stocks.",
+  "detail": "He says it works well on NIFTY, Bank Nifty and Sensex.",
+  "use": "Restrict the book to indices.",
+  "channel": "Markets With Mack",
+  "v": "xDA4B8pZkMs",
+  "t": "00:07:38",
+  "quote": "ye aapako stoks men tred naheen karanaa hai"
  }
 ];
 
