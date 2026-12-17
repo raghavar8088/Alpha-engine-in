@@ -11390,18 +11390,18 @@
    null
   ],
   [
-   "BJJ-15",
-   "Bharat Jhunjhunwala: Cloud support with Fibonacci cluster / RSI bullish divergence / DMI cross as confluences",
+   "BJJ-17",
+   "Bharat Jhunjhunwala: Cloud support with a Fibonacci cluster",
    "Bharat Jhunjhunwala",
    [
     "Qocc0k3DaVw"
    ],
    "incomplete",
-   "[19:55]-[27:24] The entries are planned 'above the swing' at a by-eye cluster of Fibonacci levels, the TK line and the cloud, or on a divergence; he names no mechanical trigger, and the Fibonacci cluster is hand-drawn.",
+   "Set 07: [19:55]-[22:50] The entry is planned 'above the swing' at a cluster of Fibonacci retracements and extensions, the Tenkan / Kijun line and the cloud; which swings the two Fibonacci tools start from is drawn by eye and never defined. The video's other two confluences are coded: the DMI cross at the cloud's retest (BJJ-15) and the RSI reversal at the cloud (BJJ-16).",
    null
   ],
   [
-   "BJJ-16",
+   "BJJ-18",
    "Bharat Jhunjhunwala: 'Master blaster' / machine-gun signals of his own paid system",
    "Bharat Jhunjhunwala",
    [
@@ -11527,33 +11527,14 @@
   "7oL3COZ9AU4": "screened from its captions, not read in full: it hardly speaks of an entry, a stop or a target (rule-word score 6.1; videos under 8 rarely hold a method)"
  },
  "knowledge_only": {
-  "0WIxOuDfxIk": "read in full: 2 strategies from it are written and still being compared with the video; they come with a later release",
-  "1HrzR91m7ww": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "3lQtfqba7tY": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
   "4lXuiW_v5j4": "read in full: no tradable method (selling); its option-buying points are in the knowledge base - An option SELLER shows an intraday short strangle: sell the call and the put at premium-based distances (about 200 and 150 points from the ATM premium) in the weekly expiry at 10:15 and leave at 14:00; no buying trade is taught.",
-  "4zazKDSXlh8": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "5Ae2VwhlqUc": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "5kASz_6Wnd0": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
   "9-eH5LNIocQ": "read in full: no tradable method (tutorial); its option-buying points are in the knowledge base - A Groww app tutorial on placing a stop-loss trigger and a target trigger together on an option buy (one cancels the other), a worked example only; no entry rule.",
-  "9RzM-o5b1Hw": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "CmFz_QjYq4U": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "cotueWLn-yg": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "cvnAoRFKFlY": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "GsgGMJhYYG0": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
   "GXn7lf6jy70": "read in full: no tradable method (tutorial); its option-buying points are in the knowledge base - An Angel One app tutorial: how to place a limit buy together with a stop-loss and a target in one order (a bracket / robo order) on an option; no entry method.",
-  "hG_k6fRitl0": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "hSTFDHCFV0w": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
   "Ky2k4LikDkY": "read in full: no tradable method (selling); its option-buying points are in the knowledge base - Bitcoin option premium selling on Delta Exchange: a covered put (short futures plus a sold far out-of-the-money put) in a downtrend set by a Supertrend; no buying entry for NIFTY.",
-  "MPgV2GYQ3r0": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
   "OtEedoRCUUo": "read in full: no tradable method (tutorial) - A beginner's introduction to option trading in Bengali; the captions are too garbled to read any entry, stop or exit rule (searches for entry, stop loss, target and strategy words find nothing usable), so no method is recorded.",
-  "OVuw8Fl8KC4": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "q9YdscsjrAs": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "QdmMGUwafMQ": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
-  "rbNrrFsH2Qw": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release",
   "RgwZm5u4tWI": "read in full: no tradable method (other) - A stock-screening idea in Kannada: after a month in which Nifty fell 2%, find large stocks that rose or fell 15% (RSI above 70 / below 30) and check them for reversal set-ups; no NIFTY option entry rule.",
   "rMXjLNacL1Y": "read in full: no tradable method (tutorial); its option-buying points are in the knowledge base - A Kannada tutorial on building multi-leg option strategies and basket orders with a free option strategy builder website; no entry rule.",
-  "UaZ-kB4gg0Y": "read in full: no tradable method (tutorial) - A beginner's talk on buying options (limited loss, unlimited profit, buying a call near a support level on a stock example with a premium of about Rs 32); the captions are too garbled to read any complete entry, stop or exit rule, so no method is recorded.",
-  "xkLo5L212ds": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release"
+  "UaZ-kB4gg0Y": "read in full: no tradable method (tutorial) - A beginner's talk on buying options (limited loss, unlimited profit, buying a call near a support level on a stock example with a premium of about Rs 32); the captions are too garbled to read any complete entry, stop or exit rule, so no method is recorded."
  },
  "supersedes": {}
 }

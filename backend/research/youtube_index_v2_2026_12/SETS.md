@@ -14,8 +14,9 @@ and method id per set) is `registry/sets_plan.json`.
 | 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | done 16 Dec: 40 books, paper from 22:08 IST |
 | 05 | The searched videos no study has read, best title score first (`iv_pick.score`): the first 108 | 108 videos | done 16 Dec: 68 books, paper from 22:26 IST |
 | 06 | The next 108 in that order, and Set 05's 12 videos that had only been screened | 120 videos | done 17 Dec: 81 books, paper from 01:31 IST |
-| 07 | The next 108 in that order | 108 videos | first release 17 Dec: 63 books, paper from 09:36 IST; 22 more held |
-| 08-19 | The next ones in that order | 108 videos each | 08 being read, the rest waiting |
+| 07 | The next 108 in that order | 108 videos | done 17 Dec: 63 books, paper from 09:36 IST; 23 more came with Set 08's first release |
+| 08 | Set 07's 23 held strategies, then the next 108 in that order | 108 videos | first release 17 Dec: 23 books, paper from 10:02 IST; its own videos are partly read, work paused on 17 Dec |
+| 09-19 | The next ones in that order | 108 videos each | waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
 The 1,723 unread searched videos less the ones in set 01's playlists leave 1,714 for sets 05-20. Titles scored -99
@@ -385,9 +386,9 @@ enters at once. So the entry words of every book of the sets that only enters at
 
 - **Read:** 96 of the 108 planned videos read from their captions (71 channels), 12 screened out (no intraday method in the captions).
 - **63 strategies released** from 42 videos and 33 channels: 30 `completed`, 33 `moved+completed`.
-- **Held for a later release: 22.** 11 have an open point against their video (ANG-08, BKM-03, TRP-01, AAT-02, HPL-07, TCH-12,
-  SIA-01, SIA-02, THU-05, RUM-01, E2C-06), 9 are still being compared with it (ARV-01, E2C-07, NGU-01, NMN-04, PCA-01,
-  TBI-01, UKR-01, UKR-02, VJI-02), and 2 the first reading had missed are not coded yet (BJJ-15, BJJ-16).
+- **Held for a later release: 22** (released the same day with Set 08, and RUM-02 with them). 11 had an open point against their video (ANG-08, BKM-03, TRP-01, AAT-02, HPL-07, TCH-12,
+  SIA-01, SIA-02, THU-05, RUM-01, E2C-06), 9 were still being compared with it (ARV-01, E2C-07, NGU-01, NMN-04, PCA-01,
+  TBI-01, UKR-01, UKR-02, VJI-02), and 2 the first reading had missed were not coded yet (BJJ-15, BJJ-16).
 - **Refused: 37 methods,** each with its reason: 12 incomplete, 10 only a concept, 8 not option buying (selling, spreads, swing
   or overnight trades), 5 the same as a book we have, 2 need data the desk lacks.
 - **248 knowledge points** added to `option_buying_kb` (2,365 now).
@@ -409,3 +410,36 @@ enters at once. So the entry words of every book of the sets that only enters at
   - BJJ-05 and BJJ-06 come from one video and share about two thirds of their trades.
   - VPD-04's levels are ours (yesterday's high and low, the 09:15-09:30 range): the creator draws them by eye.
 - **Rollback:** `bash deploy_set.sh 07 rollback 20261217T040111Z` (backup `~/backups/premium-paper-20261217T040111Z-s07` on the box).
+
+### Set 08, first release: Set 07's held strategies (Thu 17 Dec 2026; paper from 10:02 IST)
+
+- **23 strategies** from 20 videos and 18 channels of Set 07: 11 `completed`, 12 `moved+completed`. They were held back on
+  17 Dec until their code had been compared with the video.
+- **Right as they were: 8** (ARV-01, E2C-07, NGU-01, NMN-04, TBI-01, TCH-12, THU-05, UKR-01).
+- **Corrected from the video: 12.**
+  - ANG-08 enters on the print above the confirming candle, one trade per cross.
+  - BKM-03 leaves only when the averages have turned and price closes beyond them.
+  - PCA-01's target is twice the premium.
+  - UKR-02 takes one strike out of the money on each side, from 14:30.
+  - VJI-02's VWAP stop acts on a print.
+  - SIA-01 and SIA-02 count three red or green Heikin Ashi candles for the bottom or top.
+  - HPL-07's pattern is void once the opposite band is tested.
+  - E2C-06 takes no trade when the stop is over 2 x ATR away.
+  - AAT-02 reads the lower high on the 1-hour chart.
+  - TRP-01 runs on 15 minutes.
+  - RUM-01 counts a gap against its bias as part of the move, and the move's start is the target.
+- **New from the same videos: 3** the first reading had missed: RUM-02 (the 25%-of-ATR sweep later in the day), BJJ-15 (cloud
+  retest with a DMI cross) and BJJ-16 (RSI reversal at the cloud).
+- **Checks:** all 23 passed the look-ahead check (60 random cuts with seed 23, nine fixed minutes from 09:21 on every day, and
+  later days removed) and the fill check. A new check (`find_errors.py`, not in the repo) ran each one on every recorded day
+  and at 16 times of day: no crash. All 4,227 quotes of the study were re-found. On the box, the deploy proved the 419
+  earlier books give the same fills before and after.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 14 of 23 positive, 9 negative; median +0.6%; 899 trades.
+  - Best: ANG-08 +39.0%, BKM-03 +33.3%, TBI-01 +27.8%, E2C-06 +13.8%, ARV-01 +10.6%.
+  - Worst: E2C-07 -16.8%, TCH-12 -10.6%, RUM-02 -6.5%, BJJ-16 -5.8%, UKR-02 -2.1%.
+  - 38 sessions is a short sample, and the best of 23 books looks good partly by luck.
+  - Few trades: AAT-02 6, PCA-01 5, RUM-02 7, SIA-01 2, SIA-02 7, UKR-01 2, UKR-02 6. Their stated conditions are rare; nothing was loosened.
+- **Still to come in Set 08:** its own 108 videos. Work paused on 17 Dec at the owner's word. 13 strategies from the first
+  three groups are coded and tested but not yet compared with their videos, so they are not released.
+- **Rollback:** `bash deploy_set.sh 08 rollback 20261217T042712Z` (backup `~/backups/premium-paper-20261217T042712Z-s08` on the box).

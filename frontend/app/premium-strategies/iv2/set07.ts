@@ -18952,8 +18952,8 @@ const batch: IvBatch = {
    "duplicateOf": null
   },
   {
-   "id": "BJJ-15",
-   "name": "Bharat Jhunjhunwala: Cloud support with Fibonacci cluster / RSI bullish divergence / DMI cross as confluences",
+   "id": "BJJ-17",
+   "name": "Bharat Jhunjhunwala: Cloud support with a Fibonacci cluster",
    "channel": "Bharat Jhunjhunwala",
    "videos": [
     {
@@ -18962,11 +18962,11 @@ const batch: IvBatch = {
     }
    ],
    "status": "incomplete",
-   "reason": "[19:55]-[27:24] The entries are planned 'above the swing' at a by-eye cluster of Fibonacci levels, the TK line and the cloud, or on a divergence; he names no mechanical trigger, and the Fibonacci cluster is hand-drawn.",
+   "reason": "Set 07: [19:55]-[22:50] The entry is planned 'above the swing' at a cluster of Fibonacci retracements and extensions, the Tenkan / Kijun line and the cloud; which swings the two Fibonacci tools start from is drawn by eye and never defined. The video's other two confluences are coded: the DMI cross at the cloud's retest (BJJ-15) and the RSI reversal at the cloud (BJJ-16).",
    "duplicateOf": null
   },
   {
-   "id": "BJJ-16",
+   "id": "BJJ-18",
    "name": "Bharat Jhunjhunwala: 'Master blaster' / machine-gun signals of his own paid system",
    "channel": "Bharat Jhunjhunwala",
    "videos": [
@@ -19225,8 +19225,10 @@ const batch: IvBatch = {
    "uploaded": "2023-03-17",
    "minutes": 11,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 2 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "TCH-12: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "TCH-12"
+   ],
    "knowledge": 2
   },
   {
@@ -19249,8 +19251,10 @@ const batch: IvBatch = {
    "uploaded": "2026-05-01",
    "minutes": 15,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 2 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "NMN-04: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "NMN-04"
+   ],
    "knowledge": 2
   },
   {
@@ -19342,8 +19346,10 @@ const batch: IvBatch = {
    "uploaded": "2026-08-18",
    "minutes": 51,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 5 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "ARV-01: coded, paper trading · 5 points in the option-buying knowledge base",
+   "coded": [
+    "ARV-01"
+   ],
    "knowledge": 5
   },
   {
@@ -19394,8 +19400,11 @@ const batch: IvBatch = {
    "uploaded": "2026-10-24",
    "minutes": 27,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "RUM-01: coded, paper trading; RUM-02: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "RUM-01",
+    "RUM-02"
+   ],
    "knowledge": 3
   },
   {
@@ -19420,8 +19429,10 @@ const batch: IvBatch = {
    "uploaded": "2022-05-21",
    "minutes": 28,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "AAT-02: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "AAT-02"
+   ],
    "knowledge": 3
   },
   {
@@ -19484,8 +19495,10 @@ const batch: IvBatch = {
    "uploaded": "2025-05-16",
    "minutes": 34,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 5 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "HPL-07: coded, paper trading · 5 points in the option-buying knowledge base",
+   "coded": [
+    "HPL-07"
+   ],
    "knowledge": 5
   },
   {
@@ -19496,8 +19509,10 @@ const batch: IvBatch = {
    "uploaded": "2025-09-10",
    "minutes": 21,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "SIA-02: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "SIA-02"
+   ],
    "knowledge": 3
   },
   {
@@ -19561,8 +19576,10 @@ const batch: IvBatch = {
    "uploaded": "2023-09-20",
    "minutes": 16,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 4 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "PCA-01: coded, paper trading · 4 points in the option-buying knowledge base",
+   "coded": [
+    "PCA-01"
+   ],
    "knowledge": 4
   },
   {
@@ -19573,8 +19590,10 @@ const batch: IvBatch = {
    "uploaded": "2022-11-13",
    "minutes": 12,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 2 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "E2C-06: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "E2C-06"
+   ],
    "knowledge": 2
   },
   {
@@ -19764,10 +19783,12 @@ const batch: IvBatch = {
    "uploaded": "2026-09-23",
    "minutes": 28,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "BJJ-05: coded, paper trading; BJJ-06: coded, paper trading; BJJ-15: rules incomplete (kept inactive); BJJ-16: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
+   "what": "BJJ-05: coded, paper trading; BJJ-06: coded, paper trading; BJJ-15: coded, paper trading; BJJ-16: coded, paper trading; BJJ-17: rules incomplete (kept inactive); BJJ-18: rules incomplete (kept inactive) · 3 points in the option-buying knowledge base",
    "coded": [
     "BJJ-05",
-    "BJJ-06"
+    "BJJ-06",
+    "BJJ-15",
+    "BJJ-16"
    ],
    "knowledge": 3
   },
@@ -19779,8 +19800,11 @@ const batch: IvBatch = {
    "uploaded": "2025-12-11",
    "minutes": 25,
    "captions": "YouTube auto-captions (ta-orig)",
-   "what": "read in full: 2 strategies from it are written and still being compared with the video; they come with a later release · 4 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "UKR-01: coded, paper trading; UKR-02: coded, paper trading · 4 points in the option-buying knowledge base",
+   "coded": [
+    "UKR-01",
+    "UKR-02"
+   ],
    "knowledge": 4
   },
   {
@@ -20041,8 +20065,10 @@ const batch: IvBatch = {
    "uploaded": "2023-09-29",
    "minutes": 13,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "E2C-07: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "E2C-07"
+   ],
    "knowledge": 3
   },
   {
@@ -20053,8 +20079,10 @@ const batch: IvBatch = {
    "uploaded": "2025-09-05",
    "minutes": 24,
    "captions": "YouTube auto-captions (te-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 4 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "NGU-01: coded, paper trading · 4 points in the option-buying knowledge base",
+   "coded": [
+    "NGU-01"
+   ],
    "knowledge": 4
   },
   {
@@ -20081,8 +20109,10 @@ const batch: IvBatch = {
    "uploaded": "2021-02-08",
    "minutes": 9,
    "captions": "YouTube auto-captions (en-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 2 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "TRP-01: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "TRP-01"
+   ],
    "knowledge": 2
   },
   {
@@ -20252,8 +20282,10 @@ const batch: IvBatch = {
    "uploaded": "2025-08-15",
    "minutes": 17,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "BKM-03: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "BKM-03"
+   ],
    "knowledge": 3
   },
   {
@@ -20326,8 +20358,10 @@ const batch: IvBatch = {
    "uploaded": "2024-11-18",
    "minutes": 6,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 2 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "ANG-08: coded, paper trading · 2 points in the option-buying knowledge base",
+   "coded": [
+    "ANG-08"
+   ],
    "knowledge": 2
   },
   {
@@ -20350,8 +20384,10 @@ const batch: IvBatch = {
    "uploaded": "2025-09-07",
    "minutes": 24,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 4 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "SIA-01: coded, paper trading · 4 points in the option-buying knowledge base",
+   "coded": [
+    "SIA-01"
+   ],
    "knowledge": 4
   },
   {
@@ -20362,8 +20398,10 @@ const batch: IvBatch = {
    "uploaded": "2024-04-13",
    "minutes": 5,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "TBI-01: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "TBI-01"
+   ],
    "knowledge": 3
   },
   {
@@ -20428,8 +20466,10 @@ const batch: IvBatch = {
    "uploaded": "2023-08-23",
    "minutes": 14,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 3 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "VJI-02: coded, paper trading · 3 points in the option-buying knowledge base",
+   "coded": [
+    "VJI-02"
+   ],
    "knowledge": 3
   },
   {
@@ -20504,8 +20544,10 @@ const batch: IvBatch = {
    "uploaded": "2025-11-18",
    "minutes": 15,
    "captions": "YouTube auto-captions (hi-orig)",
-   "what": "read in full: a strategy from it is written and still being compared with the video; it comes with a later release · 4 points in the option-buying knowledge base",
-   "coded": [],
+   "what": "THU-05: coded, paper trading · 4 points in the option-buying knowledge base",
+   "coded": [
+    "THU-05"
+   ],
    "knowledge": 4
   }
  ],

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "built": "2026-12-17T03:54:11+00:00",
+  "built": "2026-12-17T04:23:36+00:00",
   "chain": {
    "first": "2026-10-05",
    "last": "2026-11-30",
@@ -96,8 +96,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 17,
-   "time": 4
+   "time": 4,
+   "exit_signal": 17
   }
  },
  "SBH-01": {
@@ -275,9 +275,9 @@
    ]
   ],
   "by_reason": {
-   "stop": 1,
+   "trail_stop": 30,
    "time": 2,
-   "trail_stop": 30
+   "stop": 1
   }
  },
  "ALG-01": {
@@ -419,9 +419,9 @@
    ]
   ],
   "by_reason": {
+   "time": 20,
    "stop": 1,
-   "exit_signal": 120,
-   "time": 20
+   "exit_signal": 120
   }
  },
  "RSN-01": {
@@ -543,8 +543,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 47,
-   "time": 1
+   "time": 1,
+   "exit_signal": 47
   }
  },
  "LWM-01": {
@@ -602,9 +602,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 7,
-   "time": 2
+   "exit_signal": 7
   }
  },
  "AMT-01": {
@@ -912,9 +912,9 @@
    ]
   ],
   "by_reason": {
+   "time": 26,
    "stop": 3,
-   "exit_signal": 2,
-   "time": 26
+   "exit_signal": 2
   }
  },
  "PHN-01": {
@@ -1024,8 +1024,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 29,
-   "time": 1
+   "time": 1,
+   "exit_signal": 29
   }
  },
  "PRB-01": {
@@ -1175,8 +1175,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 32,
-   "time": 1
+   "time": 1,
+   "exit_signal": 32
   }
  },
  "ATN-01": {
@@ -1326,9 +1326,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 23,
-   "exit_signal": 7,
-   "time": 3
+   "exit_signal": 7
   }
  },
  "MKR-01": {
@@ -1434,10 +1434,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 2,
    "be_stop": 10,
-   "exit_signal": 17,
-   "time": 10
+   "time": 10,
+   "stop": 2,
+   "exit_signal": 17
   }
  },
  "ABX-01": {
@@ -1559,9 +1559,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 3,
-   "exit_signal": 33,
-   "time": 3
+   "exit_signal": 33
   }
  },
  "HMA-01": {
@@ -1684,8 +1684,8 @@
   ],
   "by_reason": {
    "be_stop": 9,
-   "exit_signal": 18,
-   "stop": 4
+   "stop": 4,
+   "exit_signal": 18
   }
  },
  "STS-01": {
@@ -1847,9 +1847,9 @@
    ]
   ],
   "by_reason": {
+   "time": 19,
    "stop": 3,
-   "exit_signal": 60,
-   "time": 19
+   "exit_signal": 60
   }
  },
  "VJI-01": {
@@ -2482,9 +2482,9 @@
    ]
   ],
   "by_reason": {
+   "time": 18,
    "stop": 9,
-   "exit_signal": 51,
-   "time": 18
+   "exit_signal": 51
   }
  },
  "ANG-01": {
@@ -2646,9 +2646,9 @@
    ]
   ],
   "by_reason": {
+   "time": 16,
    "stop": 7,
-   "exit_signal": 72,
-   "time": 16
+   "exit_signal": 72
   }
  },
  "AWR-01": {
@@ -2814,8 +2814,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 111,
-   "time": 4
+   "time": 4,
+   "exit_signal": 111
   }
  },
  "BTM-01": {
@@ -2988,9 +2988,9 @@
    ]
   ],
   "by_reason": {
+   "trail_stop": 2,
    "stop": 1,
-   "exit_signal": 2,
-   "trail_stop": 2
+   "exit_signal": 2
   }
  },
  "DDN-03": {
@@ -3020,8 +3020,8 @@
    ]
   ],
   "by_reason": {
-   "stop": 1,
-   "time": 2
+   "time": 2,
+   "stop": 1
   }
  },
  "DML-01": {
@@ -3175,8 +3175,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 143,
-   "time": 5
+   "time": 5,
+   "exit_signal": 143
   }
  },
  "DTG-01": {
@@ -3334,9 +3334,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 1,
-   "exit_signal": 30,
-   "time": 4
+   "exit_signal": 30
   }
  },
  "EQS-01": {
@@ -3535,9 +3535,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 2,
-   "exit_signal": 11,
-   "time": 1
+   "exit_signal": 11
   }
  },
  "LMN-01": {
@@ -3842,9 +3842,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 1,
-   "exit_signal": 105,
-   "time": 7
+   "exit_signal": 105
   }
  },
  "MBL-01": {
@@ -3886,8 +3886,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 4,
-   "time": 8
+   "time": 8,
+   "exit_signal": 4
   }
  },
  "MKF-01": {
@@ -4025,9 +4025,9 @@
    ]
   ],
   "by_reason": {
+   "time": 19,
    "stop": 4,
-   "exit_signal": 25,
-   "time": 19
+   "exit_signal": 25
   }
  },
  "MKF-02": {
@@ -4215,8 +4215,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 51,
-   "time": 4
+   "time": 4,
+   "exit_signal": 51
   }
  },
  "MMR-01": {
@@ -4270,9 +4270,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 8,
-   "time": 1
+   "exit_signal": 8
   }
  },
  "MOS-01": {
@@ -4358,9 +4358,9 @@
    ]
   ],
   "by_reason": {
+   "time": 13,
    "stop": 3,
-   "exit_signal": 1,
-   "time": 13
+   "exit_signal": 1
   }
  },
  "MOS-02": {
@@ -4434,9 +4434,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 1,
-   "exit_signal": 5,
-   "time": 8
+   "exit_signal": 5
   }
  },
  "MOS-03": {
@@ -4522,9 +4522,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 1,
-   "exit_signal": 9,
-   "time": 7
+   "exit_signal": 9
   }
  },
  "MWM-01": {
@@ -4613,9 +4613,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 2,
-   "exit_signal": 4,
-   "time": 8
+   "exit_signal": 4
   }
  },
  "PHN-02": {
@@ -4757,8 +4757,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 28,
-   "time": 18
+   "time": 18,
+   "exit_signal": 28
   }
  },
  "PHN-03": {
@@ -4920,9 +4920,9 @@
    ]
   ],
   "by_reason": {
+   "time": 22,
    "stop": 4,
-   "exit_signal": 10,
-   "time": 22
+   "exit_signal": 10
   }
  },
  "PHN-04": {
@@ -5032,9 +5032,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 2,
-   "exit_signal": 11,
-   "time": 10
+   "exit_signal": 11
   }
  },
  "PHN-05": {
@@ -5188,9 +5188,9 @@
    ]
   ],
   "by_reason": {
+   "time": 13,
    "stop": 3,
-   "exit_signal": 18,
-   "time": 13
+   "exit_signal": 18
   }
  },
  "PNT-01": {
@@ -5308,9 +5308,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 1,
-   "exit_signal": 20,
-   "time": 10
+   "exit_signal": 20
   }
  },
  "PRB-02": {
@@ -5388,8 +5388,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 13,
-   "time": 2
+   "time": 2,
+   "exit_signal": 13
   }
  },
  "PRB-03": {
@@ -5507,10 +5507,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 2,
    "be_stop": 9,
-   "exit_signal": 40,
-   "time": 7
+   "time": 7,
+   "stop": 2,
+   "exit_signal": 40
   }
  },
  "PRB-04": {
@@ -5632,8 +5632,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 13,
-   "time": 13
+   "time": 13,
+   "exit_signal": 13
   }
  },
  "PTH-01": {
@@ -5791,9 +5791,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 4,
-   "exit_signal": 80,
-   "time": 6
+   "exit_signal": 80
   }
  },
  "QBL-01": {
@@ -5951,9 +5951,9 @@
    ]
   ],
   "by_reason": {
+   "time": 11,
    "stop": 4,
-   "exit_signal": 96,
-   "time": 11
+   "exit_signal": 96
   }
  },
  "ROS-01": {
@@ -6055,8 +6055,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 24,
-   "time": 1
+   "time": 1,
+   "exit_signal": 24
   }
  },
  "SAH-01": {
@@ -6218,9 +6218,9 @@
    ]
   ],
   "by_reason": {
+   "time": 32,
    "stop": 10,
-   "exit_signal": 76,
-   "time": 32
+   "exit_signal": 76
   }
  },
  "SET-01": {
@@ -6386,9 +6386,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 4,
-   "exit_signal": 25,
-   "time": 8
+   "exit_signal": 25
   }
  },
  "SHR-01": {
@@ -6514,9 +6514,9 @@
    ]
   ],
   "by_reason": {
+   "time": 15,
    "stop": 3,
-   "exit_signal": 22,
-   "time": 15
+   "exit_signal": 22
   }
  },
  "SHT-01": {
@@ -6662,9 +6662,9 @@
    ]
   ],
   "by_reason": {
+   "time": 11,
    "stop": 3,
-   "exit_signal": 18,
-   "time": 11
+   "exit_signal": 18
   }
  },
  "SIX-01": {
@@ -6826,9 +6826,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 2,
-   "exit_signal": 33,
-   "time": 1
+   "exit_signal": 33
   }
  },
  "SPI-01": {
@@ -7157,9 +7157,9 @@
    ]
   ],
   "by_reason": {
+   "time": 14,
    "stop": 6,
-   "exit_signal": 41,
-   "time": 14
+   "exit_signal": 41
   }
  },
  "TCH-01": {
@@ -7241,9 +7241,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 18,
-   "time": 2
+   "exit_signal": 18
   }
  },
  "TDD-01": {
@@ -7405,9 +7405,9 @@
    ]
   ],
   "by_reason": {
+   "time": 16,
    "stop": 2,
-   "exit_signal": 198,
-   "time": 16
+   "exit_signal": 198
   }
  },
  "TMM-01": {
@@ -7541,8 +7541,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 46,
-   "time": 8
+   "time": 8,
+   "exit_signal": 46
   }
  },
  "VPD-01": {
@@ -7692,8 +7692,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 88,
-   "time": 11
+   "time": 11,
+   "exit_signal": 88
   }
  },
  "VPD-02": {
@@ -7735,8 +7735,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 14,
-   "time": 2
+   "time": 2,
+   "exit_signal": 14
   }
  },
  "YTT-01": {
@@ -8069,9 +8069,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 4,
-   "exit_signal": 98,
-   "time": 6
+   "exit_signal": 98
   }
  },
  "NJO-02": {
@@ -8229,9 +8229,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 4,
-   "exit_signal": 40,
-   "time": 10
+   "exit_signal": 40
   }
  },
  "NJO-03": {
@@ -8397,9 +8397,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 5,
-   "exit_signal": 100,
-   "time": 4
+   "exit_signal": 100
   }
  },
  "NJO-04": {
@@ -8533,9 +8533,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 3,
-   "exit_signal": 38,
-   "time": 2
+   "exit_signal": 38
   }
  },
  "NJO-05": {
@@ -8693,9 +8693,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 70,
-   "time": 1
+   "exit_signal": 70
   }
  },
  "NJO-06": {
@@ -8825,9 +8825,9 @@
    ]
   ],
   "by_reason": {
+   "time": 12,
    "stop": 5,
-   "exit_signal": 30,
-   "time": 12
+   "exit_signal": 30
   }
  },
  "NJO-07": {
@@ -9277,9 +9277,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 3,
-   "exit_signal": 35,
-   "time": 5
+   "exit_signal": 35
   }
  },
  "NJO-10": {
@@ -9369,9 +9369,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 2,
-   "exit_signal": 18,
-   "time": 6
+   "exit_signal": 18
   }
  },
  "NJO-11": {
@@ -9521,9 +9521,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 70,
-   "time": 2
+   "exit_signal": 70
   }
  },
  "NJO-12": {
@@ -9760,9 +9760,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 7,
-   "exit_signal": 78,
-   "time": 5
+   "exit_signal": 78
   }
  },
  "NJO-14": {
@@ -9888,9 +9888,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 4,
-   "exit_signal": 30,
-   "time": 7
+   "exit_signal": 30
   }
  },
  "NJO-15": {
@@ -10040,9 +10040,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 5,
-   "exit_signal": 63,
-   "time": 8
+   "exit_signal": 63
   }
  },
  "NJO-16": {
@@ -10282,9 +10282,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 2,
-   "exit_signal": 90,
-   "time": 5
+   "exit_signal": 90
   }
  },
  "NJO-18": {
@@ -10611,8 +10611,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 41,
-   "time": 3
+   "time": 3,
+   "exit_signal": 41
   }
  },
  "NJO-21": {
@@ -10750,9 +10750,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 53,
-   "time": 3
+   "exit_signal": 53
   }
  },
  "NJO-22": {
@@ -10878,8 +10878,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 48,
-   "time": 1
+   "time": 1,
+   "exit_signal": 48
   }
  },
  "NJO-23": {
@@ -11170,8 +11170,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 65,
-   "time": 3
+   "time": 3,
+   "exit_signal": 65
   }
  },
  "NJO-26": {
@@ -11329,9 +11329,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 89,
-   "time": 2
+   "exit_signal": 89
   }
  },
  "NJO-27": {
@@ -11497,9 +11497,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 2,
-   "exit_signal": 98,
-   "time": 5
+   "exit_signal": 98
   }
  },
  "NJO-28": {
@@ -11581,8 +11581,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 15,
-   "time": 1
+   "time": 1,
+   "exit_signal": 15
   }
  },
  "NJO-29": {
@@ -11742,8 +11742,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 13,
-   "time": 3
+   "time": 3,
+   "exit_signal": 13
   }
  },
  "NJO-31": {
@@ -11889,9 +11889,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 1,
-   "exit_signal": 46,
-   "time": 3
+   "exit_signal": 46
   }
  },
  "NJO-32": {
@@ -11945,8 +11945,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 8,
-   "time": 1
+   "time": 1,
+   "exit_signal": 8
   }
  },
  "NJO-33": {
@@ -12020,8 +12020,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 13,
-   "time": 1
+   "time": 1,
+   "exit_signal": 13
   }
  },
  "ANG-05": {
@@ -12330,9 +12330,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 5,
-   "exit_signal": 33,
-   "time": 7
+   "exit_signal": 33
   }
  },
  "BBT-01": {
@@ -12446,9 +12446,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 5,
-   "exit_signal": 34,
-   "time": 6
+   "exit_signal": 34
   }
  },
  "CSP-03": {
@@ -12980,9 +12980,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 3,
-   "exit_signal": 14,
-   "time": 4
+   "exit_signal": 14
   }
  },
  "DTS-01": {
@@ -13234,8 +13234,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 9,
-   "time": 10
+   "time": 10,
+   "exit_signal": 9
   }
  },
  "JBD-01": {
@@ -13385,8 +13385,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 37,
-   "time": 9
+   "time": 9,
+   "exit_signal": 37
   }
  },
  "KKH-01": {
@@ -13456,8 +13456,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 15,
-   "time": 2
+   "time": 2,
+   "exit_signal": 15
   }
  },
  "KRA-01": {
@@ -13583,8 +13583,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 26,
-   "time": 1
+   "time": 1,
+   "exit_signal": 26
   }
  },
  "MWM-05": {
@@ -13705,9 +13705,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 2,
-   "exit_signal": 26,
-   "time": 9
+   "exit_signal": 26
   }
  },
  "OMJ-01": {
@@ -13745,8 +13745,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 3,
-   "time": 3
+   "time": 3,
+   "exit_signal": 3
   }
  },
  "OP2-03": {
@@ -13868,9 +13868,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 4,
-   "exit_signal": 35,
-   "time": 8
+   "exit_signal": 35
   }
  },
  "P2D-02": {
@@ -13971,9 +13971,9 @@
    ]
   ],
   "by_reason": {
+   "time": 14,
    "stop": 2,
-   "exit_signal": 1,
-   "time": 14
+   "exit_signal": 1
   }
  },
  "PHN-07": {
@@ -14003,9 +14003,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 1,
-   "time": 1
+   "exit_signal": 1
   }
  },
  "PHN-09": {
@@ -14167,9 +14167,9 @@
    ]
   ],
   "by_reason": {
+   "time": 17,
    "stop": 4,
-   "exit_signal": 56,
-   "time": 17
+   "exit_signal": 56
   }
  },
  "PRB-09": {
@@ -14247,10 +14247,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 4,
    "be_stop": 3,
-   "exit_signal": 10,
-   "time": 5
+   "time": 5,
+   "stop": 4,
+   "exit_signal": 10
   }
  },
  "PVC-02": {
@@ -14414,9 +14414,9 @@
    ]
   ],
   "by_reason": {
+   "time": 24,
    "stop": 3,
-   "exit_signal": 12,
-   "time": 24
+   "exit_signal": 12
   }
  },
  "ROS-04": {
@@ -14578,9 +14578,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 1,
-   "exit_signal": 89,
-   "time": 4
+   "exit_signal": 89
   }
  },
  "SAH-02": {
@@ -14768,8 +14768,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 46,
-   "time": 10
+   "time": 10,
+   "exit_signal": 46
   }
  },
  "SBO-01": {
@@ -15229,9 +15229,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 6,
-   "exit_signal": 12,
-   "time": 6
+   "exit_signal": 12
   }
  },
  "TCH-05": {
@@ -15313,9 +15313,9 @@
    ]
   ],
   "by_reason": {
+   "time": 12,
    "stop": 1,
-   "exit_signal": 12,
-   "time": 12
+   "exit_signal": 12
   }
  },
  "TCM-02": {
@@ -15401,8 +15401,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 19,
-   "time": 1
+   "time": 1,
+   "exit_signal": 19
   }
  },
  "TGS-01": {
@@ -15556,8 +15556,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 53,
-   "time": 6
+   "time": 6,
+   "exit_signal": 53
   }
  },
  "TMS-01": {
@@ -15921,8 +15921,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 56,
-   "time": 15
+   "time": 15,
+   "exit_signal": 56
   }
  },
  "TTP-01": {
@@ -16044,9 +16044,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 37,
-   "time": 2
+   "exit_signal": 37
   }
  },
  "TTS-01": {
@@ -16088,9 +16088,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 1,
-   "exit_signal": 1,
-   "time": 4
+   "exit_signal": 1
   }
  },
  "ZEB-01": {
@@ -16242,8 +16242,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 3,
-   "time": 1
+   "time": 1,
+   "exit_signal": 3
   }
  },
  "ANG-03": {
@@ -16424,8 +16424,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 106,
-   "time": 3
+   "time": 3,
+   "exit_signal": 106
   }
  },
  "BJJ-01": {
@@ -16491,8 +16491,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 9,
-   "time": 4
+   "time": 4,
+   "exit_signal": 9
   }
  },
  "BOB-01": {
@@ -16961,9 +16961,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 2,
-   "exit_signal": 56,
-   "time": 1
+   "exit_signal": 56
   }
  },
  "DHV-01": {
@@ -17377,8 +17377,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 40,
-   "time": 5
+   "time": 5,
+   "exit_signal": 40
   }
  },
  "LMN-03": {
@@ -17686,8 +17686,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 81,
-   "time": 1
+   "time": 1,
+   "exit_signal": 81
   }
  },
  "LWM-03": {
@@ -17955,9 +17955,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 2,
-   "exit_signal": 19,
-   "time": 5
+   "exit_signal": 19
   }
  },
  "MTJ-01": {
@@ -18113,8 +18113,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 7,
-   "time": 2
+   "time": 2,
+   "exit_signal": 7
   }
  },
  "POS-02": {
@@ -18434,8 +18434,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 52,
-   "time": 8
+   "time": 8,
+   "exit_signal": 52
   }
  },
  "TCI-03": {
@@ -18526,8 +18526,8 @@
   ],
   "by_reason": {
    "be_stop": 1,
-   "exit_signal": 22,
-   "time": 1
+   "time": 1,
+   "exit_signal": 22
   }
  },
  "TDR-01": {
@@ -18743,9 +18743,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 1,
-   "exit_signal": 39,
-   "time": 5
+   "exit_signal": 39
   }
  },
  "TNC-01": {
@@ -19073,8 +19073,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 82,
-   "time": 2
+   "time": 2,
+   "exit_signal": 82
   }
  },
  "TTA-01": {
@@ -19257,8 +19257,8 @@
   ],
   "by_reason": {
    "be_stop": 4,
-   "exit_signal": 16,
-   "time": 1
+   "time": 1,
+   "exit_signal": 16
   }
  },
  "ANG-04": {
@@ -19408,9 +19408,9 @@
    ]
   ],
   "by_reason": {
+   "time": 15,
    "stop": 3,
-   "exit_signal": 25,
-   "time": 15
+   "exit_signal": 25
   }
  },
  "AOL-01": {
@@ -19574,9 +19574,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 6,
-   "exit_signal": 49,
-   "time": 6
+   "exit_signal": 49
   }
  },
  "BTS-01": {
@@ -19826,8 +19826,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 1,
-   "time": 12
+   "time": 12,
+   "exit_signal": 1
   }
  },
  "ECU-01": {
@@ -19985,8 +19985,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 47,
-   "time": 3
+   "time": 3,
+   "exit_signal": 47
   }
  },
  "EQD-01": {
@@ -20219,8 +20219,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 11,
-   "time": 2
+   "time": 2,
+   "exit_signal": 11
   }
  },
  "FTS-01": {
@@ -20493,9 +20493,9 @@
    ]
   ],
   "by_reason": {
+   "time": 13,
    "stop": 1,
-   "exit_signal": 26,
-   "time": 13
+   "exit_signal": 26
   }
  },
  "HPL-04": {
@@ -20635,8 +20635,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 20,
-   "time": 1
+   "time": 1,
+   "exit_signal": 20
   }
  },
  "HTI-02": {
@@ -20694,9 +20694,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 1,
-   "exit_signal": 7,
-   "time": 3
+   "exit_signal": 7
   }
  },
  "IOA-01": {
@@ -20774,9 +20774,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 1,
-   "exit_signal": 15,
-   "time": 5
+   "exit_signal": 15
   }
  },
  "IOA-02": {
@@ -20842,9 +20842,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 8,
-   "time": 3
+   "exit_signal": 8
   }
  },
  "JBD-02": {
@@ -21276,9 +21276,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 4,
-   "exit_signal": 26,
-   "time": 6
+   "exit_signal": 26
   }
  },
  "MBL-02": {
@@ -21324,8 +21324,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 2,
-   "time": 12
+   "time": 12,
+   "exit_signal": 2
   }
  },
  "MBL-03": {
@@ -21371,8 +21371,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 2,
-   "time": 12
+   "time": 12,
+   "exit_signal": 2
   }
  },
  "MWM-03": {
@@ -21458,8 +21458,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 18,
-   "time": 2
+   "time": 2,
+   "exit_signal": 18
   }
  },
  "MWM-04": {
@@ -21631,9 +21631,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 3,
-   "exit_signal": 50,
-   "time": 5
+   "exit_signal": 50
   }
  },
  "PRB-07": {
@@ -21791,9 +21791,9 @@
    ]
   ],
   "by_reason": {
+   "time": 28,
    "stop": 6,
-   "exit_signal": 16,
-   "time": 28
+   "exit_signal": 16
   }
  },
  "PRB-08": {
@@ -21939,8 +21939,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 29,
-   "time": 3
+   "time": 3,
+   "exit_signal": 29
   }
  },
  "QSP-01": {
@@ -22098,9 +22098,9 @@
    ]
   ],
   "by_reason": {
+   "time": 20,
    "stop": 6,
-   "exit_signal": 25,
-   "time": 20
+   "exit_signal": 25
   }
  },
  "RCT-01": {
@@ -22162,8 +22162,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 9,
-   "time": 2
+   "time": 2,
+   "exit_signal": 9
   }
  },
  "ROS-02": {
@@ -22297,9 +22297,9 @@
    ]
   ],
   "by_reason": {
+   "time": 18,
    "stop": 3,
-   "exit_signal": 17,
-   "time": 18
+   "exit_signal": 17
   }
  },
  "SET-02": {
@@ -22507,9 +22507,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 5,
-   "time": 2
+   "exit_signal": 5
   }
  },
  "SMV-01": {
@@ -22611,9 +22611,9 @@
    ]
   ],
   "by_reason": {
+   "time": 15,
    "stop": 3,
-   "exit_signal": 4,
-   "time": 15
+   "exit_signal": 4
   }
  },
  "STM-02": {
@@ -22806,8 +22806,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 26,
-   "time": 2
+   "time": 2,
+   "exit_signal": 26
   }
  },
  "TCH-04": {
@@ -22905,9 +22905,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 30,
-   "time": 1
+   "exit_signal": 30
   }
  },
  "TCM-01": {
@@ -23255,9 +23255,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 3,
-   "exit_signal": 89,
-   "time": 4
+   "exit_signal": 89
   }
  },
  "VGD-01": {
@@ -23497,9 +23497,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 3,
-   "exit_signal": 9,
-   "time": 6
+   "exit_signal": 9
   }
  },
  "ALA-01": {
@@ -23667,8 +23667,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 22,
-   "time": 2
+   "time": 2,
+   "exit_signal": 22
   }
  },
  "AOF-01": {
@@ -23837,9 +23837,9 @@
    ]
   ],
   "by_reason": {
+   "time": 14,
    "stop": 4,
-   "exit_signal": 53,
-   "time": 14
+   "exit_signal": 53
   }
  },
  "BUL-01": {
@@ -23977,9 +23977,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 2,
-   "exit_signal": 50,
-   "time": 10
+   "exit_signal": 50
   }
  },
  "BUL-02": {
@@ -24121,8 +24121,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 66,
-   "time": 2
+   "time": 2,
+   "exit_signal": 66
   }
  },
  "DDN-04": {
@@ -24373,9 +24373,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 3,
-   "exit_signal": 63,
-   "time": 7
+   "exit_signal": 63
   }
  },
  "DDN-07": {
@@ -24461,8 +24461,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 16,
-   "time": 2
+   "time": 2,
+   "exit_signal": 16
   }
  },
  "DHN-05": {
@@ -24592,9 +24592,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 3,
-   "exit_signal": 45,
-   "time": 2
+   "exit_signal": 45
   }
  },
  "DHN-06": {
@@ -24744,9 +24744,9 @@
    ]
   ],
   "by_reason": {
+   "time": 11,
    "stop": 3,
-   "exit_signal": 29,
-   "time": 11
+   "exit_signal": 29
   }
  },
  "DHN-07": {
@@ -24923,9 +24923,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 104,
-   "time": 2
+   "exit_signal": 104
   }
  },
  "DHT-02": {
@@ -25124,8 +25124,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 3,
-   "time": 1
+   "time": 1,
+   "exit_signal": 3
   }
  },
  "EQS-03": {
@@ -25287,9 +25287,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 2,
-   "exit_signal": 99,
-   "time": 1
+   "exit_signal": 99
   }
  },
  "EQS-04": {
@@ -25499,9 +25499,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 1,
-   "time": 1
+   "exit_signal": 1
   }
  },
  "GRW-04": {
@@ -25685,9 +25685,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 33,
-   "time": 1
+   "exit_signal": 33
   }
  },
  "HMA-03": {
@@ -25853,9 +25853,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 106,
-   "time": 2
+   "exit_signal": 106
   }
  },
  "HMA-04": {
@@ -25955,9 +25955,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 1,
-   "exit_signal": 3,
-   "time": 6
+   "exit_signal": 3
   }
  },
  "HTR-01": {
@@ -26119,9 +26119,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 5,
-   "exit_signal": 57,
-   "time": 10
+   "exit_signal": 57
   }
  },
  "KML-04": {
@@ -26274,8 +26274,8 @@
   ],
   "by_reason": {
    "target": 7,
-   "stop": 6,
-   "time": 5
+   "time": 5,
+   "stop": 6
   }
  },
  "LMM-01": {
@@ -26401,8 +26401,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 49,
-   "time": 1
+   "time": 1,
+   "exit_signal": 49
   }
  },
  "MAM-01": {
@@ -26540,9 +26540,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 21,
-   "exit_signal": 42,
-   "time": 1
+   "exit_signal": 42
   }
  },
  "MWM-06": {
@@ -26608,9 +26608,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 11,
-   "time": 3
+   "exit_signal": 11
   }
  },
  "NMN-01": {
@@ -26748,8 +26748,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 41,
-   "time": 13
+   "time": 13,
+   "exit_signal": 41
   }
  },
  "NTP-01": {
@@ -27029,9 +27029,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 21,
-   "time": 1
+   "exit_signal": 21
   }
  },
  "P2D-03": {
@@ -27224,9 +27224,9 @@
   ],
   "by_reason": {
    "be_stop": 9,
-   "exit_signal": 73,
    "time": 5,
-   "stop": 2
+   "stop": 2,
+   "exit_signal": 73
   }
  },
  "PLE-02": {
@@ -27551,9 +27551,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 5,
-   "exit_signal": 62,
-   "time": 4
+   "exit_signal": 62
   }
  },
  "PRB-11": {
@@ -27639,9 +27639,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 14,
-   "time": 2
+   "exit_signal": 14
   }
  },
  "PRB-12": {
@@ -27869,9 +27869,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 4,
-   "exit_signal": 102,
-   "time": 3
+   "exit_signal": 102
   }
  },
  "ROS-05": {
@@ -27977,8 +27977,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 25,
-   "time": 3
+   "time": 3,
+   "exit_signal": 25
   }
  },
  "RPR-01": {
@@ -28124,9 +28124,9 @@
    ]
   ],
   "by_reason": {
+   "time": 11,
    "stop": 7,
-   "exit_signal": 30,
-   "time": 11
+   "exit_signal": 30
   }
  },
  "SAH-03": {
@@ -28280,9 +28280,9 @@
    ]
   ],
   "by_reason": {
+   "time": 26,
    "stop": 4,
-   "exit_signal": 49,
-   "time": 26
+   "exit_signal": 49
   }
  },
  "SRI-01": {
@@ -28328,8 +28328,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 9,
-   "time": 3
+   "time": 3,
+   "exit_signal": 9
   }
  },
  "SRI-02": {
@@ -28391,8 +28391,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 11,
-   "time": 3
+   "time": 3,
+   "exit_signal": 11
   }
  },
  "SRI-03": {
@@ -28558,9 +28558,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 1,
-   "exit_signal": 104,
-   "time": 3
+   "exit_signal": 104
   }
  },
  "SRI-04": {
@@ -28670,9 +28670,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 1,
-   "exit_signal": 21,
-   "time": 9
+   "exit_signal": 21
   }
  },
  "SRI-05": {
@@ -28872,8 +28872,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 63,
-   "time": 4
+   "time": 4,
+   "exit_signal": 63
   }
  },
  "STM-03": {
@@ -29027,9 +29027,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 1,
-   "exit_signal": 67,
-   "time": 8
+   "exit_signal": 67
   }
  },
  "STP-02": {
@@ -29367,9 +29367,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 107,
-   "time": 1
+   "exit_signal": 107
   }
  },
  "TCH-07": {
@@ -29487,8 +29487,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 52,
-   "time": 5
+   "time": 5,
+   "exit_signal": 52
   }
  },
  "TCI-04": {
@@ -29812,9 +29812,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 105,
-   "time": 1
+   "exit_signal": 105
   }
  },
  "TGU-01": {
@@ -29844,8 +29844,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 1,
-   "time": 2
+   "time": 2,
+   "exit_signal": 1
   }
  },
  "THU-01": {
@@ -29949,8 +29949,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 12,
-   "time": 2
+   "time": 2,
+   "exit_signal": 12
   }
  },
  "TSA-01": {
@@ -30084,10 +30084,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 1,
    "be_stop": 3,
-   "exit_signal": 38,
-   "time": 4
+   "time": 4,
+   "stop": 1,
+   "exit_signal": 38
   }
  },
  "TSC-02": {
@@ -30173,8 +30173,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 18,
-   "time": 1
+   "time": 1,
+   "exit_signal": 18
   }
  },
  "TTG-01": {
@@ -30232,8 +30232,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 10,
-   "time": 1
+   "time": 1,
+   "exit_signal": 10
   }
  },
  "TTR-03": {
@@ -30399,9 +30399,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 6,
-   "exit_signal": 45,
-   "time": 4
+   "exit_signal": 45
   }
  },
  "WLE-01": {
@@ -30516,8 +30516,8 @@
   ],
   "by_reason": {
    "be_stop": 2,
-   "exit_signal": 25,
-   "time": 13
+   "time": 13,
+   "exit_signal": 25
   }
  },
  "AAD-01": {
@@ -30851,9 +30851,9 @@
    ]
   ],
   "by_reason": {
+   "time": 12,
    "stop": 6,
-   "exit_signal": 116,
-   "time": 12
+   "exit_signal": 116
   }
  },
  "AWC-01": {
@@ -31011,8 +31011,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 45,
-   "time": 24
+   "time": 24,
+   "exit_signal": 45
   }
  },
  "AWC-02": {
@@ -31150,8 +31150,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 63,
-   "time": 1
+   "time": 1,
+   "exit_signal": 63
   }
  },
  "BHE-01": {
@@ -31359,9 +31359,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 4,
-   "exit_signal": 18,
-   "time": 8
+   "exit_signal": 18
   }
  },
  "CSO-01": {
@@ -31447,8 +31447,8 @@
   "by_reason": {
    "target": 2,
    "stop": 1,
-   "exit_signal": 10,
-   "time": 3
+   "time": 3,
+   "exit_signal": 10
   }
  },
  "CSP-07": {
@@ -31614,10 +31614,10 @@
    ]
   ],
   "by_reason": {
-   "target": 20,
    "stop": 5,
-   "exit_signal": 33,
-   "time": 6
+   "target": 20,
+   "time": 6,
+   "exit_signal": 33
   }
  },
  "CSP-08": {
@@ -32017,9 +32017,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 42,
-   "time": 1
+   "exit_signal": 42
   }
  },
  "DAT-03": {
@@ -32145,9 +32145,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 2,
-   "exit_signal": 33,
-   "time": 10
+   "exit_signal": 33
   }
  },
  "DHN-08": {
@@ -32463,9 +32463,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 104,
-   "time": 1
+   "exit_signal": 104
   }
  },
  "DMA-01": {
@@ -32591,9 +32591,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 2,
-   "exit_signal": 56,
-   "time": 5
+   "exit_signal": 56
   }
  },
  "DPO-01": {
@@ -32715,9 +32715,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 5,
-   "exit_signal": 18,
-   "time": 10
+   "exit_signal": 18
   }
  },
  "E2C-03": {
@@ -33043,9 +33043,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 3,
-   "exit_signal": 31,
-   "time": 8
+   "exit_signal": 31
   }
  },
  "GGY-01": {
@@ -33309,9 +33309,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 1,
-   "exit_signal": 74,
-   "time": 4
+   "exit_signal": 74
   }
  },
  "GYA-02": {
@@ -33469,8 +33469,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 70,
-   "time": 5
+   "time": 5,
+   "exit_signal": 70
   }
  },
  "GYO-01": {
@@ -33763,8 +33763,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 79,
-   "time": 4
+   "time": 4,
+   "exit_signal": 79
   }
  },
  "ITR-01": {
@@ -33922,9 +33922,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 1,
-   "exit_signal": 54,
-   "time": 9
+   "exit_signal": 54
   }
  },
  "MAR-01": {
@@ -34006,8 +34006,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 35,
-   "time": 3
+   "time": 3,
+   "exit_signal": 35
   }
  },
  "MPR-01": {
@@ -34259,9 +34259,9 @@
    ]
   ],
   "by_reason": {
+   "time": 13,
    "stop": 4,
-   "exit_signal": 19,
-   "time": 13
+   "exit_signal": 19
   }
  },
  "NTI-01": {
@@ -34303,9 +34303,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 4,
-   "time": 1
+   "exit_signal": 4
   }
  },
  "NTI-02": {
@@ -34635,9 +34635,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 2,
-   "exit_signal": 67,
-   "time": 5
+   "exit_signal": 67
   }
  },
  "NTS-01": {
@@ -34993,8 +34993,8 @@
   "by_reason": {
    "target": 7,
    "stop": 10,
-   "exit_signal": 92,
-   "time": 1
+   "time": 1,
+   "exit_signal": 92
   }
  },
  "PLE-04": {
@@ -35044,9 +35044,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 5,
-   "time": 2
+   "exit_signal": 5
   }
  },
  "PLE-05": {
@@ -35092,8 +35092,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 4,
-   "time": 3
+   "time": 3,
+   "exit_signal": 4
   }
  },
  "PLE-06": {
@@ -35223,9 +35223,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 38,
-   "time": 2
+   "exit_signal": 38
   }
  },
  "PRT-01": {
@@ -35383,9 +35383,9 @@
    ]
   ],
   "by_reason": {
+   "time": 13,
    "stop": 4,
-   "exit_signal": 40,
-   "time": 13
+   "exit_signal": 40
   }
  },
  "PRT-02": {
@@ -35531,9 +35531,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 43,
-   "time": 1
+   "exit_signal": 43
   }
  },
  "PRT-03": {
@@ -35607,8 +35607,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 11,
-   "time": 9
+   "time": 9,
+   "exit_signal": 11
   }
  },
  "PRT-04": {
@@ -35758,9 +35758,9 @@
    ]
   ],
   "by_reason": {
+   "time": 14,
    "stop": 5,
-   "exit_signal": 28,
-   "time": 14
+   "exit_signal": 28
   }
  },
  "PRT-05": {
@@ -35882,9 +35882,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 4,
-   "exit_signal": 37,
-   "time": 6
+   "exit_signal": 37
   }
  },
  "PTR-01": {
@@ -36034,9 +36034,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 2,
-   "exit_signal": 48,
-   "time": 9
+   "exit_signal": 48
   }
  },
  "RIS-01": {
@@ -36142,9 +36142,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 3,
-   "exit_signal": 11,
-   "time": 9
+   "exit_signal": 11
   }
  },
  "RIS-02": {
@@ -36401,9 +36401,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 96,
-   "time": 2
+   "exit_signal": 96
   }
  },
  "SAH-04": {
@@ -36470,8 +36470,8 @@
   ],
   "by_reason": {
    "be_stop": 1,
-   "exit_signal": 11,
-   "time": 1
+   "time": 1,
+   "exit_signal": 11
   }
  },
  "SAN-01": {
@@ -36517,8 +36517,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 3,
-   "time": 4
+   "time": 4,
+   "exit_signal": 3
   }
  },
  "SKA-01": {
@@ -36604,9 +36604,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 3,
-   "exit_signal": 16,
-   "time": 7
+   "exit_signal": 16
   }
  },
  "SMP-01": {
@@ -36772,9 +36772,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 2,
-   "exit_signal": 34,
-   "time": 1
+   "exit_signal": 34
   }
  },
  "STB-02": {
@@ -37220,8 +37220,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 28,
-   "time": 8
+   "time": 8,
+   "exit_signal": 28
   }
  },
  "TAD-01": {
@@ -37405,9 +37405,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 4,
-   "exit_signal": 32,
-   "time": 8
+   "exit_signal": 32
   }
  },
  "TCH-10": {
@@ -37561,9 +37561,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 4,
-   "exit_signal": 64,
-   "time": 8
+   "exit_signal": 64
   }
  },
  "TFT-01": {
@@ -37625,9 +37625,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 1,
-   "exit_signal": 8,
-   "time": 2
+   "exit_signal": 8
   }
  },
  "TFT-02": {
@@ -37705,8 +37705,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 12,
-   "time": 3
+   "time": 3,
+   "exit_signal": 12
   }
  },
  "TIN-01": {
@@ -37848,9 +37848,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 1,
-   "exit_signal": 33,
-   "time": 9
+   "exit_signal": 33
   }
  },
  "TLE-01": {
@@ -38012,9 +38012,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 2,
-   "exit_signal": 101,
-   "time": 2
+   "exit_signal": 101
   }
  },
  "TLE-02": {
@@ -38168,9 +38168,9 @@
    ]
   ],
   "by_reason": {
+   "time": 13,
    "stop": 3,
-   "exit_signal": 26,
-   "time": 13
+   "exit_signal": 26
   }
  },
  "TLE-03": {
@@ -38260,9 +38260,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 4,
-   "exit_signal": 16,
-   "time": 7
+   "exit_signal": 16
   }
  },
  "TLE-04": {
@@ -38352,8 +38352,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 19,
-   "time": 2
+   "time": 2,
+   "exit_signal": 19
   }
  },
  "TLE-05": {
@@ -38479,9 +38479,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 48,
-   "time": 3
+   "exit_signal": 48
   }
  },
  "TRI-03": {
@@ -38619,9 +38619,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 2,
-   "exit_signal": 33,
-   "time": 8
+   "exit_signal": 33
   }
  },
  "TRI-05": {
@@ -38779,9 +38779,9 @@
    ]
   ],
   "by_reason": {
+   "time": 12,
    "stop": 6,
-   "exit_signal": 43,
-   "time": 12
+   "exit_signal": 43
   }
  },
  "TRS-01": {
@@ -38827,9 +38827,9 @@
    ]
   ],
   "by_reason": {
+   "time": 2,
    "stop": 2,
-   "exit_signal": 12,
-   "time": 2
+   "exit_signal": 12
   }
  },
  "TRT-01": {
@@ -38911,9 +38911,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 1,
-   "exit_signal": 10,
-   "time": 5
+   "exit_signal": 10
   }
  },
  "TRT-02": {
@@ -39035,9 +39035,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 2,
-   "exit_signal": 30,
-   "time": 4
+   "exit_signal": 30
   }
  },
  "TRT-03": {
@@ -39123,8 +39123,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 24,
-   "time": 1
+   "time": 1,
+   "exit_signal": 24
   }
  },
  "WYS-01": {
@@ -39198,8 +39198,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 12,
-   "time": 2
+   "time": 2,
+   "exit_signal": 12
   }
  },
  "YTT-02": {
@@ -39365,9 +39365,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 7,
-   "exit_signal": 82,
-   "time": 10
+   "exit_signal": 82
   }
  },
  "YTT-03": {
@@ -39533,9 +39533,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 4,
-   "exit_signal": 37,
-   "time": 7
+   "exit_signal": 37
   }
  },
  "AFM-01": {
@@ -39618,8 +39618,8 @@
   ],
   "by_reason": {
    "be_stop": 8,
-   "exit_signal": 6,
-   "time": 2
+   "time": 2,
+   "exit_signal": 6
   }
  },
  "AFM-02": {
@@ -39773,9 +39773,9 @@
    ]
   ],
   "by_reason": {
+   "time": 23,
    "stop": 5,
-   "exit_signal": 33,
-   "time": 23
+   "exit_signal": 33
   }
  },
  "ALA-04": {
@@ -39813,8 +39813,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 2,
-   "time": 4
+   "time": 4,
+   "exit_signal": 2
   }
  },
  "BJJ-03": {
@@ -39959,9 +39959,9 @@
    ]
   ],
   "by_reason": {
+   "time": 16,
    "stop": 3,
-   "exit_signal": 8,
-   "time": 16
+   "exit_signal": 8
   }
  },
  "BJJ-05": {
@@ -40123,9 +40123,9 @@
    ]
   ],
   "by_reason": {
+   "time": 21,
    "stop": 9,
-   "exit_signal": 17,
-   "time": 21
+   "exit_signal": 17
   }
  },
  "BJJ-06": {
@@ -40287,9 +40287,9 @@
    ]
   ],
   "by_reason": {
+   "time": 21,
    "stop": 9,
-   "exit_signal": 16,
-   "time": 21
+   "exit_signal": 16
   }
  },
  "BJJ-07": {
@@ -40399,9 +40399,9 @@
    ]
   ],
   "by_reason": {
+   "time": 18,
    "stop": 1,
-   "exit_signal": 4,
-   "time": 18
+   "exit_signal": 4
   }
  },
  "BJJ-08": {
@@ -40490,9 +40490,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 4,
-   "time": 1
+   "exit_signal": 4
   }
  },
  "BJJ-10": {
@@ -40592,9 +40592,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 8,
-   "time": 1
+   "exit_signal": 8
   }
  },
  "BJJ-12": {
@@ -40708,9 +40708,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 3,
-   "exit_signal": 21,
-   "time": 8
+   "exit_signal": 21
   }
  },
  "BJJ-13": {
@@ -40856,9 +40856,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 60,
-   "time": 3
+   "exit_signal": 60
   }
  },
  "BJJ-14": {
@@ -41016,8 +41016,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 78,
-   "time": 5
+   "time": 5,
+   "exit_signal": 78
   }
  },
  "BKM-02": {
@@ -41187,9 +41187,9 @@
    ]
   ],
   "by_reason": {
+   "time": 26,
    "stop": 7,
-   "exit_signal": 15,
-   "time": 26
+   "exit_signal": 15
   }
  },
  "BTI-02": {
@@ -41299,8 +41299,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 32,
-   "time": 1
+   "time": 1,
+   "exit_signal": 32
   }
  },
  "BTI-03": {
@@ -41663,8 +41663,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 8,
-   "time": 3
+   "time": 3,
+   "exit_signal": 8
   }
  },
  "CAR-01": {
@@ -41830,9 +41830,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 101,
-   "time": 3
+   "exit_signal": 101
   }
  },
  "COI-01": {
@@ -41970,8 +41970,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 46,
-   "time": 2
+   "time": 2,
+   "exit_signal": 46
   }
  },
  "DDN-08": {
@@ -42045,9 +42045,9 @@
    ]
   ],
   "by_reason": {
+   "time": 8,
    "stop": 3,
-   "exit_signal": 7,
-   "time": 8
+   "exit_signal": 7
   }
  },
  "DDN-09": {
@@ -42133,8 +42133,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 9,
-   "time": 13
+   "time": 13,
+   "exit_signal": 9
   }
  },
  "DDN-10": {
@@ -42204,9 +42204,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 2,
-   "exit_signal": 2,
-   "time": 9
+   "exit_signal": 2
   }
  },
  "DDN-11": {
@@ -42340,9 +42340,9 @@
    ]
   ],
   "by_reason": {
+   "time": 11,
    "stop": 1,
-   "exit_signal": 43,
-   "time": 11
+   "exit_signal": 43
   }
  },
  "DDN-12": {
@@ -42468,9 +42468,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 2,
-   "exit_signal": 24,
-   "time": 6
+   "exit_signal": 24
   }
  },
  "DDN-13": {
@@ -42536,9 +42536,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 1,
-   "exit_signal": 4,
-   "time": 9
+   "exit_signal": 4
   }
  },
  "DDN-17": {
@@ -42780,9 +42780,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 1,
-   "exit_signal": 14,
-   "time": 4
+   "exit_signal": 14
   }
  },
  "E2C-04": {
@@ -42936,9 +42936,9 @@
    ]
   ],
   "by_reason": {
+   "time": 18,
    "stop": 7,
-   "exit_signal": 35,
-   "time": 18
+   "exit_signal": 35
   }
  },
  "E2C-05": {
@@ -43044,8 +43044,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 38,
-   "time": 2
+   "time": 2,
+   "exit_signal": 38
   }
  },
  "ECU-04": {
@@ -43127,9 +43127,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 2,
-   "exit_signal": 5,
-   "time": 10
+   "exit_signal": 5
   }
  },
  "GRW-06": {
@@ -43227,9 +43227,9 @@
    ]
   ],
   "by_reason": {
+   "time": 7,
    "stop": 1,
-   "exit_signal": 22,
-   "time": 7
+   "exit_signal": 22
   }
  },
  "GRW-07": {
@@ -43391,9 +43391,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 3,
-   "exit_signal": 60,
-   "time": 5
+   "exit_signal": 60
   }
  },
  "HBH-01": {
@@ -43451,9 +43451,9 @@
    ]
   ],
   "by_reason": {
+   "time": 4,
    "stop": 1,
-   "exit_signal": 8,
-   "time": 4
+   "exit_signal": 8
   }
  },
  "KSH-01": {
@@ -43681,8 +43681,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 4,
-   "time": 6
+   "time": 6,
+   "exit_signal": 4
   }
  },
  "MRK-02": {
@@ -43840,9 +43840,9 @@
    ]
   ],
   "by_reason": {
+   "time": 17,
    "stop": 7,
-   "exit_signal": 38,
-   "time": 17
+   "exit_signal": 38
   }
  },
  "MRK-03": {
@@ -43960,9 +43960,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 1,
-   "exit_signal": 34,
-   "time": 3
+   "exit_signal": 34
   }
  },
  "MRK-04": {
@@ -44130,8 +44130,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 56,
-   "time": 4
+   "time": 4,
+   "exit_signal": 56
   }
  },
  "PRT-06": {
@@ -44233,9 +44233,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 3,
-   "exit_signal": 23,
-   "time": 3
+   "exit_signal": 23
   }
  },
  "RJU-01": {
@@ -44415,9 +44415,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 20,
-   "time": 1
+   "exit_signal": 20
   }
  },
  "SDI-01": {
@@ -44555,9 +44555,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 2,
-   "exit_signal": 42,
-   "time": 1
+   "exit_signal": 42
   }
  },
  "SDI-02": {
@@ -44675,9 +44675,9 @@
    ]
   ],
   "by_reason": {
+   "time": 1,
    "stop": 1,
-   "exit_signal": 32,
-   "time": 1
+   "exit_signal": 32
   }
  },
  "SIM-03": {
@@ -44751,8 +44751,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 24,
-   "time": 3
+   "time": 3,
+   "exit_signal": 24
   }
  },
  "SMH-01": {
@@ -44910,9 +44910,9 @@
    ]
   ],
   "by_reason": {
+   "time": 18,
    "stop": 5,
-   "exit_signal": 38,
-   "time": 18
+   "exit_signal": 38
   }
  },
  "SMH-02": {
@@ -45034,9 +45034,9 @@
    ]
   ],
   "by_reason": {
+   "time": 12,
    "stop": 6,
-   "exit_signal": 20,
-   "time": 12
+   "exit_signal": 20
   }
  },
  "SMH-03": {
@@ -45194,9 +45194,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 1,
-   "exit_signal": 69,
-   "time": 3
+   "exit_signal": 69
   }
  },
  "SMT-01": {
@@ -45358,9 +45358,9 @@
    ]
   ],
   "by_reason": {
+   "time": 10,
    "stop": 5,
-   "exit_signal": 54,
-   "time": 10
+   "exit_signal": 54
   }
  },
  "STS-03": {
@@ -45502,9 +45502,9 @@
    ]
   ],
   "by_reason": {
+   "time": 5,
    "stop": 1,
-   "exit_signal": 62,
-   "time": 5
+   "exit_signal": 62
   }
  },
  "TAI-01": {
@@ -45562,9 +45562,9 @@
    ]
   ],
   "by_reason": {
+   "time": 9,
    "stop": 1,
-   "exit_signal": 4,
-   "time": 9
+   "exit_signal": 4
   }
  },
  "TCH-11": {
@@ -45718,9 +45718,9 @@
    ]
   ],
   "by_reason": {
+   "time": 20,
    "stop": 5,
-   "exit_signal": 18,
-   "time": 20
+   "exit_signal": 18
   }
  },
  "TCI-07": {
@@ -45811,9 +45811,9 @@
   ],
   "by_reason": {
    "be_stop": 1,
+   "time": 4,
    "stop": 1,
-   "exit_signal": 18,
-   "time": 4
+   "exit_signal": 18
   }
  },
  "TDD-04": {
@@ -46145,9 +46145,9 @@
    ]
   ],
   "by_reason": {
+   "time": 3,
    "stop": 2,
-   "exit_signal": 99,
-   "time": 3
+   "exit_signal": 99
   }
  },
  "TRL-01": {
@@ -46293,9 +46293,9 @@
    ]
   ],
   "by_reason": {
+   "time": 6,
    "stop": 1,
-   "exit_signal": 43,
-   "time": 6
+   "exit_signal": 43
   }
  },
  "VPD-04": {
@@ -46413,8 +46413,2258 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 47,
-   "time": 2
+   "time": 2,
+   "exit_signal": 47
+  }
+ },
+ "AAT-02": {
+  "trades": 6,
+  "wins": 2,
+  "win_rate": 33.3,
+  "net": 1360.17,
+  "return_pct": 0.136,
+  "profit_factor": 1.13,
+  "max_dd_pct": 0.62,
+  "days_traded": 6,
+  "green_days": 2,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-15",
+    999939.65
+   ],
+   [
+    "2026-10-16",
+    999254.41
+   ],
+   [
+    "2026-11-02",
+    995753.12
+   ],
+   [
+    "2026-11-03",
+    1001399.2
+   ],
+   [
+    "2026-11-04",
+    1007637.85
+   ],
+   [
+    "2026-11-26",
+    1001360.17
+   ]
+  ],
+  "by_reason": {
+   "time": 4,
+   "stop": 1,
+   "exit_signal": 1
+  }
+ },
+ "ANG-08": {
+  "trades": 67,
+  "wins": 23,
+  "win_rate": 34.3,
+  "net": 390444.99,
+  "return_pct": 39.044,
+  "profit_factor": 1.61,
+  "max_dd_pct": 9.42,
+  "days_traded": 32,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    975697.38
+   ],
+   [
+    "2026-10-07",
+    958289.35
+   ],
+   [
+    "2026-10-08",
+    1013099.22
+   ],
+   [
+    "2026-10-09",
+    1031915.33
+   ],
+   [
+    "2026-10-12",
+    1125708.97
+   ],
+   [
+    "2026-10-13",
+    1232691.35
+   ],
+   [
+    "2026-10-14",
+    1248264.19
+   ],
+   [
+    "2026-10-15",
+    1319585.7
+   ],
+   [
+    "2026-10-16",
+    1272069.06
+   ],
+   [
+    "2026-10-19",
+    1307155.45
+   ],
+   [
+    "2026-10-21",
+    1359809.29
+   ],
+   [
+    "2026-10-22",
+    1304406.29
+   ],
+   [
+    "2026-10-23",
+    1262271.0
+   ],
+   [
+    "2026-10-26",
+    1317249.39
+   ],
+   [
+    "2026-10-27",
+    1314993.19
+   ],
+   [
+    "2026-10-28",
+    1307450.01
+   ],
+   [
+    "2026-10-29",
+    1366271.21
+   ],
+   [
+    "2026-10-30",
+    1349157.94
+   ],
+   [
+    "2026-11-02",
+    1341654.62
+   ],
+   [
+    "2026-11-04",
+    1355983.3
+   ],
+   [
+    "2026-11-06",
+    1454187.21
+   ],
+   [
+    "2026-11-09",
+    1367166.31
+   ],
+   [
+    "2026-11-11",
+    1414340.86
+   ],
+   [
+    "2026-11-12",
+    1409019.09
+   ],
+   [
+    "2026-11-13",
+    1392645.41
+   ],
+   [
+    "2026-11-16",
+    1381300.19
+   ],
+   [
+    "2026-11-17",
+    1317225.1
+   ],
+   [
+    "2026-11-19",
+    1393237.42
+   ],
+   [
+    "2026-11-25",
+    1374749.11
+   ],
+   [
+    "2026-11-26",
+    1370803.23
+   ],
+   [
+    "2026-11-27",
+    1355857.17
+   ],
+   [
+    "2026-11-30",
+    1390444.99
+   ]
+  ],
+  "by_reason": {
+   "time": 16,
+   "stop": 4,
+   "exit_signal": 47
+  }
+ },
+ "ARV-01": {
+  "trades": 31,
+  "wins": 17,
+  "win_rate": 54.8,
+  "net": 105923.1,
+  "return_pct": 10.592,
+  "profit_factor": 1.8,
+  "max_dd_pct": 5.49,
+  "days_traded": 19,
+  "green_days": 11,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1016723.31
+   ],
+   [
+    "2026-10-09",
+    1027657.12
+   ],
+   [
+    "2026-10-13",
+    1044804.08
+   ],
+   [
+    "2026-10-15",
+    1039623.72
+   ],
+   [
+    "2026-10-19",
+    1061383.15
+   ],
+   [
+    "2026-10-26",
+    1051695.01
+   ],
+   [
+    "2026-10-27",
+    1046759.0
+   ],
+   [
+    "2026-10-29",
+    1065231.67
+   ],
+   [
+    "2026-11-02",
+    1051632.37
+   ],
+   [
+    "2026-11-03",
+    1096852.21
+   ],
+   [
+    "2026-11-04",
+    1117226.87
+   ],
+   [
+    "2026-11-05",
+    1131422.3
+   ],
+   [
+    "2026-11-06",
+    1153600.04
+   ],
+   [
+    "2026-11-13",
+    1141714.62
+   ],
+   [
+    "2026-11-16",
+    1132570.65
+   ],
+   [
+    "2026-11-17",
+    1104752.2
+   ],
+   [
+    "2026-11-18",
+    1115309.03
+   ],
+   [
+    "2026-11-26",
+    1090293.06
+   ],
+   [
+    "2026-11-30",
+    1105923.1
+   ]
+  ],
+  "by_reason": {
+   "time": 8,
+   "exit_signal": 23
+  }
+ },
+ "BJJ-15": {
+  "trades": 15,
+  "wins": 6,
+  "win_rate": 40.0,
+  "net": 6033.41,
+  "return_pct": 0.603,
+  "profit_factor": 1.08,
+  "max_dd_pct": 1.93,
+  "days_traded": 15,
+  "green_days": 6,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-14",
+    989780.44
+   ],
+   [
+    "2026-10-22",
+    983842.25
+   ],
+   [
+    "2026-10-23",
+    984307.9
+   ],
+   [
+    "2026-10-26",
+    1006135.69
+   ],
+   [
+    "2026-10-27",
+    999963.0
+   ],
+   [
+    "2026-10-28",
+    992520.78
+   ],
+   [
+    "2026-10-29",
+    1017835.88
+   ],
+   [
+    "2026-10-30",
+    1009988.93
+   ],
+   [
+    "2026-11-03",
+    1010197.07
+   ],
+   [
+    "2026-11-06",
+    1025853.41
+   ],
+   [
+    "2026-11-09",
+    1019760.52
+   ],
+   [
+    "2026-11-12",
+    1008529.25
+   ],
+   [
+    "2026-11-13",
+    1022395.55
+   ],
+   [
+    "2026-11-16",
+    1012619.84
+   ],
+   [
+    "2026-11-17",
+    1006033.41
+   ]
+  ],
+  "by_reason": {
+   "time": 5,
+   "stop": 4,
+   "exit_signal": 6
+  }
+ },
+ "BJJ-16": {
+  "trades": 41,
+  "wins": 16,
+  "win_rate": 39.0,
+  "net": -58427.97,
+  "return_pct": -5.843,
+  "profit_factor": 0.76,
+  "max_dd_pct": 10.83,
+  "days_traded": 29,
+  "green_days": 10,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    991139.29
+   ],
+   [
+    "2026-10-08",
+    988124.55
+   ],
+   [
+    "2026-10-09",
+    967791.61
+   ],
+   [
+    "2026-10-13",
+    991438.77
+   ],
+   [
+    "2026-10-14",
+    999612.79
+   ],
+   [
+    "2026-10-15",
+    1019789.64
+   ],
+   [
+    "2026-10-16",
+    1009483.42
+   ],
+   [
+    "2026-10-19",
+    1011952.54
+   ],
+   [
+    "2026-10-21",
+    997607.37
+   ],
+   [
+    "2026-10-23",
+    977212.66
+   ],
+   [
+    "2026-10-26",
+    974230.63
+   ],
+   [
+    "2026-10-28",
+    968056.99
+   ],
+   [
+    "2026-10-29",
+    984634.9
+   ],
+   [
+    "2026-10-30",
+    956148.64
+   ],
+   [
+    "2026-11-02",
+    950646.85
+   ],
+   [
+    "2026-11-03",
+    965367.66
+   ],
+   [
+    "2026-11-05",
+    960757.85
+   ],
+   [
+    "2026-11-06",
+    956681.01
+   ],
+   [
+    "2026-11-09",
+    945930.93
+   ],
+   [
+    "2026-11-11",
+    936613.99
+   ],
+   [
+    "2026-11-13",
+    921294.2
+   ],
+   [
+    "2026-11-16",
+    909332.74
+   ],
+   [
+    "2026-11-17",
+    925825.97
+   ],
+   [
+    "2026-11-18",
+    923479.97
+   ],
+   [
+    "2026-11-19",
+    915952.78
+   ],
+   [
+    "2026-11-20",
+    926609.29
+   ],
+   [
+    "2026-11-26",
+    911206.0
+   ],
+   [
+    "2026-11-27",
+    917164.87
+   ],
+   [
+    "2026-11-30",
+    941572.03
+   ]
+  ],
+  "by_reason": {
+   "time": 7,
+   "stop": 1,
+   "exit_signal": 33
+  }
+ },
+ "BKM-03": {
+  "trades": 81,
+  "wins": 26,
+  "win_rate": 32.1,
+  "net": 332605.16,
+  "return_pct": 33.261,
+  "profit_factor": 1.64,
+  "max_dd_pct": 10.5,
+  "days_traded": 37,
+  "green_days": 18,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    999378.31
+   ],
+   [
+    "2026-10-07",
+    963384.07
+   ],
+   [
+    "2026-10-08",
+    1010570.11
+   ],
+   [
+    "2026-10-09",
+    1009320.73
+   ],
+   [
+    "2026-10-12",
+    1032824.55
+   ],
+   [
+    "2026-10-13",
+    1138565.47
+   ],
+   [
+    "2026-10-14",
+    1146803.63
+   ],
+   [
+    "2026-10-15",
+    1148606.05
+   ],
+   [
+    "2026-10-16",
+    1123531.6
+   ],
+   [
+    "2026-10-19",
+    1113500.6
+   ],
+   [
+    "2026-10-21",
+    1172659.19
+   ],
+   [
+    "2026-10-22",
+    1136495.83
+   ],
+   [
+    "2026-10-23",
+    1094622.76
+   ],
+   [
+    "2026-10-26",
+    1111483.42
+   ],
+   [
+    "2026-10-27",
+    1084529.25
+   ],
+   [
+    "2026-10-28",
+    1103761.43
+   ],
+   [
+    "2026-10-29",
+    1091826.28
+   ],
+   [
+    "2026-10-30",
+    1086853.88
+   ],
+   [
+    "2026-11-02",
+    1054870.66
+   ],
+   [
+    "2026-11-03",
+    1060721.64
+   ],
+   [
+    "2026-11-04",
+    1049529.68
+   ],
+   [
+    "2026-11-05",
+    1067999.51
+   ],
+   [
+    "2026-11-06",
+    1200490.99
+   ],
+   [
+    "2026-11-09",
+    1188761.35
+   ],
+   [
+    "2026-11-11",
+    1205781.71
+   ],
+   [
+    "2026-11-12",
+    1185820.6
+   ],
+   [
+    "2026-11-13",
+    1138361.79
+   ],
+   [
+    "2026-11-16",
+    1117213.03
+   ],
+   [
+    "2026-11-17",
+    1114193.77
+   ],
+   [
+    "2026-11-18",
+    1107212.24
+   ],
+   [
+    "2026-11-19",
+    1129110.77
+   ],
+   [
+    "2026-11-20",
+    1235368.8
+   ],
+   [
+    "2026-11-23",
+    1242153.7
+   ],
+   [
+    "2026-11-25",
+    1257030.1
+   ],
+   [
+    "2026-11-26",
+    1247523.33
+   ],
+   [
+    "2026-11-27",
+    1310175.09
+   ],
+   [
+    "2026-11-30",
+    1332605.16
+   ]
+  ],
+  "by_reason": {
+   "time": 18,
+   "stop": 3,
+   "exit_signal": 60
+  }
+ },
+ "E2C-06": {
+  "trades": 43,
+  "wins": 20,
+  "win_rate": 46.5,
+  "net": 137638.94,
+  "return_pct": 13.764,
+  "profit_factor": 1.49,
+  "max_dd_pct": 9.38,
+  "days_traded": 28,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    981775.89
+   ],
+   [
+    "2026-10-07",
+    1008227.66
+   ],
+   [
+    "2026-10-08",
+    1060996.49
+   ],
+   [
+    "2026-10-09",
+    1061574.75
+   ],
+   [
+    "2026-10-12",
+    1039457.73
+   ],
+   [
+    "2026-10-13",
+    1065060.67
+   ],
+   [
+    "2026-10-14",
+    1090390.22
+   ],
+   [
+    "2026-10-16",
+    1065918.29
+   ],
+   [
+    "2026-10-21",
+    1057252.98
+   ],
+   [
+    "2026-10-22",
+    1056437.14
+   ],
+   [
+    "2026-10-23",
+    1043682.64
+   ],
+   [
+    "2026-10-26",
+    1032084.48
+   ],
+   [
+    "2026-10-27",
+    1023433.58
+   ],
+   [
+    "2026-10-29",
+    1004449.0
+   ],
+   [
+    "2026-10-30",
+    988089.79
+   ],
+   [
+    "2026-11-03",
+    1019026.01
+   ],
+   [
+    "2026-11-04",
+    1026694.72
+   ],
+   [
+    "2026-11-05",
+    1045415.54
+   ],
+   [
+    "2026-11-09",
+    1016669.13
+   ],
+   [
+    "2026-11-11",
+    1002034.1
+   ],
+   [
+    "2026-11-12",
+    993645.43
+   ],
+   [
+    "2026-11-13",
+    1020411.42
+   ],
+   [
+    "2026-11-17",
+    1043871.67
+   ],
+   [
+    "2026-11-19",
+    1069088.34
+   ],
+   [
+    "2026-11-20",
+    1093912.15
+   ],
+   [
+    "2026-11-25",
+    1120603.45
+   ],
+   [
+    "2026-11-27",
+    1120654.19
+   ],
+   [
+    "2026-11-30",
+    1137638.94
+   ]
+  ],
+  "by_reason": {
+   "time": 5,
+   "exit_signal": 38
+  }
+ },
+ "E2C-07": {
+  "trades": 77,
+  "wins": 21,
+  "win_rate": 27.3,
+  "net": -168051.08,
+  "return_pct": -16.805,
+  "profit_factor": 0.68,
+  "max_dd_pct": 18.36,
+  "days_traded": 33,
+  "green_days": 12,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1019006.18
+   ],
+   [
+    "2026-10-08",
+    996427.3
+   ],
+   [
+    "2026-10-09",
+    988505.0
+   ],
+   [
+    "2026-10-12",
+    991310.97
+   ],
+   [
+    "2026-10-13",
+    994832.54
+   ],
+   [
+    "2026-10-14",
+    991716.06
+   ],
+   [
+    "2026-10-15",
+    967622.71
+   ],
+   [
+    "2026-10-16",
+    949359.55
+   ],
+   [
+    "2026-10-19",
+    952702.58
+   ],
+   [
+    "2026-10-21",
+    917825.33
+   ],
+   [
+    "2026-10-22",
+    985884.65
+   ],
+   [
+    "2026-10-23",
+    951015.53
+   ],
+   [
+    "2026-10-26",
+    926506.35
+   ],
+   [
+    "2026-10-27",
+    942440.22
+   ],
+   [
+    "2026-10-28",
+    957357.12
+   ],
+   [
+    "2026-10-29",
+    942258.49
+   ],
+   [
+    "2026-10-30",
+    934958.64
+   ],
+   [
+    "2026-11-02",
+    949333.59
+   ],
+   [
+    "2026-11-03",
+    947389.04
+   ],
+   [
+    "2026-11-04",
+    945921.32
+   ],
+   [
+    "2026-11-05",
+    920508.19
+   ],
+   [
+    "2026-11-06",
+    892450.86
+   ],
+   [
+    "2026-11-09",
+    899529.3
+   ],
+   [
+    "2026-11-11",
+    885179.03
+   ],
+   [
+    "2026-11-13",
+    912618.34
+   ],
+   [
+    "2026-11-16",
+    924081.72
+   ],
+   [
+    "2026-11-17",
+    911519.78
+   ],
+   [
+    "2026-11-20",
+    874961.51
+   ],
+   [
+    "2026-11-23",
+    869429.37
+   ],
+   [
+    "2026-11-25",
+    863781.07
+   ],
+   [
+    "2026-11-26",
+    863804.67
+   ],
+   [
+    "2026-11-27",
+    855356.16
+   ],
+   [
+    "2026-11-30",
+    831948.92
+   ]
+  ],
+  "by_reason": {
+   "time": 10,
+   "stop": 6,
+   "exit_signal": 61
+  }
+ },
+ "HPL-07": {
+  "trades": 16,
+  "wins": 10,
+  "win_rate": 62.5,
+  "net": 36223.55,
+  "return_pct": 3.622,
+  "profit_factor": 1.6,
+  "max_dd_pct": 1.54,
+  "days_traded": 14,
+  "green_days": 9,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-13",
+    989775.31
+   ],
+   [
+    "2026-10-14",
+    1000081.57
+   ],
+   [
+    "2026-10-23",
+    989705.31
+   ],
+   [
+    "2026-10-27",
+    1004393.47
+   ],
+   [
+    "2026-10-28",
+    1006291.84
+   ],
+   [
+    "2026-10-30",
+    994832.17
+   ],
+   [
+    "2026-11-02",
+    1003238.88
+   ],
+   [
+    "2026-11-04",
+    1006579.84
+   ],
+   [
+    "2026-11-06",
+    991051.36
+   ],
+   [
+    "2026-11-09",
+    1002622.7
+   ],
+   [
+    "2026-11-11",
+    1005609.18
+   ],
+   [
+    "2026-11-16",
+    1002712.39
+   ],
+   [
+    "2026-11-25",
+    1032925.56
+   ],
+   [
+    "2026-11-26",
+    1036223.55
+   ]
+  ],
+  "by_reason": {
+   "be_stop": 2,
+   "time": 5,
+   "stop": 1,
+   "exit_signal": 8
+  }
+ },
+ "NGU-01": {
+  "trades": 96,
+  "wins": 35,
+  "win_rate": 36.5,
+  "net": -2650.9,
+  "return_pct": -0.265,
+  "profit_factor": 0.99,
+  "max_dd_pct": 7.86,
+  "days_traded": 37,
+  "green_days": 14,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1008840.18
+   ],
+   [
+    "2026-10-06",
+    995701.8
+   ],
+   [
+    "2026-10-07",
+    987472.77
+   ],
+   [
+    "2026-10-08",
+    984549.42
+   ],
+   [
+    "2026-10-09",
+    975886.67
+   ],
+   [
+    "2026-10-12",
+    994937.41
+   ],
+   [
+    "2026-10-13",
+    976306.6
+   ],
+   [
+    "2026-10-14",
+    975367.5
+   ],
+   [
+    "2026-10-15",
+    975170.78
+   ],
+   [
+    "2026-10-16",
+    972198.33
+   ],
+   [
+    "2026-10-19",
+    1029212.44
+   ],
+   [
+    "2026-10-21",
+    1027603.54
+   ],
+   [
+    "2026-10-22",
+    1022979.5
+   ],
+   [
+    "2026-10-23",
+    1022771.11
+   ],
+   [
+    "2026-10-26",
+    1018166.4
+   ],
+   [
+    "2026-10-27",
+    1073090.78
+   ],
+   [
+    "2026-10-28",
+    1073851.86
+   ],
+   [
+    "2026-10-29",
+    1064898.66
+   ],
+   [
+    "2026-10-30",
+    1069723.74
+   ],
+   [
+    "2026-11-02",
+    1073010.48
+   ],
+   [
+    "2026-11-03",
+    1042692.06
+   ],
+   [
+    "2026-11-04",
+    1043210.86
+   ],
+   [
+    "2026-11-05",
+    1047787.51
+   ],
+   [
+    "2026-11-06",
+    1061509.86
+   ],
+   [
+    "2026-11-09",
+    1057689.35
+   ],
+   [
+    "2026-11-11",
+    1049552.74
+   ],
+   [
+    "2026-11-12",
+    1040168.14
+   ],
+   [
+    "2026-11-13",
+    1043714.85
+   ],
+   [
+    "2026-11-16",
+    1035372.75
+   ],
+   [
+    "2026-11-17",
+    998167.58
+   ],
+   [
+    "2026-11-18",
+    997028.95
+   ],
+   [
+    "2026-11-19",
+    989431.43
+   ],
+   [
+    "2026-11-20",
+    996664.15
+   ],
+   [
+    "2026-11-25",
+    1003054.91
+   ],
+   [
+    "2026-11-26",
+    1006228.72
+   ],
+   [
+    "2026-11-27",
+    1004719.44
+   ],
+   [
+    "2026-11-30",
+    997349.1
+   ]
+  ],
+  "by_reason": {
+   "be_stop": 28,
+   "exit_signal": 68
+  }
+ },
+ "NMN-04": {
+  "trades": 58,
+  "wins": 25,
+  "win_rate": 43.1,
+  "net": 74122.07,
+  "return_pct": 7.412,
+  "profit_factor": 1.22,
+  "max_dd_pct": 8.97,
+  "days_traded": 35,
+  "green_days": 19,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    985243.46
+   ],
+   [
+    "2026-10-07",
+    955444.22
+   ],
+   [
+    "2026-10-08",
+    976160.87
+   ],
+   [
+    "2026-10-09",
+    976631.32
+   ],
+   [
+    "2026-10-12",
+    996742.4
+   ],
+   [
+    "2026-10-13",
+    1019987.43
+   ],
+   [
+    "2026-10-14",
+    1015192.93
+   ],
+   [
+    "2026-10-15",
+    1038527.69
+   ],
+   [
+    "2026-10-16",
+    1023197.13
+   ],
+   [
+    "2026-10-19",
+    1018891.78
+   ],
+   [
+    "2026-10-21",
+    1037186.86
+   ],
+   [
+    "2026-10-22",
+    1037471.18
+   ],
+   [
+    "2026-10-23",
+    1031226.7
+   ],
+   [
+    "2026-10-26",
+    1021549.16
+   ],
+   [
+    "2026-10-27",
+    984071.32
+   ],
+   [
+    "2026-10-28",
+    975611.71
+   ],
+   [
+    "2026-10-29",
+    999620.01
+   ],
+   [
+    "2026-10-30",
+    986457.77
+   ],
+   [
+    "2026-11-02",
+    1014376.09
+   ],
+   [
+    "2026-11-03",
+    1036789.04
+   ],
+   [
+    "2026-11-04",
+    1037504.53
+   ],
+   [
+    "2026-11-06",
+    1056668.02
+   ],
+   [
+    "2026-11-09",
+    1028030.48
+   ],
+   [
+    "2026-11-11",
+    1011786.73
+   ],
+   [
+    "2026-11-12",
+    1006354.89
+   ],
+   [
+    "2026-11-13",
+    961880.6
+   ],
+   [
+    "2026-11-16",
+    973296.14
+   ],
+   [
+    "2026-11-17",
+    997350.44
+   ],
+   [
+    "2026-11-18",
+    1021326.44
+   ],
+   [
+    "2026-11-19",
+    1037567.11
+   ],
+   [
+    "2026-11-20",
+    1059801.85
+   ],
+   [
+    "2026-11-25",
+    1091598.77
+   ],
+   [
+    "2026-11-26",
+    1056780.77
+   ],
+   [
+    "2026-11-27",
+    1055150.64
+   ],
+   [
+    "2026-11-30",
+    1074122.07
+   ]
+  ],
+  "by_reason": {
+   "time": 9,
+   "stop": 3,
+   "exit_signal": 46
+  }
+ },
+ "PCA-01": {
+  "trades": 5,
+  "wins": 2,
+  "win_rate": 40.0,
+  "net": 11443.28,
+  "return_pct": 1.144,
+  "profit_factor": 1.23,
+  "max_dd_pct": 4.66,
+  "days_traded": 3,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-27",
+    1060893.8
+   ],
+   [
+    "2026-11-09",
+    1023320.77
+   ],
+   [
+    "2026-11-17",
+    1011443.28
+   ]
+  ],
+  "by_reason": {
+   "time": 1,
+   "exit_signal": 4
+  }
+ },
+ "RUM-01": {
+  "trades": 23,
+  "wins": 9,
+  "win_rate": 39.1,
+  "net": 21631.66,
+  "return_pct": 2.163,
+  "profit_factor": 1.1,
+  "max_dd_pct": 10.42,
+  "days_traded": 10,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-13",
+    925577.82
+   ],
+   [
+    "2026-10-16",
+    939949.54
+   ],
+   [
+    "2026-10-19",
+    895790.24
+   ],
+   [
+    "2026-10-21",
+    898478.52
+   ],
+   [
+    "2026-10-26",
+    938113.78
+   ],
+   [
+    "2026-10-28",
+    997316.61
+   ],
+   [
+    "2026-11-09",
+    1037101.25
+   ],
+   [
+    "2026-11-13",
+    1054924.95
+   ],
+   [
+    "2026-11-25",
+    1067560.1
+   ],
+   [
+    "2026-11-30",
+    1021631.66
+   ]
+  ],
+  "by_reason": {
+   "time": 3,
+   "stop": 3,
+   "exit_signal": 17
+  }
+ },
+ "RUM-02": {
+  "trades": 7,
+  "wins": 2,
+  "win_rate": 28.6,
+  "net": -64909.74,
+  "return_pct": -6.491,
+  "profit_factor": 0.14,
+  "max_dd_pct": 6.49,
+  "days_traded": 5,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-19",
+    983000.95
+   ],
+   [
+    "2026-10-22",
+    962071.86
+   ],
+   [
+    "2026-10-30",
+    972811.19
+   ],
+   [
+    "2026-11-05",
+    957713.38
+   ],
+   [
+    "2026-11-19",
+    935090.26
+   ]
+  ],
+  "by_reason": {
+   "time": 1,
+   "exit_signal": 6
+  }
+ },
+ "SIA-01": {
+  "trades": 2,
+  "wins": 1,
+  "win_rate": 50.0,
+  "net": -2910.89,
+  "return_pct": -0.291,
+  "profit_factor": 0.58,
+  "max_dd_pct": 0.69,
+  "days_traded": 2,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-11-12",
+    1004025.42
+   ],
+   [
+    "2026-11-26",
+    997089.11
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 2
+  }
+ },
+ "SIA-02": {
+  "trades": 7,
+  "wins": 1,
+  "win_rate": 14.3,
+  "net": -18311.87,
+  "return_pct": -1.831,
+  "profit_factor": 0.18,
+  "max_dd_pct": 1.83,
+  "days_traded": 6,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-09",
+    998470.31
+   ],
+   [
+    "2026-10-14",
+    994763.38
+   ],
+   [
+    "2026-10-26",
+    991084.23
+   ],
+   [
+    "2026-10-28",
+    986945.16
+   ],
+   [
+    "2026-11-12",
+    990970.58
+   ],
+   [
+    "2026-11-26",
+    981688.13
+   ]
+  ],
+  "by_reason": {
+   "time": 2,
+   "exit_signal": 5
+  }
+ },
+ "TBI-01": {
+  "trades": 108,
+  "wins": 43,
+  "win_rate": 39.8,
+  "net": 277613.11,
+  "return_pct": 27.761,
+  "profit_factor": 1.38,
+  "max_dd_pct": 6.73,
+  "days_traded": 37,
+  "green_days": 19,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    985732.34
+   ],
+   [
+    "2026-10-06",
+    980293.15
+   ],
+   [
+    "2026-10-07",
+    983805.45
+   ],
+   [
+    "2026-10-08",
+    966026.93
+   ],
+   [
+    "2026-10-09",
+    972036.61
+   ],
+   [
+    "2026-10-12",
+    965371.7
+   ],
+   [
+    "2026-10-13",
+    938334.01
+   ],
+   [
+    "2026-10-14",
+    951982.55
+   ],
+   [
+    "2026-10-15",
+    1006019.68
+   ],
+   [
+    "2026-10-16",
+    1131848.73
+   ],
+   [
+    "2026-10-19",
+    1092254.46
+   ],
+   [
+    "2026-10-21",
+    1118053.61
+   ],
+   [
+    "2026-10-22",
+    1128836.47
+   ],
+   [
+    "2026-10-23",
+    1174104.58
+   ],
+   [
+    "2026-10-26",
+    1277497.09
+   ],
+   [
+    "2026-10-27",
+    1221839.43
+   ],
+   [
+    "2026-10-28",
+    1192376.29
+   ],
+   [
+    "2026-10-29",
+    1237117.75
+   ],
+   [
+    "2026-10-30",
+    1252063.63
+   ],
+   [
+    "2026-11-02",
+    1269667.99
+   ],
+   [
+    "2026-11-03",
+    1283638.2
+   ],
+   [
+    "2026-11-04",
+    1275677.06
+   ],
+   [
+    "2026-11-05",
+    1293278.61
+   ],
+   [
+    "2026-11-06",
+    1337163.43
+   ],
+   [
+    "2026-11-09",
+    1330079.63
+   ],
+   [
+    "2026-11-11",
+    1321217.75
+   ],
+   [
+    "2026-11-12",
+    1315293.82
+   ],
+   [
+    "2026-11-13",
+    1260301.25
+   ],
+   [
+    "2026-11-16",
+    1272952.54
+   ],
+   [
+    "2026-11-17",
+    1264885.74
+   ],
+   [
+    "2026-11-18",
+    1247128.86
+   ],
+   [
+    "2026-11-19",
+    1284829.14
+   ],
+   [
+    "2026-11-20",
+    1264206.14
+   ],
+   [
+    "2026-11-25",
+    1295677.67
+   ],
+   [
+    "2026-11-26",
+    1260440.05
+   ],
+   [
+    "2026-11-27",
+    1248846.67
+   ],
+   [
+    "2026-11-30",
+    1277613.11
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 108
+  }
+ },
+ "TCH-12": {
+  "trades": 114,
+  "wins": 58,
+  "win_rate": 50.9,
+  "net": -106477.89,
+  "return_pct": -10.648,
+  "profit_factor": 0.68,
+  "max_dd_pct": 12.17,
+  "days_traded": 38,
+  "green_days": 19,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    988363.96
+   ],
+   [
+    "2026-10-06",
+    984862.63
+   ],
+   [
+    "2026-10-07",
+    964607.55
+   ],
+   [
+    "2026-10-08",
+    970413.53
+   ],
+   [
+    "2026-10-09",
+    975056.42
+   ],
+   [
+    "2026-10-12",
+    970127.89
+   ],
+   [
+    "2026-10-13",
+    968470.93
+   ],
+   [
+    "2026-10-14",
+    950776.69
+   ],
+   [
+    "2026-10-15",
+    952523.15
+   ],
+   [
+    "2026-10-16",
+    962951.43
+   ],
+   [
+    "2026-10-19",
+    947869.06
+   ],
+   [
+    "2026-10-21",
+    952838.43
+   ],
+   [
+    "2026-10-22",
+    951813.35
+   ],
+   [
+    "2026-10-23",
+    934802.85
+   ],
+   [
+    "2026-10-26",
+    943784.31
+   ],
+   [
+    "2026-10-27",
+    920891.46
+   ],
+   [
+    "2026-10-28",
+    926532.57
+   ],
+   [
+    "2026-10-29",
+    916140.13
+   ],
+   [
+    "2026-10-30",
+    895279.38
+   ],
+   [
+    "2026-11-02",
+    896478.87
+   ],
+   [
+    "2026-11-03",
+    908877.84
+   ],
+   [
+    "2026-11-04",
+    918256.07
+   ],
+   [
+    "2026-11-05",
+    909589.79
+   ],
+   [
+    "2026-11-06",
+    912966.09
+   ],
+   [
+    "2026-11-09",
+    905122.24
+   ],
+   [
+    "2026-11-11",
+    908653.73
+   ],
+   [
+    "2026-11-12",
+    912651.7
+   ],
+   [
+    "2026-11-13",
+    906995.39
+   ],
+   [
+    "2026-11-16",
+    908814.04
+   ],
+   [
+    "2026-11-17",
+    878317.91
+   ],
+   [
+    "2026-11-18",
+    894823.22
+   ],
+   [
+    "2026-11-19",
+    895546.8
+   ],
+   [
+    "2026-11-20",
+    887527.0
+   ],
+   [
+    "2026-11-23",
+    886965.36
+   ],
+   [
+    "2026-11-25",
+    890717.06
+   ],
+   [
+    "2026-11-26",
+    885118.15
+   ],
+   [
+    "2026-11-27",
+    886900.4
+   ],
+   [
+    "2026-11-30",
+    893522.11
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 114
+  }
+ },
+ "THU-05": {
+  "trades": 19,
+  "wins": 8,
+  "win_rate": 42.1,
+  "net": 104459.76,
+  "return_pct": 10.446,
+  "profit_factor": 1.98,
+  "max_dd_pct": 4.19,
+  "days_traded": 16,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-13",
+    1097720.19
+   ],
+   [
+    "2026-10-14",
+    1092094.63
+   ],
+   [
+    "2026-10-16",
+    1082706.96
+   ],
+   [
+    "2026-10-19",
+    1061094.07
+   ],
+   [
+    "2026-10-21",
+    1078925.11
+   ],
+   [
+    "2026-10-23",
+    1102232.69
+   ],
+   [
+    "2026-10-27",
+    1073051.95
+   ],
+   [
+    "2026-10-28",
+    1055997.22
+   ],
+   [
+    "2026-10-29",
+    1101494.7
+   ],
+   [
+    "2026-11-04",
+    1101992.2
+   ],
+   [
+    "2026-11-05",
+    1095430.35
+   ],
+   [
+    "2026-11-09",
+    1109731.52
+   ],
+   [
+    "2026-11-12",
+    1108129.91
+   ],
+   [
+    "2026-11-19",
+    1115118.23
+   ],
+   [
+    "2026-11-26",
+    1106505.15
+   ],
+   [
+    "2026-11-30",
+    1104459.76
+   ]
+  ],
+  "by_reason": {
+   "time": 4,
+   "stop": 1,
+   "exit_signal": 14
+  }
+ },
+ "TRP-01": {
+  "trades": 13,
+  "wins": 10,
+  "win_rate": 76.9,
+  "net": 71987.04,
+  "return_pct": 7.199,
+  "profit_factor": 6.68,
+  "max_dd_pct": 0.59,
+  "days_traded": 12,
+  "green_days": 9,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-16",
+    1030123.47
+   ],
+   [
+    "2026-10-19",
+    1024004.29
+   ],
+   [
+    "2026-10-22",
+    1024479.88
+   ],
+   [
+    "2026-10-23",
+    1026150.76
+   ],
+   [
+    "2026-10-30",
+    1025175.0
+   ],
+   [
+    "2026-11-02",
+    1042692.27
+   ],
+   [
+    "2026-11-04",
+    1048924.42
+   ],
+   [
+    "2026-11-09",
+    1067130.35
+   ],
+   [
+    "2026-11-12",
+    1072602.17
+   ],
+   [
+    "2026-11-17",
+    1067014.94
+   ],
+   [
+    "2026-11-25",
+    1067747.07
+   ],
+   [
+    "2026-11-26",
+    1071987.04
+   ]
+  ],
+  "by_reason": {
+   "time": 8,
+   "stop": 2,
+   "exit_signal": 3
+  }
+ },
+ "UKR-01": {
+  "trades": 2,
+  "wins": 1,
+  "win_rate": 50.0,
+  "net": 1138.1,
+  "return_pct": 0.114,
+  "profit_factor": 1.12,
+  "max_dd_pct": 0.0,
+  "days_traded": 1,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-13",
+    1001138.1
+   ]
+  ],
+  "by_reason": {
+   "time": 1,
+   "exit_signal": 1
+  }
+ },
+ "UKR-02": {
+  "trades": 6,
+  "wins": 1,
+  "win_rate": 16.7,
+  "net": -21490.64,
+  "return_pct": -2.149,
+  "profit_factor": 0.01,
+  "max_dd_pct": 2.15,
+  "days_traded": 3,
+  "green_days": 0,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    990591.84
+   ],
+   [
+    "2026-10-19",
+    983211.92
+   ],
+   [
+    "2026-11-03",
+    978509.36
+   ]
+  ],
+  "by_reason": {
+   "time": 5,
+   "exit_signal": 1
+  }
+ },
+ "VJI-02": {
+  "trades": 62,
+  "wins": 18,
+  "win_rate": 29.0,
+  "net": -18009.65,
+  "return_pct": -1.801,
+  "profit_factor": 0.95,
+  "max_dd_pct": 13.05,
+  "days_traded": 33,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-09",
+    992750.99
+   ],
+   [
+    "2026-10-13",
+    969777.94
+   ],
+   [
+    "2026-10-14",
+    955052.05
+   ],
+   [
+    "2026-10-15",
+    1034224.52
+   ],
+   [
+    "2026-10-16",
+    1050700.31
+   ],
+   [
+    "2026-10-19",
+    1037835.75
+   ],
+   [
+    "2026-10-21",
+    1034012.19
+   ],
+   [
+    "2026-10-22",
+    1030401.51
+   ],
+   [
+    "2026-10-23",
+    1023769.95
+   ],
+   [
+    "2026-10-26",
+    1013240.58
+   ],
+   [
+    "2026-10-27",
+    994937.08
+   ],
+   [
+    "2026-10-28",
+    987467.86
+   ],
+   [
+    "2026-10-29",
+    1026525.68
+   ],
+   [
+    "2026-10-30",
+    1018232.35
+   ],
+   [
+    "2026-11-02",
+    986579.24
+   ],
+   [
+    "2026-11-03",
+    955184.08
+   ],
+   [
+    "2026-11-04",
+    947965.96
+   ],
+   [
+    "2026-11-05",
+    941096.02
+   ],
+   [
+    "2026-11-06",
+    1129386.19
+   ],
+   [
+    "2026-11-09",
+    1091071.02
+   ],
+   [
+    "2026-11-11",
+    1075949.55
+   ],
+   [
+    "2026-11-12",
+    1067730.7
+   ],
+   [
+    "2026-11-13",
+    1081527.02
+   ],
+   [
+    "2026-11-16",
+    1069453.2
+   ],
+   [
+    "2026-11-17",
+    1043564.86
+   ],
+   [
+    "2026-11-18",
+    1045812.31
+   ],
+   [
+    "2026-11-19",
+    1027128.56
+   ],
+   [
+    "2026-11-20",
+    1030825.19
+   ],
+   [
+    "2026-11-23",
+    1005507.57
+   ],
+   [
+    "2026-11-25",
+    1004800.9
+   ],
+   [
+    "2026-11-26",
+    992132.4
+   ],
+   [
+    "2026-11-27",
+    989247.78
+   ],
+   [
+    "2026-11-30",
+    981990.35
+   ]
+  ],
+  "by_reason": {
+   "time": 6,
+   "exit_signal": 56
   }
  }
 }

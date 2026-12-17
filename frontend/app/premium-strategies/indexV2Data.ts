@@ -36,7 +36,7 @@ export type IvBatch = { id: string; strategies: IvStrategy[]; notCoded: IvNotCod
 export type IvPoint = { id: string; set: string; kind: string; claim: string; detail: string; use: string; channel: string;
   v: string; t: string; quote: string };
 
-export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 161, "read": 160, "captioned": 159, "coded": 419, "listVideos": 98, "searchVideos": 63, "searchRead": 61, "searchCoded": 11, "searchHits": 821, "searchNew": 673, "searchQueries": 32, "search3Videos": 420, "search3Screened": 400, "search3Read": 88, "search3Coded": 47, "search3Start": "2026-12-07T03:45:00Z", "search3Hits": 2120, "search3New": 1782, "search3Queries": 85, "notCoded": 243, "blocked": 38, "duplicates": 39, "concept": 73, "incomplete": 54, "notBuying": 39, "setsCoded": 354, "kbPoints": 2365, "kbVideos": 429, "checked": 419, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
+export const IV_META = {"built": "2026-12-01", "paperStart": "2026-12-02T03:45:00Z", "channels": 100, "channelsFound": 100, "channelsWithPicks": 85, "videos": 161, "read": 160, "captioned": 159, "coded": 442, "listVideos": 98, "searchVideos": 63, "searchRead": 61, "searchCoded": 11, "searchHits": 821, "searchNew": 673, "searchQueries": 32, "search3Videos": 420, "search3Screened": 400, "search3Read": 88, "search3Coded": 47, "search3Start": "2026-12-07T03:45:00Z", "search3Hits": 2120, "search3New": 1782, "search3Queries": 85, "notCoded": 243, "blocked": 38, "duplicates": 39, "concept": 73, "incomplete": 54, "notBuying": 39, "setsCoded": 377, "kbPoints": 2365, "kbVideos": 429, "checked": 442, "capital": 1000000, "source": "youtube_index_v2", "module": "/prelive?index=v2", "chain": {"first": "2026-10-05", "last": "2026-11-30", "sessions": 38}, "sizing": "desk ledger.walk: Rs 10 lakh, 1% risk a trade, whole lots of 65, premium paid in full, at most 2 open", "costs": "recorded ask in, recorded bid out, NSE option charges, one tick of slippage per side"};
 export const IV_SETS: IvSet[] = [
  {
   "id": "set01",
@@ -143,7 +143,7 @@ export const IV_SETS: IvSet[] = [
  {
   "id": "set07",
   "title": "New videos, part 3",
-  "what": "The next 108 of the new videos: 96 read and 12 screened from their captions, 63 strategies from 33 channels coded on NIFTY options (gaps completed with the plan's fixed defaults), 37 methods refused with the reason; 22 more strategies are still being checked against their videos and come with a later release",
+  "what": "The next 108 of the new videos: 96 read and 12 screened from their captions, 63 strategies from 33 channels coded on NIFTY options (gaps completed with the plan's fixed defaults), 37 methods refused with the reason; 23 more strategies of these videos came the same day with Set 08",
   "start": "2026-12-17T04:06:43+00:00",
   "videos": 108,
   "read": 96,
@@ -155,6 +155,22 @@ export const IV_SETS: IvSet[] = [
   "movedCompleted": 33,
   "notCoded": 37,
   "knowledge": 248
+ },
+ {
+  "id": "set08",
+  "title": "New videos, part 3 continued",
+  "what": "23 more strategies from 20 of Set 07's videos (18 channels), released after their code had been compared with the video; coded on NIFTY options, gaps completed with the plan's fixed defaults. Set 08's own videos follow later",
+  "start": "2026-12-17T04:32:19+00:00",
+  "videos": 0,
+  "read": 0,
+  "screened": 0,
+  "coded": 23,
+  "creator": 0,
+  "completed": 11,
+  "moved": 12,
+  "movedCompleted": 12,
+  "notCoded": 0,
+  "knowledge": 0
  }
 ];
 /** Every coded strategy: [id, batch, channel]. */
@@ -578,6 +594,29 @@ export const IV_BOOKS: [string, string, string][] = [
  ["TOP-01", "set07", "TopDogTrading"],
  ["TRL-01", "set07", "The Trading School"],
  ["VPD-04", "set07", "Virendra Pandey"],
+ ["AAT-02", "set08", "A&A Trading Blog"],
+ ["ANG-08", "set08", "Angel One"],
+ ["ARV-01", "set08", "The Arvindams"],
+ ["BJJ-15", "set08", "Bharat Jhunjhunwala"],
+ ["BJJ-16", "set08", "Bharat Jhunjhunwala"],
+ ["BKM-03", "set08", "Bazaar Ke Mahir"],
+ ["E2C-06", "set08", "Equity2Commodity"],
+ ["E2C-07", "set08", "Equity2Commodity"],
+ ["HPL-07", "set08", "HOLD with Priyank"],
+ ["NGU-01", "set08", "NiFTY Gurukulam"],
+ ["NMN-04", "set08", "Nitin Murarka Nifty ke Nishanebaaz"],
+ ["PCA-01", "set08", "Pivot Call"],
+ ["RUM-01", "set08", "The Rumers"],
+ ["RUM-02", "set08", "The Rumers"],
+ ["SIA-01", "set08", "Stock Investment Academy by Amar Bhatia Sir"],
+ ["SIA-02", "set08", "Stock Investment Academy by Amar Bhatia Sir"],
+ ["TBI-01", "set08", "Trade Bazaar India"],
+ ["TCH-12", "set08", "Trader Chitra"],
+ ["THU-05", "set08", "Trade Hunter"],
+ ["TRP-01", "set08", "Trade Pro"],
+ ["UKR-01", "set08", "Ungal Krish"],
+ ["UKR-02", "set08", "Ungal Krish"],
+ ["VJI-02", "set08", "VJINVESTMENT"],
 ];
 /** The write-up's files, one per batch. */
 export const IV_LOAD: Record<string, () => Promise<{ default: IvBatch }>> = {
@@ -591,6 +630,7 @@ export const IV_LOAD: Record<string, () => Promise<{ default: IvBatch }>> = {
   set05: () => import("./iv2/set05"),
   set06: () => import("./iv2/set06"),
   set07: () => import("./iv2/set07"),
+  set08: () => import("./iv2/set08"),
 };
 /** The knowledge base's topics: [file, topic, points]. */
 export const IV_KB: [string, string, number][] = [
