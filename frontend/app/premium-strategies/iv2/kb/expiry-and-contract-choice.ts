@@ -614,6 +614,30 @@ const points: IvPoint[] = [
   "v": "ZllP2npMtQ8",
   "t": "00:08:51",
   "quote": "એક્સપાયરી જમ્પ કરી દેવાય"
+ },
+ {
+  "id": "KB-2136",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Do not buy options on the expiry day: that is the day the option seller earns most, and the buyer's lottery-ticket hope is the trap.",
+  "detail": "He says if possible avoid expiry-day trades altogether and take only one or two trades a day on a rule.",
+  "use": "Filter: no trade on the current weekly expiry day, or test it against the other days.",
+  "channel": "Virendra Pandey",
+  "v": "1S4TeGsVax0",
+  "t": "00:13:01",
+  "quote": "opshan treding men sabase baraa paisaa opshan selar ko eksapaayaree ke din milataa hai"
+ },
+ {
+  "id": "KB-2188",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "On expiry day do not hold an option for more than 30 minutes, and take no trades after 12:00: the premium melts with time and the trend often reverses around 10:30.",
+  "detail": "He says even a buy at 11:00 should be closed by about noon, profit or loss, and not to buy and forget for 3-4 hours.",
+  "use": "Time-stop of 30 minutes and an entry cut-off at 12:00 for expiry-day books.",
+  "channel": "Demat Dive",
+  "v": "bNNl2aexTw4",
+  "t": "00:07:30",
+  "quote": "aapako 30 minat se jyaadaa kaa tred eksapaayaree de ke din naheen lenaa hai"
  }
 ];
 

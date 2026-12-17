@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "built": "2026-12-16T19:47:49+00:00",
+  "built": "2026-12-17T03:54:11+00:00",
   "chain": {
    "first": "2026-10-05",
    "last": "2026-11-30",
@@ -96,8 +96,8 @@
    ]
   ],
   "by_reason": {
-   "time": 4,
-   "exit_signal": 17
+   "exit_signal": 17,
+   "time": 4
   }
  },
  "SBH-01": {
@@ -148,8 +148,8 @@
   ],
   "by_reason": {
    "target": 3,
-   "time": 1,
-   "stop": 4
+   "stop": 4,
+   "time": 1
   }
  },
  "MKV-01": {
@@ -276,8 +276,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "trail_stop": 30,
-   "time": 2
+   "time": 2,
+   "trail_stop": 30
   }
  },
  "ALG-01": {
@@ -420,8 +420,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 20,
-   "exit_signal": 120
+   "exit_signal": 120,
+   "time": 20
   }
  },
  "RSN-01": {
@@ -543,8 +543,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 47
+   "exit_signal": 47,
+   "time": 1
   }
  },
  "LWM-01": {
@@ -603,8 +603,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 7
+   "exit_signal": 7,
+   "time": 2
   }
  },
  "AMT-01": {
@@ -1024,8 +1024,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 29
+   "exit_signal": 29,
+   "time": 1
   }
  },
  "PRB-01": {
@@ -1175,8 +1175,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 32
+   "exit_signal": 32,
+   "time": 1
   }
  },
  "ATN-01": {
@@ -1326,9 +1326,9 @@
    ]
   ],
   "by_reason": {
+   "stop": 23,
    "exit_signal": 7,
-   "time": 3,
-   "stop": 23
+   "time": 3
   }
  },
  "MKR-01": {
@@ -1436,8 +1436,8 @@
   "by_reason": {
    "stop": 2,
    "be_stop": 10,
-   "time": 10,
-   "exit_signal": 17
+   "exit_signal": 17,
+   "time": 10
   }
  },
  "ABX-01": {
@@ -1560,8 +1560,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 3,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 3
   }
  },
  "HMA-01": {
@@ -1683,9 +1683,9 @@
    ]
   ],
   "by_reason": {
-   "stop": 4,
    "be_stop": 9,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "stop": 4
   }
  },
  "STS-01": {
@@ -1848,8 +1848,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 19,
-   "exit_signal": 60
+   "exit_signal": 60,
+   "time": 19
   }
  },
  "VJI-01": {
@@ -2483,8 +2483,8 @@
   ],
   "by_reason": {
    "stop": 9,
-   "time": 18,
-   "exit_signal": 51
+   "exit_signal": 51,
+   "time": 18
   }
  },
  "ANG-01": {
@@ -2647,8 +2647,8 @@
   ],
   "by_reason": {
    "stop": 7,
-   "time": 16,
-   "exit_signal": 72
+   "exit_signal": 72,
+   "time": 16
   }
  },
  "AWR-01": {
@@ -2814,8 +2814,8 @@
    ]
   ],
   "by_reason": {
-   "time": 4,
-   "exit_signal": 111
+   "exit_signal": 111,
+   "time": 4
   }
  },
  "BTM-01": {
@@ -2988,9 +2988,9 @@
    ]
   ],
   "by_reason": {
+   "stop": 1,
    "exit_signal": 2,
-   "trail_stop": 2,
-   "stop": 1
+   "trail_stop": 2
   }
  },
  "DDN-03": {
@@ -3175,8 +3175,8 @@
    ]
   ],
   "by_reason": {
-   "time": 5,
-   "exit_signal": 143
+   "exit_signal": 143,
+   "time": 5
   }
  },
  "DTG-01": {
@@ -3335,8 +3335,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 4,
-   "exit_signal": 30
+   "exit_signal": 30,
+   "time": 4
   }
  },
  "EQS-01": {
@@ -3536,8 +3536,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 1,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 1
   }
  },
  "LMN-01": {
@@ -3843,8 +3843,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 7,
-   "exit_signal": 105
+   "exit_signal": 105,
+   "time": 7
   }
  },
  "MBL-01": {
@@ -4026,8 +4026,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 19,
-   "exit_signal": 25
+   "exit_signal": 25,
+   "time": 19
   }
  },
  "MKF-02": {
@@ -4215,8 +4215,8 @@
    ]
   ],
   "by_reason": {
-   "time": 4,
-   "exit_signal": 51
+   "exit_signal": 51,
+   "time": 4
   }
  },
  "MMR-01": {
@@ -4271,8 +4271,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 8
+   "exit_signal": 8,
+   "time": 1
   }
  },
  "MOS-01": {
@@ -4523,8 +4523,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 7,
-   "exit_signal": 9
+   "exit_signal": 9,
+   "time": 7
   }
  },
  "MWM-01": {
@@ -4614,8 +4614,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 8,
-   "exit_signal": 4
+   "exit_signal": 4,
+   "time": 8
   }
  },
  "PHN-02": {
@@ -4921,8 +4921,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 22,
-   "exit_signal": 10
+   "exit_signal": 10,
+   "time": 22
   }
  },
  "PHN-04": {
@@ -5033,8 +5033,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 10,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 10
   }
  },
  "PHN-05": {
@@ -5189,8 +5189,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 13,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 13
   }
  },
  "PNT-01": {
@@ -5309,8 +5309,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 10,
-   "exit_signal": 20
+   "exit_signal": 20,
+   "time": 10
   }
  },
  "PRB-02": {
@@ -5509,8 +5509,8 @@
   "by_reason": {
    "stop": 2,
    "be_stop": 9,
-   "time": 7,
-   "exit_signal": 40
+   "exit_signal": 40,
+   "time": 7
   }
  },
  "PRB-04": {
@@ -5632,8 +5632,8 @@
    ]
   ],
   "by_reason": {
-   "time": 13,
-   "exit_signal": 13
+   "exit_signal": 13,
+   "time": 13
   }
  },
  "PTH-01": {
@@ -5792,8 +5792,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 6,
-   "exit_signal": 80
+   "exit_signal": 80,
+   "time": 6
   }
  },
  "QBL-01": {
@@ -5952,8 +5952,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 11,
-   "exit_signal": 96
+   "exit_signal": 96,
+   "time": 11
   }
  },
  "ROS-01": {
@@ -6055,8 +6055,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 24
+   "exit_signal": 24,
+   "time": 1
   }
  },
  "SAH-01": {
@@ -6387,8 +6387,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 8,
-   "exit_signal": 25
+   "exit_signal": 25,
+   "time": 8
   }
  },
  "SHR-01": {
@@ -6515,8 +6515,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 15,
-   "exit_signal": 22
+   "exit_signal": 22,
+   "time": 15
   }
  },
  "SHT-01": {
@@ -6827,8 +6827,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 1,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 1
   }
  },
  "SPI-01": {
@@ -7158,8 +7158,8 @@
   ],
   "by_reason": {
    "stop": 6,
-   "time": 14,
-   "exit_signal": 41
+   "exit_signal": 41,
+   "time": 14
   }
  },
  "TCH-01": {
@@ -7242,8 +7242,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 2
   }
  },
  "TDD-01": {
@@ -7406,8 +7406,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 16,
-   "exit_signal": 198
+   "exit_signal": 198,
+   "time": 16
   }
  },
  "TMM-01": {
@@ -7541,8 +7541,8 @@
    ]
   ],
   "by_reason": {
-   "time": 8,
-   "exit_signal": 46
+   "exit_signal": 46,
+   "time": 8
   }
  },
  "VPD-01": {
@@ -7692,8 +7692,8 @@
    ]
   ],
   "by_reason": {
-   "time": 11,
-   "exit_signal": 88
+   "exit_signal": 88,
+   "time": 11
   }
  },
  "VPD-02": {
@@ -8070,8 +8070,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 6,
-   "exit_signal": 98
+   "exit_signal": 98,
+   "time": 6
   }
  },
  "NJO-02": {
@@ -8230,8 +8230,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 10,
-   "exit_signal": 40
+   "exit_signal": 40,
+   "time": 10
   }
  },
  "NJO-03": {
@@ -8398,8 +8398,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 4,
-   "exit_signal": 100
+   "exit_signal": 100,
+   "time": 4
   }
  },
  "NJO-04": {
@@ -8534,8 +8534,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 2,
-   "exit_signal": 38
+   "exit_signal": 38,
+   "time": 2
   }
  },
  "NJO-05": {
@@ -8694,8 +8694,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 70
+   "exit_signal": 70,
+   "time": 1
   }
  },
  "NJO-06": {
@@ -8826,8 +8826,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 12,
-   "exit_signal": 30
+   "exit_signal": 30,
+   "time": 12
   }
  },
  "NJO-07": {
@@ -9278,8 +9278,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 5,
-   "exit_signal": 35
+   "exit_signal": 35,
+   "time": 5
   }
  },
  "NJO-10": {
@@ -9370,8 +9370,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 6,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 6
   }
  },
  "NJO-11": {
@@ -9522,8 +9522,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 70
+   "exit_signal": 70,
+   "time": 2
   }
  },
  "NJO-12": {
@@ -9761,8 +9761,8 @@
   ],
   "by_reason": {
    "stop": 7,
-   "time": 5,
-   "exit_signal": 78
+   "exit_signal": 78,
+   "time": 5
   }
  },
  "NJO-14": {
@@ -9889,8 +9889,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 7,
-   "exit_signal": 30
+   "exit_signal": 30,
+   "time": 7
   }
  },
  "NJO-15": {
@@ -10041,8 +10041,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 8,
-   "exit_signal": 63
+   "exit_signal": 63,
+   "time": 8
   }
  },
  "NJO-16": {
@@ -10283,8 +10283,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 5,
-   "exit_signal": 90
+   "exit_signal": 90,
+   "time": 5
   }
  },
  "NJO-18": {
@@ -10611,8 +10611,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 41
+   "exit_signal": 41,
+   "time": 3
   }
  },
  "NJO-21": {
@@ -10751,8 +10751,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 3,
-   "exit_signal": 53
+   "exit_signal": 53,
+   "time": 3
   }
  },
  "NJO-22": {
@@ -10878,8 +10878,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 48
+   "exit_signal": 48,
+   "time": 1
   }
  },
  "NJO-23": {
@@ -11170,8 +11170,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 65
+   "exit_signal": 65,
+   "time": 3
   }
  },
  "NJO-26": {
@@ -11330,8 +11330,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 89
+   "exit_signal": 89,
+   "time": 2
   }
  },
  "NJO-27": {
@@ -11498,8 +11498,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 5,
-   "exit_signal": 98
+   "exit_signal": 98,
+   "time": 5
   }
  },
  "NJO-28": {
@@ -11581,8 +11581,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 15
+   "exit_signal": 15,
+   "time": 1
   }
  },
  "NJO-29": {
@@ -11742,8 +11742,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 13
+   "exit_signal": 13,
+   "time": 3
   }
  },
  "NJO-31": {
@@ -11890,8 +11890,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 3,
-   "exit_signal": 46
+   "exit_signal": 46,
+   "time": 3
   }
  },
  "NJO-32": {
@@ -11945,8 +11945,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 8
+   "exit_signal": 8,
+   "time": 1
   }
  },
  "NJO-33": {
@@ -12020,8 +12020,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 13
+   "exit_signal": 13,
+   "time": 1
   }
  },
  "ANG-05": {
@@ -12331,8 +12331,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 7,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 7
   }
  },
  "BBT-01": {
@@ -12447,8 +12447,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 6,
-   "exit_signal": 34
+   "exit_signal": 34,
+   "time": 6
   }
  },
  "CSP-03": {
@@ -13385,8 +13385,8 @@
    ]
   ],
   "by_reason": {
-   "time": 9,
-   "exit_signal": 37
+   "exit_signal": 37,
+   "time": 9
   }
  },
  "KKH-01": {
@@ -13456,8 +13456,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 15
+   "exit_signal": 15,
+   "time": 2
   }
  },
  "KRA-01": {
@@ -13583,8 +13583,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 26
+   "exit_signal": 26,
+   "time": 1
   }
  },
  "MWM-05": {
@@ -13706,8 +13706,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 9,
-   "exit_signal": 26
+   "exit_signal": 26,
+   "time": 9
   }
  },
  "OMJ-01": {
@@ -13745,8 +13745,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 3
+   "exit_signal": 3,
+   "time": 3
   }
  },
  "OP2-03": {
@@ -13869,8 +13869,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 8,
-   "exit_signal": 35
+   "exit_signal": 35,
+   "time": 8
   }
  },
  "P2D-02": {
@@ -14249,8 +14249,8 @@
   "by_reason": {
    "stop": 4,
    "be_stop": 3,
-   "time": 5,
-   "exit_signal": 10
+   "exit_signal": 10,
+   "time": 5
   }
  },
  "PVC-02": {
@@ -14579,8 +14579,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 4,
-   "exit_signal": 89
+   "exit_signal": 89,
+   "time": 4
   }
  },
  "SAH-02": {
@@ -14768,8 +14768,8 @@
    ]
   ],
   "by_reason": {
-   "time": 10,
-   "exit_signal": 46
+   "exit_signal": 46,
+   "time": 10
   }
  },
  "SBO-01": {
@@ -15401,8 +15401,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 19
+   "exit_signal": 19,
+   "time": 1
   }
  },
  "TGS-01": {
@@ -15556,8 +15556,8 @@
    ]
   ],
   "by_reason": {
-   "time": 6,
-   "exit_signal": 53
+   "exit_signal": 53,
+   "time": 6
   }
  },
  "TMS-01": {
@@ -16045,8 +16045,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 37
+   "exit_signal": 37,
+   "time": 2
   }
  },
  "TTS-01": {
@@ -16242,8 +16242,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 3
+   "exit_signal": 3,
+   "time": 1
   }
  },
  "ANG-03": {
@@ -16424,8 +16424,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 106
+   "exit_signal": 106,
+   "time": 3
   }
  },
  "BJJ-01": {
@@ -16491,8 +16491,8 @@
    ]
   ],
   "by_reason": {
-   "time": 4,
-   "exit_signal": 9
+   "exit_signal": 9,
+   "time": 4
   }
  },
  "BOB-01": {
@@ -16962,8 +16962,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 1,
-   "exit_signal": 56
+   "exit_signal": 56,
+   "time": 1
   }
  },
  "DHV-01": {
@@ -17377,8 +17377,8 @@
    ]
   ],
   "by_reason": {
-   "time": 5,
-   "exit_signal": 40
+   "exit_signal": 40,
+   "time": 5
   }
  },
  "LMN-03": {
@@ -17686,8 +17686,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 81
+   "exit_signal": 81,
+   "time": 1
   }
  },
  "LWM-03": {
@@ -17956,8 +17956,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 5,
-   "exit_signal": 19
+   "exit_signal": 19,
+   "time": 5
   }
  },
  "MTJ-01": {
@@ -18113,8 +18113,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 7
+   "exit_signal": 7,
+   "time": 2
   }
  },
  "POS-02": {
@@ -18276,9 +18276,9 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 1,
    "target": 22,
-   "stop": 33
+   "stop": 33,
+   "exit_signal": 1
   }
  },
  "POS-03": {
@@ -18434,8 +18434,8 @@
    ]
   ],
   "by_reason": {
-   "time": 8,
-   "exit_signal": 52
+   "exit_signal": 52,
+   "time": 8
   }
  },
  "TCI-03": {
@@ -18526,8 +18526,8 @@
   ],
   "by_reason": {
    "be_stop": 1,
-   "time": 1,
-   "exit_signal": 22
+   "exit_signal": 22,
+   "time": 1
   }
  },
  "TDR-01": {
@@ -18744,8 +18744,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 5,
-   "exit_signal": 39
+   "exit_signal": 39,
+   "time": 5
   }
  },
  "TNC-01": {
@@ -19257,8 +19257,8 @@
   ],
   "by_reason": {
    "be_stop": 4,
-   "time": 1,
-   "exit_signal": 16
+   "exit_signal": 16,
+   "time": 1
   }
  },
  "ANG-04": {
@@ -19575,8 +19575,8 @@
   ],
   "by_reason": {
    "stop": 6,
-   "time": 6,
-   "exit_signal": 49
+   "exit_signal": 49,
+   "time": 6
   }
  },
  "BTS-01": {
@@ -19985,8 +19985,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 47
+   "exit_signal": 47,
+   "time": 3
   }
  },
  "EQD-01": {
@@ -20219,8 +20219,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 2
   }
  },
  "FTS-01": {
@@ -20494,8 +20494,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 13,
-   "exit_signal": 26
+   "exit_signal": 26,
+   "time": 13
   }
  },
  "HPL-04": {
@@ -20635,8 +20635,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 20
+   "exit_signal": 20,
+   "time": 1
   }
  },
  "HTI-02": {
@@ -20843,8 +20843,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 3,
-   "exit_signal": 8
+   "exit_signal": 8,
+   "time": 3
   }
  },
  "JBD-02": {
@@ -21277,8 +21277,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 6,
-   "exit_signal": 26
+   "exit_signal": 26,
+   "time": 6
   }
  },
  "MBL-02": {
@@ -21458,8 +21458,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 2
   }
  },
  "MWM-04": {
@@ -21632,8 +21632,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 5,
-   "exit_signal": 50
+   "exit_signal": 50,
+   "time": 5
   }
  },
  "PRB-07": {
@@ -21939,8 +21939,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 29
+   "exit_signal": 29,
+   "time": 3
   }
  },
  "QSP-01": {
@@ -22099,8 +22099,8 @@
   ],
   "by_reason": {
    "stop": 6,
-   "time": 20,
-   "exit_signal": 25
+   "exit_signal": 25,
+   "time": 20
   }
  },
  "RCT-01": {
@@ -22162,8 +22162,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 9
+   "exit_signal": 9,
+   "time": 2
   }
  },
  "ROS-02": {
@@ -22298,8 +22298,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 18,
-   "exit_signal": 17
+   "exit_signal": 17,
+   "time": 18
   }
  },
  "SET-02": {
@@ -22508,8 +22508,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 5
+   "exit_signal": 5,
+   "time": 2
   }
  },
  "SMV-01": {
@@ -22806,8 +22806,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 26
+   "exit_signal": 26,
+   "time": 2
   }
  },
  "TCH-04": {
@@ -22906,8 +22906,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 30
+   "exit_signal": 30,
+   "time": 1
   }
  },
  "TCM-01": {
@@ -23104,8 +23104,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 2,
-   "stop": 1
+   "stop": 1,
+   "exit_signal": 2
   }
  },
  "TRI-02": {
@@ -23256,8 +23256,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 4,
-   "exit_signal": 89
+   "exit_signal": 89,
+   "time": 4
   }
  },
  "VGD-01": {
@@ -23667,8 +23667,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 22
+   "exit_signal": 22,
+   "time": 2
   }
  },
  "AOF-01": {
@@ -23838,8 +23838,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 14,
-   "exit_signal": 53
+   "exit_signal": 53,
+   "time": 14
   }
  },
  "BUL-01": {
@@ -23978,8 +23978,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 10,
-   "exit_signal": 50
+   "exit_signal": 50,
+   "time": 10
   }
  },
  "BUL-02": {
@@ -24121,8 +24121,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 66
+   "exit_signal": 66,
+   "time": 2
   }
  },
  "DDN-04": {
@@ -24374,8 +24374,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 7,
-   "exit_signal": 63
+   "exit_signal": 63,
+   "time": 7
   }
  },
  "DDN-07": {
@@ -24461,8 +24461,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 16
+   "exit_signal": 16,
+   "time": 2
   }
  },
  "DHN-05": {
@@ -24593,8 +24593,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 2,
-   "exit_signal": 45
+   "exit_signal": 45,
+   "time": 2
   }
  },
  "DHN-06": {
@@ -24745,8 +24745,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 11,
-   "exit_signal": 29
+   "exit_signal": 29,
+   "time": 11
   }
  },
  "DHN-07": {
@@ -24924,8 +24924,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 104
+   "exit_signal": 104,
+   "time": 2
   }
  },
  "DHT-02": {
@@ -25124,8 +25124,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 3
+   "exit_signal": 3,
+   "time": 1
   }
  },
  "EQS-03": {
@@ -25288,8 +25288,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 1,
-   "exit_signal": 99
+   "exit_signal": 99,
+   "time": 1
   }
  },
  "EQS-04": {
@@ -25499,9 +25499,9 @@
    ]
   ],
   "by_reason": {
+   "stop": 1,
    "exit_signal": 1,
-   "time": 1,
-   "stop": 1
+   "time": 1
   }
  },
  "GRW-04": {
@@ -25686,8 +25686,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 1
   }
  },
  "HMA-03": {
@@ -25854,8 +25854,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 106
+   "exit_signal": 106,
+   "time": 2
   }
  },
  "HMA-04": {
@@ -26120,8 +26120,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 10,
-   "exit_signal": 57
+   "exit_signal": 57,
+   "time": 10
   }
  },
  "KML-04": {
@@ -26273,8 +26273,8 @@
    ]
   ],
   "by_reason": {
-   "stop": 6,
    "target": 7,
+   "stop": 6,
    "time": 5
   }
  },
@@ -26401,8 +26401,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 49
+   "exit_signal": 49,
+   "time": 1
   }
  },
  "MAM-01": {
@@ -26541,8 +26541,8 @@
   ],
   "by_reason": {
    "stop": 21,
-   "time": 1,
-   "exit_signal": 42
+   "exit_signal": 42,
+   "time": 1
   }
  },
  "MWM-06": {
@@ -26609,8 +26609,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 3,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 3
   }
  },
  "NMN-01": {
@@ -26748,8 +26748,8 @@
    ]
   ],
   "by_reason": {
-   "time": 13,
-   "exit_signal": 41
+   "exit_signal": 41,
+   "time": 13
   }
  },
  "NTP-01": {
@@ -27030,8 +27030,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 21
+   "exit_signal": 21,
+   "time": 1
   }
  },
  "P2D-03": {
@@ -27223,10 +27223,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 2,
    "be_stop": 9,
+   "exit_signal": 73,
    "time": 5,
-   "exit_signal": 73
+   "stop": 2
   }
  },
  "PLE-02": {
@@ -27384,8 +27384,8 @@
    ]
   ],
   "by_reason": {
-   "exit_signal": 36,
-   "stop": 41
+   "stop": 41,
+   "exit_signal": 36
   }
  },
  "PRB-10": {
@@ -27552,8 +27552,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 4,
-   "exit_signal": 62
+   "exit_signal": 62,
+   "time": 4
   }
  },
  "PRB-11": {
@@ -27640,8 +27640,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 14
+   "exit_signal": 14,
+   "time": 2
   }
  },
  "PRB-12": {
@@ -27870,8 +27870,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 3,
-   "exit_signal": 102
+   "exit_signal": 102,
+   "time": 3
   }
  },
  "ROS-05": {
@@ -27977,8 +27977,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 25
+   "exit_signal": 25,
+   "time": 3
   }
  },
  "RPR-01": {
@@ -28125,8 +28125,8 @@
   ],
   "by_reason": {
    "stop": 7,
-   "time": 11,
-   "exit_signal": 30
+   "exit_signal": 30,
+   "time": 11
   }
  },
  "SAH-03": {
@@ -28281,8 +28281,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 26,
-   "exit_signal": 49
+   "exit_signal": 49,
+   "time": 26
   }
  },
  "SRI-01": {
@@ -28391,8 +28391,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 3
   }
  },
  "SRI-03": {
@@ -28559,8 +28559,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 3,
-   "exit_signal": 104
+   "exit_signal": 104,
+   "time": 3
   }
  },
  "SRI-04": {
@@ -28872,8 +28872,8 @@
    ]
   ],
   "by_reason": {
-   "time": 4,
-   "exit_signal": 63
+   "exit_signal": 63,
+   "time": 4
   }
  },
  "STM-03": {
@@ -29028,8 +29028,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 8,
-   "exit_signal": 67
+   "exit_signal": 67,
+   "time": 8
   }
  },
  "STP-02": {
@@ -29368,8 +29368,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 107
+   "exit_signal": 107,
+   "time": 1
   }
  },
  "TCH-07": {
@@ -29487,8 +29487,8 @@
    ]
   ],
   "by_reason": {
-   "time": 5,
-   "exit_signal": 52
+   "exit_signal": 52,
+   "time": 5
   }
  },
  "TCI-04": {
@@ -29813,8 +29813,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 105
+   "exit_signal": 105,
+   "time": 1
   }
  },
  "TGU-01": {
@@ -29949,8 +29949,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 12
+   "exit_signal": 12,
+   "time": 2
   }
  },
  "TSA-01": {
@@ -30086,8 +30086,8 @@
   "by_reason": {
    "stop": 1,
    "be_stop": 3,
-   "time": 4,
-   "exit_signal": 38
+   "exit_signal": 38,
+   "time": 4
   }
  },
  "TSC-02": {
@@ -30173,8 +30173,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 1
   }
  },
  "TTG-01": {
@@ -30232,8 +30232,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 10
+   "exit_signal": 10,
+   "time": 1
   }
  },
  "TTR-03": {
@@ -30400,8 +30400,8 @@
   ],
   "by_reason": {
    "stop": 6,
-   "time": 4,
-   "exit_signal": 45
+   "exit_signal": 45,
+   "time": 4
   }
  },
  "WLE-01": {
@@ -30516,8 +30516,8 @@
   ],
   "by_reason": {
    "be_stop": 2,
-   "time": 13,
-   "exit_signal": 25
+   "exit_signal": 25,
+   "time": 13
   }
  },
  "AAD-01": {
@@ -30852,8 +30852,8 @@
   ],
   "by_reason": {
    "stop": 6,
-   "time": 12,
-   "exit_signal": 116
+   "exit_signal": 116,
+   "time": 12
   }
  },
  "AWC-01": {
@@ -31150,8 +31150,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 63
+   "exit_signal": 63,
+   "time": 1
   }
  },
  "BHE-01": {
@@ -31360,8 +31360,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 8,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 8
   }
  },
  "CSO-01": {
@@ -31445,10 +31445,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 1,
    "target": 2,
-   "time": 3,
-   "exit_signal": 10
+   "stop": 1,
+   "exit_signal": 10,
+   "time": 3
   }
  },
  "CSP-07": {
@@ -31614,10 +31614,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 5,
    "target": 20,
-   "time": 6,
-   "exit_signal": 33
+   "stop": 5,
+   "exit_signal": 33,
+   "time": 6
   }
  },
  "CSP-08": {
@@ -32018,8 +32018,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 42
+   "exit_signal": 42,
+   "time": 1
   }
  },
  "DAT-03": {
@@ -32146,8 +32146,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 10,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 10
   }
  },
  "DHN-08": {
@@ -32464,8 +32464,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 104
+   "exit_signal": 104,
+   "time": 1
   }
  },
  "DMA-01": {
@@ -32592,8 +32592,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 5,
-   "exit_signal": 56
+   "exit_signal": 56,
+   "time": 5
   }
  },
  "DPO-01": {
@@ -32716,8 +32716,8 @@
   ],
   "by_reason": {
    "stop": 5,
-   "time": 10,
-   "exit_signal": 18
+   "exit_signal": 18,
+   "time": 10
   }
  },
  "E2C-03": {
@@ -33310,8 +33310,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 4,
-   "exit_signal": 74
+   "exit_signal": 74,
+   "time": 4
   }
  },
  "GYA-02": {
@@ -33469,8 +33469,8 @@
    ]
   ],
   "by_reason": {
-   "time": 5,
-   "exit_signal": 70
+   "exit_signal": 70,
+   "time": 5
   }
  },
  "GYO-01": {
@@ -33763,8 +33763,8 @@
    ]
   ],
   "by_reason": {
-   "time": 4,
-   "exit_signal": 79
+   "exit_signal": 79,
+   "time": 4
   }
  },
  "ITR-01": {
@@ -34260,8 +34260,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 13,
-   "exit_signal": 19
+   "exit_signal": 19,
+   "time": 13
   }
  },
  "NTI-01": {
@@ -34304,8 +34304,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 4
+   "exit_signal": 4,
+   "time": 1
   }
  },
  "NTI-02": {
@@ -34636,8 +34636,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 5,
-   "exit_signal": 67
+   "exit_signal": 67,
+   "time": 5
   }
  },
  "NTS-01": {
@@ -34991,10 +34991,10 @@
    ]
   ],
   "by_reason": {
-   "stop": 10,
    "target": 7,
-   "time": 1,
-   "exit_signal": 92
+   "stop": 10,
+   "exit_signal": 92,
+   "time": 1
   }
  },
  "PLE-04": {
@@ -35224,8 +35224,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 38
+   "exit_signal": 38,
+   "time": 2
   }
  },
  "PRT-01": {
@@ -35532,8 +35532,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 1,
-   "exit_signal": 43
+   "exit_signal": 43,
+   "time": 1
   }
  },
  "PRT-03": {
@@ -35607,8 +35607,8 @@
    ]
   ],
   "by_reason": {
-   "time": 9,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 9
   }
  },
  "PRT-04": {
@@ -35883,8 +35883,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 6,
-   "exit_signal": 37
+   "exit_signal": 37,
+   "time": 6
   }
  },
  "PTR-01": {
@@ -36035,8 +36035,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 9,
-   "exit_signal": 48
+   "exit_signal": 48,
+   "time": 9
   }
  },
  "RIS-01": {
@@ -36142,9 +36142,9 @@
    ]
   ],
   "by_reason": {
+   "stop": 3,
    "exit_signal": 11,
-   "time": 9,
-   "stop": 3
+   "time": 9
   }
  },
  "RIS-02": {
@@ -36402,8 +36402,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 96
+   "exit_signal": 96,
+   "time": 2
   }
  },
  "SAH-04": {
@@ -36470,8 +36470,8 @@
   ],
   "by_reason": {
    "be_stop": 1,
-   "time": 1,
-   "exit_signal": 11
+   "exit_signal": 11,
+   "time": 1
   }
  },
  "SAN-01": {
@@ -36605,8 +36605,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 7,
-   "exit_signal": 16
+   "exit_signal": 16,
+   "time": 7
   }
  },
  "SMP-01": {
@@ -36773,8 +36773,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 1,
-   "exit_signal": 34
+   "exit_signal": 34,
+   "time": 1
   }
  },
  "STB-02": {
@@ -37220,8 +37220,8 @@
    ]
   ],
   "by_reason": {
-   "time": 8,
-   "exit_signal": 28
+   "exit_signal": 28,
+   "time": 8
   }
  },
  "TAD-01": {
@@ -37406,8 +37406,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 8,
-   "exit_signal": 32
+   "exit_signal": 32,
+   "time": 8
   }
  },
  "TCH-10": {
@@ -37562,8 +37562,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 8,
-   "exit_signal": 64
+   "exit_signal": 64,
+   "time": 8
   }
  },
  "TFT-01": {
@@ -37626,8 +37626,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 2,
-   "exit_signal": 8
+   "exit_signal": 8,
+   "time": 2
   }
  },
  "TFT-02": {
@@ -37705,8 +37705,8 @@
    ]
   ],
   "by_reason": {
-   "time": 3,
-   "exit_signal": 12
+   "exit_signal": 12,
+   "time": 3
   }
  },
  "TIN-01": {
@@ -37849,8 +37849,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 9,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 9
   }
  },
  "TLE-01": {
@@ -38013,8 +38013,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 2,
-   "exit_signal": 101
+   "exit_signal": 101,
+   "time": 2
   }
  },
  "TLE-02": {
@@ -38169,8 +38169,8 @@
   ],
   "by_reason": {
    "stop": 3,
-   "time": 13,
-   "exit_signal": 26
+   "exit_signal": 26,
+   "time": 13
   }
  },
  "TLE-03": {
@@ -38261,8 +38261,8 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 7,
-   "exit_signal": 16
+   "exit_signal": 16,
+   "time": 7
   }
  },
  "TLE-04": {
@@ -38352,8 +38352,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 19
+   "exit_signal": 19,
+   "time": 2
   }
  },
  "TLE-05": {
@@ -38480,8 +38480,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 3,
-   "exit_signal": 48
+   "exit_signal": 48,
+   "time": 3
   }
  },
  "TRI-03": {
@@ -38620,8 +38620,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 8,
-   "exit_signal": 33
+   "exit_signal": 33,
+   "time": 8
   }
  },
  "TRI-05": {
@@ -38780,8 +38780,8 @@
   ],
   "by_reason": {
    "stop": 6,
-   "time": 12,
-   "exit_signal": 43
+   "exit_signal": 43,
+   "time": 12
   }
  },
  "TRS-01": {
@@ -38912,8 +38912,8 @@
   ],
   "by_reason": {
    "stop": 1,
-   "time": 5,
-   "exit_signal": 10
+   "exit_signal": 10,
+   "time": 5
   }
  },
  "TRT-02": {
@@ -39036,8 +39036,8 @@
   ],
   "by_reason": {
    "stop": 2,
-   "time": 4,
-   "exit_signal": 30
+   "exit_signal": 30,
+   "time": 4
   }
  },
  "TRT-03": {
@@ -39123,8 +39123,8 @@
    ]
   ],
   "by_reason": {
-   "time": 1,
-   "exit_signal": 24
+   "exit_signal": 24,
+   "time": 1
   }
  },
  "WYS-01": {
@@ -39198,8 +39198,8 @@
    ]
   ],
   "by_reason": {
-   "time": 2,
-   "exit_signal": 12
+   "exit_signal": 12,
+   "time": 2
   }
  },
  "YTT-02": {
@@ -39366,8 +39366,8 @@
   ],
   "by_reason": {
    "stop": 7,
-   "time": 10,
-   "exit_signal": 82
+   "exit_signal": 82,
+   "time": 10
   }
  },
  "YTT-03": {
@@ -39534,8 +39534,6887 @@
   ],
   "by_reason": {
    "stop": 4,
-   "time": 7,
-   "exit_signal": 37
+   "exit_signal": 37,
+   "time": 7
+  }
+ },
+ "AFM-01": {
+  "trades": 16,
+  "wins": 6,
+  "win_rate": 37.5,
+  "net": -43333.01,
+  "return_pct": -4.333,
+  "profit_factor": 0.29,
+  "max_dd_pct": 4.58,
+  "days_traded": 16,
+  "green_days": 6,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    1000859.36
+   ],
+   [
+    "2026-10-08",
+    994307.2
+   ],
+   [
+    "2026-10-09",
+    1002540.25
+   ],
+   [
+    "2026-10-14",
+    998805.32
+   ],
+   [
+    "2026-10-19",
+    1001923.22
+   ],
+   [
+    "2026-10-21",
+    1001869.06
+   ],
+   [
+    "2026-10-23",
+    990993.76
+   ],
+   [
+    "2026-10-26",
+    993093.62
+   ],
+   [
+    "2026-10-28",
+    987187.36
+   ],
+   [
+    "2026-11-02",
+    979525.19
+   ],
+   [
+    "2026-11-09",
+    977805.28
+   ],
+   [
+    "2026-11-16",
+    965309.63
+   ],
+   [
+    "2026-11-17",
+    967985.52
+   ],
+   [
+    "2026-11-19",
+    968537.06
+   ],
+   [
+    "2026-11-25",
+    968258.91
+   ],
+   [
+    "2026-11-26",
+    956666.99
+   ]
+  ],
+  "by_reason": {
+   "be_stop": 8,
+   "exit_signal": 6,
+   "time": 2
+  }
+ },
+ "AFM-02": {
+  "trades": 61,
+  "wins": 32,
+  "win_rate": 52.5,
+  "net": 278851.97,
+  "return_pct": 27.885,
+  "profit_factor": 2.14,
+  "max_dd_pct": 3.51,
+  "days_traded": 34,
+  "green_days": 22,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    973595.21
+   ],
+   [
+    "2026-10-08",
+    997900.48
+   ],
+   [
+    "2026-10-09",
+    982052.83
+   ],
+   [
+    "2026-10-12",
+    989521.52
+   ],
+   [
+    "2026-10-13",
+    1032301.42
+   ],
+   [
+    "2026-10-14",
+    1008569.12
+   ],
+   [
+    "2026-10-15",
+    1039807.57
+   ],
+   [
+    "2026-10-16",
+    1040928.57
+   ],
+   [
+    "2026-10-19",
+    1026207.37
+   ],
+   [
+    "2026-10-21",
+    1019159.11
+   ],
+   [
+    "2026-10-22",
+    1035053.39
+   ],
+   [
+    "2026-10-23",
+    1032005.75
+   ],
+   [
+    "2026-10-26",
+    1023822.88
+   ],
+   [
+    "2026-10-27",
+    1043813.18
+   ],
+   [
+    "2026-10-28",
+    1027804.3
+   ],
+   [
+    "2026-10-29",
+    1058818.84
+   ],
+   [
+    "2026-10-30",
+    1067070.3
+   ],
+   [
+    "2026-11-02",
+    1067735.71
+   ],
+   [
+    "2026-11-03",
+    1088294.09
+   ],
+   [
+    "2026-11-04",
+    1088806.44
+   ],
+   [
+    "2026-11-05",
+    1108809.67
+   ],
+   [
+    "2026-11-06",
+    1142892.68
+   ],
+   [
+    "2026-11-09",
+    1209178.89
+   ],
+   [
+    "2026-11-11",
+    1193221.55
+   ],
+   [
+    "2026-11-12",
+    1191432.63
+   ],
+   [
+    "2026-11-13",
+    1182456.75
+   ],
+   [
+    "2026-11-16",
+    1166794.81
+   ],
+   [
+    "2026-11-17",
+    1184709.44
+   ],
+   [
+    "2026-11-18",
+    1212367.72
+   ],
+   [
+    "2026-11-20",
+    1242250.38
+   ],
+   [
+    "2026-11-23",
+    1249035.28
+   ],
+   [
+    "2026-11-26",
+    1252309.1
+   ],
+   [
+    "2026-11-27",
+    1266743.66
+   ],
+   [
+    "2026-11-30",
+    1278851.97
+   ]
+  ],
+  "by_reason": {
+   "stop": 5,
+   "exit_signal": 33,
+   "time": 23
+  }
+ },
+ "ALA-04": {
+  "trades": 6,
+  "wins": 1,
+  "win_rate": 16.7,
+  "net": -11887.05,
+  "return_pct": -1.189,
+  "profit_factor": 0.59,
+  "max_dd_pct": 2.82,
+  "days_traded": 5,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-23",
+    1016828.27
+   ],
+   [
+    "2026-10-28",
+    997072.54
+   ],
+   [
+    "2026-11-12",
+    993207.61
+   ],
+   [
+    "2026-11-18",
+    991632.16
+   ],
+   [
+    "2026-11-26",
+    988112.95
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 2,
+   "time": 4
+  }
+ },
+ "BJJ-03": {
+  "trades": 5,
+  "wins": 0,
+  "win_rate": 0.0,
+  "net": -56787.65,
+  "return_pct": -5.679,
+  "profit_factor": 0.0,
+  "max_dd_pct": 5.68,
+  "days_traded": 5,
+  "green_days": 0,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    993588.95
+   ],
+   [
+    "2026-10-07",
+    974548.03
+   ],
+   [
+    "2026-10-16",
+    965018.01
+   ],
+   [
+    "2026-11-03",
+    961399.81
+   ],
+   [
+    "2026-11-13",
+    943212.35
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 3
+  }
+ },
+ "BJJ-04": {
+  "trades": 27,
+  "wins": 12,
+  "win_rate": 44.4,
+  "net": 31727.54,
+  "return_pct": 3.173,
+  "profit_factor": 1.31,
+  "max_dd_pct": 4.02,
+  "days_traded": 22,
+  "green_days": 10,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    989168.93
+   ],
+   [
+    "2026-10-07",
+    987758.46
+   ],
+   [
+    "2026-10-09",
+    1009465.5
+   ],
+   [
+    "2026-10-15",
+    1015257.68
+   ],
+   [
+    "2026-10-22",
+    1000669.7
+   ],
+   [
+    "2026-10-23",
+    999591.56
+   ],
+   [
+    "2026-10-27",
+    1008053.1
+   ],
+   [
+    "2026-10-28",
+    1001731.57
+   ],
+   [
+    "2026-10-29",
+    991314.19
+   ],
+   [
+    "2026-10-30",
+    982844.08
+   ],
+   [
+    "2026-11-02",
+    974481.29
+   ],
+   [
+    "2026-11-06",
+    983124.19
+   ],
+   [
+    "2026-11-11",
+    1008937.5
+   ],
+   [
+    "2026-11-13",
+    1005448.24
+   ],
+   [
+    "2026-11-16",
+    1002551.45
+   ],
+   [
+    "2026-11-17",
+    999959.27
+   ],
+   [
+    "2026-11-19",
+    1009575.39
+   ],
+   [
+    "2026-11-20",
+    1018325.92
+   ],
+   [
+    "2026-11-23",
+    1022472.87
+   ],
+   [
+    "2026-11-25",
+    1019284.92
+   ],
+   [
+    "2026-11-26",
+    1025666.88
+   ],
+   [
+    "2026-11-30",
+    1031727.54
+   ]
+  ],
+  "by_reason": {
+   "stop": 3,
+   "exit_signal": 8,
+   "time": 16
+  }
+ },
+ "BJJ-05": {
+  "trades": 47,
+  "wins": 25,
+  "win_rate": 53.2,
+  "net": 184412.39,
+  "return_pct": 18.441,
+  "profit_factor": 2.17,
+  "max_dd_pct": 4.97,
+  "days_traded": 36,
+  "green_days": 23,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1006292.95
+   ],
+   [
+    "2026-10-07",
+    1047410.44
+   ],
+   [
+    "2026-10-08",
+    1067957.79
+   ],
+   [
+    "2026-10-09",
+    1068063.93
+   ],
+   [
+    "2026-10-12",
+    1068923.08
+   ],
+   [
+    "2026-10-13",
+    1085980.2
+   ],
+   [
+    "2026-10-14",
+    1070821.18
+   ],
+   [
+    "2026-10-15",
+    1099651.19
+   ],
+   [
+    "2026-10-16",
+    1101332.69
+   ],
+   [
+    "2026-10-19",
+    1117722.93
+   ],
+   [
+    "2026-10-21",
+    1136302.96
+   ],
+   [
+    "2026-10-22",
+    1130364.77
+   ],
+   [
+    "2026-10-23",
+    1136060.73
+   ],
+   [
+    "2026-10-26",
+    1128832.83
+   ],
+   [
+    "2026-10-27",
+    1118638.65
+   ],
+   [
+    "2026-10-28",
+    1107310.97
+   ],
+   [
+    "2026-10-29",
+    1132626.07
+   ],
+   [
+    "2026-10-30",
+    1138220.22
+   ],
+   [
+    "2026-11-02",
+    1138552.92
+   ],
+   [
+    "2026-11-03",
+    1144814.88
+   ],
+   [
+    "2026-11-04",
+    1168639.69
+   ],
+   [
+    "2026-11-05",
+    1174168.47
+   ],
+   [
+    "2026-11-06",
+    1200868.12
+   ],
+   [
+    "2026-11-09",
+    1195195.9
+   ],
+   [
+    "2026-11-11",
+    1188334.96
+   ],
+   [
+    "2026-11-12",
+    1163440.52
+   ],
+   [
+    "2026-11-13",
+    1154464.64
+   ],
+   [
+    "2026-11-16",
+    1147472.48
+   ],
+   [
+    "2026-11-17",
+    1142186.92
+   ],
+   [
+    "2026-11-18",
+    1141136.62
+   ],
+   [
+    "2026-11-19",
+    1153175.64
+   ],
+   [
+    "2026-11-23",
+    1158991.26
+   ],
+   [
+    "2026-11-25",
+    1159333.03
+   ],
+   [
+    "2026-11-26",
+    1155777.19
+   ],
+   [
+    "2026-11-27",
+    1173345.04
+   ],
+   [
+    "2026-11-30",
+    1184412.39
+   ]
+  ],
+  "by_reason": {
+   "stop": 9,
+   "exit_signal": 17,
+   "time": 21
+  }
+ },
+ "BJJ-06": {
+  "trades": 46,
+  "wins": 23,
+  "win_rate": 50.0,
+  "net": 144298.07,
+  "return_pct": 14.43,
+  "profit_factor": 1.89,
+  "max_dd_pct": 4.39,
+  "days_traded": 36,
+  "green_days": 20,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1006292.95
+   ],
+   [
+    "2026-10-07",
+    1047410.44
+   ],
+   [
+    "2026-10-08",
+    1067957.79
+   ],
+   [
+    "2026-10-09",
+    1068063.93
+   ],
+   [
+    "2026-10-12",
+    1068923.08
+   ],
+   [
+    "2026-10-13",
+    1085980.2
+   ],
+   [
+    "2026-10-14",
+    1072458.61
+   ],
+   [
+    "2026-10-15",
+    1101288.62
+   ],
+   [
+    "2026-10-16",
+    1102970.12
+   ],
+   [
+    "2026-10-19",
+    1118882.85
+   ],
+   [
+    "2026-10-21",
+    1137462.88
+   ],
+   [
+    "2026-10-22",
+    1130925.36
+   ],
+   [
+    "2026-10-23",
+    1119129.92
+   ],
+   [
+    "2026-10-26",
+    1108035.5
+   ],
+   [
+    "2026-10-27",
+    1102245.86
+   ],
+   [
+    "2026-10-28",
+    1094803.64
+   ],
+   [
+    "2026-10-29",
+    1120118.74
+   ],
+   [
+    "2026-10-30",
+    1119682.91
+   ],
+   [
+    "2026-11-02",
+    1120015.61
+   ],
+   [
+    "2026-11-03",
+    1115492.86
+   ],
+   [
+    "2026-11-04",
+    1136670.47
+   ],
+   [
+    "2026-11-05",
+    1139831.65
+   ],
+   [
+    "2026-11-06",
+    1155487.99
+   ],
+   [
+    "2026-11-09",
+    1149815.77
+   ],
+   [
+    "2026-11-12",
+    1127357.44
+   ],
+   [
+    "2026-11-13",
+    1118381.56
+   ],
+   [
+    "2026-11-16",
+    1111389.4
+   ],
+   [
+    "2026-11-17",
+    1105783.3
+   ],
+   [
+    "2026-11-18",
+    1104733.0
+   ],
+   [
+    "2026-11-19",
+    1111316.2
+   ],
+   [
+    "2026-11-20",
+    1122948.75
+   ],
+   [
+    "2026-11-23",
+    1128764.37
+   ],
+   [
+    "2026-11-25",
+    1119660.4
+   ],
+   [
+    "2026-11-26",
+    1116104.56
+   ],
+   [
+    "2026-11-27",
+    1133230.72
+   ],
+   [
+    "2026-11-30",
+    1144298.07
+   ]
+  ],
+  "by_reason": {
+   "stop": 9,
+   "exit_signal": 16,
+   "time": 21
+  }
+ },
+ "BJJ-07": {
+  "trades": 23,
+  "wins": 12,
+  "win_rate": 52.2,
+  "net": 155197.98,
+  "return_pct": 15.52,
+  "profit_factor": 3.67,
+  "max_dd_pct": 2.72,
+  "days_traded": 23,
+  "green_days": 12,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-08",
+    1017938.67
+   ],
+   [
+    "2026-10-09",
+    1015222.01
+   ],
+   [
+    "2026-10-12",
+    1019030.19
+   ],
+   [
+    "2026-10-13",
+    1073636.74
+   ],
+   [
+    "2026-10-15",
+    1071862.54
+   ],
+   [
+    "2026-10-21",
+    1070029.34
+   ],
+   [
+    "2026-10-23",
+    1066510.75
+   ],
+   [
+    "2026-10-26",
+    1070954.38
+   ],
+   [
+    "2026-10-27",
+    1061556.76
+   ],
+   [
+    "2026-10-29",
+    1076737.92
+   ],
+   [
+    "2026-10-30",
+    1073435.94
+   ],
+   [
+    "2026-11-03",
+    1092688.75
+   ],
+   [
+    "2026-11-04",
+    1091126.87
+   ],
+   [
+    "2026-11-05",
+    1113785.16
+   ],
+   [
+    "2026-11-06",
+    1138900.81
+   ],
+   [
+    "2026-11-13",
+    1134655.6
+   ],
+   [
+    "2026-11-17",
+    1117835.93
+   ],
+   [
+    "2026-11-18",
+    1107875.66
+   ],
+   [
+    "2026-11-19",
+    1117136.6
+   ],
+   [
+    "2026-11-20",
+    1138957.35
+   ],
+   [
+    "2026-11-26",
+    1135960.74
+   ],
+   [
+    "2026-11-27",
+    1142383.48
+   ],
+   [
+    "2026-11-30",
+    1155197.98
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 4,
+   "time": 18
+  }
+ },
+ "BJJ-08": {
+  "trades": 10,
+  "wins": 0,
+  "win_rate": 0.0,
+  "net": -96796.15,
+  "return_pct": -9.68,
+  "profit_factor": 0.0,
+  "max_dd_pct": 9.68,
+  "days_traded": 7,
+  "green_days": 0,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    987469.73
+   ],
+   [
+    "2026-10-22",
+    978101.73
+   ],
+   [
+    "2026-10-29",
+    969433.33
+   ],
+   [
+    "2026-10-30",
+    959962.81
+   ],
+   [
+    "2026-11-03",
+    915440.77
+   ],
+   [
+    "2026-11-13",
+    903876.05
+   ],
+   [
+    "2026-11-19",
+    903203.85
+   ]
+  ],
+  "by_reason": {
+   "be_stop": 1,
+   "exit_signal": 9
+  }
+ },
+ "BJJ-09": {
+  "trades": 6,
+  "wins": 2,
+  "win_rate": 33.3,
+  "net": -2367.92,
+  "return_pct": -0.237,
+  "profit_factor": 0.95,
+  "max_dd_pct": 3.21,
+  "days_traded": 6,
+  "green_days": 2,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-14",
+    989545.37
+   ],
+   [
+    "2026-10-19",
+    980890.74
+   ],
+   [
+    "2026-10-27",
+    967914.23
+   ],
+   [
+    "2026-11-09",
+    981079.89
+   ],
+   [
+    "2026-11-16",
+    1010650.24
+   ],
+   [
+    "2026-11-30",
+    997632.08
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 4,
+   "time": 1
+  }
+ },
+ "BJJ-10": {
+  "trades": 7,
+  "wins": 1,
+  "win_rate": 14.3,
+  "net": -52830.44,
+  "return_pct": -5.283,
+  "profit_factor": 0.22,
+  "max_dd_pct": 5.28,
+  "days_traded": 7,
+  "green_days": 1,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-08",
+    989237.53
+   ],
+   [
+    "2026-10-12",
+    974730.08
+   ],
+   [
+    "2026-10-13",
+    962078.94
+   ],
+   [
+    "2026-10-29",
+    951575.15
+   ],
+   [
+    "2026-11-03",
+    966139.93
+   ],
+   [
+    "2026-11-12",
+    962427.28
+   ],
+   [
+    "2026-11-25",
+    947169.56
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 7
+  }
+ },
+ "BJJ-11": {
+  "trades": 10,
+  "wins": 3,
+  "win_rate": 30.0,
+  "net": -33101.17,
+  "return_pct": -3.31,
+  "profit_factor": 0.58,
+  "max_dd_pct": 3.66,
+  "days_traded": 9,
+  "green_days": 3,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    981837.12
+   ],
+   [
+    "2026-10-13",
+    1002202.92
+   ],
+   [
+    "2026-10-14",
+    999281.38
+   ],
+   [
+    "2026-10-23",
+    971953.88
+   ],
+   [
+    "2026-11-03",
+    965491.72
+   ],
+   [
+    "2026-11-05",
+    973490.49
+   ],
+   [
+    "2026-11-13",
+    991664.69
+   ],
+   [
+    "2026-11-16",
+    978604.25
+   ],
+   [
+    "2026-11-25",
+    966898.83
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 8,
+   "time": 1
+  }
+ },
+ "BJJ-12": {
+  "trades": 32,
+  "wins": 12,
+  "win_rate": 37.5,
+  "net": 169281.75,
+  "return_pct": 16.928,
+  "profit_factor": 2.23,
+  "max_dd_pct": 7.54,
+  "days_traded": 24,
+  "green_days": 9,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    989102.21
+   ],
+   [
+    "2026-10-09",
+    986645.16
+   ],
+   [
+    "2026-10-12",
+    985617.95
+   ],
+   [
+    "2026-10-13",
+    1005152.31
+   ],
+   [
+    "2026-10-15",
+    1024911.32
+   ],
+   [
+    "2026-10-16",
+    1013792.96
+   ],
+   [
+    "2026-10-19",
+    1004079.72
+   ],
+   [
+    "2026-10-21",
+    1000632.27
+   ],
+   [
+    "2026-10-22",
+    985364.01
+   ],
+   [
+    "2026-10-23",
+    985511.45
+   ],
+   [
+    "2026-10-26",
+    971505.73
+   ],
+   [
+    "2026-10-27",
+    951264.36
+   ],
+   [
+    "2026-10-28",
+    947596.44
+   ],
+   [
+    "2026-10-29",
+    963455.08
+   ],
+   [
+    "2026-10-30",
+    963290.77
+   ],
+   [
+    "2026-11-02",
+    962011.0
+   ],
+   [
+    "2026-11-05",
+    1009369.26
+   ],
+   [
+    "2026-11-06",
+    1082679.45
+   ],
+   [
+    "2026-11-12",
+    1067824.57
+   ],
+   [
+    "2026-11-13",
+    1070204.6
+   ],
+   [
+    "2026-11-20",
+    1149459.69
+   ],
+   [
+    "2026-11-23",
+    1148899.65
+   ],
+   [
+    "2026-11-27",
+    1144913.03
+   ],
+   [
+    "2026-11-30",
+    1169281.75
+   ]
+  ],
+  "by_reason": {
+   "stop": 3,
+   "exit_signal": 21,
+   "time": 8
+  }
+ },
+ "BJJ-13": {
+  "trades": 65,
+  "wins": 24,
+  "win_rate": 36.9,
+  "net": 36542.88,
+  "return_pct": 3.654,
+  "profit_factor": 1.2,
+  "max_dd_pct": 3.25,
+  "days_traded": 32,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    974407.45
+   ],
+   [
+    "2026-10-07",
+    967535.16
+   ],
+   [
+    "2026-10-09",
+    973725.18
+   ],
+   [
+    "2026-10-12",
+    1011146.01
+   ],
+   [
+    "2026-10-13",
+    1013574.86
+   ],
+   [
+    "2026-10-14",
+    1013698.05
+   ],
+   [
+    "2026-10-15",
+    1043495.81
+   ],
+   [
+    "2026-10-16",
+    1053065.49
+   ],
+   [
+    "2026-10-19",
+    1042788.73
+   ],
+   [
+    "2026-10-21",
+    1037130.12
+   ],
+   [
+    "2026-10-22",
+    1021354.84
+   ],
+   [
+    "2026-10-23",
+    1044868.22
+   ],
+   [
+    "2026-10-26",
+    1038348.1
+   ],
+   [
+    "2026-10-27",
+    1034321.86
+   ],
+   [
+    "2026-10-28",
+    1044561.53
+   ],
+   [
+    "2026-10-29",
+    1055684.08
+   ],
+   [
+    "2026-10-30",
+    1050957.31
+   ],
+   [
+    "2026-11-02",
+    1050700.26
+   ],
+   [
+    "2026-11-04",
+    1049322.64
+   ],
+   [
+    "2026-11-09",
+    1042120.39
+   ],
+   [
+    "2026-11-11",
+    1045018.06
+   ],
+   [
+    "2026-11-12",
+    1035355.95
+   ],
+   [
+    "2026-11-13",
+    1027341.17
+   ],
+   [
+    "2026-11-16",
+    1026338.73
+   ],
+   [
+    "2026-11-17",
+    1023769.82
+   ],
+   [
+    "2026-11-18",
+    1029874.29
+   ],
+   [
+    "2026-11-19",
+    1031620.05
+   ],
+   [
+    "2026-11-23",
+    1036466.4
+   ],
+   [
+    "2026-11-25",
+    1061126.03
+   ],
+   [
+    "2026-11-26",
+    1067391.58
+   ],
+   [
+    "2026-11-27",
+    1041300.84
+   ],
+   [
+    "2026-11-30",
+    1036542.88
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 60,
+   "time": 3
+  }
+ },
+ "BJJ-14": {
+  "trades": 83,
+  "wins": 33,
+  "win_rate": 39.8,
+  "net": -135137.87,
+  "return_pct": -13.514,
+  "profit_factor": 0.74,
+  "max_dd_pct": 18.7,
+  "days_traded": 35,
+  "green_days": 16,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    986593.16
+   ],
+   [
+    "2026-10-06",
+    1009673.69
+   ],
+   [
+    "2026-10-07",
+    996652.52
+   ],
+   [
+    "2026-10-08",
+    1010260.25
+   ],
+   [
+    "2026-10-09",
+    982286.32
+   ],
+   [
+    "2026-10-12",
+    971698.46
+   ],
+   [
+    "2026-10-13",
+    974637.2
+   ],
+   [
+    "2026-10-14",
+    940801.61
+   ],
+   [
+    "2026-10-15",
+    945340.75
+   ],
+   [
+    "2026-10-16",
+    919773.35
+   ],
+   [
+    "2026-10-19",
+    950145.6
+   ],
+   [
+    "2026-10-21",
+    934832.36
+   ],
+   [
+    "2026-10-22",
+    891935.91
+   ],
+   [
+    "2026-10-23",
+    868936.61
+   ],
+   [
+    "2026-10-26",
+    886426.43
+   ],
+   [
+    "2026-10-27",
+    905657.35
+   ],
+   [
+    "2026-10-28",
+    914667.39
+   ],
+   [
+    "2026-10-29",
+    921332.39
+   ],
+   [
+    "2026-10-30",
+    889611.45
+   ],
+   [
+    "2026-11-02",
+    871912.82
+   ],
+   [
+    "2026-11-03",
+    849379.14
+   ],
+   [
+    "2026-11-04",
+    849736.89
+   ],
+   [
+    "2026-11-05",
+    855830.9
+   ],
+   [
+    "2026-11-06",
+    871293.83
+   ],
+   [
+    "2026-11-09",
+    867813.04
+   ],
+   [
+    "2026-11-11",
+    858940.85
+   ],
+   [
+    "2026-11-12",
+    852207.48
+   ],
+   [
+    "2026-11-13",
+    851117.35
+   ],
+   [
+    "2026-11-16",
+    821367.98
+   ],
+   [
+    "2026-11-17",
+    839408.71
+   ],
+   [
+    "2026-11-19",
+    863290.26
+   ],
+   [
+    "2026-11-20",
+    883232.13
+   ],
+   [
+    "2026-11-26",
+    863066.2
+   ],
+   [
+    "2026-11-27",
+    836810.16
+   ],
+   [
+    "2026-11-30",
+    864862.13
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 78,
+   "time": 5
+  }
+ },
+ "BKM-02": {
+  "trades": 48,
+  "wins": 27,
+  "win_rate": 56.2,
+  "net": 95863.88,
+  "return_pct": 9.586,
+  "profit_factor": 1.62,
+  "max_dd_pct": 2.98,
+  "days_traded": 38,
+  "green_days": 21,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    974407.45
+   ],
+   [
+    "2026-10-06",
+    981663.29
+   ],
+   [
+    "2026-10-07",
+    973433.64
+   ],
+   [
+    "2026-10-08",
+    993980.99
+   ],
+   [
+    "2026-10-09",
+    1001489.28
+   ],
+   [
+    "2026-10-12",
+    998909.16
+   ],
+   [
+    "2026-10-13",
+    1015966.28
+   ],
+   [
+    "2026-10-14",
+    1012082.42
+   ],
+   [
+    "2026-10-15",
+    1036269.39
+   ],
+   [
+    "2026-10-16",
+    1033797.6
+   ],
+   [
+    "2026-10-19",
+    1049161.84
+   ],
+   [
+    "2026-10-21",
+    1061576.41
+   ],
+   [
+    "2026-10-22",
+    1059243.13
+   ],
+   [
+    "2026-10-23",
+    1049491.2
+   ],
+   [
+    "2026-10-26",
+    1049721.56
+   ],
+   [
+    "2026-10-27",
+    1042037.44
+   ],
+   [
+    "2026-10-28",
+    1029943.28
+   ],
+   [
+    "2026-10-29",
+    1045128.49
+   ],
+   [
+    "2026-10-30",
+    1046923.63
+   ],
+   [
+    "2026-11-02",
+    1047256.33
+   ],
+   [
+    "2026-11-03",
+    1060808.17
+   ],
+   [
+    "2026-11-04",
+    1061165.92
+   ],
+   [
+    "2026-11-05",
+    1068967.73
+   ],
+   [
+    "2026-11-06",
+    1105114.74
+   ],
+   [
+    "2026-11-09",
+    1102934.07
+   ],
+   [
+    "2026-11-11",
+    1095450.82
+   ],
+   [
+    "2026-11-12",
+    1083724.18
+   ],
+   [
+    "2026-11-13",
+    1084363.41
+   ],
+   [
+    "2026-11-16",
+    1077371.25
+   ],
+   [
+    "2026-11-17",
+    1079729.07
+   ],
+   [
+    "2026-11-18",
+    1096899.25
+   ],
+   [
+    "2026-11-19",
+    1095505.52
+   ],
+   [
+    "2026-11-20",
+    1108754.82
+   ],
+   [
+    "2026-11-23",
+    1108194.78
+   ],
+   [
+    "2026-11-25",
+    1099090.81
+   ],
+   [
+    "2026-11-26",
+    1100650.52
+   ],
+   [
+    "2026-11-27",
+    1092199.3
+   ],
+   [
+    "2026-11-30",
+    1095863.88
+   ]
+  ],
+  "by_reason": {
+   "stop": 7,
+   "exit_signal": 15,
+   "time": 26
+  }
+ },
+ "BTI-02": {
+  "trades": 33,
+  "wins": 15,
+  "win_rate": 45.5,
+  "net": -56288.59,
+  "return_pct": -5.629,
+  "profit_factor": 0.68,
+  "max_dd_pct": 7.58,
+  "days_traded": 23,
+  "green_days": 10,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    971420.36
+   ],
+   [
+    "2026-10-12",
+    974537.13
+   ],
+   [
+    "2026-10-13",
+    1001273.26
+   ],
+   [
+    "2026-10-14",
+    988765.18
+   ],
+   [
+    "2026-10-15",
+    990897.01
+   ],
+   [
+    "2026-10-19",
+    966707.75
+   ],
+   [
+    "2026-10-22",
+    950141.48
+   ],
+   [
+    "2026-10-23",
+    977500.11
+   ],
+   [
+    "2026-10-26",
+    969820.43
+   ],
+   [
+    "2026-10-27",
+    949286.9
+   ],
+   [
+    "2026-10-28",
+    957672.52
+   ],
+   [
+    "2026-11-02",
+    947499.62
+   ],
+   [
+    "2026-11-04",
+    935919.73
+   ],
+   [
+    "2026-11-09",
+    928126.39
+   ],
+   [
+    "2026-11-11",
+    929937.52
+   ],
+   [
+    "2026-11-12",
+    926757.84
+   ],
+   [
+    "2026-11-16",
+    925385.94
+   ],
+   [
+    "2026-11-18",
+    935031.67
+   ],
+   [
+    "2026-11-19",
+    945331.3
+   ],
+   [
+    "2026-11-25",
+    947730.66
+   ],
+   [
+    "2026-11-26",
+    947062.44
+   ],
+   [
+    "2026-11-27",
+    933942.48
+   ],
+   [
+    "2026-11-30",
+    943711.41
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 32,
+   "time": 1
+  }
+ },
+ "BTI-03": {
+  "trades": 61,
+  "wins": 30,
+  "win_rate": 49.2,
+  "net": 96668.76,
+  "return_pct": 9.667,
+  "profit_factor": 1.37,
+  "max_dd_pct": 4.78,
+  "days_traded": 27,
+  "green_days": 14,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    992584.58
+   ],
+   [
+    "2026-10-12",
+    985208.8
+   ],
+   [
+    "2026-10-13",
+    1011944.93
+   ],
+   [
+    "2026-10-14",
+    1004125.74
+   ],
+   [
+    "2026-10-15",
+    996086.28
+   ],
+   [
+    "2026-10-16",
+    1010530.14
+   ],
+   [
+    "2026-10-19",
+    978817.21
+   ],
+   [
+    "2026-10-21",
+    965915.98
+   ],
+   [
+    "2026-10-22",
+    963611.12
+   ],
+   [
+    "2026-10-23",
+    990969.75
+   ],
+   [
+    "2026-10-26",
+    985621.6
+   ],
+   [
+    "2026-10-27",
+    988356.06
+   ],
+   [
+    "2026-10-28",
+    996741.68
+   ],
+   [
+    "2026-10-30",
+    976010.07
+   ],
+   [
+    "2026-11-03",
+    978485.05
+   ],
+   [
+    "2026-11-06",
+    997648.54
+   ],
+   [
+    "2026-11-09",
+    1057376.28
+   ],
+   [
+    "2026-11-11",
+    1059783.15
+   ],
+   [
+    "2026-11-12",
+    1051035.14
+   ],
+   [
+    "2026-11-16",
+    1050894.19
+   ],
+   [
+    "2026-11-17",
+    1068627.08
+   ],
+   [
+    "2026-11-18",
+    1081028.73
+   ],
+   [
+    "2026-11-19",
+    1070136.81
+   ],
+   [
+    "2026-11-25",
+    1096726.42
+   ],
+   [
+    "2026-11-26",
+    1071319.26
+   ],
+   [
+    "2026-11-27",
+    1085123.66
+   ],
+   [
+    "2026-11-30",
+    1096668.76
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 60
+  }
+ },
+ "BTI-04": {
+  "trades": 5,
+  "wins": 2,
+  "win_rate": 40.0,
+  "net": 15300.07,
+  "return_pct": 1.53,
+  "profit_factor": 1.58,
+  "max_dd_pct": 1.55,
+  "days_traded": 5,
+  "green_days": 2,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    989490.66
+   ],
+   [
+    "2026-10-28",
+    1006230.87
+   ],
+   [
+    "2026-10-29",
+    1031333.47
+   ],
+   [
+    "2026-11-16",
+    1025303.55
+   ],
+   [
+    "2026-11-20",
+    1015300.07
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 5
+  }
+ },
+ "BTI-05": {
+  "trades": 41,
+  "wins": 13,
+  "win_rate": 31.7,
+  "net": -131978.96,
+  "return_pct": -13.198,
+  "profit_factor": 0.51,
+  "max_dd_pct": 13.92,
+  "days_traded": 23,
+  "green_days": 9,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1008388.21
+   ],
+   [
+    "2026-10-06",
+    940810.4
+   ],
+   [
+    "2026-10-07",
+    938209.82
+   ],
+   [
+    "2026-10-12",
+    950613.45
+   ],
+   [
+    "2026-10-13",
+    957186.86
+   ],
+   [
+    "2026-10-14",
+    964983.03
+   ],
+   [
+    "2026-10-15",
+    958837.47
+   ],
+   [
+    "2026-10-22",
+    941057.78
+   ],
+   [
+    "2026-10-26",
+    933500.13
+   ],
+   [
+    "2026-10-27",
+    910929.92
+   ],
+   [
+    "2026-10-28",
+    919315.54
+   ],
+   [
+    "2026-10-29",
+    945316.59
+   ],
+   [
+    "2026-10-30",
+    946811.87
+   ],
+   [
+    "2026-11-02",
+    958768.51
+   ],
+   [
+    "2026-11-03",
+    915689.7
+   ],
+   [
+    "2026-11-05",
+    918593.04
+   ],
+   [
+    "2026-11-06",
+    905284.02
+   ],
+   [
+    "2026-11-11",
+    902614.98
+   ],
+   [
+    "2026-11-13",
+    890729.52
+   ],
+   [
+    "2026-11-16",
+    884933.47
+   ],
+   [
+    "2026-11-19",
+    880089.18
+   ],
+   [
+    "2026-11-20",
+    878484.74
+   ],
+   [
+    "2026-11-26",
+    868021.04
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 41
+  }
+ },
+ "BTI-06": {
+  "trades": 3,
+  "wins": 0,
+  "win_rate": 0.0,
+  "net": -31280.85,
+  "return_pct": -3.128,
+  "profit_factor": 0.0,
+  "max_dd_pct": 3.13,
+  "days_traded": 3,
+  "green_days": 0,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-22",
+    998835.08
+   ],
+   [
+    "2026-11-03",
+    979049.05
+   ],
+   [
+    "2026-11-09",
+    968719.15
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 3
+  }
+ },
+ "BTR-01": {
+  "trades": 11,
+  "wins": 4,
+  "win_rate": 36.4,
+  "net": -19591.84,
+  "return_pct": -1.959,
+  "profit_factor": 0.77,
+  "max_dd_pct": 6.79,
+  "days_traded": 10,
+  "green_days": 4,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    979053.89
+   ],
+   [
+    "2026-10-12",
+    964114.81
+   ],
+   [
+    "2026-10-14",
+    950810.63
+   ],
+   [
+    "2026-10-16",
+    939650.63
+   ],
+   [
+    "2026-10-22",
+    932112.81
+   ],
+   [
+    "2026-10-30",
+    943584.85
+   ],
+   [
+    "2026-11-11",
+    988480.89
+   ],
+   [
+    "2026-11-17",
+    989073.19
+   ],
+   [
+    "2026-11-25",
+    997183.78
+   ],
+   [
+    "2026-11-26",
+    980408.16
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 8,
+   "time": 3
+  }
+ },
+ "CAR-01": {
+  "trades": 106,
+  "wins": 52,
+  "win_rate": 49.1,
+  "net": -24083.5,
+  "return_pct": -2.408,
+  "profit_factor": 0.96,
+  "max_dd_pct": 10.9,
+  "days_traded": 37,
+  "green_days": 17,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1001518.35
+   ],
+   [
+    "2026-10-06",
+    989061.67
+   ],
+   [
+    "2026-10-07",
+    984977.87
+   ],
+   [
+    "2026-10-08",
+    995877.94
+   ],
+   [
+    "2026-10-09",
+    979321.06
+   ],
+   [
+    "2026-10-12",
+    970619.41
+   ],
+   [
+    "2026-10-13",
+    943528.57
+   ],
+   [
+    "2026-10-14",
+    910504.77
+   ],
+   [
+    "2026-10-15",
+    926271.09
+   ],
+   [
+    "2026-10-16",
+    892351.02
+   ],
+   [
+    "2026-10-19",
+    925709.81
+   ],
+   [
+    "2026-10-21",
+    910457.09
+   ],
+   [
+    "2026-10-22",
+    900436.51
+   ],
+   [
+    "2026-10-23",
+    911538.84
+   ],
+   [
+    "2026-10-26",
+    935382.58
+   ],
+   [
+    "2026-10-27",
+    912507.61
+   ],
+   [
+    "2026-10-28",
+    938351.78
+   ],
+   [
+    "2026-10-29",
+    993173.12
+   ],
+   [
+    "2026-10-30",
+    961025.58
+   ],
+   [
+    "2026-11-02",
+    981982.2
+   ],
+   [
+    "2026-11-03",
+    910560.65
+   ],
+   [
+    "2026-11-04",
+    941390.63
+   ],
+   [
+    "2026-11-05",
+    937958.95
+   ],
+   [
+    "2026-11-06",
+    976660.87
+   ],
+   [
+    "2026-11-09",
+    967601.45
+   ],
+   [
+    "2026-11-11",
+    1004471.65
+   ],
+   [
+    "2026-11-12",
+    998594.26
+   ],
+   [
+    "2026-11-13",
+    956494.84
+   ],
+   [
+    "2026-11-16",
+    942521.47
+   ],
+   [
+    "2026-11-17",
+    946728.86
+   ],
+   [
+    "2026-11-18",
+    949744.48
+   ],
+   [
+    "2026-11-19",
+    971955.19
+   ],
+   [
+    "2026-11-20",
+    985764.58
+   ],
+   [
+    "2026-11-25",
+    1004924.74
+   ],
+   [
+    "2026-11-26",
+    1002898.92
+   ],
+   [
+    "2026-11-27",
+    976327.38
+   ],
+   [
+    "2026-11-30",
+    975916.5
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 101,
+   "time": 3
+  }
+ },
+ "COI-01": {
+  "trades": 48,
+  "wins": 22,
+  "win_rate": 45.8,
+  "net": 11902.94,
+  "return_pct": 1.19,
+  "profit_factor": 1.04,
+  "max_dd_pct": 10.2,
+  "days_traded": 30,
+  "green_days": 17,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    976603.59
+   ],
+   [
+    "2026-10-07",
+    949231.83
+   ],
+   [
+    "2026-10-09",
+    949933.81
+   ],
+   [
+    "2026-10-12",
+    942463.8
+   ],
+   [
+    "2026-10-13",
+    923033.88
+   ],
+   [
+    "2026-10-14",
+    907226.54
+   ],
+   [
+    "2026-10-16",
+    902602.04
+   ],
+   [
+    "2026-10-19",
+    934347.79
+   ],
+   [
+    "2026-10-21",
+    941390.29
+   ],
+   [
+    "2026-10-22",
+    928343.51
+   ],
+   [
+    "2026-10-23",
+    930185.52
+   ],
+   [
+    "2026-10-26",
+    906805.54
+   ],
+   [
+    "2026-10-27",
+    923516.09
+   ],
+   [
+    "2026-10-28",
+    924988.44
+   ],
+   [
+    "2026-10-29",
+    930936.22
+   ],
+   [
+    "2026-10-30",
+    916010.94
+   ],
+   [
+    "2026-11-02",
+    898037.71
+   ],
+   [
+    "2026-11-03",
+    911545.46
+   ],
+   [
+    "2026-11-04",
+    921826.32
+   ],
+   [
+    "2026-11-05",
+    926640.81
+   ],
+   [
+    "2026-11-06",
+    934510.2
+   ],
+   [
+    "2026-11-09",
+    992936.2
+   ],
+   [
+    "2026-11-11",
+    1002273.39
+   ],
+   [
+    "2026-11-12",
+    996252.38
+   ],
+   [
+    "2026-11-16",
+    971005.23
+   ],
+   [
+    "2026-11-19",
+    982667.46
+   ],
+   [
+    "2026-11-20",
+    986830.72
+   ],
+   [
+    "2026-11-25",
+    1005632.42
+   ],
+   [
+    "2026-11-26",
+    1013119.99
+   ],
+   [
+    "2026-11-27",
+    1011902.94
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 46,
+   "time": 2
+  }
+ },
+ "DDN-08": {
+  "trades": 18,
+  "wins": 7,
+  "win_rate": 38.9,
+  "net": 13915.27,
+  "return_pct": 1.392,
+  "profit_factor": 1.18,
+  "max_dd_pct": 3.2,
+  "days_traded": 14,
+  "green_days": 6,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-12",
+    991282.34
+   ],
+   [
+    "2026-10-14",
+    988107.64
+   ],
+   [
+    "2026-10-16",
+    998476.14
+   ],
+   [
+    "2026-10-19",
+    988760.77
+   ],
+   [
+    "2026-10-26",
+    977486.1
+   ],
+   [
+    "2026-10-28",
+    968036.7
+   ],
+   [
+    "2026-10-30",
+    976026.91
+   ],
+   [
+    "2026-11-04",
+    976384.66
+   ],
+   [
+    "2026-11-06",
+    1018633.68
+   ],
+   [
+    "2026-11-09",
+    1016453.01
+   ],
+   [
+    "2026-11-12",
+    1003150.05
+   ],
+   [
+    "2026-11-17",
+    1005507.87
+   ],
+   [
+    "2026-11-20",
+    1018757.17
+   ],
+   [
+    "2026-11-26",
+    1013915.27
+   ]
+  ],
+  "by_reason": {
+   "stop": 3,
+   "exit_signal": 7,
+   "time": 8
+  }
+ },
+ "DDN-09": {
+  "trades": 22,
+  "wins": 12,
+  "win_rate": 54.5,
+  "net": 67242.9,
+  "return_pct": 6.724,
+  "profit_factor": 1.48,
+  "max_dd_pct": 7.25,
+  "days_traded": 17,
+  "green_days": 10,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-13",
+    1007756.29
+   ],
+   [
+    "2026-10-15",
+    1070045.21
+   ],
+   [
+    "2026-10-22",
+    1058045.33
+   ],
+   [
+    "2026-10-23",
+    1038247.57
+   ],
+   [
+    "2026-10-28",
+    1027499.58
+   ],
+   [
+    "2026-10-29",
+    1053602.29
+   ],
+   [
+    "2026-10-30",
+    1048449.01
+   ],
+   [
+    "2026-11-02",
+    1049114.42
+   ],
+   [
+    "2026-11-03",
+    1062666.26
+   ],
+   [
+    "2026-11-04",
+    1053646.11
+   ],
+   [
+    "2026-11-05",
+    1061447.92
+   ],
+   [
+    "2026-11-06",
+    1124073.29
+   ],
+   [
+    "2026-11-11",
+    1097409.37
+   ],
+   [
+    "2026-11-16",
+    1042634.1
+   ],
+   [
+    "2026-11-17",
+    1051697.11
+   ],
+   [
+    "2026-11-20",
+    1061867.75
+   ],
+   [
+    "2026-11-30",
+    1067242.9
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 9,
+   "time": 13
+  }
+ },
+ "DDN-10": {
+  "trades": 13,
+  "wins": 6,
+  "win_rate": 46.2,
+  "net": 9481.18,
+  "return_pct": 0.948,
+  "profit_factor": 1.2,
+  "max_dd_pct": 1.8,
+  "days_traded": 13,
+  "green_days": 6,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-14",
+    988029.5
+   ],
+   [
+    "2026-10-15",
+    982088.84
+   ],
+   [
+    "2026-10-16",
+    984351.61
+   ],
+   [
+    "2026-10-19",
+    1000398.65
+   ],
+   [
+    "2026-10-21",
+    996465.09
+   ],
+   [
+    "2026-10-30",
+    995344.41
+   ],
+   [
+    "2026-11-02",
+    988472.49
+   ],
+   [
+    "2026-11-03",
+    993808.32
+   ],
+   [
+    "2026-11-04",
+    1002867.17
+   ],
+   [
+    "2026-11-05",
+    1010487.54
+   ],
+   [
+    "2026-11-06",
+    1027943.2
+   ],
+   [
+    "2026-11-09",
+    1018619.79
+   ],
+   [
+    "2026-11-11",
+    1009481.18
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 2,
+   "time": 9
+  }
+ },
+ "DDN-11": {
+  "trades": 55,
+  "wins": 24,
+  "win_rate": 43.6,
+  "net": 19870.0,
+  "return_pct": 1.987,
+  "profit_factor": 1.06,
+  "max_dd_pct": 8.68,
+  "days_traded": 29,
+  "green_days": 16,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    982116.02
+   ],
+   [
+    "2026-10-08",
+    1011927.83
+   ],
+   [
+    "2026-10-09",
+    1013599.68
+   ],
+   [
+    "2026-10-12",
+    1021074.42
+   ],
+   [
+    "2026-10-13",
+    1066132.26
+   ],
+   [
+    "2026-10-14",
+    1055889.34
+   ],
+   [
+    "2026-10-15",
+    1058563.82
+   ],
+   [
+    "2026-10-16",
+    1047414.01
+   ],
+   [
+    "2026-10-19",
+    1033601.47
+   ],
+   [
+    "2026-10-21",
+    1035979.69
+   ],
+   [
+    "2026-10-22",
+    1032825.29
+   ],
+   [
+    "2026-10-29",
+    1054753.77
+   ],
+   [
+    "2026-10-30",
+    1073587.08
+   ],
+   [
+    "2026-11-02",
+    1076893.72
+   ],
+   [
+    "2026-11-03",
+    1020122.41
+   ],
+   [
+    "2026-11-04",
+    1009389.56
+   ],
+   [
+    "2026-11-05",
+    1011959.6
+   ],
+   [
+    "2026-11-06",
+    1073975.66
+   ],
+   [
+    "2026-11-09",
+    1013795.44
+   ],
+   [
+    "2026-11-11",
+    1004239.49
+   ],
+   [
+    "2026-11-12",
+    996999.59
+   ],
+   [
+    "2026-11-13",
+    1004291.32
+   ],
+   [
+    "2026-11-16",
+    994289.51
+   ],
+   [
+    "2026-11-18",
+    983373.33
+   ],
+   [
+    "2026-11-19",
+    997633.84
+   ],
+   [
+    "2026-11-20",
+    1002071.17
+   ],
+   [
+    "2026-11-25",
+    1005044.67
+   ],
+   [
+    "2026-11-27",
+    1001071.39
+   ],
+   [
+    "2026-11-30",
+    1019870.0
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 43,
+   "time": 11
+  }
+ },
+ "DDN-12": {
+  "trades": 32,
+  "wins": 7,
+  "win_rate": 21.9,
+  "net": -162081.14,
+  "return_pct": -16.208,
+  "profit_factor": 0.44,
+  "max_dd_pct": 17.4,
+  "days_traded": 27,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    1014399.17
+   ],
+   [
+    "2026-10-08",
+    998586.98
+   ],
+   [
+    "2026-10-09",
+    1003464.6
+   ],
+   [
+    "2026-10-12",
+    1007353.36
+   ],
+   [
+    "2026-10-13",
+    983183.03
+   ],
+   [
+    "2026-10-14",
+    983165.31
+   ],
+   [
+    "2026-10-15",
+    978649.32
+   ],
+   [
+    "2026-10-16",
+    962962.35
+   ],
+   [
+    "2026-10-22",
+    971144.87
+   ],
+   [
+    "2026-10-23",
+    962542.49
+   ],
+   [
+    "2026-10-27",
+    973072.89
+   ],
+   [
+    "2026-10-28",
+    965381.64
+   ],
+   [
+    "2026-10-29",
+    960070.2
+   ],
+   [
+    "2026-10-30",
+    953380.49
+   ],
+   [
+    "2026-11-02",
+    939662.7
+   ],
+   [
+    "2026-11-03",
+    929761.04
+   ],
+   [
+    "2026-11-04",
+    909038.35
+   ],
+   [
+    "2026-11-05",
+    889540.24
+   ],
+   [
+    "2026-11-06",
+    863018.27
+   ],
+   [
+    "2026-11-09",
+    845742.86
+   ],
+   [
+    "2026-11-11",
+    874151.14
+   ],
+   [
+    "2026-11-13",
+    856330.56
+   ],
+   [
+    "2026-11-16",
+    874327.23
+   ],
+   [
+    "2026-11-17",
+    861492.53
+   ],
+   [
+    "2026-11-18",
+    859688.95
+   ],
+   [
+    "2026-11-20",
+    848731.28
+   ],
+   [
+    "2026-11-30",
+    837918.86
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 24,
+   "time": 6
+  }
+ },
+ "DDN-13": {
+  "trades": 14,
+  "wins": 2,
+  "win_rate": 14.3,
+  "net": -59440.58,
+  "return_pct": -5.944,
+  "profit_factor": 0.03,
+  "max_dd_pct": 5.94,
+  "days_traded": 12,
+  "green_days": 2,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    997353.38
+   ],
+   [
+    "2026-10-16",
+    998474.38
+   ],
+   [
+    "2026-10-22",
+    988405.48
+   ],
+   [
+    "2026-10-26",
+    978727.94
+   ],
+   [
+    "2026-10-27",
+    977242.62
+   ],
+   [
+    "2026-11-02",
+    958251.29
+   ],
+   [
+    "2026-11-04",
+    958921.37
+   ],
+   [
+    "2026-11-09",
+    958506.53
+   ],
+   [
+    "2026-11-12",
+    955946.81
+   ],
+   [
+    "2026-11-17",
+    951728.9
+   ],
+   [
+    "2026-11-19",
+    941838.14
+   ],
+   [
+    "2026-11-26",
+    940559.42
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 4,
+   "time": 9
+  }
+ },
+ "DDN-17": {
+  "trades": 34,
+  "wins": 14,
+  "win_rate": 41.2,
+  "net": -53336.38,
+  "return_pct": -5.334,
+  "profit_factor": 0.64,
+  "max_dd_pct": 8.14,
+  "days_traded": 15,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-12",
+    1003378.66
+   ],
+   [
+    "2026-10-13",
+    1014718.58
+   ],
+   [
+    "2026-10-19",
+    1022656.84
+   ],
+   [
+    "2026-10-21",
+    1016924.5
+   ],
+   [
+    "2026-10-22",
+    991203.18
+   ],
+   [
+    "2026-10-23",
+    980052.64
+   ],
+   [
+    "2026-10-26",
+    960587.06
+   ],
+   [
+    "2026-10-27",
+    964060.91
+   ],
+   [
+    "2026-10-28",
+    978290.25
+   ],
+   [
+    "2026-10-29",
+    977850.31
+   ],
+   [
+    "2026-11-12",
+    963486.69
+   ],
+   [
+    "2026-11-13",
+    963611.11
+   ],
+   [
+    "2026-11-18",
+    954049.36
+   ],
+   [
+    "2026-11-26",
+    939461.42
+   ],
+   [
+    "2026-11-27",
+    946663.62
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 34
+  }
+ },
+ "DHN-09": {
+  "trades": 20,
+  "wins": 5,
+  "win_rate": 25.0,
+  "net": -39149.61,
+  "return_pct": -3.915,
+  "profit_factor": 0.62,
+  "max_dd_pct": 8.13,
+  "days_traded": 16,
+  "green_days": 4,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    983277.99
+   ],
+   [
+    "2026-10-08",
+    977430.69
+   ],
+   [
+    "2026-10-09",
+    958979.95
+   ],
+   [
+    "2026-10-14",
+    953274.79
+   ],
+   [
+    "2026-10-15",
+    952230.18
+   ],
+   [
+    "2026-10-23",
+    946390.41
+   ],
+   [
+    "2026-10-28",
+    943714.23
+   ],
+   [
+    "2026-11-03",
+    922581.35
+   ],
+   [
+    "2026-11-05",
+    927367.4
+   ],
+   [
+    "2026-11-06",
+    921560.9
+   ],
+   [
+    "2026-11-11",
+    918692.45
+   ],
+   [
+    "2026-11-16",
+    955381.48
+   ],
+   [
+    "2026-11-17",
+    947290.63
+   ],
+   [
+    "2026-11-20",
+    938081.81
+   ],
+   [
+    "2026-11-25",
+    949018.17
+   ],
+   [
+    "2026-11-30",
+    960850.39
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 20
+  }
+ },
+ "DRA-01": {
+  "trades": 19,
+  "wins": 9,
+  "win_rate": 47.4,
+  "net": 167147.11,
+  "return_pct": 16.715,
+  "profit_factor": 3.01,
+  "max_dd_pct": 3.19,
+  "days_traded": 16,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-08",
+    1021532.02
+   ],
+   [
+    "2026-10-14",
+    1017344.46
+   ],
+   [
+    "2026-10-16",
+    1012747.16
+   ],
+   [
+    "2026-10-19",
+    1007700.97
+   ],
+   [
+    "2026-10-21",
+    1032945.74
+   ],
+   [
+    "2026-10-23",
+    1051712.6
+   ],
+   [
+    "2026-10-26",
+    1030905.65
+   ],
+   [
+    "2026-10-27",
+    1018185.33
+   ],
+   [
+    "2026-10-29",
+    1063446.41
+   ],
+   [
+    "2026-11-04",
+    1062714.27
+   ],
+   [
+    "2026-11-05",
+    1083152.85
+   ],
+   [
+    "2026-11-09",
+    1180240.77
+   ],
+   [
+    "2026-11-12",
+    1172019.49
+   ],
+   [
+    "2026-11-13",
+    1148209.23
+   ],
+   [
+    "2026-11-26",
+    1145012.42
+   ],
+   [
+    "2026-11-30",
+    1167147.11
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 14,
+   "time": 4
+  }
+ },
+ "E2C-04": {
+  "trades": 60,
+  "wins": 25,
+  "win_rate": 41.7,
+  "net": 257123.67,
+  "return_pct": 25.712,
+  "profit_factor": 1.82,
+  "max_dd_pct": 7.93,
+  "days_traded": 34,
+  "green_days": 20,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1001841.99
+   ],
+   [
+    "2026-10-07",
+    971061.88
+   ],
+   [
+    "2026-10-09",
+    978570.17
+   ],
+   [
+    "2026-10-12",
+    1005664.09
+   ],
+   [
+    "2026-10-13",
+    1022721.21
+   ],
+   [
+    "2026-10-14",
+    989492.22
+   ],
+   [
+    "2026-10-15",
+    1042833.74
+   ],
+   [
+    "2026-10-16",
+    1037890.15
+   ],
+   [
+    "2026-10-19",
+    1081118.71
+   ],
+   [
+    "2026-10-21",
+    1164875.55
+   ],
+   [
+    "2026-10-22",
+    1144295.87
+   ],
+   [
+    "2026-10-23",
+    1123459.71
+   ],
+   [
+    "2026-10-26",
+    1111382.89
+   ],
+   [
+    "2026-10-27",
+    1088768.08
+   ],
+   [
+    "2026-10-28",
+    1074236.29
+   ],
+   [
+    "2026-10-29",
+    1097647.74
+   ],
+   [
+    "2026-10-30",
+    1072539.04
+   ],
+   [
+    "2026-11-02",
+    1073204.45
+   ],
+   [
+    "2026-11-04",
+    1083633.3
+   ],
+   [
+    "2026-11-05",
+    1107811.35
+   ],
+   [
+    "2026-11-06",
+    1176767.47
+   ],
+   [
+    "2026-11-09",
+    1154662.17
+   ],
+   [
+    "2026-11-11",
+    1171828.55
+   ],
+   [
+    "2026-11-12",
+    1164098.69
+   ],
+   [
+    "2026-11-13",
+    1178412.23
+   ],
+   [
+    "2026-11-16",
+    1182016.15
+   ],
+   [
+    "2026-11-17",
+    1164712.22
+   ],
+   [
+    "2026-11-19",
+    1191823.48
+   ],
+   [
+    "2026-11-20",
+    1253320.55
+   ],
+   [
+    "2026-11-23",
+    1252760.51
+   ],
+   [
+    "2026-11-25",
+    1255050.74
+   ],
+   [
+    "2026-11-26",
+    1259935.96
+   ],
+   [
+    "2026-11-27",
+    1249794.5
+   ],
+   [
+    "2026-11-30",
+    1257123.67
+   ]
+  ],
+  "by_reason": {
+   "stop": 7,
+   "exit_signal": 35,
+   "time": 18
+  }
+ },
+ "E2C-05": {
+  "trades": 40,
+  "wins": 18,
+  "win_rate": 45.0,
+  "net": 26589.63,
+  "return_pct": 2.659,
+  "profit_factor": 1.13,
+  "max_dd_pct": 4.5,
+  "days_traded": 22,
+  "green_days": 11,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    980843.36
+   ],
+   [
+    "2026-10-09",
+    998675.66
+   ],
+   [
+    "2026-10-12",
+    1001792.43
+   ],
+   [
+    "2026-10-14",
+    998021.07
+   ],
+   [
+    "2026-10-15",
+    1023143.17
+   ],
+   [
+    "2026-10-21",
+    1007954.58
+   ],
+   [
+    "2026-10-22",
+    1017464.15
+   ],
+   [
+    "2026-10-23",
+    1010986.85
+   ],
+   [
+    "2026-10-26",
+    1012326.15
+   ],
+   [
+    "2026-10-28",
+    1027400.67
+   ],
+   [
+    "2026-11-02",
+    1030135.72
+   ],
+   [
+    "2026-11-04",
+    1028799.24
+   ],
+   [
+    "2026-11-09",
+    1004018.16
+   ],
+   [
+    "2026-11-11",
+    1013355.35
+   ],
+   [
+    "2026-11-12",
+    1008765.49
+   ],
+   [
+    "2026-11-16",
+    997104.2
+   ],
+   [
+    "2026-11-17",
+    983769.05
+   ],
+   [
+    "2026-11-18",
+    1007745.05
+   ],
+   [
+    "2026-11-19",
+    1007327.05
+   ],
+   [
+    "2026-11-25",
+    1024764.99
+   ],
+   [
+    "2026-11-26",
+    1014309.33
+   ],
+   [
+    "2026-11-27",
+    1026589.63
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 38,
+   "time": 2
+  }
+ },
+ "ECU-04": {
+  "trades": 17,
+  "wins": 9,
+  "win_rate": 52.9,
+  "net": 68501.56,
+  "return_pct": 6.85,
+  "profit_factor": 1.89,
+  "max_dd_pct": 3.83,
+  "days_traded": 16,
+  "green_days": 9,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    977163.14
+   ],
+   [
+    "2026-10-08",
+    997037.68
+   ],
+   [
+    "2026-10-12",
+    986140.67
+   ],
+   [
+    "2026-10-14",
+    983908.45
+   ],
+   [
+    "2026-10-16",
+    994787.5
+   ],
+   [
+    "2026-10-21",
+    1008969.66
+   ],
+   [
+    "2026-10-22",
+    1010713.48
+   ],
+   [
+    "2026-10-26",
+    1043731.68
+   ],
+   [
+    "2026-10-27",
+    1033271.43
+   ],
+   [
+    "2026-11-09",
+    1016389.8
+   ],
+   [
+    "2026-11-11",
+    1017368.72
+   ],
+   [
+    "2026-11-13",
+    1008314.38
+   ],
+   [
+    "2026-11-18",
+    1003736.72
+   ],
+   [
+    "2026-11-25",
+    1005567.05
+   ],
+   [
+    "2026-11-26",
+    1010025.45
+   ],
+   [
+    "2026-11-27",
+    1068501.56
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 5,
+   "time": 10
+  }
+ },
+ "GRW-06": {
+  "trades": 30,
+  "wins": 18,
+  "win_rate": 60.0,
+  "net": 167337.85,
+  "return_pct": 16.734,
+  "profit_factor": 2.96,
+  "max_dd_pct": 2.07,
+  "days_traded": 20,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1000327.57
+   ],
+   [
+    "2026-10-09",
+    1006827.17
+   ],
+   [
+    "2026-10-12",
+    1010158.89
+   ],
+   [
+    "2026-10-13",
+    993400.04
+   ],
+   [
+    "2026-10-14",
+    1003177.23
+   ],
+   [
+    "2026-10-16",
+    1030969.01
+   ],
+   [
+    "2026-10-19",
+    1026241.16
+   ],
+   [
+    "2026-10-22",
+    1009658.3
+   ],
+   [
+    "2026-10-26",
+    1027407.83
+   ],
+   [
+    "2026-10-28",
+    1029033.16
+   ],
+   [
+    "2026-10-29",
+    1055399.23
+   ],
+   [
+    "2026-11-02",
+    1086517.86
+   ],
+   [
+    "2026-11-03",
+    1086986.16
+   ],
+   [
+    "2026-11-04",
+    1092587.76
+   ],
+   [
+    "2026-11-06",
+    1115932.86
+   ],
+   [
+    "2026-11-09",
+    1176033.94
+   ],
+   [
+    "2026-11-12",
+    1161978.67
+   ],
+   [
+    "2026-11-17",
+    1157766.36
+   ],
+   [
+    "2026-11-27",
+    1165146.04
+   ],
+   [
+    "2026-11-30",
+    1167337.85
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 22,
+   "time": 7
+  }
+ },
+ "GRW-07": {
+  "trades": 68,
+  "wins": 18,
+  "win_rate": 26.5,
+  "net": -216299.23,
+  "return_pct": -21.63,
+  "profit_factor": 0.56,
+  "max_dd_pct": 21.63,
+  "days_traded": 36,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    954797.9
+   ],
+   [
+    "2026-10-07",
+    955573.14
+   ],
+   [
+    "2026-10-08",
+    924538.42
+   ],
+   [
+    "2026-10-09",
+    918709.16
+   ],
+   [
+    "2026-10-12",
+    905964.27
+   ],
+   [
+    "2026-10-13",
+    893252.21
+   ],
+   [
+    "2026-10-14",
+    901573.87
+   ],
+   [
+    "2026-10-15",
+    901042.86
+   ],
+   [
+    "2026-10-16",
+    912464.84
+   ],
+   [
+    "2026-10-19",
+    872688.11
+   ],
+   [
+    "2026-10-21",
+    878080.49
+   ],
+   [
+    "2026-10-22",
+    883108.59
+   ],
+   [
+    "2026-10-23",
+    874863.66
+   ],
+   [
+    "2026-10-26",
+    856487.24
+   ],
+   [
+    "2026-10-27",
+    825003.38
+   ],
+   [
+    "2026-10-28",
+    837409.15
+   ],
+   [
+    "2026-10-29",
+    852020.66
+   ],
+   [
+    "2026-10-30",
+    842909.2
+   ],
+   [
+    "2026-11-02",
+    849589.68
+   ],
+   [
+    "2026-11-03",
+    855338.41
+   ],
+   [
+    "2026-11-04",
+    860220.38
+   ],
+   [
+    "2026-11-05",
+    851962.0
+   ],
+   [
+    "2026-11-06",
+    837691.79
+   ],
+   [
+    "2026-11-09",
+    827179.81
+   ],
+   [
+    "2026-11-11",
+    849899.38
+   ],
+   [
+    "2026-11-12",
+    848313.62
+   ],
+   [
+    "2026-11-13",
+    838195.28
+   ],
+   [
+    "2026-11-16",
+    853350.68
+   ],
+   [
+    "2026-11-17",
+    843210.26
+   ],
+   [
+    "2026-11-18",
+    827769.21
+   ],
+   [
+    "2026-11-19",
+    838391.35
+   ],
+   [
+    "2026-11-20",
+    815645.43
+   ],
+   [
+    "2026-11-25",
+    831869.76
+   ],
+   [
+    "2026-11-26",
+    841205.47
+   ],
+   [
+    "2026-11-27",
+    815723.18
+   ],
+   [
+    "2026-11-30",
+    783700.77
+   ]
+  ],
+  "by_reason": {
+   "stop": 3,
+   "exit_signal": 60,
+   "time": 5
+  }
+ },
+ "HBH-01": {
+  "trades": 13,
+  "wins": 3,
+  "win_rate": 23.1,
+  "net": -18527.79,
+  "return_pct": -1.853,
+  "profit_factor": 0.79,
+  "max_dd_pct": 3.16,
+  "days_traded": 10,
+  "green_days": 3,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-12",
+    988342.44
+   ],
+   [
+    "2026-10-15",
+    974964.97
+   ],
+   [
+    "2026-10-16",
+    974177.51
+   ],
+   [
+    "2026-10-23",
+    997354.2
+   ],
+   [
+    "2026-10-27",
+    985425.98
+   ],
+   [
+    "2026-10-30",
+    986892.76
+   ],
+   [
+    "2026-11-03",
+    968399.96
+   ],
+   [
+    "2026-11-11",
+    993204.99
+   ],
+   [
+    "2026-11-17",
+    991350.08
+   ],
+   [
+    "2026-11-20",
+    981472.21
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 8,
+   "time": 4
+  }
+ },
+ "KSH-01": {
+  "trades": 90,
+  "wins": 32,
+  "win_rate": 35.6,
+  "net": 33693.94,
+  "return_pct": 3.369,
+  "profit_factor": 1.06,
+  "max_dd_pct": 6.58,
+  "days_traded": 38,
+  "green_days": 21,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1038733.72
+   ],
+   [
+    "2026-10-06",
+    1024972.05
+   ],
+   [
+    "2026-10-07",
+    990804.58
+   ],
+   [
+    "2026-10-08",
+    1009002.81
+   ],
+   [
+    "2026-10-09",
+    1004976.83
+   ],
+   [
+    "2026-10-12",
+    1009130.32
+   ],
+   [
+    "2026-10-13",
+    993813.67
+   ],
+   [
+    "2026-10-14",
+    991892.84
+   ],
+   [
+    "2026-10-15",
+    1000027.17
+   ],
+   [
+    "2026-10-16",
+    1008696.71
+   ],
+   [
+    "2026-10-19",
+    970343.29
+   ],
+   [
+    "2026-10-21",
+    973053.5
+   ],
+   [
+    "2026-10-22",
+    982564.93
+   ],
+   [
+    "2026-10-23",
+    993213.24
+   ],
+   [
+    "2026-10-26",
+    991186.59
+   ],
+   [
+    "2026-10-27",
+    995782.29
+   ],
+   [
+    "2026-10-28",
+    1014650.39
+   ],
+   [
+    "2026-10-29",
+    1033725.15
+   ],
+   [
+    "2026-10-30",
+    998948.01
+   ],
+   [
+    "2026-11-02",
+    996170.5
+   ],
+   [
+    "2026-11-03",
+    989358.14
+   ],
+   [
+    "2026-11-04",
+    1003615.97
+   ],
+   [
+    "2026-11-05",
+    991411.53
+   ],
+   [
+    "2026-11-06",
+    996735.77
+   ],
+   [
+    "2026-11-09",
+    994420.73
+   ],
+   [
+    "2026-11-11",
+    981394.41
+   ],
+   [
+    "2026-11-12",
+    998979.72
+   ],
+   [
+    "2026-11-13",
+    1003665.95
+   ],
+   [
+    "2026-11-16",
+    1004226.29
+   ],
+   [
+    "2026-11-17",
+    1084808.14
+   ],
+   [
+    "2026-11-18",
+    1060081.7
+   ],
+   [
+    "2026-11-19",
+    1040121.53
+   ],
+   [
+    "2026-11-20",
+    1049957.28
+   ],
+   [
+    "2026-11-23",
+    1062473.38
+   ],
+   [
+    "2026-11-25",
+    1065962.78
+   ],
+   [
+    "2026-11-26",
+    1040153.46
+   ],
+   [
+    "2026-11-27",
+    1032977.54
+   ],
+   [
+    "2026-11-30",
+    1033693.94
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 90
+  }
+ },
+ "MRK-01": {
+  "trades": 10,
+  "wins": 3,
+  "win_rate": 30.0,
+  "net": -17076.61,
+  "return_pct": -1.708,
+  "profit_factor": 0.7,
+  "max_dd_pct": 5.72,
+  "days_traded": 10,
+  "green_days": 3,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    988173.17
+   ],
+   [
+    "2026-10-09",
+    977509.75
+   ],
+   [
+    "2026-10-14",
+    970332.12
+   ],
+   [
+    "2026-10-15",
+    958821.54
+   ],
+   [
+    "2026-10-21",
+    953803.12
+   ],
+   [
+    "2026-10-23",
+    943427.26
+   ],
+   [
+    "2026-10-26",
+    942771.19
+   ],
+   [
+    "2026-11-05",
+    958606.07
+   ],
+   [
+    "2026-11-19",
+    982409.0
+   ],
+   [
+    "2026-11-25",
+    982923.39
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 4,
+   "time": 6
+  }
+ },
+ "MRK-02": {
+  "trades": 62,
+  "wins": 22,
+  "win_rate": 35.5,
+  "net": 399698.45,
+  "return_pct": 39.97,
+  "profit_factor": 1.79,
+  "max_dd_pct": 9.32,
+  "days_traded": 35,
+  "green_days": 19,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    986936.73
+   ],
+   [
+    "2026-10-07",
+    986303.06
+   ],
+   [
+    "2026-10-08",
+    1033515.31
+   ],
+   [
+    "2026-10-09",
+    1059421.3
+   ],
+   [
+    "2026-10-12",
+    1096303.07
+   ],
+   [
+    "2026-10-13",
+    1150520.55
+   ],
+   [
+    "2026-10-14",
+    1152285.06
+   ],
+   [
+    "2026-10-15",
+    1199978.74
+   ],
+   [
+    "2026-10-16",
+    1213877.48
+   ],
+   [
+    "2026-10-19",
+    1175957.63
+   ],
+   [
+    "2026-10-21",
+    1166929.8
+   ],
+   [
+    "2026-10-22",
+    1160991.61
+   ],
+   [
+    "2026-10-23",
+    1200252.99
+   ],
+   [
+    "2026-10-26",
+    1190690.63
+   ],
+   [
+    "2026-10-27",
+    1221362.63
+   ],
+   [
+    "2026-10-28",
+    1199327.34
+   ],
+   [
+    "2026-10-29",
+    1187854.7
+   ],
+   [
+    "2026-10-30",
+    1189140.4
+   ],
+   [
+    "2026-11-02",
+    1189473.1
+   ],
+   [
+    "2026-11-03",
+    1153797.18
+   ],
+   [
+    "2026-11-04",
+    1171342.51
+   ],
+   [
+    "2026-11-06",
+    1265619.07
+   ],
+   [
+    "2026-11-09",
+    1199045.8
+   ],
+   [
+    "2026-11-11",
+    1251724.51
+   ],
+   [
+    "2026-11-12",
+    1218465.78
+   ],
+   [
+    "2026-11-13",
+    1209489.9
+   ],
+   [
+    "2026-11-16",
+    1187406.12
+   ],
+   [
+    "2026-11-17",
+    1147715.68
+   ],
+   [
+    "2026-11-19",
+    1280929.18
+   ],
+   [
+    "2026-11-20",
+    1372319.67
+   ],
+   [
+    "2026-11-23",
+    1379104.57
+   ],
+   [
+    "2026-11-25",
+    1351924.17
+   ],
+   [
+    "2026-11-26",
+    1322864.23
+   ],
+   [
+    "2026-11-27",
+    1387590.14
+   ],
+   [
+    "2026-11-30",
+    1399698.45
+   ]
+  ],
+  "by_reason": {
+   "stop": 7,
+   "exit_signal": 38,
+   "time": 17
+  }
+ },
+ "MRK-03": {
+  "trades": 38,
+  "wins": 22,
+  "win_rate": 57.9,
+  "net": 191604.79,
+  "return_pct": 19.16,
+  "profit_factor": 2.07,
+  "max_dd_pct": 3.22,
+  "days_traded": 25,
+  "green_days": 17,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1032729.33
+   ],
+   [
+    "2026-10-07",
+    1013688.41
+   ],
+   [
+    "2026-10-13",
+    1025322.85
+   ],
+   [
+    "2026-10-14",
+    999511.39
+   ],
+   [
+    "2026-10-15",
+    1021001.9
+   ],
+   [
+    "2026-10-16",
+    1043517.51
+   ],
+   [
+    "2026-10-19",
+    1036295.93
+   ],
+   [
+    "2026-10-21",
+    1042594.92
+   ],
+   [
+    "2026-10-22",
+    1034477.29
+   ],
+   [
+    "2026-10-23",
+    1048439.05
+   ],
+   [
+    "2026-10-27",
+    1044067.68
+   ],
+   [
+    "2026-10-28",
+    1053086.41
+   ],
+   [
+    "2026-10-29",
+    1072304.99
+   ],
+   [
+    "2026-10-30",
+    1098770.02
+   ],
+   [
+    "2026-11-04",
+    1106080.9
+   ],
+   [
+    "2026-11-06",
+    1131751.97
+   ],
+   [
+    "2026-11-09",
+    1122949.25
+   ],
+   [
+    "2026-11-13",
+    1121704.19
+   ],
+   [
+    "2026-11-16",
+    1126042.39
+   ],
+   [
+    "2026-11-17",
+    1146053.56
+   ],
+   [
+    "2026-11-18",
+    1152265.47
+   ],
+   [
+    "2026-11-20",
+    1168346.25
+   ],
+   [
+    "2026-11-26",
+    1154019.05
+   ],
+   [
+    "2026-11-27",
+    1166012.99
+   ],
+   [
+    "2026-11-30",
+    1191604.79
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 34,
+   "time": 3
+  }
+ },
+ "MRK-04": {
+  "trades": 5,
+  "wins": 3,
+  "win_rate": 60.0,
+  "net": 25689.48,
+  "return_pct": 2.569,
+  "profit_factor": 2.16,
+  "max_dd_pct": 0.0,
+  "days_traded": 3,
+  "green_days": 3,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-28",
+    1007730.34
+   ],
+   [
+    "2026-11-16",
+    1008537.05
+   ],
+   [
+    "2026-11-17",
+    1025689.48
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 5
+  }
+ },
+ "NJT-01": {
+  "trades": 60,
+  "wins": 22,
+  "win_rate": 36.7,
+  "net": 88394.31,
+  "return_pct": 8.839,
+  "profit_factor": 1.22,
+  "max_dd_pct": 6.1,
+  "days_traded": 30,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1006357.29
+   ],
+   [
+    "2026-10-07",
+    983902.5
+   ],
+   [
+    "2026-10-09",
+    986117.3
+   ],
+   [
+    "2026-10-12",
+    991268.71
+   ],
+   [
+    "2026-10-14",
+    977720.93
+   ],
+   [
+    "2026-10-15",
+    963595.07
+   ],
+   [
+    "2026-10-16",
+    955815.51
+   ],
+   [
+    "2026-10-19",
+    970835.7
+   ],
+   [
+    "2026-10-21",
+    962896.87
+   ],
+   [
+    "2026-10-22",
+    974117.49
+   ],
+   [
+    "2026-10-23",
+    974121.4
+   ],
+   [
+    "2026-10-26",
+    1001005.65
+   ],
+   [
+    "2026-10-27",
+    985609.27
+   ],
+   [
+    "2026-10-28",
+    974498.0
+   ],
+   [
+    "2026-10-30",
+    970742.63
+   ],
+   [
+    "2026-11-02",
+    944994.13
+   ],
+   [
+    "2026-11-03",
+    1018765.61
+   ],
+   [
+    "2026-11-04",
+    1008947.09
+   ],
+   [
+    "2026-11-05",
+    998993.1
+   ],
+   [
+    "2026-11-06",
+    1008438.93
+   ],
+   [
+    "2026-11-09",
+    1021846.79
+   ],
+   [
+    "2026-11-11",
+    1027275.21
+   ],
+   [
+    "2026-11-12",
+    1013676.14
+   ],
+   [
+    "2026-11-13",
+    1044321.16
+   ],
+   [
+    "2026-11-16",
+    1031864.31
+   ],
+   [
+    "2026-11-17",
+    1013604.82
+   ],
+   [
+    "2026-11-18",
+    1035905.63
+   ],
+   [
+    "2026-11-20",
+    1058815.85
+   ],
+   [
+    "2026-11-26",
+    1051862.19
+   ],
+   [
+    "2026-11-27",
+    1088394.31
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 56,
+   "time": 4
+  }
+ },
+ "PRT-06": {
+  "trades": 29,
+  "wins": 9,
+  "win_rate": 31.0,
+  "net": -123233.22,
+  "return_pct": -12.323,
+  "profit_factor": 0.49,
+  "max_dd_pct": 12.32,
+  "days_traded": 21,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    978419.68
+   ],
+   [
+    "2026-10-08",
+    976631.39
+   ],
+   [
+    "2026-10-09",
+    954299.67
+   ],
+   [
+    "2026-10-12",
+    969219.41
+   ],
+   [
+    "2026-10-13",
+    951465.46
+   ],
+   [
+    "2026-10-14",
+    956396.59
+   ],
+   [
+    "2026-10-16",
+    940914.84
+   ],
+   [
+    "2026-10-23",
+    960589.27
+   ],
+   [
+    "2026-10-27",
+    945017.45
+   ],
+   [
+    "2026-10-28",
+    935958.22
+   ],
+   [
+    "2026-10-30",
+    953845.7
+   ],
+   [
+    "2026-11-02",
+    956492.68
+   ],
+   [
+    "2026-11-03",
+    906907.61
+   ],
+   [
+    "2026-11-04",
+    906825.91
+   ],
+   [
+    "2026-11-09",
+    917350.28
+   ],
+   [
+    "2026-11-11",
+    904912.05
+   ],
+   [
+    "2026-11-16",
+    926459.7
+   ],
+   [
+    "2026-11-19",
+    913332.48
+   ],
+   [
+    "2026-11-20",
+    902374.81
+   ],
+   [
+    "2026-11-25",
+    888287.05
+   ],
+   [
+    "2026-11-30",
+    876766.78
+   ]
+  ],
+  "by_reason": {
+   "stop": 3,
+   "exit_signal": 23,
+   "time": 3
+  }
+ },
+ "RJU-01": {
+  "trades": 29,
+  "wins": 16,
+  "win_rate": 55.2,
+  "net": 61726.21,
+  "return_pct": 6.173,
+  "profit_factor": 1.98,
+  "max_dd_pct": 1.37,
+  "days_traded": 18,
+  "green_days": 10,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    1005912.85
+   ],
+   [
+    "2026-10-13",
+    1035880.8
+   ],
+   [
+    "2026-10-14",
+    1042829.79
+   ],
+   [
+    "2026-10-19",
+    1042764.64
+   ],
+   [
+    "2026-10-21",
+    1042814.39
+   ],
+   [
+    "2026-10-23",
+    1028568.81
+   ],
+   [
+    "2026-10-26",
+    1038418.51
+   ],
+   [
+    "2026-10-27",
+    1033715.9
+   ],
+   [
+    "2026-11-12",
+    1030947.25
+   ],
+   [
+    "2026-11-13",
+    1031572.01
+   ],
+   [
+    "2026-11-16",
+    1046213.96
+   ],
+   [
+    "2026-11-18",
+    1052817.68
+   ],
+   [
+    "2026-11-19",
+    1060156.41
+   ],
+   [
+    "2026-11-20",
+    1059296.93
+   ],
+   [
+    "2026-11-25",
+    1058860.74
+   ],
+   [
+    "2026-11-26",
+    1062450.26
+   ],
+   [
+    "2026-11-27",
+    1061964.23
+   ],
+   [
+    "2026-11-30",
+    1061726.21
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 29
+  }
+ },
+ "SBH-03": {
+  "trades": 22,
+  "wins": 6,
+  "win_rate": 27.3,
+  "net": -142948.56,
+  "return_pct": -14.295,
+  "profit_factor": 0.23,
+  "max_dd_pct": 15.04,
+  "days_traded": 18,
+  "green_days": 3,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    995237.52
+   ],
+   [
+    "2026-10-09",
+    1005209.35
+   ],
+   [
+    "2026-10-12",
+    990711.99
+   ],
+   [
+    "2026-10-13",
+    975907.5
+   ],
+   [
+    "2026-10-14",
+    965894.06
+   ],
+   [
+    "2026-10-16",
+    948750.84
+   ],
+   [
+    "2026-10-22",
+    942378.99
+   ],
+   [
+    "2026-10-23",
+    938144.13
+   ],
+   [
+    "2026-10-26",
+    949963.23
+   ],
+   [
+    "2026-10-29",
+    947537.12
+   ],
+   [
+    "2026-10-30",
+    937455.96
+   ],
+   [
+    "2026-11-02",
+    924100.25
+   ],
+   [
+    "2026-11-06",
+    913289.62
+   ],
+   [
+    "2026-11-09",
+    903880.15
+   ],
+   [
+    "2026-11-13",
+    876532.71
+   ],
+   [
+    "2026-11-17",
+    862495.59
+   ],
+   [
+    "2026-11-19",
+    854034.22
+   ],
+   [
+    "2026-11-30",
+    857051.44
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 20,
+   "time": 1
+  }
+ },
+ "SDI-01": {
+  "trades": 45,
+  "wins": 24,
+  "win_rate": 53.3,
+  "net": 77027.03,
+  "return_pct": 7.703,
+  "profit_factor": 1.34,
+  "max_dd_pct": 5.35,
+  "days_traded": 30,
+  "green_days": 17,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    994494.82
+   ],
+   [
+    "2026-10-06",
+    957324.1
+   ],
+   [
+    "2026-10-07",
+    977682.55
+   ],
+   [
+    "2026-10-08",
+    990654.72
+   ],
+   [
+    "2026-10-09",
+    983724.83
+   ],
+   [
+    "2026-10-13",
+    1011374.5
+   ],
+   [
+    "2026-10-14",
+    1035575.76
+   ],
+   [
+    "2026-10-15",
+    1038835.68
+   ],
+   [
+    "2026-10-21",
+    1046758.5
+   ],
+   [
+    "2026-10-22",
+    1019859.83
+   ],
+   [
+    "2026-10-23",
+    1010479.41
+   ],
+   [
+    "2026-10-27",
+    990800.5
+   ],
+   [
+    "2026-10-28",
+    1014853.5
+   ],
+   [
+    "2026-10-30",
+    1000760.7
+   ],
+   [
+    "2026-11-03",
+    1022508.72
+   ],
+   [
+    "2026-11-04",
+    1039109.24
+   ],
+   [
+    "2026-11-05",
+    1032008.66
+   ],
+   [
+    "2026-11-06",
+    1050223.02
+   ],
+   [
+    "2026-11-09",
+    1038494.85
+   ],
+   [
+    "2026-11-11",
+    1063797.37
+   ],
+   [
+    "2026-11-13",
+    1073524.4
+   ],
+   [
+    "2026-11-16",
+    1063094.06
+   ],
+   [
+    "2026-11-17",
+    1067080.43
+   ],
+   [
+    "2026-11-18",
+    1069239.01
+   ],
+   [
+    "2026-11-19",
+    1082042.75
+   ],
+   [
+    "2026-11-20",
+    1077859.21
+   ],
+   [
+    "2026-11-25",
+    1077879.31
+   ],
+   [
+    "2026-11-26",
+    1075285.12
+   ],
+   [
+    "2026-11-27",
+    1079499.52
+   ],
+   [
+    "2026-11-30",
+    1077027.03
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 42,
+   "time": 1
+  }
+ },
+ "SDI-02": {
+  "trades": 34,
+  "wins": 14,
+  "win_rate": 41.2,
+  "net": -11784.63,
+  "return_pct": -1.178,
+  "profit_factor": 0.92,
+  "max_dd_pct": 6.93,
+  "days_traded": 25,
+  "green_days": 12,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    1000543.11
+   ],
+   [
+    "2026-10-06",
+    963372.39
+   ],
+   [
+    "2026-10-07",
+    967907.86
+   ],
+   [
+    "2026-10-08",
+    981620.0
+   ],
+   [
+    "2026-10-09",
+    975409.89
+   ],
+   [
+    "2026-10-12",
+    970454.68
+   ],
+   [
+    "2026-10-13",
+    953571.96
+   ],
+   [
+    "2026-10-14",
+    975084.19
+   ],
+   [
+    "2026-10-15",
+    978072.45
+   ],
+   [
+    "2026-10-19",
+    987302.79
+   ],
+   [
+    "2026-10-22",
+    982188.26
+   ],
+   [
+    "2026-10-23",
+    965375.89
+   ],
+   [
+    "2026-10-26",
+    956874.18
+   ],
+   [
+    "2026-10-27",
+    951937.21
+   ],
+   [
+    "2026-10-30",
+    938928.47
+   ],
+   [
+    "2026-11-04",
+    940494.32
+   ],
+   [
+    "2026-11-05",
+    931211.58
+   ],
+   [
+    "2026-11-09",
+    979412.19
+   ],
+   [
+    "2026-11-11",
+    981223.32
+   ],
+   [
+    "2026-11-16",
+    979087.56
+   ],
+   [
+    "2026-11-19",
+    983751.97
+   ],
+   [
+    "2026-11-20",
+    980421.52
+   ],
+   [
+    "2026-11-26",
+    983230.94
+   ],
+   [
+    "2026-11-27",
+    994632.9
+   ],
+   [
+    "2026-11-30",
+    988215.37
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 32,
+   "time": 1
+  }
+ },
+ "SIM-03": {
+  "trades": 27,
+  "wins": 12,
+  "win_rate": 44.4,
+  "net": 46274.32,
+  "return_pct": 4.627,
+  "profit_factor": 1.87,
+  "max_dd_pct": 1.57,
+  "days_traded": 14,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-12",
+    995433.46
+   ],
+   [
+    "2026-10-15",
+    1011092.93
+   ],
+   [
+    "2026-10-23",
+    1005329.94
+   ],
+   [
+    "2026-10-28",
+    1006926.89
+   ],
+   [
+    "2026-10-29",
+    1013526.43
+   ],
+   [
+    "2026-11-02",
+    1015037.79
+   ],
+   [
+    "2026-11-06",
+    1044876.64
+   ],
+   [
+    "2026-11-11",
+    1035655.9
+   ],
+   [
+    "2026-11-13",
+    1028498.99
+   ],
+   [
+    "2026-11-16",
+    1029805.19
+   ],
+   [
+    "2026-11-17",
+    1056906.21
+   ],
+   [
+    "2026-11-18",
+    1055725.62
+   ],
+   [
+    "2026-11-26",
+    1046276.51
+   ],
+   [
+    "2026-11-27",
+    1046274.32
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 24,
+   "time": 3
+  }
+ },
+ "SMH-01": {
+  "trades": 61,
+  "wins": 22,
+  "win_rate": 36.1,
+  "net": 64652.14,
+  "return_pct": 6.465,
+  "profit_factor": 1.16,
+  "max_dd_pct": 7.98,
+  "days_traded": 35,
+  "green_days": 16,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    993553.71
+   ],
+   [
+    "2026-10-07",
+    956344.41
+   ],
+   [
+    "2026-10-08",
+    986156.22
+   ],
+   [
+    "2026-10-09",
+    993337.32
+   ],
+   [
+    "2026-10-12",
+    976068.3
+   ],
+   [
+    "2026-10-13",
+    1010286.02
+   ],
+   [
+    "2026-10-14",
+    980042.19
+   ],
+   [
+    "2026-10-15",
+    1011511.99
+   ],
+   [
+    "2026-10-16",
+    994788.03
+   ],
+   [
+    "2026-10-19",
+    1001923.74
+   ],
+   [
+    "2026-10-21",
+    1010366.51
+   ],
+   [
+    "2026-10-22",
+    990777.06
+   ],
+   [
+    "2026-10-23",
+    970388.32
+   ],
+   [
+    "2026-10-26",
+    982021.88
+   ],
+   [
+    "2026-10-27",
+    971444.08
+   ],
+   [
+    "2026-10-28",
+    963629.08
+   ],
+   [
+    "2026-10-29",
+    996627.94
+   ],
+   [
+    "2026-10-30",
+    1051193.15
+   ],
+   [
+    "2026-11-02",
+    1022219.08
+   ],
+   [
+    "2026-11-04",
+    1010656.01
+   ],
+   [
+    "2026-11-06",
+    1054541.17
+   ],
+   [
+    "2026-11-09",
+    1039943.76
+   ],
+   [
+    "2026-11-11",
+    1048881.22
+   ],
+   [
+    "2026-11-12",
+    1044105.84
+   ],
+   [
+    "2026-11-13",
+    1011560.75
+   ],
+   [
+    "2026-11-16",
+    992870.12
+   ],
+   [
+    "2026-11-17",
+    986389.67
+   ],
+   [
+    "2026-11-18",
+    970367.86
+   ],
+   [
+    "2026-11-19",
+    991415.2
+   ],
+   [
+    "2026-11-20",
+    1052402.8
+   ],
+   [
+    "2026-11-23",
+    1058218.42
+   ],
+   [
+    "2026-11-25",
+    1050051.65
+   ],
+   [
+    "2026-11-26",
+    1011598.27
+   ],
+   [
+    "2026-11-27",
+    1055435.83
+   ],
+   [
+    "2026-11-30",
+    1064652.14
+   ]
+  ],
+  "by_reason": {
+   "stop": 5,
+   "exit_signal": 38,
+   "time": 18
+  }
+ },
+ "SMH-02": {
+  "trades": 38,
+  "wins": 17,
+  "win_rate": 44.7,
+  "net": 230262.56,
+  "return_pct": 23.026,
+  "profit_factor": 2.65,
+  "max_dd_pct": 4.21,
+  "days_traded": 26,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1011534.18
+   ],
+   [
+    "2026-10-07",
+    990877.29
+   ],
+   [
+    "2026-10-08",
+    1038063.33
+   ],
+   [
+    "2026-10-12",
+    1055184.13
+   ],
+   [
+    "2026-10-13",
+    1099345.51
+   ],
+   [
+    "2026-10-14",
+    1089636.25
+   ],
+   [
+    "2026-10-15",
+    1126479.08
+   ],
+   [
+    "2026-10-16",
+    1125345.23
+   ],
+   [
+    "2026-10-19",
+    1117607.96
+   ],
+   [
+    "2026-10-21",
+    1126275.0
+   ],
+   [
+    "2026-10-22",
+    1113758.89
+   ],
+   [
+    "2026-10-26",
+    1094786.84
+   ],
+   [
+    "2026-10-27",
+    1079070.68
+   ],
+   [
+    "2026-10-28",
+    1081245.21
+   ],
+   [
+    "2026-10-29",
+    1111097.33
+   ],
+   [
+    "2026-11-04",
+    1112332.14
+   ],
+   [
+    "2026-11-06",
+    1149386.89
+   ],
+   [
+    "2026-11-09",
+    1128141.47
+   ],
+   [
+    "2026-11-12",
+    1129520.34
+   ],
+   [
+    "2026-11-13",
+    1129018.51
+   ],
+   [
+    "2026-11-16",
+    1113484.74
+   ],
+   [
+    "2026-11-17",
+    1133909.24
+   ],
+   [
+    "2026-11-19",
+    1173044.05
+   ],
+   [
+    "2026-11-20",
+    1198080.29
+   ],
+   [
+    "2026-11-26",
+    1193704.41
+   ],
+   [
+    "2026-11-27",
+    1230262.56
+   ]
+  ],
+  "by_reason": {
+   "stop": 6,
+   "exit_signal": 20,
+   "time": 12
+  }
+ },
+ "SMH-03": {
+  "trades": 73,
+  "wins": 25,
+  "win_rate": 34.2,
+  "net": 97067.3,
+  "return_pct": 9.707,
+  "profit_factor": 1.17,
+  "max_dd_pct": 12.81,
+  "days_traded": 35,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    977209.91
+   ],
+   [
+    "2026-10-07",
+    945747.84
+   ],
+   [
+    "2026-10-09",
+    967193.81
+   ],
+   [
+    "2026-10-12",
+    961011.71
+   ],
+   [
+    "2026-10-13",
+    1089943.6
+   ],
+   [
+    "2026-10-14",
+    1071125.36
+   ],
+   [
+    "2026-10-15",
+    1142465.84
+   ],
+   [
+    "2026-10-16",
+    1161482.12
+   ],
+   [
+    "2026-10-19",
+    1165491.88
+   ],
+   [
+    "2026-10-21",
+    1182961.26
+   ],
+   [
+    "2026-10-22",
+    1137808.11
+   ],
+   [
+    "2026-10-23",
+    1195370.14
+   ],
+   [
+    "2026-10-26",
+    1139726.3
+   ],
+   [
+    "2026-10-27",
+    1130145.57
+   ],
+   [
+    "2026-10-28",
+    1135679.06
+   ],
+   [
+    "2026-10-29",
+    1189537.7
+   ],
+   [
+    "2026-10-30",
+    1251671.57
+   ],
+   [
+    "2026-11-02",
+    1242908.01
+   ],
+   [
+    "2026-11-03",
+    1226747.49
+   ],
+   [
+    "2026-11-04",
+    1217283.12
+   ],
+   [
+    "2026-11-05",
+    1212094.73
+   ],
+   [
+    "2026-11-06",
+    1220864.17
+   ],
+   [
+    "2026-11-09",
+    1190345.5
+   ],
+   [
+    "2026-11-11",
+    1194261.17
+   ],
+   [
+    "2026-11-12",
+    1170505.22
+   ],
+   [
+    "2026-11-13",
+    1134392.65
+   ],
+   [
+    "2026-11-16",
+    1115966.96
+   ],
+   [
+    "2026-11-17",
+    1092172.58
+   ],
+   [
+    "2026-11-18",
+    1110007.51
+   ],
+   [
+    "2026-11-19",
+    1100710.36
+   ],
+   [
+    "2026-11-20",
+    1091296.22
+   ],
+   [
+    "2026-11-25",
+    1111852.72
+   ],
+   [
+    "2026-11-26",
+    1094595.08
+   ],
+   [
+    "2026-11-27",
+    1104256.0
+   ],
+   [
+    "2026-11-30",
+    1097067.3
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 69,
+   "time": 3
+  }
+ },
+ "SMT-01": {
+  "trades": 69,
+  "wins": 26,
+  "win_rate": 37.7,
+  "net": -4031.31,
+  "return_pct": -0.403,
+  "profit_factor": 0.99,
+  "max_dd_pct": 7.32,
+  "days_traded": 36,
+  "green_days": 21,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    959674.66
+   ],
+   [
+    "2026-10-06",
+    981672.89
+   ],
+   [
+    "2026-10-07",
+    930577.09
+   ],
+   [
+    "2026-10-08",
+    926760.79
+   ],
+   [
+    "2026-10-09",
+    933016.26
+   ],
+   [
+    "2026-10-12",
+    957608.61
+   ],
+   [
+    "2026-10-13",
+    977222.6
+   ],
+   [
+    "2026-10-14",
+    990688.92
+   ],
+   [
+    "2026-10-15",
+    1000884.75
+   ],
+   [
+    "2026-10-16",
+    990690.84
+   ],
+   [
+    "2026-10-19",
+    976266.24
+   ],
+   [
+    "2026-10-21",
+    978179.05
+   ],
+   [
+    "2026-10-22",
+    988528.09
+   ],
+   [
+    "2026-10-23",
+    981485.65
+   ],
+   [
+    "2026-10-26",
+    1001087.86
+   ],
+   [
+    "2026-10-27",
+    1015018.46
+   ],
+   [
+    "2026-10-28",
+    978088.43
+   ],
+   [
+    "2026-10-29",
+    997952.2
+   ],
+   [
+    "2026-10-30",
+    969727.44
+   ],
+   [
+    "2026-11-02",
+    950473.77
+   ],
+   [
+    "2026-11-03",
+    964459.48
+   ],
+   [
+    "2026-11-04",
+    964104.88
+   ],
+   [
+    "2026-11-05",
+    971185.22
+   ],
+   [
+    "2026-11-06",
+    999270.5
+   ],
+   [
+    "2026-11-09",
+    990316.34
+   ],
+   [
+    "2026-11-11",
+    995194.33
+   ],
+   [
+    "2026-11-12",
+    991254.58
+   ],
+   [
+    "2026-11-13",
+    970361.4
+   ],
+   [
+    "2026-11-16",
+    959273.36
+   ],
+   [
+    "2026-11-17",
+    961992.26
+   ],
+   [
+    "2026-11-19",
+    973760.63
+   ],
+   [
+    "2026-11-20",
+    995082.38
+   ],
+   [
+    "2026-11-25",
+    1009409.83
+   ],
+   [
+    "2026-11-26",
+    964211.74
+   ],
+   [
+    "2026-11-27",
+    979367.67
+   ],
+   [
+    "2026-11-30",
+    995968.69
+   ]
+  ],
+  "by_reason": {
+   "stop": 5,
+   "exit_signal": 54,
+   "time": 10
+  }
+ },
+ "STS-03": {
+  "trades": 68,
+  "wins": 28,
+  "win_rate": 41.2,
+  "net": 17839.35,
+  "return_pct": 1.784,
+  "profit_factor": 1.04,
+  "max_dd_pct": 14.47,
+  "days_traded": 31,
+  "green_days": 14,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1020723.84
+   ],
+   [
+    "2026-10-07",
+    1036134.34
+   ],
+   [
+    "2026-10-08",
+    1089044.12
+   ],
+   [
+    "2026-10-09",
+    1059827.51
+   ],
+   [
+    "2026-10-12",
+    1088813.12
+   ],
+   [
+    "2026-10-13",
+    1140873.92
+   ],
+   [
+    "2026-10-14",
+    1111221.11
+   ],
+   [
+    "2026-10-15",
+    1118458.05
+   ],
+   [
+    "2026-10-16",
+    1084577.5
+   ],
+   [
+    "2026-10-19",
+    1075556.72
+   ],
+   [
+    "2026-10-21",
+    1060019.21
+   ],
+   [
+    "2026-10-22",
+    1055162.63
+   ],
+   [
+    "2026-10-23",
+    1030280.48
+   ],
+   [
+    "2026-10-27",
+    1052550.46
+   ],
+   [
+    "2026-10-28",
+    1041081.27
+   ],
+   [
+    "2026-10-29",
+    1067071.56
+   ],
+   [
+    "2026-10-30",
+    1049392.83
+   ],
+   [
+    "2026-11-02",
+    1024403.69
+   ],
+   [
+    "2026-11-04",
+    1025119.18
+   ],
+   [
+    "2026-11-05",
+    1036517.13
+   ],
+   [
+    "2026-11-06",
+    1038302.43
+   ],
+   [
+    "2026-11-09",
+    1012592.66
+   ],
+   [
+    "2026-11-11",
+    1006953.79
+   ],
+   [
+    "2026-11-12",
+    1001521.95
+   ],
+   [
+    "2026-11-16",
+    992076.61
+   ],
+   [
+    "2026-11-19",
+    1032072.03
+   ],
+   [
+    "2026-11-20",
+    1015022.99
+   ],
+   [
+    "2026-11-25",
+    1011432.76
+   ],
+   [
+    "2026-11-26",
+    975771.95
+   ],
+   [
+    "2026-11-27",
+    1008903.58
+   ],
+   [
+    "2026-11-30",
+    1017839.35
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 62,
+   "time": 5
+  }
+ },
+ "TAI-01": {
+  "trades": 14,
+  "wins": 7,
+  "win_rate": 50.0,
+  "net": 58072.04,
+  "return_pct": 5.807,
+  "profit_factor": 2.48,
+  "max_dd_pct": 1.97,
+  "days_traded": 10,
+  "green_days": 6,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-13",
+    1019613.99
+   ],
+   [
+    "2026-10-21",
+    1021528.07
+   ],
+   [
+    "2026-10-27",
+    1015165.89
+   ],
+   [
+    "2026-10-28",
+    1021937.9
+   ],
+   [
+    "2026-11-13",
+    1009299.97
+   ],
+   [
+    "2026-11-16",
+    1008673.3
+   ],
+   [
+    "2026-11-18",
+    1001806.81
+   ],
+   [
+    "2026-11-19",
+    1048110.56
+   ],
+   [
+    "2026-11-27",
+    1052538.37
+   ],
+   [
+    "2026-11-30",
+    1058072.04
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 4,
+   "time": 9
+  }
+ },
+ "TCH-11": {
+  "trades": 43,
+  "wins": 18,
+  "win_rate": 41.9,
+  "net": 75802.79,
+  "return_pct": 7.58,
+  "profit_factor": 1.53,
+  "max_dd_pct": 5.1,
+  "days_traded": 34,
+  "green_days": 15,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-06",
+    1005811.5
+   ],
+   [
+    "2026-10-07",
+    987016.84
+   ],
+   [
+    "2026-10-08",
+    1002521.75
+   ],
+   [
+    "2026-10-09",
+    1004560.56
+   ],
+   [
+    "2026-10-12",
+    1016620.43
+   ],
+   [
+    "2026-10-13",
+    1046675.76
+   ],
+   [
+    "2026-10-14",
+    1030202.63
+   ],
+   [
+    "2026-10-15",
+    1054270.43
+   ],
+   [
+    "2026-10-16",
+    1054588.86
+   ],
+   [
+    "2026-10-19",
+    1049048.21
+   ],
+   [
+    "2026-10-21",
+    1045311.52
+   ],
+   [
+    "2026-10-22",
+    1040560.14
+   ],
+   [
+    "2026-10-23",
+    1037836.96
+   ],
+   [
+    "2026-10-26",
+    1025348.17
+   ],
+   [
+    "2026-10-27",
+    1015702.81
+   ],
+   [
+    "2026-10-28",
+    1000834.53
+   ],
+   [
+    "2026-10-29",
+    1019054.86
+   ],
+   [
+    "2026-10-30",
+    1007991.01
+   ],
+   [
+    "2026-11-02",
+    1005017.41
+   ],
+   [
+    "2026-11-03",
+    1009941.32
+   ],
+   [
+    "2026-11-04",
+    1005983.86
+   ],
+   [
+    "2026-11-05",
+    1013857.23
+   ],
+   [
+    "2026-11-06",
+    1054054.1
+   ],
+   [
+    "2026-11-09",
+    1051587.29
+   ],
+   [
+    "2026-11-11",
+    1046501.55
+   ],
+   [
+    "2026-11-13",
+    1041526.88
+   ],
+   [
+    "2026-11-16",
+    1034390.6
+   ],
+   [
+    "2026-11-17",
+    1032035.14
+   ],
+   [
+    "2026-11-18",
+    1030984.84
+   ],
+   [
+    "2026-11-20",
+    1055544.63
+   ],
+   [
+    "2026-11-23",
+    1059008.45
+   ],
+   [
+    "2026-11-26",
+    1051931.74
+   ],
+   [
+    "2026-11-27",
+    1068506.15
+   ],
+   [
+    "2026-11-30",
+    1075802.79
+   ]
+  ],
+  "by_reason": {
+   "stop": 5,
+   "exit_signal": 18,
+   "time": 20
+  }
+ },
+ "TCI-07": {
+  "trades": 24,
+  "wins": 9,
+  "win_rate": 37.5,
+  "net": 5810.29,
+  "return_pct": 0.581,
+  "profit_factor": 1.04,
+  "max_dd_pct": 10.54,
+  "days_traded": 18,
+  "green_days": 7,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    989490.66
+   ],
+   [
+    "2026-10-09",
+    994368.28
+   ],
+   [
+    "2026-10-12",
+    1026258.17
+   ],
+   [
+    "2026-10-14",
+    1052296.78
+   ],
+   [
+    "2026-10-16",
+    1085184.91
+   ],
+   [
+    "2026-10-22",
+    1073494.39
+   ],
+   [
+    "2026-10-27",
+    1071184.42
+   ],
+   [
+    "2026-10-28",
+    1082727.34
+   ],
+   [
+    "2026-11-02",
+    1107354.91
+   ],
+   [
+    "2026-11-03",
+    1073832.51
+   ],
+   [
+    "2026-11-04",
+    1056312.33
+   ],
+   [
+    "2026-11-05",
+    1048796.19
+   ],
+   [
+    "2026-11-09",
+    1042090.89
+   ],
+   [
+    "2026-11-11",
+    1026037.08
+   ],
+   [
+    "2026-11-13",
+    1016200.82
+   ],
+   [
+    "2026-11-16",
+    1001220.38
+   ],
+   [
+    "2026-11-17",
+    990629.82
+   ],
+   [
+    "2026-11-26",
+    1005810.29
+   ]
+  ],
+  "by_reason": {
+   "be_stop": 1,
+   "stop": 1,
+   "exit_signal": 18,
+   "time": 4
+  }
+ },
+ "TDD-04": {
+  "trades": 111,
+  "wins": 39,
+  "win_rate": 35.1,
+  "net": -87621.87,
+  "return_pct": -8.762,
+  "profit_factor": 0.83,
+  "max_dd_pct": 15.9,
+  "days_traded": 37,
+  "green_days": 13,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    991584.63
+   ],
+   [
+    "2026-10-06",
+    964029.79
+   ],
+   [
+    "2026-10-07",
+    953867.57
+   ],
+   [
+    "2026-10-08",
+    949265.87
+   ],
+   [
+    "2026-10-09",
+    970907.08
+   ],
+   [
+    "2026-10-12",
+    1009237.86
+   ],
+   [
+    "2026-10-13",
+    981626.15
+   ],
+   [
+    "2026-10-14",
+    970230.87
+   ],
+   [
+    "2026-10-15",
+    971063.51
+   ],
+   [
+    "2026-10-16",
+    963761.8
+   ],
+   [
+    "2026-10-19",
+    1006324.98
+   ],
+   [
+    "2026-10-21",
+    1025126.6
+   ],
+   [
+    "2026-10-22",
+    1005209.22
+   ],
+   [
+    "2026-10-23",
+    1001245.92
+   ],
+   [
+    "2026-10-26",
+    1003249.95
+   ],
+   [
+    "2026-10-27",
+    946499.46
+   ],
+   [
+    "2026-10-28",
+    932569.71
+   ],
+   [
+    "2026-10-29",
+    917626.76
+   ],
+   [
+    "2026-10-30",
+    890588.67
+   ],
+   [
+    "2026-11-02",
+    896103.44
+   ],
+   [
+    "2026-11-03",
+    884211.9
+   ],
+   [
+    "2026-11-04",
+    896238.11
+   ],
+   [
+    "2026-11-05",
+    898828.72
+   ],
+   [
+    "2026-11-06",
+    902406.39
+   ],
+   [
+    "2026-11-09",
+    898436.24
+   ],
+   [
+    "2026-11-11",
+    889743.92
+   ],
+   [
+    "2026-11-12",
+    886760.67
+   ],
+   [
+    "2026-11-13",
+    905624.06
+   ],
+   [
+    "2026-11-16",
+    893496.22
+   ],
+   [
+    "2026-11-17",
+    892798.56
+   ],
+   [
+    "2026-11-18",
+    885271.73
+   ],
+   [
+    "2026-11-19",
+    881809.93
+   ],
+   [
+    "2026-11-20",
+    886470.33
+   ],
+   [
+    "2026-11-25",
+    885983.93
+   ],
+   [
+    "2026-11-26",
+    880987.27
+   ],
+   [
+    "2026-11-27",
+    862113.87
+   ],
+   [
+    "2026-11-30",
+    912378.13
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 111
+  }
+ },
+ "TOP-01": {
+  "trades": 104,
+  "wins": 31,
+  "win_rate": 29.8,
+  "net": 68314.47,
+  "return_pct": 6.831,
+  "profit_factor": 1.09,
+  "max_dd_pct": 12.47,
+  "days_traded": 37,
+  "green_days": 18,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    989457.13
+   ],
+   [
+    "2026-10-06",
+    994270.84
+   ],
+   [
+    "2026-10-07",
+    949845.63
+   ],
+   [
+    "2026-10-08",
+    994595.45
+   ],
+   [
+    "2026-10-09",
+    983056.82
+   ],
+   [
+    "2026-10-12",
+    1001000.06
+   ],
+   [
+    "2026-10-13",
+    956823.51
+   ],
+   [
+    "2026-10-14",
+    916150.65
+   ],
+   [
+    "2026-10-15",
+    931832.64
+   ],
+   [
+    "2026-10-16",
+    908129.05
+   ],
+   [
+    "2026-10-19",
+    955550.01
+   ],
+   [
+    "2026-10-21",
+    1007127.45
+   ],
+   [
+    "2026-10-22",
+    987691.27
+   ],
+   [
+    "2026-10-23",
+    1012666.07
+   ],
+   [
+    "2026-10-26",
+    983094.26
+   ],
+   [
+    "2026-10-27",
+    950998.28
+   ],
+   [
+    "2026-10-28",
+    964102.02
+   ],
+   [
+    "2026-10-29",
+    972325.62
+   ],
+   [
+    "2026-10-30",
+    994694.32
+   ],
+   [
+    "2026-11-02",
+    980529.93
+   ],
+   [
+    "2026-11-03",
+    937739.02
+   ],
+   [
+    "2026-11-04",
+    930012.36
+   ],
+   [
+    "2026-11-05",
+    951480.74
+   ],
+   [
+    "2026-11-06",
+    1025590.24
+   ],
+   [
+    "2026-11-09",
+    942208.95
+   ],
+   [
+    "2026-11-11",
+    937500.7
+   ],
+   [
+    "2026-11-12",
+    935638.38
+   ],
+   [
+    "2026-11-13",
+    906182.81
+   ],
+   [
+    "2026-11-16",
+    897694.6
+   ],
+   [
+    "2026-11-17",
+    946890.47
+   ],
+   [
+    "2026-11-18",
+    937893.51
+   ],
+   [
+    "2026-11-19",
+    968366.03
+   ],
+   [
+    "2026-11-20",
+    989784.26
+   ],
+   [
+    "2026-11-25",
+    1072397.9
+   ],
+   [
+    "2026-11-26",
+    1040962.33
+   ],
+   [
+    "2026-11-27",
+    1054495.31
+   ],
+   [
+    "2026-11-30",
+    1068314.47
+   ]
+  ],
+  "by_reason": {
+   "stop": 2,
+   "exit_signal": 99,
+   "time": 3
+  }
+ },
+ "TRL-01": {
+  "trades": 50,
+  "wins": 21,
+  "win_rate": 42.0,
+  "net": 27136.13,
+  "return_pct": 2.714,
+  "profit_factor": 1.09,
+  "max_dd_pct": 9.37,
+  "days_traded": 32,
+  "green_days": 16,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-05",
+    990123.44
+   ],
+   [
+    "2026-10-06",
+    952632.36
+   ],
+   [
+    "2026-10-07",
+    933803.04
+   ],
+   [
+    "2026-10-08",
+    938086.44
+   ],
+   [
+    "2026-10-09",
+    953484.1
+   ],
+   [
+    "2026-10-13",
+    978908.11
+   ],
+   [
+    "2026-10-14",
+    968140.88
+   ],
+   [
+    "2026-10-15",
+    937292.28
+   ],
+   [
+    "2026-10-16",
+    928147.8
+   ],
+   [
+    "2026-10-19",
+    932815.37
+   ],
+   [
+    "2026-10-21",
+    906279.91
+   ],
+   [
+    "2026-10-22",
+    934058.97
+   ],
+   [
+    "2026-10-23",
+    961291.12
+   ],
+   [
+    "2026-10-26",
+    951654.62
+   ],
+   [
+    "2026-10-28",
+    941810.85
+   ],
+   [
+    "2026-10-29",
+    936134.75
+   ],
+   [
+    "2026-10-30",
+    957358.69
+   ],
+   [
+    "2026-11-03",
+    1002522.3
+   ],
+   [
+    "2026-11-04",
+    976996.37
+   ],
+   [
+    "2026-11-05",
+    990615.89
+   ],
+   [
+    "2026-11-06",
+    983917.08
+   ],
+   [
+    "2026-11-11",
+    998131.24
+   ],
+   [
+    "2026-11-12",
+    997331.24
+   ],
+   [
+    "2026-11-13",
+    982483.54
+   ],
+   [
+    "2026-11-16",
+    993393.18
+   ],
+   [
+    "2026-11-17",
+    1015231.67
+   ],
+   [
+    "2026-11-18",
+    1034528.79
+   ],
+   [
+    "2026-11-19",
+    1047953.27
+   ],
+   [
+    "2026-11-20",
+    1036034.01
+   ],
+   [
+    "2026-11-25",
+    1042953.0
+   ],
+   [
+    "2026-11-26",
+    1026951.4
+   ],
+   [
+    "2026-11-27",
+    1027136.13
+   ]
+  ],
+  "by_reason": {
+   "stop": 1,
+   "exit_signal": 43,
+   "time": 6
+  }
+ },
+ "VPD-04": {
+  "trades": 49,
+  "wins": 18,
+  "win_rate": 36.7,
+  "net": 47618.34,
+  "return_pct": 4.762,
+  "profit_factor": 1.18,
+  "max_dd_pct": 9.88,
+  "days_traded": 25,
+  "green_days": 12,
+  "skipped": {},
+  "over_limit": {},
+  "curve": [
+   [
+    "2026-10-07",
+    989775.26
+   ],
+   [
+    "2026-10-08",
+    1055742.65
+   ],
+   [
+    "2026-10-09",
+    1058436.96
+   ],
+   [
+    "2026-10-14",
+    1049677.39
+   ],
+   [
+    "2026-10-15",
+    1089057.78
+   ],
+   [
+    "2026-10-16",
+    1103893.09
+   ],
+   [
+    "2026-10-21",
+    1115126.49
+   ],
+   [
+    "2026-10-23",
+    1146071.81
+   ],
+   [
+    "2026-10-26",
+    1147786.4
+   ],
+   [
+    "2026-10-28",
+    1143431.31
+   ],
+   [
+    "2026-10-29",
+    1160927.91
+   ],
+   [
+    "2026-10-30",
+    1150592.33
+   ],
+   [
+    "2026-11-02",
+    1141794.05
+   ],
+   [
+    "2026-11-04",
+    1155228.78
+   ],
+   [
+    "2026-11-05",
+    1124831.61
+   ],
+   [
+    "2026-11-06",
+    1127803.36
+   ],
+   [
+    "2026-11-11",
+    1110751.77
+   ],
+   [
+    "2026-11-12",
+    1128292.34
+   ],
+   [
+    "2026-11-13",
+    1093061.0
+   ],
+   [
+    "2026-11-16",
+    1068502.94
+   ],
+   [
+    "2026-11-18",
+    1067037.82
+   ],
+   [
+    "2026-11-20",
+    1051379.4
+   ],
+   [
+    "2026-11-26",
+    1049475.89
+   ],
+   [
+    "2026-11-27",
+    1046198.44
+   ],
+   [
+    "2026-11-30",
+    1047618.34
+   ]
+  ],
+  "by_reason": {
+   "exit_signal": 47,
+   "time": 2
   }
  }
 }

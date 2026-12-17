@@ -398,6 +398,66 @@ const points: IvPoint[] = [
   "v": "TK6eM3YL_VQ",
   "t": "00:03:20",
   "quote": "isalie opshan bayar ke lie vining probebilitee olavej baayar jahaan se vo baay karate hain 33% hee probebilitee hotee hai"
+ },
+ {
+  "id": "KB-2151",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "As an option buyer the odds are against you at the start: most of the time premium decays, so naked intraday option buying with no system is a way to lose money.",
+  "detail": "He says the majority of retail traders lose and that a buyer should only trade through a system and learn adjustments.",
+  "use": "Frame buying books as needing a rule-based edge; no entry without a trigger.",
+  "channel": "Option Sailor",
+  "v": "4lXuiW_v5j4",
+  "t": "00:13:45",
+  "quote": "neked opshan baaing agar aap karake kar rahe ho to vo shor shor stretajee hai"
+ },
+ {
+  "id": "KB-2200",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "Buying a call or put risks only the premium paid, while selling a put has unlimited risk and needs about Rs 1 lakh of margin per lot.",
+  "detail": "He says a one-lot naked option sale needs roughly 1 lakh margin; a bought option can lose at most its price.",
+  "use": "Reason for buy-only books with a premium-based risk.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "CHiDZsdyYAI",
+  "t": "00:02:45",
+  "quote": "aapakaa maiksimam los vo 20000 hee hotaa hai"
+ },
+ {
+  "id": "KB-2259",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "A straddle sold for its premium is only profitable if the market stays inside the range; a small move beyond the range erases the gain, which is why option sellers pair it with a trend view.",
+  "detail": "His crypto example: about 2% premium in a day, lost fully if price leaves a band of roughly 61,000-64,000.",
+  "use": "Context for why option buyers can profit from range-exits; no entry rule.",
+  "channel": "Pushkar Raj Thakur: Stock Market Educator 📈",
+  "v": "Ky2k4LikDkY",
+  "t": "00:00:46",
+  "quote": "agar renj ke baahar nikalataa hai jaise 61,000 ke neeche jaataa hai"
+ },
+ {
+  "id": "KB-2277",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "A long straddle (buying both call and put) is best used on expiry day or the day before, when premiums are small and a fast move is feared.",
+  "detail": "His example: a Rs 30 call and a Rs 30 put at 2 pm on expiry day cost Rs 60, which is the whole risk; he admits the winning probability is lower because the premium decays if the market stays in range.",
+  "use": "A late-day expiry strategy buying both ATM options only when a momentum trigger fires; treat the range-bound outcome as a full loss of both premiums.",
+  "channel": "HOLD with Priyank",
+  "v": "OputXv_2wRk",
+  "t": "00:16:13",
+  "quote": "opshan baaing hamen karanaa chaahie eksapaayaree ke din"
+ },
+ {
+  "id": "KB-2314",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He says this signal suits option selling more than buying, because premium does not rise fast when the market moves slowly.",
+  "detail": "In a slow trend the premium has not gained as much time-value appreciation, so option buying may not pay as well.",
+  "use": "Expect slower premium gains from slow EMA-trend entries.",
+  "channel": "Angel One",
+  "v": "QdmMGUwafMQ",
+  "t": "00:05:38",
+  "quote": "opshan seling ke lie stretajee bahut hee jyaadaa aaidiyal hai"
  }
 ];
 

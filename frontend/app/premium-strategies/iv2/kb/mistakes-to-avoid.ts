@@ -1214,6 +1214,114 @@ const points: IvPoint[] = [
   "v": "YjUtIQ4NLsc",
   "t": "00:09:14",
   "quote": "yah stretajee sirph 3%ej kaa pojitiv dikhaa rahee hai poore saal men"
+ },
+ {
+  "id": "KB-2130",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Do not short every touch of the upper band or buy every touch of the lower: price can keep walking and the band moves with it.",
+  "detail": "The band value is known only when the candle closes, so a touch is not a signal.",
+  "use": "Require a structure (double top/bottom) beside the band, never a plain band touch.",
+  "channel": "HOLD with Priyank",
+  "v": "1HrzR91m7ww",
+  "t": "00:12:00",
+  "quote": "kyonki jo bolinjar baind kee vailyoo hotee hai, vah maitar karatee hai praais ke kloj hone par"
+ },
+ {
+  "id": "KB-2140",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Option liquidity limits the size of a 9:15 scalp: on illiquid options the 10% on screen cannot be booked, and the reviewer says not more than one or two lots.",
+  "detail": "Spreads are widest in the first minutes of the day.",
+  "use": "A reason for a spread filter or small size on opening-minute entries.",
+  "channel": "Strategy in minutes",
+  "v": "2atLWrhvP6Y",
+  "t": "00:06:43",
+  "quote": "tred agar karen bhee to ek yaa do lot se jyaadaa naheen kar sakate"
+ },
+ {
+  "id": "KB-2142",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "A high ADX alone is not a reason to enter: ADX peaks mark exhaustion and the trade can reverse or just stop moving.",
+  "detail": "He adds a trend-exhaustion line at the level where ADX usually peaks and avoids entries after it prints.",
+  "use": "Skip or exit when ADX has reached its usual peak area.",
+  "channel": "Quantifica",
+  "v": "2Ti2QTLH08Y",
+  "t": "00:03:32",
+  "quote": "a common mistake is to see the adx get to a high number so you assume there is a strong Trend"
+ },
+ {
+  "id": "KB-2227",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "On lower timeframes (30 minutes and below) Heikin Ashi gives false entry and exit signals; use 1 hour or 4 hours.",
+  "detail": "Shown on the same ITC move where a 30-minute chart gave a false exit.",
+  "use": "Do not run HA strategies below 1 hour.",
+  "channel": "A&A Trading Blog",
+  "v": "GsgGMJhYYG0",
+  "t": "00:25:34",
+  "quote": "don't go below that or else you will start getting false signals"
+ },
+ {
+  "id": "KB-2240",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Intraday scalping on a 5-minute chart is eaten by commission and slippage: his backtest of the method lost on 5 minutes and did better on 15 and 30 minutes.",
+  "detail": "He says the 5-minute test showed about 500 trades and was not profitable once costs were included; removing the commission looked much better.",
+  "use": "Warning that very high-frequency scalps need cost allowance; the desk's bid / ask fill models this.",
+  "channel": "Strategic Stocks",
+  "v": "j-6jlcphMRQ",
+  "t": "00:07:41",
+  "quote": "isakee hai kameeshan isako hataa do to bare achchhe"
+ },
+ {
+  "id": "KB-2243",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Shorting a big bearish candle's close after a sharp fall gets stopped out when price pulls back, makes a second momentum candle without a new low and then reverses; the early entry has a huge stop.",
+  "detail": "His intro: after a strong rejection from a level, price falls fast, pulls back, then pushes down again and traps late sellers' stops before falling further.",
+  "use": "Warning against chasing the close of a big candle in the morning session; prefer pullback entries.",
+  "channel": "The Brain Titans",
+  "v": "J25IYlUIpqM",
+  "t": "00:00:05",
+  "quote": "kuchh tredar aise hote hain jinake lie yah stop los bahut baraa hone ke kaaran"
+ },
+ {
+  "id": "KB-2289",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Trading both sides of the trendline caused losses; restricting to one side (long only above the 200 EMA, short only below) removed the noise.",
+  "detail": "He first drew trendlines both ways, then filtered by the 200 EMA side only, calling this the biggest improvement.",
+  "use": "Use a trend-side filter (price vs a long average) to allow only one option side a day.",
+  "channel": "Devansh Rai",
+  "v": "PnA3LqZV1GM",
+  "t": "00:05:14",
+  "quote": "200 deeemae ke oopar hai to sirph main bulish tred loongaa"
+ },
+ {
+  "id": "KB-2327",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Entering the moment price touches the golden pocket is the common trap; wait until a candle comes out of the area beyond the 0.5 level.",
+  "detail": "He says price often continues through the pocket after the first touch and traps early entries.",
+  "use": "Confirmation by a close back beyond 0.5 instead of a touch entry.",
+  "channel": "The Trading School",
+  "v": "s4ZKUNuCd6s",
+  "t": "00:14:17",
+  "quote": "jab us eriyaa ke baahar kaindal nikal jaae to vahaan se entree banaaie"
+ },
+ {
+  "id": "KB-2358",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "If you miss a breakout do not chase it: wait for a return to the support level and enter there, because the stop is then small; entering while price runs puts the stop far away.",
+  "detail": "He says a stop far from the entry makes you exit in fear in the middle of the move.",
+  "use": "Retest entry after a missed breakout instead of a chase; supports the plan's retest default.",
+  "channel": "Art of Option Learning",
+  "v": "wZh7lMUxnFE",
+  "t": "00:11:25",
+  "quote": "chalate men mat jaaiegaa"
  }
 ];
 

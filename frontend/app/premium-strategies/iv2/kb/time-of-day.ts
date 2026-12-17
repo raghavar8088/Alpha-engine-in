@@ -1586,6 +1586,138 @@ const points: IvPoint[] = [
   "v": "ZllP2npMtQ8",
   "t": "00:09:59",
   "quote": "આ હાઈએ જ એણે ક્યારે ક્રોસ કર્યો લગભગ લગભગ 12:15 એ ક્રોસ કર્યો"
+ },
+ {
+  "id": "KB-2123",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "On the Tuesday NIFTY expiry he looks for a rally at 1:30 to 2:00 pm and another at 2:30 pm, and the two out-of-the-money premiums come to the same price (10 to 14 rupees) near 1:30.",
+  "detail": "He also says the same setup on Sensex's Thursday expiry meets at 40 to 50 rupees at 1:30 and 25 to 35 at 2:30.",
+  "use": "Time windows 13:30 and 14:30 for expiry-day OTM pair books.",
+  "channel": "Ungal Krish*",
+  "v": "0WIxOuDfxIk",
+  "t": "00:13:00",
+  "quote": "இந்த ரெண்டு ஸ்ட்ரைக் பிரைஸுமே 10ல இருந்து 14ள்ள நியர் பைல"
+ },
+ {
+  "id": "KB-2138",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He claims the colour of the first 30-second candle at 9:15 predicts the colour of the whole 15-minute opening candle, and buys the ATM option of that side on a break of the first option candle's high.",
+  "detail": "A claim of the strategy's author, reviewed with a 50-70% accuracy guess by the reviewer, who calls the risk-reward poor.",
+  "use": "A hypothesis to test on NIFTY: the first minutes' direction versus the 09:15-09:30 candle's colour.",
+  "channel": "Strategy in minutes",
+  "v": "2atLWrhvP6Y",
+  "t": "00:02:02",
+  "quote": "agar pahalee 30 sekand kee kaindal aapakee red ban rahee hai"
+ },
+ {
+  "id": "KB-2155",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Do not take intraday option-buying trades before 11:00-11:30: the opening is emotional and volatile, and the open-interest data only settles later.",
+  "detail": "He says the 9:15 positions are few and change; by 11:00 the market has matured and the OI picture is clear. On expiry day he sometimes trades from 10:30.",
+  "use": "Start entry window at 11:00 for OI-based strategies.",
+  "channel": "The Arvindams",
+  "v": "5Ae2VwhlqUc",
+  "t": "00:09:35",
+  "quote": "rool nanbar van ham intraade men treding aapako 11 11:30 ke baad karanee hai"
+ },
+ {
+  "id": "KB-2182",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He sells or buys at the close for next-day moves (BTST / STBT) and says a gap open can hit the target at once.",
+  "detail": "Example [15:38]: a green candle below the red line at the close, bought, then the 300-400 point gap-up opening gave the target.",
+  "use": "Not usable for the intraday-only desk; shows why overnight books gap.",
+  "channel": "EQUITY STAR",
+  "v": "amN7pbK6RPg",
+  "t": "00:15:38",
+  "quote": "yahaan pe jo hamaaraa 300 400 point kaa gaip ap huaa hai"
+ },
+ {
+  "id": "KB-2203",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Be out of an intraday option position by 3:15 pm.",
+  "detail": "Stated for the 15-minute Alligator system.",
+  "use": "Flat time 15:15 (desk 15:14).",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "CHiDZsdyYAI",
+  "t": "00:14:06",
+  "quote": "aur 3:15 pe ham logon ko egjit ho jaanaa hai"
+ },
+ {
+  "id": "KB-2248",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "Before 10:30 he reads the 1-minute chart; the 5-minute chart is used for the entry after 11:00.",
+  "detail": "His example entry was taken after 11:00 on the 5-minute chart.",
+  "use": "Different timeframe before and after 10:30.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "jWvn-aPFZZg",
+  "t": "00:13:06",
+  "quote": "agar 10:30 se pahale pahale hai to main 1 minat ke taaim phrem pe usako dekhane kee koshish karataa hoon"
+ },
+ {
+  "id": "KB-2256",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "For range-breakout trades avoid the first 15 minutes (opening volatility traps) and the last 30 minutes of the day.",
+  "detail": "Said for the previous-day-range breakout.",
+  "use": "Entry window of about 09:30 to 15:00 for range-break strategies.",
+  "channel": "marketfeed",
+  "v": "k22dBXDk980",
+  "t": "00:12:24",
+  "quote": "try to avoid the first 15 minutes"
+ },
+ {
+  "id": "KB-2266",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Take intraday trades before about 12 to 1 pm and have them closed by 2:00 to 2:30; not at 3:00 when the market prepares to close.",
+  "detail": "His advice for the 15-minute Heikin Ashi strategy.",
+  "use": "Entry window cut-off around 12:00 to 13:00 for trend strategies.",
+  "channel": "Stock Investment Academy by Amar Bhatia Sir",
+  "v": "MPgV2GYQ3r0",
+  "t": "00:12:10",
+  "quote": "tred lenaa hai 12 1:00 baje se pahale pahale"
+ },
+ {
+  "id": "KB-2279",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He finds the market quietest from about 10:00 to 13:00-13:30 and says a stronger move comes back around 14:00.",
+  "detail": "This is why sellers take positions 09:45-10:00 and leave by 13:00-13:30; for a buyer it marks the dull window in which premiums melt.",
+  "use": "A buyer can avoid entries 10:00-13:00 unless a trigger fires, and look for the move after 14:00.",
+  "channel": "HOLD with Priyank",
+  "v": "OputXv_2wRk",
+  "t": "00:25:42",
+  "quote": "ye sabase kam voletaail hote hain"
+ },
+ {
+  "id": "KB-2283",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "The set-up runs only from 09:35 to 15:00, with the market's first 20 minutes skipped.",
+  "detail": "Start time 09:35; exit time 15:00.",
+  "use": "Time window for premium-momentum systems.",
+  "channel": "Trade Bazaar India",
+  "v": "OVuw8Fl8KC4",
+  "t": "00:00:49",
+  "quote": "935 par entree rahegee 15 pe 3 baje apanaa egjit"
+ },
+ {
+  "id": "KB-2335",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He says the gamma blast happens on the expiry day, not on the other days.",
+  "detail": "Use of the method: NIFTY Thursday (his time), Sensex Friday, Midcap Monday, Bank Nifty Wednesday.",
+  "use": "Restrict the zero-to-hero style trades to the weekly expiry day.",
+  "channel": "AbhishekXTrades",
+  "v": "SOCRzW8MThQ",
+  "t": "00:33:56",
+  "quote": "eksapaayaree men hee gaamaa blaast hotaa hai"
  }
 ];
 

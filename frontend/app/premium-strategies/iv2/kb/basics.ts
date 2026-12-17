@@ -554,6 +554,18 @@ const points: IvPoint[] = [
   "v": "xDA4B8pZkMs",
   "t": "00:07:38",
   "quote": "ye aapako stoks men tred naheen karanaa hai"
+ },
+ {
+  "id": "KB-2204",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "On expiry days a Rs 5-10 option can become Rs 30-50 in the late afternoon (four to ten times) because of gamma, when sellers panic.",
+  "detail": "Gamma works against sellers and for buyers; theta is the sellers' friend.",
+  "use": "Reason for a late-day expiry trade on ATM options; reasons for tight stops as it can also fall to zero.",
+  "channel": "Pivot Call",
+  "v": "CmFz_QjYq4U",
+  "t": "00:00:46",
+  "quote": "suddenly that 5 rupees option can become 30 40 rupees in no time"
  }
 ];
 

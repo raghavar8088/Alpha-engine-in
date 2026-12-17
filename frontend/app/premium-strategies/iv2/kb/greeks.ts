@@ -326,6 +326,30 @@ const points: IvPoint[] = [
   "v": "TqEPH5IBqtY",
   "t": "00:03:43",
   "quote": "et d manee opshans kaa gaamaa sabase jyaadaa hotaa hai"
+ },
+ {
+  "id": "KB-2121",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He buys out-of-the-money options on expiry day because their delta is only about 0.25 (ATM about 0.5), so when NIFTY moves suddenly the strike turns at-the-money and the premium jumps from about 5 to 50.",
+  "detail": "He explains the delta change as the reason a Rs 5 to 10 option can reach Rs 45-50 in a rally while the other side goes to zero.",
+  "use": "Expiry-day books: buy a pair of OTM strikes and let delta expansion pay one side.",
+  "channel": "Ungal Krish*",
+  "v": "0WIxOuDfxIk",
+  "t": "00:11:51",
+  "quote": "அப்படி டெல்டா வேல்யூ சேஞ்ச் ஆகுறதுனாலதான்"
+ },
+ {
+  "id": "KB-2325",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "A delta of 0.7 means the option gains about 70 percent of the index's move: a 100-point NIFTY move gives about 70 option points.",
+  "detail": "He reads delta in the option chain and says deeper in-the-money options pay more per point.",
+  "use": "Delta guide for strike choice: deeper strikes follow NIFTY more closely.",
+  "channel": "TIDI ಕನ್ನಡ",
+  "v": "rMXjLNacL1Y",
+  "t": "00:14:18",
+  "quote": "ಪಾಯಿಂಟ್ ನಿಫ್ಟಿ ಮೂವ್ ಕೊಟ್ರೆ 70% ಲಾಭ ನಿಮಗೆ ಬರುತ್ತೆ ಅಂತ ಅರ್ಥ"
  }
 ];
 

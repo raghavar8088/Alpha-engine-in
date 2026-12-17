@@ -1514,6 +1514,30 @@ const points: IvPoint[] = [
   "v": "FFmE06DTfjk",
   "t": "00:14:16",
   "quote": "din bhar men koee setaap banegaa hee naheen"
+ },
+ {
+  "id": "KB-2288",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Look for set-ups and draw levels when the market is closed (before or after the session); during the session only execute.",
+  "detail": "He puts the day's scan into a watch list at the end of the day and trades it the next day.",
+  "use": "Build the next day's levels / watch list before the open; keep the live engine to execution only.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "PMkKSGUrznM",
+  "t": "00:28:21",
+  "quote": "pripareshan jo hai naa maarket ke pahale yaa maarket ke baad hotee hai"
+ },
+ {
+  "id": "KB-2324",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "Most option buyers lose because they get frightened in profit and hold losses; he says to accept 5-10% a day, since 10% in one day is already large.",
+  "detail": "He mentions that this fear made him exit small profits and miss large moves.",
+  "use": "Pre-defined profit steps instead of discretion.",
+  "channel": "NiFTY Gurukulam™",
+  "v": "rbNrrFsH2Qw",
+  "t": "00:10:57",
+  "quote": "ఒక్కొక్కసారి యు హావ్ టు సాటిస్ఫై విత్ 5% 10% తక్కువ తక్కువతోనే మీరు సాటిస్ఫై అవ్వాలి"
  }
 ];
 

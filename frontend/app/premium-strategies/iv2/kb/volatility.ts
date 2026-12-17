@@ -254,6 +254,42 @@ const points: IvPoint[] = [
   "v": "L5vP15JHBuc",
   "t": "00:09:28",
   "quote": "aajakal preemiyam moov naheen ho rahe hain to opshan baaing avoyad kar do"
+ },
+ {
+  "id": "KB-2206",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "The gamma blast only suits expiry days that have moved less than 1% from the open to 14:30; on a day with a 1.5% range (Bank Nifty example) the straddle never broke out.",
+  "detail": "Straddle premium falls all day on a sideways expiry day and a break upward of its swing high shows the move starting.",
+  "use": "Day filter: range to 14:30 under 1%; trigger: ATM straddle (call + mid put) breaking a swing high.",
+  "channel": "Pivot Call",
+  "v": "CmFz_QjYq4U",
+  "t": "00:02:34",
+  "quote": "Market should not move more than 1% in a day"
+ },
+ {
+  "id": "KB-2346",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "A falling ATR means the market is consolidating and a sharp move is coming; a candle larger than the ATR in a direction signals the start of a volatile move, when option buying works best.",
+  "detail": "He calls option buying good when the high-low gap (ATR) has been shrinking and then widens; he claims option buying works in rallies and falls alike, in both calls and puts.",
+  "use": "A volatility-expansion trigger: candle range over ATR(14) after N candles of ATR decline.",
+  "channel": "Dhan ⚡",
+  "v": "UF1jitpkAWQ",
+  "t": "00:16:43",
+  "quote": "aisaa peeriyad dhoondhie jahaan par eteeaar lagaataar kam hotaa jaa rahaa hai"
+ },
+ {
+  "id": "KB-2349",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Trade a Bollinger band only when the bands have contracted; when they are far apart (volatile phase) stops are wide and entries poor, so wait.",
+  "detail": "He says entry in a quiet phase gives a controlled risk-reward, while in a volatile phase the stop is wide.",
+  "use": "Band-width filter for breakout books.",
+  "channel": "Upsurge Club",
+  "v": "VLAQoo6UVeY",
+  "t": "00:04:58",
+  "quote": "jab ye nairo hotee hai baind tab apane ko tred karane kaa hotaa hai"
  }
 ];
 

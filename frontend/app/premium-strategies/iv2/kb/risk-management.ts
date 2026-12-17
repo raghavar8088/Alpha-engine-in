@@ -1070,6 +1070,66 @@ const points: IvPoint[] = [
   "v": "Uhzm74zHQmI",
   "t": "00:12:31",
   "quote": "do se jyaadaa kisee bhee kandeeshan men tred plaan naheen karanaa hai"
+ },
+ {
+  "id": "KB-2124",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Never re-enter after booking: once you sell, do not buy the same option again at a higher price; it is a one-time entry.",
+  "detail": "He warns that taking a second entry at 45 after selling at 25 leaves you exposed to a sudden reversal; stay out and only watch.",
+  "use": "No re-entry in the same contract after an exit on expiry-day books.",
+  "channel": "Ungal Krish*",
+  "v": "0WIxOuDfxIk",
+  "t": "00:08:24",
+  "quote": "மறுபடியும் செகண்ட் என்ட்ரி நீங்க ஹையர் அமௌண்ட்ல போடக்கூடாது"
+ },
+ {
+  "id": "KB-2192",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Take the second trade of the day on the same range at half the risk (1% instead of 2%), because the morning traders trapped by the first move have already been flushed.",
+  "detail": "He says that by 1:30 many have left and not all re-enter, so a later setup is less reliable; his second trade targets the day's high, not the range high.",
+  "use": "Size a second signal of the day at half the first's size.",
+  "channel": "Upsurge Club",
+  "v": "bnOWfgpd_3s",
+  "t": "00:24:11",
+  "quote": "to yahaan par risk 1% lagaaiegaa"
+ },
+ {
+  "id": "KB-2201",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "Option buying has low win probability but high reward; one right trade can pay for ten losses.",
+  "detail": "He says you may be wrong 60% of the time and still break even because the winner pays a lot.",
+  "use": "Supports low-win-rate, high-reward books: sizing by premium.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "CHiDZsdyYAI",
+  "t": "00:04:52",
+  "quote": "bahut haaee rivord hotaa hai to vo jo pe oph hotaa hai vo baraabar ho jaataa hai"
+ },
+ {
+  "id": "KB-2294",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Put at most 10-20% of capital in one trade, risk 1-1.5% of capital, and rest after two stop-losses.",
+  "detail": "He shows Rs 1 lakh capital: Rs 10,000-20,000 in one stock.",
+  "use": "Daily cap of two stop exits (used in ECU-04).",
+  "channel": "Ecom Udaan",
+  "v": "ppQyJCXSnt0",
+  "t": "00:21:13",
+  "quote": "agar do stop los aapakaa hit ho jaae to aap brek le leejie"
+ },
+ {
+  "id": "KB-2359",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Fix the rupee risk first and then compare the reward: a risk of 500 for a reward of 1,500 is the minimum he wants, never the other way round.",
+  "detail": "Also he advises learning with a small amount (about 5,000 a month on a salary of 1 lakh).",
+  "use": "A minimum reward-to-risk of 1:3 as a pre-trade check in some books.",
+  "channel": "Art of Option Learning",
+  "v": "wZh7lMUxnFE",
+  "t": "00:12:30",
+  "quote": "pahale us risk ko aaidentiphaaee keejie"
  }
 ];
 

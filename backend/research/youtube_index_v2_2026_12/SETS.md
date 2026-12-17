@@ -14,7 +14,8 @@ and method id per set) is `registry/sets_plan.json`.
 | 04 | The same, part 2, plus the 7 Bank Nifty methods (moved to NIFTY) and 9 once-blocked methods the 16 Dec defaults settle | 45 methods | done 16 Dec: 40 books, paper from 22:08 IST |
 | 05 | The searched videos no study has read, best title score first (`iv_pick.score`): the first 108 | 108 videos | done 16 Dec: 68 books, paper from 22:26 IST |
 | 06 | The next 108 in that order, and Set 05's 12 videos that had only been screened | 120 videos | done 17 Dec: 81 books, paper from 01:31 IST |
-| 07-19 | The next ones in that order | 108 videos each | waiting |
+| 07 | The next 108 in that order | 108 videos | first release 17 Dec: 63 books, paper from 09:36 IST; 22 more held |
+| 08-19 | The next ones in that order | 108 videos each | 08 being read, the rest waiting |
 | 20 | The rest of them | 94 videos | waiting |
 
 The 1,723 unread searched videos less the ones in set 01's playlists leave 1,714 for sets 05-20. Titles scored -99
@@ -379,3 +380,32 @@ enters at once. So the entry words of every book of the sets that only enters at
     are not taken.
   - TAD-01 buys the call and the put together at 15:00 on expiry day and is sold by 15:14.
 - **Rollback:** `bash deploy_set.sh 06 rollback 20261216T195725Z` (backup `~/backups/premium-paper-20261216T195725Z-s06` on the box).
+
+### Set 07: the next 108 new videos (first release Thu 17 Dec 2026; paper from 09:36 IST)
+
+- **Read:** 96 of the 108 planned videos read from their captions (71 channels), 12 screened out (no intraday method in the captions).
+- **63 strategies released** from 42 videos and 33 channels: 30 `completed`, 33 `moved+completed`.
+- **Held for a later release: 22.** 11 have an open point against their video (ANG-08, BKM-03, TRP-01, AAT-02, HPL-07, TCH-12,
+  SIA-01, SIA-02, THU-05, RUM-01, E2C-06), 9 are still being compared with it (ARV-01, E2C-07, NGU-01, NMN-04, PCA-01,
+  TBI-01, UKR-01, UKR-02, VJI-02), and 2 the first reading had missed are not coded yet (BJJ-15, BJJ-16).
+- **Refused: 37 methods,** each with its reason: 12 incomplete, 10 only a concept, 8 not option buying (selling, spreads, swing
+  or overnight trades), 5 the same as a book we have, 2 need data the desk lacks.
+- **248 knowledge points** added to `option_buying_kb` (2,365 now).
+- **Every released book's code was read against its video, rule by rule.** The last round corrected nine: AFM-01, BJJ-07 (the break
+  test was turned round), BJJ-11 (enters on the print through the rising line), BTI-06, DDN-09 (also the breaks of R2 / R3 and
+  S2 / S3), SIM-03, SMH-01 (his stop is a line turning, so ours was removed), TCI-07 and VPD-04. DDN-17, which the first
+  reading had missed, was added.
+- **Checks:** all 63 passed the look-ahead check (60 random cuts with seed 23, nine fixed minutes from 09:21 on every day, and
+  later days removed) and the fill check. All 4,003 quotes of the study were re-found. On the box, the deploy proved the
+  356 earlier books give the same fills before and after.
+- **Backtest** (38 sessions, 5 Oct - 30 Nov 2026; reported, never used to choose or tune):
+  - 38 of 63 positive, 25 negative, 0 without a trade; median +2.0%; 2,410 trades.
+  - Best: MRK-02 +40.0%, AFM-02 +27.9%, E2C-04 +25.7%, SMH-02 +23.0%, MRK-03 +19.2%.
+  - Worst: GRW-07 -21.6%, DDN-12 -16.2%, SBH-03 -14.3%, BJJ-14 -13.5%, BTI-05 -13.2%.
+  - 38 sessions is a short sample, and the best of 63 books looks good partly by luck.
+  - Few trades: BTI-06 3. Their stated conditions are rare; nothing was loosened.
+- **Where a book differs from its video, or rests on our reading** (each is on its card):
+  - The weekly CPR of DDN-08, DDN-09 and DDN-17 comes from the previous calendar week's recorded sessions.
+  - BJJ-05 and BJJ-06 come from one video and share about two thirds of their trades.
+  - VPD-04's levels are ours (yesterday's high and low, the 09:15-09:30 range): the creator draws them by eye.
+- **Rollback:** `bash deploy_set.sh 07 rollback 20261217T040111Z` (backup `~/backups/premium-paper-20261217T040111Z-s07` on the box).

@@ -854,6 +854,30 @@ const points: IvPoint[] = [
   "v": "vJV-5v3AyxE",
   "t": "00:09:58",
   "quote": "suppose one trade is lost now straight we are buying two lot"
+ },
+ {
+  "id": "KB-2159",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Risk at most 2-2.5% of the fund a day; on a 1 lakh fund not more than two lots.",
+  "detail": "With a 60-70% hit ratio and a 1:1.5 reward to risk he argues capital cannot be depleted.",
+  "use": "Cap the daily loss near 2.5% of equity.",
+  "channel": "The Arvindams",
+  "v": "5Ae2VwhlqUc",
+  "t": "00:43:29",
+  "quote": "1 laakh ke phand pe kabhee bhee do lot se jyaadaa kaam mat keejie"
+ },
+ {
+  "id": "KB-2353",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "He trades the R1 / R2 breakouts with less size than the CPR support entry: full size at the CPR and at an R1 breakout, about half at R2.",
+  "detail": "On a wide CPR a breakout is still taken, with a smaller quantity and a target at 50 per cent of the distance to R2 instead of R2.",
+  "use": "Size scaling by level (full at the CPR and R1, half at R2) for a pivot-level book.",
+  "channel": "Upsurge Club",
+  "v": "wmc4wkT1gb8",
+  "t": "00:16:27",
+  "quote": "Maybe I will go with only 50% position sizing"
  }
 ];
 

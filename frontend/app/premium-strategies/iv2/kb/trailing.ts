@@ -374,6 +374,66 @@ const points: IvPoint[] = [
   "v": "XlpVWg-JK3c",
   "t": "00:09:33",
   "quote": "50% kvaantitee mhanaje 50% lot yaalaa kaadhale have risk rivordalaa"
+ },
+ {
+  "id": "KB-2137",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Trail the stop behind the swings of the 5-minute chart: while lower lows keep forming the put stays; when a previous high breaks the trend is invalid and the position flips to the other side.",
+  "detail": "In his example a 25800 put on a down-side break returned about 70 points, and he trails the stop each time a lower high is broken.",
+  "use": "Swing-trail with an opposite flip as the management of a trend-following book.",
+  "channel": "Virendra Pandey",
+  "v": "1S4TeGsVax0",
+  "t": "00:10:04",
+  "quote": "ab isako brek kiyaa to meraa treling stop los yah huaa"
+ },
+ {
+  "id": "KB-2247",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Trail on the 1-minute chart, not the 5-minute: put the trailing stop at the low of the first big candle formed after the support breakdown.",
+  "detail": "He says the 5-minute chart cannot be trailed closely, so he shifts to the 1-minute and trails under the base of the big candle.",
+  "use": "A 1-minute trail rule for a 5-minute entry.",
+  "channel": "TRADING CAFE INDIA",
+  "v": "jWvn-aPFZZg",
+  "t": "00:08:25",
+  "quote": "ab dekho 5 minat ke taaim phrem pe to ham treling naheen kar paaenge"
+ },
+ {
+  "id": "KB-2282",
+  "set": "S07",
+  "kind": "number",
+  "claim": "A 10-point stop trailed one point per point gained keeps the stop a fixed 10 points under the highest price (a plain trailing stop).",
+  "detail": "The algo moves the stop up 1 point for every 1-point rise of the option.",
+  "use": "Fixed-distance trailing stop on the option's premium.",
+  "channel": "Trade Bazaar India",
+  "v": "OVuw8Fl8KC4",
+  "t": "00:01:05",
+  "quote": "agar ek point oopar jaataa hai to ham ek ek point se yahaan par treling karate rahenge"
+ },
+ {
+  "id": "KB-2311",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "The fast Ichimoku line (Tenkan) can be used as a trailing stop: leave when price comes under it.",
+  "detail": "Shown on a 1-hour Bitcoin breakout where price ran up along the Tenkan.",
+  "use": "Trail a trend trade with a close under the 9-period mid-line.",
+  "channel": "Bharat Jhunjhunwala",
+  "v": "QClj7uQ8hqo",
+  "t": "00:29:34",
+  "quote": "jaise praais treling stop ke neeche aaee"
+ },
+ {
+  "id": "KB-2351",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "With dual Bollinger bands, hold a trend trade while price stays between the two bands and exit when it breaks back inside the inner band.",
+  "detail": "Works on 15-minute and shorter charts, only in trending markets.",
+  "use": "Indicator trail for a trend book.",
+  "channel": "Upsurge Club",
+  "v": "VLAQoo6UVeY",
+  "t": "00:16:52",
+  "quote": "jaise hee is baind ko chhore aap egjit maaralo"
  }
 ];
 

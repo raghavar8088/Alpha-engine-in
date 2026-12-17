@@ -386,6 +386,18 @@ const points: IvPoint[] = [
   "v": "aWD8LnzI8hs",
   "t": "00:23:01",
   "quote": "taikses bhee hain, slipej bhee aap daal sakate hain"
+ },
+ {
+  "id": "KB-2337",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "Close intraday option positions before 15:15, or the broker auto-squares them and charges are paid.",
+  "detail": "His rule: do not hold option buying positions past 15:15 unless positional.",
+  "use": "Keep the 15:14 flat rule.",
+  "channel": "AbhishekXTrades",
+  "v": "SOCRzW8MThQ",
+  "t": "00:28:43",
+  "quote": "315 tak opshan baaing kee pojeeshan kaat denee hai"
  }
 ];
 

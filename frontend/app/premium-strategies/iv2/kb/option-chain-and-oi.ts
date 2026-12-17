@@ -710,6 +710,138 @@ const points: IvPoint[] = [
   "v": "ZFMwPPEM1Qw",
   "t": "00:07:27",
   "quote": "ye sheyars naheen hai, kontraikts hain"
+ },
+ {
+  "id": "KB-2150",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "The ATM straddle premium can be read as the range the market is expected to stay in for the day: he takes the ATM put premium (about 200) and goes that many points below the ATM, then a further 150 for the second level.",
+  "detail": "On a day with NIFTY at 23200 and the ATM premium about 200 he marks 22850 and 23650 and calls them the levels the premium itself gives, not his own choice.",
+  "use": "A premium-based expected range: ATM premium in points above and below the ATM as the day's likely limits, usable as levels for buying breakouts or fades.",
+  "channel": "Option Sailor",
+  "v": "4lXuiW_v5j4",
+  "t": "00:13:02",
+  "quote": "preemiyam to yahee bol rahaa hai ki 200 kee renj men maarket rah sakataa hai"
+ },
+ {
+  "id": "KB-2156",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "Put/call ratio of the change in OI above 1 at the nearest strike favours the call; below 1 the put; a small difference means a balanced, sideways market.",
+  "detail": "He claims 70% of the time the market rises when PCR is above 1 (1.1-1.2 or more) because the crowd that buys calls is usually wrong; a rising PCR through the day adds strength.",
+  "use": "Side filter from the ATM strike's OI change since the previous close.",
+  "channel": "The Arvindams",
+  "v": "5Ae2VwhlqUc",
+  "t": "00:15:12",
+  "quote": "put kaa chenj in opan intarest divaaided baay kol kaa chenj in opan intarest"
+ },
+ {
+  "id": "KB-2170",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Sellers place stops about 20-30 per cent of the option price above it; the spot level where a 100-rupee option reaches 120 marks where they are forced out.",
+  "detail": "Example: a 23,500 call at 100 needs about 40 spot points to rise 20 premium points; he marks 23,505 as the level where call sellers cover.",
+  "use": "Level building: spot move = premium move / delta (about 0.5 at the money, so 20 premium points = about 40 NIFTY points).",
+  "channel": "Learning Markets With Manish",
+  "v": "9ZfFqBJtqUU",
+  "t": "00:08:18",
+  "quote": "20 point preemiyam barhaane ke lie isako 40 points ginanaa paregaa"
+ },
+ {
+  "id": "KB-2172",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "Intraday players shift their range 10-15 premium points at a time; a premium move of 10-15 through a level raises the chance of a directional move.",
+  "detail": "His claim for the level of premium (not tested).",
+  "use": "Use a 10-15 point option-premium break as a signal threshold.",
+  "channel": "Learning Markets With Manish",
+  "v": "9ZfFqBJtqUU",
+  "t": "00:10:31",
+  "quote": "10 se 15 par barhate hee us daayarekshan men moovament aane kaa chaans barh jaataa hai"
+ },
+ {
+  "id": "KB-2207",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "The straddle chart (ATM call plus put of the same strike) shows only that a move started; the direction comes from the spot chart's break.",
+  "detail": "A straddle breakout does not say up or down.",
+  "use": "Use the spot's break to pick call or put after a straddle trigger.",
+  "channel": "Pivot Call",
+  "v": "CmFz_QjYq4U",
+  "t": "00:03:12",
+  "quote": "once breakout happens on the stradal chart then you should go to spot chart"
+ },
+ {
+  "id": "KB-2208",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "The strike with the largest put open interest below the market is the week's support and the largest call open interest above it is the resistance; do not buy options at those walls because the big sellers are there.",
+  "detail": "In his example with NIFTY at 24,200: puts 24,000 and calls 24,500 are the walls, 300 to 400 points out of the money with three days to expiry, so buying them would expire worthless unless the walls break.",
+  "use": "Use the maximum-OI strikes as the day's support and resistance when choosing a call or put entry; skip calls just under the call wall.",
+  "channel": "Nitin Murarka Nifty ke Nishanebaaz",
+  "v": "cotueWLn-yg",
+  "t": "00:07:06",
+  "quote": "taaki aap in leval kee kol put bilkul bhee naheen khareedie"
+ },
+ {
+  "id": "KB-2209",
+  "set": "S07",
+  "kind": "number",
+  "claim": "Total open interest split near 50/50 between calls and puts means a balanced, range-bound market; the intraday change in OI split 60% puts and 39% calls (PCR about 1.5) gave a positive bias that day.",
+  "detail": "He separates the weekly picture (total OI, balanced at 49%/50%) from the intraday picture (change in OI, 60%/39%).",
+  "use": "Use the change in OI for the day's direction and total OI for the range; a PCR of change above 1.5 as a stronger bias.",
+  "channel": "Nitin Murarka Nifty ke Nishanebaaz",
+  "v": "cotueWLn-yg",
+  "t": "00:09:59",
+  "quote": "chenj in opan intarest intraade ke lie bahut inportent hai"
+ },
+ {
+  "id": "KB-2306",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Put OI divided by call OI at one strike above 2 marks strong support; below 0.5 strong resistance; values near 1 (1.03, 0.79) are not levels.",
+  "detail": "He reads it per strike on the straddle chain instead of summing call and put sides.",
+  "use": "Per-strike PCR as a support/resistance filter.",
+  "channel": "Equity2Commodity",
+  "v": "q9YdscsjrAs",
+  "t": "00:05:02",
+  "quote": "do se ev hogaa vah hamaare lie straang saport ke roop men kaam karegaa"
+ },
+ {
+  "id": "KB-2307",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "A straddle price is the call premium plus the put premium at one strike; the chain shows this combined premium and the combined OI per strike.",
+  "detail": "His example: the 19500 straddle at about Rs 277.",
+  "use": "Straddle premium as an expected-move estimate.",
+  "channel": "Equity2Commodity",
+  "v": "q9YdscsjrAs",
+  "t": "00:03:07",
+  "quote": "kol saaid kaa preemiyam plas put saaid kaa preemiyam aid karake"
+ },
+ {
+  "id": "KB-2308",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He says a level with a PCR near 0.8-0.9 broke, so the ratio told in advance that the resistance was weak.",
+  "detail": "His 44700 example: the ratio was 0.79 at the touch and price went through.",
+  "use": "Use the ratio to avoid trading a bounce at a weak level.",
+  "channel": "Equity2Commodity",
+  "v": "q9YdscsjrAs",
+  "t": "00:10:05",
+  "quote": "isakaa vailyoo kahaan pe honaa chaahie 0.5 ke kareeb"
+ },
+ {
+  "id": "KB-2323",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Use the option's own chart as the confirmation: the spot breaks first, the option (call for up, put for down) must follow.",
+  "detail": "His idea: the option chart is derived from the spot, not the other way round; keep the stop on the spot chart.",
+  "use": "Two-chart confirmation in the strategy builder; stop in NIFTY points.",
+  "channel": "NiFTY Gurukulam™",
+  "v": "rbNrrFsH2Qw",
+  "t": "00:21:50",
+  "quote": "స్టాప్ లాస్ అనేది ఎప్పుడూ కూడా స్పాట్ చార్ట్ ని బేస్ చేసుకొని"
  }
 ];
 

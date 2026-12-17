@@ -902,6 +902,78 @@ const points: IvPoint[] = [
   "v": "ybhLVa71A1A",
   "t": "00:12:45",
   "quote": "50 சீரீஸ்ல இருக்க ஸ்ட்ரைக்க எப்பவுமே ட்ரேட் எடுத்து பண்ணாதீங்க"
+ },
+ {
+  "id": "KB-2127",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "He buys the in-the-money strike nearest the stop level so that the option is worth about the intrinsic value to the stop.",
+  "detail": "Put at 23,750 for a stop at 23,750: the loss is capped at the option's intrinsic value to that level.",
+  "use": "Strike near the stop level to limit the premium risk.",
+  "channel": "Upsurge Club",
+  "v": "17Zg7puzAEA",
+  "t": "00:27:21",
+  "quote": "ham niyarest in d manee straaik ko ham lenge"
+ },
+ {
+  "id": "KB-2134",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "As an option buyer take a deep in-the-money strike with a delta of about 0.75 to 0.90 (about four strikes in), not at or out of the money, so that the premium follows the index points.",
+  "detail": "He says an ATM option's delta of 0.5 gives only half the index move, and buyers who go out of the money get panicked by small moves that an ITM option shrugs off.",
+  "use": "Strike rule for trend-following books: 4 strikes ITM instead of ATM.",
+  "channel": "Virendra Pandey",
+  "v": "1S4TeGsVax0",
+  "t": "00:07:29",
+  "quote": "deltaa aapakaa hameshaa 0.75 se lekar 0.90 ke aasapaas honaa chaahie"
+ },
+ {
+  "id": "KB-2171",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "At the money an option's delta is about 0.5: a 10-point NIFTY move changes the premium about 5 points.",
+  "detail": "He uses it to convert premium levels to index levels.",
+  "use": "Scale option stops to index points with a 0.5 delta for the ATM.",
+  "channel": "Learning Markets With Manish",
+  "v": "9ZfFqBJtqUU",
+  "t": "00:06:15",
+  "quote": "et d manee jo opshan hotaa hai usakaa deltaa hotaa hai 0.5"
+ },
+ {
+  "id": "KB-2189",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "On expiry day buy at-the-money or in-the-money options: their delta is higher, so small index moves change the premium by about as many points; out-of-the-money buying gives no advantage.",
+  "detail": "He adds that in-the-money options also carry theta, but ATM or ITM still react more to small moves.",
+  "use": "Strike rule for expiry-day buying: ATM or one ITM strike, not OTM.",
+  "channel": "Demat Dive",
+  "v": "bNNl2aexTw4",
+  "t": "00:08:12",
+  "quote": "aaut oph d manee karane se aapako koee phaayadaa eksapaayaree de ke din naheen hogaa"
+ },
+ {
+  "id": "KB-2205",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "In the late afternoon of expiry day buy the ATM option, not far out of the money, which can fall to zero in a few minutes if the move does not come.",
+  "detail": "His advice for the gamma-blast trade.",
+  "use": "ATM strike for late-day expiry strategies.",
+  "channel": "Pivot Call",
+  "v": "CmFz_QjYq4U",
+  "t": "00:05:03",
+  "quote": "go for add the money call if it is going up or add the money put"
+ },
+ {
+  "id": "KB-2281",
+  "set": "S07",
+  "kind": "number",
+  "claim": "Pick the legs by premium (nearest Rs 90 here) at a fixed morning time and then wait for a 10-point momentum rather than choosing a strike by distance.",
+  "detail": "His call and put are the strikes with premium closest to 90 at 09:35; each is bought only after it rises 10 points.",
+  "use": "Premium-targeted strikes with a momentum trigger (point and percentage variants).",
+  "channel": "Trade Bazaar India",
+  "v": "OVuw8Fl8KC4",
+  "t": "00:00:58",
+  "quote": "klojest preemiyam ham is baar lenge 90 kaa aur stop los rahegaa hamaaraa 10 point kaa"
  }
 ];
 

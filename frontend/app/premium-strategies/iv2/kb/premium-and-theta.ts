@@ -806,6 +806,66 @@ const points: IvPoint[] = [
   "v": "TqEPH5IBqtY",
   "t": "00:05:56",
   "quote": "isalie kabhee bhee is tarah ke barhe hue preemiyam par opshan ko khareedanaa naheen chaahie"
+ },
+ {
+  "id": "KB-2135",
+  "set": "S07",
+  "kind": "rule",
+  "claim": "Think in option points, not in percentage of premium: points can be planned and scaled, but a Rs 2 option going to Rs 20 cannot be planned or captured.",
+  "detail": "He calls chasing 10x moves on cheap out-of-the-money options a psychological trap; in-the-money options let you target 70-80 points.",
+  "use": "Express targets and stops of option books in option points on ITM strikes rather than in percent of the premium.",
+  "channel": "Virendra Pandey",
+  "v": "1S4TeGsVax0",
+  "t": "00:08:41",
+  "quote": "points men baat karanaa. parasentej men baat naheen karanaa"
+ },
+ {
+  "id": "KB-2183",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "He says an option sitting above the previous day's high premium tends to run to the next 'square number' premium levels (121, 144, 169, 196); a claim, never tested here.",
+  "detail": "Example on the 23,300 call: entry at 121, stop 100, next levels 144 and 169.",
+  "use": "A candidate premium-level grid for backtest, not a rule.",
+  "channel": "TamilStock",
+  "v": "ApN_veXbbo0",
+  "t": "00:12:58",
+  "quote": "121-ல என்ட்ரிங்க 121 என்ட்ரி ஸ்டாப் லாஸ் 100 வைங்க"
+ },
+ {
+  "id": "KB-2190",
+  "set": "S07",
+  "kind": "number",
+  "claim": "With time left for one day, an option bought on Monday at about Rs 200 can fall to about Rs 150 by Tuesday with the index unchanged, from theta alone.",
+  "detail": "His illustration of a 24,100 call with NIFTY at 24,000: waiting one more day to the expiry costs premium even if the market does not move.",
+  "use": "Overnight and multi-day holds of option buys lose theta; stay intraday.",
+  "channel": "Demat Dive",
+  "v": "bNNl2aexTw4",
+  "t": "00:05:34",
+  "quote": "binaa kuchh kie bhee tyoosade ko aapakaa jo preemiyam hai vo ₹200 se ghat ke ₹150 aa jaaegaa"
+ },
+ {
+  "id": "KB-2278",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "On expiry day the option prices fall to small values by 2 pm (Rs 20 to 30 for ATM call and put), so a directional buyer pays little and the maximum loss is small.",
+  "detail": "Used as the reason why expiry-day buying has a limited risk per lot (about Rs 450 on 75 units in his example).",
+  "use": "Size expiry-day late entries on the small premium; the premium itself is the stop.",
+  "channel": "HOLD with Priyank",
+  "v": "OputXv_2wRk",
+  "t": "00:16:58",
+  "quote": "jyaadaatar jo opshan ke praaises hote hain vo chhote ho jaate hain"
+ },
+ {
+  "id": "KB-2334",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "On expiry day a far out-of-the-money option can move one-for-one with the index (gamma blast): a Rs 2 premium became about Rs 200 in a 200-point NIFTY move.",
+  "detail": "He explains index, gamma, delta and premium as a chain; far OTM premium normally moves a fraction of the index, but on expiry it catches up.",
+  "use": "Expiry-day buying of cheap OTM options is a tail-profit idea; test it only on the expiry day.",
+  "channel": "AbhishekXTrades",
+  "v": "SOCRzW8MThQ",
+  "t": "00:08:31",
+  "quote": "jab niphtee men 200 point kaa moov aayaa to preemiyam bhee 200 point bhaagane men saksham rahaa"
  }
 ];
 

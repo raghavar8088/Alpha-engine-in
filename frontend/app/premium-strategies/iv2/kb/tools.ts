@@ -638,6 +638,54 @@ const points: IvPoint[] = [
   "v": "y3oRQ62jC2A",
   "t": "00:06:40",
   "quote": "agar ek hee kaindal ne stop los aur taaraget hit kiyaa thaa to maanegaa ki pahale stop los hit kiyaa gayaa hai"
+ },
+ {
+  "id": "KB-2163",
+  "set": "S07",
+  "kind": "warning",
+  "claim": "On Groww the stop loss is a trigger order that executes at the market, so the fill can differ from the trigger price; leave margin for the slippage.",
+  "detail": "Groww gives only trigger prices, no limit price, for the stop and the target; he says an exact fill is not guaranteed.",
+  "use": "Model a stop fill at the next bid, not at the trigger price.",
+  "channel": "Sahi Trade",
+  "v": "9-eH5LNIocQ",
+  "t": "00:02:21",
+  "quote": "isakee bilkul bhee gaarantee naheen hai"
+ },
+ {
+  "id": "KB-2164",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "With a stop and a target both placed, whichever is hit first executes and the other order is cancelled automatically; to exit by hand you must first cancel both orders.",
+  "detail": "He also notes manual exit is blocked unless the account has extra margin of about Rs 1.5 lakh while those orders are open.",
+  "use": "A manual early exit means cancelling the two orders first; keep no pending order after the trade ends.",
+  "channel": "Sahi Trade",
+  "v": "9-eH5LNIocQ",
+  "t": "00:04:49",
+  "quote": "koee bhee pending ordar aapakee naheen rahanee chaahie"
+ },
+ {
+  "id": "KB-2175",
+  "set": "S07",
+  "kind": "claim",
+  "claim": "On the day of the signal several of his trendline setups on the Nifty 15-minute chart reached 1:6 although he plans for only 1:2.",
+  "detail": "His claim from back-testing by eye.",
+  "use": "Compare a fixed 1:2 target with a trail on this entry.",
+  "channel": "Devansh Rai",
+  "v": "_8L1MyVtkaY",
+  "t": "00:03:47",
+  "quote": "chhotaa saa stop los lagaa ke aur minimam 1:2 kaa taaraget"
+ },
+ {
+  "id": "KB-2228",
+  "set": "S07",
+  "kind": "fact",
+  "claim": "Angel One's 'robo order' (bracket order) places the stop-loss and the target price together with the entry, and the two exits are pending until one of them is hit.",
+  "detail": "He buys a put on a limit of 16.50 with a stop at 14 and a target of 20 in the same ticket; the order shows as pending until the limit price is reached.",
+  "use": "A real-money desk can send entry, stop and target as one bracket order instead of managing the exits by hand.",
+  "channel": "Our Own Technology",
+  "v": "GXn7lf6jy70",
+  "t": "00:02:50",
+  "quote": "robo ordar jisase ki aap ek saath"
  }
 ];
 
