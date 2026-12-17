@@ -1,0 +1,32 @@
+// When each Indian Market Version 2 strategy (desk source youtube_v2) starts paper trading (UTC), by strategy id: the desk's own
+// starts (premium-paper-service segments._start_of), the same as `paperStart` in indiaV2Data, indiaV2bData and indiaV2gData.
+// Kept apart from those files so the leaderboards need not load them. A NEW WAVE NEEDS ITS LINE HERE: until then its
+// Trading days show N/A.
+const WAVES: [string, string][] = [
+  // the first list, channels 1-25 (settings.PREMIUM_YC6_START): 36
+  ["2026-12-02T03:30:00Z",
+    "AT2-01 AT2-03 BJ2-01 BJ2-02 BJ2-03 CF2-02 CF2-03 CH2-01 CH2-02 DE2-01 DE2-02 DE2-03 DE2-04 DE2-05 " +
+    "EL2-01 EL2-02 EL2-06 GT2-01 GT2-02 IH2-01 MC2-01 MC2-02 NM2-01 OP2-01 OP2-02 PC2-01 PC2-02 PC2-03 " +
+    "PS2-01 PS2-02 QI2-01 SM2-01 SM2-02 TW2-01 TW2-02 TW2-03"],
+  // the stock-intraday list J (PREMIUM_YC6B_START, catalog.YC6B_IDS): 112
+  ["2026-12-07T03:45:00Z",
+    "J01-01 J01-03 J01-04 J01-05 J01-06 J02-01 J02-09 J02-10 J03-01 J03-02 J03-03 J04-06 J04-14 J04-15 " +
+    "J04-16 J05-01 J07-01 J07-02 J07-03 J07-04 J08-01 J08-02 J08-03 J08-04 J08-05 J09-01 J09-02 J09-04 " +
+    "J10-03 J10-04 J10-05 J10-06 J100-02 J100-03 J100-04 J11-05 J11-06 J11-07 J12-03 J16-04 J20-01 J22-01 " +
+    "J25-01 J27-02 J27-04 J27-05 J27-06 J27-07 J28-01 J28-02 J28-03 J30-02 J31-02 J31-03 J31-05 J31-08 " +
+    "J35-01 J40-01 J41-01 J43-01 J43-02 J43-03 J43-04 J43-08 J43-09 J45-01 J46-01 J47-01 J50-01 J52-01 " +
+    "J52-02 J55-01 J55-02 J55-03 J55-04 J55-05 J57-02 J57-03 J57-04 J58-01 J59-01 J59-03 J60-02 J60-03 " +
+    "J67-01 J69-01 J71-01 J71-02 J71-03 J72-01 J72-02 J73-02 J76-02 J77-02 J78-02 J79-01 J79-03 J84-01 " +
+    "J85-01 J86-01 J87-02 J87-03 J90-02 J90-04 J90-05 J93-03 J96-01 J96-04 J97-04 J98-01 J98-02 J98-03"],
+  // the first list, channels 26-100, and the late list-J books (PREMIUM_YC6G_START, YC6G_IDS): 66
+  ["2026-12-08T03:45:00Z",
+    "G27-01 G27-02 G27-04 G29-01 G31-02 G33-06 G36-01 G36-02 G37-01 G39-01 G39-07 G39-08 G44-04 G45-02 " +
+    "G47-02 G53-01 G56-03 G56-04 G60-01 G61-03 G61-04 G62-03 G65-01 G71-01 G71-02 G71-04 G71-05 G71-07 " +
+    "G71-08 G71-09 G76-01 G76-04 G78-04 G79-02 G79-03 G80-01 G80-05 G80-06 G81-02 G82-01 G82-03 G83-02 " +
+    "G84-01 G86-02 G87-03 G87-08 G89-02 G89-03 G89-04 G89-05 G90-02 G90-04 G90-07 G96-01 G96-03 G96-04 " +
+    "G96-05 G96-06 G98-04 G99-01 G99-02 G99-03 G99-04 J78-03 J79-05 J79-06"],
+  // wave H (PREMIUM_YC6H_START, YC6H_IDS): 8
+  ["2026-12-13T16:35:00Z",
+    "G40-04 G98-05 G98-06 G98-08 G98-09 J17-01 J17-02 J17-04"],
+];
+export const IV2_STARTS = new Map(WAVES.flatMap(([start, ids]) => ids.split(" ").map((id): [string, string] => [id, start])));

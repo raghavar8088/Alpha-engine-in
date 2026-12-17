@@ -13,9 +13,12 @@
 //
 // STARTS mirror premium-paper-service (cycle.py _yc_start / _btc_start, segments.py _start_of, settings.py): the 11-,
 // 20-channel and shortlist books from their study's start; bitcoin books of the Crypto playlist at btc_start and of
-// Sniper headshot at sh_start; every other book at paper_start (an Indian date: its midnight). The desk publishes
-// paper_start, btc_start, sh_start and yc2_start in its status; the 11-channel start is settings.PREMIUM_YC_START, and
-// each shortlist strategy carries its own start in shortlistData.
+// Sniper headshot at sh_start; the first studies' other books (PAPER_STUDIES) at paper_start (an Indian date: its
+// midnight). The desk publishes paper_start, btc_start, sh_start and yc2_start in its status; the 11-channel start is
+// settings.PREMIUM_YC_START, and each shortlist strategy carries its own start in shortlistData. The index option
+// buying Version 2 books start with their set (IV_SETS, the moment the set went on the desk) and the Indian Version 2
+// books with their wave (indiaV2Starts). A study or strategy with no start here shows N/A, never the desk's first day
+// (17 Dec 2026: 644 newer books were counted from 9 Nov).
 //
 // The figures are NET of brokerage, exchange fees, taxes and slippage, and INCLUDE open positions marked to the last bar.
 // The daily averages are arithmetic (total / days), not compounded.
@@ -23,6 +26,8 @@ import { SL } from "./shortlistData";
 import { GV } from "./goldV2Data";
 import { GSC } from "./goldScalpData";
 import { DX_STARTS } from "./deltaOptionsStarts";
+import { IV_BOOKS, IV_SETS } from "./indexV2Data";
+import { IV2_STARTS } from "./indiaV2Starts";
 
 // NSE closures on weekdays, 2026 - a copy of shared/tradingai_shared/nse_calendar.py NSE_HOLIDAYS, the list every
 // backend service reads. Add the next year's circular there and here.
@@ -46,6 +51,16 @@ const GSC_STARTS = new Map(GSC.map((s) => [s.id, s.paperStart]));   // settings.
 export const DXO_START = "2026-12-10T18:00:00Z";
 const GY_START = "2026-11-22T22:00:00Z";      // settings.PREMIUM_YC5_START: the gold channels 21-40
 const SL_START = new Map(SL.map((s) => [s.id, s.paperStart]));
+const TR_START = "2026-11-15T19:30:00Z";      // settings.PREMIUM_YC4_START: The Trade Room
+// Index option buying Version 2: the list and the two searches' starts (`paperStart` in ./iv2/list, search and search3),
+// then each set's own from IV_SETS.
+const IV_BATCH = new Map<string, string>([
+  ["list", "2026-12-02T03:45:00Z"], ["search", "2026-12-04T03:45:00Z"], ["search3", "2026-12-07T03:45:00Z"],
+  ...IV_SETS.map((s): [string, string] => [s.id, s.start]),
+]);
+const IV_STARTS = new Map(IV_BOOKS.map(([id, batch]) => [id, IV_BATCH.get(batch)]));
+// the desk's first studies, which all started with it
+const PAPER_STUDIES = new Set(["vwap", "booming_bulls", "liquidity_sweep", "youtube_top20", "crypto_playlist", "sniper_headshot"]);
 
 export type Cal = "nse" | "us" | "weekdays" | "crypto";
 export type StartStatus = { paper_start?: string; btc_start?: string; sh_start?: string; yc2_start?: string };
@@ -81,6 +96,10 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "youtube_gold_100") return YG100_START;
   if (source === "youtube_gold_scalp") return GSC_STARTS.get(id) || null;
   if (source === "youtube_delta_options") return DX_STARTS[id] ?? DXO_START;
+  if (source === "youtube_index_v2") return IV_STARTS.get(id) ?? null;
+  if (source === "youtube_v2") return IV2_STARTS.get(id) ?? null;
+  if (source === "youtube_traderoom") return TR_START;
+  if (!PAPER_STUDIES.has(source)) return null;
   if (calendarOf(market) === "crypto") return (source === "sniper_headshot" ? status?.sh_start : status?.btc_start) ?? null;
   return status?.paper_start ?? null;
 }
