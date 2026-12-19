@@ -14,14 +14,16 @@ import { type Any, assetPath, wmiGet, ist, ago, num, CATEGORY_LABEL, CLASS_LABEL
 import { useLoad, Status, Badge, ClassBadge, Card, Tile, Drawer, Evidence, SourceRef, List, Chips, KV } from "./WmiParts";
 import { YoutubeTab, WebTab, DataTab, EventsTab, CasesTab, CardsTab } from "./WmiResearch";
 import { AskTab, CoverageTab, JobsTab } from "./WmiTools";
+import { LabTab } from "./WmiLab";
 
 type Tab = "overview" | "kb" | "behavior" | "techniques" | "youtube" | "web" | "data" | "events" | "cases" | "cards"
-  | "ask" | "coverage" | "jobs";
+  | "ask" | "coverage" | "jobs" | "lab";
 const TABS: [Tab, string][] = [
   ["overview", "Overview"], ["kb", "BTC Knowledge Base"], ["behavior", "Market Behaviour"], ["techniques", "Trading Techniques"],
   ["youtube", "YouTube Research"], ["web", "Web Research"], ["data", "Derivatives & On-chain Data"],
   ["events", "Global Markets & Events"], ["cases", "Historical Case Studies"], ["cards", "Strategy Research Cards"],
   ["ask", "Ask BTC Research"], ["coverage", "Sources, Coverage & Data Quality"], ["jobs", "Jobs & Settings"],
+  ["lab", "BTC Strategy Lab & Paper Trading"],
 ];
 
 const KEY_STORE = "wmi.writeKey";
@@ -52,7 +54,8 @@ export default function WorldMarketInfo() {
     <div className="wmi">
       <PageHeader crumb="Delta Exchange Live Trading › World Market Info" title="World Market Info"
         subtitle={<>BTC research and knowledge: cited claims, videos, web sources, Delta India market data and
-          descriptive analyses. Research only - nothing here places, changes or cancels an order.</>}
+          descriptive analyses, and a BTC strategy lab that paper trades forward on live data. Nothing here places, changes
+          or cancels a real order.</>}
         onRefresh={() => setNonce((n) => n + 1)} />
       <nav className="wmi-tabs" aria-label="World Market Info sections">
         {TABS.map(([k, label]) => (
@@ -73,6 +76,7 @@ export default function WorldMarketInfo() {
         {tab === "ask" && <AskTab writeKey={key} />}
         {tab === "coverage" && <CoverageTab />}
         {tab === "jobs" && <JobsTab writeKey={key} setKey={setKey} />}
+        {tab === "lab" && <LabTab writeKey={key} setKey={setKey} />}
       </div>
       <p className="wmi-foot wmi-disclaimer">
         The knowledge base is a curated starting point, not an exhaustive account of bitcoin; claims are typed by their

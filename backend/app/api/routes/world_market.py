@@ -25,6 +25,12 @@ from app.services.world_market.search import search as search_q
 from app.services.world_market.urlguard import Blocked, check_url
 
 router = APIRouter(prefix="/api/wmi", tags=["world-market-info"])
+try:  # the BTC Strategy Lab's routes come first: /api/wmi/{asset}/... below would otherwise capture /api/wmi/lab/...
+    from app.api.routes.world_market_lab import router as _lab_router
+    router.include_router(_lab_router)
+except Exception as _lab_exc:  # noqa: BLE001 - the lab never stops the module's own API
+    import logging as _logging
+    _logging.getLogger("world_market").warning("[world_market] BTC Strategy Lab routes not loaded: %s", _lab_exc)
 REQUESTABLE = ("source_import", "youtube_import", "transcript_import", "source_refresh", "analyses_run",
                "candles_update", "funding_update", "instrument_meta", "market_snapshot")
 KINDS_OF = {"concepts", "claims", "sources", "videos", "techniques", "cards", "cases", "events", "experiments"}
