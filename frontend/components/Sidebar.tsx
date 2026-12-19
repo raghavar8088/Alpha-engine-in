@@ -152,6 +152,21 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Indian Market Option Live Trading (2026-12-20, the owner's ask): Best Backtested Strategies - PAPER money,
+        // the 63 option-buying strategies of the 19 Dec backtest tables, each on its own Rs 50,000 paper account, 1 lot a
+        // trade. Its own address, so the real-money desk's switch never shows on it. The paper square with rising bars: the
+        // best of the backtests, on paper.
+        href: "/best-backtested",
+        label: "Best Backtested Strategies",
+        child: true,
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" strokeDasharray="3 2.4" />
+            <path d="M8.5 16v-3M12 16v-5.5M15.5 16V8" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.

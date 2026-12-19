@@ -1,0 +1,1125 @@
+"""Best Backtested Strategies (PAPER MONEY): do the 63 option-buying books of the owner's 19 Dec 2026 backtest tables each
+trade their own Rs 50,000 account, 1 lot a trade, the way their backtests priced them - can one ever open by selling, and
+can the desk ever write to a desk it copies or send an order?
+
+Run:  python backend/tests/best_bt/verify_best_bt.py
+
+No Mongo, no Angel, no network: in-memory collections, a fake Angel One that answers quotes and candles only (any other
+call fails the run) and a fake clock. The desks it copies (the Premium paper desk, the NIFTY 50 Option Scalping desk, the
+Strategy Factory's Index Option Buying tab) are fakes watched for any write.
+"""
+
+import asyncio
+import re
+import sys
+import types
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "instrument_search"))
+for p in ("broker-clients", "shared", "backtesting-service"):
+    sys.path.insert(0, str(ROOT / p))
+from _stub_infra import stub_infra  # noqa: E402
+
+stub_infra()
+for name in ("redis", "redis.asyncio"):
+    if name not in sys.modules:
+        try:
+            __import__(name)
+        except ImportError:
+            sys.modules[name] = types.ModuleType(name)
+
+import app.services.option_live_engine as LE  # noqa: E402
+import app.services.best_bt_engine as BB  # noqa: E402
+
+FAILURES: list[str] = []
+IST = LE.IST
+
+
+def check(label, ok, detail=""):
+    print(f"  {'PASS' if ok else 'FAIL'}  {label}{(' - ' + str(detail)) if detail != '' else ''}")
+    if not ok:
+        FAILURES.append(label)
+
+
+def section(title):
+    print(f"\n{title}\n{'-' * len(title)}")
+
+
+# ── fakes ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+def _matches(doc, query):
+    for key, want in (query or {}).items():
+        got = doc.get(key)
+        if isinstance(want, dict) and want and all(str(k).startswith("$") for k in want):
+            for op, val in want.items():
+                if op == "$in" and got not in val:
+                    return False
+                if op == "$gte" and not (got is not None and got >= val):
+                    return False
+                if op == "$gt" and not (got is not None and got > val):
+                    return False
+                if op == "$lt" and not (got is not None and got < val):
+                    return False
+                if op == "$ne" and got == val:
+                    return False
+        elif got != want:
+            return False
+    return True
+
+
+class _Cursor:
+    def __init__(self, docs):
+        self._docs = docs
+
+    def sort(self, key=None, order=1):
+        k = key if isinstance(key, str) else key[0][0]
+        self._docs = sorted(self._docs, key=lambda d: str(d.get(k)), reverse=order == -1)
+        return self
+
+    def limit(self, n):
+        self._docs = self._docs[:n]
+        return self
+
+    def __aiter__(self):
+        async def gen():
+            for d in self._docs:
+                yield d
+        return gen()
+
+
+class FakeCollection:
+    def __init__(self, docs=None, name=""):
+        self.docs = [dict(d) for d in (docs or [])]
+        self.writes = 0
+        self.name = name
+
+    async def find_one(self, query, projection=None):
+        hits = [d for d in self.docs if _matches(d, query)]
+        return dict(hits[0]) if hits else None
+
+    def find(self, query=None, projection=None):
+        return _Cursor([dict(d) for d in self.docs if _matches(d, query)])
+
+    async def insert_one(self, doc):
+        self.writes += 1
+        if any(d.get("_id") == doc.get("_id") for d in self.docs):
+            raise BB.DuplicateKeyError("duplicate")
+        self.docs.append(dict(doc))
+
+    async def update_one(self, query, update, upsert=False):
+        self.writes += 1
+        for d in self.docs:
+            if _matches(d, query):
+                d.update(update.get("$set", {}))
+                return types.SimpleNamespace(matched_count=1)
+        if upsert:
+            new = {k: v for k, v in query.items() if not isinstance(v, dict)}
+            new.update(update.get("$set", {}))
+            self.docs.append(new)
+        return types.SimpleNamespace(matched_count=0)
+
+    async def distinct(self, key, query=None):
+        return sorted({d.get(key) for d in self.docs if _matches(d, query) and d.get(key) is not None})
+
+    async def create_index(self, *a, **k):
+        return "ok"
+
+
+class FakeAngel:
+    """Quotes and candles. Every other call is the failure this test exists to catch."""
+
+    def __init__(self):
+        self.quotes: dict[str, dict] = {}
+        self.rows: dict[tuple[str, str], dict[str, list]] = {}     # (token, resolution) -> day -> rows
+        self.calls = Counter()
+        self.fail_quotes = False
+        self.fail_candles = False
+        self.forbidden: list[str] = []
+
+    def configured(self):
+        return True
+
+    async def full_quote(self, req):
+        self.calls["full_quote"] += 1
+        if self.fail_quotes:
+            raise RuntimeError("Angel error: quote refused")
+        return {t: dict(self.quotes[t]) for toks in req.values() for t in toks if t in self.quotes}
+
+    async def candles(self, exchange, token, resolution, frm, to, **k):
+        self.calls["candles"] += 1
+        if self.fail_candles:
+            raise RuntimeError("Angel error: candles refused")
+        lo, hi = datetime.strptime(frm, "%Y-%m-%d %H:%M"), datetime.strptime(to, "%Y-%m-%d %H:%M")
+        out = []
+        for day in sorted(self.rows.get((str(token), resolution), {})):
+            for r in self.rows[(str(token), resolution)][day]:
+                ts = datetime.fromisoformat(r[0]).replace(tzinfo=None)
+                if lo <= ts <= hi:
+                    out.append(list(r))
+        return out
+
+    def __getattr__(self, name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+
+        async def boom(*a, **k):
+            self.forbidden.append(name)
+            raise AssertionError(f"the paper desk called Angel's {name}")
+        return boom
+
+
+CLOCK = {"t": datetime(2026, 12, 17, 10, 0, tzinfo=IST)}
+LE._ist = lambda: CLOCK["t"]
+LE._now = lambda: CLOCK["t"].astimezone(timezone.utc)
+LE._mono = lambda: CLOCK["t"].timestamp()
+LE._today = lambda: CLOCK["t"].date().isoformat()
+
+DAY, PREV = "2026-12-17", "2026-12-16"      # Thursday; the Nifty weekly expiry is Tuesday 22 Dec, Bank Nifty's 29 Dec
+NIFTY_TOK, BANK_TOK, VIX_TOK = "99926000", "99926009", "99926017"
+NIFTY_EXP = ("2026-12-22", "2026-12-29", "2027-01-05")
+BANK_EXP = ("2026-12-29", "2027-01-26")
+PAPER = types.SimpleNamespace(premium_trades=FakeCollection(name="premium_trades"))
+LE._paper_db = lambda: PAPER
+SOURCES: list[FakeCollection] = []           # every source collection handed out, watched for writes
+LIVE = ("positions_coll", "state_coll", "settings_coll", "events_coll")
+FAC = FakeCollection(name="factory_desk_positions")
+BB._factory_coll = lambda: FAC
+ANGELS: list[FakeAngel] = []
+
+
+def contracts():
+    docs, n = [], 1000
+    for exp in NIFTY_EXP:
+        for k in range(25000, 26501, 50):
+            for opt in ("CE", "PE"):
+                n += 1
+                docs.append({"asset_class": "INDEX_OPTION", "underlying_symbol": "NIFTY", "expiry": exp, "strike": float(k),
+                             "option_type": opt, "lot_size": 65, "tick_size": 5.0, "angel_token": str(n),
+                             "angel_exchange": "NFO", "angel_tradingsymbol": LE.angel_symbol("NIFTY", exp, k, opt)})
+    for exp in BANK_EXP:
+        for k in range(63000, 65001, 100):
+            for opt in ("CE", "PE"):
+                n += 1
+                docs.append({"asset_class": "INDEX_OPTION", "underlying_symbol": "BANKNIFTY", "expiry": exp,
+                             "strike": float(k), "option_type": opt, "lot_size": 30, "tick_size": 5.0, "angel_token": str(n),
+                             "angel_exchange": "NFO", "angel_tradingsymbol": LE.angel_symbol("BANKNIFTY", exp, k, opt)})
+    return docs
+
+
+def at(hhmm, day=None, sec=0):
+    day = day or CLOCK["t"].date().isoformat()
+    y, mo, d = map(int, day.split("-"))
+    h, m = map(int, hhmm.split(":"))
+    CLOCK["t"] = datetime(y, mo, d, h, m, sec, tzinfo=IST)
+
+
+def epoch(hhmm, day=DAY, sec=0):
+    y, mo, d = map(int, day.split("-"))
+    h, m = map(int, hhmm.split(":"))
+    return int(datetime(y, mo, d, h, m, sec, tzinfo=IST).timestamp())
+
+
+def prev_candles(under, day, pc, hi, lo, spike=0.0):
+    """Angel's 1-minute candles of `day`, 09:15-15:29: flat at pc with one high and one low print in the session, and an
+    optional spike in the closing-auction minutes (15:15-15:29) that the range must leave out."""
+    tok = NIFTY_TOK if under == "NIFTY" else BANK_TOK
+    y, mo, d = map(int, day.split("-"))
+    t0 = datetime(y, mo, d, 9, 15)
+    rows = []
+    for i in range(375):
+        ts = t0 + timedelta(minutes=i)
+        m = ts.hour * 60 + ts.minute
+        h = l = c = pc
+        if i == 45:
+            h = hi
+        if i == 300:
+            l = lo
+        if m >= 915 and spike:
+            h = pc + spike
+        rows.append([ts.strftime("%Y-%m-%dT%H:%M:00+05:30"), pc, h, l, c, 1000])
+    ANGEL.rows.setdefault((tok, "1"), {})[day] = rows
+
+
+def five_min(day, closes):
+    """5-minute NIFTY candles of `day` from 09:15, one per close given."""
+    y, mo, d = map(int, day.split("-"))
+    t0 = datetime(y, mo, d, 9, 15)
+    rows = []
+    for i, c in enumerate(closes):
+        ts = t0 + timedelta(minutes=5 * i)
+        rows.append([ts.strftime("%Y-%m-%dT%H:%M:00+05:30"), c, c + 3, c - 3, c, 1000])
+    ANGEL.rows.setdefault((NIFTY_TOK, "5"), {})[day] = rows
+
+
+def fresh(day=DAY, hhmm="10:00", sec=0):
+    global ANGEL, FAC
+    ANGEL = FakeAngel()
+    ANGELS.append(ANGEL)
+    BB.angel_client = ANGEL
+    LE.angel_client = ANGEL
+    for n in LIVE:
+        setattr(LE, n, FakeCollection(name=f"LIVE {n}"))
+    LE.scalp_positions_coll = FakeCollection(name="LIVE copy of the scalping desk")
+    LE.instruments_collection = FakeCollection(contracts(), name="instruments")
+    PAPER.premium_trades = FakeCollection(name="premium_trades")
+    BB.scalp_coll = FakeCollection(name="nifty_scalp_positions")
+    FAC = FakeCollection(name="factory_desk_positions")
+    SOURCES.extend([PAPER.premium_trades, BB.scalp_coll, FAC, LE.scalp_positions_coll] + [getattr(LE, n) for n in LIVE])
+    BB.positions_coll = FakeCollection(name="best_bt_positions")
+    BB.state_coll = FakeCollection(name="best_bt_state")
+    BB.meta_coll = FakeCollection(name="best_bt_meta")
+    BB._decided.clear()
+    BB._FACTS.clear()
+    BB._FACTS_TRY.clear()
+    BB._N5.update(at=None, series=None, tried=None)
+    BB._NATIVE.update(day=None, last_bar=None, busy=None)
+    BB._last.update(at=None, notes=[])
+    BB._START["t"] = None
+    y, mo, d = map(int, day.split("-"))
+    BB.meta_coll.docs.append({"_id": "desk", "started_at": datetime(y, mo, d, 9, 0, tzinfo=IST).astimezone(timezone.utc)})
+    LE._expiry_cache.clear()
+    from app.services import market_calendar
+    prev = market_calendar.previous_trading_day(date.fromisoformat(day)).isoformat()
+    prev_candles("NIFTY", prev, 25600.0, 25700.0, 25500.0)        # range 0.78%: between the 33% and 67% marks
+    prev_candles("BANKNIFTY", prev, 64000.0, 64300.0, 63700.0)    # range 0.94%: between them too
+    at(hhmm, day, sec)
+
+
+ANGEL = FakeAngel()
+
+
+def token_of(ts):
+    return next(d["angel_token"] for d in LE.instruments_collection.docs if d["angel_tradingsymbol"] == ts)
+
+
+def quote(ts, ltp, bid=None, ask=None):
+    ANGEL.quotes[token_of(ts)] = {"ltp": ltp, "bid": ltp - 0.5 if bid is None else bid, "ask": ltp + 0.5 if ask is None else ask}
+
+
+def index(under, ltp, open_=None):
+    ANGEL.quotes[NIFTY_TOK if under == "NIFTY" else BANK_TOK] = {"ltp": ltp, "open": ltp if open_ is None else open_}
+
+
+def vix(x):
+    ANGEL.quotes[VIX_TOK] = {"ltp": x}
+
+
+def paper(acct, mkt, sym, side, entry, stop, t, day=DAY, unit=None):
+    _id = f"{acct}|{mkt}|{sym}|{t}|{side}"
+    PAPER.premium_trades.docs.append({"_id": _id, "acct": acct, "mkt": mkt, "book": f"{acct}|{mkt}", "sym": sym, "side": side,
+                                      "variant": "V0", "date": day, "entry_t": t, "entry": entry, "stop": stop,
+                                      "target": None, "open": True, "qty": 65.0, "reason": "open", "pnl": 0.0,
+                                      "setup": "TEST", "unit": unit if unit is not None else abs(entry - stop),
+                                      "exit_t": None})
+    return _id
+
+
+def close_paper(_id, reason="exit_signal"):
+    for d in PAPER.premium_trades.docs:
+        if d["_id"] == _id:
+            d.update(open=False, reason=reason)
+
+
+def scalp_pos(sid, strike, opt, entry, hhmm, sec=0, expiry="2026-12-22", day=DAY, name=None, spot=25660.0):
+    pid = f"P{len(BB.scalp_coll.docs) + 1:04d}"
+    y, mo, d = map(int, day.split("-"))
+    h, m = map(int, hhmm.split(":"))
+    opened = datetime(y, mo, d, h, m, sec, tzinfo=IST).astimezone(timezone.utc).replace(tzinfo=None)   # naive UTC
+    tf = sid.split("_")[1]
+    BB.scalp_coll.docs.append({
+        "position_id": pid, "strategy_id": sid, "strategy_name": name or BB.NS_NAMES[sid], "timeframe": tf,
+        "style": "intraday" if tf == "1h" else "swing", "option_type": opt, "strike": float(strike), "expiry": expiry,
+        "direction": "BULLISH" if opt == "CE" else "BEARISH", "side": "BUY", "lots": 3, "lot_size": 65, "qty": 195,
+        "entry_premium": entry, "entry_spot": spot, "target_premium": round(entry * 1.5, 2),
+        "stop_premium": round(entry * 0.7, 2), "status": "OPEN", "exit_reason": None, "opened_at": opened,
+        "opened_on": day, "closed_on": None})
+    return pid
+
+
+def close_scalp(pid, reason="target"):
+    for d in BB.scalp_coll.docs:
+        if d["position_id"] == pid:
+            d.update(status="CLOSED", exit_reason=reason)
+
+
+def fac_pos(sid, tf, strike, opt, entry, hhmm, sec=0, desk="index-buying", kind="option_buy", expiry="2026-12-22"):
+    pid = f"F{len(FAC.docs) + 1:05d}"
+    y, mo, d = map(int, DAY.split("-"))
+    h, m = map(int, hhmm.split(":"))
+    opened = datetime(y, mo, d, h, m, sec, tzinfo=IST).astimezone(timezone.utc).replace(tzinfo=None)
+    FAC.docs.append({"position_id": pid, "desk": desk, "strategy_id": sid, "strategy_name": f"{sid} rule · {tf}",
+                     "timeframe": tf, "signal_side": "SELL" if opt == "PE" else "BUY", "side": "BUY", "kind": kind,
+                     "legs": [{"token": "x", "tradingsymbol": LE.angel_symbol("NIFTY", expiry, strike, opt),
+                               "strike": float(strike), "option_type": opt, "expiry": expiry, "side": "BUY", "entry": entry}],
+                     "lots": 1, "lot_size": 65, "entry_px": entry, "under_entry": 25640.05, "status": "OPEN",
+                     "opened_at": opened, "opened_on": DAY, "closed_at": None, "exit_reason": None})
+    return pid
+
+
+def close_fac(pid, reason="stop"):
+    for d in FAC.docs:
+        if d["position_id"] == pid:
+            d.update(status="CLOSED", exit_reason=reason)
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+def pos(book=None, status=None):
+    return [p for p in BB.positions_coll.docs if (book is None or p["book"] == book) and (status is None or p["status"] == status)]
+
+
+def one(book):
+    got = pos(book)
+    return got[0] if len(got) == 1 else {}
+
+
+def decision(book):
+    got = [d["decision"] for d in BB.state_coll.docs if d["book"] == book]
+    return got[-1] if got else None
+
+
+def net(entry, exit_, qty=65):
+    return LE._charges("BUY", entry, exit_, qty)["realized_pnl"]
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+section("THE BOOKS")
+
+fresh()
+ids = [b.id for b in BB.BOOKS]
+check("63 books, each id once", len(ids) == 63 and len(set(ids)) == 63, len(ids))
+check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7", Counter(b.group for b in BB.BOOKS)
+      == {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7}, dict(Counter(b.group for b in BB.BOOKS)))
+check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 1 native (PNT-01 V14)",
+      Counter(b.family for b in BB.BOOKS) == {"copy": 29, "vrun": 27, "scalp": 6, "native": 1})
+check("the three sellers (AT2-01, QI2-01, AT2-03 V20) are left out",
+      not any(b.acct in ("AT2-01", "QI2-01", "AT2-03") for b in BB.BOOKS))
+sm = run(BB.summary())
+check("each starts at Rs 50,000, 1 lot a trade", len(sm["books"]) == 63 and all(
+    r["start_cash"] == 50_000 and r["equity"] == 50_000 and r["lots"] == 1 and r["trades"] == 0 for r in sm["books"]))
+check("the desk: 63 x Rs 50,000, paper only", sm["totals"]["start"] == 63 * 50_000 and sm["desk"]["paper_only"] is True)
+
+section("AN OPTION TRADE COPIED, AND ITS VERSIONS (IOA-01)")
+
+fresh()
+vix(11.0)
+index("NIFTY", 25640.0, 25610.0)
+sid = paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 121.0, 120.5, 121.5)
+quote("NIFTY22DEC2625550CE", 180.0, 179.5, 180.5)
+run(BB.tick())
+p = one("ioa01-niftyopt")
+check("the copy: 1 lot (65) of the very option, at the offer", p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE"
+      and p.get("qty") == 65 and p.get("lots") == 1 and p.get("entry_price") == 121.5 and p.get("leg") == "BUY"
+      and p.get("exit_mode") == "source", (p.get("contract", {}).get("tradingsymbol"), p.get("entry_price")))
+p = one("ioa01-v3")
+check("V3 (strike 2): two strikes in the money, out when the strategy is out",
+      p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625550CE" and p.get("entry_price") == 180.5
+      and p.get("contract_changed") is True and p.get("exit_mode") == "source", p.get("contract", {}).get("tradingsymbol"))
+p = one("ioa01-v4")
+check("V4 (next expiry on an expiry day): not an expiry day, so the same option",
+      p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE" and p.get("contract_changed") is False)
+check("V10 (India VIX above 11.58): VIX 11.00, skipped with the reason", pos("ioa01-v10") == []
+      and "India VIX 11.00 is not above 11.58" in (decision("ioa01-v10") or ""), decision("ioa01-v10"))
+check("the account pays the premium", run(BB.account_cash("ioa01-niftyopt")) == round(50_000 - 121.5 * 65, 2))
+run(BB.tick())
+check("the same trade is taken once", len(pos()) == 3)
+at("10:40")
+close_paper(sid, "exit_signal")
+quote("NIFTY22DEC2625650CE", 140.0, 139.5, 140.5)
+quote("NIFTY22DEC2625550CE", 200.0, 199.5, 200.5)
+run(BB.tick())
+got = {p["book"]: (p["status"], p["exit_reason"], p["exit_price"]) for p in pos()}
+check("the strategy out: all three sold at the bid", got == {
+    "ioa01-niftyopt": ("CLOSED", "source_exit_signal", 139.5), "ioa01-v3": ("CLOSED", "source_exit_signal", 199.5),
+    "ioa01-v4": ("CLOSED", "source_exit_signal", 139.5)}, got)
+p = one("ioa01-niftyopt")
+check("net after Angel's charges", p.get("gross_pnl") == round(18.0 * 65, 2) and p.get("realized_pnl") == net(121.5, 139.5)
+      and p.get("fees") > 0, (p.get("gross_pnl"), p.get("realized_pnl")))
+check("the account: Rs 50,000 + its net", run(BB.account_cash("ioa01-niftyopt")) == round(50_000 + net(121.5, 139.5), 2))
+
+section("INDEX SIGNALS: THE AT-THE-MONEY OPTION")
+
+fresh()
+vix(12.5)
+index("NIFTY", 25660.0, 25640.0)
+index("BANKNIFTY", 64130.0, 64000.0)
+paper("SS-05", "NIFTY", "NIFTY", 1, 25655.0, 25500.0, epoch("09:59"))
+paper("TH-02", "NIFTY", "NIFTY", -1, 25655.0, 25800.0, epoch("09:59"))
+paper("IT-01", "BANKNIFTY", "BANKNIFTY", 1, 64120.0, 63900.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 120.0)
+quote("NIFTY22DEC2625650PE", 110.0)
+quote("BANKNIFTY29DEC2664100CE", 600.0, 598.0, 602.0)
+run(BB.tick())
+got = {p["book"]: (p["contract"]["tradingsymbol"], p["qty"], p["basis"]) for p in pos()}
+check("a long buys the ATM call, a short the ATM put, nearest expiry; Bank Nifty's monthly, lot 30", got == {
+    "ss05-nifty": ("NIFTY22DEC2625650CE", 65, "index"), "th02-nifty": ("NIFTY22DEC2625650PE", 65, "index"),
+    "it01-banknifty": ("BANKNIFTY29DEC2664100CE", 30, "index")}, got)
+check("every one of them BUYS", all(p["leg"] == "BUY" for p in pos()))
+
+fresh(day="2026-12-22")
+index("NIFTY", 25660.0, 25640.0)
+paper("TH-02", "NIFTY", "NIFTY", -1, 25655.0, 25800.0, epoch("09:59", "2026-12-22"), day="2026-12-22")
+quote("NIFTY29DEC2625650PE", 150.0)
+run(BB.tick())
+check("on the expiry day an index signal buys the next expiry", one("th02-nifty").get("contract", {}).get("tradingsymbol")
+      == "NIFTY29DEC2625650PE", one("th02-nifty").get("contract", {}).get("tradingsymbol"))
+
+section("HELD INTO ITS EXPIRY DAY: THE ROLL AT 15:10")
+
+fresh(day="2026-12-21")
+index("NIFTY", 25660.0, 25640.0)
+sid = paper("SS-05", "NIFTY", "NIFTY", 1, 25655.0, 25500.0, epoch("09:59", "2026-12-21"), day="2026-12-21")
+quote("NIFTY22DEC2625650CE", 120.0)
+run(BB.tick())
+first = one("ss05-nifty")
+check("bought on 21 Dec: the 22 Dec call", first.get("contract", {}).get("expiry") == "2026-12-22")
+at("15:09", "2026-12-22")
+index("NIFTY", 25710.0, 25700.0)
+quote("NIFTY22DEC2625650CE", 62.0, 61.5, 62.5)
+quote("NIFTY29DEC2625700CE", 150.0, 149.5, 150.5)
+run(BB.tick())
+check("15:09 on its expiry day: still held", len(pos("ss05-nifty", "OPEN")) == 1 and len(pos("ss05-nifty")) == 1)
+at("15:10", "2026-12-22")
+run(BB.tick())
+old = next(p for p in pos("ss05-nifty") if p["_id"] == first["_id"])
+new = next((p for p in pos("ss05-nifty") if p["_id"] != first["_id"]), {})
+check("15:10: sold at the bid, the next expiry's ATM call bought at the offer", old["status"] == "CLOSED"
+      and old["exit_reason"] == "roll" and old["exit_price"] == 61.5 and new.get("status") == "OPEN"
+      and new.get("contract", {}).get("tradingsymbol") == "NIFTY29DEC2625700CE" and new.get("entry_price") == 150.5
+      and new.get("_id") == first["_id"] + "|r1" and new.get("rolls") == 1, (old["exit_reason"], new.get("_id")))
+at("15:12", "2026-12-22")
+close_paper(sid, "stop")
+quote("NIFTY29DEC2625700CE", 140.0, 139.5, 140.5)
+run(BB.tick())
+new = next(p for p in pos("ss05-nifty") if p["_id"] != first["_id"])
+check("the strategy out: the rolled option sold", new["status"] == "CLOSED" and new["exit_reason"] == "source_stop"
+      and new["exit_price"] == 139.5, (new["status"], new["exit_reason"]))
+a = next(r for r in run(BB.summary())["books"] if r["book"] == "ss05-nifty")
+check("one trade counted (the roll is part of it), both legs' money in the account", a["trades"] == 1
+      and a["net_pnl"] == round(net(120.5, 61.5) + net(150.5, 139.5), 2), (a["trades"], a["net_pnl"]))
+
+section("THE VERSIONS' FILTERS")
+
+fresh()
+prev_candles("NIFTY", PREV, 25600.0, 25800.0, 25500.0)                     # a 1.17% range: wider than 0.89%
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("AWC-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 100.0)
+quote("NIFTY22DEC2625550CE", 150.0)
+run(BB.tick())
+awc = ("awc01-v20", "awc01-v9", "awc01-v20-v25", "awc01-v9-v49")
+check("yesterday's range wider than the 67% mark: the four AWC-01 versions skip, and say so", all(
+    pos(b) == [] and "yesterday's range 1.17% (over 0.89%)" in (decision(b) or "") for b in awc), [decision(b) for b in awc])
+fresh()
+prev_candles("NIFTY", PREV, 25600.0, 25700.0, 25500.0, spike=300.0)        # a spike in the closing auction only
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("AWC-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 100.0)
+quote("NIFTY22DEC2625550CE", 150.0)
+run(BB.tick())
+check("the range is 09:15-15:14 (the closing auction's prints left out): 0.78%, all four trade", all(len(pos(b)) == 1 for b in awc)
+      and one("awc01-v20-v25").get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625550CE", [decision(b) for b in awc])
+f = next((m for m in BB.meta_coll.docs if m.get("under") == "NIFTY"), {})
+check("the day's facts are recorded for the page", round(f.get("rng", 0), 6) == round(200 / 25600, 6) and f.get("pc") == 25600.0
+      and f.get("open") == 25610.0 and f.get("exp0") is False and f.get("exp1") is False, f)
+
+fresh(day="2026-12-21")                                                     # Monday; 22 Dec is an expiry
+vix(11.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("BJJ-05", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59", "2026-12-21"), day="2026-12-21")
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+check("BJJ-05 V20: no trades the day before an expiry", pos("bjj05-v20") == []
+      and "no trades the day before an expiry" in (decision("bjj05-v20") or ""), decision("bjj05-v20"))
+for x, want in ((11.5, 1), (12.5, 0)):
+    fresh()
+    vix(x)
+    index("NIFTY", 25640.0, 25610.0)
+    paper("BJJ-05", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+    quote("NIFTY22DEC2625650CE", 100.0)
+    run(BB.tick())
+    check(f"BJJ-05 V20 (India VIX below 12.01): VIX {x} -> {'taken' if want else 'skipped'}", len(pos("bjj05-v20")) == want,
+          decision("bjj05-v20"))
+
+for spot, open_, want, why in ((25580.0, 25610.0, 0, "yesterday's close"), (25650.0, 25610.0, 1, None),
+                               (25720.0, 25700.0, 0, "opening gap 0.39% (over 0.32%)")):
+    fresh()
+    vix(13.0)
+    index("NIFTY", spot, open_)
+    paper("ATN-02", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+    quote("NIFTY22DEC2625650CE", 100.0)
+    run(BB.tick())
+    check(f"ATN-02 V20 (with yesterday's close, VIX over 12.71, no gap over 0.32%): NIFTY {spot:g}, open {open_:g} -> "
+          f"{'taken' if want else 'skipped'}", len(pos("atn02-v20")) == want and (why is None or why in (decision("atn02-v20") or "")),
+          decision("atn02-v20"))
+
+fresh()
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+s1 = paper("ADC-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+at("10:30")
+close_paper(s1)
+run(BB.tick())
+at("10:45")
+s2 = paper("ADC-01", "NIFTY_OPT", "NIFTY 22DEC26 25700 CE", 1, 80.0, 40.0, epoch("10:44"))
+quote("NIFTY22DEC2625700CE", 80.0)
+run(BB.tick())
+check("ADC-01 V7 (one trade a day): the first taken, the second skipped", len(pos("adc01-v7")) == 1
+      and "already 1 trade today" in (decision("adc01-v7") or ""), decision("adc01-v7"))
+
+fresh()
+vix(13.0)
+index("NIFTY", 25660.0, 25640.0)
+paper("G98-05", "NIFTY", "NIFTY", 1, 25655.0, 25500.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 120.0)
+run(BB.tick())
+check("G98-05 V50 (bearish only): a long signal skipped; the copy takes it", pos("g9805-v50") == []
+      and "bearish trades only" in (decision("g9805-v50") or "") and len(pos("g9805-nifty")) == 1, decision("g9805-v50"))
+at("11:00")
+paper("G98-05", "NIFTY", "NIFTY", -1, 25655.0, 25800.0, epoch("10:59"))
+quote("NIFTY22DEC2625650PE", 110.0)
+run(BB.tick())
+check("a short signal with VIX 13 (under 14.09): G98-05 V50 buys the put",
+      one("g9805-v50").get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650PE")
+
+fresh()
+ANGEL.fail_candles = True
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("AWC-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 100.0)
+quote("NIFTY22DEC2625550CE", 150.0)
+out = run(BB.tick())
+check("yesterday's candles unreadable: the range versions wait - nothing decided", pos() == [] and BB.state_coll.docs == []
+      and any(n.startswith("Waiting") for n in out["notes"]), out["notes"][:2])
+ANGEL.fail_candles = False
+at("10:01")
+run(BB.tick())
+check("asked again only after 2 minutes", pos() == [])
+at("10:02")
+run(BB.tick())
+check("then read: taken", len(pos("awc01-v9")) == 1)
+
+section("THE VERSIONS' EXITS")
+
+fresh()
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+s1 = paper("DHN-08", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+at("10:30")
+close_paper(s1)
+quote("NIFTY22DEC2625650CE", 90.0)
+run(BB.tick())
+p = one("dhn08-v49")
+check("DHN-08 V49 (hold): the strategy's exit is ignored", p.get("status") == "OPEN" and p.get("src_closed") is True)
+at("10:45")
+paper("DHN-08", "NIFTY_OPT", "NIFTY 22DEC26 25700 CE", 1, 80.0, 40.0, epoch("10:44"))
+quote("NIFTY22DEC2625700CE", 80.0)
+run(BB.tick())
+check("held past its strategy's exit: the next trade is skipped (the backtest's rule)", len(pos("dhn08-v49")) == 1
+      and "still holding" in (decision("dhn08-v49") or ""), decision("dhn08-v49"))
+at("11:00")
+quote("NIFTY22DEC2625650CE", 70.0, 69.5, 70.5)                              # 70 <= 100.5 x 0.7
+run(BB.tick())
+p = one("dhn08-v49")
+check("the premium 30% under its entry: sold at the bid", p.get("status") == "CLOSED" and p.get("exit_reason") == "premium_stop"
+      and p.get("exit_price") == 69.5, (p.get("exit_reason"), p.get("exit_price")))
+
+fresh(hhmm="14:00")
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+s1 = paper("TCM-02", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 50.0, epoch("13:59"))
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+at("14:20")
+close_paper(s1)
+run(BB.tick())
+at("15:13")
+run(BB.tick())
+held = one("tcm02-v19").get("status")
+at("15:14")
+run(BB.tick())
+p = one("tcm02-v19")
+check("TCM-02 V19 (hold): held to 15:14, then sold", held == "OPEN" and p.get("status") == "CLOSED"
+      and p.get("exit_reason") == "hold_end", (held, p.get("exit_reason")))
+
+fresh(hhmm="10:00", sec=15)
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+index("BANKNIFTY", 64130.0, 64000.0)
+sid = paper("YT-19", "BANKNIFTY", "BANKNIFTY", 1, 64120.0, 63900.0, epoch("10:00"))
+quote("BANKNIFTY29DEC2664100CE", 600.0)
+quote("BANKNIFTY29DEC2663900CE", 720.0)
+quote("BANKNIFTY26JAN2764100CE", 900.0)
+run(BB.tick())
+got = {p["book"]: p["contract"]["tradingsymbol"] for p in pos()}
+check("YT-19's four books: the copy, V18 and the same option, V25 two strikes in, V50 the next expiry", got == {
+    "yt19-banknifty": "BANKNIFTY29DEC2664100CE", "yt19-v18": "BANKNIFTY29DEC2664100CE",
+    "yt19-v18-v25": "BANKNIFTY29DEC2663900CE", "yt19-v50": "BANKNIFTY26JAN2764100CE"}, got)
+at("10:59", sec=45)
+run(BB.tick())
+check("59 minutes in: all held", len(pos(status="OPEN")) == 4)
+at("11:00")
+run(BB.tick())
+check("60 minutes after the strategy's entry: V18 and V25 out (max hold)", one("yt19-v18").get("exit_reason") == "max_hold"
+      and one("yt19-v18-v25").get("exit_reason") == "max_hold" and one("yt19-banknifty").get("status") == "OPEN")
+at("13:29")
+run(BB.tick())
+v50 = one("yt19-v50").get("status")
+at("13:30")
+run(BB.tick())
+check("V50: out at 13:30 (its time exit)", v50 == "OPEN" and one("yt19-v50").get("exit_reason") == "time_exit")
+check("the copy: still in, the strategy is", one("yt19-banknifty").get("status") == "OPEN")
+
+fresh(hhmm="10:00", sec=15)
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+sid = paper("PNT-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 70.0, epoch("10:00"), unit=30.0)
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+got = sorted(p["book"] for p in pos())
+check("PNT-01's paper trade: the copy, V8, V15, V44 (V14 trades its own signals)",
+      got == ["pnt01-niftyopt", "pnt01-v15", "pnt01-v15-v44", "pnt01-v8"], got)
+it = one("pnt01-v8").get("itrail") or {}
+check("V8's index trail: one risk under NIFTY (no candles: twice the paper risk unit)", it.get("risk") == 60.0
+      and it.get("basis") == "paper risk unit x2" and it.get("level") == 25580.0, it)
+at("10:05")
+index("NIFTY", 25700.0, 25610.0)
+quote("NIFTY22DEC2625650CE", 150.0)
+run(BB.tick())
+at("10:06")
+index("NIFTY", 25690.0, 25610.0)
+quote("NIFTY22DEC2625650CE", 127.0, 126.5, 127.5)                          # 127 <= 150 x 0.85
+run(BB.tick())
+check("V15 and V44: 15% under the best price, out (trailing stop)", one("pnt01-v15").get("exit_reason") == "trailing_stop"
+      and one("pnt01-v15-v44").get("exit_reason") == "trailing_stop" and one("pnt01-v15").get("exit_price") == 126.5)
+check("V8: NIFTY 25,690 above its trail (25,640): held", one("pnt01-v8").get("status") == "OPEN"
+      and (one("pnt01-v8").get("itrail") or {}).get("level") == 25640.0, one("pnt01-v8").get("itrail"))
+at("10:10")
+index("NIFTY", 25635.0, 25610.0)
+run(BB.tick())
+check("V8: NIFTY back to one risk under its best: out", one("pnt01-v8").get("exit_reason") == "index_trail")
+check("the copy is out only when PNT-01 is", one("pnt01-niftyopt").get("status") == "OPEN")
+
+fresh(hhmm="10:00", sec=15)
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("PNT-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 70.0, epoch("10:00"), unit=30.0)
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+at("14:29")
+run(BB.tick())
+at("14:30")
+run(BB.tick())
+check("V44: out at 14:30 (its time exit); V15 held", one("pnt01-v15-v44").get("exit_reason") == "time_exit"
+      and one("pnt01-v15").get("status") == "OPEN")
+
+section("THE NIFTY 50 OPTION SCALPING DESK")
+
+fresh(hhmm="10:00", sec=20)
+vix(12.5)
+index("NIFTY", 25660.0, 25640.0)
+pid = scalp_pos("ns_4h_37", 25650, "CE", 100.0, "10:00", sec=5)
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+c, v5 = one("ns4h37"), one("ns4h37-v5")
+check("the desk's fire: the copy and V5 buy its very option", c.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE"
+      and v5.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE" and c.get("exit_mode") == "source"
+      and v5.get("exit_mode") == "scalp")
+check("V5: no target, the desk's 4-hour stop (32%) on its own price", v5.get("tgt") is None and v5.get("stp") == 68.0
+      and v5.get("style") == "swing" and v5.get("intraday") is False, (v5.get("tgt"), v5.get("stp")))
+at("10:05")
+quote("NIFTY22DEC2625650CE", 170.0)
+run(BB.tick())
+close_scalp(pid, "target")
+at("10:10", sec=5)
+run(BB.tick())
+check("the desk sold at its target: the copy sold; V5 holds (no target)", one("ns4h37").get("exit_reason") == "source_target"
+      and one("ns4h37").get("exit_price") == 169.5 and one("ns4h37-v5").get("status") == "OPEN")
+at("10:12")
+quote("NIFTY22DEC2625650CE", 60.0)
+run(BB.tick())
+held = one("ns4h37-v5").get("status")
+at("10:20", sec=3)
+run(BB.tick())
+check("V5's stop is checked on the desk's 10-minute cycle: held at 10:12, out at 10:20", held == "OPEN"
+      and one("ns4h37-v5").get("exit_reason") == "stoploss" and one("ns4h37-v5").get("exit_price") == 59.5)
+
+fresh(hhmm="10:00", sec=20)
+vix(12.5)
+index("NIFTY", 25660.0, 25640.0)
+pid = scalp_pos("ns_4h_48", 25650, "CE", 100.0, "10:00", sec=5)
+quote("NIFTY22DEC2625650CE", 100.0)
+quote("NIFTY22DEC2625600CE", 130.0)
+run(BB.tick())
+v = one("ns4h48-v50")
+check("ns_4h_48 V50: one strike in the money; target +60%, its own stop -40%", v.get("contract", {}).get("tradingsymbol")
+      == "NIFTY22DEC2625600CE" and v.get("tgt") == 208.0 and v.get("stp") == 78.0 and v.get("exit_mode") == "scalp",
+      (v.get("contract", {}).get("tradingsymbol"), v.get("tgt"), v.get("stp")))
+at("11:00")
+close_scalp(pid, "stoploss")
+run(BB.tick())
+at("12:30", sec=20)
+scalp_pos("ns_4h_48", 25700, "CE", 90.0, "12:30", sec=5)
+quote("NIFTY22DEC2625700CE", 90.0)
+run(BB.tick())
+check("a desk fire from 12:30: V50 skips it, the copy takes it", len(pos("ns4h48-v50")) == 1
+      and "no new trade from 12:30" in (decision("ns4h48-v50") or "") and len(pos("ns4h48")) == 2, decision("ns4h48-v50"))
+
+fresh(day="2026-12-22", hhmm="10:00", sec=20)
+vix(12.5)
+index("NIFTY", 25660.0, 25640.0)
+pid = scalp_pos("ns_1h_12", 25650, "PE", 50.0, "10:00", sec=5, expiry="2026-12-22", day="2026-12-22")
+quote("NIFTY22DEC2625650PE", 50.0)
+quote("NIFTY29DEC2625650PE", 120.0)
+run(BB.tick())
+v2, v8 = one("ns1h12-v2"), one("ns1h12-v8")
+check("#14 V2 on an expiry day: the next expiry's option, managed by the desk's own rules",
+      v2.get("contract", {}).get("tradingsymbol") == "NIFTY29DEC2625650PE" and v2.get("exit_mode") == "scalp"
+      and v2.get("intraday") is True, v2.get("contract", {}).get("tradingsymbol"))
+check("#14 V8 (fades only): a put while NIFTY is over its open is a fade - taken, the desk's option",
+      v8.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650PE" and v8.get("exit_mode") == "source")
+at("15:10", sec=5)
+run(BB.tick())
+held = one("ns1h12-v2").get("status")
+at("15:20", sec=3)
+run(BB.tick())
+check("1-hour books end the day on the desk's 15:20 cycle; the desk's own option out on its expiry",
+      held == "OPEN" and one("ns1h12-v2").get("exit_reason") == "eod" and one("ns1h12-v8").get("exit_reason") == "expiry",
+      (held, one("ns1h12-v2").get("exit_reason"), one("ns1h12-v8").get("exit_reason")))
+
+for opt, want in (("CE", 1), ("PE", 0)):
+    fresh(hhmm="10:00", sec=20)
+    vix(12.5)
+    index("NIFTY", 25660.0, 25640.0)
+    scalp_pos("ns_1h_40", 25650, opt, 100.0, "10:00", sec=5, spot=25660.0)
+    quote(f"NIFTY22DEC2625650{opt}", 100.0)
+    run(BB.tick())
+    check(f"#10 V8 (with the day): a {opt} with NIFTY over its open -> {'taken' if want else 'skipped'}",
+          len(pos("ns1h40-v8")) == want and (want or "against the day" in (decision("ns1h40-v8") or "")), decision("ns1h40-v8"))
+
+fresh(hhmm="10:00", sec=20)
+vix(12.5)
+index("NIFTY", 25660.0, 25640.0)
+scalp_pos("ns_1h_12", 25650, "CE", 100.0, "10:00", sec=5)
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+check("#14 V8: a call with NIFTY over its open goes with the day - skipped", pos("ns1h12-v8") == []
+      and "fades" in (decision("ns1h12-v8") or ""), decision("ns1h12-v8"))
+
+fresh(hhmm="10:00", sec=20)
+prev_candles("NIFTY", PREV, 25600.0, 25620.0, 25580.0)                     # a 0.16% range: under the 33% mark
+vix(12.5)
+index("NIFTY", 25660.0, 25640.0)
+scalp_pos("ns_1d_47", 25650, "CE", 100.0, "10:00", sec=5)
+scalp_pos("ns_4h_37", 25650, "CE", 100.0, "10:00", sec=5, name="Some Other Rule · 4 hours")
+quote("NIFTY22DEC2625650CE", 100.0)
+run(BB.tick())
+check("ns_1d_47 V46 (no narrow days): skipped after a 0.16% day; the copy takes it", pos("ns1d47-v46") == []
+      and "under 0.59%" in (decision("ns1d47-v46") or "") and len(pos("ns1d47")) == 1, decision("ns1d47-v46"))
+check("a desk position under another rule's name is never copied", pos("ns4h37") == [] and pos("ns4h37-v5") == []
+      and decision("ns4h37") is None)
+
+section("THE STRATEGY FACTORY'S INDEX OPTION BUYING TAB")
+
+fresh(hhmm="10:00", sec=20)
+index("NIFTY", 25640.0, 25610.0)
+fp = fac_pos("SF0430", "1d", 25650, "PE", 134.0, "10:00", sec=5)
+fac_pos("SF0430", "1d", 25650, "PE", 134.0, "10:00", sec=5, desk="index-selling")
+fac_pos("SF0430", "4h", 25650, "PE", 134.0, "10:00", sec=5)
+fac_pos("SF0270", "4h", 25650, "CE", 120.0, "10:00", sec=5, kind="option_sell")
+quote("NIFTY22DEC2625650PE", 134.0)
+quote("NIFTY22DEC2625650CE", 120.0)
+run(BB.tick())
+check("SF0430@1d's put copied; another desk, another timeframe, a sold option: not", [p["book"] for p in pos()] == ["sf0430-1d"]
+      and one("sf0430-1d").get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650PE", [p["book"] for p in pos()])
+at("11:00")
+close_fac(fp, "target")
+run(BB.tick())
+check("the tab sold: the copy sold", one("sf0430-1d").get("exit_reason") == "source_target")
+
+section("PNT-01 V14: THE DESK'S PNT-01 RULES WITH RSI 65 / 35")
+
+PLAN: dict[str, tuple[int, int]] = {}
+LEVELS: list[float] = []
+real_signals = BB.pnt_signals
+
+
+def planned(s, level):
+    LEVELS.append(level)
+    n = len(s["c"])
+    side, dirn = np.zeros(n, int), np.ones(n, int)
+    d = 1
+    for j, t in enumerate(s["t"]):
+        sd, d = PLAN.get(t.strftime("%H:%M") if s["off"][j] == 0 else "", (0, d))
+        side[j], dirn[j] = sd, d
+    return {"side": side, "dir": dirn, "st": np.full(n, 25600.0), "R1": 25700.0, "S1": 25500.0}
+
+
+def native_market(day=DAY):
+    five_min(PREV, [25650.0] * 75)
+    five_min(day, [25650.0] * 75)
+    for k in range(25050, 26251, 50):                                       # premium ~ intrinsic + 60
+        quote(LE.angel_symbol("NIFTY", "2026-12-22", k, "CE"), max(25650 - k, 0) + 60.0)
+        quote(LE.angel_symbol("NIFTY", "2026-12-22", k, "PE"), max(k - 25650, 0) + 60.0)
+
+
+BB.pnt_signals = planned
+fresh(hhmm="10:05", sec=15)
+index("NIFTY", 25650.0, 25640.0)
+native_market()
+PLAN.update({"10:00": (1, 1), "10:05": (1, 1), "10:10": (-1, -1), "10:15": (-1, -1), "10:20": (0, 1), "10:25": (1, 1)})
+run(BB.tick())
+p = one("pnt01-v14")
+check("a call signal on the 10:00 bar: the call priced nearest 1% of NIFTY (25450 CE at 260), RSI level 65",
+      p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625450CE" and p.get("entry_price") == 260.5
+      and LEVELS and LEVELS[-1] == 65.0, (p.get("contract", {}).get("tradingsymbol"), LEVELS[-1:]))
+at("10:08")
+quote("NIFTY22DEC2625450CE", 125.0)
+run(BB.tick())
+check("the premium halved: out (50% premium stop)", one("pnt01-v14").get("exit_reason") == "premium_stop")
+at("10:10", sec=15)
+run(BB.tick())
+check("another call signal while its Supertrend still points up: no trade (busy until it flips)", len(pos("pnt01-v14")) == 1)
+at("10:15", sec=15)
+run(BB.tick())
+check("the flip bar: no new trade on it", len(pos("pnt01-v14")) == 1)
+at("10:20", sec=15)
+run(BB.tick())
+put = [p for p in pos("pnt01-v14") if p["status"] == "OPEN"]
+check("a put signal on the next bar: the put nearest 1% of NIFTY (25850 PE)", len(put) == 1
+      and put[0]["contract"]["tradingsymbol"] == "NIFTY22DEC2625850PE", [p["contract"]["tradingsymbol"] for p in put])
+at("10:25", sec=15)
+run(BB.tick())
+check("the Supertrend flips up: the put sold", put and next(p for p in pos("pnt01-v14") if p["_id"] == put[0]["_id"])
+      ["exit_reason"] == "supertrend_flip")
+check("and no new call on that flip bar", len(pos("pnt01-v14", "OPEN")) == 0)
+at("10:30", sec=15)
+run(BB.tick())
+check("a call signal on the next bar: bought", len(pos("pnt01-v14", "OPEN")) == 1 and len(pos("pnt01-v14")) == 3)
+BB._NATIVE.update(day=None, last_bar=None, busy=None)                         # a restart forgets
+BB._decided.clear()
+at("10:30", sec=40)
+run(BB.tick())
+check("after a restart the same bar is not traded twice", len(pos("pnt01-v14")) == 3, len(pos("pnt01-v14")))
+at("15:14")
+run(BB.tick())
+check("15:14: out (session end)", len(pos("pnt01-v14", "OPEN")) == 0 and pos("pnt01-v14")[-1]["exit_reason"] == "session_end")
+
+fresh(hhmm="15:05", sec=15)
+index("NIFTY", 25650.0, 25640.0)
+native_market()
+PLAN.clear()
+PLAN.update({"15:00": (1, 1)})
+run(BB.tick())
+check("no entry on a bar that closes after 15:00", pos("pnt01-v14") == [])
+fresh(hhmm="15:00", sec=15)
+index("NIFTY", 25650.0, 25640.0)
+native_market()
+PLAN.clear()
+PLAN.update({"14:55": (1, 1)})
+run(BB.tick())
+check("the 14:55 bar (closes 15:00) still trades", len(pos("pnt01-v14")) == 1)
+BB.pnt_signals = real_signals
+PLAN.clear()
+
+fresh(hhmm="10:05", sec=15)
+n = 75 + 10
+rng = np.random.default_rng(3)
+closes = list(25600 + np.cumsum(rng.normal(0, 8, n)))
+five_min(PREV, closes[:75])
+five_min(DAY, closes[75:])
+s = run(BB.nifty_5m(LE._ist(), DAY))
+check("the 5-minute series: yesterday's 75 bars and today's closed ones (the forming bar left out)", s is not None
+      and int((s["off"] < 0).sum()) == 75 and int((s["off"] == 0).sum()) == 10, None if s is None else len(s["c"]))
+v = {"entry_t": epoch("10:05"), "view": 1, "unit": 30.0}
+index("NIFTY", float(closes[-1]), 25600.0)
+it = run(BB._itrail_start(v, ANGEL.quotes))
+st, _ = BB.supertrend(s["h"], s["l"], s["c"], 10, 3.0)
+check("PNT-01 V8's risk from the candles: |close - Supertrend| of the signal bar", it["basis"] == "supertrend"
+      and it["risk"] == round(abs(float(s["c"][-1]) - float(st[-1])), 2), it)
+sig = BB.pnt_signals(s, 65.0)
+check("the signal function runs on the real series (call, put or none per bar)", set(np.unique(sig["side"])) <= {-1, 0, 1}
+      and len(sig["side"]) == len(s["c"]))
+
+section("THE BOOKS START AT DEPLOY")
+
+fresh(hhmm="10:00", sec=20)
+BB.meta_coll.docs.clear()                                                    # the desk's first run: now
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:59"))
+paper("DDN-08", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("10:00", sec=25))
+quote("NIFTY22DEC2625650CE", 121.0)
+quote("NIFTY22DEC2625550CE", 180.0)
+run(BB.tick())
+check("first run at 10:00:20: a trade its source opened at 09:59 is not copied", pos("ioa01-niftyopt") == []
+      and decision("ioa01-niftyopt") is None)
+at("10:00", sec=35)
+run(BB.tick())
+check("one opened after the start is", len(pos("ddn08-niftyopt")) == 1 and len(pos("ddn08-v10")) == 1)
+sm = run(BB.summary())
+check("the page shows when the books started", (sm["desk"].get("started_at") or "").startswith("2026-12-17T04:30:20"),
+      sm["desk"].get("started_at"))
+
+section("IT ONLY EVER BUYS; MONEY; RESTARTS; BAD READS")
+
+fresh()
+index("NIFTY", 25640.0, 25610.0)
+paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", -1, 120.0, 180.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 121.0)
+run(BB.tick())
+check("a trade that opens by SELLING an option is refused, and says why", pos() == []
+      and "SELLING" in (decision("ioa01-niftyopt") or ""), decision("ioa01-niftyopt"))
+
+fresh()
+BB.positions_coll.docs.append({"_id": "bb|old", "book": "ioa01-niftyopt", "status": "CLOSED", "entry_price": 1.0, "qty": 65,
+                               "realized_pnl": -45_000.0, "closed_on": DAY, "opened_on": DAY, "exit_reason": "x"})
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 130.0, 129.5, 130.5)
+quote("NIFTY22DEC2625550CE", 180.0)
+run(BB.tick())
+check("an account with Rs 5,000 left cannot pay Rs 8,482 of premium: skipped, and it says so",
+      len(pos("ioa01-niftyopt")) == 1 and "5,000" in (decision("ioa01-niftyopt") or ""), decision("ioa01-niftyopt"))
+check("one account's loss is its own: IOA-01 V4 still trades", len(pos("ioa01-v4")) == 1)
+
+fresh()
+index("NIFTY", 25640.0, 25610.0)
+paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:35"))
+quote("NIFTY22DEC2625650CE", 121.0)
+run(BB.tick())
+check("a source trade older than the copy window: not copied", pos() == [] and (
+    "more than 20 minutes old" in (decision("ioa01-niftyopt") or "") or decision("ioa01-niftyopt") is None))
+
+fresh()
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+sid = paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 121.0)
+quote("NIFTY22DEC2625550CE", 180.0)
+run(BB.tick())
+n0 = len(pos())
+BB._decided.clear()
+run(BB.tick())
+check("after a restart the same trade is not taken twice (the copy, V3, V4, V10)", len(pos()) == n0 == 4, len(pos()))
+ANGEL.fail_quotes = True
+at("10:05")
+run(BB.tick())
+check("quotes refused: the pass survives, positions kept", len(pos(status="OPEN")) == 4)
+ANGEL.fail_quotes = False
+PAPER.premium_trades.docs.clear()                                            # the trade vanishes from its desk
+real_db = LE._paper_db
+LE._paper_db = lambda: None
+at("10:06")
+run(BB.tick())
+check("its desk unreadable: never taken as gone", len(pos(status="OPEN")) == 4)
+LE._paper_db = real_db
+at("10:07")
+run(BB.tick())
+check("readable, the trade missing: a grace period first", len(pos(status="OPEN")) == 4)
+at("10:12")
+run(BB.tick())
+check("missing for 5 minutes: closed as gone", len(pos()) == 4 and all(p["exit_reason"] == "source_gone" for p in pos()))
+
+fresh(day="2026-12-18")
+BB.positions_coll.docs.append({
+    "_id": "bb|dhn08-v49|y", "book": "dhn08-v49", "status": "OPEN", "leg": "BUY", "entry_price": 100.5, "qty": 65, "ltp": 91.0,
+    "opened_on": DAY, "src_id": "y", "src_closed": True, "exit_mode": "own", "spec": {"hold": 0.3}, "intraday": True,
+    "underlying": "NIFTY", "view": 1, "src_entry_t": epoch("09:59"), "opened_at": LE._now(),
+    "contract": {"token": token_of("NIFTY22DEC2625650CE"), "tradingsymbol": "NIFTY22DEC2625650CE", "expiry": "2026-12-22"}})
+run(BB.tick())
+p = pos()[0]
+check("an intraday version left open from an earlier day: closed at its last price, marked estimated",
+      p["status"] == "CLOSED" and p["exit_reason"] == "missed_exit" and p["exit_price"] == 91.0 and p["exit_estimated"] is True)
+
+section("NOTHING ELSE IS EVER TOUCHED")
+
+check("no write to any desk it copies (premium, scalping, factory) or to the live desk", sum(c.writes for c in SOURCES) == 0,
+      [(c.name, c.writes) for c in SOURCES if c.writes])
+check("Angel: quotes and candles only - never an order, a cancel or an account call",
+      all(a.forbidden == [] for a in ANGELS) and sum(a.calls["full_quote"] for a in ANGELS) > 0,
+      [a.forbidden for a in ANGELS if a.forbidden])
+src = Path(BB.__file__).read_text(encoding="utf-8")
+check("the module cannot order: no order path or order call in it", not any(
+    w in src for w in ("placeOrder", "cancelOrder", "_send(", "_cancel(", "ORDER_PATH", "_post(", "request_close", "close_all",
+                       "set_strategy")))
+
+section("THE PAGE AND THE API")
+
+fresh()
+vix(12.5)
+index("NIFTY", 25640.0, 25610.0)
+index("BANKNIFTY", 64130.0, 64000.0)
+paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:59"))
+paper("IT-01", "BANKNIFTY", "BANKNIFTY", 1, 64120.0, 63900.0, epoch("09:59"))
+quote("NIFTY22DEC2625650CE", 121.0)
+quote("NIFTY22DEC2625550CE", 180.0)
+quote("BANKNIFTY29DEC2664100CE", 600.0, 598.0, 602.0)
+run(BB.tick())
+sm = run(BB.summary())
+check("the open positions, a Bank Nifty lot of 30 among them", len(sm["open_positions"]) == 5
+      and {p["qty"] for p in sm["open_positions"]} == {65, 30}, [(p["book"], p["qty"]) for p in sm["open_positions"]])
+check("today's decisions are listed", {d["book"] for d in sm["decisions"]} >= {"ioa01-niftyopt", "ioa01-v10", "it01-banknifty"})
+check("the page says paper only and its last pass", sm["desk"]["paper_only"] is True and sm["desk"]["last_tick"]
+      and sm["desk"]["books"] == 63)
+check("the day's facts for both indexes", {f["under"] for f in sm["facts"]} == {"NIFTY", "BANKNIFTY"}, sm["facts"])
+rows = run(BB.positions("OPEN"))
+check("the rows carry what the page draws", all(r["tradingsymbol"] and r["opened_at"] and r["name"] for r in rows))
+
+from fastapi import FastAPI  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.api.deps import get_current_user  # noqa: E402
+from app.api.routes import best_bt as routes  # noqa: E402
+from app.services.module_registry import resolve  # noqa: E402
+
+api = FastAPI()
+api.include_router(routes.router)
+api.dependency_overrides[get_current_user] = lambda: {"id": "t"}
+client = TestClient(api)
+r = client.get("/api/best-bt/summary")
+check("GET /summary answers", r.status_code == 200 and len(r.json()["books"]) == 63)
+check("GET /positions filters by book", client.get("/api/best-bt/positions?book=ioa01-niftyopt").status_code == 200
+      and client.get("/api/best-bt/positions?book=at203-v20").status_code == 404)
+methods = {m for r in routes.router.routes for m in getattr(r, "methods", set())}
+check("the API is read only", methods <= {"GET", "HEAD"}, methods)
+check("not the live module's API: Main Control's live switch does not reach it", resolve("/api/best-bt/summary")
+      != "option_live", resolve("/api/best-bt/summary"))
+
+section("THE PAGE'S BACKTEST DATA IS FOR THESE BOOKS")
+
+data = ROOT / "frontend" / "lib" / "bestBtData.ts"
+if not (ROOT / "frontend").exists():
+    print("  SKIP  no frontend here (the box's backend container): checked where the repo is whole")
+elif data.exists():
+    txt = data.read_text(encoding="utf-8")
+    fe = re.findall(r'"id":\s*"([^"]+)"', txt)
+    check("every book on the page is a book of the desk, and every book of the desk is on the page",
+          sorted(fe) == sorted(ids), sorted(set(fe) ^ set(ids)))
+else:
+    check("frontend/lib/bestBtData.ts exists", False, str(data))
+
+print()
+if FAILURES:
+    print("FAILED:", len(FAILURES))
+    for f in FAILURES:
+        print("  -", f)
+    sys.exit(1)
+print("ALL PASSED")

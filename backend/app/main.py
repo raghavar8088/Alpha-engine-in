@@ -1263,6 +1263,29 @@ async def start_option_paper() -> None:
         logger.exception("Option Paper Trades loop did not start")
 
 
+# Indian Market Option Live Trading > Best Backtested Strategies (20 Dec 2026; /api/best-bt): PAPER MONEY ONLY - the 63
+# option-buying strategies of the owner's 19 Dec backtest tables, each on its own Rs 50,000 paper account, 1 lot a trade,
+# always on. Its own engine, collections and loop: it never sends an order and only reads the desks it copies.
+# app/services/best_bt_engine.py. A failure here must not stop the app or any other desk.
+try:
+    from app.api.routes.best_bt import router as best_bt_router
+    app.include_router(best_bt_router)
+except Exception:  # noqa: BLE001
+    logger.exception("could not load the Best Backtested Strategies router")
+
+
+@app.on_event("startup")
+async def start_best_bt() -> None:
+    try:
+        from app.services import best_bt_engine as _bb
+        if _bb.ENABLED:
+            await _bb.ensure_indexes()
+            asyncio.create_task(_bb.loop())
+            logger.info("Best Backtested Strategies loop started: %d paper accounts", len(_bb.BOOKS))
+    except Exception:  # noqa: BLE001 - a startup hook never stops the app
+        logger.exception("Best Backtested Strategies loop did not start")
+
+
 @app.on_event("startup")
 async def start_news_intraday() -> None:
     """The News-Based Intraday Trading engine (Main Control key news_intraday); off without its database."""
