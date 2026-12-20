@@ -930,7 +930,8 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
         n_docs += _run_market_books(db, name, [b for b in market if f"{b[0].id}|{b[1]}" not in quick], errors, touched,
                                     window=market)
     # bitcoin (Delta Exchange BTCUSD): the Crypto-playlist books, all intraday, trading from BTC_START_T
-    btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0]) and b[0].source != getattr(C, "HV", None)]
+    btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
+                 and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None))]
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -962,7 +963,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     yc_eth = [b for b in books if b[1] == "ETHUSD" and _is_yc(b[0])]
     if yc_eth:
         n_docs += _run_yc_eth(db, yc_eth, errors, touched)
-    hv = [b for b in books if b[0].source == getattr(C, "HV", None)]
+    hv = [b for b in books if b[0].source in (getattr(C, "HV", None), getattr(C, "HV5", None))]
     if hv:
         n_docs += _run_hv(db, hv, errors, touched)
     if touched:
@@ -1036,11 +1037,12 @@ def _run_hv(db, books, errors: dict, touched: set) -> int:
     """The history test's top 10 versions (hist_versions.py, 20 Dec 2026): each one's ORIGINAL bitcoin book replayed
     exactly as _run_yc_btc replays it (the same minutes, warm-up, parameters and start), then the version's entry
     filters and exit change on those paper trades, each kept trade priced as the backtest's copy of it. Flat until
-    settings.HV_START_T; a trade this desk has not recorded yet is taken only on fresh minutes, as the channel books'
-    (_fresh_only)."""
+    settings.HV_START_T (the BX-02 top 5, catalog.HV5: settings.HV5_START_T); a trade this desk has not recorded yet is
+    taken only on fresh minutes, as the channel books' (_fresh_only)."""
     try:
         import hist_versions as HV
-        from settings import DATA, HV_START_T
+        import settings as _ST
+        from settings import DATA
     except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
         log.exception("hist_top10")
         errors["hist_top10"] = str(exc)[:200]
@@ -1060,12 +1062,13 @@ def _run_hv(db, books, errors: dict, touched: set) -> int:
     box = float(max(1.0, round(float(bm.c[k0]) * 0.01)))      # as _run_yc_btc (TH-04's box; unused by these three books)
     cache: dict = {}
     orig: dict = {}
-    start = datetime.fromtimestamp(HV_START_T, timezone.utc).date()
     n_docs = 0
     late = time.time() - YC2_LATE_S.get("global", 1200)
     for a, _, _v, _on in books:
         v = HV.BY_ID[a.id]
         key = f"{a.id}|BTCUSD"
+        HV_START_T = getattr(_ST, "HV5_START_T") if a.source == getattr(C, "HV5", None) else _ST.HV_START_T
+        start = datetime.fromtimestamp(HV_START_T, timezone.utc).date()
         try:
             if v.book not in orig:              # the study's own run, as runner.run_yc calls it (without its status note,
                 oa = C.BY_ID[v.book]            # which would count the original's setups twice)

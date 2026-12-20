@@ -154,6 +154,9 @@ def dxo_start(list_no: int) -> int:
 # ask of 20 Dec 2026). Flat until this minute, a few minutes after their deploy, then forward on Delta BTCUSD; nothing
 # before it is back-filled.
 HV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HV_START", "2026-12-20T18:20:00+00:00")).timestamp())
+# The BX-02 top 5 versions (catalog.HV5; the owner's ask of 21 Dec 2026): flat until this minute, a few minutes after
+# their deploy, then forward on Delta BTCUSD; nothing before it is back-filled.
+HV5_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HV5_START", "2026-12-20T19:25:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

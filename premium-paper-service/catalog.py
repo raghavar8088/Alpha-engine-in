@@ -1907,6 +1907,29 @@ HV_STRATEGIES = (     # (id, original, version, settings, most open at once, ran
 for _sid, _orig, _vid, _set, _mo, _rank, _name in HV_STRATEGIES:
     ACCOUNTS.append(_a(_sid, HV, _name, f"History test top 10, #{_rank}: version {_vid} of {_orig}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
+
+# BX-02 top 5 (21 Dec 2026, the owner: "add these five BX-02 versions to the Premium paper desk with Rs 10 lakh each,
+# starting now"): five of 100 versions of BX-02 (backend/research/delta_bt/opt100.py: chosen on BTC 31 May 2017 -
+# 31 Jan 2024, these five the best on Delta's BTCUSD 1 Feb 2024 - 20 Dec 2026; none passed its luck test). Entry
+# filters on BX-02's own paper trades only, run and priced by hist_versions.py as the history test's top 10 are; each
+# held one trade at a time in the test, so each trade carries the whole money, at 1x.
+HV5 = "bx02_top5"
+HV5_STRATEGIES = (    # (id, original, version, settings, most open at once, rank, name)
+    ("BX-02-O064", "BX-02", "O064", "N02|ema200_4h+N03|sma50_d", 1, 1,
+     "BX-02 Pivot Reversal (4, 2) on 1-hour bitcoin bars, only with the 4-hour EMA 200 trend and the daily SMA 50 trend"),
+    ("BX-02-O051", "BX-02", "O051", "F04|skip_fri+N02|ema200_4h", 1, 2,
+     "BX-02 Pivot Reversal (4, 2) on 1-hour bitcoin bars, no Friday entries (UTC), only with the 4-hour EMA 200 trend"),
+    ("BX-02-O057", "BX-02", "O057", "F07|with+N03|sma50_d", 1, 3,
+     "BX-02 Pivot Reversal (4, 2) on 1-hour bitcoin bars, only with the daily SMA 20 trend and the daily SMA 50 trend"),
+    ("BX-02-O068", "BX-02", "O068", "F04|skip_fri+N03|sma50_d", 1, 4,
+     "BX-02 Pivot Reversal (4, 2) on 1-hour bitcoin bars, no Friday entries (UTC), only with the daily SMA 50 trend"),
+    ("BX-02-O023", "BX-02", "O023", "F08|low+N04|rsi_side", 1, 5,
+     "BX-02 Pivot Reversal (4, 2) on 1-hour bitcoin bars, only when the 1-hour ATR 14 is below its 30-day median and the "
+     "1-hour RSI 14 is on the trade's side of 50"),
+)
+for _sid, _orig, _vid, _set, _mo, _rank, _name in HV5_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, HV5, _name, f"BX-02 top 5 versions, #{_rank}: version {_vid} of {_orig}", ("BTCUSD", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

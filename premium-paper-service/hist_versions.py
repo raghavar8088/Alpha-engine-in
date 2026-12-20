@@ -46,6 +46,17 @@ deployed on 9 Dec 2026; the backtest's live_copy.py with its calibrated costs).
 Sizing (the backtest's, catalog.ACCOUNT_MONEY): Rs 10 lakh, every result reinvested; each trade is worth the account's
 money divided by the most trades the version had open at once in the history test (PR-13 O39 6, O08 7, O41 9; NJ-27
 O37 and O02 2; the others 1), at 1x.
+
+BX-02 top 5 (catalog.HV5, 21 Dec 2026; the owner: "add these five BX-02 versions to the Premium paper desk"): five of
+100 versions of BX-02 (backend/research/delta_bt/opt100.py: chosen on 31 May 2017 - 31 Jan 2024, the five best on
+1 Feb 2024 - 20 Dec 2026; none passed its luck test). Entry filters only, the same copy and sizing (1 slice: the whole
+money in each trade, at 1x). Their filters, as versions.masks / versions2.masks2 build them:
+    F04|skip_fri                 no Friday entries (UTC)
+    F07|with                     with the daily SMA20 trend (the last closed UTC day's close vs its 20-day mean)
+    F08|low                      1h ATR14 below its own median of the last 720 hours (min 240)
+    N02|ema200_4h                with the 4h EMA200 trend (the last closed 4-hour bar, UTC-aligned, vs its EMA200)
+    N03|sma50_d                  with the daily SMA50 trend (the last closed UTC day's close vs its 50-day mean)
+    N04|rsi_side                 the last closed hour's RSI14 (Wilder) on the paper side of 50
 """
 
 from __future__ import annotations
@@ -68,7 +79,8 @@ log = logging.getLogger("premium.hist_versions")
 
 HOUR = 3600
 FREE = ("stop", "target", "tp_close")               # versions.FREE: paper exits caused by the stop or target a version changes
-HORIZON_S = {"PR-13": 604800.0, "PL-06": 432000.0, "NJ-27": 459672.00000000023}   # out/versions/dec20/horizons.json
+HORIZON_S = {"PR-13": 604800.0, "PL-06": 432000.0, "NJ-27": 459672.00000000023,   # out/versions/dec20/horizons.json
+             "BX-02": 145205.99999999997}
 EXIT2 = {"F16|x0.75": {"stop_x": 0.75}, "F16|x1.5": {"stop_x": 1.5}, "F16|x2": {"stop_x": 2.0},
          "F17|3R": {"target_r": 3.0}, "F19|rev": {"reverse": True}}
 LABEL = {
@@ -81,7 +93,12 @@ LABEL = {
     "N14|far2": "only when price is more than 2 ATR from the 1-hour EMA 20",
     "F16|x0.75": "stop x0.75", "F16|x1.5": "stop x1.5", "F16|x2": "stop x2", "F17|3R": "target 3R",
     "F19|rev": "the opposite trade (reversed)",
+    "F04|skip_fri": "no Friday entries (UTC)", "F07|with": "only with the daily SMA 20 trend",
+    "F08|low": "only when the 1-hour ATR 14 is below its 30-day median",
+    "N02|ema200_4h": "only with the 4-hour EMA 200 trend", "N03|sma50_d": "only with the daily SMA 50 trend",
+    "N04|rsi_side": "only when the 1-hour RSI 14 is on the trade's side of 50",
 }
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 # the copy (backend/research/delta_bt/live_copy.py and sim.py: premium_live.py as deployed on 9 Dec 2026; delays from
 # out/live_copy/delays.json, 19 Dec 2026; costs from out/spread/calibration.json, the "calibrated" model)
@@ -130,7 +147,7 @@ class Version:
         return f"{self.book} {self.vid}: " + "; ".join(LABEL[s] for s in self.parts)
 
 
-VERSIONS = tuple(Version(*r[:6]) for r in _CAT.HV_STRATEGIES)       # catalog.HV_STRATEGIES: ids, settings, sizing
+VERSIONS = tuple(Version(*r[:6]) for r in _CAT.HV_STRATEGIES + getattr(_CAT, "HV5_STRATEGIES", ()))   # ids, settings, sizing
 BY_ID = {v.id: v for v in VERSIONS}
 BOOKS = tuple(dict.fromkeys(v.book for v in VERSIONS))
 
@@ -151,9 +168,17 @@ def _at(series: np.ndarray, idx: np.ndarray) -> np.ndarray:
     return out
 
 
+def bars(t: np.ndarray, o, h, l, c, sec: int) -> pd.DataFrame:
+    """versions._bars: UTC-aligned bars of `sec` seconds from the minutes there are, indexed by the bar's start."""
+    d = pd.DataFrame({"k": np.asarray(t, np.int64) // sec * sec, "o": o, "h": h, "l": l, "c": c})
+    g = d.groupby("k", sort=True)
+    return pd.DataFrame({"o": g["o"].first(), "h": g["h"].max(), "l": g["l"].min(), "c": g["c"].last()})
+
+
 def features(m, t: np.ndarray, fund: tuple[np.ndarray, np.ndarray] | None) -> pd.DataFrame:
-    """Per entry time t (UTC seconds): the last CLOSED hour's close (start <= t - 1 h), its EMA200, EMA20 and ATR14,
-    the ATR's 720-hour median, the close 24 hours (bars) before, the funding rate in force (the latest hour start <= t),
+    """Per entry time t (UTC seconds): the last CLOSED hour's close (start <= t - 1 h), its EMA200, EMA20, ATR14 and
+    RSI14, the ATR's 720-hour median, the close 24 hours (bars) before; the last closed 4-hour bar's close and its EMA200;
+    the last closed UTC day's close and its 20- and 50-day means; the funding rate in force (the latest hour start <= t);
     and the UTC weekday (0 = Monday)."""
     t = np.asarray(t, np.int64)
     h1 = hour_bars(m.t, m.o, m.h, m.l, m.c)
@@ -165,9 +190,26 @@ def features(m, t: np.ndarray, fund: tuple[np.ndarray, np.ndarray] | None) -> pd
     ema20 = cl.ewm(span=20, adjust=False).mean()
     ema20.iloc[:20] = np.nan
     med = atr.rolling(720, min_periods=240).median()
+    dlt = cl.diff()                                     # versions2.features2's RSI14 (Wilder's smoothing)
+    up = dlt.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
+    dn = (-dlt.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+    with np.errstate(invalid="ignore", divide="ignore"):
+        rsi = 100 - 100 / (1 + up / dn)
+    rsi.iloc[:14] = np.nan
     i1 = np.searchsorted(h1.index.to_numpy(np.int64), t - HOUR, side="right") - 1
     out = pd.DataFrame({k: _at(s.to_numpy(float), i1) for k, s in
-                        (("c", cl), ("ema200", ema200), ("ema20", ema20), ("atr", atr), ("atr_med", med), ("c24", cl.shift(24)))})
+                        (("c", cl), ("ema200", ema200), ("ema20", ema20), ("atr", atr), ("atr_med", med), ("c24", cl.shift(24)),
+                         ("rsi", rsi))})
+    h4 = bars(m.t, m.o, m.h, m.l, m.c, 4 * HOUR)
+    e200 = h4["c"].ewm(span=200, adjust=False).mean()
+    e200.iloc[:200] = np.nan
+    i4 = np.searchsorted(h4.index.to_numpy(np.int64), t - 4 * HOUR, side="right") - 1
+    out["c4b"], out["ema200_4h"] = _at(h4["c"].to_numpy(float), i4), _at(e200.to_numpy(float), i4)
+    d1 = bars(m.t, m.o, m.h, m.l, m.c, 86400)
+    idd = np.searchsorted(d1.index.to_numpy(np.int64), t - 86400, side="right") - 1
+    out["cd"] = _at(d1["c"].to_numpy(float), idd)
+    out["sma20_d"] = _at(d1["c"].rolling(20, min_periods=20).mean().to_numpy(float), idd)
+    out["sma50_d"] = _at(d1["c"].rolling(50, min_periods=50).mean().to_numpy(float), idd)
     if fund is not None and len(fund[0]):
         j = np.searchsorted(fund[0], t, side="right") - 1
         out["fund"] = _at(np.asarray(fund[1], float), j)
@@ -192,16 +234,22 @@ def loss2(orig: list, t_entry: np.ndarray) -> np.ndarray:
 def keep_mask(v: Version, side: np.ndarray, F: pd.DataFrame, l2: np.ndarray | None) -> tuple[np.ndarray, list]:
     """(keep, the first filter that refused each trade or None) - the versions' masks, on the PAPER side."""
     s = np.asarray(side, float)
+    g = lambda k: F[k].to_numpy(float)                  # noqa: E731
     with np.errstate(invalid="ignore", divide="ignore"):
-        stretch = np.abs(F["c"].to_numpy(float) - F["ema20"].to_numpy(float)) / F["atr"].to_numpy(float)
-        rules = {
-            "F04|skip_mon": F["wd"].to_numpy() != 0, "F04|skip_tue": F["wd"].to_numpy() != 1,
-            "F05|against": s * (F["c"].to_numpy(float) - F["ema200"].to_numpy(float)) < 0,
-            "F08|high": F["atr"].to_numpy(float) > F["atr_med"].to_numpy(float),
-            "F11|with": s * F["fund"].to_numpy(float) <= 0, "F11|against": s * F["fund"].to_numpy(float) > 0,
-            "N06|mom_with": s * (F["c"].to_numpy(float) - F["c24"].to_numpy(float)) > 0,
+        stretch = np.abs(g("c") - g("ema20")) / g("atr")
+        rsi = g("rsi")
+        rules = {f"F04|skip_{d}": F["wd"].to_numpy() != i for i, d in enumerate(DAYS)}
+        rules.update({
+            "F05|against": s * (g("c") - g("ema200")) < 0,
+            "F07|with": s * (g("cd") - g("sma20_d")) > 0,
+            "F08|high": g("atr") > g("atr_med"), "F08|low": g("atr") < g("atr_med"),
+            "F11|with": s * g("fund") <= 0, "F11|against": s * g("fund") > 0,
+            "N02|ema200_4h": s * (g("c4b") - g("ema200_4h")) > 0,
+            "N03|sma50_d": s * (g("cd") - g("sma50_d")) > 0,
+            "N04|rsi_side": ((s > 0) & (rsi > 50)) | ((s < 0) & (rsi < 50)),
+            "N06|mom_with": s * (g("c") - g("c24")) > 0,
             "N14|far2": stretch > 2.0,
-        }
+        })
     if l2 is not None:
         rules["F14|after2"] = ~np.asarray(l2, bool)
     keep = np.ones(len(s), bool)

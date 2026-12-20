@@ -32,6 +32,7 @@ const Gold100 = dynamic(() => import("./Gold100"), { ssr: false, loading: () => 
 const GoldScalp = dynamic(() => import("./GoldScalp"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the gold scalping list…</p> });
 const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the option strategies…</p> });
 const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the history test's backtests…</p> });
+const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
@@ -159,7 +160,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -277,6 +278,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={cryptoView === "hv"} className={`ps-chip${cryptoView === "hv" ? " on" : ""}`} onClick={() => setCryptoView("hv")}>
             History test top 10 · BTC versions (new){cryptoBooks.hist_top10 ? ` · ${cryptoBooks.hist_top10}` : ""}
           </button>
+          <button role="tab" aria-selected={cryptoView === "bx5"} className={`ps-chip${cryptoView === "bx5" ? " on" : ""}`} onClick={() => setCryptoView("bx5")}>
+            BX-02 top 5 versions (new){cryptoBooks.bx02_top5 ? ` · ${cryptoBooks.bx02_top5}` : ""}
+          </button>
         </div>
       )}
       {tab === "indian" && (
@@ -336,6 +340,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-hv" market="crypto" summary={summary} error={error} lockStudy="hist_top10" />
           <HistTop10 />
+        </>
+      )}
+      {/* BX-02 top 5 (21 Dec 2026, the owner's ask): five of 100 versions of BX-02, paper trading on Delta BTCUSD: the
+          same live board for their accounts (paper only), then each one's backtest, month by month. */}
+      {tab === "crypto" && cryptoView === "bx5" && (
+        <>
+          <Segments key="crypto-bx5" market="crypto" summary={summary} error={error} lockStudy="bx02_top5" />
+          <Bx02Top5 />
         </>
       )}
       {tab === "gold" && goldView === "yg100" && (
