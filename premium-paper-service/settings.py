@@ -149,6 +149,12 @@ def dxo_start(list_no: int) -> int:
     """The start of a Delta-options list's books (unix seconds)."""
     return DXO_STARTS.get(list_no) or DXO_STARTS[1]
 
+
+# The history test's top 10 versions (catalog.HV; hist_versions.py): ten versions of PR-13, PL-06 and NJ-27 (the owner's
+# ask of 20 Dec 2026). Flat until this minute, a few minutes after their deploy, then forward on Delta BTCUSD; nothing
+# before it is back-filled.
+HV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HV_START", "2026-12-20T18:20:00+00:00")).timestamp())
+
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")
 DATA = Path(os.getenv("PREMIUM_DATA_DIR", "/data/premium"))

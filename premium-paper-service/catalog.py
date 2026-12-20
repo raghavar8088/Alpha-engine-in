@@ -25,6 +25,7 @@ class Money:
     max_open: int = 0           # pools of many stocks: positions open at once (first come, ties to the more liquid)
     overnight: bool = False
     fixed_inr: float = 0.0      # a fixed rupee amount per buy (accumulation) instead of risk sizing
+    notional_pct: float = 0.0   # a fixed share of equity as each position's value instead of risk sizing (ACCOUNT_MONEY)
 
 
 # 5x INTRADAY LEVERAGE (2026-11-16, the owner: "if the account and the strategies are in Indian equity intraday, do
@@ -1870,6 +1871,42 @@ DXO_STRATEGIES = DXO_STRATEGIES + DXO_LIST4
 DXO_LIST.update({_r[0]: 4 for _r in DXO_LIST4})
 for _sid, _name, _ch, _mkts in DXO_LIST4:
     ACCOUNTS.append(_a(_sid, DXO, _name, _ch, *[(_m, "V0") for _m in _mkts]))
+
+# History-test top 10 (20 Dec 2026, the owner's ask: "add these strategies to the Premium Strategies module for the paper
+# trading"): ten versions of three bitcoin books above - PR-13, PL-06 and NJ-27 - the best ten by money on BTC from
+# 31 May 2017 to 31 Jan 2024 with 30+ trades (backend/research/delta_bt: hist17.py, then ext24.py to 20 Dec 2026; none
+# passed its luck test). hist_versions.py runs them on each original's own paper trades: the version's entry filters and
+# exit change, each trade priced as the backtest priced it - the real-money copy engine's rules (a 3% guard stop when
+# there is none, stops pulled in to 7%, its delays), Delta's fees and funding. Each account is sized as the backtest was
+# (ACCOUNT_MONEY): its money split into as many equal slices as the most trades the version held at once in that test,
+# one slice a trade, at 1x, every result reinvested, in exact fractions of a bitcoin (no contract rounding).
+HV = "hist_top10"
+ACCOUNT_MONEY: dict = {}
+HV_STRATEGIES = (     # (id, original, version, settings, most open at once, rank, name)
+    ("PR-13-O39", "PR-13", "O39", "F08|high+F11|with", 6, 1,
+     "PR-13 bitcoin ladder (10% take-profit), only when the 1-hour ATR 14 is above its 30-day median and the trade's side does not pay funding"),
+    ("PL-06-O39", "PL-06", "O39", "F19|rev+F16|x1.5+F11|against", 1, 2,
+     "PL-06 reversed: SHORT bitcoin after two lower daily closes (target at PL-06's 3-ATR stop, stop 1.5x as far above, out after 5 days), only when longs pay funding"),
+    ("PL-06-O32", "PL-06", "O32", "F19|rev+F16|x1.5+F04|skip_mon", 1, 3,
+     "PL-06 reversed: SHORT bitcoin after two lower daily closes (target at PL-06's 3-ATR stop, stop 1.5x as far above, out after 5 days), no Monday entries (UTC)"),
+    ("PR-13-O08", "PR-13", "O08", "F08|high+N06|mom_with", 7, 4,
+     "PR-13 bitcoin ladder (10% take-profit), only when the 1-hour ATR 14 is above its 30-day median and the last 24 hours' move agrees with the trade"),
+    ("PL-06-O45", "PL-06", "O45", "F19|rev+F16|x0.75+F05|against", 1, 5,
+     "PL-06 reversed: SHORT bitcoin after two lower daily closes (target at PL-06's 3-ATR stop, stop 0.75x as far above, out after 5 days), only below the 1-hour EMA 200"),
+    ("PL-06-O28", "PL-06", "O28", "F19|rev+F16|x1.5+F14|after2", 1, 6,
+     "PL-06 reversed: SHORT bitcoin after two lower daily closes (target at PL-06's 3-ATR stop, stop 1.5x as far above, out after 5 days), not after 2 losing PL-06 trades in a row"),
+    ("NJ-27-O37", "NJ-27", "O37", "F16|x1.5+F17|3R+N14|far2", 2, 7,
+     "NJ-27 4-hour 20-candle channel breakout (EMA 200, ATR stops), only more than 2 ATR from the 1-hour EMA 20; stop 1.5x as far, target 3R"),
+    ("PR-13-O41", "PR-13", "O41", "F04|skip_tue+F08|high", 9, 8,
+     "PR-13 bitcoin ladder (10% take-profit), no Tuesday entries (UTC), only when the 1-hour ATR 14 is above its 30-day median"),
+    ("NJ-27-O20", "NJ-27", "O20", "F17|3R+N14|far2", 1, 9,
+     "NJ-27 4-hour 20-candle channel breakout (EMA 200, ATR stops), only more than 2 ATR from the 1-hour EMA 20; target 3R"),
+    ("NJ-27-O02", "NJ-27", "O02", "F16|x2+F17|3R+N14|far2", 2, 10,
+     "NJ-27 4-hour 20-candle channel breakout (EMA 200, ATR stops), only more than 2 ATR from the 1-hour EMA 20; stop 2x as far, target 3R"),
+)
+for _sid, _orig, _vid, _set, _mo, _rank, _name in HV_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, HV, _name, f"History test top 10, #{_rank}: version {_vid} of {_orig}", ("BTCUSD", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

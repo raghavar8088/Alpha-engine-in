@@ -17,6 +17,7 @@ import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
 import { DX_STARTS } from "./deltaOptionsStarts";
+import { HV_START } from "./histTop10Start";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
 import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
@@ -73,7 +74,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -411,6 +412,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           </div>
         );
       })()
+      ) : study === "hist_top10" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">Since {istTime(Date.parse(HV_START) / 1000)} IST</span>
+          <span>{`These ten versions of PR-13, PL-06 and NJ-27 trade forward from ${istTime(Date.parse(HV_START) / 1000)} IST on Delta Exchange's live BTCUSD candles, each trade priced as the real-money engine's copy of the original's paper trade (its delays, a 3% guard stop when there is none, stops pulled in to 7%, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
+        </div>
       ) : seg === "crypto" && btcStart ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">Since {istTime(btcStart)} IST</span>

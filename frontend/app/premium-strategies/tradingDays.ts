@@ -26,6 +26,7 @@ import { SL } from "./shortlistData";
 import { GV } from "./goldV2Data";
 import { GSC } from "./goldScalpData";
 import { DX_STARTS } from "./deltaOptionsStarts";
+import { HV_START } from "./histTop10Start";
 import { IV_BOOKS, IV_SETS } from "./indexV2Data";
 import { IV2_STARTS } from "./indiaV2Starts";
 
@@ -96,6 +97,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "youtube_gold_100") return YG100_START;
   if (source === "youtube_gold_scalp") return GSC_STARTS.get(id) || null;
   if (source === "youtube_delta_options") return DX_STARTS[id] ?? DXO_START;
+  if (source === "hist_top10") return HV_START;
   if (source === "youtube_index_v2") return IV_STARTS.get(id) ?? null;
   if (source === "youtube_v2") return IV2_STARTS.get(id) ?? null;
   if (source === "youtube_traderoom") return TR_START;

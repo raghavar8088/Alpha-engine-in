@@ -51,6 +51,7 @@ SOURCE_LABEL.youtube_gold_50 = "YouTube 50 (gold)";
 SOURCE_LABEL.youtube_gold_100 = "YouTube 100 (gold)";
 SOURCE_LABEL.youtube_gold_scalp = "Gold scalping list (V2)";
 SOURCE_LABEL.youtube_delta_options = "YouTube options on Delta";
+SOURCE_LABEL.hist_top10 = "History test top 10 (BTC versions)";
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {

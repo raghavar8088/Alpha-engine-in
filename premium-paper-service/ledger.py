@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 
 from pymongo import MongoClient, UpdateOne
 
+import catalog as _catalog
 from catalog import ACCOUNTS, BY_ID, LABEL, MONEY, ONE_LOT_MAX_RISK
 from settings import BTC_START_T, CAPITAL, IST, MONGO_DB, MONGO_URL, PAPER_START
 
@@ -105,9 +106,16 @@ def vwap_net(side: int, qty: float, entry: float, exit_: float, s: float) -> flo
     return (sv - bv) - (brok + stt + exch + sebi + stamp + gst)
 
 
+def _money(d: dict):
+    """How this trade is sized: its account's own rule where the catalog gives one (catalog.ACCOUNT_MONEY: the history
+    test's top 10, sized as their backtest), else its market's."""
+    own = getattr(_catalog, "ACCOUNT_MONEY", {}).get(d.get("acct"))
+    return own if own is not None else MONEY[d["mkt"]]
+
+
 def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float, float, str | None]:
     """(quantity, margin, why skipped)."""
-    cfg = MONEY[d["mkt"]]
+    cfg = _money(d)
     if cash <= 0:
         return 0.0, 0.0, "account empty"
     entry, unit = d["entry"] * rate, (d.get("unit") or 0.0) * rate
@@ -118,6 +126,12 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
         q = math.floor(min(cfg.fixed_inr, free) / entry / cfg.step + 1e-9) * cfg.step
         if q <= 0:
             return 0.0, 0.0, "no cash left"
+        return q, q * entry * cfg.margin, None
+    if getattr(cfg, "notional_pct", 0.0):  # a fixed share of the money as the position's value (the history test's top 10)
+        q = min(cfg.notional_pct * cash / entry, free / (cfg.margin * entry))
+        q = math.floor(q / cfg.step + 1e-9) * cfg.step
+        if q <= 0:
+            return 0.0, 0.0, "below minimum size"
         return q, q * entry * cfg.margin, None
     budget = cfg.risk_pct * cash
     if cfg.lot:
@@ -159,7 +173,7 @@ def _size_past_limits(d: dict, cash: float, rate: float) -> tuple[float, float]:
     q, margin, why = _size(d, cash, 0.0, rate)
     if why is None and q > 0:
         return q, margin
-    cfg = MONEY[d["mkt"]]
+    cfg = _money(d)
     q = float(cfg.lot) if cfg.lot else float(cfg.step)
     if d.get("margin_unit"):
         return q, q * d["margin_unit"] * rate
@@ -213,7 +227,7 @@ def walk(trades: list[dict], rates: dict, today: str) -> dict:
             else:
                 keep.append(p)
         live = keep
-        cfg = MONEY[d["mkt"]]
+        cfg = _money(d)
         rate = _rate(rates, d["date"], fallback) if cfg.ccy == "USD" else 1.0
         q, margin, why = _size(d, cash, sum(p["margin"] for p in live), rate)
         over = None
