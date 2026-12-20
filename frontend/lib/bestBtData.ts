@@ -42,12 +42,16 @@ export interface BtBook {
   unseen: BtStats | null;
 }
 
-export interface BtWindow { from: string; to: string; months: string[]; n_months: number }
+/** `trading_days`: the NSE sessions in the window (the backtest window only), for the average a day. */
+export interface BtWindow { from: string; to: string; months: string[]; n_months: number; trading_days?: number }
 
 export interface BestBtData {
   window: BtWindow;
   unseen_window: BtWindow;
   capital: number;
+  /** The app's NSE holiday list (weekday closures) and the last day it covers: the paper accounts' trading days. */
+  nse_holidays: string[];
+  nse_holidays_through: string;
   tables: Record<string, { title: string; note: string }>;
   left_out: { name: string; mkt: string; g: string; why: string }[];
   books: BtBook[];
@@ -81,7 +85,8 @@ export const BEST_BT: BestBtData = {
    "2026-11",
    "2026-12"
   ],
-  "n_months": 20.665
+  "n_months": 20.665,
+  "trading_days": 424
  },
  "unseen_window": {
   "from": "2024-10-08",
@@ -4838,5 +4843,24 @@ export const BEST_BT: BestBtData = {
     ]
    }
   }
- ]
+ ],
+ "nse_holidays": [
+  "2026-01-15",
+  "2026-01-26",
+  "2026-03-03",
+  "2026-03-26",
+  "2026-03-31",
+  "2026-04-03",
+  "2026-04-14",
+  "2026-05-01",
+  "2026-05-28",
+  "2026-06-26",
+  "2026-09-14",
+  "2026-10-02",
+  "2026-10-20",
+  "2026-11-10",
+  "2026-11-24",
+  "2026-12-25"
+ ],
+ "nse_holidays_through": "2026-12-31"
 };
