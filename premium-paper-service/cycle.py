@@ -67,6 +67,9 @@ def _is_yc(a) -> bool:
 
 
 def _yc_start(a) -> tuple[int, date]:
+    if a.source == getattr(C, "J8V", None):                 # the ten J08 versions: their own start
+        import settings as _ST
+        return _ST.J8V_START_T, _ST.J8V_START_DATE
     if a.source == getattr(C, "YCI2", None):
         return YCI2_START_T, YCI2_START_DATE
     if a.source == getattr(C, "YC6", None):
@@ -572,6 +575,7 @@ def _stock_pass(db, now: datetime, panel, final: str, only: set | None = None,
     n_docs, touched = 0, set()
     if pool_books:
         yc_ctx = _yc_stock_context(pool_books, panel, now)
+        _hold_picks(db, yc_ctx, panel)
         first = min(b[3] for b in pool_books).isoformat()
         collected: dict[tuple, list] = {(a.id, mk): [] for a, mk, _, _ in pool_books}
         day_index = {d: j for j, d in enumerate(panel.days)}
@@ -636,7 +640,8 @@ def _yc_stock_context(pool_books, panel, now: datetime) -> dict:
             ctx.update(R.YCR.contexts({"nj20"}, nsed=dm, since=(YC_START_DATE - timedelta(days=10)).isoformat(),
                                       symbols=set(panel.names)))
         if "ss03" in needs:
-            ctx.update(R.YCR.contexts({"ss03"}, pool=(panel.market(i) for i in range(len(panel.names)))))
+            ctx.update(R.YCR.contexts({"ss03"}, pool=(x for x in (panel.market(i) for i in range(len(panel.names)))
+                                                      if x is not None)))      # a stock new to the list has no market yet
         if {"ze_rank930", "ze_nifty930"} & needs:               # DF-01: the pool's 09:30 momentum rank, NIFTY's side
             zpool = [x for x in (panel.market(i) for i in range(len(panel.names))) if x is not None]
             znf = F.index_market("NIFTY", YC3_START_DATE - timedelta(days=10), F.today_bars("index").get("NIFTY"), now)[0]
@@ -657,7 +662,44 @@ def _yc_stock_context(pool_books, panel, now: datetime) -> dict:
                 log.exception("list J stock context")
     except Exception:  # noqa: BLE001 - a missing context only leaves its book without setups
         log.exception("11-channel stock context")
+    if "jv_picks" in needs:                                   # the ten J08 versions: each day's stocks, known at 09:20 (on its
+        try:                                                  # own: a fault in another study's context must not stop them)
+            import jv_strategies as JVS
+            import settings as _ST
+            ctx["jv_picks"] = JVS.picks((x for x in (panel.market(i) for i in range(len(panel.names))) if x is not None),
+                                        since=_ST.J8V_START_DATE.isoformat())
+        except Exception:  # noqa: BLE001 - a missing context only leaves its books without setups
+            log.exception("J08 versions context")
     return ctx
+
+
+def _hold_picks(db, ctx: dict, panel) -> None:
+    """The ten J08 versions choose their stocks once a day, at 09:20, by the first candle's volume. In the evening the
+    exchange's candles replace the live stream's, and a volume that moves a little would change a pick hours after its trade
+    was taken: the trade would leave the book and another stock's would be written in its place. So the first pass that has
+    today's 09:15 candle for most of the pool writes the morning's picks down (premium_meta "j8v_picks"), and every later
+    pass of that day, the evening's final one too, trades those stocks. A day the desk never saw live is picked from its
+    final candles. These books need no freshness rule (_fresh_only): their orders rest from 09:20, so a late pass can only
+    write down what those orders did."""
+    picks = ctx.get("jv_picks")
+    if picks is None:
+        return
+    try:
+        held = dict((db.premium_meta.find_one({"_id": "j8v_picks"}) or {}).get("days") or {})
+        day, t0 = panel.live_day, panel.today_key * 86400 - 19800 + F.OPEN_S
+        opened = sum(1 for s in panel.names if panel.live.get(s) and int(panel.live[s][0][0]) == t0)
+        if day and day not in held and opened >= 0.8 * int(np.isfinite(panel.a["c"][:, -1, 0]).sum()) > 0:
+            held[day] = {sid: list(by.get(day) or []) for sid, by in picks.items()}
+            db.premium_meta.update_one({"_id": "j8v_picks"}, {"$set": {"days": dict(sorted(held.items())[-15:]),
+                                                                       "at": datetime.now(timezone.utc)}}, upsert=True)
+            log.info("J08 versions picked for %s from %d stocks: %s", day, opened, held[day])
+        for sid, by in picks.items():
+            by.update({d: list(got[sid]) for d, got in held.items() if sid in got})
+            n = len(by.get(day) or []) if day else 0           # for the status page: today's stocks are the book's setups
+            R.LAST_SIGNALS[f"{sid}|NSE5"] = {"n_today": n, "last_t": t0 if n else None, "today": bool(n), "taken": None,
+                                             "why": None, "pool": True}
+    except Exception:  # noqa: BLE001 - without the note the picks are the ones worked out just now
+        log.exception("J08 versions' held picks")
 
 
 # ── forex, gold, US ──────────────────────────────────────────────────────────────────

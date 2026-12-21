@@ -1946,6 +1946,50 @@ TH4_STRATEGIES = (    # (id, original, version, settings, most open at once, ran
 for _sid, _orig, _vid, _set, _mo, _rank, _name in TH4_STRATEGIES:
     ACCOUNTS.append(_a(_sid, TH4, _name, f"TH-04 in low volatility: version {_vid} of {_orig}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
+
+# The ten J08 versions (22 Dec 2026, the owner: "add these 10 versions to paper trading"): the best five of 500 optimised
+# versions of J08-04 and of J08-03 (Lemonn's volume burst, above), backend/research/j08_versions_2026_12. The 1,000 were
+# chosen on 287 NSE stocks' 5-minute candles of 1 Jan 2020 - 18 Jun 2026 and ranked on 19 Jun - 18 Dec 2026, so only the
+# days after that test them fairly: these accounts. With no edge the best of 500 would still have shown about 4% in those
+# six months. Same pool, sizing, costs, slots and 15:10 exit as J08-03 and J08-04, which stay as they are.
+J8V = "j08_versions"
+YC_SOURCES = YC_SOURCES + (J8V,)
+J8V_STRATEGIES = (    # (id, original, version, place by the six months, name)
+    ("J08-04-V485", "J08-04", "V485", 1,
+     "Volume burst, quick exit: the first candle's volume above 1.5x the biggest candle of 10 days, a candle at least 1.5% "
+     "wide, in its own direction only, stop at its other end (at most 2% away), stop to cost at 1R, out at 2R"),
+    ("J08-04-V242", "J08-04", "V242", 2,
+     "Volume burst, quick exit: a gap of at least 2%, the first candle's volume above the biggest candle of 10 days, in its "
+     "own direction only, stop 2% away, stop to cost at 1R, out at 2R"),
+    ("J08-03-V070", "J08-03", "V070", 3,
+     "Volume burst, held to 15:10: a gap of at least 2%, volume above 1.5x the biggest candle of 10 days, the 2 stocks "
+     "furthest above their usual first candle, both sides, stop 0.67 of the candle away, then 0.5R behind the best price "
+     "from 2R"),
+    ("J08-04-V066", "J08-04", "V066", 4,
+     "Volume burst, quick exit: a gap of at least 2%, the first candle's volume above 1.5x the biggest candle of 3 days, in "
+     "its own direction only, stop at its other end (at most 2% away), stop to cost at 1R, out at 2R"),
+    ("J08-03-V402", "J08-03", "V402", 5,
+     "Volume burst, held to 15:10: a gap of at least 2%, volume above 1.5x the biggest candle of 10 days, in the candle's own "
+     "direction only, no entry after 10:00, stop at the candle's middle, half out at 2R and the rest at cost"),
+    ("J08-04-V442", "J08-04", "V442", 6,
+     "Volume burst, quick exit: as V485 (volume above 1.5x the biggest candle of 10 days, a candle at least 1.5% wide, its own "
+     "direction only, stop at most 2% away) with no entry after 09:45, stop to cost at 1R, out at 2R"),
+    ("J08-03-V233", "J08-03", "V233", 7,
+     "Volume burst, held to 15:10: up to 4 stocks a day with the largest gaps (at least 2%), volume above 1.5x the biggest "
+     "candle of 10 days, in the candle's own direction only, stop 0.75 of the candle away, then 0.5R behind the best price "
+     "from 2R"),
+    ("J08-03-V259", "J08-03", "V259", 8,
+     "Volume burst, held to 15:10: a gap of at least 2%, volume above 1.5x the biggest candle of 10 days, up to 4 stocks a "
+     "day, in the candle's own direction only, stop 0.67 of the candle away, then 1R behind the best price from 1.5R"),
+    ("J08-04-V003", "J08-04", "V003", 9,
+     "Volume burst, quick exit: a gap of at least 2%, the first candle's volume above 1.5x the biggest candle of 5 days, both "
+     "sides, no entry after 09:45, stop 2% away, stop to cost at 1R, out at 2R"),
+    ("J08-03-V416", "J08-03", "V416", 10,
+     "Volume burst, held to 15:10: a gap of at least 2%, volume above the biggest candle of 3 days, price above Rs 100, both "
+     "sides, entries only from 09:30 to 10:00, stop at the candle's other end (at most 1.5% away), half out at 2R"),
+)
+for _sid, _orig, _vid, _rank, _name in J8V_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, J8V, _name, f"#{_rank}: version {_vid} of {_orig}", ("NSE5", _vid)))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
