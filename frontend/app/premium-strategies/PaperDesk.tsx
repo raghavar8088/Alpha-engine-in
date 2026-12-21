@@ -54,6 +54,7 @@ SOURCE_LABEL.youtube_delta_options = "YouTube options on Delta";
 SOURCE_LABEL.hist_top10 = "History test top 10 (BTC versions)";
 SOURCE_LABEL.bx02_top5 = "BX-02 top 5 versions (BTC)";
 SOURCE_LABEL.th04_low = "TH-04 in low volatility (BTC)";
+SOURCE_LABEL.th04_top20 = "TH-04 low volatility: top 20 (BTC)";
 SOURCE_LABEL.sf0451_versions = "SF0451 versions (gold CCI breakout)";
 SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 

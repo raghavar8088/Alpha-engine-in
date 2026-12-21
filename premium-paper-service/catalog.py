@@ -1997,6 +1997,37 @@ CCI_STRATEGIES = (    # (id, version, (CCI length, level, volume x), stop x, tar
 for _r in CCI_STRATEGIES:
     ACCOUNTS.append(_a(_r[0], CCI, _r[9], f"SF0451 versions, #{_r[8]}: {_r[1]}", ("XAUTUSD", _r[1])))
     ACCOUNT_MONEY[_r[0]] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
+# TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
+# lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/
+# delta_bt/th500.py: chosen on BTC 31 May 2017 - 21 Jun 2026, ranked by their money on Delta's BTCUSD 22 Jun - 21 Dec 2026;
+# none passed the luck test). Each changes one to three rules of its TH-04 (th04_versions.py explains the settings and runs
+# them). Priced and sized as the others: one trade at a time, the whole money in each, at 1x.
+TH4V = "th04_top20"
+TH4V_STRATEGIES = (   # (id, original, version, settings, most open at once, rank in the six months, what is changed)
+    ("TH-04-V450", "TH-04", "V450", "B.10/30/60+K.25+F.rv24", 1, 1, "lines 10/30/60; 25% target; calm = small hourly moves over 24 hours"),
+    ("TH-04-V240", "TH-04", "V240", "B.10/30/60+K.25+F10|breakout", 1, 2, "lines 10/30/60; 25% target; buy near the 24-hour high, short near the low"),
+    ("TH-04-V400", "TH-04", "V400", "K.25+F.n7+N03|sma50_d", 1, 3, "25% target; calm from a 7-hour ATR; with the daily SMA 50 trend"),
+    ("TH-04-V359", "TH-04", "V359", "B.10/30/60+K.25+F.d45", 1, 4, "lines 10/30/60; 25% target; calm = ATR below its 45-day middle"),
+    ("TH-04-V006", "TH-04", "V006", "G.wait+H.kijun+F02|s08_16", 1, 5, "enter on the base line alone (no cloud); may enter later, once calm; only 1:30-9:30 pm IST"),
+    ("TH-04-V020", "TH-04", "V020", "C.week+H.cloud+F05|with", 1, 6, "weekly re-set; enter on the cloud alone; with the 1-hour EMA 200 trend"),
+    ("TH-04-V171", "TH-04", "V171", "C.week+K.25+F04|skip_sun", 1, 7, "weekly re-set; 25% target; no Sunday entries"),
+    ("TH-04-V158", "TH-04", "V158", "B.now+C.week+F05|with", 1, 8, "weekly re-set; cloud not moved forward; with the 1-hour EMA 200 trend"),
+    ("TH-04-V269", "TH-04", "V269", "C.week+F.q40+F04|skip_sun", 1, 9, "weekly re-set; calm = quietest 40% of hours; no Sunday entries"),
+    ("TH-04-V253", "TH-04", "V253", "B.10/30/60+F.pct+F04|skip_sun", 1, 10, "lines 10/30/60; calm measured in % of price; no Sunday entries"),
+    ("TH-04-V369", "TH-04", "V369", "C.week+F.4h+N03|sma50_d", 1, 11, "weekly re-set; calm on 4-hour candles; with the daily SMA 50 trend"),
+    ("TH-04-V465", "TH-04", "V465", "H.ten+F.rv24+N03|sma50_d", 1, 12, "price beyond the fast line; calm = small hourly moves over 24 hours; with the daily SMA 50 trend"),
+    ("TH-04-V002", "TH-04", "V002", "B.now+C.week+F.pct", 1, 13, "weekly re-set; cloud not moved forward; calm measured in % of price"),
+    ("TH-04-V371", "TH-04", "V371", "H.chikou+K.25+N06|mom_with", 1, 14, "price beyond its level 26 bricks ago; 25% target; only with the last 24 hours' move"),
+    ("TH-04-V312", "TH-04", "V312", "H.chikou+K.25+F.d45", 1, 15, "price beyond its level 26 bricks ago; 25% target; calm = ATR below its 45-day middle"),
+    ("TH-04-V337", "TH-04", "V337", "B.now+C.week+F04|skip_fri", 1, 16, "weekly re-set; cloud not moved forward; no Friday entries"),
+    ("TH-04-V263", "TH-04", "V263", "B.10/30/60+H.fresh+F.q40", 1, 17, "lines 10/30/60; first brick of a signal only; calm = quietest 40% of hours"),
+    ("TH-04-V141", "TH-04", "V141", "B.10/30/60+H.fresh+F10|breakout", 1, 18, "lines 10/30/60; first brick of a signal only; buy near the 24-hour high, short near the low"),
+    ("TH-04-V315", "TH-04", "V315", "H.ten+K.25+F.1h4h", 1, 19, "price beyond the fast line; 25% target; calm on both 1-hour and 4-hour candles"),
+    ("TH-04-V243", "TH-04", "V243", "G.wait+K.25+N03|sma50_d", 1, 20, "may enter later, once calm; 25% target; with the daily SMA 50 trend"),
+)
+for _sid, _orig, _vid, _set, _mo, _rank, _name in TH4V_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, TH4V, f"TH-04 low volatility {_vid}: {_name}", f"TH-04 low volatility top 20, #{_rank}", ("BTCUSD", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
 
 # The ten J08 versions (22 Dec 2026, the owner: "add these 10 versions to paper trading"): the best five of 500 optimised
 # versions of J08-04 and of J08-03 (Lemonn's volume burst, above), backend/research/j08_versions_2026_12. The 1,000 were

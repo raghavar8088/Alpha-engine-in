@@ -35,6 +35,7 @@ const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: ()
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
 const CciGold = dynamic(() => import("./CciGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the SF0451 versions' backtests…</p> });
 const Th04Low = dynamic(() => import("./Th04Low"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading TH-04's backtest…</p> });
+const Th04Top20 = dynamic(() => import("./Th04Top20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the TH-04 versions' backtests…</p> });
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -163,7 +164,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"cci" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -291,6 +292,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={cryptoView === "th4"} className={`ps-chip${cryptoView === "th4" ? " on" : ""}`} onClick={() => setCryptoView("th4")}>
             TH-04 in low volatility (new){cryptoBooks.th04_low ? ` · ${cryptoBooks.th04_low}` : ""}
           </button>
+          <button role="tab" aria-selected={cryptoView === "th4v"} className={`ps-chip${cryptoView === "th4v" ? " on" : ""}`} onClick={() => setCryptoView("th4v")}>
+            TH-04 low volatility: top 20 (new){cryptoBooks.th04_top20 ? ` · ${cryptoBooks.th04_top20}` : ""}
+          </button>
         </div>
       )}
       {tab === "indian" && (
@@ -386,6 +390,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-th4" market="crypto" summary={summary} error={error} lockStudy="th04_low" />
           <Th04Low />
+        </>
+      )}
+      {/* TH-04 in low volatility, the top 20 (22 Dec 2026, the owner's ask): the best 20 of 500 more versions, paper trading on
+          Delta BTCUSD: the same live board for their accounts (paper only), then their backtests beside the original's. */}
+      {tab === "crypto" && cryptoView === "th4v" && (
+        <>
+          <Segments key="crypto-th4v" market="crypto" summary={summary} error={error} lockStudy="th04_top20" />
+          <Th04Top20 summary={summary} />
         </>
       )}
       {tab === "gold" && goldView === "yg100" && (

@@ -974,7 +974,8 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
                                     window=market)
     # bitcoin (Delta Exchange BTCUSD): the Crypto-playlist books, all intraday, trading from BTC_START_T
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
-                 and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None))]
+                 and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
+                                         getattr(C, "TH4V", None))]
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -1009,6 +1010,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     hv = [b for b in books if b[0].source in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None))]
     if hv:
         n_docs += _run_hv(db, hv, errors, touched)
+    th4v = [b for b in books if b[0].source == getattr(C, "TH4V", "none")]
+    if th4v:
+        n_docs += _run_th4v(db, th4v, errors, touched)
     cci = [b for b in books if b[0].source == getattr(C, "CCI", None)]
     if cci:
         n_docs += _run_cci(db, cci, errors, touched)
@@ -1191,6 +1195,50 @@ def _run_cci(db, books, errors: dict, touched: set) -> int:
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001
             log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    return n_docs
+
+
+def _run_th4v(db, books, errors: dict, touched: set) -> int:
+    """TH-04 in low volatility, the top 20 of 500 more versions (th04_versions.py, 22 Dec 2026): each on a TH-04 of its own,
+    from the run its last pass left (premium_books.reset, as TH-04-O007's), flat until settings.TH4V_START_T; a trade this
+    desk has not recorded yet is taken only on fresh minutes. Its own function, so a fault here stops no other book."""
+    try:
+        import hist_versions as HV
+        import settings as _ST
+        import th04_versions as TV
+        keys = {a.id: f"{a.id}|BTCUSD" for a, *_ in books}
+        kept = {d["_id"]: d.get("reset") for d in db.premium_books.find({"_id": {"$in": list(keys.values())}}, {"reset": 1})}
+        runs = [TV.resume(TV.BY_ID[i], kept.get(k)) for i, k in keys.items()]
+        m = F.btc_market(TV.first_day(runs))
+        if m is None:
+            return 0
+        fund = HV.read_funding(_ST.DATA)            # _run_hv has just brought it up to date
+        desk = TV.Pass(m, fund, runs)
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("th04_top20")
+        errors["th04_top20"] = str(exc)[:200]
+        return 0
+    final = F.btc_final_day()
+    live_day = str(m.date[-1]) if str(m.date[-1]) > final else None
+    start = datetime.fromtimestamp(_ST.TH4V_START_T, timezone.utc).date().isoformat()
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    n_docs = 0
+    for a, *_ in books:
+        key = keys[a.id]
+        try:
+            tr, fate, nxt = desk.run(TV.BY_ID[a.id], _ST.TH4V_START_T, kept.get(key), final)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
+            docs = [d for d in R.yc_docs(tr, m, a.id, "BTCUSD", True, live_day) if d["_id"] in known or d["entry_t"] >= late]
+            n_docs += L.persist(db, a.id, "BTCUSD", docs, start, final, True)
+            if nxt and nxt != kept.get(key):        # the old run is done with: later passes begin at the next one
+                db.premium_books.update_one({"_id": key}, {"$set": {"reset": nxt}}, upsert=True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s BTCUSD", a.id)
             errors[key] = str(exc)[:200]
         _tick(db)
     return n_docs
