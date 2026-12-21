@@ -1,6 +1,7 @@
 // Indian Market Option Live Trading > Best Backtested Strategies (20 Dec 2026): the data layer of /best-backtested. PAPER
 // MONEY. Read only: /api/best-bt (backend app/api/routes/best_bt.py, services/best_bt_engine.py) trades the 63 option-buying
-// strategies of the owner's 19 Dec backtest tables by itself, 1 lot a trade, each on its own Rs 50,000 paper account. There is
+// strategies of the owner's 19 Dec backtest tables, and the 15 versions of AX-03 added on 22 Dec, by itself, 1 lot a trade,
+// each on its own Rs 50,000 paper account. There is
 // no POST: nothing here can switch, size or close a book, or send an order. Their backtest results: ./bestBtData.ts.
 import { apiFetch } from "./api";
 
@@ -18,6 +19,8 @@ export interface BbBook {
   spec: Record<string, unknown>;
   start_cash: number;
   lots: number;
+  /** When this book first ran: the first 63 with the desk, AX-03's versions on 22 Dec 2026. */
+  started_at?: string | null;
   equity: number;
   cash: number;
   net_pnl: number;

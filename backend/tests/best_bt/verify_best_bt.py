@@ -1,6 +1,6 @@
-"""Best Backtested Strategies (PAPER MONEY): do the 63 option-buying books of the owner's 19 Dec 2026 backtest tables each
-trade their own Rs 50,000 account, 1 lot a trade, the way their backtests priced them - can one ever open by selling, and
-can the desk ever write to a desk it copies or send an order?
+"""Best Backtested Strategies (PAPER MONEY): do the 63 option-buying books of the owner's 19 Dec 2026 backtest tables, and
+the 15 versions of AX-03 added on 22 Dec, each trade their own Rs 50,000 account, 1 lot a trade, the way their backtests
+priced them - can one ever open by selling, and can the desk ever write to a desk it copies or send an order?
 
 Run:  python backend/tests/best_bt/verify_best_bt.py
 
@@ -279,6 +279,8 @@ def fresh(day=DAY, hhmm="10:00", sec=0):
     BB._FACTS_TRY.clear()
     BB._N5.update(at=None, series=None, tried=None)
     BB._NATIVE.update(day=None, last_bar=None, busy=None)
+    BB._N1.update(day=None, bars={}, tried=None)
+    BB._AXF.update(day=None, closes=None, closes_try=None, vix={}, vix_try={}, started=None, known=None)
     BB._last.update(at=None, notes=[])
     BB._START["t"] = None
     y, mo, d = map(int, day.split("-"))
@@ -395,17 +397,19 @@ section("THE BOOKS")
 
 fresh()
 ids = [b.id for b in BB.BOOKS]
-check("63 books, each id once", len(ids) == 63 and len(set(ids)) == 63, len(ids))
-check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7", Counter(b.group for b in BB.BOOKS)
-      == {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7}, dict(Counter(b.group for b in BB.BOOKS)))
-check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 1 native (PNT-01 V14)",
-      Counter(b.family for b in BB.BOOKS) == {"copy": 29, "vrun": 27, "scalp": 6, "native": 1})
+check("78 books, each id once", len(ids) == 78 and len(set(ids)) == 78, len(ids))
+check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15", Counter(b.group for b in BB.BOOKS)
+      == {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15}, dict(Counter(b.group for b in BB.BOOKS)))
+check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 16 on their own signals (PNT-01 V14, 15 of AX-03)",
+      Counter(b.family for b in BB.BOOKS) == {"copy": 29, "vrun": 27, "scalp": 6, "native": 16}
+      and [b.name for b in BB.AX_BOOKS] == [f"AX-03 V{n}" for n in (
+          "218", "328", "043", "038", "295", "035", "148", "401", "367", "228", "438", "394", "209", "372", "199")])
 check("the three sellers (AT2-01, QI2-01, AT2-03 V20) are left out",
       not any(b.acct in ("AT2-01", "QI2-01", "AT2-03") for b in BB.BOOKS))
 sm = run(BB.summary())
-check("each starts at Rs 50,000, 1 lot a trade", len(sm["books"]) == 63 and all(
+check("each starts at Rs 50,000, 1 lot a trade", len(sm["books"]) == 78 and all(
     r["start_cash"] == 50_000 and r["equity"] == 50_000 and r["lots"] == 1 and r["trades"] == 0 for r in sm["books"]))
-check("the desk: 63 x Rs 50,000, paper only", sm["totals"]["start"] == 63 * 50_000 and sm["desk"]["paper_only"] is True)
+check("the desk: 78 x Rs 50,000, paper only", sm["totals"]["start"] == 78 * 50_000 and sm["desk"]["paper_only"] is True)
 
 section("AN OPTION TRADE COPIED, AND ITS VERSIONS (IOA-01)")
 
@@ -1049,6 +1053,231 @@ p = pos()[0]
 check("an intraday version left open from an earlier day: closed at its last price, marked estimated",
       p["status"] == "CLOSED" and p["exit_reason"] == "missed_exit" and p["exit_price"] == 91.0 and p["exit_estimated"] is True)
 
+section("AX-03'S VERSIONS: THEIR OWN SIGNALS ON NIFTY'S CLOSED 1-MINUTE CANDLES")
+
+AXD = "2026-12-18"                                      # a Friday; yesterday's close 25,600; the option: Tuesday 22 Dec's
+ATM, ITM = "NIFTY22DEC2625650CE", "NIFTY22DEC2625600CE"
+
+
+def minutes(day=AXD, base=25625.0, **marks):
+    """1-minute NIFTY candles 09:15-15:29: flat at `base`, the 9:30-10:00 range 25,600-25,650 (0.195%), then the marks:
+    m1005=(open, high, low, close)."""
+    y, mo, d = map(int, day.split("-"))
+    rows = []
+    for i in range(375):
+        ts = datetime(y, mo, d, 9, 15) + timedelta(minutes=i)
+        o = h = l = c = base
+        if ts.strftime("%H:%M") == "09:40":
+            h = 25650.0
+        if ts.strftime("%H:%M") == "09:50":
+            l = 25600.0
+        o, h, l, c = marks.get(ts.strftime("m%H%M"), (o, h, l, c))
+        rows.append([ts.strftime("%Y-%m-%dT%H:%M:00+05:30"), o, h, l, c, 0])
+    ANGEL.rows.setdefault((NIFTY_TOK, "1"), {})[day] = rows
+
+
+def fifteens(day=AXD, close=25500.0, n=24):
+    """The 15-minute candles of the n sessions before `day`, every one closing at `close`."""
+    from app.services import market_calendar
+    d = date.fromisoformat(day)
+    for _ in range(n):
+        d = market_calendar.previous_trading_day(d)
+        ANGEL.rows.setdefault((NIFTY_TOK, "15"), {})[d.isoformat()] = [
+            [f"{d}T{(555 + 15 * i) // 60:02d}:{(555 + 15 * i) % 60:02d}:00+05:30", close, close, close, close, 0] for i in range(25)]
+
+
+def ax_day(hhmm="10:00", sec=6, x=15.0, **marks):
+    fresh(day=AXD, hhmm=hhmm, sec=sec)
+    minutes(**marks)
+    fifteens()
+    vix(x)
+    index("NIFTY", 25625.0, 25625.0)
+    quote(ATM, 110.0, 109.5, 110.5)
+    quote(ITM, 140.0, 139.5, 140.5)
+
+
+def step(hhmm, sec=6):
+    at(hhmm, AXD, sec)
+    run(BB.tick())
+
+
+def ax_open():
+    return sorted(p["name"][6:] for p in pos(status="OPEN"))
+
+
+BREAK = {"m1005": (25640.0, 25655.0, 25638.0, 25652.0)}
+ax_day(**BREAK)
+step("10:00")
+check("the range ends at 10:00: V148 and V394 skip at once, with the reason", decision("ax03-v148")
+      == "skipped: the range is 0.195% of NIFTY (under 0.25%)" and decision("ax03-v394")
+      == "skipped: the range is 0.195% of NIFTY (under 0.2%)" and pos() == [], decision("ax03-v394"))
+check("V367 takes no trades on a Friday", decision("ax03-v367") == "skipped: no trades on a Friday", decision("ax03-v367"))
+step("10:05", 50)
+check("NIFTY above the range inside the 10:05 minute: nothing is bought before that minute has closed", pos() == [])
+step("10:06", 2)
+check("two seconds after its end: Angel's candle gets five seconds first", pos() == [])
+step("10:06", 6)
+check("the minute closed: bought at the offer by every version whose rule says so", ax_open()
+      == ["V035", "V038", "V043", "V199", "V295", "V372", "V401"], ax_open())
+check("the at-the-money call of the next expiry, 1 lot, one trade", {p["contract"]["tradingsymbol"] for p in pos()} == {ATM}
+      and all(p["entry_price"] == 110.5 and p["qty"] == 65 and p["leg"] == "BUY" and p["exit_mode"] == "ax03" for p in pos()))
+lv = {p["name"][6:]: (p["ax"]["stop"], p["ax"]["tgt"]) for p in pos()}
+check("their levels: entry 25,651 (1 point worse); the range's low or 75% back; targets by points, range or stop distance",
+      lv["V035"] == (25600.0, 25751.0) and lv["V043"] == (25600.0, 25689.25) and lv["V038"] == (25600.0, 25688.5)
+      and lv["V372"] == (25612.5, 25681.0) and lv["V401"] == (25600.0, 25676.5), lv)
+check("V438 buys puts only; V218's range ends at 10:15; V328, V228 and V209 wait for a candle to close outside",
+      not any(decision(f"ax03-v{n}") for n in ("438", "218", "328", "228")), {n: decision(f"ax03-v{n}") for n in ("438", "218", "328", "228")})
+step("10:06", 21)
+step("10:07")
+check("the next passes buy nothing twice", len(pos()) == 7)
+BB._decided.clear()
+BB._AXF.update(known=None, started=None)
+BB._N1.update(day=None, bars={}, tried=None)
+step("10:08")
+check("nor does a restart", len(pos()) == 7)
+
+section("AX-03'S VERSIONS: THE EXITS")
+
+ax_day(hhmm="10:05", **BREAK, m1020=(25655.0, 25680.0, 25650.0, 25678.0), m1030=(25670.0, 25760.0, 25590.0, 25600.0))
+step("10:06")
+n7 = len(pos(status="OPEN"))
+quote(ATM, 128.0, 127.5, 128.5)
+step("10:20", 50)
+early = len(pos(status="OPEN"))
+step("10:21")
+check("NIFTY at 25,676.50 in the 10:20 minute: V401 out at its target once that minute has closed, at the bid", n7 == 7 and early == 7
+      and one("ax03-v401").get("exit_reason") == "index_target" and one("ax03-v401").get("exit_price") == 127.5
+      and one("ax03-v401").get("realized_pnl") == net(110.5, 127.5), ax_open())
+check("V372's target (25,681) was not reached: held", one("ax03-v372").get("status") == "OPEN")
+step("10:31")
+check("one minute touches both the stop and the target: the stop counts, as in the backtest", ax_open() == [] and {
+      p["exit_reason"] for p in pos() if p["book"] != "ax03-v401"} == {"index_stop"}, ax_open())
+
+ax_day(hhmm="10:05", **BREAK)
+step("10:06")
+step("12:59", 50)
+at1 = one("ax03-v199").get("status")
+step("14:30")
+check("V199 sells by 14:30, the others by 15:12", at1 == "OPEN" and one("ax03-v199").get("exit_reason") == "time_exit"
+      and one("ax03-v035").get("status") == "OPEN")
+step("15:12")
+check("15:12: all out (time exit)", ax_open() == [] and one("ax03-v035").get("exit_reason") == "time_exit")
+check("14:30 passed without its break: V438 says so", (decision("ax03-v438") or "").startswith("no break of 25,600.00-25,650.00 by 14:30"),
+      decision("ax03-v438"))
+
+ax_day(hhmm="10:05", **BREAK)
+step("10:06")
+ANGEL.quotes.pop(token_of(ATM))
+minutes(**BREAK, m1010=(25620.0, 25620.0, 25590.0, 25595.0))
+step("10:11")
+due = {p["exit_due"] for p in pos() if p["status"] == "OPEN"}
+quote(ATM, 80.0, 79.5, 80.5)
+step("10:11", 21)
+check("at the stop without an option price: sold on the first pass that has one", due == {"index_stop"} and ax_open() == []
+      and all(p["exit_price"] == 79.5 and p["exit_reason"] == "index_stop" for p in pos()))
+
+ax_day(hhmm="10:05", **BREAK)
+step("10:06")
+ANGEL.fail_candles = True
+index("NIFTY", 25599.0, 25625.0)
+quote(ATM, 85.0, 84.5, 85.5)
+step("10:08")
+held = len(pos(status="OPEN"))
+step("10:12")
+check("Angel's candles stop coming: NIFTY's live price stands in, and the stop still works", held == 7 and ax_open() == []
+      and {p["exit_reason"] for p in pos()} == {"index_stop"}, (held, ax_open()))
+
+section("AX-03'S VERSIONS: THE OTHER RULES")
+
+ax_day(hhmm="10:05", **BREAK, **{f"m10{m}": (25655.0, 25660.0, 25651.0, 25655.0) for m in range(10, 60)})
+for t in ("10:10", "10:15", "10:16", "10:20"):
+    step(t)
+got = {p["name"][6:]: (_h := p["ax"]["em"], p["contract"]["tradingsymbol"]) for p in pos()}
+check("V228 (above the 20-day average) on the 10:10-10:15 candle that closed outside; V328 one strike in the money, on the 10:10-10:20 one",
+      got.get("V228") == (614, ATM) and got.get("V328") == (619, ITM), got)
+check("V209 on the same 10-minute candle (2 trading days before the expiry), out by 13:00", got.get("V209") == (619, ATM)
+      and one("ax03-v209")["ax"]["off"] == 780)
+check("V218: VIX 15 at 10:15; its own 9:30-10:15 range is 25,600-25,660, touched by the 10:15 minute", got.get("V218") == (615, ATM)
+      and one("ax03-v218")["ax"]["tgt"] == 25741.0, got.get("V218"))
+quote(ATM, 166.0, 165.5, 166.5)
+step("10:22")
+check("V228: the option up 50%: sold", one("ax03-v228").get("exit_reason") == "premium_target" and one("ax03-v228").get("exit_price") == 165.5)
+
+ax_day(x=13.5, m0935=(25625.0, 25675.0, 25625.0, 25625.0), **BREAK, m1007=(25660.0, 25676.0, 25655.0, 25670.0))
+step("10:08")
+check("a wider day (75 points, 0.29%): V394 and V148 trade too, each with its own target", {"V394", "V148"} <= set(ax_open())
+      and one("ax03-v394")["ax"]["tgt"] == 25751.0 and one("ax03-v148")["ax"]["tgt"] == 25788.5 and one("ax03-v148")["ax"]["hold"] == 45, ax_open())
+step("10:15")
+check("V218: India VIX 13.50 at 10:15 is under 14: skipped", decision("ax03-v218") == "skipped: India VIX 13.50 is under 14", decision("ax03-v218"))
+
+ax_day(hhmm="10:05", m1005=(25610.0, 25612.0, 25595.0, 25598.0))
+quote("NIFTY22DEC2625600PE", 100.0, 99.5, 100.5)
+step("10:06")
+check("a break of the low buys the at-the-money put; V372 (calls only), V401 (over yesterday's close at 10:00) do not",
+      {p["contract"]["tradingsymbol"] for p in pos()} == {"NIFTY22DEC2625600PE"} and "V438" in ax_open()
+      and not {"V372", "V401"} & set(ax_open()), ax_open())
+check("a put's stop is the range's high, its target below", one("ax03-v035")["ax"]["stop"] == 25650.0 and one("ax03-v035")["ax"]["tgt"] == 25499.0)
+
+fresh(day="2026-12-17", hhmm="10:05", sec=6)            # a Thursday
+minutes(day="2026-12-17", **BREAK)
+fifteens(day="2026-12-17")
+vix(15.0)
+index("NIFTY", 25625.0, 25625.0)
+quote(ATM, 110.0, 109.5, 110.5)
+quote(ITM, 140.0, 139.5, 140.5)
+at("10:06", "2026-12-17", 6)
+run(BB.tick())
+check("a Thursday: V199 stays out; V367 buys one strike in the money", decision("ax03-v199") == "skipped: no trades on a Thursday"
+      and one("ax03-v367").get("contract", {}).get("tradingsymbol") == ITM, decision("ax03-v199"))
+check("V209: three trading days to the expiry is one too many", "3 trading days" in (decision("ax03-v209") or ""), decision("ax03-v209"))
+quote(ITM, 98.0, 97.5, 98.5)
+at("10:20", "2026-12-17", 6)
+run(BB.tick())
+check("V367: the option down 30%: sold", one("ax03-v367").get("exit_reason") == "premium_stop")
+fresh(day="2026-12-17", hhmm="10:05", sec=6)
+minutes(day="2026-12-17", **BREAK)
+index("NIFTY", 25625.0, 25625.0)
+quote(ITM, 140.0, 139.5, 140.5)
+for t in ("10:06", "10:50", "10:51"):
+    at(t, "2026-12-17", 6)
+    run(BB.tick())
+    if t == "10:50":
+        held = one("ax03-v367").get("status")
+check("V367: held 45 minutes, not longer", held == "OPEN" and one("ax03-v367").get("exit_reason") == "max_hold")
+
+section("AX-03'S VERSIONS: LATE, MISSING AND POOR")
+
+ax_day(hhmm="10:30", **BREAK)
+step("10:30")
+check("the break seen 24 minutes late (a restart): not taken, and says so", pos() == [] and "seen 24 minutes late" in (decision("ax03-v035") or ""),
+      decision("ax03-v035"))
+ax_day(hhmm="10:05", **BREAK)
+step("10:09")
+check("three minutes late: still taken", len(pos()) == 7)
+ax_day(hhmm="10:05", **BREAK)
+BB._FACTS_TRY[(AXD, "NIFTY")] = LE._mono()              # yesterday's candles could not be read a moment ago
+step("10:06")
+check("yesterday's close not in yet: V401 and V394 wait, the rest trade", "V035" in ax_open() and not {"V401", "V394"} & set(ax_open())
+      and decision("ax03-v401") is None)
+step("10:08")
+check("it comes two minutes later, inside the five: V401 trades, V394 skips by its range", "V401" in ax_open()
+      and "under 0.2%" in (decision("ax03-v394") or ""), (ax_open(), decision("ax03-v394")))
+ax_day(hhmm="10:05", **BREAK)
+BB.positions_coll.docs.append({"_id": "bb|ax03-v035|old", "book": "ax03-v035", "status": "CLOSED", "entry_price": 1.0, "qty": 65,
+                               "realized_pnl": -45_000.0, "opened_on": "2026-12-16", "closed_on": "2026-12-16", "exit_reason": "time_exit"})
+step("10:06")
+check("an account that cannot pay: skipped, and says so", "V035" not in ax_open() and "needs Rs 7,182" in (decision("ax03-v035") or "")
+      and "V043" in ax_open(), decision("ax03-v035"))
+rows = {r["book"]: r for r in run(BB.summary())["books"]}
+check("the 15 books start on their own day, not with the first 63", rows["ax03-v035"]["started_at"].startswith("2026-12-18T04:36")
+      and rows["ioa01-niftyopt"]["started_at"].startswith("2026-12-18T03:30"), rows["ax03-v035"]["started_at"])
+ax_day(hhmm="10:05", **BREAK)
+step("10:06")
+at("10:00", "2026-12-21", 6)
+run(BB.tick())
+check("left open from an earlier day: closed at its price, marked estimated", all(p["exit_reason"] == "missed_exit" and p["exit_estimated"]
+                                                                                 for p in pos() if p["opened_on"] == AXD))
+
 section("NOTHING ELSE IS EVER TOUCHED")
 
 check("no write to any desk it copies (premium, scalping, factory) or to the live desk", sum(c.writes for c in SOURCES) == 0,
@@ -1078,7 +1307,7 @@ check("the open positions, a Bank Nifty lot of 30 among them", len(sm["open_posi
       and {p["qty"] for p in sm["open_positions"]} == {65, 30}, [(p["book"], p["qty"]) for p in sm["open_positions"]])
 check("today's decisions are listed", {d["book"] for d in sm["decisions"]} >= {"ioa01-niftyopt", "ioa01-v10", "it01-banknifty"})
 check("the page says paper only and its last pass", sm["desk"]["paper_only"] is True and sm["desk"]["last_tick"]
-      and sm["desk"]["books"] == 63)
+      and sm["desk"]["books"] == 78)
 check("the day's facts for both indexes", {f["under"] for f in sm["facts"]} == {"NIFTY", "BANKNIFTY"}, sm["facts"])
 rows = run(BB.positions("OPEN"))
 check("the rows carry what the page draws", all(r["tradingsymbol"] and r["opened_at"] and r["name"] for r in rows))
@@ -1095,7 +1324,7 @@ api.include_router(routes.router)
 api.dependency_overrides[get_current_user] = lambda: {"id": "t"}
 client = TestClient(api)
 r = client.get("/api/best-bt/summary")
-check("GET /summary answers", r.status_code == 200 and len(r.json()["books"]) == 63)
+check("GET /summary answers", r.status_code == 200 and len(r.json()["books"]) == 78)
 check("GET /positions filters by book", client.get("/api/best-bt/positions?book=ioa01-niftyopt").status_code == 200
       and client.get("/api/best-bt/positions?book=at203-v20").status_code == 404)
 methods = {m for r in routes.router.routes for m in getattr(r, "methods", set())}

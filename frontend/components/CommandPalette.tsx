@@ -45,7 +45,7 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Live Trading", href: "/live-trading", hint: "real-money desk" },
   { label: "Indian Market Option Live Trading", href: "/option-live-trading", hint: "real-money Nifty options on Angel One" },
   { label: "Option Paper Trades", href: "/option-paper-trading", hint: "option buying on ₹50,000 paper accounts, 1 lot" },
-  { label: "Best Backtested Strategies", href: "/best-backtested", hint: "63 backtested option buyers on ₹50,000 paper accounts, 1 lot" },
+  { label: "Best Backtested Strategies", href: "/best-backtested", hint: "78 backtested option buyers on ₹50,000 paper accounts, 1 lot" },
   { label: "Delta Options Trading", href: "/delta-options", hint: "real-money BTC and gold options on Delta" },
   { label: "Chart", href: "/chart", hint: "candles and drawings" },
   { label: "Portfolio", href: "/portfolio", hint: "holdings and P&L" },
