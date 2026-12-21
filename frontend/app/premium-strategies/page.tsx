@@ -33,6 +33,7 @@ const GoldScalp = dynamic(() => import("./GoldScalp"), { ssr: false, loading: ()
 const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the option strategies…</p> });
 const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the history test's backtests…</p> });
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
+const CciGold = dynamic(() => import("./CciGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the SF0451 versions' backtests…</p> });
 const Th04Low = dynamic(() => import("./Th04Low"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading TH-04's backtest…</p> });
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
 import StudyBoards from "./StudyBoards";
@@ -159,7 +160,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"cci" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "accounts">("accounts");
@@ -250,6 +251,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
           </button>
+          <button role="tab" aria-selected={goldView === "cci"} className={`ps-chip${goldView === "cci" ? " on" : ""}`} onClick={() => setGoldView("cci")}>
+            SF0451 versions · CCI breakout (new){goldBooks.sf0451_versions ? ` · ${goldBooks.sf0451_versions}` : ""}
+          </button>
           <button role="tab" aria-selected={goldView === "gsc"} className={`ps-chip${goldView === "gsc" ? " on" : ""}`} onClick={() => setGoldView("gsc")}>
             Gold scalping list · Version 2 (new){goldBooks.youtube_gold_scalp ? ` · ${goldBooks.youtube_gold_scalp}` : ""}
           </button>
@@ -326,6 +330,14 @@ export default function PremiumStrategiesPage() {
       {/* Gold scalping list (10 Dec 2026, the owner's 100-video list, read in sets): the live board for its paper accounts,
           then the list set by set, the collection's switches, backtest leaderboard and each strategy's charts and rules.
           Its home module is Gold Desk › Version 2 (the same view). */}
+      {/* SF0451 versions (22 Dec 2026, the owner's ask): thirteen versions of the Gold Desk's CCI breakout, paper trading on
+          Delta XAUTUSD: the same live board for their accounts (paper only), then each one's backtest, month by month. */}
+      {tab === "gold" && goldView === "cci" && (
+        <>
+          <Segments key="gold-cci" market="gold" summary={summary} error={error} lockStudy="sf0451_versions" />
+          <CciGold />
+        </>
+      )}
       {tab === "gold" && goldView === "gsc" && (
         <>
           <p style={{ fontSize: 12, color: "var(--text-muted)", margin: "0 0 8px" }}>

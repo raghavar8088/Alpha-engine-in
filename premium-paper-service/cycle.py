@@ -741,7 +741,8 @@ def _run_first(db, errors: dict) -> set:
 
 def _market_books(books: list, name: str) -> list:
     """The global group's books on one Yahoo or gold market (a XAUTUSD book belongs to the gold market)."""
-    return [b for b in books if b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name]
+    return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
+            and b[0].source != getattr(C, "CCI", None)]         # SF0451's versions run on their own (_run_cci)
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1008,6 +1009,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     hv = [b for b in books if b[0].source in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None))]
     if hv:
         n_docs += _run_hv(db, hv, errors, touched)
+    cci = [b for b in books if b[0].source == getattr(C, "CCI", None)]
+    if cci:
+        n_docs += _run_cci(db, cci, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
@@ -1142,6 +1146,51 @@ def _run_hv(db, books, errors: dict, touched: set) -> int:
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001
             log.exception("%s BTCUSD", a.id)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    return n_docs
+
+
+def _run_cci(db, books, errors: dict, touched: set) -> int:
+    """SF0451's gold versions (cci_versions.py, 22 Dec 2026): each one's own CCI signals replayed over every stored Delta
+    XAUTUSD minute, weekends included, its entry filters, and each kept trade priced as the backtest's copy of it. Flat until
+    settings.CCI_START_T; a trade this desk has not recorded yet is taken only on fresh minutes, as the channel books'
+    (_fresh_only)."""
+    try:
+        import cci_versions as CV
+        import settings as _ST
+        m = CV.market(F._read_cols, F.DELTA_STORES["XAUTUSD"])
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("sf0451_versions")
+        errors["sf0451_versions"] = str(exc)[:200]
+        return 0
+    if m is None:
+        return 0
+    try:
+        CV.update_funding(_ST.DATA)
+    except Exception as exc:  # noqa: BLE001 - funding then reads what the store has, or Delta's usual rate
+        errors["feed XAUTUSD funding"] = str(exc)[:200]
+    fund = CV.read_funding(_ST.DATA)
+    final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
+    start = datetime.fromtimestamp(_ST.CCI_START_T, timezone.utc).date().isoformat()
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    papers: dict = {}
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            v = CV.BY_ID[a.id]
+            if v.signal not in papers:              # several versions share a signal
+                papers[v.signal] = CV.paper_trades(v.signal, m)
+            tr, fate = CV.run(v, papers[v.signal], m, fund, _ST.CCI_START_T)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
+            docs = [d for d in CV.docs(v, tr, m) if d["_id"] in known or d["entry_t"] >= late]
+            n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
             errors[key] = str(exc)[:200]
         _tick(db)
     return n_docs

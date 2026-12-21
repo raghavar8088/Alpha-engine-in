@@ -1946,6 +1946,57 @@ TH4_STRATEGIES = (    # (id, original, version, settings, most open at once, ran
 for _sid, _orig, _vid, _set, _mo, _rank, _name in TH4_STRATEGIES:
     ACCOUNTS.append(_a(_sid, TH4, _name, f"TH-04 in low volatility: version {_vid} of {_orig}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
+# SF0451 versions (22 Dec 2026, the owner: "yes, run R274, R428, and add the positive strategies from this table to the
+# Premium paper desk"): thirteen versions of the Gold Desk's SF0451 (Strategy Factory "CCI Breakout, 45m") on Delta's
+# XAUTUSD, every one positive on 1 Jun - 18 Dec 2026 on Delta's price, in the same months on spot gold, and on spot gold in
+# 2009-2020 and 2021 - May 2026 (backend/research/delta_bt: gold20.py's N281, gold451.py's R-versions; none passed a luck
+# test). cci_versions.py runs each one's own signals and prices every trade as the backtest did; one trade at a time in the
+# test, so each trade carries the whole money, at 1x, weekends included.
+CCI = "sf0451_versions"
+CCI_STRATEGIES = (    # (id, version, (CCI length, level, volume x), stop x, target R, ATR x median, RSI band, extra rule, rank, name)
+    ("CCI-R376", "R376", (14, 125, 0), 1.25, 2.0, 1.0, (35, 65), "first1", 1,
+     "SF0451 CCI breakout on 45-minute gold: CCI (14) through \u00b1125, no volume rule, stop 1.25x, target 2R; only when the 1-hour ATR is "
+     "over its 30-day median and the 1-hour RSI is between 35 and 65; first signal of the UTC day only"),
+    ("CCI-N281", "N281", (20, 100, 1.2), 1.25, 0.0, 1.0, (30, 70), "", 2,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1100 on 1.2x volume, stop 1.25x; only when the 1-hour ATR is over its "
+     "30-day median and the 1-hour RSI is between 30 and 70"),
+    ("CCI-R428", "R428", (20, 150, 1.5), 0.0, 1.5, 1.0, (0, 100), "first1", 3,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.5x volume, target 1.5R; only when the 1-hour ATR is over its "
+     "30-day median; first signal of the UTC day only"),
+    ("CCI-R274", "R274", (20, 150, 1.5), 0.0, 0.0, 1.0, (30, 70), "first1", 4,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.5x volume; only when the 1-hour ATR is over its 30-day median "
+     "and the 1-hour RSI is between 30 and 70; first signal of the UTC day only"),
+    ("CCI-R500", "R500", (14, 125, 0), 0.0, 0.0, 0.9, (35, 65), "rsi_side", 5,
+     "SF0451 CCI breakout on 45-minute gold: CCI (14) through \u00b1125, no volume rule; only when the 1-hour ATR is over 0.9x its 30-day "
+     "median and the 1-hour RSI is between 35 and 65, buys over 50 and sells under 50"),
+    ("CCI-R293", "R293", (20, 150, 1.5), 0.0, 0.0, 1.0, (35, 65), "", 6,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.5x volume; only when the 1-hour ATR is over its 30-day median "
+     "and the 1-hour RSI is between 35 and 65"),
+    ("CCI-R329", "R329", (20, 150, 1.5), 0.0, 0.0, 0.0, (35, 65), "first1", 7,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.5x volume; only when the 1-hour RSI is between 35 and 65; "
+     "first signal of the UTC day only"),
+    ("CCI-R194", "R194", (20, 150, 0), 1.25, 0.0, 1.1, (30, 70), "skip_sun", 8,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150, no volume rule, stop 1.25x; only when the 1-hour ATR is over 1.1x "
+     "its 30-day median and the 1-hour RSI is between 30 and 70; no Sunday entries (UTC)"),
+    ("CCI-R203", "R203", (20, 150, 0), 2.0, 0.0, 1.1, (30, 70), "rsi_side", 9,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150, no volume rule, stop 2x; only when the 1-hour ATR is over 1.1x its "
+     "30-day median and the 1-hour RSI is between 30 and 70, buys over 50 and sells under 50"),
+    ("CCI-R486", "R486", (20, 100, 1.2), 3.0, 2.0, 1.0, (35, 65), "skip_thu", 10,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1100 on 1.2x volume, stop 3x, target 2R; only when the 1-hour ATR is over "
+     "its 30-day median and the 1-hour RSI is between 35 and 65; no Thursday entries (UTC)"),
+    ("CCI-R155", "R155", (20, 150, 0), 0.0, 0.0, 1.1, (30, 70), "first3", 11,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150, no volume rule; only when the 1-hour ATR is over 1.1x its 30-day "
+     "median and the 1-hour RSI is between 30 and 70; first 3 signals of the UTC day only"),
+    ("CCI-R189", "R189", (20, 150, 0), 0.0, 0.0, 0.0, (30, 70), "breakout", 12,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150, no volume rule; only when the 1-hour RSI is between 30 and 70, buys "
+     "in the top third of the 24-hour range and sells in the bottom third"),
+    ("CCI-R439", "R439", (20, 150, 1.5), 0.0, 0.0, 0.0, (30, 70), "first1", 13,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.5x volume; only when the 1-hour RSI is between 30 and 70; "
+     "first signal of the UTC day only"),
+)
+for _r in CCI_STRATEGIES:
+    ACCOUNTS.append(_a(_r[0], CCI, _r[9], f"SF0451 versions, #{_r[8]}: {_r[1]}", ("XAUTUSD", _r[1])))
+    ACCOUNT_MONEY[_r[0]] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
 
 # The ten J08 versions (22 Dec 2026, the owner: "add these 10 versions to paper trading"): the best five of 500 optimised
 # versions of J08-04 and of J08-03 (Lemonn's volume burst, above), backend/research/j08_versions_2026_12. The 1,000 were

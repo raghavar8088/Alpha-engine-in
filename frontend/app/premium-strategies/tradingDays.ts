@@ -6,7 +6,8 @@
 //   NSE (Nifty, Bank Nifty, NSE stocks)  09:15-15:30 IST, weekdays minus NSE's holidays
 //   US (Nasdaq 100, S&P 500, Apple)      09:30-16:00 New York time, weekdays minus the NYSE/Nasdaq full-day closures
 //   gold (Delta XAUTUSD), forex          each Indian weekday: these strategies follow the gold and forex week, as tested
-//   crypto (Bitcoin, Ether)              each Indian calendar day
+//   crypto (Bitcoin, Ether)              each Indian calendar day; so do the SF0451 gold versions (ALL_WEEK), which trade
+//                                        Delta's XAUTUSD on weekends too
 // The desk trades only bars from a book's start on, so a book that started after NSE's 15:30 close begins with the next
 // session, and one that started during a US session has that session. An account on several markets counts a date once
 // if any of its markets had a session on it (each from its own start); a US session counts on its New York date.
@@ -29,6 +30,7 @@ import { DX_STARTS } from "./deltaOptionsStarts";
 import { HV_START } from "./histTop10Start";
 import { BX5_START } from "./bx02Top5Start";
 import { TH4_START } from "./th04LowStart";
+import { CCI_START } from "./cciGoldStart";
 import { J8V_START } from "./j08VersionsStart";
 import { IV_BOOKS, IV_SETS } from "./indexV2Data";
 import { IV2_STARTS } from "./indiaV2Starts";
@@ -80,6 +82,11 @@ export function calendarOf(market: string): Cal | null {
   return null;
 }
 
+/** Studies that trade every day of the week, whatever their market's own calendar. */
+const ALL_WEEK = new Set(["sf0451_versions"]);
+type DayBook = { start: string | null; market: string; source?: string };
+const calOf = (b: DayBook): Cal | null => (b.source && ALL_WEEK.has(b.source) ? "crypto" : calendarOf(b.market));
+
 function trades(cal: Cal, iso: string): boolean {
   if (cal === "crypto") return true;
   const dow = new Date(`${iso}T00:00:00Z`).getUTCDay();
@@ -103,6 +110,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "hist_top10") return HV_START;
   if (source === "bx02_top5") return BX5_START;
   if (source === "th04_low") return TH4_START;
+  if (source === "sf0451_versions") return CCI_START;
   if (source === "j08_versions") return J8V_START;
   if (source === "youtube_index_v2") return IV_STARTS.get(id) ?? null;
   if (source === "youtube_v2") return IV2_STARTS.get(id) ?? null;
@@ -147,9 +155,9 @@ const startAt = (start: string): number =>
 
 /** Trading days a strategy has been live for, a date counted once across its markets. null when none of its books has
  *  started (or its market or start is unknown); 0 when it started but none of its markets has had a session since. */
-export function tradingDays(books: { start: string | null; market: string }[], now = Date.now()): number | null {
+export function tradingDays(books: DayBook[], now = Date.now()): number | null {
   const live = books
-    .map((b) => ({ cal: calendarOf(b.market), at: b.start ? startAt(b.start) : NaN }))
+    .map((b) => ({ cal: calOf(b), at: b.start ? startAt(b.start) : NaN }))
     .filter((b): b is { cal: Cal; at: number } => b.cal !== null && Number.isFinite(b.at) && b.at <= now);
   if (!live.length) return null;
   // every date from the day before the first start (an Indian day begins on the previous UTC date) to the day after
@@ -168,9 +176,9 @@ export function tradingDays(books: { start: string | null; market: string }[], n
 /** The trading days themselves (each date once, in order), by the same rule as tradingDays(): a session counts once it
  *  has opened, if the strategy started before it closed. [] when none of its books has started. For the risk-adjusted
  *  rank (rankEngine.ts), whose daily series has a zero for each of these days with no closed trade. */
-export function sessionDates(books: { start: string | null; market: string }[], now = Date.now()): string[] {
+export function sessionDates(books: DayBook[], now = Date.now()): string[] {
   const live = books
-    .map((b) => ({ cal: calendarOf(b.market), at: b.start ? startAt(b.start) : NaN }))
+    .map((b) => ({ cal: calOf(b), at: b.start ? startAt(b.start) : NaN }))
     .filter((b): b is { cal: Cal; at: number } => b.cal !== null && Number.isFinite(b.at) && b.at <= now);
   if (!live.length) return [];
   const last = isoOf(now + DAY);

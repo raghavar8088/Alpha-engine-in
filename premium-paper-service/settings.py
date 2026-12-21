@@ -160,6 +160,9 @@ HV5_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HV5_START", "2026-12
 # TH-04 in low volatility (catalog.TH4; the owner's ask of 21 Dec 2026): flat until this minute, a few minutes after its
 # deploy, then forward on Delta BTCUSD; nothing before it is back-filled.
 TH4_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TH4_START", "2026-12-21T17:55:00+00:00")).timestamp())
+# The SF0451 versions (catalog.CCI; cci_versions.py; the owner's ask of 22 Dec 2026): flat until this minute, a few minutes
+# after their deploy, then forward on Delta XAUTUSD, weekends too; nothing before it is back-filled.
+CCI_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CCI_START", "2026-12-21T20:00:00+00:00")).timestamp())
 # The ten J08 versions (catalog.J8V; backend/research/j08_versions_2026_12; the owner's ask of 22 Dec 2026): flat until the
 # NSE open of Tue 22 Dec 2026, 09:15 IST, then forward on the live NSE candles; nothing before it is back-filled.
 J8V_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_J8V_START", "2026-12-22T03:45:00+00:00")).timestamp())

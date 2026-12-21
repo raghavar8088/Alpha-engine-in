@@ -234,6 +234,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "TH4", None):   # TH-04 in low volatility: its own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TH4_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "CCI", None):   # SF0451's gold versions: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.CCI_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "J8V", None):   # the ten J08 versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.J8V_START_T, timezone.utc)
@@ -315,6 +318,10 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         return "waiting", f"Starts {start.astimezone(IST).strftime('%d %b, %H:%M IST')}; nothing is back-filled before that."
     if fd is None:
         return "no data", "No market data has reached the desk yet."
+    if a.source == getattr(C, "CCI", None) and fd["state"] == "closed":   # they trade Delta's gold on weekends too: the feed's
+        age = now.timestamp() - float(fd.get("last_t") or 0)              # own age decides, not the gold week
+        fd = ({**fd, "state": "live"} if age <= STALE_S["gold"] else
+              {**fd, "state": "stale", "short": f"Delta's last XAUTUSD minute is {_ist(fd.get('last_t'))} IST: not trading on old prices."})
     if s["open"]:
         why = f"In a trade since {_ist(s['open_since'])} IST, marked at the last bar."
         if fd["state"] != "live":

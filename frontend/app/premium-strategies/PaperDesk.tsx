@@ -54,6 +54,7 @@ SOURCE_LABEL.youtube_delta_options = "YouTube options on Delta";
 SOURCE_LABEL.hist_top10 = "History test top 10 (BTC versions)";
 SOURCE_LABEL.bx02_top5 = "BX-02 top 5 versions (BTC)";
 SOURCE_LABEL.th04_low = "TH-04 in low volatility (BTC)";
+SOURCE_LABEL.sf0451_versions = "SF0451 versions (gold CCI breakout)";
 SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
@@ -278,7 +279,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
   // each account's whole day-by-day record, all its markets together.
   const specs = useMemo<RiskSpec[]>(() => rows.map((a) => ({
     key: a.id, acct: a, id: a.id, mkt: null,
-    markets: a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m })),
+    markets: a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source })),
     feeds: ((summary?.status as { books?: Record<string, { feed?: string }[]> } | undefined)?.books?.[a.id] ?? [])
       .map((b) => b.feed ?? "").filter(Boolean),
   })), [rows, summary]);
@@ -385,7 +386,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
                     <td className={`ps-strong ${tone(a.return_pct)}`}>{a.capital ? pct(a.return_pct) : "N/A"}</td>
                     {(() => {
                       // every market of the account, each from its own start; a day counts once if any traded
-                      const days = tradingDays(a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m })), now);
+                      const days = tradingDays(a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source })), now);
                       const f = dailyFigures(pnl, a.capital, days);
                       return (<>
                         <td>{days ?? "N/A"}</td>
