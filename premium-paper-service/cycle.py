@@ -931,7 +931,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
                                     window=market)
     # bitcoin (Delta Exchange BTCUSD): the Crypto-playlist books, all intraday, trading from BTC_START_T
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
-                 and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None))]
+                 and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None))]
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -963,7 +963,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     yc_eth = [b for b in books if b[1] == "ETHUSD" and _is_yc(b[0])]
     if yc_eth:
         n_docs += _run_yc_eth(db, yc_eth, errors, touched)
-    hv = [b for b in books if b[0].source in (getattr(C, "HV", None), getattr(C, "HV5", None))]
+    hv = [b for b in books if b[0].source in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None))]
     if hv:
         n_docs += _run_hv(db, hv, errors, touched)
     if touched:
@@ -1037,8 +1037,10 @@ def _run_hv(db, books, errors: dict, touched: set) -> int:
     """The history test's top 10 versions (hist_versions.py, 20 Dec 2026): each one's ORIGINAL bitcoin book replayed
     exactly as _run_yc_btc replays it (the same minutes, warm-up, parameters and start), then the version's entry
     filters and exit change on those paper trades, each kept trade priced as the backtest's copy of it. Flat until
-    settings.HV_START_T (the BX-02 top 5, catalog.HV5: settings.HV5_START_T); a trade this desk has not recorded yet is
-    taken only on fresh minutes, as the channel books' (_fresh_only)."""
+    settings.HV_START_T (the BX-02 top 5, catalog.HV5: settings.HV5_START_T; TH-04 in low volatility, catalog.TH4:
+    settings.TH4_START_T, over TH-04 re-set every quarter as its backtest ran it: hist_versions.run_reset, which resumes
+    from premium_books.reset); a trade this desk has not recorded yet is taken only on fresh minutes, as the channel
+    books' (_fresh_only)."""
     try:
         import hist_versions as HV
         import settings as _ST
@@ -1068,21 +1070,33 @@ def _run_hv(db, books, errors: dict, touched: set) -> int:
         v = HV.BY_ID[a.id]
         key = f"{a.id}|BTCUSD"
         HV_START_T = getattr(_ST, "HV5_START_T") if a.source == getattr(C, "HV5", None) else _ST.HV_START_T
+        if a.source == getattr(C, "TH4", None):
+            HV_START_T = _ST.TH4_START_T
         start = datetime.fromtimestamp(HV_START_T, timezone.utc).date()
         try:
-            if v.book not in orig:              # the study's own run, as runner.run_yc calls it (without its status note,
-                oa = C.BY_ID[v.book]            # which would count the original's setups twice)
-                st = R.YCS.STRATEGIES[v.book]
-                orig[v.book] = R.YCR.run(v.book, "BTCUSD", bm, cache, {"box": box} if "box" in st.needs else {}, None,
-                                         _yc_start(oa)[0], C.MONEY["BTCUSD"].risk_pct)[0]
-            tr, fate = HV.run(v, orig[v.book], bm, fund, since_t=HV_START_T)
+            state = nxt = None
+            if v.book in HV.RESET_FROM:         # its original is re-set every quarter, as the backtest ran it
+                state = (db.premium_books.find_one({"_id": key}, {"reset": 1}) or {}).get("reset")
+                docs, fate, nxt = HV.run_reset(
+                    v, F.btc_market,
+                    lambda m, bx, s: R.YCR.run(v.book, "BTCUSD", m, {}, {"box": bx}, None, s, C.MONEY["BTCUSD"].risk_pct)[0],
+                    lambda tr, m: R.yc_docs(tr, m, a.id, "BTCUSD", True, live_day), fund, HV_START_T, state, final)
+            else:
+                if v.book not in orig:          # the study's own run, as runner.run_yc calls it (without its status note,
+                    oa = C.BY_ID[v.book]        # which would count the original's setups twice)
+                    st = R.YCS.STRATEGIES[v.book]
+                    orig[v.book] = R.YCR.run(v.book, "BTCUSD", bm, cache, {"box": box} if "box" in st.needs else {}, None,
+                                             _yc_start(oa)[0], C.MONEY["BTCUSD"].risk_pct)[0]
+                tr, fate = HV.run(v, orig[v.book], bm, fund, since_t=HV_START_T)
+                docs = R.yc_docs(tr, bm, a.id, "BTCUSD", True, live_day)
             R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
                                    "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
-            docs = [d for d in R.yc_docs(tr, bm, a.id, "BTCUSD", True, live_day)
-                    if d["date"] >= start.isoformat() and d["entry_t"] >= HV_START_T]
+            docs = [d for d in docs if d["date"] >= start.isoformat() and d["entry_t"] >= HV_START_T]
             known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
             docs = [d for d in docs if d["_id"] in known or d["entry_t"] >= late]
             n_docs += L.persist(db, a.id, "BTCUSD", docs, start.isoformat(), final, True)
+            if nxt and nxt != state:            # the old quarter is done with: later passes begin at the next one
+                db.premium_books.update_one({"_id": key}, {"$set": {"reset": nxt}}, upsert=True)
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001
             log.exception("%s BTCUSD", a.id)

@@ -57,6 +57,18 @@ money in each trade, at 1x). Their filters, as versions.masks / versions2.masks2
     N02|ema200_4h                with the 4h EMA200 trend (the last closed 4-hour bar, UTC-aligned, vs its EMA200)
     N03|sma50_d                  with the daily SMA50 trend (the last closed UTC day's close vs its 50-day mean)
     N04|rsi_side                 the last closed hour's RSI14 (Wilder) on the paper side of 50
+
+TH-04 in low volatility (catalog.TH4, 21 Dec 2026, the owner's ask): version O007 of TH-04, one of 100 versions
+(backend/research/delta_bt/lb15.py, BTC 31 May 2017 - 20 Dec 2026; none passed the luck test): F08|low alone, the same copy
+and sizing (1 slice). Its original is NOT the desk's TH-04 book, whose brick has been one fixed size since 9 Nov 2026. One
+size cannot serve 2017 to 2026, so the backtest (lb15.main_special) ran TH-04 again at every quarter, and run_reset does the
+same here:
+    a run       starts flat at the quarter's first minute (1 Jan, 1 Apr, 1 Jul, 1 Oct, 00:00 UTC), or a minute after the old
+                run's last trade closes when that is later; its brick is 1% of that minute's close, in whole dollars, and
+                its minutes are loaded from 150 days before the quarter
+    its trades  the ones entered before the next quarter; the last of them runs to its own exit
+The desk carries on the backtest's own last run (flat from 7 Oct 2026 13:48 UTC, brick $829: RESET_FROM), so the paper
+account is that backtest continued: from its start time it takes the trades the backtest would have taken.
 """
 
 from __future__ import annotations
@@ -68,6 +80,7 @@ import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -117,6 +130,11 @@ FEE = 0.0005 * 1.18             # Delta's taker fee with GST, each side
 FUND_STEP_S = 28800             # Delta exchanges BTCUSD funding every 8 hours (00, 08, 16 UTC)
 MAX_HOLD_S = 120 * 86400        # sim.walk's horizon
 
+# originals the backtest re-set every quarter: the first flat minute of its last run (7 Oct 2026 13:48 UTC), where the desk
+# carries on (run_reset; out/layer1_lb15_after/th04_boxes.json)
+RESET_FROM = {"TH-04": 1791380880}
+RESET_WARM_DAYS = 150           # each run's minutes are loaded from this many days before its quarter
+
 
 @dataclass(frozen=True)
 class Version:
@@ -147,7 +165,8 @@ class Version:
         return f"{self.book} {self.vid}: " + "; ".join(LABEL[s] for s in self.parts)
 
 
-VERSIONS = tuple(Version(*r[:6]) for r in _CAT.HV_STRATEGIES + getattr(_CAT, "HV5_STRATEGIES", ()))   # ids, settings, sizing
+VERSIONS = tuple(Version(*r[:6]) for r in _CAT.HV_STRATEGIES + getattr(_CAT, "HV5_STRATEGIES", ())    # ids, settings, sizing
+                 + getattr(_CAT, "TH4_STRATEGIES", ()))
 BY_ID = {v.id: v for v in VERSIONS}
 BOOKS = tuple(dict.fromkeys(v.book for v in VERSIONS))
 
@@ -474,6 +493,48 @@ def run(v: Version, trades: list, m, fund, since_t: int | None = None) -> tuple[
             "why": None if taken else (LABEL.get(why[j], why[j]) if not keep[j] else note.get(jj)),
             "orig_side": int(side[j]), "today": bool(day[j] == today), "n_today": int((day == today).sum())}
     return out, fate
+
+
+# ── an original re-set every quarter (lb15.main_special) ─────────────────────────────────────────────────────────────
+
+def quarter(t: float) -> tuple[int, int]:
+    """The UTC calendar quarter holding t: its first second, and the next quarter's."""
+    d = datetime.fromtimestamp(int(t), timezone.utc)
+    mo = (d.month - 1) // 3 * 3 + 1
+    a = datetime(d.year, mo, 1, tzinfo=timezone.utc)
+    b = datetime(d.year + mo // 10, (mo + 3) % 12, 1, tzinfo=timezone.utc)
+    return int(a.timestamp()), int(b.timestamp())
+
+
+def run_reset(v: Version, market, book_run, to_docs, fund, since_t: int, state: dict | None, final_day: str):
+    """(the version's ledger documents, the latest original trade's fate, where the next pass can begin or None) for a book
+    whose original is re-set every quarter (the module's notes). `market(day)`: the minutes from that UTC day; `book_run(m,
+    box, s)`: the original's trades on m, flat at s; `to_docs(trades, m)`: ledger documents. `state`: the run to begin with
+    ({"q0": its quarter, "s": its first flat minute}); none: RESET_FROM. A run is done with a day after the next one starts:
+    its trades are sealed by then, and later passes leave it out."""
+    s = int((state or {}).get("s") or RESET_FROM[v.book])
+    q0 = int((state or {}).get("q0") or quarter(s)[0])
+    final_t = int(datetime.combine(date.fromisoformat(final_day), datetime.min.time(), timezone.utc).timestamp()) + 86400
+    docs, fate, nxt = [], {}, None
+    while True:
+        q1 = quarter(q0)[1]
+        if s < q1:                          # else the old run's last trade outlived this whole quarter
+            m = market(datetime.fromtimestamp(q0, timezone.utc).date() - timedelta(days=RESET_WARM_DAYS))
+            last = len(m.t) - 1
+            if s > int(m.t[last]):          # its first minute is not here yet
+                break
+            box = float(max(1.0, round(float(m.c[_row_at(m, s)]) * 0.01)))
+            src = [x for x in book_run(m, box, s) if int(m.t[x.entry_k]) < q1]
+            tr, f = run(v, src, m, fund, since_t=max(int(since_t), s))
+            docs += to_docs(tr, m)
+            fate = f or fate
+            if int(m.t[last]) < q1 or any(x.reason == "time" and int(x.exit_k) == last for x in src):
+                break                       # the quarter, or its last trade, still runs
+            s = max([q1] + [int(m.t[x.exit_k]) + 60 for x in src])
+        q0 = q1
+        if s + 86400 <= final_t:
+            nxt = {"q0": q0, "s": s}
+    return docs, fate, nxt
 
 
 # ── Delta's funding rate (FUNDING:BTCUSD hourly candles; the hour's open is the rate in force from that hour) ──────────

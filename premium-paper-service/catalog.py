@@ -1930,6 +1930,22 @@ HV5_STRATEGIES = (    # (id, original, version, settings, most open at once, ran
 for _sid, _orig, _vid, _set, _mo, _rank, _name in HV5_STRATEGIES:
     ACCOUNTS.append(_a(_sid, HV5, _name, f"BX-02 top 5 versions, #{_rank}: version {_vid} of {_orig}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
+
+# TH-04 in low volatility (21 Dec 2026, the owner's ask: TH-04 "low volatility only" on the Premium paper desk with Rs 10
+# lakh of paper money, starting now): one of 100 versions of TH-04 (backend/research/delta_bt/lb15.py, BTC from 31 May
+# 2017 to 20 Dec 2026; none passed the luck test). It keeps TH-04's own paper trades only in low volatility. Its TH-04
+# is the backtest's, not the desk's TH-04 book above: the brick is re-set to 1% of the price at every quarter
+# (hist_versions.run_reset). Priced as the other versions; one trade at a time in the test, so each trade carries the
+# whole money, at 1x.
+TH4 = "th04_low"
+TH4_STRATEGIES = (    # (id, original, version, settings, most open at once, rank, name)
+    ("TH-04-O007", "TH-04", "O007", "F08|low", 1, 1,
+     "TH-04 Renko + Ichimoku on bitcoin (brick 1% of the price, re-set each quarter), only when the 1-hour ATR 14 is below "
+     "its 30-day median (low volatility)"),
+)
+for _sid, _orig, _vid, _set, _mo, _rank, _name in TH4_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, TH4, _name, f"TH-04 in low volatility: version {_vid} of {_orig}", ("BTCUSD", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0 / _mo)
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

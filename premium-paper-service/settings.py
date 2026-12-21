@@ -157,6 +157,9 @@ HV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HV_START", "2026-12-2
 # The BX-02 top 5 versions (catalog.HV5; the owner's ask of 21 Dec 2026): flat until this minute, a few minutes after
 # their deploy, then forward on Delta BTCUSD; nothing before it is back-filled.
 HV5_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HV5_START", "2026-12-20T19:25:00+00:00")).timestamp())
+# TH-04 in low volatility (catalog.TH4; the owner's ask of 21 Dec 2026): flat until this minute, a few minutes after its
+# deploy, then forward on Delta BTCUSD; nothing before it is back-filled.
+TH4_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TH4_START", "2026-12-21T17:55:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

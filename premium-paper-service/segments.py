@@ -231,6 +231,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "HV5", None):   # the BX-02 top 5 versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.HV5_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "TH4", None):   # TH-04 in low volatility: its own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.TH4_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "DXO", None):   # Delta options: its list's start
         import settings as _ST
         return datetime.fromtimestamp(_ST.dxo_start(getattr(C, "DXO_LIST", {}).get(acct.id, 1)), timezone.utc)
