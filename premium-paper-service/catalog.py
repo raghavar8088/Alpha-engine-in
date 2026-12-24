@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS
+
 BB, YT, VW = "booming_bulls", "youtube_top20", "vwap"
 
 
@@ -2115,6 +2117,16 @@ for _sid, _mem, _vid, _set, _mo, _kind, _name in G56_STRATEGIES:
         _kind, f"Gold studies: version {_vid}"), ("XAUTUSD", _vid)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.2, step=1e-6, notional_pct=1.0 / _mo)
 G56_ALL_WEEK = frozenset(r[0] for r in G56_STRATEGIES if any(m.startswith("SF") for m in r[1]))     # the Factory's trade weekends too
+# The 20 best gold strategies with their own numbers changed (24 Dec 2026, the owner, on the study's 20 tables: "add these strategies
+# for paper trading"): each table's best twenty of 500 versions, 400 accounts. The 20 originals have their books already.
+# gold_tuned.py runs them; gold_tuned_rows.py holds the rows, written from the study's results. None passed a luck test. The money
+# is the backtest's: the account split into as many equal slices as it used, at 1x; margin 0.2 as the books above.
+TUNED = "gold_tuned_versions"
+for _r in _TUNED_ROWS:
+    _sid, _vid = _r[1].split("~")[0], _r[0].rsplit("-", 1)[1]
+    ACCOUNTS.append(_a(_r[0], TUNED, f"{_sid} {_TUNED_NAMES[_sid]}: {_r[10]}", f"Gold, best 20 of 500 versions: {_vid} of {_sid}", ("XAUTUSD", _vid)))
+    ACCOUNT_MONEY[_r[0]] = Money("global", "USD", margin=0.2, step=1e-6, notional_pct=1.0 / _r[9])
+G56_ALL_WEEK |= frozenset(_r[0] for _r in _TUNED_ROWS if _r[1].startswith("SF"))                    # these trade weekends too
 # TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
 # lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/
 # delta_bt/th500.py: chosen on BTC 31 May 2017 - 21 Jun 2026, ranked by their money on Delta's BTCUSD 22 Jun - 21 Dec 2026;

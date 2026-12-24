@@ -23,6 +23,7 @@ import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { CCI2_START, CCI_START } from "./cciGoldStart";
 import { G56_START } from "./gold56Start";
+import { GT_START } from "./goldTunedStart";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
@@ -84,7 +85,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -441,6 +442,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(PR12T_START) ? "Starts" : "Since"} {istTime(Date.parse(PR12T_START) / 1000)} IST</span>
           <span>{`This version of PR-12 trades forward from ${istTime(Date.parse(PR12T_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: PR-12's own paper trades, only those that agree with gold's daily trend (its last daily close against its 50-day average). Nothing before that is back-filled. Its backtest is below.`}</span>
+        </div>
+      ) : study === "gold_tuned_versions" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GT_START) ? "Starts" : "Since"} {istTime(Date.parse(GT_START) / 1000)} IST</span>
+          <span>{`These 400 versions of 20 gold strategies trade forward from ${istTime(Date.parse(GT_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles. Each trade is priced as the real-money engine's copy of the version's own signal (its delays, Delta's fees and funding); nothing before that is back-filled. The 20 backtest tables are `}<a href="#gold-tuned-tables">below the board</a>.</span>
         </div>
       ) : study === "gold56_versions" ? (
         <div className="ps-banner pd-wait" role="status">

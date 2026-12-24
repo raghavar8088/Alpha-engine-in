@@ -885,7 +885,7 @@ def _run_first(db, errors: dict) -> set:
 def _market_books(books: list, name: str) -> list:
     """The global group's books on one Yahoo or gold market (a XAUTUSD book belongs to the gold market)."""
     return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
-            and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None))]     # these run on their own (_run_cci, _run_g56)
+            and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None), getattr(C, "TUNED", None))]     # these run on their own
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1167,6 +1167,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     g56 = [b for b in books if b[0].source == getattr(C, "G56", None)]
     if g56:
         n_docs += _run_g56(db, g56, errors, touched)
+    tuned = [b for b in books if b[0].source == getattr(C, "TUNED", None)]
+    if tuned:
+        n_docs += _run_tuned(db, tuned, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
@@ -1395,6 +1398,51 @@ def _run_g56(db, books, errors: dict, touched: set) -> int:
             log.exception("%s", key)
             errors[key] = str(exc)[:200]
         _tick(db)
+    return n_docs
+
+
+def _run_tuned(db, books, errors: dict, touched: set) -> int:
+    """The 20 best gold strategies with their own numbers changed, 400 versions (gold_tuned.py, 24 Dec 2026): each signal's paper
+    trades brought up to the last minute, then every version's copies of them. Flat until settings.TUNED_START_T; a trade this desk
+    has not recorded yet is taken only on fresh minutes. Its own function, so a fault here stops no other book."""
+    t0 = time.time()
+    try:
+        import cci_versions as CV
+        import gold_tuned as GT
+        import settings as _ST
+        m = CV.market(F._read_cols, F.DELTA_STORES["XAUTUSD"])
+        if m is None:
+            return 0
+        fund = CV.read_funding(_ST.DATA)            # _run_cci has just brought it up to date
+        desk = GT.open_pass(m, fund, F, Path(_ST.DATA) / "gold_tuned" / "state.json", _ST.TUNED_START_T, C.MONEY["XAUTUSD"].risk_pct)
+        have: dict = {}
+        for d in db.premium_trades.find({"acct": {"$in": [b[0].id for b in books]}}, {"book": 1, "sealed": 1}):
+            have.setdefault(d["book"], {})[d["_id"]] = bool(d.get("sealed"))
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("gold_tuned_versions")
+        errors["gold_tuned_versions"] = str(exc)[:200]
+        return 0
+    t1 = time.time()
+    final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    start = datetime.fromtimestamp(_ST.TUNED_START_T, timezone.utc).date().isoformat()
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            mine = have.get(key, {})
+            docs, fate = desk.run(GT.BY_ID[a.id], mine, late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            if docs or not all(mine.values()):      # nothing to write or to replace: the book's trades stay as they are
+                n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    log.info("tuned gold: %s of %s signals worked out in %.1fs, %s books in %.1fs", len(desk.sig.ran), len(desk.sig.use), t1 - t0, len(books),
+             time.time() - t1)
     return n_docs
 
 

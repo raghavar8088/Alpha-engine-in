@@ -57,6 +57,7 @@ SOURCE_LABEL.th04_low = "TH-04 in low volatility (BTC)";
 SOURCE_LABEL.th04_top20 = "TH-04 low volatility: top 20 (BTC)";
 SOURCE_LABEL.sf0451_versions = "SF0451 versions (gold CCI breakout)";
 SOURCE_LABEL.gold56_versions = "Gold studies: originals, versions and groups";
+SOURCE_LABEL.gold_tuned_versions = "20 best gold strategies: 400 versions";
 SOURCE_LABEL.pr12_trend = "PR-12 with the daily trend (gold)";
 SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 SOURCE_LABEL.nd186_versions = "ND-186 + 27 versions (NIFTY options)";
