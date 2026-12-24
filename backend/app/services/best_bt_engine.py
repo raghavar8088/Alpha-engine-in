@@ -29,6 +29,9 @@ Each book trades the way its backtest priced it (frontend/lib/bestBtData.ts hold
           the break of NIFTY's 9:30-10:00 range, the best of 500 tested on 23 Nov - 21 Dec 2026. Their rules
           (best_bt_ax03.py) run here on NIFTY's closed 1-minute candles, as their backtest did: the option is bought once
           the minute that broke the range has closed, and sold once a closed minute reached NIFTY's stop or target.
+  TP      (native too, added 24 Dec 2026: the owner's "yes do it" to five books that buy for the first 10 points) table L:
+          the big candle, two versions of it, a Supertrend flip and the strong first candle, at the money, 2 LOTS a trade:
+          one lot sold at +10, the other run. Rules, exits and their own faster loop: best_bt_ten.py.
 The filters' day facts are measured as the backtests did: yesterday's close and its 09:15-15:14 range from Angel's
 1-minute NIFTY / Bank Nifty candles, today's open from the index quote, India VIX at the decision.
 
@@ -50,6 +53,7 @@ import asyncio
 import logging
 import math
 import os
+import sys
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
@@ -58,6 +62,7 @@ from pymongo.errors import DuplicateKeyError
 
 from app.core.db import db, nifty_scalp_positions_collection
 from app.services import best_bt_ax03 as AX
+from app.services import best_bt_ten as TEN
 from app.services import option_live_engine as LE      # read only: its contract lookup, quotes, symbols, charges, clock
 from app.services.angel_client import angel_client
 
@@ -67,7 +72,8 @@ ENABLED = os.getenv("BEST_BT_ENABLED", "1").strip().lower() not in ("0", "false"
 TICK_S = float(os.getenv("BEST_BT_TICK_S", "15"))
 START_DELAY_S = 100.0                  # after the live desk (60 s) and its paper twin (90 s)
 START_CASH = 50_000.0                  # the owner: "paper trading from money by 50 k for each strategy"
-LOTS = 1
+LOTS = 1                               # a trade, unless the book's spec says otherwise (table L: 2)
+PART_ORDER_FEE = 23.6                  # one more sale order when a trade is sold in two parts
 COPY_WINDOW_S = 1200.0                 # a source trade older than this is not copied (as the live desk)
 MISSING_GRACE_S = 300.0                # a source trade gone from its desk this long counts as closed
 ENTRY_CUTOFF = "15:25"
@@ -206,6 +212,7 @@ BOOKS: tuple[Book, ...] = (
     Book("j4001-v48", "J40-01 V48", "H", "premium", "vrun", {'hold': 0.5}, acct="J40-01", mkt="BANKNIFTY"),
     Book("ctr01-v49", "CTR-01 V49", "H", "premium", "vrun", {'hold': 0.3}, acct="CTR-01", mkt="NIFTY_OPT"),
     *(Book(i, name, "I", "native", "native", spec, strategy="AX-03") for i, name, spec in AX.VERSIONS),
+    *(Book(i, name, "L", "native", "native", spec, strategy=TEN.KEY) for i, name, spec in TEN.BOOKS),
 )
 BOOKS_BY_ID: dict[str, Book] = {b.id: b for b in BOOKS}
 BOOKS_BY_SRC: dict[str, list[Book]] = {}
@@ -224,6 +231,7 @@ GROUPS = {
     "G": "50 versions of the 9-strategy table: best version each",
     "H": "50 versions of all 727: profitable in every window",
     "I": "AX-03: the 15 best of 500 versions last month",
+    "L": "First 10 points: the big candle and the four best versions, 2 lots",
 }
 
 _last: dict = {"at": None, "notes": []}
@@ -281,7 +289,16 @@ def _ltp(q: dict | None) -> float | None:
 
 def unrealised(p: dict, q: dict | None) -> float | None:
     px = fill_price("SELL", q)
-    return None if px is None else round((px - float(p["entry_price"])) * int(p["qty"]), 2)
+    return None if px is None else round((_blend(p, px) - float(p["entry_price"])) * int(p["qty"]), 2)
+
+
+def _blend(p: dict, px: float) -> float:
+    """The average sale price when a part of the position was sold before the rest at `px` (table L's first lot)."""
+    part = p.get("part")
+    if not part:
+        return float(px)
+    k, qty = int(part["qty"]), int(p["qty"])
+    return (float(part["price"]) * k + float(px) * (qty - k)) / qty
 
 
 def _intraday(book: Book, sp: dict, style: str | None) -> bool:
@@ -650,7 +667,7 @@ async def contract_for(book: Book, v: dict, quotes: dict, today: str) -> tuple[t
 def _exit_mode(book: Book, changed: bool) -> str:
     sp = book.spec
     if book.family == "native":
-        return "ax03" if book.strategy == "AX-03" else "native"
+        return TEN.MODE if book.strategy == TEN.KEY else "ax03" if book.strategy == "AX-03" else "native"
     if book.family == "vrun":
         if "hold" in sp:
             return "own"                  # the strategy's exit is ignored: hold to 15:14 with a premium stop
@@ -705,7 +722,9 @@ async def _open_positions() -> list[dict]:
 
 async def _close(p: dict, px: float, reason: str, q: dict | None = None, estimated: bool = False) -> dict:
     now = LE._now()
-    fin = LE._charges("BUY", float(p["entry_price"]), float(px), int(p["qty"]))
+    fin = LE._charges("BUY", float(p["entry_price"]), _blend(p, px), int(p["qty"]))
+    if p.get("part"):                                        # a second sale order: Angel's Rs 20 and its GST
+        fin.update(fees=round(fin["fees"] + PART_ORDER_FEE, 2), realized_pnl=round(fin["realized_pnl"] - PART_ORDER_FEE, 2))
     await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {
         "status": "CLOSED", "exit_price": round(float(px), 2), "exit_reason": reason, "exit_estimated": bool(estimated),
         "exit_quote": {k: (q or {}).get(k) for k in ("ltp", "bid", "ask")} if q else None,
@@ -721,7 +740,8 @@ async def _open(book: Book, v: dict, c: dict, q: dict, today: str, changed: bool
     px = fill_price("BUY", q)
     if px is None:
         return None
-    qty = int(c["lot_size"]) * LOTS
+    lots = int(book.spec.get("lots", LOTS))
+    qty = int(c["lot_size"]) * lots
     now = LE._now()
     style = None
     if book.source == "scalp":
@@ -734,7 +754,7 @@ async def _open(book: Book, v: dict, c: dict, q: dict, today: str, changed: bool
         "src_entry": v.get("entry"), "src_entry_t": v.get("entry_t"), "src_setup": v.get("setup"), "src_closed": False,
         "view": v["view"], "underlying": c["underlying"], "basis": "index" if v["kind"] == "index" else "option",
         "contract": c, "contract_changed": bool(changed), "exit_mode": _exit_mode(book, changed),
-        "intraday": _intraday(book, book.spec, style), "style": style, "leg": "BUY", "lots": LOTS, "qty": qty,
+        "intraday": _intraday(book, book.spec, style), "style": style, "leg": "BUY", "lots": lots, "qty": qty,
         "entry_price": px, "entry_ltp": ltp, "entry_quote": {k: q.get(k) for k in ("ltp", "bid", "ask")},
         "premium": round(px * qty, 2), "ltp": ltp, "best": px, "unrealized_pnl": 0.0, "status": "OPEN",
         "opened_at": now, "opened_on": today, "updated_at": now, "closed_at": None, "closed_on": None,
@@ -1133,6 +1153,7 @@ async def loop() -> None:
     from app.services import market_calendar
     await asyncio.sleep(START_DELAY_S)
     logger.info("[best_bt] loop started: %d paper accounts of Rs %.0f, ticks every %.0f s", len(BOOKS), START_CASH, TICK_S)
+    ten = asyncio.create_task(TEN.loop(sys.modules[__name__]))      # table L's own pace; the name keeps the task alive  # noqa: F841
     while True:
         try:
             now = LE._ist()
@@ -1648,6 +1669,7 @@ def _row(p: dict) -> dict:
         "exit_reason": p.get("exit_reason"), "exit_estimated": p.get("exit_estimated"), "exit_mode": p.get("exit_mode"),
         "src": p.get("src"), "src_key": p.get("src_key"), "src_sym": p.get("src_sym"), "src_closed": p.get("src_closed"),
         "contract_changed": p.get("contract_changed"), "rolls": p.get("rolls"),
+        "part_price": (p.get("part") or {}).get("price"), "part_qty": (p.get("part") or {}).get("qty"),
         "opened_at": _iso(p.get("opened_at")), "closed_at": _iso(p.get("closed_at")), "opened_on": p.get("opened_on"),
         "closed_on": p.get("closed_on"),
     }
@@ -1689,7 +1711,7 @@ async def summary() -> dict:
             a["open"] += 1
             a["unrealized"] += float(p.get("unrealized_pnl") or 0.0)
             a["deployed"] += float(p.get("entry_price") or 0.0) * int(p.get("qty") or 0)
-    began = {i: ((await meta_coll.find_one({"_id": i})) or {}).get("started_at") for i in ("desk", "wave|ax03")}
+    began = {i: ((await meta_coll.find_one({"_id": i})) or {}).get("started_at") for i in ("desk", "wave|ax03", TEN.WAVE)}
     rows, tot = [], {"start": 0.0, "equity": 0.0, "net_pnl": 0.0, "unrealized": 0.0, "today_net": 0.0, "trades": 0,
                      "wins": 0, "open": 0, "fees": 0.0}
     for b in BOOKS:
@@ -1698,8 +1720,8 @@ async def summary() -> dict:
         rows.append({
             "book": b.id, "name": b.name, "group": b.group, "source": b.source, "family": b.family, "src_key": b.src_key,
             "spec": {k: (list(x) if isinstance(x, tuple) else x) for k, x in b.spec.items()},
-            "start_cash": START_CASH, "lots": LOTS, "equity": round(equity, 2),
-            "started_at": _iso(began["wave|ax03" if b.strategy == "AX-03" else "desk"]),
+            "start_cash": START_CASH, "lots": int(b.spec.get("lots", LOTS)), "equity": round(equity, 2),
+            "started_at": _iso(began["wave|ax03" if b.strategy == "AX-03" else TEN.WAVE if b.strategy == TEN.KEY else "desk"]),
             "cash": round(START_CASH + a["closed_net"] - a["deployed"], 2), "net_pnl": round(a["closed_net"], 2),
             "unrealized": round(a["unrealized"], 2), "return_pct": round((equity / START_CASH - 1) * 100, 2),
             "trades": a["trades"], "wins": a["wins"],

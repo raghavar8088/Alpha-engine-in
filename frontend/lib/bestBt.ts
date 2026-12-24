@@ -51,6 +51,9 @@ export interface BbPosition {
   qty: number;
   entry_price: number;
   exit_price: number | null;
+  /** The lot sold first (table L sells one lot at +10 and the other later). */
+  part_price?: number | null;
+  part_qty?: number | null;
   ltp: number | null;
   index_ltp: number | null;
   premium: number;

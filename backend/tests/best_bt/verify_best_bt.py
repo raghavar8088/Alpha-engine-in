@@ -397,19 +397,21 @@ section("THE BOOKS")
 
 fresh()
 ids = [b.id for b in BB.BOOKS]
-check("78 books, each id once", len(ids) == 78 and len(set(ids)) == 78, len(ids))
-check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15", Counter(b.group for b in BB.BOOKS)
-      == {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15}, dict(Counter(b.group for b in BB.BOOKS)))
-check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 16 on their own signals (PNT-01 V14, 15 of AX-03)",
-      Counter(b.family for b in BB.BOOKS) == {"copy": 29, "vrun": 27, "scalp": 6, "native": 16}
+check("83 books or more, each id once", len(ids) >= 83 and len(set(ids)) == len(ids), len(ids))
+_tables = Counter(b.group for b in BB.BOOKS)
+check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15, L 5, each at least, and each with its title", all(
+    _tables[g] >= n for g, n in {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15, "L": 5}.items())
+    and set(_tables) == set(BB.GROUPS), dict(_tables))
+check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 21 on their own signals (PNT-01 V14, 15 of AX-03, 5 of table L)",
+      all(Counter(b.family for b in BB.BOOKS)[f] >= n for f, n in {"copy": 29, "vrun": 27, "scalp": 6, "native": 21}.items())
       and [b.name for b in BB.AX_BOOKS] == [f"AX-03 V{n}" for n in (
           "218", "328", "043", "038", "295", "035", "148", "401", "367", "228", "438", "394", "209", "372", "199")])
 check("the three sellers (AT2-01, QI2-01, AT2-03 V20) are left out",
       not any(b.acct in ("AT2-01", "QI2-01", "AT2-03") for b in BB.BOOKS))
 sm = run(BB.summary())
-check("each starts at Rs 50,000, 1 lot a trade", len(sm["books"]) == 78 and all(
-    r["start_cash"] == 50_000 and r["equity"] == 50_000 and r["lots"] == 1 and r["trades"] == 0 for r in sm["books"]))
-check("the desk: 78 x Rs 50,000, paper only", sm["totals"]["start"] == 78 * 50_000 and sm["desk"]["paper_only"] is True)
+check("each starts at Rs 50,000, 1 lot a trade (table L: 2)", len(sm["books"]) == len(ids) and all(
+    r["start_cash"] == 50_000 and r["equity"] == 50_000 and r["lots"] == (2 if r["group"] == "L" else 1) and r["trades"] == 0 for r in sm["books"]))
+check("the desk: every book x Rs 50,000, paper only", sm["totals"]["start"] == len(ids) * 50_000 and sm["desk"]["paper_only"] is True)
 
 section("AN OPTION TRADE COPIED, AND ITS VERSIONS (IOA-01)")
 
@@ -1290,6 +1292,183 @@ check("the module cannot order: no order path or order call in it", not any(
     w in src for w in ("placeOrder", "cancelOrder", "_send(", "_cancel(", "ORDER_PATH", "_post(", "request_close", "close_all",
                        "set_strategy")))
 
+section("TABLE L: THE FIRST 10 POINTS, 2 LOTS")
+
+TEN = BB.TEN
+TDAYS = ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"]
+_REAL_STORED = TEN._stored
+CDL = {"b": {}}
+TEN._stored = lambda now: {k: v for k, v in CDL["b"].items() if k[0] < now.date().isoformat()
+                           or k[1] + 5 <= now.hour * 60 + now.minute}
+
+
+def ten_day(today=None, hhmm="10:00", sec=6, calm=10.0):
+    """Six calm sessions near 25,600 (each candle `calm` points high to low), then today's candles: {start minute: (o, h, l, c)}."""
+    fresh(hhmm=hhmm, sec=sec)
+    TEN._S.update(day=None, done=0)
+    TEN._S.pop("started", None)
+    flat = (25600.0, 25600.0 + calm / 2, 25600.0 - calm / 2, 25600.0)
+    CDL["b"] = {(d, m): flat for d in TDAYS for m in range(555, 930, 5)}
+    CDL["b"].update({(DAY, m): flat for m in range(555, 930, 5)})
+    CDL["b"].update({(DAY, m): c for m, c in (today or {}).items()})
+
+
+def ten_q(ts, ltp, bid=None, ask=None, high=None, low=None):
+    quote(ts, ltp, bid, ask)
+    ANGEL.quotes[token_of(ts)].update(high=high, low=low)
+
+
+def ten_at(hhmm, sec=6):
+    at(hhmm, DAY, sec)
+    return run(TEN.step(BB))
+
+
+def ten_open():
+    return sorted(p["book"] for p in pos(status="OPEN"))
+
+
+UP = (25600.0, 25641.0, 25599.0, 25640.0)                  # body 40 on calm candles of 10, closing at its high
+CE = "NIFTY22DEC2625650CE"
+ten_day({595: UP})
+ten_q(CE, 150.0, 149.8, 150.2, 170.0, 120.0)
+ten_at("10:00")
+p = one("tp-big")
+check("the big candle's close buys 2 lots (130) of the at-the-money call, nearest expiry, at the offer", p.get("qty") == 130
+      and p.get("lots") == 2 and p["contract"]["tradingsymbol"] == CE and p["entry_price"] == 150.2 and p["exit_mode"] == "ten")
+check("the original, V46 and V312 buy (above yesterday's high too); the Supertrend and the first candle do not",
+      ten_open() == ["tp-big", "tp-big-v312", "tp-big-v46"], ten_open())
+check("stops 40, 40 and 30 points under the buy", [one(b)["ten"]["stop"] for b in ("tp-big", "tp-big-v46", "tp-big-v312")] == [110.2, 110.2, 120.2])
+before = len(BB.positions_coll.docs)
+ten_at("10:00", 12)
+check("one look later the same candle buys nothing more", len(BB.positions_coll.docs) == before)
+TEN._S.update(day=None)
+BB._decided.clear()
+ten_at("10:00", 20)
+check("nor after a restart", len(BB.positions_coll.docs) == before)
+ten_q(CE, 158.0, 157.8, 158.2, 170.0, 120.0)
+ten_at("10:03")
+check("+8: nothing is sold; the day's old high does not count as +10", len(pos(status="OPEN")) == 3 and not one("tp-big").get("part"))
+ten_q(CE, 159.0, 158.8, 159.2, 172.0, 120.0)
+ten_at("10:04")
+p = one("tp-big")
+check("a new high of the day over +10: one lot sold at exactly +10, the other's stop at the high less 20 or the buy + 1.5",
+      p["part"]["price"] == 160.2 and p["part"]["qty"] == 65 and p["ten"]["half"] and p["ten"]["stop"] == 152.0 and p["status"] == "OPEN", p["ten"])
+check("the open P&L counts the lot already sold", abs(p["unrealized_pnl"] - ((160.2 - 150.2) * 65 + (158.8 - 150.2) * 65)) < 0.02, p["unrealized_pnl"])
+run(BB.tick())
+check("the desk's own 15-second pass leaves table L's trades to their rules", one("tp-big")["status"] == "OPEN"
+      and one("tp-big")["ten"]["stop"] == 152.0 and abs(one("tp-big")["unrealized_pnl"] - p["unrealized_pnl"]) < 0.02)
+ten_q(CE, 190.0, 189.5, 190.5, 190.0, 120.0)
+ten_at("10:20")
+check("the second lot's stop follows 20 (V46: 35) under the best price", one("tp-big")["ten"]["stop"] == 170.0 and one("tp-big-v46")["ten"]["stop"] == 155.0)
+ten_q(CE, 168.0, 167.5, 168.5, 190.0, 120.0)
+ten_at("10:21")
+p = one("tp-big")
+want = round(((160.2 - 150.2) + (167.5 - 150.2)) * 65 - LE._charges("BUY", 150.2, (160.2 + 167.5) / 2, 130)["fees"] - 23.6, 2)
+check("through its stop: sold at the bid, both lots' money and three orders' charges in the net", p["status"] == "CLOSED"
+      and p["exit_reason"] == "ten_floor" and p["exit_price"] == 167.5 and abs(p["realized_pnl"] - want) < 0.03, (p["realized_pnl"], want))
+row = next(r for r in run(BB.positions("CLOSED")) if r["book"] == "tp-big")
+check("the page is told of the first lot's sale", row["part_price"] == 160.2 and row["part_qty"] == 65 and row["lots"] == 2)
+sm = run(BB.summary())
+acc = next(b for b in sm["books"] if b["book"] == "tp-big")
+check("the account: 2 lots a trade, one trade won, started on table L's own first look", acc["lots"] == 2 and acc["trades"] == 1 and acc["wins"] == 1
+      and acc["started_at"] and acc["started_at"] != sm["desk"]["started_at"], acc["started_at"])
+
+ten_day({595: UP, 605: (25640.0, 25701.0, 25639.0, 25700.0)})
+ten_q(CE, 150.0, 149.8, 150.2, 170.0, 120.0)
+ten_at("10:00")
+ten_at("10:10")
+check("a new signal while the book is in a trade is not taken", len(pos("tp-big")) == 1 and "still in its last trade" in (decision("tp-big") or ""))
+ten_q(CE, 109.0, 108.5, 109.5, 170.0, 108.0)
+ten_at("10:12")
+check("the stop before +10 sells both lots", one("tp-big")["exit_reason"] == "premium_stop" and one("tp-big")["exit_price"] == 108.5
+      and not one("tp-big").get("part") and abs(one("tp-big")["realized_pnl"] - net(150.2, 108.5, 130)) < 0.02)
+
+ten_day({595: UP})
+ten_q(CE, 150.0, 149.8, 150.2, 150.0, 149.0)
+ten_at("10:00")
+ten_q(CE, 150.0, 149.8, 150.2, 161.0, 109.0)
+ten_at("10:01")
+check("stop and +10 both touched between two looks: counted as the stop", one("tp-big")["exit_reason"] == "premium_stop"
+      and one("tp-big")["exit_price"] == 110.2)
+
+ten_day({595: UP})
+ten_q(CE, 150.0, 149.8, 150.2, 170.0, 120.0)
+ten_at("10:00")
+ten_at("11:59")
+still = ten_open()
+ten_at("12:00")
+check("no +10 in 120 minutes: sold (V46 waits)", len(still) == 3 and ten_open() == ["tp-big-v46"] and one("tp-big")["exit_reason"] == "time_exit")
+ten_at("15:12")
+still = ten_open()
+ten_at("15:13")
+check("everything is out by 15:13", still == ["tp-big-v46"] and ten_open() == [])
+
+ten_day({595: UP}, hhmm="10:03", sec=0)
+ten_q(CE, 150.0, 149.8, 150.2)
+ten_at("10:03", 0)
+check("a signal first seen three minutes late is not taken, and says so", pos("tp-big") == [] and (decision("tp-big") or "").startswith("missed"), decision("tp-big"))
+ten_day({595: UP})
+del CDL["b"][(DAY, 595)]
+ten_q(CE, 150.0, 149.8, 150.2)
+r0, calls = ten_at("10:00"), ANGEL.calls["candles"]
+r1 = ten_at("10:00", 20)
+check("the stream's candle is not there: waited for, then Angel's candles are asked, nothing guessed", r0 == [] and calls == 0
+      and ANGEL.calls["candles"] >= 1 and BB.positions_coll.docs == [] and TEN._S["done"] == 0)
+note = ten_at("10:02", 5)
+check("still missing after two minutes: given up with a note", note and note[0].startswith("Missed") and TEN._S["done"] == 600, note)
+
+ten_day({595: UP})
+ten_at("10:00")
+r0 = ten_open()
+ten_q(CE, 150.0, 149.8, 150.2)
+ten_at("10:00", 40)
+check("no price yet: bought on the look that has one", r0 == [] and len(ten_open()) == 3)
+ten_day({595: UP})
+ten_q(CE, 400.0, 399.0, 401.0)
+ten_at("10:00")
+check("2 lots that cost more than Rs 50,000 are not bought", pos() == [] and "needs Rs 52,130" in (decision("tp-big") or ""), decision("tp-big"))
+ten_day({595: UP})
+ten_q(CE, 150.0, 149.8, 150.2, 170.0, 120.0)
+ten_at("10:00")
+ANGEL.fail_quotes = True
+ten_at("10:02")
+check("Angel refuses the quotes: the trades stay, looked at again", len(ten_open()) == 3)
+
+ten_day({555: (25600.0, 25651.0, 25599.0, 25650.0)}, hhmm="09:20")
+ten_q(CE, 150.0, 149.8, 150.2, 152.0, 140.0)
+ten_at("09:20")
+p = one("tp-first-v287")
+check("the 9:15 candle (0.2% of NIFTY) buys Strong first candle V287 at 09:20", p.get("entry_price") == 150.2 and p["ten"]["second"] == 25)
+ten_q(CE, 162.0, 161.8, 162.2, 162.0, 140.0)
+ten_at("09:25")
+mid = dict(one("tp-first-v287")["ten"])
+ten_q(CE, 176.0, 175.8, 176.2, 176.0, 140.0)
+ten_at("09:30")
+p = one("tp-first-v287")
+check("its second lot does not trail: stop at the buy + 1.5, sold at +25", mid["stop"] == 151.7 and p["exit_reason"] == "ten_second" and p["exit_price"] == 175.2)
+
+seq = [("d", 555 + 15 * i, 100.0 + i, 101.0 + i, 99.0 + i, 100.5 + i) for i in range(20)] + [("e", 555, 90.0, 91.0, 70.0, 71.0)]
+st = TEN.supertrend(seq, 14, 3.0)
+check("the Supertrend turns on the fall", st[-2:] == [1, -1], st[-2:])
+five = [("a", 555 + 5 * i, 100.0, 101.0, 99.0, 100.0 + (i % 3)) for i in range(6)]
+check("three 5-minute candles make a 15-minute one", TEN.fifteen(five) == [("a", 555, 100.0, 101.0, 99.0, 102.0), ("a", 570, 100.0, 101.0, 99.0, 102.0)])
+
+from app.services import intraday_store  # noqa: E402
+
+TEN._stored = _REAL_STORED
+at("10:00", DAY, 6)
+_keep, e0 = intraday_store.store5.get("NIFTY"), int(datetime(2026, 12, 17, 9, 15, tzinfo=IST).timestamp())
+_bars = intraday_store.store5._data["NIFTY"] if hasattr(intraday_store.store5, "_data") else _keep
+for i in range(10):
+    for f, x in zip(("t", "o", "h", "l", "c", "v", "src"), (e0 + 300 * i, 1.0, 3.0, 0.5, 2.0, 0, 1)):
+        getattr(_bars, f).append(x)
+got = TEN._stored(CLOCK["t"])
+check("the stream's store is read by day and minute, closed candles only", sorted(got) == [(DAY, 555 + 5 * i) for i in range(9)]
+      and got[(DAY, 555)] == (1.0, 3.0, 0.5, 2.0), sorted(got)[-1:])
+import inspect  # noqa: E402
+
+check("the desk's loop starts table L's own loop", "TEN.loop(sys.modules[__name__])" in inspect.getsource(BB.loop) and "best_bt_ten" in TEN.__name__)
+
 section("THE PAGE AND THE API")
 
 fresh()
@@ -1307,7 +1486,7 @@ check("the open positions, a Bank Nifty lot of 30 among them", len(sm["open_posi
       and {p["qty"] for p in sm["open_positions"]} == {65, 30}, [(p["book"], p["qty"]) for p in sm["open_positions"]])
 check("today's decisions are listed", {d["book"] for d in sm["decisions"]} >= {"ioa01-niftyopt", "ioa01-v10", "it01-banknifty"})
 check("the page says paper only and its last pass", sm["desk"]["paper_only"] is True and sm["desk"]["last_tick"]
-      and sm["desk"]["books"] == 78)
+      and sm["desk"]["books"] == len(ids))
 check("the day's facts for both indexes", {f["under"] for f in sm["facts"]} == {"NIFTY", "BANKNIFTY"}, sm["facts"])
 rows = run(BB.positions("OPEN"))
 check("the rows carry what the page draws", all(r["tradingsymbol"] and r["opened_at"] and r["name"] for r in rows))
@@ -1324,7 +1503,7 @@ api.include_router(routes.router)
 api.dependency_overrides[get_current_user] = lambda: {"id": "t"}
 client = TestClient(api)
 r = client.get("/api/best-bt/summary")
-check("GET /summary answers", r.status_code == 200 and len(r.json()["books"]) == 78)
+check("GET /summary answers", r.status_code == 200 and len(r.json()["books"]) == len(ids))
 check("GET /positions filters by book", client.get("/api/best-bt/positions?book=ioa01-niftyopt").status_code == 200
       and client.get("/api/best-bt/positions?book=at203-v20").status_code == 404)
 methods = {m for r in routes.router.routes for m in getattr(r, "methods", set())}

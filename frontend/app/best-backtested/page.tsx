@@ -25,13 +25,16 @@ import { BEST_BT, type BtBook } from "../../lib/bestBtData";
 
 const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
-const GROUPS = ["I", "A", "B", "C", "D", "F", "G", "H"];
+const GROUPS = ["L", "I", "A", "B", "C", "D", "F", "G", "H"];
 const CAP = BEST_BT.capital;
 /** The backtest window's NSE sessions, for the average a day: 424 (every weekday session, and the Budget-day Sunday
  *  session of 1 Feb 2026; the Diwali Muhurat hour is not a session). */
 const TD = BEST_BT.window.trading_days ?? 0;
 const HOLIDAYS = new Set(BEST_BT.nse_holidays);
 const AX_N = BEST_BT.books.filter((b) => b.g === "I").length;
+const TP_N = BEST_BT.books.filter((b) => b.g === "L").length;
+/** Lots a trade of a table's books. */
+const lotsOf = (g: string) => (g === "L" ? "2 lots" : "1 lot");
 
 const num = (v: number, dp = 0) => v.toLocaleString("en-IN", { minimumFractionDigits: dp, maximumFractionDigits: dp });
 const inr = (v: number | null | undefined, dp = 0) => (v == null || !Number.isFinite(v) ? "—" : `₹${num(v, dp)}`);
@@ -111,6 +114,15 @@ function howHere(b: BtBook): string {
       + `, it buys the call (up) or put (down) ${itm}, nearest expiry, the next one on an expiry day. One trade a day, sold by `
       + `${b.spec.off === 780 ? "13:00" : b.spec.off === 870 ? "14:30" : "15:12"}.`;
   }
+  if (b.src_key === "TP") {
+    const sp = b.spec as { stop: number; trail?: number; second?: number; hold?: number; rule: string };
+    return (sp.rule === "supertrend" ? "Reads NIFTY's closed 15-minute candles here" : "Reads NIFTY's closed 5-minute candles here")
+      + " and buys 2 lots of the at-the-money call (up) or put (down), nearest expiry, seconds after the candle that gives the signal closes. "
+      + `Both lots share a stop ${sp.stop} points under the buy. One lot is sold 10 points up; the other then cannot be sold below the buy + 1.5 and `
+      + (sp.second ? `is sold at +${sp.second}. ` : `its stop follows ${sp.trail} points under the best price. `)
+      + (sp.hold ? `Without the 10 points in ${sp.hold} minutes both are sold. ` : "")
+      + "One trade at a time, several a day allowed, buys 9:20-14:55, all out by 15:13. Looked at every 5 seconds.";
+  }
   if (b.family === "native") {
     return "Runs PNT-01's own rules here on NIFTY's 5-minute candles from Angel: Supertrend 10/3, RSI 14 over 65 / under 35, "
       + "Bollinger 20/2 and yesterday's pivots; the option priced nearest 1% of NIFTY; out when the Supertrend flips, at a 50% "
@@ -149,6 +161,8 @@ function whyClosed(r: string | null): string {
     time_exit: "Its time exit",
     trailing_stop: "Trailing stop on the premium",
     index_trail: "Trailing stop on NIFTY",
+    ten_floor: "1st lot at +10; the 2nd at its raised stop",
+    ten_second: "1st lot at +10, the 2nd at its target",
     index_stop: "NIFTY at its stop",
     index_target: "NIFTY at its target",
     premium_target: "The option at its target",
@@ -164,12 +178,16 @@ function whyClosed(r: string | null): string {
   } as Record<string, string>)[r] ?? r.replace(/_/g, " ");
 }
 
+/** The price a closed trade was sold at: the average when a lot was sold before the rest. */
+const sold = (p: BbPosition) => (p.part_price != null && p.part_qty != null && p.exit_price != null
+  ? (p.part_price * p.part_qty + p.exit_price * (p.qty - p.part_qty)) / p.qty : p.exit_price);
+
 /** One account's trades as View all details reads them, newest first: a closed one on its IST day, an open one now. */
 function toDbd(closed: BbPosition[], open: BbPosition[]): DbdTrade[] {
   const live = open.map((p): DbdTrade => ({ id: p.id, date: "", open: true, pnl: p.unrealized_pnl ?? 0, sym: p.tradingsymbol,
     side: 1, qty: p.qty, entry: p.entry_price, last: p.ltp, entry_t: secs(p.opened_at) }));
   const shut = closed.map((p): DbdTrade => ({ id: p.id, date: p.closed_on ?? "", pnl: p.realized_pnl ?? 0, sym: p.tradingsymbol,
-    side: 1, qty: p.qty, entry: p.entry_price, exit: p.exit_price, entry_t: secs(p.opened_at), exit_t: secs(p.closed_at),
+    side: 1, qty: p.qty, entry: p.entry_price, exit: sold(p), entry_t: secs(p.opened_at), exit_t: secs(p.closed_at),
     reason: whyClosed(p.exit_reason) }));
   return [...live, ...shut.sort((a, b) => (b.exit_t ?? 0) - (a.exit_t ?? 0))];
 }
@@ -196,11 +214,11 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
               <tr key={b.id}>
                 <td className="bb-nm"><b>{b.name}</b></td>
                 {b.bt.mon.map((v, i) => (
-                  <td key={w.months[i]} className={`r ${tone(v)}`} title={`${monLabel(w.months[i])}: ${sinr0(v)} at 1 lot`}>
+                  <td key={w.months[i]} className={`r ${tone(v)}`} title={`${monLabel(w.months[i])}: ${sinr0(v)} at ${lotsOf(b.g)}`}>
                     {v ? spct((100 * v) / CAP, 1) : "—"}
                   </td>
                 ))}
-                <td className={`r ${tone(b.bt.net)}`} title={`${sinr0(b.bt.net)} at 1 lot`}><b>{spct(b.bt.pct, 1)}</b></td>
+                <td className={`r ${tone(b.bt.net)}`} title={`${sinr0(b.bt.net)} at ${lotsOf(b.g)}`}><b>{spct(b.bt.pct, 1)}</b></td>
                 <td className={`r ${tone(b.bt.pm)}`}>{spct(b.bt.pm, 2)}</td>
               </tr>
             ))}
@@ -224,11 +242,11 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
                   {b.unseen ? (
                     <>
                       {b.unseen.mon.map((v, i) => (
-                        <td key={u.months[i]} className={`r ${tone(v)}`} title={`${monLabel(u.months[i])}: ${sinr0(v)} at 1 lot`}>
+                        <td key={u.months[i]} className={`r ${tone(v)}`} title={`${monLabel(u.months[i])}: ${sinr0(v)} at ${lotsOf(b.g)}`}>
                           {v ? spct((100 * v) / CAP, 1) : "—"}
                         </td>
                       ))}
-                      <td className={`r ${tone(b.unseen.net)}`} title={`${sinr0(b.unseen.net)} at 1 lot`}><b>{spct(b.unseen.pct, 1)}</b></td>
+                      <td className={`r ${tone(b.unseen.net)}`} title={`${sinr0(b.unseen.net)} at ${lotsOf(b.g)}`}><b>{spct(b.unseen.pct, 1)}</b></td>
                       <td className="r">{b.unseen.trades}</td>
                     </>
                   ) : <td colSpan={u.months.length + 2} className="bb-dim">no option prices for these months in the test</td>}
@@ -239,7 +257,7 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
         </div>
       )}
       <p className="bb-foot">
-        {`% of a ₹50,000 account in each month a trade closed, 1 lot a trade, net of Angel's option charges, no reinvesting. `
+        {`% of a ₹50,000 account in each month a trade closed, ${lotsOf(g)} a trade, net of Angel's option charges, no reinvesting. `
           + `${monLabel(w.months[0])} starts ${dayLabel(w.from)} and ${monLabel(w.months[w.months.length - 1])} ends ${dayLabel(w.to)}. `
           + "Hover a month for its rupees."}
       </p>
@@ -258,7 +276,7 @@ function GroupPanel({ g, live, onDetails, showMonths, onToggle, ready, pDays }: 
   const w = BEST_BT.window;
   return (
     <GlassPanel title={`${g} · ${t.title}`}
-      note={`${books.length} book${books.length > 1 ? "s" : ""} · backtest ${sinr0(btNet)} at 1 lot each`
+      note={`${books.length} book${books.length > 1 ? "s" : ""} · backtest ${sinr0(btNet)} at ${lotsOf(g)} each`
         + (ready ? ` · paper now ${sinr(paperNet)}` : "")}>
       <p className="bb-p bb-dim">{t.note}</p>
       <div className="bb-scroll">
@@ -266,14 +284,14 @@ function GroupPanel({ g, live, onDetails, showMonths, onToggle, ready, pDays }: 
           <thead>
             <tr className="bb-band">
               <th><NoSort /></th>
-              <th colSpan={11} className="bb-bt"><NoSort />{`Backtest, ${dayLabel(w.from)} - ${dayLabel(w.to)}, 1 lot a trade`}</th>
-              <th colSpan={15} className="bb-pp"><NoSort />Paper trading here, ₹50,000 each, 1 lot a trade</th>
+              <th colSpan={11} className="bb-bt"><NoSort />{`Backtest, ${dayLabel(w.from)} - ${dayLabel(w.to)}, ${lotsOf(g)} a trade`}</th>
+              <th colSpan={15} className="bb-pp"><NoSort />{`Paper trading here, ₹50,000 each, ${lotsOf(g)} a trade`}</th>
             </tr>
             <tr>
               <th><NoSort />Strategy</th>
               <th className="r bb-bt"><NoSort />Trades</th>
               <th className="r"><NoSort />Won</th>
-              <th className="r" title="The backtest's net P&L, 1 lot a trade, after Angel's option charges"><NoSort />Total return ₹<Half h="backtest" /></th>
+              <th className="r" title="The backtest's net P&L at the table's lots, after Angel's option charges"><NoSort />Total return ₹<Half h="backtest" /></th>
               <th className="r" title="The backtest's net P&L as % of the ₹50,000 account, no reinvesting"><NoSort />Total return %<Half h="backtest" /></th>
               <th className="r" title={`Total return ₹ ÷ the ${TD} NSE trading days of ${dayLabel(w.from)} - ${dayLabel(w.to)}`}>
                 <NoSort />Avg per day ₹<Half h="backtest" /></th>
@@ -428,7 +446,7 @@ export default function BestBacktestedPage() {
 
   const openDetails = useCallback((b: BtBook, x: BbBook) => {
     const open = (s?.open_positions ?? []).filter((p) => p.book === x.book);
-    setDbd({ id: b.id, name: b.name, capital: x.start_cash, market: `${marketOf(b)} · paper, 1 lot a trade`,
+    setDbd({ id: b.id, name: b.name, capital: x.start_cash, market: `${marketOf(b)} · paper, ${lotsOf(b.g)} a trade`,
       own: {
         load: async () => toDbd((await fetchBbClosed(2000, x.book)).positions, open),
         basis: `its ${inr(x.start_cash)} paper account`,
@@ -443,6 +461,7 @@ export default function BestBacktestedPage() {
   const btTotal = BEST_BT.books.reduce((a, b) => a + b.bt.net, 0);
   const pDays = paperDays(d?.started_at, d?.last_tick);
   const axStart = s?.books.find((b) => b.group === "I")?.started_at ?? null;
+  const tpStart = s?.books.find((b) => b.group === "L")?.started_at ?? null;
 
   return (
     <div className="bb">
@@ -451,9 +470,9 @@ export default function BestBacktestedPage() {
         refreshing={isRefreshing}
         crumb="Indian Market Option Live Trading › Best Backtested Strategies"
         title="Best Backtested Strategies"
-        subtitle={`PAPER MONEY. ${BEST_BT.books.length} option-buying strategies: the ${BEST_BT.books.length - AX_N} of the 19 Dec backtest tables and the `
-          + `${AX_N} best of 500 versions of AX-03 (22 Dec), each on its own ₹50,000 paper `
-          + "account, 1 lot a trade, always on. Each trades the way its backtest priced it, at Angel's live prices with Angel's charges; "
+        subtitle={`PAPER MONEY. ${BEST_BT.books.length} option-buying strategies: the ${BEST_BT.books.length - AX_N - TP_N} of the 19 Dec backtest tables, the `
+          + `${AX_N} best of 500 versions of AX-03 (22 Dec) and ${TP_N} that buy for the first 10 points (24 Dec, 2 lots), each on its own ₹50,000 paper `
+          + "account, 1 lot a trade unless said otherwise, always on. Each trades the way its backtest priced it, at Angel's live prices with Angel's charges; "
           + "no order is ever sent, and no other desk is changed. None of these results is proven: each was picked from many tries."}
       />
 
@@ -469,9 +488,10 @@ export default function BestBacktestedPage() {
         <>
           <div className="bb-note" role="note">
             <b>PAPER MONEY</b>
-            <span>Accounts: <b>{`${s.books.length} × ${inr(d.start_cash)}`}</b>{`, ${d.lots} lot a trade, always on`}</span>
+            <span>Accounts: <b>{`${s.books.length} × ${inr(d.start_cash)}`}</b>{`, ${d.lots} lot a trade (table L: 2), always on`}</span>
             <span>{"Started "}<b>{dayTime(d.started_at)}</b>{" (trades opened before that are not copied)"}
-              {axStart ? <>{"; table I "}<b>{dayTime(axStart)}</b></> : null}</span>
+              {axStart ? <>{"; table I "}<b>{dayTime(axStart)}</b></> : null}
+              {tpStart ? <>{"; table L "}<b>{dayTime(tpStart)}</b></> : null}</span>
             <span>Market: <b>{d.in_session ? "open" : "closed"}</b>{` (${d.session[0]}-${d.session[1]} IST)`}</span>
             <span>{`Last pass ${hm(d.last_tick)}`}</span>
           </div>
@@ -483,7 +503,7 @@ export default function BestBacktestedPage() {
             <div className="bb-tile"><span>{"Net P&L, all paper trades"}</span><b className={tone(t.net_pnl)}>{sinr(t.net_pnl)}</b>
               <small>{`${t.trades} trades · ${t.trades ? pct(t.win_rate) : "—"} won`}</small></div>
             <div className="bb-tile"><span>Open positions</span><b>{t.open}</b><small className={tone(t.unrealized)}>{`${sinr(t.unrealized)} now`}</small></div>
-            <div className="bb-tile"><span>The backtests, 1 lot each</span><b className={tone(btTotal)}>{sinr0(btTotal)}</b>
+            <div className="bb-tile"><span>The backtests, 1 lot each (table L: 2)</span><b className={tone(btTotal)}>{sinr0(btTotal)}</b>
               <small>{`${dayLabel(BEST_BT.window.from)} - ${dayLabel(BEST_BT.window.to)}`}</small></div>
           </div>
         </>
@@ -505,7 +525,7 @@ export default function BestBacktestedPage() {
             + "The paper accounts: the account now less ₹50,000 (open positions at their last price), divided by its trading days here from the desk's first pass to its latest. No reinvesting."}
         </p>
         <p className="bb-foot">
-          {"What can differ from the backtests: a trade is copied seconds after its source opens it; a source trade opened and closed within one 15-second pass is missed; a signal a source skipped because it was busy is missed here too; part-bookings are not copied (the whole lot leaves at the final exit); PNT-01 V8's risk comes from this desk's own 5-minute Supertrend; PNT-01 V14 runs on Angel's 5-minute candles; a break that AX-03's versions see five minutes late or more (a server restart) is not taken."}
+          {"What can differ from the backtests: a trade is copied seconds after its source opens it; a source trade opened and closed within one 15-second pass is missed; a signal a source skipped because it was busy is missed here too; a copied strategy's part-bookings are not copied (the whole lot leaves at the final exit); PNT-01 V8's risk comes from this desk's own 5-minute Supertrend; PNT-01 V14 runs on Angel's 5-minute candles; a break that AX-03's versions see five minutes late or more (a server restart) is not taken."}
         </p>
       </GlassPanel>
 
@@ -543,7 +563,7 @@ export default function BestBacktestedPage() {
 
       {GROUPS.map((g) => (
         <GroupPanel key={g} g={g} live={live} onDetails={openDetails} showMonths={!!months[g]} onToggle={() => toggle(g)}
-          ready={!!s} pDays={g === "I" ? paperDays(axStart, d?.last_tick) : pDays} />
+          ready={!!s} pDays={g === "I" ? paperDays(axStart, d?.last_tick) : g === "L" ? paperDays(tpStart, d?.last_tick) : pDays} />
       ))}
 
       {s && d && (
@@ -620,7 +640,7 @@ export default function BestBacktestedPage() {
                         <td className="mono">{p.tradingsymbol}</td>
                         <td className="r">{p.qty}</td>
                         <td className="r">{px(p.entry_price)}</td>
-                        <td className="r">{px(p.exit_price)}{p.exit_estimated ? " (estimated)" : ""}</td>
+                        <td className="r">{p.part_price != null ? `${px(p.part_price)} / ` : ""}{px(p.exit_price)}{p.exit_estimated ? " (estimated)" : ""}</td>
                         <td className={`r ${tone(p.realized_pnl)}`}>{sinr(p.realized_pnl)}</td>
                         <td className="r">{inr(p.fees, 2)}</td>
                         <td className={`r ${tone(p.gross_pnl)}`}>{sinr(p.gross_pnl)}</td>
