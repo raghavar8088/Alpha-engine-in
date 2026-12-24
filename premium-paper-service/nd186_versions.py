@@ -615,7 +615,7 @@ def docs(v: V, market: str, S: Session, trades: list[dict]) -> list[dict]:
         out.append({
             "_id": f"{v.id}|{market}|{sym}|{entry_t}|1", "acct": v.id, "book": f"{v.id}|{market}", "mkt": market, "sym": sym,
             "variant": v.id.rsplit("-", 1)[-1] if v.id != "ND-186" else "V0",
-            "setup": f"{'Call' if x['side'] > 0 else 'Put'}: forecast {x['p']:+.2f} against {x['q']:.2f}", "side": 1, "date": S.date,
+            "setup": f"{'Call' if x['side'] > 0 else 'Put'}: forecast {abs(x['p']) / x['q']:.1f}x its entry level", "side": 1, "date": S.date,
             "entry_t": entry_t, "exit_t": exit_t, "exit_date": S.date, "entry": round(x["entry"], 2), "stop": x["stop"],
             "target": x["target"], "exit": round(sell, 2), "reason": "open" if is_open else WHY[x["why"]] + (" (price estimated)" if x["est"] else ""),
             "unit": round(x["entry"], 2), "r_net": net / x["entry"], "r_gross": (sell - x["entry"]) / x["entry"],
