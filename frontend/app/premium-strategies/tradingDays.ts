@@ -36,6 +36,7 @@ import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
 import { DW_START } from "./dailyWinStart";
+import { BOV_START } from "./btcOptBest6Start";
 import { IV_BOOKS, IV_SETS } from "./indexV2Data";
 import { IV2_STARTS } from "./indiaV2Starts";
 
@@ -120,6 +121,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "j08_versions") return J8V_START;
   if (source === "nd186_versions") return ND186_START;
   if (source === "dw_scalps") return DW_START;
+  if (source === "btc_option_versions") return BOV_START;
   if (source === "youtube_index_v2") return IV_STARTS.get(id) ?? null;
   if (source === "youtube_v2") return IV2_STARTS.get(id) ?? null;
   if (source === "youtube_traderoom") return TR_START;

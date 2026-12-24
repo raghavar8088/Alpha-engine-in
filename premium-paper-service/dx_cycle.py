@@ -25,6 +25,14 @@ def main(group: str = "options") -> int:
     try:
         import dx_desk
         info = dx_desk.run(db, now_ist())
+        try:                                    # the Bitcoin option-buying versions, after the books above and apart from them
+            import btc_opt_versions
+            own = btc_opt_versions.run(db)
+            info["errors"].update(own.pop("errors"))
+            info["btc_option_versions"] = own
+        except Exception as exc:  # noqa: BLE001
+            log.exception("btc_opt_versions failed")
+            info["btc_option_versions"] = {"error": str(exc)[:300]}
         info["peak_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
         L.note_cycle(db, group, True, time.time() - t0, info)
         log.info("%s done in %.1fs: %s", group, time.time() - t0, info)

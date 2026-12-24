@@ -39,6 +39,7 @@ const Th04Low = dynamic(() => import("./Th04Low"), { ssr: false, loading: () => 
 const Th04Top20 = dynamic(() => import("./Th04Top20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the TH-04 versions' backtests…</p> });
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
 const Nd186 = dynamic(() => import("./Nd186"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading ND-186&apos;s backtest…</p> });
+const BtcOptBest6 = dynamic(() => import("./BtcOptBest6"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin option buyers&apos; backtest…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -167,7 +168,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -302,6 +303,9 @@ export default function PremiumStrategiesPage() {
           </button>
           <button role="tab" aria-selected={cryptoView === "th4v"} className={`ps-chip${cryptoView === "th4v" ? " on" : ""}`} onClick={() => setCryptoView("th4v")}>
             TH-04 low volatility: top 20 (new){cryptoBooks.th04_top20 ? ` · ${cryptoBooks.th04_top20}` : ""}
+          </button>
+          <button role="tab" aria-selected={cryptoView === "bov"} className={`ps-chip${cryptoView === "bov" ? " on" : ""}`} onClick={() => setCryptoView("bov")}>
+            Best 6 Bitcoin option buyers (new){cryptoBooks.btc_option_versions ? ` · ${cryptoBooks.btc_option_versions}` : ""}
           </button>
         </div>
       )}
@@ -438,6 +442,15 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-th4v" market="crypto" summary={summary} error={error} lockStudy="th04_top20" />
           <Th04Top20 summary={summary} />
+        </>
+      )}
+      {/* Best 6 Bitcoin option buyers (24 Dec 2026, the owner's ask): six versions of option-buying strategies found on the web, paper
+          trading on Delta's real BTC option quotes: the same live board for their accounts (paper only), then each one's trades
+          at Rs 50,000 and 10x, its backtest and its rules. */}
+      {tab === "crypto" && cryptoView === "bov" && (
+        <>
+          <Segments key="crypto-bov" market="crypto" summary={summary} error={error} lockStudy="btc_option_versions" />
+          <BtcOptBest6 summary={summary} />
         </>
       )}
       {tab === "gold" && goldView === "yg100" && (

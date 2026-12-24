@@ -2199,6 +2199,35 @@ for _sid, _kind, _name in DW_STRATEGIES:
     ACCOUNTS.append(_a(_sid, DW, f"{_sid} NIFTY option buying: {_name}", _DW_KIND[_kind], ("NIFTY_OPT", _sid.split("-", 1)[1])))
     ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # each trade states its own lots
     ACCOUNT_CAPITAL[_sid] = 100_000.0
+# Six Bitcoin option-buying versions (24 Dec 2026, the owner, on their backtest table: "add these strategies to the paper trading
+# in the Premium Strategies module"): one option bought on Delta, a call on an up signal, a put on a down signal
+# (btc_opt_versions.py). They come from 451 strategies found on the web with 500 versions each, tested on Delta's 1-minute BTC
+# option prices of 19 Dec 2024 - 21 Dec 2026: of the eight steadiest, the six that also made money in the last six months. None
+# passed a luck test and those months picked them, so only the trades from their start on test them. Sized as the other option
+# books: 1% of equity in premium a trade.
+BOV = "btc_option_versions"
+BOV_STRATEGIES = (     # (id, original, version, place by the last six months, name)
+    ("S306-V058", "S306", "V058", 1,
+     "Dual Thrust: a 15-minute close beyond the 02:30 IST open by 0.25 of the last 4 days' range; at the money, at least 12 hours to "
+     "expiry; out on the opposite signal or after 24 hours"),
+    ("S029-V185", "S029", "V185", 2,
+     "Keltner breakout: a 15-minute close outside the band (EMA 9, ATR 19, x1), 12:30-21:30 IST; 1 strike out of the money; held "
+     "8 hours"),
+    ("S303-V493", "S303", "V493", 3,
+     "CPR breakout: the first 30-minute close beyond yesterday's central pivot range on at least average volume; at the money; stop "
+     "50%; held up to 8 hours"),
+    ("S288-V478", "S288", "V478", 4,
+     "Bollinger breakout: a 15-minute close outside the band (20, 2), 07:30-15:30 IST, on the side of the 20-day average; at the money; "
+     "stop 50%, target 100%; held up to 8 hours"),
+    ("S189-V285", "S189", "V285", 5,
+     "Wide Keltner breakout: a 5-minute close outside the band (EMA 11, ATR 11, x3.2); 5 strikes out of the money; target 100%, out if "
+     "bitcoin moves 0.8% against it or after 45 minutes"),
+    ("S376-V448", "S376", "V448", 6,
+     "Pivot break: the first 30-minute close beyond yesterday's pivot point; 2 strikes out of the money; stop 50%; held up to 8 hours"),
+)
+for _sid, _orig, _vid, _rank, _name in BOV_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, BOV, f"BTC option buying, {_name}", f"BTC option buying versions, #{_rank}: {_vid} of {_orig}",
+                       ("BTC_OPT", _vid)))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
