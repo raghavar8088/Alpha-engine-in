@@ -170,6 +170,10 @@ TH4V_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TH4V_START", "2026-
 # The SF0451 versions (catalog.CCI; cci_versions.py; the owner's ask of 22 Dec 2026): flat until this minute, a few minutes
 # after their deploy, then forward on Delta XAUTUSD, weekends too; nothing before it is back-filled.
 CCI_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CCI_START", "2026-12-21T20:00:00+00:00")).timestamp())
+# ND-186 and 27 of its 500 versions (catalog.ND186; nd186_versions.py; the owner's ask of 24 Dec 2026): flat until this
+# minute, then forward on the recorded NIFTY option chain; nothing before it is back-filled.
+ND186_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_ND186_START", "2026-12-24T07:20:00+00:00")).timestamp())
+ND186_START_DATE = datetime.fromtimestamp(ND186_START_T, IST).date()
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

@@ -2072,6 +2072,48 @@ J8V_STRATEGIES = (    # (id, original, version, place by the six months, name)
 )
 for _sid, _orig, _vid, _rank, _name in J8V_STRATEGIES:
     ACCOUNTS.append(_a(_sid, J8V, _name, f"#{_rank}: version {_vid} of {_orig}", ("NSE5", _vid)))
+
+# ND-186 and 27 of its 500 versions (24 Dec 2026, the owner: "add this to paper trading"): NIFTY weekly option buying from the
+# option chain's own signals (nd186_versions.py; the study: D:/intraday_ai_data/nd186_500, real 1-minute option prices of
+# 3 Aug 2020 - 17 Dec 2026). The original, the 20 best of 500 versions by 2024-2026, and the last month's best that are not
+# among those 20. None passed a luck test and the choice itself used 2024-2026, so only the days from their start on test
+# them. One lot (65) a trade, always; one trade at a time.
+ND186 = "nd186_versions"
+ND186_STRATEGIES = (   # (id, version, place among 500 by 2024-2026 (0 = the original, -n = last month's best only), name)
+    ("ND-186", "V0", 0, "the original: at-the-money, forecast of the next 60 minutes, hold 2 hours, up to 2 trades a day, not on expiry day"),
+    ("ND-186-V073", "V073", 1, "4 strikes in the money; out on an opposite signal; up to 3 trades a day; expiry day too"),
+    ("ND-186-V116", "V116", 2, "120-minute forecast from the last year; 4 strikes in the money; after +25%, out if 15% is given back; expiry day too"),
+    ("ND-186-V446", "V446", 3, "4 strikes in the money; target 100%; last entry 13:15"),
+    ("ND-186-V416", "V416", 4, "forecast averaged with the simple option-chain score; top 25% of signals; hold 150 minutes; expiry day too"),
+    ("ND-186-V311", "V311", 5, "4 more signals, 30-minute forecast; 4 strikes in the money; out on an opposite signal"),
+    ("ND-186-V071", "V071", 6, "forecast to 15:10 from the last year; 2 strikes in the money; stop 50%; expiry day too"),
+    ("ND-186-V185", "V185", 7, "average of 6 forecasts; 4 strikes in the money; after +25%, out if 20% is given back; stays while the forecast agrees"),
+    ("ND-186-V021", "V021", 8, "3 strikes in the money; stays while the forecast agrees; last entry 13:15; expiry day too"),
+    ("ND-186-V284", "V284", 9, "6 core option signals only; 3 strikes in the money; target 100%; expiry day too"),
+    ("ND-186-V074", "V074", 10, "average of 6 core option forecasts; stays while the forecast agrees; expiry day too"),
+    ("ND-186-V150", "V150", 11, "2 strikes in the money; target 40%; stays while the forecast agrees; last entry 12:30"),
+    ("ND-186-V403", "V403", 12, "hold 60 minutes; target 60%; stays while the forecast agrees; expiry day too"),
+    ("ND-186-V017", "V017", 13, "looser fit; 3 strikes in the money; out when the forecast stops agreeing"),
+    ("ND-186-V103", "V103", 14, "average of 6 option-chain forecasts; top 10% of signals; 3 strikes in the money"),
+    ("ND-186-V318", "V318", 15, "option-chain signals only, 30-minute forecast; 3 strikes in the money; after +25%, out if 20% is given back"),
+    ("ND-186-V081", "V081", 16, "option-chain signals only; 4 strikes in the money; expiry day too"),
+    ("ND-186-V473", "V473", 17, "target 60%; stays while the forecast agrees; last entry 13:15; waits 60 minutes after a trade"),
+    ("ND-186-V477", "V477", 18, "average of 6 forecasts; stop 25%, target 60%; last entry 13:15"),
+    ("ND-186-V083", "V083", 19, "3 strikes in the money; from 10:15; only if the option-chain score agrees; expiry day too"),
+    ("ND-186-V300", "V300", 20, "forecast to 15:10 from the last 2 years; 3 strikes in the money; last entry 13:15"),
+    ("ND-186-V105", "V105", -1, "60-minute forecast from the last year; stays while the forecast agrees; last entry 12:30; expiry day too"),
+    ("ND-186-V479", "V479", -2, "top 40% of signals; 2 strikes in the money; out on an opposite signal; expiry day too"),
+    ("ND-186-V123", "V123", -3, "tree forecast to 15:10; 4 strikes in the money; stop 15%; stays while the forecast agrees"),
+    ("ND-186-V411", "V411", -4, "tree and linear forecasts averaged, over 5 minutes; target 60%; expiry day too"),
+    ("ND-186-V355", "V355", -5, "tree forecast; hold 180 minutes; out when the forecast stops agreeing; 1 trade a day"),
+    ("ND-186-V034", "V034", -6, "tree forecast; out when the forecast stops agreeing; 1 trade a day; expiry day too"),
+    ("ND-186-V388", "V388", -7, "tree forecast; 3 strikes in the money; target 40%; expiry day too"),
+)
+for _sid, _vid, _rank, _name in ND186_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, ND186, f"ND-186 {'NIFTY option buying' if not _rank else _vid}: {_name}",
+                       "ND-186 option-chain model" + (f", #{_rank} of 500" if _rank > 0 else ", last month's best" if _rank else ""),
+                       ("NIFTY_OPT", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # exactly one lot, the premium paid in full
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

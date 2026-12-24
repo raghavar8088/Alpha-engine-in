@@ -42,6 +42,6 @@ COPY backend/app/services/index_intraday/data.py /app/backend/app/services/index
 COPY shared/tradingai_shared /app/shared/tradingai_shared
 COPY strategy-service/strategy_service/indicators.py /app/strategy-service/strategy_service/indicators.py
 COPY strategy-service/strategy_service/strategies/options_buying/_base.py strategy-service/strategy_service/strategies/options_buying/booming_bulls.py strategy-service/strategy_service/strategies/options_buying/booming_bulls_sweep_versions.py /app/strategy-service/strategy_service/strategies/options_buying/
-COPY premium-paper-service/*.py ./
+COPY premium-paper-service/*.py premium-paper-service/*.npz ./
 
 CMD ["python", "main.py"]

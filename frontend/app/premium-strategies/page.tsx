@@ -37,6 +37,7 @@ const CciGold = dynamic(() => import("./CciGold"), { ssr: false, loading: () => 
 const Th04Low = dynamic(() => import("./Th04Low"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading TH-04's backtest…</p> });
 const Th04Top20 = dynamic(() => import("./Th04Top20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the TH-04 versions' backtests…</p> });
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
+const Nd186 = dynamic(() => import("./Nd186"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading ND-186&apos;s backtest…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
@@ -168,7 +169,7 @@ export default function PremiumStrategiesPage() {
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"iv2" | "india2" | "j8v" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<"iv2" | "india2" | "j8v" | "nd186" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -182,6 +183,7 @@ export default function PremiumStrategiesPage() {
   const [libSource, setLibSource] = useState<string>("all");
   const { summary, error } = usePaperSummary();
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
+  const ndCount = (summary?.accounts ?? []).filter((a) => a.source === "nd186_versions").length;
   const j8vCount = (summary?.accounts ?? []).filter((a) => a.source === "j08_versions").length;
   // every strategy's gold book on the desk (what the All gold paper accounts board lists), and how many of them are
   // each study's - the counts on the Gold tab's chips
@@ -311,6 +313,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={indianView === "j8v"} className={`ps-chip${indianView === "j8v" ? " on" : ""}`} onClick={() => setIndianView("j8v")}>
             J08 best 10 versions (new){j8vCount ? ` · ${j8vCount}` : ""}
           </button>
+          <button role="tab" aria-selected={indianView === "nd186"} className={`ps-chip${indianView === "nd186" ? " on" : ""}`} onClick={() => setIndianView("nd186")}>
+            ND-186 + 27 versions · NIFTY options (new){ndCount ? ` · ${ndCount}` : ""}
+          </button>
         </div>
       )}
       {tab === "indian" && indianView === "iv2" && <IndexV2 summary={summary} error={error} />}
@@ -322,6 +327,15 @@ export default function PremiumStrategiesPage() {
           <Segments key="indian-j8v" market="indian" summary={summary} error={error} lockStudy="j08_versions"
             focus={{ seg: "in_equity", study: "j08_versions", at: 0 }} />
           <J08Versions />
+        </>
+      )}
+      {/* ND-186 and 27 of its 500 versions (24 Dec 2026, the owner's ask): NIFTY option buying, one lot a trade: the live board for
+          their accounts, then their backtest. */}
+      {tab === "indian" && indianView === "nd186" && (
+        <>
+          <Segments key="indian-nd186" market="indian" summary={summary} error={error} lockStudy="nd186_versions"
+            focus={{ seg: "in_options", study: "nd186_versions", at: 0 }} />
+          <Nd186 />
         </>
       )}
       {/* The two gold studies (1 Dec 2026, the owner's ask): the same live board as All gold paper accounts - market data,
