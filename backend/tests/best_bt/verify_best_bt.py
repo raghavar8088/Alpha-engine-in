@@ -1,6 +1,7 @@
 """Best Backtested Strategies (PAPER MONEY): do the 63 option-buying books of the owner's 19 Dec 2026 backtest tables, and
-the 15 versions of AX-03 added on 22 Dec, each trade their own Rs 50,000 account, 1 lot a trade, the way their backtests
-priced them - can one ever open by selling, and can the desk ever write to a desk it copies or send an order?
+the 15 versions of AX-03 added on 22 Dec and the ten range breakouts of 24 Dec, each trade their own Rs 50,000 account,
+1 lot a trade, the way their backtests priced them - can one ever open by selling, and can the desk ever write to a desk it
+copies or send an order?
 
 Run:  python backend/tests/best_bt/verify_best_bt.py
 
@@ -140,6 +141,7 @@ class FakeAngel:
         self.calls = Counter()
         self.fail_quotes = False
         self.fail_candles = False
+        self.asked: list[tuple[str, str, str]] = []                # every candle request: token, resolution, its first day
         self.forbidden: list[str] = []
 
     def configured(self):
@@ -153,6 +155,7 @@ class FakeAngel:
 
     async def candles(self, exchange, token, resolution, frm, to, **k):
         self.calls["candles"] += 1
+        self.asked.append((str(token), resolution, frm[:10]))
         if self.fail_candles:
             raise RuntimeError("Angel error: candles refused")
         lo, hi = datetime.strptime(frm, "%Y-%m-%d %H:%M"), datetime.strptime(to, "%Y-%m-%d %H:%M")
@@ -280,7 +283,7 @@ def fresh(day=DAY, hhmm="10:00", sec=0):
     BB._N5.update(at=None, series=None, tried=None)
     BB._NATIVE.update(day=None, last_bar=None, busy=None)
     BB._N1.update(day=None, bars={}, tried=None)
-    BB._AXF.update(day=None, closes=None, closes_try=None, vix={}, vix_try={}, started=None, known=None)
+    BB._AXF.update(day=None, closes=None, closes_on=[], closes_try=None, vix={}, vix_try={}, started=None, known=None)
     BB._last.update(at=None, notes=[])
     BB._START["t"] = None
     y, mo, d = map(int, day.split("-"))
@@ -397,13 +400,13 @@ section("THE BOOKS")
 
 fresh()
 ids = [b.id for b in BB.BOOKS]
-check("83 books or more, each id once", len(ids) >= 83 and len(set(ids)) == len(ids), len(ids))
-_tables = Counter(b.group for b in BB.BOOKS)
-check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15, L 5, each at least, and each with its title", all(
-    _tables[g] >= n for g, n in {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15, "L": 5}.items())
-    and set(_tables) == set(BB.GROUPS), dict(_tables))
-check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 21 on their own signals (PNT-01 V14, 15 of AX-03, 5 of table L)",
-      all(Counter(b.family for b in BB.BOOKS)[f] >= n for f, n in {"copy": 29, "vrun": 27, "scalp": 6, "native": 21}.items())
+by_table, by_family = Counter(b.group for b in BB.BOOKS), Counter(b.family for b in BB.BOOKS)
+check("93 books or more, each id once", len(ids) >= 93 and len(set(ids)) == len(ids), len(ids))
+check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15, K 10, L 5, each at least, and each with its title", all(
+    by_table[g] >= n for g, n in {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15, "K": 10, "L": 5}.items())
+    and set(by_table) == set(BB.GROUPS), dict(by_table))
+check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 31 on their own signals (PNT-01 V14, 15 of AX-03, 10 ranges, 5 of table L)",
+      all(by_family[f] >= n for f, n in {"copy": 29, "vrun": 27, "scalp": 6, "native": 31}.items())
       and [b.name for b in BB.AX_BOOKS] == [f"AX-03 V{n}" for n in (
           "218", "328", "043", "038", "295", "035", "148", "401", "367", "228", "438", "394", "209", "372", "199")])
 check("the three sellers (AT2-01, QI2-01, AT2-03 V20) are left out",
@@ -1279,6 +1282,248 @@ at("10:00", "2026-12-21", 6)
 run(BB.tick())
 check("left open from an earlier day: closed at its price, marked estimated", all(p["exit_reason"] == "missed_exit" and p["exit_estimated"]
                                                                                  for p in pos() if p["opened_on"] == AXD))
+
+section("THE TEN RANGES: THE ENTRY")
+
+# NIFTY flat at 25,625: a high of 25,650 and a low of 25,600 inside nine of the ten ranges (0.195% of NIFTY), one point more
+# on each side inside 9:25-11:00, so that nothing touches that one before the break
+FLAT = {"m0940": (25625.0, 25651.0, 25625.0, 25625.0), "m0950": (25625.0, 25625.0, 25599.0, 25625.0),
+        "m1105": (25625.0, 25650.0, 25625.0, 25625.0), "m1110": (25625.0, 25625.0, 25600.0, 25625.0)}
+UP = {"m1155": (25640.0, 25655.0, 25638.0, 25652.0)}
+CE2, PE2 = "NIFTY22DEC2625550CE", "NIFTY22DEC2625700PE"
+RB = {i[3:]: i for i, _n, _s in BB.AX.RANGES}
+
+
+def rb_day(hhmm="11:50", sec=6, close=25500.0, **marks):
+    """A Friday: yesterday closed at 25,600 (the sessions before at `close`), today opened at 25,625."""
+    fresh(day=AXD, hhmm=hhmm, sec=sec)
+    minutes(**{**FLAT, **marks})
+    fifteens(close=close)
+    vix(15.0)
+    index("NIFTY", 25625.0, 25625.0)
+    quote(CE2, 180.0, 179.5, 180.5)
+    quote(PE2, 170.0, 169.5, 170.5)
+
+
+def rb_open():
+    return sorted(p["book"][3:] for p in pos(status="OPEN") if p["group"] == "K")
+
+
+def rb(book):
+    return one(RB[book])
+
+
+def why_not(book):
+    return decision(RB[book]) or ""
+
+
+check("ten books on their own signals, by the rules file AX-03's versions use", len(RB) == 10 and all(
+    b.family == "native" and b.strategy == "RB" and b.spec["strike"] == 2 and BB._exit_mode(b, False) == "ax03"
+    for b in BB.BOOKS if b.group == "K"))
+rb_day(hhmm="11:00")
+step("11:00")
+check("the 9:25-11:00 range ends first; no other of the ten is asked before its own range is over", why_not("0925-1100") == ""
+      and not any(d["book"].startswith("rb-") for d in BB.state_coll.docs))
+rb_day(**UP)
+step("11:50")
+check("ranges of 0.195%: the two that want a wider one skip, with the reason", why_not("1055-1140")
+      == "skipped: the range is 0.195% of NIFTY (under 0.25%)" and why_not("1045-1135")
+      == "skipped: the range is 0.195% of NIFTY (under 0.35%)", (why_not("1055-1140"), why_not("1045-1135")))
+check("NIFTY opened 0.10% away from yesterday's close: 10:50-11:40 wants 0.3%", why_not("1050-1140")
+      == "skipped: NIFTY opened with a 0.10% gap (under 0.3%)", why_not("1050-1140"))
+step("11:55", 50)
+check("NIFTY over the ranges inside the 11:55 minute: nothing is bought before it has closed", rb_open() == [])
+step("11:56")
+six = ["0925-1100", "1005-1125", "1010-1125", "1030-1130", "1045-1150", "1100-1145"]
+check("the minute closed: six ranges broken upward, six buys", rb_open() == six, rb_open())
+check("the call two strikes in the money of the next expiry, 1 lot, at the offer", {
+    (p["contract"]["tradingsymbol"], p["entry_price"], p["qty"], p["leg"]) for p in pos(status="OPEN") if p["group"] == "K"}
+      == {(CE2, 180.5, 65, "BUY")})
+lv = {k: (rb(k)["ax"]["px"], rb(k)["ax"]["stop"], rb(k)["ax"]["tgt"], rb(k)["ax"]["hold"]) for k in six}
+LEVELS = {k: (25651.0, 25600.0, 25906.0 if k == "1100-1145" else 25804.0, None) for k in six[1:]}
+LEVELS["0925-1100"] = (25652.0, 25599.0, 25917.0, 120)
+check("entry one point past the range, stop at its low, targets 3 and 5 times the 51 points at risk (53 for 9:25-11:00, which has "
+      "120 minutes at most)", lv == LEVELS, lv)
+step("12:00")
+check("10:15-11:15 waited for a 5-minute candle to close outside: 11:55-12:00 did not", rb_open() == six and why_not("1015-1115") == "")
+rb_day(**UP, m1159=(25650.0, 25660.0, 25650.0, 25658.0))
+step("12:00")
+check("and here it did: bought on that close, the target 3 times its own 59 points", rb("1015-1115")["ax"]["em"] == 719
+      and rb("1015-1115")["ax"]["px"] == 25659.0 and rb("1015-1115")["ax"]["tgt"] == 25836.0, rb("1015-1115").get("ax"))
+rb_day()
+step("12:00")
+check("10:30-11:30 trades only a break in the 30 minutes after its range", why_not("1030-1130").startswith(
+    "no break of 25,600.00-25,650.00 by 12:00"), why_not("1030-1130"))
+
+section("THE TEN RANGES: THE DAY'S DIRECTION AND THE WIDE DAY")
+
+DOWN = {"m1155": (25610.0, 25612.0, 25595.0, 25598.0)}
+rb_day(**DOWN)
+step("11:56")
+check("a break downward buys the put; the three that follow the day's direction (up) do not", rb_open()
+      == ["1005-1125", "1010-1125", "1030-1130"] and {p["contract"]["tradingsymbol"] for p in pos(status="OPEN") if p["group"] == "K"}
+      == {PE2}, rb_open())
+rb_day(close=25700.0, **DOWN)
+step("11:56")
+check("yesterday closed below the day before and below its 20-day average: 9:25-11:00 and 10:45-11:50 take the put", set(rb_open())
+      == {"0925-1100", "1005-1125", "1010-1125", "1030-1130", "1045-1150"}, rb_open())
+check("a put's levels: stop at the range's high, target below", rb("1045-1150")["ax"]["stop"] == 25650.0
+      and rb("1045-1150")["ax"]["tgt"] == 25446.0, rb("1045-1150").get("ax"))
+WIDE = {"m0915": (25690.0, 25690.0, 25620.0, 25625.0), "m0940": (25625.0, 25701.0, 25625.0, 25625.0),
+        "m1105": (25625.0, 25700.0, 25625.0, 25625.0), "m1155": (25690.0, 25705.0, 25688.0, 25702.0)}
+rb_day(**WIDE)
+quote("NIFTY22DEC2625600CE", 150.0, 149.5, 150.5)
+step("11:56")
+check("a range of 0.39% and an opening gap of 0.35%: the three that wanted them trade, the three that want a small range skip",
+      {"1055-1140", "1045-1135", "1050-1140"} <= set(rb_open())
+      and all("not under" in why_not(k) for k in ("1015-1115", "1010-1125", "1005-1125")), (rb_open(), why_not("1005-1125")))
+check("10:45-11:35: the stop half-way back into the range, the target twice that distance", rb("1045-1135")["ax"]["stop"] == 25650.0
+      and rb("1045-1135")["ax"]["tgt"] == 25803.0, rb("1045-1135").get("ax"))
+
+section("THE TEN RANGES: A STOP THAT MOVES")
+
+RUN = {"m1205": (25660.0, 25706.0, 25645.0, 25690.0)}         # 55 points in profit (the risk is 51), and back under the entry
+rb_day(**UP, **RUN)
+step("11:56")
+step("12:06")
+check("the minute that brings the profit does not use the moved stop: six still open", rb_open() == six, rb_open())
+check("NIFTY's best level is saved with the position", rb("1045-1150")["ax"]["best"] == 25706.0 and rb("1045-1150")["ax"]["seen"] == 725)
+BB._decided.clear()
+BB._AXF.update(known=None, started=None)
+BB._N1.update(day=None, bars={}, tried=None)
+minutes(**FLAT, **UP, **RUN, m1206=(25690.0, 25692.0, 25652.5, 25660.0))
+quote(CE2, 190.0, 189.5, 190.5)
+step("12:07")
+check("a restart later, 25,652.50: the four trailing stops (25,655 and 25,653) are hit, the two at the entry (25,651) not", rb_open()
+      == ["1045-1150", "1100-1145"] and {rb(k)["exit_reason"] for k in ("0925-1100", "1005-1125", "1010-1125", "1030-1130")}
+      == {"index_trail"} and rb("1030-1130")["exit_price"] == 189.5, rb_open())
+minutes(**FLAT, **UP, **RUN, m1206=(25690.0, 25692.0, 25652.5, 25660.0), m1210=(25660.0, 25661.0, 25650.0, 25655.0))
+step("12:11")
+check("back at the entry: those two sell too, and say the stop had moved there", rb_open() == [] and {
+    rb(k)["exit_reason"] for k in ("1045-1150", "1100-1145")} == {"index_entry"})
+rb_day(**UP, m1204=(25652.0, 25701.0, 25652.0, 25690.0), m1206=(25690.0, 25692.0, 25640.0, 25645.0), m1210=(25640.0, 25645.0, 25599.0, 25610.0))
+step("11:56")
+step("12:09")
+half = rb_open()
+step("12:11")
+check("50 points in profit are one short of the risk: the stop stays at the range's low", half == six and rb_open() == []
+      and {rb(k)["exit_reason"] for k in six} == {"index_stop"}, half)
+rb_day(**UP, **RUN)
+step("11:56")
+step("12:06")
+ANGEL.fail_candles = True
+index("NIFTY", 25651.0, 25625.0)
+step("12:10")
+check("candles stop coming: NIFTY's live price is held against the moved stops", rb_open() == [] and {
+    rb(k)["exit_reason"] for k in six} == {"index_trail", "index_entry"}, rb_open())
+rb_day(**UP, m1203=(25655.0, 25810.0, 25650.0, 25800.0))
+step("11:56")
+step("12:04")
+check("25,804 reached: the four with a target of 3 risks sell; those of 5 risks hold", rb_open() == ["0925-1100", "1100-1145"]
+      and rb("1045-1150")["exit_reason"] == "index_target", rb_open())
+rb_day(**UP)
+step("11:56")
+step("13:55")
+held = rb("0925-1100")["status"]
+step("13:56")
+check("9:25-11:00 is out after 120 minutes, the others at 15:12", held == "OPEN" and rb("0925-1100")["exit_reason"] == "max_hold"
+      and len(rb_open()) == 5)
+step("15:12")
+check("15:12: all out", rb_open() == [] and rb("1100-1145")["exit_reason"] == "time_exit")
+rows = {r["book"]: r for r in run(BB.summary())["books"]}
+check("the ten start on their own day too, kept through a restart", rows["rb-1100-1145"]["started_at"] is not None
+      and rows["rb-1100-1145"]["started_at"] == rows["ax03-v035"]["started_at"] and any(
+          d["_id"] == "wave|rb10" and d["books"] == 10 for d in BB.meta_coll.docs))
+rb_day(**UP)
+BB.positions_coll.docs.append({"_id": "bb|rb-1100-1145|old", "book": "rb-1100-1145", "status": "CLOSED", "entry_price": 1.0, "qty": 65,
+                               "realized_pnl": -40_000.0, "opened_on": "2026-12-16", "closed_on": "2026-12-16", "exit_reason": "time_exit"})
+step("11:56")
+check("an account that cannot pay for two strikes in the money: skipped, and says so", "1100-1145" not in rb_open()
+      and "needs Rs 11,732" in why_not("1100-1145"), why_not("1100-1145"))
+
+section("NIFTY'S MINUTES FROM THE APP'S OWN PRICE STREAM")
+
+import app.services.angel_stream as AS  # noqa: E402
+
+NONE_YET = AS.stream
+TODAY_1M = (NIFTY_TOK, "1", AXD)
+
+
+def streaming(joined="09:05", upto=None, silent=0.0, **marks):
+    """The stream as it would stand now, fed four ticks a minute with the candles of `marks`."""
+    now = CLOCK["t"]
+    s_, st = AS.Stream(), AS.TokenState("NIFTY", NIFTY_TOK)
+    s_.states["NIFTY"], s_.connected, s_._down_since, AS.stream = st, True, None, s_
+    keep = dict(ANGEL.rows.get((NIFTY_TOK, "1"), {}))
+    minutes(**marks)
+    rows, ANGEL.rows[(NIFTY_TOK, "1")] = ANGEL.rows[(NIFTY_TOK, "1")][AXD], keep
+    dh, dl = 0.0, 1e9
+    for r in rows:
+        t0 = int(datetime.fromisoformat(r[0]).timestamp())
+        for s0, x in zip((0, 20, 40, 59), (r[1], r[2], r[3], r[4])):
+            t = t0 + s0
+            dh, dl = max(dh, x), min(dl, x)
+            if epoch(joined, AXD) <= t <= now.timestamp() - silent and (upto is None or t < epoch(upto, AXD)):
+                st.on_tick({"exch_ms": t * 1000, "ltp": x, "open": rows[0][1], "high": dh, "low": dl, "prev_close": 25600.0, "cum_vol": 0})
+    st.last_tick = now.timestamp() - silent
+    return s_
+
+
+def feed(hhmm, sec=6, **how):
+    at(hhmm, AXD, sec)
+    streaming(**{**FLAT, **UP, **how})
+    ANGEL.asked.clear()
+    run(BB.tick())
+
+
+rb_day(**{**FLAT})
+ANGEL.rows[(NIFTY_TOK, "1")].pop(AXD)                          # Angel has nothing for today: only the stream has seen the break
+feed("11:56")
+check("the break is bought from the stream's minutes, six seconds after the minute ended, without a candle request",
+      rb_open() == six and TODAY_1M not in ANGEL.asked, (rb_open(), ANGEL.asked))
+check("the same levels as from Angel's candles", {k: (rb(k)["ax"]["px"], rb(k)["ax"]["stop"], rb(k)["ax"]["tgt"], rb(k)["ax"]["hold"])
+                                                 for k in six} == LEVELS)
+feed("12:06", **RUN)
+feed("12:07", **RUN, m1206=(25690.0, 25692.0, 25652.5, 25660.0))
+check("and sold from them", rb_open() == ["1045-1150", "1100-1145"], rb_open())
+rb_day(**UP)
+feed("11:56", silent=20.0)
+check("the stream's last price is 20 seconds old: Angel is asked, and the trades are the same", rb_open() == six and TODAY_1M in ANGEL.asked)
+rb_day(**UP)
+feed("11:56", joined="11:20")
+got = BB._N1["bars"]
+check("after a restart at 11:20 the morning comes from Angel, once", rb_open() == six and min(got) == 555 and max(got) == 715
+      and ANGEL.asked.count(TODAY_1M) == 1)
+feed("11:58", joined="11:20")
+check("and the minutes after it from the stream", max(BB._N1["bars"]) == 717 and TODAY_1M not in ANGEL.asked)
+rb_day(**UP)
+ANGEL.fail_candles = True
+at("11:56", AXD, 6)
+s_ = streaming(**FLAT, **UP)
+s_.outages.append((epoch("11:30", AXD, 40), epoch("11:32", AXD, 5)))
+run(BB.tick())
+check("a hole the stream was down for is never jumped: without Angel the desk waits there", max(BB._N1["bars"], default=0) == 688
+      and rb_open() == [], max(BB._N1["bars"], default=0))
+ANGEL.fail_candles = False
+for t in ("11:57", "11:59"):
+    at(t, AXD, 6)
+    s_ = streaming(**FLAT, **UP)
+    s_.outages.append((epoch("11:30", AXD, 40), epoch("11:32", AXD, 5)))
+    run(BB.tick())
+    if t == "11:57":
+        early = rb_open()
+check("Angel answers a minute later: the hole is filled and the break taken by the three that need no other fact; the three that "
+      "wait for the earlier closes follow two minutes later", early == ["1005-1125", "1010-1125", "1030-1130"] and rb_open() == six
+      and max(BB._N1["bars"]) == 718, (early, rb_open()))
+AS.stream = types.SimpleNamespace(states=None, connected=True)
+rb_day(**UP)
+step("11:56")
+check("a broken stream never stops the desk: Angel's candles serve", rb_open() == six)
+AS.stream = NONE_YET
+rb_day(hhmm="09:20", **UP)
+step("09:20")
+check("the earlier sessions' closes are asked for from 09:20, not only when the first range ends", BB._AXF["closes"] is not None
+      and (NIFTY_TOK, "15", "2026-11-03") in ANGEL.asked and (AXD, "NIFTY") in BB._FACTS, ANGEL.asked)
 
 section("NOTHING ELSE IS EVER TOUCHED")
 
