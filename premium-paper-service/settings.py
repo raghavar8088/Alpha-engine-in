@@ -176,6 +176,10 @@ CCI2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CCI2_START", "2026-
 # minute, then forward on the recorded NIFTY option chain; nothing before it is back-filled.
 ND186_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_ND186_START", "2026-12-24T07:20:00+00:00")).timestamp())
 ND186_START_DATE = datetime.fromtimestamp(ND186_START_T, IST).date()
+# The daily-win scalps (catalog.DW; dw_scalps.py; the owner's ask of 24 Dec 2026): flat until the next NSE session opens (Mon
+# 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
+DW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_DW_START", "2026-12-28T03:45:00+00:00")).timestamp())
+DW_START_DATE = datetime.fromtimestamp(DW_START_T, IST).date()
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

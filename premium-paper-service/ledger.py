@@ -14,6 +14,8 @@ Dollar markets convert at the USD/INR rate of the entry date.
 A multi-leg option position (the Delta-options books, 10 Dec 2026) carries `margin_unit`, the dollars one unit blocks
 (the structure's maximum loss, or each sold leg's premium plus 1% of notional); every other trade has none and is sized
 exactly as before.
+An account may start with other money than Rs 10 lakh (catalog.ACCOUNT_CAPITAL), and a strategy that chooses its own size
+puts it on the trade (`fixed_qty`): the daily-win scalps, 24 Dec 2026. Every other account and trade has neither.
 """
 
 from __future__ import annotations
@@ -121,6 +123,9 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
     entry, unit = d["entry"] * rate, (d.get("unit") or 0.0) * rate
     if entry <= 0 or unit <= 0:
         return 0.0, 0.0, "no risk unit"
+    if d.get("fixed_qty"):                # the strategy chose its own size from this account's money (dw_scalps.trades_of)
+        q = float(d["fixed_qty"])
+        return q, q * entry * cfg.margin, None
     free = max(cash - used_margin, 0.0)
     if cfg.fixed_inr:                     # accumulation: a fixed amount a buy, while the cash lasts
         q = math.floor(min(cfg.fixed_inr, free) / entry / cfg.step + 1e-9) * cfg.step
@@ -193,11 +198,11 @@ def _rate(rates: dict, date: str, fallback: float) -> float:
     return rates[max(earlier)] if earlier else fallback
 
 
-def walk(trades: list[dict], rates: dict, today: str) -> dict:
-    """Replay the account from Rs 10 lakh. Returns the summary and the per-trade money fields."""
+def walk(trades: list[dict], rates: dict, today: str, capital: float = CAPITAL) -> dict:
+    """Replay the account from its first rupee (`capital`: Rs 10 lakh). Returns the summary and the per-trade money fields."""
     fallback = (rates[max(rates)] if rates else 94.0)
     tr = sorted(trades, key=lambda d: (d["entry_t"], d.get("rank") if d.get("rank") is not None else 1e9, d["_id"]))
-    cash = CAPITAL
+    cash = capital
     live: list[dict] = []
     by_day: dict[str, float] = {}
     by_market: dict[str, dict] = {}
@@ -263,7 +268,7 @@ def walk(trades: list[dict], rates: dict, today: str) -> dict:
         else:
             realise(p)
     equity = cash + unrealised
-    curve, peak, dd, eq = [], CAPITAL, 0.0, CAPITAL
+    curve, peak, dd, eq = [], capital, 0.0, capital
     for day in sorted(by_day):
         eq += by_day[day]
         peak = max(peak, eq)
@@ -271,8 +276,8 @@ def walk(trades: list[dict], rates: dict, today: str) -> dict:
         curve.append([day, round(eq, 2)])
     return {
         "summary": {
-            "capital": CAPITAL, "equity": round(equity, 2), "realised": round(cash - CAPITAL, 2), "unrealised": round(unrealised, 2),
-            "return_pct": round(100 * (equity / CAPITAL - 1), 3), "closed": n_closed, "open": len(positions), "wins": wins,
+            "capital": capital, "equity": round(equity, 2), "realised": round(cash - capital, 2), "unrealised": round(unrealised, 2),
+            "return_pct": round(100 * (equity / capital - 1), 3), "closed": n_closed, "open": len(positions), "wins": wins,
             "win_rate": round(100 * wins / n_closed, 1) if n_closed else None,
             "profit_factor": round(gross_win / gross_loss, 2) if gross_loss > 0 else None,
             "max_dd_pct": round(100 * dd, 2), "today_pnl": round(today_pnl + unrealised, 2), "skipped": skipped,
@@ -293,7 +298,7 @@ def update_accounts(db, ids: list[str] | None = None) -> None:
     stamp = datetime.now(timezone.utc)
     for a in ([BY_ID[i] for i in ids] if ids else ACCOUNTS):
         trades = list(T.find({"acct": a.id}))
-        res = walk(trades, rates, today)
+        res = walk(trades, rates, today, getattr(_catalog, "ACCOUNT_CAPITAL", {}).get(a.id, CAPITAL))
         ops = []
         for d in trades:
             f = res["fields"][d["_id"]]

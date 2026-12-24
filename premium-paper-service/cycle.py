@@ -346,7 +346,9 @@ def _from(db, a, market: str, overnight: bool = False) -> date:
 
 def run_index(db, now: datetime) -> dict:
     nd_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "ND186", None)]      # _run_nd186
-    books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index") if a.source != getattr(C, "ND186", None)]
+    dw_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "DW", None)]         # _run_dw
+    books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index")
+             if a.source not in (getattr(C, "ND186", None), getattr(C, "DW", None))]
     iv_books = [b for b in books if b[0].source == getattr(C, "YCI2", None)]   # Version 2: _run_iv2
     books = [b for b in books if b[0].source != getattr(C, "YCI2", None)]
     opt_books = [b for b in books if b[1] in ("NIFTY_OPT", "NIFTY_OPTS")]           # the recorded option chain: _run_options
@@ -408,6 +410,14 @@ def run_index(db, now: datetime) -> dict:
         except Exception as exc:  # noqa: BLE001
             log.exception("nd186")
             errors["nd186"] = str(exc)[:200]
+    if dw_books:                      # nor these
+        try:
+            n_dw, dw_to = _run_dw(db, dw_books, {n: mk[n][0] for n in mk}, final, now, errors, touched)
+            n_docs += n_dw
+            opt_to = opt_to or dw_to
+        except Exception as exc:  # noqa: BLE001
+            log.exception("daily win")
+            errors["daily win"] = str(exc)[:200]
     L.update_accounts(db, sorted(touched))
     L.set_signature(db, "index", sig)
     return {"trades": n_docs, "final": final, "live_day": mk["NIFTY"][1], "bars_to": int(mk["NIFTY"][0].t[-1]), "errors": errors,
@@ -580,6 +590,60 @@ def _run_nd186(db, books, markets, final, now: datetime, errors: dict, touched: 
             R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
                                    "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
             docs = [d for d in docs if d["_id"] in old or d["entry_t"] >= late]
+            n_docs += L.persist(db, a.id, mk, docs, since[a.id], final, False)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+    return n_docs, int(chains[-1].t[-1])
+
+
+def _run_dw(db, books, markets, final, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:
+    """The daily-win scalps (dw_scalps.py, 24 Dec 2026) on the recorded NIFTY option chain, read as _run_nd186 reads it. A
+    strategy's next trade depends on the day's money so far, so an entry this desk came too late for is left out while the day is
+    worked out (`may`), not afterwards, and each book is sized from its own money (catalog.ACCOUNT_CAPITAL and what it has made
+    since). Flat until settings.DW_START_T. A recorded trade is never dropped: a book whose session cannot be read now, or would
+    lose a trade of today, is left as it is. Returns (documents, the last snapshot's time)."""
+    from pathlib import Path
+
+    import dw_scalps as DW
+    import settings as _ST
+    import ze_opt as O
+    try:
+        from tradingai_shared.nse_calendar import NSE_HOLIDAYS
+    except Exception:  # noqa: BLE001 - the fixed holidays are in dw_scalps
+        NSE_HOLIDAYS = {}
+    folder, today = _ST.DATA / "dw", now.date().isoformat()
+    first = _ST.DW_START_DATE.isoformat()
+    since = {a.id: max(first, _next(s).isoformat()) if (s := L.sealed_through(db, a.id, mk)) else first for a, mk in books}
+    B = DW.Bundle()
+    files: dict = {}
+    for p in Path(O.CHAIN_DIR).glob("*.jsonl*"):
+        if p.suffix == ".gz" or p.name[:10] not in files:
+            files[p.name[:10]] = p
+    have = set(DW.stored_days(folder, final_only=True))
+    need = [d for d in sorted(files) if d > B.days[-1] and d <= today and (d >= min(since.values()) or d not in have)]
+    chains = [c for c in (O.load_day(files[d]) for d in need) if c is not None]
+    if not chains:
+        return 0, None                                  # before the first snapshot of the first day: nothing to do
+    desk = DW.Pass(chains, markets, min(since.values()), folder, NSE_HOLIDAYS, today, B, closed=now.strftime("%H:%M") >= "15:45")
+    seen = {s[0].date for s in desk.sessions}
+    late, n_docs = time.time() - YC2_LATE_S.get("index", 1200), 0
+    for a, mk in books:
+        key = f"{a.id}|{mk}"
+        try:
+            old = {d["_id"]: d for d in db.premium_trades.find({"book": key}, {"sealed": 1, "date": 1, "r_net": 1, "unit": 1, "fixed_qty": 1})}
+            live = {i: d["date"] for i, d in old.items() if not d.get("sealed") and d["date"] >= since[a.id]}
+            if lost := set(live.values()) - seen:
+                errors[key] = f"the session of {', '.join(sorted(lost))} cannot be read now: its trades are kept as they are"
+                continue
+            cash = C.ACCOUNT_CAPITAL[a.id] + sum(d["r_net"] * d["unit"] * d["fixed_qty"] for d in old.values() if d["date"] < since[a.id])
+            docs, fate = desk.run(DW.BY_ID[a.id], mk, _ST.DW_START_T, since[a.id], cash, lambda i, t, old=old: i in old or t >= late)
+            if gone := {i for i, d in live.items() if d == today} - {d["_id"] for d in docs}:
+                errors[key] = f"{len(gone)} of today's trades would disappear: all are kept as they are"
+                continue
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
             n_docs += L.persist(db, a.id, mk, docs, since[a.id], final, False)
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others

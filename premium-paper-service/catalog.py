@@ -2146,6 +2146,45 @@ for _sid, _vid, _rank, _name in ND186_STRATEGIES:
                        "ND-186 option-chain model" + (f", #{_rank} of 500" if _rank > 0 else ", last month's best" if _rank else ""),
                        ("NIFTY_OPT", _vid)))
     ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # exactly one lot, the premium paid in full
+
+# The daily-win scalps (24 Dec 2026, the owner, on a table of eleven of them: "add these strategies to paper trading, but first get
+# more like these"): 23 NIFTY weekly option-BUYING strategies whose aim is a day that ends in profit - a day stops at its first
+# profit, at its rupee goal or after its loss limit (dw_scalps.py; the study: D:/intraday_ai_data/nifty_daily_win, real 1-minute
+# option prices of 3 Aug 2020 - 23 Dec 2026). The three originals, their eight versions that won 90% of the days of the last six
+# months, and the 12 of 43 new ones that passed those six months. None is proven: the same six months picked them, so only the
+# days from their start on test them. Rs 1,00,000 each, the money of the study; the strategies choose their own lots.
+DW = "dw_scalps"
+DW_STRATEGIES = (      # (id, 0 original / 1 a 90%-of-days version / 2 new, name)
+    ("DW-1", 0, "2 strikes in the money; forecast of the next 5-15 minutes; stop 30%; the day ends at its first profit; 1 lot, doubled after a loss (up to 3)"),
+    ("DW-2", 0, "2 strikes in the money; forecast of the next 5-15 minutes; stop 30%; the day ends at its first profit; 1 lot, doubled after a loss until the day is in profit (up to 3)"),
+    ("DW-5", 0, "2 strikes in the money; forecast of the next 5-15 minutes; stop 30%; the day ends at its first profit; 1 lot"),
+    ("DW-5A", 1, "3 strikes in the money; forecasts of the next 5-60 minutes; stop 25%; day's goal Rs 1,000; 2 lots"),
+    ("DW-1Q", 1, "2 strikes in the money; forecasts of the next 5-60 minutes; stop 40%; target 20%; day's goal Rs 200, then a rising stop keeps at least 30% of it; 1 lot, doubled after a loss (up to 5)"),
+    ("DW-2C", 1, "2 strikes in the money; forecast of the next 5-15 minutes; no stop; target 20%; day's goal Rs 1,500; 1 lot, then as many as win the day back (up to 6)"),
+    ("DW-1S", 1, "1 strike in the money; forecast of the next 5 minutes; stop 50%; day's goal Rs 600, then a rising stop keeps at least 45% of it; 2 lots, doubled after a loss (up to 16)"),
+    ("DW-1P", 1, "2 strikes in the money; forecasts of the next 5-60 minutes; stop 20%; day's goal Rs 400, then a rising stop keeps at least 10% of it; 1 lot, doubled after a loss (up to 2)"),
+    ("DW-1C", 1, "1 strike in the money; forecast of the next 5 minutes; stop 50%; target 30%; day's goal Rs 1,000; 2 lots, doubled after a loss (up to 12)"),
+    ("DW-5Q", 1, "1 strike in the money; forecast of the next 5 minutes; stop 50%; day's goal Rs 600, then a rising stop keeps at least 45% of it; 2 lots"),
+    ("DW-1R", 1, "at the money; forecast of the next 5-15 minutes; stop 50%; target 50%; day's goal Rs 200, then a rising stop keeps at least 10% of it; 1 lot, doubled after a loss (up to 6)"),
+    ("DW-11", 2, "at the money; forecasts of the next 5-60 minutes; stop 50%; the day ends at its first profit; 2 lots, doubled after a loss until the day is in profit (up to 4)"),
+    ("DW-12", 2, "at the money; forecast of the option's own profit, 5-60 minutes; no stop; day's goal Rs 2,500, then a rising stop keeps at least 45% of it; 2 lots, doubled after a loss until the day is in profit (up to 6)"),
+    ("DW-13", 2, "at the money; forecast of the option's own profit, 5-60 minutes; stop 20%; day's goal Rs 1,500, then a rising stop keeps at least 10% of it; 2 lots, doubled after a loss (up to 4)"),
+    ("DW-14", 2, "2 strikes in the money; forecast of the option's own profit, 5-60 minutes; stop 30%; target 50%; day's goal Rs 2,000, then a rising stop keeps at least 30% of it; 2 lots"),
+    ("DW-15", 2, "2 strikes in the money; forecast of the next 15-30 minutes; stop 20%; target 20%; day's goal Rs 2,500, then a rising stop keeps at least 45% of it; 3 lots, then as many as win the day back (up to 5)"),
+    ("DW-16", 2, "2 strikes in the money; forecasts of the next 5-60 minutes; stop 25%; target 30%; day's goal Rs 3,000, then a rising stop keeps at least 60% of it; 1 lot, then as many as win the day back (up to 6)"),
+    ("DW-17", 2, "2 strikes in the money; forecast of the next 15-30 minutes; stop 40%; day's goal Rs 2,000, then a rising stop keeps at least 45% of it; 1 lot, doubled after a loss (up to 8)"),
+    ("DW-18", 2, "2 strikes in the money; forecast of the next 15-30 minutes; stop 30%; target 30%; day's goal Rs 4,000, then a rising stop keeps at least 60% of it; 1 lot, doubled after a loss until the day is in profit (up to 4)"),
+    ("DW-19", 2, "1 strike in the money; forecasts of the next 5-60 minutes; stop 50%; day's goal Rs 1,500, then a rising stop keeps at least 45% of it; 1 lot, doubled after a loss (up to 3)"),
+    ("DW-20", 2, "2 strikes in the money; forecast of the option's own profit, 5-60 minutes; stop 30%; target 30%; day's goal Rs 1,000, then half sold and a rising stop keeps at least 60% of it; 2 lots, doubled after a loss (up to 12)"),
+    ("DW-21", 2, "3 strikes in the money; forecast of the option's own profit, 5-60 minutes; stop 30%; target 20%; day's goal Rs 1,000, then half sold and a rising stop keeps at least 60% of it; 2 lots, doubled after a loss (up to 10)"),
+    ("DW-22", 2, "at the money; forecast of the next 15-30 minutes; no stop; target 50%; day's goal Rs 1,000; 2 lots, doubled after a loss until the day is in profit (up to 10)"),
+)
+_DW_KIND = ("Daily win: original", "Daily win: 90% of days version", "Daily win: new")
+ACCOUNT_CAPITAL: dict = {}               # an account that starts with other money than settings.CAPITAL (Rs 10 lakh)
+for _sid, _kind, _name in DW_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, DW, f"{_sid} NIFTY option buying: {_name}", _DW_KIND[_kind], ("NIFTY_OPT", _sid.split("-", 1)[1])))
+    ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # each trade states its own lots
+    ACCOUNT_CAPITAL[_sid] = 100_000.0
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

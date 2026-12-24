@@ -58,6 +58,7 @@ SOURCE_LABEL.th04_top20 = "TH-04 low volatility: top 20 (BTC)";
 SOURCE_LABEL.sf0451_versions = "SF0451 versions (gold CCI breakout)";
 SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 SOURCE_LABEL.nd186_versions = "ND-186 + 27 versions (NIFTY options)";
+SOURCE_LABEL.dw_scalps = "Daily win (NIFTY option scalps)";
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {
@@ -297,6 +298,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
   const red = traded.filter((a) => a.equity < a.capital).length;
   const closed = accounts.reduce((s, a) => s + a.closed, 0);
   const openPos = accounts.reduce((s, a) => s + a.open, 0);
+  const small = accounts.filter((a) => a.capital === 100000).length;          // the daily-win scalps start with Rs 1 lakh
   const today = new Date(now + 19800000).toISOString().slice(0, 10);
   const groups = summary?.status?.groups ?? {};
 
@@ -324,7 +326,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
         </div>
       )}
       <div className="pd-tiles">
-        <div className="pd-tile"><span className="ps-stat-label">Accounts</span><span className="pd-tile-val">{accounts.length}</span><span className="pd-tile-sub">₹10,00,000 each</span></div>
+        <div className="pd-tile"><span className="ps-stat-label">Accounts</span><span className="pd-tile-val">{accounts.length}</span><span className="pd-tile-sub">₹10,00,000 each{small ? ` (${small} with ₹1,00,000)` : ""}</span></div>
         <div className="pd-tile"><span className="ps-stat-label">In profit / in loss</span><span className="pd-tile-val">{green} / {red}</span><span className="pd-tile-sub">of {traded.length} that have traded</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Trades closed</span><span className="pd-tile-val">{closed.toLocaleString("en-US")}</span><span className="pd-tile-sub">after all costs</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Open positions</span><span className="pd-tile-val">{openPos}</span><span className="pd-tile-sub">marked to the last bar</span></div>
