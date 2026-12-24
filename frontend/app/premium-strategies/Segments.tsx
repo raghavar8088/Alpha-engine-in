@@ -21,7 +21,7 @@ import { HV_START } from "./histTop10Start";
 import { BX5_START } from "./bx02Top5Start";
 import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
-import { CCI_START } from "./cciGoldStart";
+import { CCI2_START, CCI_START } from "./cciGoldStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
@@ -436,7 +436,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "sf0451_versions" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">Since {istTime(Date.parse(CCI_START) / 1000)} IST</span>
-          <span>{`These thirteen versions of SF0451 trade forward from ${istTime(Date.parse(CCI_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles, weekends included. Each trade is priced as the real-money engine's copy of the version's own signal (its delays, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
+          <span>{`These 21 versions of SF0451 trade forward on Delta Exchange's live XAUTUSD candles, weekends included: the first thirteen from ${istTime(Date.parse(CCI_START) / 1000)} IST, the eight added later (R208, R263, R056, R286, R383, R356, R093, R307) from ${istTime(Date.parse(CCI2_START) / 1000)} IST. Each trade is priced as the real-money engine's copy of the version's own signal (its delays, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
         </div>
       ) : study === "bx02_top5" ? (
         <div className="ps-banner pd-wait" role="status">

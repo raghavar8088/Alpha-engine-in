@@ -4,7 +4,9 @@ The owner's ask (22 Dec 2026), on the table of SF0451's best twenty versions: "y
 strategies from this table to the Premium paper desk": the thirteen whose every column was positive (1 Jun - 18 Dec 2026 on
 Delta's own price, the same months on spot gold, 2009-2020 and 2021 - May 2026 on spot gold). R-versions: 500 of 5.7 million
 changes around SF0451 (backend/research/delta_bt/gold451.py), chosen on 2009 - May 2026; N281: one of 500 before them
-(gold20.py). Nothing here passed a luck test: these are forward paper books, never approved for real money.
+(gold20.py). On 24 Dec 2026 the owner added the other eight of that best twenty (catalog.CCI2_STRATEGIES: positive on Delta's
+price, down on spot gold in the same months), with a start of their own. Nothing here passed a luck test: these are forward
+paper books, never approved for real money.
 
 SF0451 is the Gold Desk's Strategy Factory "CCI Breakout, 45m". A version is its own paper run of that rule - the Factory's
 decision code with this version's CCI length, level and volume rule, traded the way the Gold Desk's tab trades it - kept only
@@ -22,9 +24,9 @@ copy of the paper trade (premium_live.py as deployed on 9 Dec 2026; the backtest
   filters (versions.masks / versions2.masks2, gold451.fmask; the last closed hour before the entry, nothing after it)
     atr_x      1h ATR14 above atr_x times its own median of the last 720 hours (0: any)
     rsi        1h RSI14 (Wilder) inside the band
-    extra      first1 / first3: only the first / first three of this rule's paper trades of the UTC day; skip_thu, skip_sun: no
-               entries on that UTC weekday; rsi_side: RSI14 on the trade's side of 50; breakout: buys in the top third of the
-               last 24 hours' range, sells in the bottom third
+    extra      first1 / first3: only the first / first three of this rule's paper trades of the UTC day; skip_mon, skip_thu,
+               skip_sun: no entries on that UTC weekday; rsi_side: RSI14 on the trade's side of 50; breakout: buys in the top
+               third of the last 24 hours' range, sells in the bottom third
   exit changes (versions2.apply2, from the paper entry price)
     stop_x     the copy's stop that many times as far; the trade still closes when the paper trade is stopped out (as in the
                backtest), so a wider stop only gives it room until that 45-minute bar has closed
@@ -42,7 +44,7 @@ copy of the paper trade (premium_live.py as deployed on 9 Dec 2026; the backtest
                side, and funding at every 4-hour exchange
 Sizing (catalog.ACCOUNT_MONEY): Rs 10 lakh, every result reinvested, the whole money in each trade at 1x, as backtested.
 
-The replay starts flat at REPLAY_FROM_T, a moment the backtest's own run of all four signals was flat, so the paper accounts
+The replay starts flat at REPLAY_FROM_T, a moment the backtest's own run of all seven signals was flat, so the paper accounts
 carry on the backtest: from their start they take the trades the backtest would have taken.
 """
 
@@ -110,7 +112,7 @@ VERSIONS = tuple(Version(*r[:9]) for r in _CAT.CCI_STRATEGIES)
 BY_ID = {v.id: v for v in VERSIONS}
 WHY = {"atr": "gold was not moving enough (1-hour ATR 14 against its 30-day median)", "rsi": "the 1-hour RSI 14 was outside its band",
        "first1": "not the first signal of the UTC day", "first3": "not one of the first 3 signals of the UTC day",
-       "skip_thu": "no Thursday entries (UTC)", "skip_sun": "no Sunday entries (UTC)",
+       "skip_mon": "no Monday entries (UTC)", "skip_thu": "no Thursday entries (UTC)", "skip_sun": "no Sunday entries (UTC)",
        "rsi_side": "the 1-hour RSI 14 was not on the trade's side of 50",
        "breakout": "price was not in the right third of the last 24 hours' range"}
 
@@ -271,8 +273,9 @@ def refused(v: Version, p: dict, f: dict, i: int) -> str | None:
         return "atr"
     if v.rsi != (0, 100) and not v.rsi[0] <= rsi <= v.rsi[1]:
         return "rsi"
-    ok = {"": True, "first1": p["nday"] < 1, "first3": p["nday"] < 3, "skip_thu": f["wd"][i] != 3, "skip_sun": f["wd"][i] != 6,
-          "rsi_side": rsi > 50 if s > 0 else rsi < 50, "breakout": f["pos"][i] >= 2 / 3 if s > 0 else f["pos"][i] <= 1 / 3}[v.extra]
+    ok = {"": True, "first1": p["nday"] < 1, "first3": p["nday"] < 3, "skip_mon": f["wd"][i] != 0, "skip_thu": f["wd"][i] != 3,
+          "skip_sun": f["wd"][i] != 6, "rsi_side": rsi > 50 if s > 0 else rsi < 50,
+          "breakout": f["pos"][i] >= 2 / 3 if s > 0 else f["pos"][i] <= 1 / 3}[v.extra]
     return None if ok else v.extra
 
 

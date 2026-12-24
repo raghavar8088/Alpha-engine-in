@@ -1994,6 +1994,38 @@ CCI_STRATEGIES = (    # (id, version, (CCI length, level, volume x), stop x, tar
      "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.5x volume; only when the 1-hour RSI is between 30 and 70; "
      "first signal of the UTC day only"),
 )
+# Eight more (24 Dec 2026, the owner: "R208, R263, R056, R286, R383, R356, R093, R307 add this to the Premium paper desk"):
+# the rest of the same table's best twenty. Each made money on Delta's price on 1 Jun - 18 Dec 2026 but lost on spot gold in
+# the same months, which is why they were not in the first list. Same engine, rules and money, with a start of their own
+# (settings.CCI2_START_T).
+CCI2_STRATEGIES = (   # as CCI_STRATEGIES; ranked on after them, in the table's order
+    ("CCI-R208", "R208", (20, 125, 1.2), 0.0, 2.0, 1.0, (35, 65), "first1", 14,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1125 on 1.2x volume, target 2R; only when the 1-hour ATR is over its "
+     "30-day median and the 1-hour RSI is between 35 and 65; first signal of the UTC day only"),
+    ("CCI-R263", "R263", (20, 150, 1.2), 3.0, 0.0, 1.1, (25, 75), "skip_thu", 15,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1150 on 1.2x volume, stop 3x; only when the 1-hour ATR is over 1.1x its "
+     "30-day median and the 1-hour RSI is between 25 and 75; no Thursday entries (UTC)"),
+    ("CCI-R056", "R056", (20, 125, 1.2), 0.0, 2.0, 1.0, (35, 65), "first3", 16,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1125 on 1.2x volume, target 2R; only when the 1-hour ATR is over its "
+     "30-day median and the 1-hour RSI is between 35 and 65; first 3 signals of the UTC day only"),
+    ("CCI-R286", "R286", (20, 125, 1.2), 0.0, 2.0, 1.0, (35, 65), "skip_mon", 17,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1125 on 1.2x volume, target 2R; only when the 1-hour ATR is over its "
+     "30-day median and the 1-hour RSI is between 35 and 65; no Monday entries (UTC)"),
+    ("CCI-R383", "R383", (20, 125, 1.2), 1.75, 2.0, 1.0, (25, 75), "first1", 18,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1125 on 1.2x volume, stop 1.75x, target 2R; only when the 1-hour ATR is "
+     "over its 30-day median and the 1-hour RSI is between 25 and 75; first signal of the UTC day only"),
+    ("CCI-R356", "R356", (20, 125, 1.2), 0.0, 2.0, 1.0, (30, 70), "first1", 19,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1125 on 1.2x volume, target 2R; only when the 1-hour ATR is over its "
+     "30-day median and the 1-hour RSI is between 30 and 70; first signal of the UTC day only"),
+    ("CCI-R093", "R093", (20, 125, 1.2), 0.0, 2.0, 1.0, (30, 70), "first3", 20,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1125 on 1.2x volume, target 2R; only when the 1-hour ATR is over its "
+     "30-day median and the 1-hour RSI is between 30 and 70; first 3 signals of the UTC day only"),
+    ("CCI-R307", "R307", (20, 100, 1.5), 2.5, 2.0, 0.9, (35, 65), "first1", 21,
+     "SF0451 CCI breakout on 45-minute gold: CCI (20) through \u00b1100 on 1.5x volume, stop 2.5x, target 2R; only when the 1-hour ATR is "
+     "over 0.9x its 30-day median and the 1-hour RSI is between 35 and 65; first signal of the UTC day only"),
+)
+CCI2_IDS = frozenset(_r[0] for _r in CCI2_STRATEGIES)
+CCI_STRATEGIES += CCI2_STRATEGIES
 for _r in CCI_STRATEGIES:
     ACCOUNTS.append(_a(_r[0], CCI, _r[9], f"SF0451 versions, #{_r[8]}: {_r[1]}", ("XAUTUSD", _r[1])))
     ACCOUNT_MONEY[_r[0]] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)

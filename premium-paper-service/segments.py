@@ -237,9 +237,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "TH4V", None):  # its top 20 of 500 more versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TH4V_START_T, timezone.utc)
-    if acct is not None and acct.source == getattr(C, "CCI", None):   # SF0451's gold versions: their own start
+    if acct is not None and acct.source == getattr(C, "CCI", None):   # SF0451's gold versions: their list's own start
         import settings as _ST
-        return datetime.fromtimestamp(_ST.CCI_START_T, timezone.utc)
+        return datetime.fromtimestamp(_ST.CCI2_START_T if acct.id in getattr(C, "CCI2_IDS", ()) else _ST.CCI_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "ND186", None):  # ND-186 and its versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.ND186_START_T, timezone.utc)

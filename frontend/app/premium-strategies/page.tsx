@@ -348,7 +348,7 @@ export default function PremiumStrategiesPage() {
       {/* Gold scalping list (10 Dec 2026, the owner's 100-video list, read in sets): the live board for its paper accounts,
           then the list set by set, the collection's switches, backtest leaderboard and each strategy's charts and rules.
           Its home module is Gold Desk › Version 2 (the same view). */}
-      {/* SF0451 versions (22 Dec 2026, the owner's ask): thirteen versions of the Gold Desk's CCI breakout, paper trading on
+      {/* SF0451 versions (22 and 24 Dec 2026, the owner's asks): 21 versions of the Gold Desk's CCI breakout, paper trading on
           Delta XAUTUSD: the same live board for their accounts (paper only), then each one's backtest, month by month. */}
       {tab === "gold" && goldView === "cci" && (
         <>

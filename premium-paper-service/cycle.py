@@ -1217,8 +1217,8 @@ def _run_hv(db, books, errors: dict, touched: set) -> int:
 def _run_cci(db, books, errors: dict, touched: set) -> int:
     """SF0451's gold versions (cci_versions.py, 22 Dec 2026): each one's own CCI signals replayed over every stored Delta
     XAUTUSD minute, weekends included, its entry filters, and each kept trade priced as the backtest's copy of it. Flat until
-    settings.CCI_START_T; a trade this desk has not recorded yet is taken only on fresh minutes, as the channel books'
-    (_fresh_only)."""
+    settings.CCI_START_T (the eight added on 24 Dec, catalog.CCI2_IDS: settings.CCI2_START_T); a trade this desk has not
+    recorded yet is taken only on fresh minutes, as the channel books' (_fresh_only)."""
     try:
         import cci_versions as CV
         import settings as _ST
@@ -1235,7 +1235,6 @@ def _run_cci(db, books, errors: dict, touched: set) -> int:
         errors["feed XAUTUSD funding"] = str(exc)[:200]
     fund = CV.read_funding(_ST.DATA)
     final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
-    start = datetime.fromtimestamp(_ST.CCI_START_T, timezone.utc).date().isoformat()
     late = time.time() - YC2_LATE_S.get("global", 1200)
     papers: dict = {}
     n_docs = 0
@@ -1243,9 +1242,11 @@ def _run_cci(db, books, errors: dict, touched: set) -> int:
         key = f"{a.id}|{mk}"
         try:
             v = CV.BY_ID[a.id]
+            since = _ST.CCI2_START_T if a.id in getattr(C, "CCI2_IDS", ()) else _ST.CCI_START_T
+            start = datetime.fromtimestamp(since, timezone.utc).date().isoformat()
             if v.signal not in papers:              # several versions share a signal
                 papers[v.signal] = CV.paper_trades(v.signal, m)
-            tr, fate = CV.run(v, papers[v.signal], m, fund, _ST.CCI_START_T)
+            tr, fate = CV.run(v, papers[v.signal], m, fund, since)
             R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
                                    "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
             known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
