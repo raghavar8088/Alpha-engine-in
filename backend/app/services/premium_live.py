@@ -434,6 +434,13 @@ ticking adds the strategy (add_pick), or switches it ON where it is listed and O
 ever); unticking removes one the page added (remove_pick), or switches it OFF (a desk's own, or one with a trade open
 there, which then closes as ever). Ticked on both desks of a market it trades on both Delta accounts: a real trade on
 each a signal, at each desk's own lots (lots are shared, and one real trade a signal holds, only within one account).
+
+24 DEC 2026: A STRATEGY FACTORY STRATEGY NO DESK LISTS. The owner's "do it" to four Factory strategies on both gold desks.
+Until now add_pick took a strategy of the Gold Desk's "Strategy Factory · 546" tab only as another desk's pick of it, so one
+that no desk had ever listed was refused. It now takes any of the 546 on a gold desk by its id and the tab's market
+("SF0023|XAUTUSD"): the pick every other Factory strategy is (GOLD_SF, its template its id), its name the Factory
+catalogue's, its record its own closed tab positions now (_sf_new). The rest is every page-added strategy's: the words, ON at
+one lot, the desk's lock, kept over a restart, remove_pick. No strategy joins a desk by itself.
 """
 
 from __future__ import annotations
@@ -647,8 +654,9 @@ def _h1(code: str, template: str, name: str, trades: int, sum_r: float, t: float
                 at, GOLD_H1, template)
 
 
-_SF_BACKTEST = ("factory only: graded by the Strategy Factory's own backtest, whose replay reads future 4-hour bars; "
-                "none of the 546 is validated, and its forward paper record on the Gold Desk picked it")
+_SF_GRADED = ("factory only: graded by the Strategy Factory's own backtest, whose replay reads future 4-hour bars; "
+              "none of the 546 is validated")
+_SF_BACKTEST = _SF_GRADED + ", and its forward paper record on the Gold Desk picked it"
 
 
 def _sf(sid: str, name: str, trades: int, sum_r: float, t: float, win: int, at: str = NEW_PICKED_AT_3) -> Pick:
@@ -5452,12 +5460,36 @@ async def _record_now(db, acct: str, mkt: str) -> tuple[int, float, float, int]:
         r = _fnum(t.get("r_net"))
         if r is not None and math.isfinite(r):
             rs.append(r)
+    return _record_of(rs)
+
+
+def _record_of(rs: list[float]) -> tuple[int, float, float, int]:
+    """Closed trades in R as a pick's record: trades, net R, t of the net R a trade (sample sd), % won."""
     n, s = len(rs), sum(rs)
     t_ = 0.0
     if n >= 2:
         sd = math.sqrt(sum((r - s / n) ** 2 for r in rs) / (n - 1))
         t_ = (s / n) / (sd / math.sqrt(n)) if sd > 0 else 0.0
     return n, round(s, 2), round(t_, 2), (round(100 * sum(1 for r in rs if r > 0) / n) if n else 0)
+
+
+async def _sf_new(sid: str, mkt: str, at: str) -> Pick | None:
+    """A strategy of the Gold Desk's Strategy Factory tab that no desk lists, as its pick at `at` (24 Dec 2026): what _sf
+    gives the listed ones, its name the Factory catalogue's and its record its closed tab positions now, in R as _paper_rows
+    reads them (its paper record did not pick it: its backtest note says only how the Factory graded it). None when there is no such strategy, or under another market than the tab's: a second key would be a second
+    pick of the same strategy, and trade its signals twice. Raises when the Factory's store cannot be read."""
+    from app.services.strategy_factory.catalog import FACTORY_BY_ID
+    strat = FACTORY_BY_ID.get(sid)
+    if strat is None or mkt != "XAUTUSD":
+        return None
+    rs: list[float] = []
+    async for pos in _sf_coll().find({"desk": SF_DESK, "symbol": "XAUTUSD", "strategy_id": sid}, _SF_FIELDS):
+        t = _sf_as_paper(pos, None)
+        risk = abs(t["entry"] - t["stop"]) * t["qty"]
+        r = float(pos.get("realized_pnl") or 0.0) / risk if risk else None
+        if str(pos.get("status") or "").upper() == "CLOSED" and r is not None and math.isfinite(r):
+            rs.append(r)
+    return dataclass_replace(_sf(sid, strat.name, *_record_of(rs), at), backtest=_SF_GRADED, added_at=at)
 
 
 def _page_name(name) -> str | None:
@@ -5470,7 +5502,8 @@ def _page_name(name) -> str | None:
 async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confirm: str | None = None,
                    name=None) -> dict:
     """Add a Premium paper book (the leaderboard row's "acct|mkt") to a desk from the Premium Strategies page (10 Dec
-    2026; the module docstring says what it gets). Needs confirm=REAL MONEY (and the PIN when one is required): it
+    2026; the module docstring says what it gets), or to a gold desk any strategy of the Gold Desk's Strategy Factory tab
+    ("SF0023|XAUTUSD", 24 Dec 2026). Needs confirm=REAL MONEY (and the PIN when one is required): it
     trades real money from the desk's next pass. `contracts`: its lot size (1..LOTS_MAX of its product), else the one it
     has on another desk of the account, else one. `name`: the page's, used only when its paper account has none."""
     if desk not in PAGE_DESKS or desk not in DESKS:
@@ -5516,7 +5549,7 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
                 return {"ok": False, "why": f"{name_} already holds {PAGE_ADDED_MAX} strategies added from the page"}
             at = _iso_now()
             # its data where another desk has it - the code's pick first (a strategy's data the same in every set that
-            # lists it; a Gold Desk H1 or Strategy Factory strategy only so) - else a Premium paper book's own
+            # lists it; a Gold Desk H1 strategy only so) - else a Premium paper book's own, or a Factory strategy's
             src = next((p for d in DESKS.values() for p in d.picks if (p.acct, p.mkt) == (acct, mkt)
                         and p.added_at is None), None) or next(
                 (p for d in DESKS.values() for p in d.picks if (p.acct, p.mkt) == (acct, mkt)), None)
@@ -5528,11 +5561,19 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
             else:
                 acc = await db.premium_accounts.find_one({"_id": acct}, {"name": 1})
                 if acc is None:
-                    return {"ok": False, "why": f"no Premium paper account {acct!r} on this server"}
-                n_, s_, t_, w_ = await _record_now(db, acct, mkt)
-                p = Pick(acct, mkt, product, str(acc.get("name") or "").strip() or _page_name(name) or acct, n_, s_, t_,
-                         w_, "never backtested here: its backtest, if it has one, is on the Premium Strategies page",
-                         at, PREMIUM, None, at)
+                    try:
+                        p = await _sf_new(acct, mkt, at)
+                    except Exception:  # noqa: BLE001 - nothing is written yet: the owner is told, and can try again
+                        logger.warning("[premium live %s] %s: the Strategy Factory tab could not be read", desk, k, exc_info=True)
+                        return {"ok": False, "why": f"{k} was not added: the Gold Desk's Strategy Factory tab could not be "
+                                                    "read just now. Try again in a minute"}
+                    if p is None:
+                        return {"ok": False, "why": f"no Premium paper account {acct!r} on this server"}
+                else:
+                    n_, s_, t_, w_ = await _record_now(db, acct, mkt)
+                    p = Pick(acct, mkt, product, str(acc.get("name") or "").strip() or _page_name(name) or acct, n_, s_, t_,
+                             w_, "never backtested here: its backtest, if it has one, is on the Premium Strategies page",
+                             at, PREMIUM, None, at)
             # its lot size: the one it has on the account's other desks (one lot size a strategy), else one
             peers = [d for d in DESKS if d != desk and (acct, mkt) in DESKS[d].pick
                      and DESKS[d].account == DESKS[desk].account]

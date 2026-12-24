@@ -21,7 +21,10 @@ Premium Gold Desk, the Premium Crypto Desk), with no deploy: the strategy is kep
 - removed: never the code's own, never while a trade of it is open there; then it takes no new trade;
 - the routes;
 - a crypto strategy on the bitcoin desk, the Premium Crypto Desk or both: on both, a real trade on each account at each
-  desk's own lots; taken off one (switched OFF while its trade is open, removed once closed), the other keeps it.
+  desk's own lots; taken off one (switched OFF while its trade is open, removed once closed), the other keeps it;
+- a strategy of the Gold Desk's Strategy Factory tab that no desk lists (24 Dec 2026, P11): added by its id to a gold desk as
+  the listed ones are, copied from the tab's positions on both accounts; never under a second key, never an unknown id, never
+  when the tab cannot be read, and none on a desk by itself.
 
 Run:  python backend/tests/premium_live/verify_page_picks.py
 It reuses verify_sub_accounts' scenes (three fake Delta accounts) and verify_premium_live's fake exchange, clock and
@@ -33,6 +36,7 @@ import math
 import statistics
 import sys
 from dataclasses import replace
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,6 +64,11 @@ def closed_paper(db, acct, mkt, rs, qty=1.0):
                                        "qty": qty, "open": False, "r_net": r, "entry": 3885.0, "stop": 3878.0,
                                        "target": 3899.0, "exit": 3885.0 + 7.0 * r, "reason": "target" if r > 0 else "stop",
                                        "entry_t": V.CLOCK[0] - 9000 + i, "exit_t": V.CLOCK[0] - 8000 + i})
+
+
+def utc_naive(s):
+    """A time as the Gold Desk's stores keep it."""
+    return datetime.fromtimestamp(s, UTC).replace(tzinfo=None)
 
 
 def st_of(db, desk):
@@ -405,6 +414,107 @@ async def main():
     r2 = await M.remove_pick("crypto", f"{own.acct}|{own.mkt}")
     check("one of the bitcoin desk's own: already on it, and never removed from the page (switched OFF instead)",
           not r1["ok"] and r1.get("already") and not r2["ok"] and "own strategies" in r2["why"], (r1, r2))
+
+    section("P11. A Strategy Factory strategy that no desk lists (24 Dec 2026), on both gold desks")
+    NEW = ("SF0023", "SF0310", "SF0469", "SF0484")
+    db, fm, fc, fg = S.scene({PG: REAL[PG]}, sub_live=(PG,))
+    st_of(db, "gold")["sizing"] = "min"            # as on the server: each strategy's lots
+    accounts(db)
+    check("none of the four is on any desk by itself: the code lists none of them",
+          not any(p.acct in NEW for d in V._REAL_DESKS.values() for p in d.picks))
+
+    def tab(pid, sid, side="BUY", stop=3878.0, target=3906.0, r=None, ago=30):
+        """A position on the Gold Desk's Strategy Factory tab: open, or closed at `r` times what it risked."""
+        qty = 1111.11 / 3885.0
+        at = utc_naive(V.CLOCK[0] - ago)
+        M._sf_coll().docs.append({
+            "position_id": pid, "desk": "gold", "strategy_id": sid, "strategy_name": f"{sid} name", "symbol": "XAUTUSD",
+            "signal_side": side, "side": side, "kind": "perp", "entry_px": 3885.0, "under_entry": 3885.0, "stop": stop,
+            "target": target, "capital_deployed": 1111.11, "status": "OPEN" if r is None else "CLOSED", "opened_at": at,
+            "closed_at": None if r is None else at, "exit_px": None if r is None else 3885.0,
+            "exit_reason": None if r is None else "target", "under_ltp": 3885.0, "pattern": "p",
+            "realized_pnl": None if r is None else r * abs(3885.0 - stop) * qty})
+        return "SF|" + pid
+
+    for i, x in enumerate((1.5, -1.0, 2.0)):
+        tab(f"old{i}", "SF0023", r=x, ago=90000 - i)
+    tab("other", "SF0310", r=-1.0, ago=80000)                 # another strategy's: not in SF0023's record
+    before = keys(PG)
+    no = {"an id the Factory does not have": (await M.add_pick(PG, "SF9999|XAUTUSD", None, None, WORDS), "no Premium paper account"),
+          "the same strategy under gold's other key (it would trade every signal twice)":
+              (await M.add_pick(PG, "SF0023|XAUUSD", None, None, WORDS), "no Premium paper account"),
+          "on the crypto desk": (await M.add_pick(PC, "SF0023|XAUTUSD", None, None, WORDS), "trades BTCUSD"),
+          "without REAL MONEY": (await M.add_pick(PG, "SF0023|XAUTUSD", None, None, "yes"), "REAL MONEY")}
+    real_coll = M._sf_coll
+
+    class Down:
+        def find(self, *a, **k):
+            raise RuntimeError("the Factory's store is down")
+    M._sf_coll = lambda: Down()
+    no["the tab cannot be read"] = (await M.add_pick(PG, "SF0023|XAUTUSD", None, None, WORDS), "could not be read")
+    M._sf_coll = real_coll
+    check("refused, saying why: " + "; ".join(no), all(not r["ok"] and w in r["why"] for r, w in no.values()),
+          {k: r.get("why") for k, (r, w) in no.items()})
+    check("... and nothing written", keys(PG) == before and not st_of(db, PG).get("added_picks")
+          and not (st_of(db, PG).get("pick_cfg") or {}).get("SF0023|XAUTUSD"), keys(PG)[-2:])
+    r = await M.add_pick(PG, "SF0023|XAUTUSD", 1, None, WORDS, name="ignored: the Factory has a name")
+    q = M.DESKS[PG].pick.get(("SF0023", "XAUTUSD"))
+    listed = next(p for p in M.DESKS["gold"].picks if p.src == M.GOLD_SF)
+    mean, sd = statistics.mean([1.5, -1.0, 2.0]), statistics.stdev([1.5, -1.0, 2.0])
+    check("added: a Factory pick like the listed ones (its id its template), its note only how the Factory graded it, the "
+          "catalogue's name, its own closed positions its record, its pick time the add, LAST, one lot and ON",
+          r["ok"] and r["contracts"] == 1 and r["on"] and r["lots_from"] == "default" and q is not None and q.src == M.GOLD_SF
+          and q.template == "SF0023" and q.product == "XAUTUSD" and listed.backtest.startswith(q.backtest + ", and its forward")
+          and q.name == "Gold Desk Strategy Factory: Triple Top / Bottom · 4h"
+          and (q.trades, q.sum_r, q.win) == (3, 2.5, 67) and abs(q.t - round(mean / (sd / math.sqrt(3)), 2)) < 1e-9
+          and q.added_at and q.picked_at == q.added_at and keys(PG) == before + [("SF0023", "XAUTUSD")], (r.get("why"), q))
+    check("on the page with its source",
+          (await M.page_picks())["desks"][PG]["picks"]["SF0023|XAUTUSD"]["src"] == M.GOLD_SF)
+    r = await M.add_pick(PG, "SF0023|XAUTUSD", None, None, WORDS)
+    check("a second time: already on it", not r["ok"] and r.get("already"), r)
+    r = await M.add_pick("gold", "SF0023|XAUTUSD", 1, None, WORDS)
+    g = M.DESKS["gold"].pick.get(("SF0023", "XAUTUSD"))
+    check("to the gold desk (the Main Desk) too: the same pick, one lot there", r["ok"] and r["contracts"] == 1
+          and g is not None and replace(g, added_at=None) == replace(q, added_at=None)
+          and M.DESKS["gold"].picks[-1] == g, (r.get("why"), g))
+    restart("gold", PG)
+    check("a restart forgets the lists ...", ("SF0023", "XAUTUSD") not in M.DESKS[PG].pick and ("SF0023", "XAUTUSD") not in M.DESKS["gold"].pick)
+    s1 = tab("n1", "SF0023")                       # a new signal of it; and one of a Factory strategy no desk has
+    s2 = tab("n2", "SF0310", side="SELL", stop=3892.0, target=3864.0)
+    M._PRIORITY_SENT = None
+    await V.cyc(db)
+    a, b = S.tr(db, "gold", s1), S.tr(db, PG, s1)
+    check("... and the first pass puts them back: its signal is a real XAUTUSD trade of one lot on each account, with the "
+          "position's own stop and target",
+          all(x is not None and x["status"] == "open" and x["contracts"] == 1 and x["product"] == "XAUTUSD" and x["side"] == 1
+              and x["acct"] == "SF0023" and abs(float(x["legs"]["stop"]) - 3878.0) < 1e-6
+              and abs(float(x["legs"]["target"]) - 3906.0) < 1e-6 for x in (a, b))
+          and S.size(fm, GOLD) == 1 and S.size(fg, GOLD) == 1,
+          (a and (a.get("status"), a.get("reason"), a.get("legs")), b and (b.get("status"), b.get("reason")), fm.pos, fg.pos))
+    check("a Factory strategy that nobody added is not traded (SF0310), nor the added one's old closed positions",
+          S.tr(db, "gold", s2) is None and S.tr(db, PG, s2) is None
+          and not any(S.tr(db, d, f"SF|old{i}") for d in ("gold", PG) for i in range(3)))
+    doc = next((d for d in db.premium_meta.docs if d["_id"] == "live_priority"), None)
+    check("the paper desk's list of books names no Factory strategy", doc is not None
+          and not any(x.startswith("SF") for x in doc["books"]), doc and doc["books"][-3:])
+    r = await M.remove_pick(PG, "SF0023|XAUTUSD")
+    check("not removed while its trade is open", not r["ok"] and r.get("open") and ("SF0023", "XAUTUSD") in M.DESKS[PG].pick, r)
+    pos = next(d for d in M._sf_coll().docs if d["position_id"] == "n1")
+    pos.update(status="CLOSED", exit_px=3906.0, exit_reason="target", realized_pnl=6.0, closed_at=utc_naive(V.CLOCK[0]))
+    for _ in range(3):
+        V.advance(20)
+        await V.cyc(db)
+    check("its position closed on the tab: both real trades closed with it", S.tr(db, "gold", s1)["status"] == "closed"
+          and S.tr(db, PG, s1)["status"] == "closed" and not S.size(fm, GOLD) and not S.size(fg, GOLD),
+          (S.tr(db, "gold", s1)["status"], S.tr(db, PG, s1)["status"], fm.pos, fg.pos))
+    r = await M.remove_pick(PG, "SF0023|XAUTUSD")
+    check("then removed from the Premium Gold Desk; the gold desk keeps it", r["ok"] and ("SF0023", "XAUTUSD") not in M.DESKS[PG].pick
+          and ("SF0023", "XAUTUSD") in M.DESKS["gold"].pick, r)
+    out = {x: await M.add_pick(d, f"{x}|XAUTUSD", 1, None, WORDS) for x in NEW[1:] for d in ("gold", PG)}
+    names = {x: M.DESKS[PG].pick[(x, "XAUTUSD")].name.split(": ", 1)[1] for x in NEW[1:]}
+    check("the other three of the owner's four: added on both, each by its own name", all(r["ok"] for r in out.values())
+          and names == {"SF0310": "Change of Character · 4h", "SF0469": "Breakout + Volume + HTF Trend · 4h",
+                        "SF0484": "Squeeze + Momentum + Volume · 4h"}, (names, {k: r.get("why") for k, r in out.items()}))
 
     finish()
 
