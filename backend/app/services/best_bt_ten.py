@@ -26,6 +26,7 @@ OUT = 913                              # 15:13: whatever is left is sold
 LATE_S = 120.0                         # a signal seen later than this is not taken
 READ_AFTER_S = 5.0                     # the price stream stores a candle about five seconds after it closes
 FALLBACK_AFTER_S = 14.0                # Angel's candle API is asked only when the stream's candle is not there by then
+HOLES = 2                              # earlier candles of today that may be missing: the averages hardly move, a late buy costs more
 MIN_BEFORE = 300                       # 5-minute candles of earlier days (4 sessions) the averages need
 FAST_S, IDLE_S = 2.0, 5.0
 
@@ -161,27 +162,60 @@ def _stored(now: datetime) -> dict[tuple, tuple]:
     return out
 
 
+def _in_memory(E, now: datetime, today: str) -> dict[tuple, tuple]:
+    """What the desk's other books have already read today, without a request. The stream leaves out every 5-minute candle in
+    which it was cut off, a few times on most days: whole 5-minute candles made of the closed minutes, and the last candles Angel gave."""
+    out: dict[tuple, tuple] = {}
+    minutes = {**E._stream_minutes(now, today), **(E._N1["bars"] if E._N1["day"] == today else {})}
+    for m in range(555, 930, 5):
+        b = [minutes.get(x) for x in range(m, m + 5)]
+        if all(b):
+            out[(today, m)] = (b[0][0], max(x[1] for x in b), min(x[2] for x in b), b[-1][3])
+    if E._N5["at"] and E._N5["at"][0] == today:
+        out = {**_series(E._N5["series"]), **out}
+    return out
+
+
+def _series(s: dict | None) -> dict[tuple, tuple]:
+    return {(t.date().isoformat(), t.hour * 60 + t.minute): (float(o), float(h), float(l), float(c))
+            for t, o, h, l, c in zip(s["t"], s["o"], s["h"], s["l"], s["c"])} if s else {}
+
+
 async def candles(E, now: datetime, today: str, end: int) -> tuple[list[tuple] | None, str]:
-    """Every closed candle up to the one that ends at `end`, or (None, what is missing)."""
+    """Every closed candle up to the one that ends at `end`, or (None, what is missing). The candle that just closed must be
+    there (at a quarter hour all three of its 5-minute candles); up to HOLES earlier ones of today may be missing."""
     from app.services import market_calendar
+    prev = market_calendar.previous_trading_day(now.date()).isoformat()
+    last = [(today, m) for m in range(end - (15 if end % 15 == 0 else 5), end, 5)]
+    before = [(today, m) for m in range(555, last[0][1], 5)]
     got: dict[tuple, tuple] = {}
+
+    def lacks() -> str:
+        if any(k not in got for k in last):
+            return "the candle that just closed is not in"
+        if sum(k not in got for k in before) > HOLES:
+            return "NIFTY's 5-minute candles of today are not all in"
+        if sum((prev, m) in got for m in range(555, 930, 5)) < 70:
+            return "yesterday's NIFTY candles are not all in"
+        return ""
+
     try:
         got = _stored(now)
-    except Exception as exc:  # noqa: BLE001 - Angel's candles below still serve
+    except Exception as exc:  # noqa: BLE001 - the sources below still serve
         logger.warning("[best_bt] table L: stored candles unreadable: %s", str(exc)[:120] or type(exc).__name__)
-    prev = market_calendar.previous_trading_day(now.date()).isoformat()
-    need = [(today, m) for m in range(555, end, 5)] + [(prev, m) for m in range(555, 930, 5)]
-    if any(k not in got for k in need) and (now.hour * 60 + now.minute - end) * 60 + now.second >= FALLBACK_AFTER_S:
+    if any(k not in got for k in before + last) or lacks():
         try:
-            s = await asyncio.wait_for(E.nifty_5m(now, today), 12)
-            for t, o, h, l, c in zip(s["t"], s["o"], s["h"], s["l"], s["c"]) if s else ():
-                got.setdefault((t.date().isoformat(), t.hour * 60 + t.minute), (float(o), float(h), float(l), float(c)))
+            got = {**_in_memory(E, now, today), **got}
+        except Exception as exc:  # noqa: BLE001 - Angel's candles below still serve
+            logger.warning("[best_bt] table L: the desk's candles unreadable: %s", str(exc)[:120] or type(exc).__name__)
+    if lacks() and (now.hour * 60 + now.minute - end) * 60 + now.second >= FALLBACK_AFTER_S:
+        try:
+            got = {**_series(await asyncio.wait_for(E.nifty_5m(now, today), 12)), **got}
         except Exception as exc:  # noqa: BLE001 - asked again on the next look
             logger.warning("[best_bt] table L: Angel's candles unavailable: %s", str(exc)[:120] or type(exc).__name__)
-    if any(k not in got for k in need[:(end - 555) // 5]):
-        return None, "NIFTY's 5-minute candles of today are not all in"
-    if sum(k in got for k in need[(end - 555) // 5:]) < 70:
-        return None, "yesterday's NIFTY candles are not all in"
+    why = lacks()
+    if why:
+        return None, why
     bars = [(d, m, *got[(d, m)]) for d, m in sorted(got) if d < today or (d == today and m < end)]
     if sum(b[0] < today for b in bars) < MIN_BEFORE:
         return None, "not enough earlier NIFTY candles for the averages"

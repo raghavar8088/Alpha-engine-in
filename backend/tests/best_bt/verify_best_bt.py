@@ -1659,6 +1659,38 @@ r0, calls = ten_at("10:00"), ANGEL.calls["candles"]
 r1 = ten_at("10:00", 20)
 check("the stream's candle is not there: waited for, then Angel's candles are asked, nothing guessed", r0 == [] and calls == 0
       and ANGEL.calls["candles"] >= 1 and BB.positions_coll.docs == [] and TEN._S["done"] == 0)
+_t = lambda m: datetime(2026, 12, 17, m // 60, m % 60, tzinfo=IST)
+ten_day({595: UP})
+for m in (565, 570):
+    del CDL["b"][(DAY, m)]
+ten_q(CE, 150.0, 149.8, 150.2)
+ten_at("10:00")
+check("two earlier candles missing (the stream was cut off): bought at once, without a request", len(ten_open()) == 3 and ANGEL.calls["candles"] == 0)
+ten_day({595: UP})
+for m in (560, 565, 570):
+    del CDL["b"][(DAY, m)]
+ten_q(CE, 150.0, 149.8, 150.2)
+ten_at("10:00")
+r0, calls = ten_open(), ANGEL.calls["candles"]
+_flat = (25600.0, 25605.0, 25595.0, 25600.0)
+BB._N5.update(at=(DAY, 599), series={"t": [_t(560)], **{k: [v] for k, v in zip("ohlc", _flat)}})
+ten_at("10:00", 8)
+check("three missing: waited for; filled from the candles the desk's other books have read, still without a request", r0 == [] and calls == 0
+      and len(ten_open()) == 3 and ANGEL.calls["candles"] == 0)
+ten_day({595: UP})
+del CDL["b"][(DAY, 595)]
+ten_q(CE, 150.0, 149.8, 150.2)
+BB._N1.update(day=DAY, bars={595: (25600.0, 25610.0, 25599.0, 25608.0), 596: (25608.0, 25620.0, 25607.0, 25618.0), 597: (25618.0, 25630.0, 25617.0, 25629.0),
+                             598: (25629.0, 25636.0, 25628.0, 25635.0), 599: (25635.0, 25641.0, 25634.0, 25640.0)})
+ten_at("10:00")
+check("the closed candle made of the desk's own closed minutes", len(ten_open()) == 3 and ANGEL.calls["candles"] == 0
+      and one("tp-big")["index_at_entry"] == 25640.0)
+ten_day({595: UP})
+del CDL["b"][(DAY, 595)]
+ten_q(CE, 150.0, 149.8, 150.2)
+BB._N1.update(day=DAY, bars={m: (25600.0, 25641.0, 25599.0, 25640.0) for m in (595, 596, 598, 599)})
+ten_at("10:00")
+check("a closed candle with a minute missing is not made up", ten_open() == [] and TEN._S["done"] == 0)
 note = ten_at("10:02", 5)
 check("still missing after two minutes: given up with a note", note and note[0].startswith("Missed") and TEN._S["done"] == 600, note)
 
