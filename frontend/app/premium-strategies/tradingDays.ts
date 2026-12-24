@@ -32,6 +32,7 @@ import { BX5_START } from "./bx02Top5Start";
 import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { cciStart } from "./cciGoldStart";
+import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
 import { DW_START } from "./dailyWinStart";
@@ -115,6 +116,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "th04_low") return TH4_START;
   if (source === "th04_top20") return T20_START;
   if (source === "sf0451_versions") return cciStart(id);
+  if (source === "pr12_trend") return PR12T_START;
   if (source === "j08_versions") return J8V_START;
   if (source === "nd186_versions") return ND186_START;
   if (source === "dw_scalps") return DW_START;

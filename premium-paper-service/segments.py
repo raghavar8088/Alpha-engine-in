@@ -240,6 +240,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "CCI", None):   # SF0451's gold versions: their list's own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.CCI2_START_T if acct.id in getattr(C, "CCI2_IDS", ()) else _ST.CCI_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "PR12T", None):  # PR-12 with the daily trend: its own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.PR12T_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "ND186", None):  # ND-186 and its versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.ND186_START_T, timezone.utc)

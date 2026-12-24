@@ -2029,6 +2029,20 @@ CCI_STRATEGIES += CCI2_STRATEGIES
 for _r in CCI_STRATEGIES:
     ACCOUNTS.append(_a(_r[0], CCI, _r[9], f"SF0451 versions, #{_r[8]}: {_r[1]}", ("XAUTUSD", _r[1])))
     ACCOUNT_MONEY[_r[0]] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
+# PR-12 with the daily trend (24 Dec 2026, the owner's "do it" to it on both real-money gold desks): version O002 of PR-12's
+# hundred (backend/research/delta_bt/gold56.py; chosen on 2009-2020, up in every window after it, not past the luck test).
+# pr12_trend.py keeps PR-12's own paper trades on the daily trend's side, unchanged. Its money is the backtest's: a sixth of
+# the account in each trade at 1x. Margin 0.05 and not 1.0, so a seventh trade at once is still a sized one (`qty`): the
+# backtest counted it, and the real-money desks copy only sized trades.
+PR12T = "pr12_trend"
+PR12T_STRATEGIES = (  # (id, original, version, settings, slices of the money, name)
+    ("PR-12-O002", "PR-12", "O002", "N03|sma50_d", 6,
+     "PR-12 gold 4-hour Supertrend ladder with counter-scalps, only with the daily trend: buys while gold's last daily close is above "
+     "its 50-day average, sells while it is below"),
+)
+for _sid, _orig, _vid, _set, _mo, _name in PR12T_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, PR12T, _name, f"Version {_vid} of {_orig}: the daily trend filter", ("XAUTUSD", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.05, step=1e-6, notional_pct=1.0 / _mo)
 # TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
 # lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/
 # delta_bt/th500.py: chosen on BTC 31 May 2017 - 21 Jun 2026, ranked by their money on Delta's BTCUSD 22 Jun - 21 Dec 2026;

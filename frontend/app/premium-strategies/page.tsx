@@ -34,6 +34,7 @@ const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loadi
 const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the history test's backtests…</p> });
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
 const CciGold = dynamic(() => import("./CciGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the SF0451 versions' backtests…</p> });
+const Pr12Trend = dynamic(() => import("./Pr12Trend"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading PR-12&apos;s backtest…</p> });
 const Th04Low = dynamic(() => import("./Th04Low"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading TH-04's backtest…</p> });
 const Th04Top20 = dynamic(() => import("./Th04Top20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the TH-04 versions' backtests…</p> });
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
@@ -163,7 +164,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"cci" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "accounts">("accounts");
@@ -258,6 +259,9 @@ export default function PremiumStrategiesPage() {
           </button>
           <button role="tab" aria-selected={goldView === "cci"} className={`ps-chip${goldView === "cci" ? " on" : ""}`} onClick={() => setGoldView("cci")}>
             SF0451 versions · CCI breakout (new){goldBooks.sf0451_versions ? ` · ${goldBooks.sf0451_versions}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "p12"} className={`ps-chip${goldView === "p12" ? " on" : ""}`} onClick={() => setGoldView("p12")}>
+            PR-12 with the daily trend (new){goldBooks.pr12_trend ? ` · ${goldBooks.pr12_trend}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gsc"} className={`ps-chip${goldView === "gsc" ? " on" : ""}`} onClick={() => setGoldView("gsc")}>
             Gold scalping list · Version 2 (new){goldBooks.youtube_gold_scalp ? ` · ${goldBooks.youtube_gold_scalp}` : ""}
@@ -368,6 +372,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="gold-cci" market="gold" summary={summary} error={error} lockStudy="sf0451_versions" />
           <CciGold />
+        </>
+      )}
+      {/* PR-12 with the daily trend (24 Dec 2026, the owner's "do it"): one version of the gold 4-hour Supertrend ladder, paper
+          trading on Delta XAUTUSD: the live board for its account, then its backtest, month by month. */}
+      {tab === "gold" && goldView === "p12" && (
+        <>
+          <Segments key="gold-p12" market="gold" summary={summary} error={error} lockStudy="pr12_trend" />
+          <Pr12Trend />
         </>
       )}
       {tab === "gold" && goldView === "gsc" && (

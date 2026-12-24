@@ -328,6 +328,25 @@ def _save_book(db, a, market, trades, m, overnight, start, final, live_day):
     return L.persist(db, a.id, market, docs, start.isoformat(), final, overnight)
 
 
+def _run_pr12t(db, a, market: str, ym, cache: dict, m, final: str, live_day) -> int:
+    """PR-12 with the daily trend (pr12_trend.py, 24 Dec 2026): PR-12's own trades, replayed as PR-12's book replays them -
+    from ITS start, over the same minutes - and kept only on the side of the daily trend at their entry. Flat until
+    settings.PR12T_START_T; a trade this desk has not recorded yet is taken only on fresh minutes."""
+    import pr12_trend as PT
+    import settings as _ST
+    org = C.BY_ID[PT.ORIGINAL]
+    tr, _, _ = R.YCR.run(PT.ORIGINAL, PT.RULES_MARKET, ym, cache, None, None, _yc_start(org)[0], C.MONEY[market].risk_pct)
+    days, sides = PT.trend(*F._read_cols(F.DELTA_STORES["XAUTUSD"], PT.SINCE_YM, ("t", "c")))
+    key = f"{a.id}|{market}"
+    known = {(int(d["entry_t"]), int(d["side"])) for d in db.premium_trades.find({"book": key}, {"entry_t": 1, "side": 1})}
+    late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
+    kept, fate = PT.keep(tr, m.t, days, sides, _ST.PR12T_START_T, late, known)
+    R.LAST_SIGNALS[key] = fate
+    docs = [{**d, "variant": a.books[0][1]} for d in R.yc_docs(kept, m, a.id, market, True, live_day)]
+    start = datetime.fromtimestamp(_ST.PR12T_START_T, timezone.utc).date().isoformat()
+    return L.persist(db, a.id, market, docs, start, final, True)
+
+
 def _yc_from(db, acct: str, market: str, overnight: bool, first: date | None = None) -> date:
     """A YouTube-channel book replays from its start day; an overnight one replays all of its period every time."""
     first = first or YC_START_DATE
@@ -902,6 +921,11 @@ def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, win
             continue
         start = _from(db, a, bmk, on)
         try:
+            if a.source == getattr(C, "PR12T", None):          # PR-12's own trades with the daily trend: saved on their own
+                n_docs += _run_pr12t(db, a, bmk, ym_full, c_full, m, final, live_day)
+                touched.add(a.id)
+                _tick(db)
+                continue
             if a.source == C.BB:
                 tr, _ = R.run_bb(a.id, v, m, c_full if on else c_recent)
             elif _is_yc(a):

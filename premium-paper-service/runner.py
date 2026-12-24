@@ -27,6 +27,8 @@ def _bars(m, tfs, cache: dict) -> dict:
 
 def is_overnight(sid: str, market: str) -> bool:
     """Positions may stay open across sessions, so the whole paper period is replayed every time."""
+    if sid.startswith("PR-12-"):                 # PR-12 with the daily trend (pr12_trend.py): PR-12's own trades
+        return True
     if sid in YCS.STRATEGIES:
         return YCS.STRATEGIES[sid].is_overnight(market)
     if sid.startswith("YT"):
