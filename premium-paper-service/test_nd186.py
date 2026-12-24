@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 if sys.platform == "win32":
     sys.modules.setdefault("resource", types.SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _w: types.SimpleNamespace(ru_maxrss=0)))
+import bson  # noqa: E402
 import mongomock  # noqa: E402
 
 import catalog as C  # noqa: E402
@@ -29,6 +30,7 @@ import cycle as CY  # noqa: E402
 import feeds as F  # noqa: E402
 import ledger as L  # noqa: E402
 import nd186_versions as ND  # noqa: E402
+import runner as R  # noqa: E402
 import segments as SG  # noqa: E402
 import settings as S  # noqa: E402
 
@@ -79,6 +81,8 @@ def cycle(day, hhmm, blind=False, final=None):
     mk = {k: F.index_market(k, since, None, now)[0] for k in ("NIFTY", "BANKNIFTY")}
     errors, touched = {}, set()
     out = CY._run_nd186(db, books, mk, final or "2026-12-21", now, errors, touched)
+    bson.encode({"s": R.LAST_SIGNALS})                   # the real database refuses numpy values; mongomock takes them
+    [bson.encode(x) for x in db.premium_trades.find({})]
     if touched:
         L.update_accounts(db, sorted(touched))
     return out, errors, now

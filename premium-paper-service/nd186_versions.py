@@ -592,7 +592,7 @@ def trades_of(v: V, S: Session, P: dict, Q: dict, raw, done: int, dte: int, cols
             break
         at = max(read if read is not None else sell_m, f) + v.cool
     if fate["today"]:
-        fate["taken"] = bool(out) and out[-1]["sig_m"] == on[-1]
+        fate["taken"] = bool(out and out[-1]["sig_m"] == on[-1])
         if not fate["taken"] and not fate["why"]:
             fate["why"] = ("a trade was already open" if out and out[-1]["out_m"] is None else
                            "the day's trades are used up" if len(out) >= v.maxn else "too soon after the last trade")
