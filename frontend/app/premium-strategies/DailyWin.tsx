@@ -40,7 +40,7 @@ export default function DailyWin() {
           {`Every minute each strategy reads this week's option chain with NIFTY, Bank Nifty and India VIX, and forecasts the next minutes. A strong forecast up buys a call, a strong forecast down buys a put, between 9:20 and 14:55. The aim is a day that ends in profit: a day stops at its first profit, at its rupee goal or after its loss limit, and everything is sold by 15:13. Paper trading starts ${START_IST} IST with ₹1,00,000 in each account.`}
         </p>
         <ul className="dw-notes">
-          <li>Not proven. These 23 were picked on the same six months this table shows, so expect less. When the new ones&apos; way of picking was repeated on six earlier half-years, the next six months made about ₹25,800 on ₹1,00,000 on average, and lost money in 2 of the 6.</li>
+          <li>Not proven. These 23 were picked on the same six months this table shows, so expect less. When the new ones&apos; way of picking was repeated at six dates from January 2024 to June 2026, the next six months made about ₹25,800 on ₹1,00,000 on average, and 2 of the 6 lost money.</li>
           <li>No strategy wins every day. Many winning days are small, and one losing day can take back weeks of them: compare the middle winning day with the worst day.</li>
           <li>Most of them buy more lots after a losing trade. That wins back many days and makes the bad ones bigger.</li>
           <li>Paper trades buy at the recorded ask and sell at the recorded bid of the minute the signal shows. A stop or goal inside a minute is judged from NIFTY&apos;s own high and low, because the app records one option price a minute.</li>
