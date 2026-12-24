@@ -367,8 +367,9 @@ def _from(db, a, market: str, overnight: bool = False) -> date:
 def run_index(db, now: datetime) -> dict:
     nd_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "ND186", None)]      # _run_nd186
     dw_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "DW", None)]         # _run_dw
+    nv_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NV", None)]         # _run_nv
     books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index")
-             if a.source not in (getattr(C, "ND186", None), getattr(C, "DW", None))]
+             if a.source not in (getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "NV", None))]
     iv_books = [b for b in books if b[0].source == getattr(C, "YCI2", None)]   # Version 2: _run_iv2
     books = [b for b in books if b[0].source != getattr(C, "YCI2", None)]
     opt_books = [b for b in books if b[1] in ("NIFTY_OPT", "NIFTY_OPTS")]           # the recorded option chain: _run_options
@@ -438,6 +439,14 @@ def run_index(db, now: datetime) -> dict:
         except Exception as exc:  # noqa: BLE001
             log.exception("daily win")
             errors["daily win"] = str(exc)[:200]
+    if nv_books:                      # nor these
+        try:
+            n_nv, nv_to = _run_nv(db, nv_books, mk["NIFTY"][0], now, errors, touched)
+            n_docs += n_nv
+            opt_to = opt_to or nv_to
+        except Exception as exc:  # noqa: BLE001
+            log.exception("nifty videos")
+            errors["nifty videos"] = str(exc)[:200]
     L.update_accounts(db, sorted(touched))
     L.set_signature(db, "index", sig)
     return {"trades": n_docs, "final": final, "live_day": mk["NIFTY"][1], "bars_to": int(mk["NIFTY"][0].t[-1]), "errors": errors,
@@ -670,6 +679,71 @@ def _run_dw(db, books, markets, final, now: datetime, errors: dict, touched: set
             log.exception("%s", key)
             errors[key] = str(exc)[:200]
     return n_docs, int(chains[-1].t[-1])
+
+
+def _run_nv(db, books, nifty, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:
+    """The twelve option strategies from YouTube videos (nifty_videos.py, 24 Dec 2026) on the recorded NIFTY option chain. A book works
+    forward from the minute it stopped at and keeps its place in DATA/nv: no minute is traded twice, a finished leg is sealed at
+    once, an open one is written again every cycle. Flat until settings.NV_START_T; an order this desk came too late for is not
+    taken. Returns (documents, the last snapshot's time)."""
+    from pathlib import Path
+
+    import nifty_videos as NV
+    import settings as _ST
+    import ze_opt as O
+    try:
+        from tradingai_shared.nse_calendar import NSE_HOLIDAYS
+    except Exception:  # noqa: BLE001 - the fixed holidays are in nifty_videos
+        NSE_HOLIDAYS = {}
+    folder, today, first = _ST.DATA / "nv", now.date().isoformat(), _ST.NV_START_DATE.isoformat()
+    late, desk = time.time() - YC2_LATE_S.get("index", 1200), {}
+    for a, mk in books:
+        key = f"{a.id}|{mk}"
+        try:
+            state = NV.load_state(folder, a.id)
+            if state is None and db.premium_trades.count_documents({"book": key}, limit=1):
+                raise RuntimeError(f"its file in {folder} is gone: its trades are kept as they are")
+            desk[key] = NV.Book(NV.BY_ID[a.id], state, _ST.NV_START_T, late)
+        except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+    files: dict = {}
+    for p in Path(O.CHAIN_DIR).glob("*.jsonl*"):
+        if p.suffix == ".gz" or p.name[:10] not in files:
+            files[p.name[:10]] = p
+    since = min((b.next_day(first) for b in desk.values()), default="9999")
+    index, last_t, days = NV.Index(nifty, today), None, {}
+    for d in (d for d in sorted(files) if since <= d <= today):
+        chain = O.load_day(files[d])
+        if chain is None:
+            continue
+        last_t = int(chain.t[-1])
+        D = days[d] = NV.Day(chain, index, NV.session_before(d, index, files, folder, O.load_day), NSE_HOLIDAYS, now.timestamp(),
+                             closed=d < today or now.strftime("%H:%M") >= "15:45")
+        for key in list(desk):
+            try:
+                desk[key].work(D)
+            except Exception as exc:  # noqa: BLE001 - it starts again from its file in the next cycle
+                log.exception("%s", key)
+                errors[key] = str(exc)[:200]
+                del desk[key]
+    n_docs = 0
+    for a, mk in books:
+        key = f"{a.id}|{mk}"
+        if key not in desk:
+            continue
+        try:
+            b = desk[key]
+            if b.s["day"] in days:
+                b.mark(days[b.s["day"]])
+                n_docs += L.persist(db, a.id, mk, b.docs(mk), first, "9999-12-31", True)
+                b.save(folder)
+            R.LAST_SIGNALS[key] = b.signal(today)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+    return n_docs, last_t
 
 
 # ── NSE stocks, intraday ─────────────────────────────────────────────────────────────

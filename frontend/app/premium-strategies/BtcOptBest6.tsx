@@ -23,7 +23,7 @@ function Test({ p }: { p: Period }) {
   return (
     <td className={tone(p.pnl)} data-sort={p.pnl}>
       <b>{money(p.pnl)}</b>
-      <span className="bo-sub">{`${pc(p.pnl / 500, 0)} · ${p.won} of ${p.n} won`}</span>
+      <span className="bo-sub">{p.n ? `${pc(p.pnl / 500, 0)} · ${p.won} of ${p.n} won` : "no trade"}</span>
     </td>
   );
 }
@@ -55,17 +55,19 @@ function Row({ r, n, a, x }: { r: BovRow; n: number; a: Account | undefined; x: 
       <Test p={r.month} />
       <td className="dn" data-sort={-r.half.fall}>{money(-r.half.fall)}</td>
       <td className={tone(r.two.pct)} data-sort={r.two.pct}>{pc(r.two.pct)}<span className="bo-sub">{`${pc(r.two.y1, 0)}, then ${pc(r.two.y2, 0)}`}</span></td>
-      <td className={tone(r.real.pnl)} data-sort={r.real.pnl}>{money(r.real.pnl)}<span className="bo-sub">{`${r.real.won} of ${r.real.n} won`}</span></td>
-      <td className="l bo-rule">{r.rule}</td>
+      <td className={tone(r.real.pnl)} data-sort={r.real.pnl}>{money(r.real.pnl)}<span className="bo-sub">{r.real.n ? `${r.real.won} of ${r.real.n} won${r.real.open ? `, ${r.real.open} open` : ""}` : "no trade"}</span></td>
+      <td className="l bo-rule">{r.rule}{r.src && <>{" "}<a href={r.src.url} target="_blank" rel="noreferrer">{r.src.at}</a></>}</td>
     </tr>
   );
 }
 
-export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
-  const accts = useMemo(() => new Map((summary?.accounts ?? []).filter((a) => a.source === "btc_option_versions").map((a) => [a.id, a])), [summary]);
+/** The table of a list of these strategies, with each one's paper account (of `source`) as it stands now: these six, and the twelve
+ *  more of ./BtcOptMore.tsx. */
+export function BtcOptTable({ list, source, summary }: { list: BovRow[]; source: string; summary: Summary | null }) {
+  const accts = useMemo(() => new Map((summary?.accounts ?? []).filter((a) => a.source === source).map((a) => [a.id, a])), [summary, source]);
   const [lev, setLev] = useState<Record<string, TenX>>({});
   // the accounts are written again every two minutes: read the trades again when one of them has a new trade or a new price
-  const stamp = BOV_LIST.map((r) => { const a = accts.get(r.id); return a ? `${a.closed}/${a.open}/${a.equity}` : ""; }).join("|");
+  const stamp = list.map((r) => { const a = accts.get(r.id); return a ? `${a.closed}/${a.open}/${a.equity}` : ""; }).join("|");
   // An answer still on its way when the accounts change is kept, not dropped: these reads queue behind the whole page's, and on
   // a slow line that can take longer than the two minutes between changes.
   const here = useRef(true);
@@ -74,7 +76,7 @@ export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
     return () => { here.current = false; };
   }, []);
   useEffect(() => {
-    BOV_LIST.forEach((r) => {
+    list.forEach((r) => {
       const a = accts.get(r.id);
       if (!a) return;
       loadTrades(r.id, a.updated_at ?? "")
@@ -84,6 +86,52 @@ export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
     // accts changes with every poll; stamp says when a figure behind these cells did
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stamp]);
+  return (
+    <>
+      <div className="bo-scroll">
+        <table className="bo-tbl">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col" className="l">Strategy</th>
+              <th scope="col">Paper now, ₹10,00,000 account</th>
+              <th scope="col">Paper now, ₹50,000 at 10x</th>
+              <th scope="col">Backtest 6 months, 22 Jun – 21 Dec, ₹50,000 at 10x</th>
+              <th scope="col">Backtest last month, 22 Nov – 21 Dec, ₹50,000 at 10x</th>
+              <th scope="col">Worst fall in the 6 months</th>
+              <th scope="col">Backtest 2 years, 1% a trade</th>
+              <th scope="col">Real quotes, 10 – 23 Dec, ₹10,00,000</th>
+              <th scope="col" className="l">Rules</th>
+            </tr>
+          </thead>
+          <tbody>{list.map((r, i) => <Row key={r.id} r={r} n={i + 1} a={accts.get(r.id)} x={lev[r.id]} />)}</tbody>
+        </table>
+      </div>
+      <p className="bo-cap">Ranked by the six months. Backtest: Delta&apos;s one-minute BTC option prices, 19 Dec 2024 – 21 Dec 2026, after fees and an estimated bid/ask gap, nothing reinvested. Open trades count at their latest price.</p>
+      <style jsx global>{`
+        .bo-intro { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 8px; }
+        .bo-notes { margin: 0 0 12px; padding: 0; list-style-position: inside; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+        .bo-scroll { overflow-x: auto; }
+        .bo-tbl { width: 100%; min-width: 1120px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; margin: 4px 0 10px; }
+        .bo-tbl th, .bo-tbl td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; vertical-align: top; }
+        .bo-tbl .l { text-align: left; }
+        .bo-tbl td.bo-rule { white-space: normal; min-width: 280px; line-height: 1.45; }
+        .bo-tbl thead th { font-size: 11px; color: var(--text-muted); font-weight: 700; vertical-align: bottom; white-space: normal; max-width: 120px; }
+        .bo-tbl tbody th { font-weight: 600; }
+        .bo-tbl .bo-sub { display: block; font-size: 10.5px; font-weight: 400; color: var(--text-muted); }
+        .bo-tbl td.up { color: var(--gain); }
+        .bo-tbl td.dn { color: var(--loss); }
+        .bo-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+        @media (max-width: 640px) {
+          .bo .panel-head { flex-wrap: wrap; row-gap: 2px; }
+          .bo .panel-note { white-space: normal; }
+        }
+      `}</style>
+    </>
+  );
+}
+
+export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
   return (
     <div className="bo">
       <GlassPanel title="Best 6 Bitcoin option buyers" note="Delta BTC options · buying only · paper">
@@ -100,46 +148,8 @@ export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
           <li>₹50,000 at 10x can run out: in the six months S306-V058 fell to ₹8,022 before it recovered.</li>
           <li>Paper only: these accounts place no real orders.</li>
         </ul>
-        <div className="bo-scroll">
-          <table className="bo-tbl">
-            <thead>
-              <tr>
-                <th scope="col">#</th>
-                <th scope="col" className="l">Strategy</th>
-                <th scope="col">Paper now, ₹10,00,000 account</th>
-                <th scope="col">Paper now, ₹50,000 at 10x</th>
-                <th scope="col">Backtest 6 months, 22 Jun – 21 Dec, ₹50,000 at 10x</th>
-                <th scope="col">Backtest last month, 22 Nov – 21 Dec, ₹50,000 at 10x</th>
-                <th scope="col">Worst fall in the 6 months</th>
-                <th scope="col">Backtest 2 years, 1% a trade</th>
-                <th scope="col">Real quotes, 10 – 23 Dec, ₹10,00,000</th>
-                <th scope="col" className="l">Rules</th>
-              </tr>
-            </thead>
-            <tbody>{BOV_LIST.map((r, i) => <Row key={r.id} r={r} n={i + 1} a={accts.get(r.id)} x={lev[r.id]} />)}</tbody>
-          </table>
-        </div>
-        <p className="bo-cap">Ranked by the six months. Backtest: Delta&apos;s one-minute BTC option prices, 19 Dec 2024 – 21 Dec 2026, after fees and an estimated bid/ask gap, nothing reinvested. Open trades count at their latest price.</p>
+        <BtcOptTable list={BOV_LIST} source="btc_option_versions" summary={summary} />
       </GlassPanel>
-      <style jsx global>{`
-        .bo-intro { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 8px; }
-        .bo-notes { margin: 0 0 12px; padding: 0; list-style-position: inside; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
-        .bo-scroll { overflow-x: auto; }
-        .bo-tbl { width: 100%; min-width: 1180px; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; margin: 4px 0 10px; }
-        .bo-tbl th, .bo-tbl td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; vertical-align: top; }
-        .bo-tbl .l { text-align: left; }
-        .bo-tbl td.bo-rule { white-space: normal; min-width: 320px; line-height: 1.45; }
-        .bo-tbl thead th { font-size: 11px; color: var(--text-muted); font-weight: 700; vertical-align: bottom; white-space: normal; max-width: 120px; }
-        .bo-tbl tbody th { font-weight: 600; }
-        .bo-tbl .bo-sub { display: block; font-size: 10.5px; font-weight: 400; color: var(--text-muted); }
-        .bo-tbl td.up { color: var(--gain); }
-        .bo-tbl td.dn { color: var(--loss); }
-        .bo-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 0; }
-        @media (max-width: 640px) {
-          .bo .panel-head { flex-wrap: wrap; row-gap: 2px; }
-          .bo .panel-note { white-space: normal; }
-        }
-      `}</style>
     </div>
   );
 }

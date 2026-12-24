@@ -2331,6 +2331,63 @@ BOV_STRATEGIES = (     # (id, original, version, place by the last six months, n
 for _sid, _orig, _vid, _rank, _name in BOV_STRATEGIES:
     ACCOUNTS.append(_a(_sid, BOV, f"BTC option buying, {_name}", f"BTC option buying versions, #{_rank}: {_vid} of {_orig}",
                        ("BTC_OPT", _vid)))
+
+# Twelve NIFTY weekly-option strategies as YouTube videos teach them (24 Dec 2026, the owner, on the table of their backtest: "add
+# these strategies too for the paper trading"): the best six months among 75 that the study in D:/intraday_ai_data/btc484bt ran on real
+# 1-minute option prices, 23 Dec 2024 - 17 Dec 2026 (nifty_videos.py). Picked after those months, so none is proven. One lot (65) an
+# order; each leg of a straddle or hedge is a trade of its own. 196-1 and 196-2 sell without a stop.
+NV = "nifty_videos"
+NV_STRATEGIES = (      # (id, buys / sells, channel, name)
+    ("293-1", "buys", "Proof Not Tips", "buy a call (put) when Supertrend 10-3, RSI 70 (30), pivot R1 (S1) and the Bollinger band agree on 5-minute NIFTY; out when the Supertrend turns or at 15:15"),
+    ("196-1", "sells", "Trading with Groww", "sell the ATM straddle at 9:20 on the first day after an expiry and hold it to 15:15 on the next expiry day; no stop"),
+    ("452-1", "sells", "StockShodh", "at 9:30 sell the ATM option of the side whose open interest grew more since yesterday; stop 50%; out at 15:00"),
+    ("385-1", "sells", "Kotak Neo", "9:20 ATM straddle sold, a 30% stop on each leg; out at 15:20"),
+    ("196-2", "sells", "Trading with Groww", "sell a 0.30-delta call and put at 9:20 on the first day after an expiry and hold them to 15:15 on the next expiry day; no stop"),
+    ("265-1", "buys", "Trading with Groww", "buy the ATM option on the first 1-minute close beyond the first hour's range before 12:00, when that range is over 0.5% of NIFTY; out on a close beyond its other side or at 15:29"),
+    ("306-1", "sells", "StockShodh", "9:40 rule on the expiry day and the day before: open interest and VWAP choose a call, a put or a straddle to sell, with a hedge 400 points out; stops 70% and 50%; out at 15:20"),
+    ("196-3", "sells", "Trading with Groww", "NV-196-2 with a 0.10-delta call and put bought as its hedge (iron condor), held to 15:15 on the expiry day"),
+    ("107-3", "buys", "Upsurge Club", "buy the put nearest Rs 250 when a 3-minute candle closes under the lower Bollinger band, S1 and the Supertrend 10-4 with RSI under 25 and ADX under 30; stop 20%"),
+    ("034-1", "buys", "Theta Gainers", "buy the ATM option on the first 5-minute close beyond the 9:30-9:45 range; stop at its middle, target twice that, on NIFTY; out at 15:15"),
+    ("237-1", "buys", "Dhan Kannada", "buy the ATM option when NIFTY passes the high or low of its 10:00-10:15 candle; target as far as the stop; after a stop the other side once, 1:1.5; out after 2 hours"),
+    ("287-1", "buys", "Trading Edge by PhonePe Invest", "buy the call or the put near Rs 62.5 at 9:20 once it has risen 50%; stop 50%, target 75 points; sold at 9:25 the next day"),
+)
+for _sid, _kind, _by, _name in NV_STRATEGIES:
+    ACCOUNTS.append(_a(f"NV-{_sid}", NV, f"NIFTY options: {_name}", f"{_by} (YouTube), as taught",
+                       ("NIFTY_OPT" if _kind == "buys" else "NIFTY_OPTS", "V0")))
+# Twelve more Bitcoin option buyers from the study of BOV above (24 Dec 2026, the owner, on two of its tables: "add the BTC strategies
+# for paper trading in the Premium Strategies module"): the other two of its eight steadiest versions, which lost over their last six
+# months, and ten strategies with the rules as published, the best of its first run (btc_opt_web.py). Same market, fills and size.
+# Picked after those months and none passed a luck test, so only the trades from their start on test them.
+BOW = "btc_option_web"
+BOW_STRATEGIES = (     # (id, place among the ten over the two years or among the eight versions, name)
+    ("S291-V000", 1, "Bollinger breakout: a 15-minute close outside the band (18, 3.4); nearest expiry 6 hours away or more; out at +100%, if bitcoin "
+                     "moves 5.2 ATR against it, or after 8 hours"),
+    ("S425-V000", 2, "Donchian breakout: a 4-hour close beyond the last 20 bars, on the side of the EMA 200; Friday expiry; bitcoin stop 2 ATR, target 3 "
+                     "times that; held up to 3 days"),
+    ("S013-V000", 3, "Volume breakout: a 4-hour bar 1.5 times its usual size on twice the usual volume, on the side of the 200-day EMA; Friday expiry; out "
+                     "at +100%, at a bitcoin stop of 2 ATR, or after 3 days"),
+    ("S272-V000", 4, "Daily Keltner breakout (EMA 20, 2 ATR); monthly expiry; bitcoin stop at the other end of the signal day, target twice that; held up "
+                     "to 10 days"),
+    ("S018-V000", 5, "Williams %R (42) turning on 4-hour bars, on the side of the SMA 200; Friday expiry; out at +100%, at a bitcoin stop of 3 ATR, or "
+                     "after 3 days"),
+    ("S257-V000", 6, "Turtle: a daily close beyond the last 55 days; monthly expiry; bitcoin stop 2 ATR; held up to 10 days"),
+    ("S237-V000", 7, "Averages in line: 4-hour SMA 10, 25 and 50 with ADX over 20; Friday expiry; stop 50%, target 100%; out on the opposite signal or "
+                     "after 3 days"),
+    ("S204-V000", 8, "EMA 50 / 200 cross on 4-hour bars; Friday expiry; bitcoin stop 3 ATR, target 3 times that; held up to 3 days"),
+    ("S334-V000", 9, "Turtle with a stop on the option: a daily close beyond the last 55 days; monthly expiry; bitcoin stop 2 ATR, option stop 50%, target "
+                     "100%; held up to 10 days"),
+    ("S308-V000", 10, "Turtle without a bitcoin stop: a daily close beyond the last 55 days; monthly expiry; option stop 50%, target 100%; out on the "
+                      "opposite signal or after 10 days"),
+    ("S202-V273", 7, "MACD (18, 26, 7) cross on 30-minute bars, on the side of the 1-hour EMA 200 with ADX over 20; bitcoin stop 2 ATR, target twice "
+                     "that; held up to 8 hours"),
+    ("S042-V093", 8, "Opening range: the first 5-minute close beyond the 16:00-16:30 IST range, until 20:30 IST; stop 80%, target 100%; held up to 8 "
+                     "hours; one trade a day"),
+)
+for _sid, _rank, _name in BOW_STRATEGIES:
+    _orig, _vid = _sid.split("-")
+    ACCOUNTS.append(_a(_sid, BOW, f"BTC option buying, {_name}",
+                       f"BTC option buying from the web, #{_rank}: as published" if _vid == "V000" else f"BTC option buying versions, #{_rank}: {_vid} of {_orig}",
+                       ("BTC_OPT", _vid)))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

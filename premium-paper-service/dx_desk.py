@@ -138,7 +138,8 @@ def run(db, now: datetime) -> dict:
     import dx_strategies as DS
     start_t = _start_t()
     now_ts = time.time()
-    books = [(a, mk) for a, mk, _v in C.books_in("options") if a.source != getattr(C, "BOV", None)]     # btc_opt_versions.py's own
+    books = [(a, mk) for a, mk, _v in C.books_in("options") if a.source not in (getattr(C, "BOV", None), getattr(C, "BOW", None))]
+    # the Bitcoin option buyers have their own steps (btc_opt_versions.py, btc_opt_web.py)
     errors: dict = {}
     info: dict = {"trades": 0, "books": len(books), "errors": errors, "optchain": {}}
     for und in sorted({UND[mk] for _, mk in books}):

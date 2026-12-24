@@ -194,9 +194,16 @@ ND186_START_DATE = datetime.fromtimestamp(ND186_START_T, IST).date()
 # 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
 DW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_DW_START", "2026-12-28T03:45:00+00:00")).timestamp())
 DW_START_DATE = datetime.fromtimestamp(DW_START_T, IST).date()
+# Twelve NIFTY option strategies from YouTube videos (catalog.NV; nifty_videos.py; the owner's ask of 24 Dec 2026): flat until the
+# next NSE session opens (Mon 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
+NV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NV_START", "2026-12-28T03:45:00+00:00")).timestamp())
+NV_START_DATE = datetime.fromtimestamp(NV_START_T, IST).date()
 # The six Bitcoin option-buying versions (catalog.BOV; btc_opt_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, a few minutes after their deploy, then forward on Delta's recorded BTC option quotes; nothing before it is back-filled.
 BOV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOV_START", "2026-12-24T15:00:00+00:00")).timestamp())
+# Twelve more Bitcoin option buyers of the same study (catalog.BOW; btc_opt_web.py; the owner's ask of 24 Dec 2026): flat until
+# this minute, a few minutes after their deploy, then forward on the same quotes; nothing before it is back-filled.
+BOW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOW_START", "2026-12-24T17:30:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

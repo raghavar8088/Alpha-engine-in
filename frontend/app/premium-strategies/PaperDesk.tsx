@@ -65,6 +65,8 @@ SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 SOURCE_LABEL.nd186_versions = "ND-186 + 27 versions (NIFTY options)";
 SOURCE_LABEL.dw_scalps = "Daily win (NIFTY option scalps)";
 SOURCE_LABEL.btc_option_versions = "Best 6 Bitcoin option buyers (Delta)";
+SOURCE_LABEL.btc_option_web = "12 more Bitcoin option buyers (Delta)";
+SOURCE_LABEL.nifty_videos = "12 NIFTY option videos";
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {

@@ -30,6 +30,8 @@ import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
 import { DW_START } from "./dailyWinStart";
 import { BOV_START } from "./btcOptBest6Start";
+import { BOW_START } from "./btcOptMoreStart";
+import { NV_START } from "./niftyVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
 import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
@@ -86,7 +88,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -480,6 +482,16 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BOV_START) ? "Starts" : "Since"} {istTime(Date.parse(BOV_START) / 1000)} IST</span>
           <span>{`These six Bitcoin option buyers trade forward from ${istTime(Date.parse(BOV_START) / 1000)} IST on Delta Exchange India's real BTC option quotes, recorded every minute by the desk: they buy at the ask and sell at the bid of the minute after the signal. Nothing before that is back-filled. A new trade shows here within about 5 minutes. Their backtest is below.`}</span>
+        </div>
+      ) : study === "btc_option_web" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(BOW_START) ? "Starts" : "Since"} {istTime(Date.parse(BOW_START) / 1000)} IST</span>
+          <span>{`These 12 Bitcoin option buyers trade forward from ${istTime(Date.parse(BOW_START) / 1000)} IST on Delta Exchange India's real BTC option quotes, recorded every minute by the desk: they buy at the ask and sell at the bid of the minute after the signal. Nothing before that is back-filled. A new trade shows here within about 5 minutes. Their backtest is below.`}</span>
+        </div>
+      ) : study === "nifty_videos" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(NV_START) ? "Starts" : "Since"} {istTime(Date.parse(NV_START) / 1000)} IST</span>
+          <span>{`These 12 strategies trade forward from ${istTime(Date.parse(NV_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) an order: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their backtest is below.`}</span>
         </div>
       ) : study === "dw_scalps" ? (
         <div className="ps-banner pd-wait" role="status">

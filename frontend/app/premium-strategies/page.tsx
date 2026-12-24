@@ -44,6 +44,8 @@ const Th04Top20 = dynamic(() => import("./Th04Top20"), { ssr: false, loading: ()
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
 const Nd186 = dynamic(() => import("./Nd186"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading ND-186&apos;s backtest…</p> });
 const BtcOptBest6 = dynamic(() => import("./BtcOptBest6"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin option buyers&apos; backtest…</p> });
+const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 12 Bitcoin option buyers&apos; backtest…</p> });
+const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the NIFTY option videos&apos; backtest…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -172,11 +174,11 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"iv2" | "india2" | "j8v" | "nd186" | "dw" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<"iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -192,6 +194,7 @@ export default function PremiumStrategiesPage() {
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const ndCount = (summary?.accounts ?? []).filter((a) => a.source === "nd186_versions").length;
   const dwCount = (summary?.accounts ?? []).filter((a) => a.source === "dw_scalps").length;
+  const nvCount = (summary?.accounts ?? []).filter((a) => a.source === "nifty_videos").length;
   const j8vCount = (summary?.accounts ?? []).filter((a) => a.source === "j08_versions").length;
   // every strategy's gold book on the desk (what the All gold paper accounts board lists), and how many of them are
   // each study's - the counts on the Gold tab's chips
@@ -323,6 +326,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={cryptoView === "bov"} className={`ps-chip${cryptoView === "bov" ? " on" : ""}`} onClick={() => setCryptoView("bov")}>
             Best 6 Bitcoin option buyers (new){cryptoBooks.btc_option_versions ? ` · ${cryptoBooks.btc_option_versions}` : ""}
           </button>
+          <button role="tab" aria-selected={cryptoView === "bow"} className={`ps-chip${cryptoView === "bow" ? " on" : ""}`} onClick={() => setCryptoView("bow")}>
+            12 more Bitcoin option buyers (new){cryptoBooks.btc_option_web ? ` · ${cryptoBooks.btc_option_web}` : ""}
+          </button>
         </div>
       )}
       {tab === "indian" && (
@@ -344,6 +350,9 @@ export default function PremiumStrategiesPage() {
           </button>
           <button role="tab" aria-selected={indianView === "dw"} className={`ps-chip${indianView === "dw" ? " on" : ""}`} onClick={() => setIndianView("dw")}>
             Daily win · NIFTY option scalps (new){dwCount ? ` · ${dwCount}` : ""}
+          </button>
+          <button role="tab" aria-selected={indianView === "nv"} className={`ps-chip${indianView === "nv" ? " on" : ""}`} onClick={() => setIndianView("nv")}>
+            12 NIFTY option videos (new){nvCount ? ` · ${nvCount}` : ""}
           </button>
         </div>
       )}
@@ -374,6 +383,15 @@ export default function PremiumStrategiesPage() {
           <Segments key="indian-dw" market="indian" summary={summary} error={error} lockStudy="dw_scalps"
             focus={{ seg: "in_options", study: "dw_scalps", at: 0 }} />
           <DailyWin />
+        </>
+      )}
+      {/* Twelve NIFTY option strategies from YouTube videos (24 Dec 2026, the owner's ask on their backtest table), one lot an order: the
+          live board for their accounts, then their backtest and rules. */}
+      {tab === "indian" && indianView === "nv" && (
+        <>
+          <Segments key="indian-nv" market="indian" summary={summary} error={error} lockStudy="nifty_videos"
+            focus={{ seg: "in_options", study: "nifty_videos", at: 0 }} />
+          <NiftyVideos />
         </>
       )}
       {/* The two gold studies (1 Dec 2026, the owner's ask): the same live board as All gold paper accounts - market data,
@@ -493,6 +511,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-bov" market="crypto" summary={summary} error={error} lockStudy="btc_option_versions" />
           <BtcOptBest6 summary={summary} />
+        </>
+      )}
+      {/* Twelve more Bitcoin option buyers of the same study (24 Dec 2026, the owner's ask on two of its tables): the live board for
+          their accounts, then the same table. */}
+      {tab === "crypto" && cryptoView === "bow" && (
+        <>
+          <Segments key="crypto-bow" market="crypto" summary={summary} error={error} lockStudy="btc_option_web" />
+          <BtcOptMore summary={summary} />
         </>
       )}
       {tab === "gold" && goldView === "yg100" && (

@@ -33,6 +33,14 @@ def main(group: str = "options") -> int:
         except Exception as exc:  # noqa: BLE001
             log.exception("btc_opt_versions failed")
             info["btc_option_versions"] = {"error": str(exc)[:300]}
+        try:                                    # twelve more of them, apart from those
+            import btc_opt_web
+            own = btc_opt_web.run(db)
+            info["errors"].update(own.pop("errors"))
+            info["btc_option_web"] = own
+        except Exception as exc:  # noqa: BLE001
+            log.exception("btc_opt_web failed")
+            info["btc_option_web"] = {"error": str(exc)[:300]}
         info["peak_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
         L.note_cycle(db, group, True, time.time() - t0, info)
         log.info("%s done in %.1fs: %s", group, time.time() - t0, info)

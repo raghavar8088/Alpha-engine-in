@@ -7,7 +7,8 @@
 export type Period = { n: number; won: number; pnl: number; fall: number };
 export type BovRow = {
   id: string; name: string; rule: string; half: Period; month: Period;
-  two: { pct: number; y1: number; y2: number }; real: { n: number; won: number; pnl: number };
+  two: { pct: number; y1: number; y2: number }; real: { n: number; won: number; pnl: number; open?: number };
+  src?: { at: string; url: string };                          // where the rules were published (./btcOptMoreData.ts)
 };
 export const BOV_TRIED = "2,25,951";
 export const BOV_LIST: BovRow[] = [
