@@ -175,6 +175,9 @@ CCI2_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CCI2_START", "2026-
 # PR-12 with the daily trend (catalog.PR12T; pr12_trend.py; the owner's "do it" of 24 Dec 2026): flat until this minute, a few
 # minutes after its deploy, then forward on Delta XAUTUSD in PR-12's own hours; nothing before it is back-filled.
 PR12T_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_PR12T_START", "2026-12-24T16:00:00+00:00")).timestamp())
+# The gold leaderboard's originals, versions and groups (catalog.G56; gold_versions.py; the owner's ask of 24 Dec 2026): flat
+# until this minute, a few minutes after their deploy, then forward on Delta XAUTUSD; nothing before it is back-filled.
+G56_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56_START", "2026-12-24T16:30:00+00:00")).timestamp())
 # ND-186 and 27 of its 500 versions (catalog.ND186; nd186_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, then forward on the recorded NIFTY option chain; nothing before it is back-filled.
 ND186_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_ND186_START", "2026-12-24T07:20:00+00:00")).timestamp())

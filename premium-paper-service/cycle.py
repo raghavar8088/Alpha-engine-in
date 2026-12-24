@@ -12,6 +12,7 @@ import logging
 import resource
 import sys
 import time
+from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
@@ -884,7 +885,7 @@ def _run_first(db, errors: dict) -> set:
 def _market_books(books: list, name: str) -> list:
     """The global group's books on one Yahoo or gold market (a XAUTUSD book belongs to the gold market)."""
     return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
-            and b[0].source != getattr(C, "CCI", None)]         # SF0451's versions run on their own (_run_cci)
+            and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None))]     # these run on their own (_run_cci, _run_g56)
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1163,6 +1164,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     cci = [b for b in books if b[0].source == getattr(C, "CCI", None)]
     if cci:
         n_docs += _run_cci(db, cci, errors, touched)
+    g56 = [b for b in books if b[0].source == getattr(C, "G56", None)]
+    if g56:
+        n_docs += _run_g56(db, g56, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
@@ -1339,6 +1343,52 @@ def _run_cci(db, books, errors: dict, touched: set) -> int:
                                    "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
             known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
             docs = [d for d in CV.docs(v, tr, m) if d["_id"] in known or d["entry_t"] >= late]
+            n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    return n_docs
+
+
+def _run_g56(db, books, errors: dict, touched: set) -> int:
+    """The gold studies' originals, versions and groups (gold_versions.py, 24 Dec 2026). After every other gold book of the pass:
+    a strategy with its own book here is read from the trades that book has just recorded. Flat until settings.G56_START_T; a
+    trade this desk has not recorded yet is taken only on fresh minutes. Its own function, so a fault here stops no other book."""
+    try:
+        import cci_versions as CV
+        import gold_versions as GV
+        import settings as _ST
+        m = CV.market(F._read_cols, F.DELTA_STORES["XAUTUSD"])
+        if m is None:
+            return 0
+        CV.update_funding(_ST.DATA) if not any(a.source == getattr(C, "CCI", None) for a in C.ACCOUNTS) else None
+        fund = CV.read_funding(_ST.DATA)
+        B = {tf: GV.bars(m, tf) for tf in GV.TF_S}
+        sig = GV.signals(m, B, Path(_ST.DATA) / "gold56" / "signals.json")
+        papers = {s: GV.factory_trades(s, sig[s], m, B[GV.TF_OF[s]]) for s in sig}
+        for s in GV.MEMBERS:
+            if s not in papers:
+                key = next(f"{s}|{mk}" for mk, _v in C.BY_ID[s].books if mk in ("XAUUSD", "XAUTUSD"))
+                papers[s] = GV.desk_trades(s, list(db.premium_trades.find({"book": key, "entry_t": {"$gte": _ST.G56_START_T - 7 * 86400}})))
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("gold56_versions")
+        errors["gold56_versions"] = str(exc)[:200]
+        return 0
+    final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    start = datetime.fromtimestamp(_ST.G56_START_T, timezone.utc).date().isoformat()
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            b = GV.BY_ID[a.id]
+            tr, fate = GV.run(b, papers, m, fund, _ST.G56_START_T)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
+            docs = [d for d in GV.docs(b, tr, m) if d["_id"] in known or d["entry_t"] >= late]
             n_docs += L.persist(db, a.id, mk, docs, start, final, True)
             touched.add(a.id)
         except Exception as exc:  # noqa: BLE001

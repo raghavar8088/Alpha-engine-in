@@ -37,6 +37,9 @@ COPY backend/research/j08_versions_2026_12/jv_strategies.py /app/backend/researc
 # on the BTC / XAUT option chains dx_chain.py records.
 COPY backend/research/youtube_delta_options_2026_12/dx_engine.py backend/research/youtube_delta_options_2026_12/dx_strategies.py /app/backend/research/youtube_delta_options_2026_12/
 COPY backend/app/services/index_intraday/data.py /app/backend/app/services/index_intraday/data.py
+# The gold studies' Strategy Factory books run the app's own signal code (gold_versions.py, 24 Dec 2026): these seven files only.
+COPY backend/app/services/strategy_factory/__init__.py backend/app/services/strategy_factory/catalog.py backend/app/services/strategy_factory/signals.py backend/app/services/strategy_factory/detectors.py backend/app/services/strategy_factory/confirmations.py backend/app/services/strategy_factory/primitives.py /app/backend/app/services/strategy_factory/
+COPY backend/app/services/commodity_patterns.py /app/backend/app/services/commodity_patterns.py
 # The liquidity-sweep books run the app's own strategy classes (liquidity_sweep.py): the shared domain/contracts package and
 # the three strategy files they import. These are not the library's package __init__s, which import every strategy.
 COPY shared/tradingai_shared /app/shared/tradingai_shared

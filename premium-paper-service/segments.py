@@ -243,6 +243,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "PR12T", None):  # PR-12 with the daily trend: its own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.PR12T_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "G56", None):   # the gold studies' originals, versions and groups
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.G56_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "ND186", None):  # ND-186 and its versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.ND186_START_T, timezone.utc)
@@ -333,7 +336,7 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         return "waiting", f"Starts {start.astimezone(IST).strftime('%d %b, %H:%M IST')}; nothing is back-filled before that."
     if fd is None:
         return "no data", "No market data has reached the desk yet."
-    if a.source == getattr(C, "CCI", None) and fd["state"] == "closed":   # they trade Delta's gold on weekends too: the feed's
+    if (a.source == getattr(C, "CCI", None) or a.id in getattr(C, "G56_ALL_WEEK", ())) and fd["state"] == "closed":   # weekends too: the feed's
         age = now.timestamp() - float(fd.get("last_t") or 0)              # own age decides, not the gold week
         fd = ({**fd, "state": "live"} if age <= STALE_S["gold"] else
               {**fd, "state": "stale", "short": f"Delta's last XAUTUSD minute is {_ist(fd.get('last_t'))} IST: not trading on old prices."})

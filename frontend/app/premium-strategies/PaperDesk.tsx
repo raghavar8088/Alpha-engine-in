@@ -56,6 +56,7 @@ SOURCE_LABEL.bx02_top5 = "BX-02 top 5 versions (BTC)";
 SOURCE_LABEL.th04_low = "TH-04 in low volatility (BTC)";
 SOURCE_LABEL.th04_top20 = "TH-04 low volatility: top 20 (BTC)";
 SOURCE_LABEL.sf0451_versions = "SF0451 versions (gold CCI breakout)";
+SOURCE_LABEL.gold56_versions = "Gold studies: originals, versions and groups";
 SOURCE_LABEL.pr12_trend = "PR-12 with the daily trend (gold)";
 SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 SOURCE_LABEL.nd186_versions = "ND-186 + 27 versions (NIFTY options)";
@@ -284,7 +285,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
   // each account's whole day-by-day record, all its markets together.
   const specs = useMemo<RiskSpec[]>(() => rows.map((a) => ({
     key: a.id, acct: a, id: a.id, mkt: null,
-    markets: a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source })),
+    markets: a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source, id: a.id })),
     feeds: ((summary?.status as { books?: Record<string, { feed?: string }[]> } | undefined)?.books?.[a.id] ?? [])
       .map((b) => b.feed ?? "").filter(Boolean),
   })), [rows, summary]);
@@ -392,7 +393,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
                     <td className={`ps-strong ${tone(a.return_pct)}`}>{a.capital ? pct(a.return_pct) : "N/A"}</td>
                     {(() => {
                       // every market of the account, each from its own start; a day counts once if any traded
-                      const days = tradingDays(a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source })), now);
+                      const days = tradingDays(a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source, id: a.id })), now);
                       const f = dailyFigures(pnl, a.capital, days);
                       return (<>
                         <td>{days ?? "N/A"}</td>

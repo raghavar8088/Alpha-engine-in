@@ -2043,6 +2043,78 @@ PR12T_STRATEGIES = (  # (id, original, version, settings, slices of the money, n
 for _sid, _orig, _vid, _set, _mo, _name in PR12T_STRATEGIES:
     ACCOUNTS.append(_a(_sid, PR12T, _name, f"Version {_vid} of {_orig}: the daily trend filter", ("XAUTUSD", _vid)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.05, step=1e-6, notional_pct=1.0 / _mo)
+# The gold leaderboard's originals, versions and groups (24 Dec 2026, the owner, on the tables of the gold studies: "add these
+# strategies for paper trading in the Premium Strategies module"): what of those tables had no book here yet. gold_versions.py
+# runs them: the originals' own paper trades, each one's filters and exit change, priced as the backtest priced them. None
+# passed a luck test. The money is the backtest's: the whole account in a trade at 1x (DT-01-O001 and RU-02-O005: half, a group:
+# an equal share a member). Margin 0.2, so a trade that opens while the last one still closes keeps its full size (`qty`).
+G56 = "gold56_versions"
+G56_STRATEGIES = (    # (id, members, version, settings of delta_bt/versions3, slices of the money, kind, name)
+    ("GLD-SF0466", ("SF0466",), "original", "", 1, "original", "SF0466 Breakout + Volume, 30-minute gold with the 4-hour trend"),
+    ("GLD-SF0426", ("SF0426",), "original", "", 1, "original", "SF0426 Parabolic SAR Flip, 30-minute gold"),
+    ("GLD-SF0355", ("SF0355",), "original", "", 1, "original", "SF0355 EMA Crossover, 45-minute gold"),
+    ("GLD-SF0419", ("SF0419",), "original", "", 1, "original", "SF0419 Supertrend Flip, 45-minute gold"),
+    ("GLD-SF0451", ("SF0451",), "original", "", 1, "original", "SF0451 CCI Breakout, 45-minute gold"),
+    ("GLD-SF0228", ("SF0228",), "original", "", 1, "original", "SF0228 Keltner Breakout, 30-minute gold"),
+    ("GLD-SF0156", ("SF0156",), "original", "", 1, "original", "SF0156 Inside Bar Breakout, 30-minute gold"),
+    ("GLD-SF0497", ("SF0497",), "original", "", 1, "original", "SF0497 S/R Flip Retest, 30-minute gold"),
+    ("GLD-SF0466-N424", ("SF0466",), "N424", "F16|x2+F18|24h+F07|with+F08|high", 1, "six", "SF0466 Breakout + Volume: stop 2x as far, "
+     "closed within 24 hours, only with the daily trend (20-day average) and when gold moves more than usual"),
+    ("GLD-SF0419-N201", ("SF0419",), "N201", "F04|skip_tue+F13|first1", 1, "six", "SF0419 Supertrend Flip: first trade of the day only, "
+     "no Tuesday entries (UTC)"),
+    ("GLD-SF0426-N473", ("SF0426",), "N473", "F08|high+N05|rsi_mid", 1, "six", "SF0426 Parabolic SAR Flip: only when gold moves more than "
+     "usual and the 1-hour RSI is between 30 and 70"),
+    ("GLD-SF0355-N212", ("SF0355",), "N212", "N15|48h+F04|skip_sun+F08|high", 1, "six", "SF0355 EMA Crossover: closed within 48 hours, "
+     "no Sunday entries (UTC), only when gold moves more than usual"),
+    ("GLD-SF0451-O006", ("SF0451",), "O006", "F02|s13_21+N04|rsi_side", 1, "long", "SF0451 CCI Breakout: only 6:30 PM - 2:30 AM IST, buys "
+     "if the 1-hour RSI is over 50, sells if under"),
+    ("GLD-SF0205-O006", ("SF0205",), "O006", "F19|rev+F17|1R+F02|s16_24", 1, "long", "SF0205 Heikin Ashi Flip: the opposite trade, target "
+     "1R, only 9:30 PM - 5:30 AM IST"),
+    ("GLD-SF0355-O021", ("SF0355",), "O021", "N15|48h+F04|skip_tue", 1, "long", "SF0355 EMA Crossover: closed within 48 hours, no Tuesday "
+     "entries (UTC)"),
+    ("GLD-SF0419-O019", ("SF0419",), "O019", "F13|first1+N06|mom_with", 1, "long", "SF0419 Supertrend Flip: first trade of the day, with "
+     "the last 24 hours' direction"),
+    ("GLD-DT-01-O001", ("DT-01",), "O001", "F17|none+N07|mom_against", 2, "long", "DT-01 MACD cross, 1 hour: no target, against the last "
+     "24 hours' direction; half the money in each trade"),
+    ("GLD-SF0426-O001", ("SF0426",), "O001", "F04|skip_thu+N13|range_mid", 1, "long", "SF0426 Parabolic SAR Flip: no Thursday entries "
+     "(UTC), only in the middle third of the 24-hour range"),
+    ("GLD-YI-22-O007", ("YI-22",), "O007", "F04|skip_wed+F09|near", 1, "long", "YI-22 EMA 5/8/13 cross: no Wednesday entries (UTC), only "
+     "near the 1-hour EMA 20"),
+    ("GLD-PL-06-O011", ("PL-06",), "O011", "F19|rev+F04|skip_mon", 1, "long", "PL-06 Two-day dip: the opposite trade, no Monday entries "
+     "(UTC)"),
+    ("GLD-YI-08-O014", ("YI-08",), "O014", "F16|x1.5+F17|none+F01|short", 1, "long", "YI-08 London breakout: stop 1.5x as far, no target, "
+     "sells only"),
+    ("GLD-XI-10-O001", ("XI-10",), "O001", "F02|s00_08+F08|high", 1, "long", "XI-10 Previous-day sweep: only 5:30 AM - 1:30 PM IST, when "
+     "gold moves more than usual"),
+    ("GLD-SF0156-O001", ("SF0156",), "O001", "F19|rev+F17|2R+N07|mom_against", 1, "long", "SF0156 Inside Bar Breakout: the opposite "
+     "trade, target 2R, only signals against the last 24 hours"),
+    ("GLD-YI-20-O001", ("YI-20",), "O001", "F16|x0.75+F17|none+N06|mom_with", 1, "long", "YI-20 1-hour MACD cross: stop 0.75x as far, no "
+     "target, with the last 24 hours' direction"),
+    ("GLD-SF0228-O003", ("SF0228",), "O003", "F19|rev+F17|2R+N07|mom_against", 1, "long", "SF0228 Keltner Breakout: the opposite trade, "
+     "target 2R, only signals against the last 24 hours"),
+    ("GLD-SF0324-O006", ("SF0324",), "O006", "F02|s16_24+F13|first3", 1, "long", "SF0324 Opening Range Breakout: only 9:30 PM - 5:30 AM "
+     "IST, first 3 trades of the day"),
+    ("GLD-TPR-01-O014", ("TPR-01",), "O014", "F02|s00_08+F07|with", 1, "long", "TPR-01 Ichimoku: only 5:30 AM - 1:30 PM IST, with the "
+     "daily trend (20-day average)"),
+    ("GLD-SF0497-O006", ("SF0497",), "O006", "F02|s00_08+F07|with", 1, "long", "SF0497 S/R Flip Retest: only 5:30 AM - 1:30 PM IST, with "
+     "the daily trend (20-day average)"),
+    ("GLD-SF0466-O003", ("SF0466",), "O003", "F01|short+F04|skip_thu", 1, "long", "SF0466 Breakout + Volume: sells only, no Thursday "
+     "entries (UTC)"),
+    ("GLD-RU-02-O005", ("RU-02",), "O005", "F19|rev+F17|2R+N14|far2", 2, "long", "RU-02 Stochastic + MACD: the opposite trade, target 2R, "
+     "only far from the 1-hour EMA 20; half the money in each trade"),
+    ("GLD-BB-08-O010", ("BB-08",), "O010", "F02|s13_21+F12|min3", 1, "long", "BB-08 Previous-day trap: only 6:30 PM - 2:30 AM IST, stop "
+     "at least 0.16% away"),
+) + tuple((f"GLD-MIX-{_i:02d}", _m, "group", "", len(_m), "group", "Group, money split equally: " + " + ".join(_m)) for _i, _m in enumerate((
+    ("SF0355", "TS-04", "TU-02"), ("YI-08", "TS-04", "TU-02"), ("SF0355", "YI-08", "SF0451", "DT-01"),
+    ("SF0355", "YI-08", "SF0466", "XI-10"), ("SF0355", "YI-08", "SF0466", "TU-02"), ("SF0355", "YI-08", "TS-04", "TU-02"),
+    ("SF0355", "TS-04", "TPR-01", "TU-02"), ("SF0355", "YI-08", "DT-01", "TU-02"), ("SF0451", "TS-04", "TPR-01", "TU-02"),
+    ("SF0355", "TS-04", "TU-02", "SB-06"), ("SF0355", "RU-04", "YI-08", "TS-04", "DT-01"),
+    ("SF0355", "SF0451", "TS-04", "DT-01", "TU-02")), 1))
+for _sid, _mem, _vid, _set, _mo, _kind, _name in G56_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, G56, _name, {"original": "Gold studies: original strategy", "group": "Gold studies: group"}.get(
+        _kind, f"Gold studies: version {_vid}"), ("XAUTUSD", _vid)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.2, step=1e-6, notional_pct=1.0 / _mo)
+G56_ALL_WEEK = frozenset(r[0] for r in G56_STRATEGIES if any(m.startswith("SF") for m in r[1]))     # the Factory's trade weekends too
 # TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
 # lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/
 # delta_bt/th500.py: chosen on BTC 31 May 2017 - 21 Jun 2026, ranked by their money on Delta's BTCUSD 22 Jun - 21 Dec 2026;
