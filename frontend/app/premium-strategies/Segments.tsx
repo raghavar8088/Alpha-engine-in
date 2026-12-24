@@ -24,6 +24,7 @@ import { T20_START } from "./th04Top20Start";
 import { CCI2_START, CCI_START } from "./cciGoldStart";
 import { G56_START } from "./gold56Start";
 import { GT10_START, GT_START } from "./goldTunedStart";
+import { GF10_START } from "./goldFuturesStart";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
@@ -85,7 +86,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -141,7 +142,7 @@ const LEV: Partial<Record<SegId, Lev>> = {
   crypto: TEN, gold: TEN, global: TEN,
 };
 /** The accounts that already trade at 10x (24 Dec 2026): in the 10x columns they show their own figures, not ten times them. */
-const AT_10X = new Set(["gold_tuned_10x"]);
+const AT_10X = new Set(["gold_tuned_10x", "gold_futures_10x"]);
 /** A percentage as the table prints it (3 decimals), times x. */
 const timesShown = (v: number, x: number) => Math.sign(v) * Number(Math.abs(v).toFixed(3)) * x;
 /** Rupees as the table prints them (whole rupees), times x. */
@@ -444,6 +445,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(PR12T_START) ? "Starts" : "Since"} {istTime(Date.parse(PR12T_START) / 1000)} IST</span>
           <span>{`This version of PR-12 trades forward from ${istTime(Date.parse(PR12T_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: PR-12's own paper trades, only those that agree with gold's daily trend (its last daily close against its 50-day average). Nothing before that is back-filled. Its backtest is below.`}</span>
+        </div>
+      ) : study === "gold_futures_10x" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GF10_START) ? "Starts" : "Since"} {istTime(Date.parse(GF10_START) / 1000)} IST</span>
+          <span>{`These 68 accounts trade forward at 10x on Delta Exchange's live XAUTUSD candles, from their first gold session: ${istTime(Date.parse(GF10_START) / 1000)} IST (gold's market is shut for Christmas until then). All the money is behind every trade, after Delta's fees and funding; nothing before that is back-filled. The 10x columns show their own figures. Their backtest tables are `}<a href="#gold-futures-tables">below the board</a>.</span>
         </div>
       ) : study === "gold_tuned_10x" ? (
         <div className="ps-banner pd-wait" role="status">

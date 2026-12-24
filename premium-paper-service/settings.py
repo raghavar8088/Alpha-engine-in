@@ -183,6 +183,9 @@ G56_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56_START", "2026-12
 TUNED_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED_START", "2026-12-24T17:35:00+00:00")).timestamp())
 # The 50 best of them at 10x (catalog.TUNED10, the owner's second ask of 24 Dec 2026): the same, from their own minute.
 TUNED10_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED10_START", "2026-12-24T18:35:00+00:00")).timestamp())
+# The gold futures strategies from YouTube at 10x (catalog.GOLDFUT; gold_futures.py; the owner's ask of 25 Dec 2026): the opening of
+# their first gold day, 18:00 New York on Sunday 27 Dec = Mon 28 Dec 04:30 IST (COMEX is shut on 25 Dec); nothing before it is back-filled.
+GOLDFUT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_GOLDFUT_START", "2026-12-27T23:00:00+00:00")).timestamp())
 # ND-186 and 27 of its 500 versions (catalog.ND186; nd186_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, then forward on the recorded NIFTY option chain; nothing before it is back-filled.
 ND186_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_ND186_START", "2026-12-24T07:20:00+00:00")).timestamp())

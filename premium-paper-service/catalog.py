@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from gold_futures_rows import NAMES as _GF_NAMES, ROWS as _GF_ROWS
 from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS, TEN as _TUNED_TEN
 
 BB, YT, VW = "booming_bulls", "youtube_top20", "vwap"
@@ -2136,6 +2137,15 @@ for _r in sorted((_r for _r in _TUNED_ROWS if _r[0] in _TUNED_TEN), key=lambda _
     ACCOUNTS.append(_a(_id, TUNED10, f"{_sid} {_TUNED_NAMES[_sid]} at 10x: {_r[10]}", f"Gold, top 50 versions at 10x: {_vid} of {_sid}", ("XAUTUSD", _vid)))
     ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.05, step=1e-6, notional_pct=10.0 / _r[9])
 G56_ALL_WEEK |= frozenset(f"{_i}-10X" for _i in _TUNED_TEN if _i.startswith("GLD-SF"))
+# Ten gold futures strategies from YouTube at 10x (25 Dec 2026, the owner, on the tables of their 500 versions each: "add these strategies
+# for the paper trading"): the 50 best of the last six months, the ten best of the last month and the best version of each of the ten, 68
+# accounts. gold_futures.py runs them on XAUTUSD, gold_futures_rows.py holds the rows. The money is the tables': ten times the account
+# behind every trade, all of it as margin, gone when the trade is liquidated. Picked on the months the tables show; none passed a luck test.
+GOLDFUT = "gold_futures_10x"
+for _i, _x, _place, _words in _GF_ROWS:
+    _sid, _vid = _GF_NAMES[int(_i[2:4])], _i.split("-")[1]
+    ACCOUNTS.append(_a(_i, GOLDFUT, f"{_sid} {'original' if _vid == 'V000' else _vid} at 10x: {_words}", f"YouTube gold futures at 10x: {_place}", ("XAUTUSD", _vid)))
+    ACCOUNT_MONEY[_i] = Money("global", "USD", margin=0.1, step=1e-6, notional_pct=10.0)
 # TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
 # lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/
 # delta_bt/th500.py: chosen on BTC 31 May 2017 - 21 Jun 2026, ranked by their money on Delta's BTCUSD 22 Jun - 21 Dec 2026;

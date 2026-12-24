@@ -886,7 +886,7 @@ def _market_books(books: list, name: str) -> list:
     """The global group's books on one Yahoo or gold market (a XAUTUSD book belongs to the gold market)."""
     return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
             and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None), getattr(C, "TUNED", None),
-                                    getattr(C, "TUNED10", None))]     # these run on their own
+                                    getattr(C, "TUNED10", None), getattr(C, "GOLDFUT", None))]     # these run on their own
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1171,6 +1171,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     tuned = [b for b in books if b[0].source in (getattr(C, "TUNED", None), getattr(C, "TUNED10", None))]
     if tuned:
         n_docs += _run_tuned(db, tuned, errors, touched)
+    goldfut = [b for b in books if b[0].source == getattr(C, "GOLDFUT", None)]
+    if goldfut:
+        n_docs += _run_goldfut(db, goldfut, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
@@ -1447,6 +1450,47 @@ def _run_tuned(db, books, errors: dict, touched: set) -> int:
         _tick(db)
     log.info("tuned gold: %s of %s signals worked out in %.1fs, %s books in %.1fs", len(desk.sig.ran), len(desk.sig.use), t1 - t0, len(books),
              time.time() - t1)
+    return n_docs
+
+
+def _run_goldfut(db, books, errors: dict, touched: set) -> int:
+    """The gold futures strategies from YouTube at 10x, 68 accounts (gold_futures.py, 25 Dec 2026): each replayed on Delta XAUTUSD from its
+    first gold day on. Flat until settings.GOLDFUT_START_T; a trade this desk has not recorded yet is taken only on fresh minutes. Its own
+    function, so a fault here stops no other book."""
+    t0 = time.time()
+    try:
+        import cci_versions as CV
+        import gold_futures as GF
+        import settings as _ST
+        desk = GF.open_pass(F, CV.read_funding(_ST.DATA), Path(_ST.DATA) / "gold_futures" / "silver.json", _ST.GOLDFUT_START_T)
+        if desk is None:
+            return 0
+        have: dict = {}
+        for d in db.premium_trades.find({"acct": {"$in": [b[0].id for b in books]}}, {"book": 1, "sealed": 1}):
+            have.setdefault(d["book"], {})[d["_id"]] = bool(d.get("sealed"))
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("gold_futures_10x")
+        errors["gold_futures_10x"] = str(exc)[:200]
+        return 0
+    final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    start = datetime.fromtimestamp(_ST.GOLDFUT_START_T, timezone.utc).date().isoformat()
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            mine = have.get(key, {})
+            docs, fate = desk.run(GF.BY_ID[a.id], mine, late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            if docs or not all(mine.values()):      # nothing to write or to replace: the book's trades stay as they are
+                n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    log.info("gold futures: %s books in %.1fs", len(books), time.time() - t0)
     return n_docs
 
 
