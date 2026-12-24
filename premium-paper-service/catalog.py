@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS
+from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS, TEN as _TUNED_TEN
 
 BB, YT, VW = "booming_bulls", "youtube_top20", "vwap"
 
@@ -2127,6 +2127,15 @@ for _r in _TUNED_ROWS:
     ACCOUNTS.append(_a(_r[0], TUNED, f"{_sid} {_TUNED_NAMES[_sid]}: {_r[10]}", f"Gold, best 20 of 500 versions: {_vid} of {_sid}", ("XAUTUSD", _vid)))
     ACCOUNT_MONEY[_r[0]] = Money("global", "USD", margin=0.2, step=1e-6, notional_pct=1.0 / _r[9])
 G56_ALL_WEEK |= frozenset(_r[0] for _r in _TUNED_ROWS if _r[1].startswith("SF"))                    # these trade weekends too
+# The 50 best of them over 1 Jun - 18 Dec 2026 a second time, at 10x (24 Dec 2026, the owner, on the table of those 50 at 10x: "add these
+# strategies also to the paper trading"): the same trades, every position and its costs ten times as large, 5% of its value blocked as
+# margin as the gold market's own books. Losses grow ten times too: before June 2026 each of the 50 fell by half or more at some point.
+TUNED10 = "gold_tuned_10x"
+for _r in sorted((_r for _r in _TUNED_ROWS if _r[0] in _TUNED_TEN), key=lambda _r: _TUNED_TEN.index(_r[0])):
+    _sid, _vid, _id = _r[1].split("~")[0], _r[0].rsplit("-", 1)[1], f"{_r[0]}-10X"
+    ACCOUNTS.append(_a(_id, TUNED10, f"{_sid} {_TUNED_NAMES[_sid]} at 10x: {_r[10]}", f"Gold, top 50 versions at 10x: {_vid} of {_sid}", ("XAUTUSD", _vid)))
+    ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.05, step=1e-6, notional_pct=10.0 / _r[9])
+G56_ALL_WEEK |= frozenset(f"{_i}-10X" for _i in _TUNED_TEN if _i.startswith("GLD-SF"))
 # TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
 # lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/
 # delta_bt/th500.py: chosen on BTC 31 May 2017 - 21 Jun 2026, ranked by their money on Delta's BTCUSD 22 Jun - 21 Dec 2026;

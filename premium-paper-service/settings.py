@@ -181,6 +181,8 @@ G56_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56_START", "2026-12
 # The 400 tuned gold versions (catalog.TUNED; gold_tuned.py; the owner's ask of 24 Dec 2026): flat until this minute, a few
 # minutes after their deploy, then forward on Delta XAUTUSD; nothing before it is back-filled.
 TUNED_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED_START", "2026-12-24T17:35:00+00:00")).timestamp())
+# The 50 best of them at 10x (catalog.TUNED10, the owner's second ask of 24 Dec 2026): the same, from their own minute.
+TUNED10_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED10_START", "2026-12-24T18:35:00+00:00")).timestamp())
 # ND-186 and 27 of its 500 versions (catalog.ND186; nd186_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, then forward on the recorded NIFTY option chain; nothing before it is back-filled.
 ND186_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_ND186_START", "2026-12-24T07:20:00+00:00")).timestamp())

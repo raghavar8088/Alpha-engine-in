@@ -33,7 +33,7 @@ import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { cciStart } from "./cciGoldStart";
 import { G56_START, g56AllWeek } from "./gold56Start";
-import { GT_START, gtAllWeek } from "./goldTunedStart";
+import { GT10_START, GT_START, gtAllWeek } from "./goldTunedStart";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
@@ -93,7 +93,7 @@ export function calendarOf(market: string): Cal | null {
 const ALL_WEEK = new Set(["sf0451_versions"]);
 type DayBook = { start: string | null; market: string; source?: string; id?: string };
 const calOf = (b: DayBook): Cal | null => ((b.source && ALL_WEEK.has(b.source)) || (b.source === "gold56_versions" && g56AllWeek(b.id ?? ""))
-  || (b.source === "gold_tuned_versions" && gtAllWeek(b.id ?? "")) ? "crypto" : calendarOf(b.market));
+  || ((b.source === "gold_tuned_versions" || b.source === "gold_tuned_10x") && gtAllWeek(b.id ?? "")) ? "crypto" : calendarOf(b.market));
 
 function trades(cal: Cal, iso: string): boolean {
   if (cal === "crypto") return true;
@@ -122,6 +122,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "sf0451_versions") return cciStart(id);
   if (source === "gold56_versions") return G56_START;
   if (source === "gold_tuned_versions") return GT_START;
+  if (source === "gold_tuned_10x") return GT10_START;
   if (source === "pr12_trend") return PR12T_START;
   if (source === "j08_versions") return J8V_START;
   if (source === "nd186_versions") return ND186_START;

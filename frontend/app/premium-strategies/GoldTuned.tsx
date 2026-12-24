@@ -34,7 +34,8 @@ export default function GoldTuned() {
           <li>Months up is out of 7 (December runs to the 18th).</li>
           <li>On spot gold is the same version over the same months on a second gold price. If it is far below the 1x column, trust that version less.</li>
           <li>A <b>bold</b> version was up in at least 6 of the 7 months, up in both 2009–2020 and 2021–May 2026, and made at least three-quarters as much on spot gold.</li>
-          <li>The paper accounts trade at 1x. The 10x columns are the backtest only.</li>
+          <li>These accounts trade at 1x. The 50 best of them also have accounts at 10x, in the view &quot;Top 50 gold versions at 10x&quot;.</li>
+          <li>The 10x columns are counted as an account would trade them. PR-12 and SF0228 are lower here than in earlier copies of these tables, which counted trades open at the same time one after another.</li>
         </ul>
         <details className="gt-key">
           <summary>What the short words mean</summary>
@@ -98,7 +99,7 @@ export default function GoldTuned() {
       </GlassPanel>
       <style jsx global>{`
         .gt-p { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 8px; }
-        .gt-notes { margin: 0 0 12px 18px; padding: 0; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+        .gt-notes { margin: 0 0 12px; padding: 0 0 0 16px; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
         .gt-notes b { color: var(--text); }
         .gt-key { margin: 0 0 12px; font-size: 12px; color: var(--text-muted); }
         .gt-key summary { cursor: pointer; font-weight: 700; margin-bottom: 6px; }

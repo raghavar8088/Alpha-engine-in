@@ -23,7 +23,7 @@ import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { CCI2_START, CCI_START } from "./cciGoldStart";
 import { G56_START } from "./gold56Start";
-import { GT_START } from "./goldTunedStart";
+import { GT10_START, GT_START } from "./goldTunedStart";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
@@ -85,7 +85,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -140,6 +140,8 @@ const LEV: Partial<Record<SegId, Lev>> = {
   },
   crypto: TEN, gold: TEN, global: TEN,
 };
+/** The accounts that already trade at 10x (24 Dec 2026): in the 10x columns they show their own figures, not ten times them. */
+const AT_10X = new Set(["gold_tuned_10x"]);
 /** A percentage as the table prints it (3 decimals), times x. */
 const timesShown = (v: number, x: number) => Math.sign(v) * Number(Math.abs(v).toFixed(3)) * x;
 /** Rupees as the table prints them (whole rupees), times x. */
@@ -443,6 +445,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(PR12T_START) ? "Starts" : "Since"} {istTime(Date.parse(PR12T_START) / 1000)} IST</span>
           <span>{`This version of PR-12 trades forward from ${istTime(Date.parse(PR12T_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: PR-12's own paper trades, only those that agree with gold's daily trend (its last daily close against its 50-day average). Nothing before that is back-filled. Its backtest is below.`}</span>
         </div>
+      ) : study === "gold_tuned_10x" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GT10_START) ? "Starts" : "Since"} {istTime(Date.parse(GT10_START) / 1000)} IST</span>
+          <span>{`These 50 accounts trade forward at 10x from ${istTime(Date.parse(GT10_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles. Each takes the same trades as its 1x account among the 400 versions, with every position and its costs ten times as large; nothing before that is back-filled. The 10x columns show their own figures. Their backtest by month is `}<a href="#gold-10x-table">below the board</a>.</span>
+        </div>
       ) : study === "gold_tuned_versions" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(GT_START) ? "Starts" : "Since"} {istTime(Date.parse(GT_START) / 1000)} IST</span>
@@ -567,6 +574,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   const cap = acct?.capital || null;
                   const days = acct ? tradingDays([{ start: startOf(acct.source, id, b.market, status as StartStatus), market: b.market, source: acct.source, id }], now) : null;
                   const f = dailyFigures(b.pnl, cap, days);
+                  const lx = !lev || AT_10X.has(acct?.source ?? "") ? 1 : lev.x;
                   const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
                   const dayCells = (more: boolean) => (
@@ -619,12 +627,12 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                       <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
                       <td>{cap ? rupees(cap) : "N/A"}</td>
                       <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(f.ret, 3)}</td>
-                      {lev && <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(timesShown(f.ret, lev.x), 3)}</td>}
+                      {lev && <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(timesShown(f.ret, lx), 3)}</td>}
                       <td>{days ?? "N/A"}</td>
                       <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
-                      {lev && <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(timesShown(f.avgPct, lev.x), 3)}</td>}
+                      {lev && <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(timesShown(f.avgPct, lx), 3)}</td>}
                       <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
-                      {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lev.x))}</td>}
+                      {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lx))}</td>}
                       {dayCells(!daysFirst)}
                       <td>{b.open || "—"}</td>
                     </tr>
@@ -634,7 +642,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
             </table>
           </ScrollBox>
           <p className="ps-foot"><DayLegend /></p>
-          <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}</p>
+          <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}{inStudy.some((r) => AT_10X.has(r.acct?.source ?? "")) ? " The accounts that already trade at 10x show their own figures in those columns." : ""}</p>
         </>)}
       </GlassPanel>
 

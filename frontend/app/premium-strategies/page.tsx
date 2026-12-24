@@ -33,6 +33,7 @@ const GoldScalp = dynamic(() => import("./GoldScalp"), { ssr: false, loading: ()
 const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the option strategies…</p> });
 const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the history test's backtests…</p> });
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
+const GoldTuned10 = dynamic(() => import("./GoldTuned10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest at 10x…</p> });
 const GoldTuned = dynamic(() => import("./GoldTuned"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 backtest tables…</p> });
 const Gold56 = dynamic(() => import("./Gold56"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the gold studies' backtests…</p> });
 const CciGold = dynamic(() => import("./CciGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the SF0451 versions' backtests…</p> });
@@ -167,7 +168,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "accounts">("accounts");
@@ -259,6 +260,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "gt10"} className={`ps-chip${goldView === "gt10" ? " on" : ""}`} onClick={() => setGoldView("gt10")}>
+            Top 50 gold versions at 10x (new){goldBooks.gold_tuned_10x ? ` · ${goldBooks.gold_tuned_10x}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gt"} className={`ps-chip${goldView === "gt" ? " on" : ""}`} onClick={() => setGoldView("gt")}>
             20 best gold strategies · their versions (new){goldBooks.gold_tuned_versions ? ` · ${goldBooks.gold_tuned_versions}` : ""}
@@ -380,6 +384,12 @@ export default function PremiumStrategiesPage() {
           Its home module is Gold Desk › Version 2 (the same view). */}
       {/* SF0451 versions (22 and 24 Dec 2026, the owner's asks): 21 versions of the Gold Desk's CCI breakout, paper trading on
           Delta XAUTUSD: the same live board for their accounts (paper only), then each one's backtest, month by month. */}
+      {tab === "gold" && goldView === "gt10" && (
+        <>
+          <Segments key="gold-gt10" market="gold" summary={summary} error={error} lockStudy="gold_tuned_10x" />
+          <GoldTuned10 />
+        </>
+      )}
       {tab === "gold" && goldView === "gt" && (
         <>
           <Segments key="gold-gt" market="gold" summary={summary} error={error} lockStudy="gold_tuned_versions" />

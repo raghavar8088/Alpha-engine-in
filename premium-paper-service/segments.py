@@ -249,6 +249,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "TUNED", None):  # the 400 tuned gold versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TUNED_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "TUNED10", None):  # the 50 best of them at 10x: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.TUNED10_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "ND186", None):  # ND-186 and its versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.ND186_START_T, timezone.utc)

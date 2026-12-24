@@ -17,6 +17,8 @@ A version (gold_tuned_rows.ROWS) is
   the copy      each kept paper trade priced as the backtest priced it: gold_versions.copy_trade (the real-money engine's copy of it)
   the money     Rs 10 lakh at 1x, every result reinvested, split into as many equal slices as the backtest used (catalog.ACCOUNT_MONEY)
 
+The 50 best of them have a second account each at 10x (TENX; catalog.TUNED10): the same trades from its own start, ten times the size.
+
 Every signal's replay goes on from the study's own run: flat at SIGNALS' minute, a moment the study's run was flat, so its paper trades
 are the study's through 18 Dec and go forward from there. What a pass works out is kept (state.json); a later pass replays a signal only
 when one of its candles has closed since, a paper trade of it is open or an order rests, and only from its last quiet day on. The hours
@@ -40,7 +42,7 @@ import pandas as pd
 
 import cci_versions as CV
 import gold_versions as GV
-from gold_tuned_rows import NAMES, ROWS, SIGNALS
+from gold_tuned_rows import NAMES, ROWS, SIGNALS, TEN
 
 log = logging.getLogger("premium.gold_tuned")
 
@@ -86,6 +88,7 @@ def _version(r) -> Version:
 
 VERSIONS = tuple(_version(r) for r in ROWS)
 BY_ID = {v.id: v for v in VERSIONS}
+TENX = {f"{i}-10X": dataclasses.replace(BY_ID[i], id=f"{i}-10X") for i in TEN}          # the same versions in accounts at 10x (catalog.TUNED10)
 _u = lambda s: int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp()) if s else 0       # noqa: E731
 FROM = {s: _u(x[2]) for s, x in SIGNALS.items()}
 HORIZON = {s: x[1] for s, x in SIGNALS.items()}
@@ -905,6 +908,13 @@ class Pass:
     def __init__(self, m, fund: tuple, sig: Signals, start_t: int):
         self.m, self.fund, self.sig, self.start_t = m, fund, sig, start_t
         self.hours, self.papers, self.at, self.copies = Hours(m), {}, {}, {}
+
+    def since(self, start_t: int) -> "Pass":
+        """This pass for books that start at another minute: the market, the filters' numbers and the priced copies are shared."""
+        p = object.__new__(Pass)
+        p.__dict__.update(self.__dict__)
+        p.start_t, p.papers = start_t, {}
+        return p
 
     def signal(self, s: str) -> list[dict]:
         if s in self.sig.errors:
