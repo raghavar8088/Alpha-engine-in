@@ -52,7 +52,35 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
-        // Directly below Gold Desk, as asked (2026-11-06). The VWAP study - the original two setups and the
+        // Directly below Gold Desk, as asked (2026-12-25). The gold studies' backtests: every strategy, every version, every
+        // trade. Research only, nothing on it trades. A coin wound back like a clock: gold, played again.
+        href: "/gold-backtesting",
+        label: "Gold BACKTESTING",
+        icon: (
+          <>
+            <path d="M3.6 9.2a9 9 0 11-.5 4.6" />
+            <path d="M3 4.2v5.2h5.2" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 10.4v1.7l1.1.9" />
+          </>
+        ),
+      },
+      {
+        // Child of Gold BACKTESTING (2026-12-25): the 20 best strategies with their 20 best versions. Drawn indented under its
+        // parent and never prefetched, as Premium's child: its data load only when this link is clicked. A podium: the best ones.
+        href: "/gold-backtesting/top20",
+        label: "Top 20 Strategies",
+        child: true,
+        icon: (
+          <>
+            <path d="M9 20V7h6v13" />
+            <path d="M3 20v-8h6M15 10h6v10" />
+            <path d="M3 20h18" />
+          </>
+        ),
+      },
+      {
+        // Directly below Gold Desk and its backtests, as asked (2026-11-06). The VWAP study - the original two setups and the
         // upgrades U1-U4 - with exact rules and research results; nothing on it trades. A crown mark, so it
         // does not read as another desk.
         href: "/premium-strategies",

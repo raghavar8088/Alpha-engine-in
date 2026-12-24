@@ -80,6 +80,8 @@ function applySort(table: HTMLTableElement) {
   }));
   // Stable: equal keys keep the order the page produced them in.
   keyed.sort((x, y) => compare(x.key, y.key, st.dir));
+  // Already in this order: leave the rows alone. Moving them would wake the observer below, which sorts again, without end (25 Dec 2026).
+  if (keyed.every((k, i) => k.row === rows[i])) return;
   const frag = document.createDocumentFragment();
   for (const k of keyed) frag.appendChild(k.row);
   tbody.appendChild(frag);

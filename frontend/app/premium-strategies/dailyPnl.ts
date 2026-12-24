@@ -12,6 +12,13 @@ export type DbdTrade = {
   // shown in the trade history (View all details)
   id?: string; sym?: string; side?: number; qty?: number | null; entry?: number | null; exit?: number | null;
   last?: number | null; entry_t?: number | null; exit_t?: number | null; reason?: string | null;
+  // a backtest's facts (25 Dec 2026, the Gold BACKTESTING module), each a column of the trade history only where a trade has
+  // it. Their own names on purpose: the desk's trades carry `stop` and `target`, which those pages do not list.
+  stopPx?: number | null; targetPx?: number | null;
+  heldSec?: number | null;     // how long it was held
+  netPct?: number | null;      // its net result, % of the position
+  costPct?: number | null;     // of that, fees and funding (positive = paid)
+  moneyAfter?: number | null;  // the money in the account after it
 };
 
 /** How a trade left, in words (the desk's reason codes; the same words as the paper desk's tables). */

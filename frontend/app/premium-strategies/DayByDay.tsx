@@ -11,7 +11,7 @@
 // this strategy's (or account's) curve with its Period picker, figures and what it counts - on every board that opens it.
 import { openExport, type ExportContext } from "../../lib/strategyExport";
 import { DownloadIcon, useExportReady } from "../../components/leaderboard/ExportPanel";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import EquityCurve, { type EqKind, type EqSeries } from "../delta-live/EquityCurve";
 import { REASON_LABEL, analyse, type DbdResult, type DbdTrade } from "./dailyPnl";
 import { Consistency, DayCalendar, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
@@ -39,13 +39,30 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // `usd` (6 Dec 2026, every leaderboard's View all details): its P&L is in dollars (a gold or crypto paper book).
   // `basis`: what `capital` is, after "Capital basis: ₹X, " (e.g. "the largest single position it took"), instead of
   // the Premium desk's fixed daily capital; absent: that, with ₹10 lakh when no capital is given.
-  own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string };
+  // `trade` (25 Dec 2026, the Gold BACKTESTING module): a BACKTEST's record - what its trades are called ("backtest trade")
+  // wherever the text says paper trade. With it, `note` is the sentence about its returns, `tip` the Return card's, and
+  // `unit` what Qty counts ("oz"). Absent: as before.
+  own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string;
+    trade?: string; note?: string; tip?: string; unit?: string };
+  // the same module: its buttons beside Close, its own sections after the tiles (`extra`) and after the trade history
+  // (`more`), and a wider box for the longer trade history. Absent: as before.
+  acts?: ReactNode; extra?: ReactNode; more?: ReactNode; wide?: boolean;
   // 7 Dec 2026 (the Strategy Data Export): this strategy's Export button - its source as the export server reads it.
   // Absent on a Premium paper account: derived (the account, or its one market); absent elsewhere: no button.
   exportCtx?: ExportContext };
 
 /** The days of an analysis as the equity panel reads them. */
 const eqDays = (r: DbdResult) => r.days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades, wins: d.wins }));
+
+/** How long a trade was held: "45 min", "3 h 20 min", "2 d 4 h". */
+export function heldText(sec: number | null | undefined): string {
+  if (sec == null) return "—";
+  const m = Math.round(sec / 60);
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return m % 60 ? `${h} h ${m % 60} min` : `${h} h`;
+  return h % 24 ? `${Math.floor(h / 24)} d ${h % 24} h` : `${h / 24} d`;
+}
 
 /** The Export button's context: the caller's, or a Premium paper account's own. */
 function exportOf(target: DbdTarget): ExportContext | null {
@@ -77,6 +94,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const angel = real?.angel ?? null;
   const usd = (!!real && !angel) || !!own?.usd;
   const ownBasis = !real && own?.basis ? own.basis : null;
+  const bt = !real && own?.trade ? own.trade : null;      // a backtest: "backtest trade"
   const money = usd ? (n: number) => dollars(n) : inr;
   const bal = usd ? (n: number) => dollars(n, false) : rupees;
   const zero = usd ? "$0" : "₹0";
@@ -100,6 +118,12 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
     .sort((a, b) => (b.entry_t ?? 0) - (a.entry_t ?? 0)), [trades, target.mkt]);
   const skippedN = useMemo(() => (trades ?? []).filter((t) => t.skip && (!target.mkt || t.mkt === target.mkt)).length, [trades, target.mkt]);
   const manyMarkets = useMemo(() => new Set(history.map((t) => t.mkt)).size > 1, [history]);
+  // a backtest's trades say more: a column for each fact they carry
+  const has = useMemo(() => {
+    const any = (f: (t: DbdTrade) => number | null | undefined) => history.some((t) => f(t) != null);
+    return { stop: any((t) => t.stopPx), target: any((t) => t.targetPx), held: any((t) => t.heldSec), net: any((t) => t.netPct),
+      cost: any((t) => t.costPct), after: any((t) => t.moneyAfter) };
+  }, [history]);
   const strip = useMemo(() => (r ? r.days.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades })) : []), [r]);
   const counts = dayCounts(strip);
 
@@ -134,15 +158,16 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
       return { money: m, unit: "INR", trade: "real trade", after: "after Angel One's charges", day: "IST day", lead: "Real money",
         returnTip: (b) => (b ? `Net P&L ÷ ${b$(b)}, ${angel.lead}.` : "No capital basis to take a return on.") };
     }
-    return { money: m, unit: usd ? "USD" : "INR", trade: "paper trade", after: "after all costs", day: "trading day", lead: "Paper",
+    return { money: m, unit: usd ? "USD" : "INR", trade: bt ?? "paper trade", after: "after all costs", day: "trading day", lead: bt ? "Backtest" : "Paper",
       returnTip: (b) => (!b ? "No capital basis to take a return on here."
+        : own?.tip ? own.tip
         : ownBasis ? `Net P&L ÷ the capital basis (${b$(b)}), ${ownBasis}, with no compounding.`
           : `Net P&L ÷ the daily capital (${b$(b)}), with no compounding.`) };
-  }, [real, angel, usd, ownBasis]);
+  }, [real, angel, usd, ownBasis, bt, own?.tip]);
   // "on Nifty" only where the panel is one market of the account (a Premium market tab), not where `market` is context
   const oneMarket = target.mkt ? ` on ${target.market ?? target.mkt}` : "";
   const eqWhose = real ? "this strategy's closed real trades"
-    : `this ${own ? "strategy" : "account"}'s closed paper trades${oneMarket}`;
+    : `this ${own ? "strategy" : "account"}'s closed ${bt ?? "paper trade"}s${oneMarket}`;
 
   // the cumulative curve: equity from the capital at the start through each day's end
   const W = 680, H = 200, L = 78, R = 14, T = 14, B = 26;
@@ -156,7 +181,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
   return (
     <div className="dbd-back" onClick={onClose} role="presentation">
-      <div className={`dbd-box${real ? " dbd-real" : own ? " dbd-own" : ""}`} ref={box} tabIndex={-1} role="dialog" aria-modal="true"
+      <div className={`dbd-box${real ? " dbd-real" : own ? " dbd-own" : ""}${target.wide ? " dbd-wide" : ""}`} ref={box} tabIndex={-1} role="dialog" aria-modal="true"
         aria-label={`Day-by-day P&L of ${target.id}`} onClick={(e) => e.stopPropagation()}>
         <div className="dbd-head">
           <div>
@@ -164,6 +189,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <div className="dbd-who"><b>{target.id}</b> {target.name}{target.market ? ` · ${target.market}` : ""}{target.channel ? ` · ${target.channel}` : ""}</div>
           </div>
           <span className="dbd-acts">
+            {target.acts}
             {exportReady && exportOf(target) && (
               <button type="button" className="ps-chip dbd-export" title="Download this strategy's complete performance: Excel, CSV or JSON"
                 onClick={() => { const c = exportOf(target); if (c) openExport(c); }}>
@@ -174,7 +200,11 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
           </span>
         </div>
 
-        {error ? <p className="ps-foot ps-neg">{error}</p> : !r ? <p className="ps-foot">{`Reading every trade of this ${real ? "strategy" : "account"}…`}</p> : r.days.length === 0 ? (
+        {error ? <p className="ps-foot ps-neg">{error}</p> : !r ? <p className="ps-foot">{`Reading every trade of this ${real || bt ? "strategy" : "account"}…`}</p> : r.days.length === 0 && bt ? (<>
+          <p className="ps-foot">{`No ${bt} closed in this period, so there is no day to show.`}</p>
+          {target.extra}
+          {target.more}
+        </>) : r.days.length === 0 ? (
           <p className="ps-foot">No closed trade yet{target.market ? ` on ${target.market}` : ""}, so there is no day to show.{r.open ? ` ${r.open} position${r.open === 1 ? " is" : "s are"} open (${money(r.openPnl)}).` : ""}</p>
         ) : (<>
           <p className="dbd-lead">
@@ -195,6 +225,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                 + "that capital basis (the desk's Return % basis) with no compounding. A day is an IST day on which one of its real trades "
                 + "closed, as the desk counts its Trading days; days with none are left out."}
             </p>
+          ) : ownBasis && own?.note ? (
+            <p className="ps-foot">{own.note}</p>
           ) : ownBasis ? (
             <p className="ps-foot">
               {`Returns use the net P&L, after all costs, of all ${r.trades} closed trades${target.market ? ` on ${target.market}` : ""}, on `
@@ -214,11 +246,12 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <div className="pd-tile"><span className="ps-stat-label">Trading days</span><span className="pd-tile-val">{r.days.length}</span></div>
             <div className="pd-tile"><span className="ps-stat-label">Average daily profit</span><span className={`pd-tile-val ${tone(r.avgDay)}`}>{money(r.avgDay ?? 0)}</span></div>
           </div>
+          {target.extra}
 
           <div className="dbd-eq">
             <EquityCurve title={`Equity · ${target.id}`} pickLabel={eqSeries.length > 1 ? "Market" : "Strategy"} series={eqSeries}
               basis={eqWhose} kind={kind}
-              plotNote={`Cumulative net P&L of its closed ${real ? "real" : "paper"} trades${oneMarket} (${usd ? "USD" : "INR"})`} />
+              plotNote={`Cumulative net P&L of its closed ${real ? "real trade" : bt ?? "paper trade"}s${oneMarket} (${usd ? "USD" : "INR"})`} />
           </div>
 
           <h4 className="dbd-h">Daily performance</h4>
@@ -368,22 +401,28 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             <table className="ps-table dbd-table">
               <thead>
                 <tr>
-                  <th>Entered (IST)</th><th>Instrument</th>{manyMarkets && <th>Market</th>}<th>Side</th><th>Qty</th><th>Entry</th>
-                  <th>Exit / last</th><th>Left (IST)</th><th>Net P&amp;L</th><th>Why</th>
+                  <th>Entered (IST)</th><th>Instrument</th>{manyMarkets && <th>Market</th>}<th>Side</th><th>{own?.unit ? `Qty (${own.unit})` : "Qty"}</th><th>Entry</th>
+                  {has.stop && <th>Stop</th>}{has.target && <th>Target</th>}
+                  <th>{bt ? "Exit" : "Exit / last"}</th><th>Left (IST)</th>{has.held && <th>Held</th>}{has.net && <th>Net %</th>}{has.cost && <th>Costs %</th>}
+                  <th>Net P&amp;L</th>{has.after && <th>Money after</th>}<th>Why</th>
                 </tr>
               </thead>
               <tbody>
                 {history.map((t) => (
                   <tr key={t.id ?? `${t.mkt}-${t.sym}-${t.entry_t}-${t.side}`}>
-                    <td>{istTime(t.entry_t)}</td>
+                    <td data-sort={bt ? t.entry_t ?? "" : undefined}>{istTime(t.entry_t)}</td>
                     <td>{t.sym ?? "—"}</td>
                     {manyMarkets && <td>{t.mkt ?? "—"}</td>}
                     <td>{(t.side ?? 0) > 0 ? "Long" : "Short"}</td>
                     <td>{t.qty ?? "—"}</td>
                     <td>{price(t.entry)}</td>
+                    {has.stop && <td>{price(t.stopPx)}</td>}{has.target && <td>{price(t.targetPx)}</td>}
                     <td>{price(t.open ? t.last : t.exit)}</td>
-                    <td>{t.open ? "—" : istTime(t.exit_t)}</td>
+                    <td data-sort={bt ? t.exit_t ?? "" : undefined}>{t.open ? "—" : istTime(t.exit_t)}</td>
+                    {has.held && <td data-sort={t.heldSec ?? ""}>{heldText(t.heldSec)}</td>}
+                    {has.net && <td className={tone(t.netPct)}>{pct(t.netPct, 3)}</td>}{has.cost && <td>{t.costPct == null ? "—" : `${t.costPct < 0 ? "−" : ""}${Math.abs(t.costPct).toFixed(3)}%`}</td>}
                     <td className={tone(t.pnl)}>{money(t.pnl ?? 0)}</td>
+                    {has.after && <td>{t.moneyAfter == null ? "—" : bal(t.moneyAfter)}</td>}
                     <td>{t.open ? "Open" : `${REASON_LABEL[t.reason ?? ""] ?? t.reason ?? "—"}${t.sealed === false ? " (provisional)" : ""}`}</td>
                   </tr>
                 ))}
@@ -393,6 +432,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
           <p className="ps-foot">
             {angel ? "Every real trade here, newest first, net of Angel's charges; an open one shows its P&L now at the last price."
               : real ? "Every real trade of this strategy on this desk, newest first, after Delta's fees; an open one shows its P&L now at the last mark."
+              : bt ? `Every ${bt} of this strategy${target.market ? ` on ${target.market}` : ""}, newest first, net of all costs.`
               : `Every trade this strategy took${target.market ? ` on ${target.market}` : ""}, newest first, net of all costs; an open one shows its last price.`}
             {skippedN ? ` ${skippedN} signal${skippedN === 1 ? " was" : "s were"} not taken (the account could not size ${skippedN === 1 ? "it" : "them"}) and ${skippedN === 1 ? "is" : "are"} not listed.` : ""}
           </p>
@@ -408,6 +448,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
               not final yet; they are sealed after the close and never rewritten.
             </p>
           )}
+          {target.more}
         </>)}
       </div>
 
@@ -446,6 +487,10 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                     align-items: flex-start; overflow-y: auto; padding: 32px 16px; }
         .dbd-box { width: 100%; max-width: 900px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
                    padding: 18px 22px 22px; color: var(--text); outline: none; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); }
+        .dbd-box.dbd-wide { max-width: 1240px; }
+        .dbd-wide .dbd-head { flex-wrap: wrap; }
+        .dbd-wide .dbd-acts { flex: 0 1 auto; flex-wrap: wrap; }
+        .dbd-wide .ps-curve-svg { max-width: 860px; }
         .dbd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
         .dbd-acts { display: inline-flex; gap: 6px; flex: none; }
         .dbd-export { display: inline-flex; align-items: center; gap: 5px; }

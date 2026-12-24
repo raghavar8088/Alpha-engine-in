@@ -42,6 +42,8 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Stock Paper Trading", href: "/stock-paper-trading", hint: "paper broker on live prices" },
   { label: "F&O Paper Trading", href: "/stock-paper-trading/fno", hint: "options + futures, paper" },
   { label: "Strategy Factory", href: "/strategy-factory", hint: "546 composed strategies" },
+  { label: "Gold BACKTESTING", href: "/gold-backtesting", hint: "every gold strategy, version and trade tested" },
+  { label: "Top 20 Strategies (gold backtests)", href: "/gold-backtesting/top20", hint: "the 20 best and their 20 best versions" },
   { label: "Live Trading", href: "/live-trading", hint: "real-money desk" },
   { label: "Indian Market Option Live Trading", href: "/option-live-trading", hint: "real-money Nifty options on Angel One" },
   { label: "Option Paper Trades", href: "/option-paper-trading", hint: "option buying on ₹50,000 paper accounts, 1 lot" },
