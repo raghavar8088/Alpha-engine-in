@@ -79,7 +79,9 @@ export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | unde
       await Promise.all(list.map(async (s) => {
         try {
           const stamp = s.acct?.updated_at ?? "";
-          out.set(s.key, await loadTrades(s.id, stamp, REREAD_MS));
+          // an account the desk shows without a single trade has nothing to read (24 Dec 2026: 400 new gold books)
+          const none = s.acct && !s.acct.closed && !s.acct.open && !Object.keys(s.acct.skipped ?? {}).length;
+          out.set(s.key, none ? [] : await loadTrades(s.id, stamp, REREAD_MS));
         } catch {
           bad += 1;
         }
