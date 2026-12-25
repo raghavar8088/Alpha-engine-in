@@ -32,7 +32,9 @@ import { BX5_START } from "./bx02Top5Start";
 import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { cciStart } from "./cciGoldStart";
-import { G56_START, g56AllWeek } from "./gold56Start";
+import { g56AllWeek, g56Start } from "./gold56Start";
+import { GOLD20_START, gold20AllWeek } from "./goldTop20Start";
+import { TTT_START } from "./tripleTStart";
 import { GT10_START, GT_START, gtAllWeek } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { PR12T_START } from "./pr12TrendStart";
@@ -96,6 +98,7 @@ export function calendarOf(market: string): Cal | null {
 const ALL_WEEK = new Set(["sf0451_versions"]);
 type DayBook = { start: string | null; market: string; source?: string; id?: string };
 const calOf = (b: DayBook): Cal | null => ((b.source && ALL_WEEK.has(b.source)) || (b.source === "gold56_versions" && g56AllWeek(b.id ?? ""))
+  || (b.source === "gold_month_top20_10x" && gold20AllWeek(b.id ?? ""))
   || ((b.source === "gold_tuned_versions" || b.source === "gold_tuned_10x") && gtAllWeek(b.id ?? "")) ? "crypto" : calendarOf(b.market));
 
 function trades(cal: Cal, iso: string): boolean {
@@ -123,7 +126,9 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "th04_low") return TH4_START;
   if (source === "th04_top20") return T20_START;
   if (source === "sf0451_versions") return cciStart(id);
-  if (source === "gold56_versions") return G56_START;
+  if (source === "gold56_versions") return g56Start(id);
+  if (source === "gold_month_top20_10x") return GOLD20_START;
+  if (source === "triple_t") return TTT_START;
   if (source === "gold_tuned_versions") return GT_START;
   if (source === "gold_tuned_10x") return GT10_START;
   if (source === "gold_futures_10x") return GF10_START;

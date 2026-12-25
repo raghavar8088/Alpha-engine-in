@@ -16,6 +16,7 @@ A multi-leg option position (the Delta-options books, 10 Dec 2026) carries `marg
 exactly as before.
 An account may start with other money than Rs 10 lakh (catalog.ACCOUNT_CAPITAL), and a strategy that chooses its own size
 puts it on the trade (`fixed_qty`): the daily-win scalps, 24 Dec 2026. Every other account and trade has neither.
+The gold month's top 20 put the same rupees in every trade, ten times their first money (catalog.Money.value_inr, 25 Dec 2026).
 """
 
 from __future__ import annotations
@@ -131,6 +132,9 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
         q = math.floor(min(cfg.fixed_inr, free) / entry / cfg.step + 1e-9) * cfg.step
         if q <= 0:
             return 0.0, 0.0, "no cash left"
+        return q, q * entry * cfg.margin, None
+    if getattr(cfg, "value_inr", 0.0):     # the same value in every trade while the account has money, whatever it has made or lost
+        q = math.floor(cfg.value_inr / entry / cfg.step + 1e-9) * cfg.step
         return q, q * entry * cfg.margin, None
     if getattr(cfg, "notional_pct", 0.0):  # a fixed share of the money as the position's value (the history test's top 10)
         q = min(cfg.notional_pct * cash / entry, free / (cfg.margin * entry))

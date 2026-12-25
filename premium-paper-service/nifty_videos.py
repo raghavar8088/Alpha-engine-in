@@ -98,7 +98,7 @@ def true_range(H, L, C):
 
 
 def supertrend(H, L, C, n, mult):
-    """+1 while the line is below the price, -1 while it is above, bar by bar."""
+    """(the line, +1 while it is below the price and -1 while it is above), bar by bar."""
     a, hl2 = rma(true_range(H, L, C), n), (H + L) / 2.0
     up, dn = hl2 - mult * a, hl2 + mult * a
     N = len(C)
@@ -109,7 +109,7 @@ def supertrend(H, L, C, n, mult):
         fu[i] = max(up[i], fu[i - 1]) if (np.isfinite(fu[i - 1]) and C[i - 1] > fu[i - 1]) else up[i]
         fd[i] = min(dn[i], fd[i - 1]) if (np.isfinite(fd[i - 1]) and C[i - 1] < fd[i - 1]) else dn[i]
         d[i] = 1 if d[i - 1] == -1 and C[i] > fd[i - 1] else -1 if d[i - 1] == 1 and C[i] < fu[i - 1] else d[i - 1]
-    return d
+    return np.where(np.isfinite(a), np.where(d == 1, fu, fd), np.nan), d
 
 
 def adx(H, L, C, n=14):
@@ -216,19 +216,48 @@ class Index:
             keep = np.isfinite(C).ravel()
             if np.any(~keep[:-1] & keep[1:]):                                    # only the end of the last day may be missing
                 raise ValueError("NIFTY's minutes have a hole: no indicators")
-            self._memo["bars", tf] = {"H": H.ravel()[keep], "L": L.ravel()[keep], "C": C.ravel()[keep], "n": len(a)}
+            real = a[None, :] <= self.last[:, None]                              # False: after the day's last print
+            self._memo["bars", tf] = {"O": X[:, a, 0].ravel()[keep], "H": H.ravel()[keep], "L": L.ravel()[keep], "C": C.ravel()[keep],
+                                      "real": real.ravel()[keep], "n": len(a)}
         return self._memo["bars", tf]
+
+    def memo(self, key, make: Callable):
+        """make(), worked out once for this load of NIFTY's minutes."""
+        if key not in self._memo:
+            self._memo[key] = make()
+        return self._memo[key]
 
     def line(self, tf: int, what: str, *p):
         key = (what, tf) + p
         if key not in self._memo:
             b = self.bars(tf)
-            self._memo[key] = {"st": lambda: supertrend(b["H"], b["L"], b["C"], *p), "rsi": lambda: rsi(b["C"], *p),
+            self._memo[key] = {"st": lambda: supertrend(b["H"], b["L"], b["C"], *p)[1], "rsi": lambda: rsi(b["C"], *p),
                                "bb": lambda: bollinger(b["C"], *p), "adx": lambda: adx(b["H"], b["L"], b["C"], *p)}[what]()
         return self._memo[key]
 
 
 # ── one session ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def slots(chain) -> tuple[int, np.ndarray]:
+    """(09:15 of the chain's day, where each minute's snapshot is in it or -1)."""
+    d = date.fromisoformat(chain.date)
+    t0, at = int(datetime(d.year, d.month, d.day, 9, 15, tzinfo=IST).timestamp()), np.full(377, -1)
+    for i, u in enumerate((np.asarray(chain.t) - t0) // 60):
+        if 0 <= u < 377 and at[u] < 0:
+            at[u] = i
+    return t0, at
+
+
+def traded(q: dict, at: np.ndarray, exp: str | None) -> np.ndarray:
+    """Contracts of one expiry's options traded in each of the 375 minutes, calls and puts (NIFTY itself has no volume)."""
+    v = np.zeros(375)
+    for key, a in q.items():
+        if key[0] == exp:
+            c = np.where(at[:376] >= 0, a[np.maximum(at[:376], 0), 4], np.nan)
+            c[0] = 0.0                                                  # the day's count starts at the open
+            v += np.nan_to_num(np.maximum(np.diff(c), 0.0))
+    return v
+
 
 class Day:
     """One recorded session: `chain` (ze_opt.ChainDay), NIFTY's minutes, and what `session_before` says of the one before it.
@@ -236,15 +265,11 @@ class Day:
 
     def __init__(self, chain, index: Index, before: dict | None = None, holidays=(), now_t: float | None = None, closed: bool = True):
         self.date, self.q, self.before, self.closed = chain.date, chain.q, before, closed
-        d = date.fromisoformat(chain.date)
-        self.open_t = int(datetime(d.year, d.month, d.day, 9, 15, tzinfo=IST).timestamp())
-        self.chain_t, self.chain_spot = chain.t, chain.spot
-        self.at = np.full(377, -1)
-        for i, u in enumerate((np.asarray(chain.t) - self.open_t) // 60):
-            if 0 <= u < 377 and self.at[u] < 0:
-                self.at[u] = i
+        self.open_t, self.at = slots(chain)
+        self.chain_t, self.chain_spot, self.chain_vix = chain.t, chain.spot, chain.vix
         self.exps = sorted(e for e in chain.exp if e >= chain.date)
-        self.weekday = d.weekday()
+        self.weekday = date.fromisoformat(chain.date).weekday()
+        self.final = 359 if AUCTION[0] <= chain.date <= AUCTION[1] else 374                            # the last minute NIFTY has prints of its own
         self.left = trading_days_left(chain.date, self.exps[0], holidays) if self.exps else None        # 0 on the expiry day
         self.ix, self.i = index, index.pos.get(chain.date)
         have = np.flatnonzero(self.at >= 0)
@@ -255,7 +280,7 @@ class Day:
             self.upto = min(self.upto, int((now_t - SETTLE_S - self.open_t) // 60) - 1)
         self.X = self._candles()
         self._fwd: dict = {}
-        self._vol = None
+        self._memo: dict = {}
 
     def _candles(self):
         """NIFTY's minutes; past its last candle the chain's own NIFTY quotes stand in, for exits only (`known`)."""
@@ -320,16 +345,32 @@ class Day:
             return min(max(p, q[0]), q[1]) if p > 0 else (q[0] + q[1]) / 2
         return p if p > 0 else math.nan
 
+    def memo(self, key, make: Callable):
+        """make(), worked out once for this load of the session."""
+        if key not in self._memo:
+            self._memo[key] = make()
+        return self._memo[key]
+
+    def vix(self, k: int) -> float:
+        """India VIX at the end of minute k; NaN when unknown."""
+        u = self.seen_at(k + 1)
+        return float(self.chain_vix[self.at[u]]) if u is not None else math.nan
+
+    def held_for(self, day: str) -> int:
+        """Sessions from `day` to this one."""
+        return sum(day < d < self.date for d in self.ix.dates[-30:]) + 1 if day < self.date else 0
+
     def seen_at(self, u: int) -> int | None:
         """The newest snapshot by minute u, at most 3 minutes old."""
         return next((v for v in range(u, max(u - 4, -1), -1) if self.at[v] >= 0), None)
 
-    def by_premium(self, exp, cp, target: float, k: int, band: float | None = None):
-        """(strike, price) of the option within 8 strikes of ATM priced nearest `target` at the end of minute k."""
+    def by_premium(self, exp, cp, target: float, k: int, band: float | None = None, only: int = 0, steps: int = 8):
+        """(strike, price) of the option within 8 strikes of ATM priced nearest `target` at the end of minute k. band: at most this share of
+        `target` away; only: +1 not below it, -1 not above it."""
         u, atm, best = self.seen_at(k + 1), self.atm(k), None
-        for K in range(atm - 400, atm + 401, 50):
+        for K in range(atm - 50 * steps, atm + 50 * steps + 1, 50):
             p = self.price((exp, float(K), cp), u) if u is not None else math.nan
-            if p == p and (best is None or abs(p - target) < abs(best[1] - target)):
+            if p == p and only * (p - target) >= 0 and (best is None or abs(p - target) < abs(best[1] - target)):
                 best = (K, p)
         return None if best is None or (band is not None and abs(best[1] - target) > target * band) else best
 
@@ -362,16 +403,8 @@ class Day:
         return tot
 
     def volume(self, m: int) -> float:
-        """Contracts of this week's options traded in minute m, calls and puts (NIFTY itself has no volume)."""
-        if self._vol is None:
-            v = np.zeros(375)
-            for key, a in self.q.items():
-                if key[0] == self.exps[0]:
-                    c = np.where(self.at[:376] >= 0, a[np.maximum(self.at[:376], 0), 4], np.nan)
-                    c[0] = 0.0                                          # the day's count starts at the open
-                    v += np.nan_to_num(np.maximum(np.diff(c), 0.0))
-            self._vol = v
-        return float(self._vol[m])
+        """Contracts of this week's options traded in minute m, calls and puts."""
+        return float(self.memo("vol", lambda: traded(self.q, self.at, self.exps[0]))[m])
 
     # prices for legs the recorder no longer has, and for what happened inside a minute
     def forward(self, exp, u: int) -> float:
@@ -448,43 +481,87 @@ class Day:
         return a, max(lo, .05), hi
 
 
+def last_candles(chain, exps: list, n: int = 40) -> dict:
+    """{contract: the first and the last price of each of the last n minutes in which it traded} for the expiries given."""
+    at, out = slots(chain)[1], {}
+    for (e, K, cp), a in chain.q.items():
+        if e in exps:
+            p, v = (np.where(at[:376] >= 0, a[np.maximum(at[:376], 0), c], np.nan) for c in (0, 4))
+            with np.errstate(invalid="ignore"):
+                m = np.flatnonzero((np.diff(v) > 0) & (p[:-1] > 0) & (p[1:] > 0))[-n:]
+            out[f"{e}|{int(K)}|{cp}"] = [[round(float(p[j]), 2), round(float(p[j + 1]), 2)] for j in m]
+    return out
+
+
 def closing(chain) -> dict:
-    """What the next session needs from this one: its nearest expiry and every contract's last open interest."""
+    """What the next session needs from this one: its nearest expiry, every contract's last open interest, the options' volume by minute, and
+    the last candles of the two nearest expiries."""
     exps = sorted(e for e in chain.exp if e >= chain.date)
     oi = {}
     for (e, K, cp), a in chain.q.items():
         x = a[:, 3][np.isfinite(a[:, 3])]
         if len(x):
             oi[f"{e}|{int(K)}|{cp}"] = float(x[-1])
-    return {"date": chain.date, "seen": chain.date, "exp": exps[0] if exps else None, "oi": oi}
+    return {"date": chain.date, "seen": chain.date, "exp": exps[0] if exps else None, "oi": oi,
+            "vol": traded(chain.q, slots(chain)[1], exps[0] if exps else None).tolist(), "px": last_candles(chain, exps[:2])}
 
 
 # ── one book ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def leg(cp: str, K: float, exp: str, side: int, stop: float | None = None, gain: float | None = None, tag: str = "") -> dict:
-    """stop: % of the fill price against the leg; gain: points for it."""
-    return {"cp": cp, "K": float(K), "exp": exp, "side": side, "sl": stop, "tp": gain, "tag": tag}
+def leg(cp: str, K: float, exp: str, side: int, stop=None, gain=None, tag: str = "", trail=None) -> dict:
+    """stop: % of the fill price against the leg; gain: points for it; either may be ("pct", %), ("pts", points) or ("at", price) instead.
+    trail (bought legs): (start, distance), a stop that follows the best price at a minute's end once that is `start` points above the fill;
+    the distance in points or ("pct", % of the fill)."""
+    return {"cp": cp, "K": float(K), "exp": exp, "side": side, "sl": stop, "tp": gain, "tag": tag, "tr": trail}
+
+
+def level(spec, unit: str, px: float, way: int) -> float | None:
+    """The price of a leg's stop or target for a fill at px, above it (way +1) or below it (-1)."""
+    if not spec:
+        return None
+    kind, v = spec if isinstance(spec, (list, tuple)) else (unit, spec)
+    return v if kind == "at" else px * (1 + way * v / 100) if kind == "pct" else px + way * v
 
 
 def key_of(x: dict) -> tuple:
     return x["exp"], x["K"], x["cp"]
 
 
+def net_of(x: dict, end: float, lots: int = 1) -> tuple[float, float]:
+    """(rupees before charges, charges) of a leg closed at `end`."""
+    n, s = LOT * lots, x["side"]
+    return s * (end - x["in"]) * n, fees((x["in"] if s > 0 else end) * n, (end if s > 0 else x["in"]) * n)
+
+
 class Book:
     """One strategy's position, worked forward minute by minute. A position ("group") is one or more legs opened together:
       istop / itgt   out when NIFTY touches the level;       cstop   out on a 1-minute NIFTY close beyond it;
+      bstop          (minutes, level): out on the close beyond it of a NIFTY candle of that many minutes from 09:15;
       flip           (minutes, n, multiple): out when that Supertrend turns against `view`;
-      xmin, until    the time exit: snapshot xmin of the entry day ("day"), of the session after it ("next") or of the expiry day."""
+      x              what the rule's own exit (Rule.out) needs to know;
+      xmin, until    the time exit: snapshot xmin of the entry day ("day"), of the session after it ("next"), of the expiry day ("expiry")
+                     or of the nth session after it (a number; an expiry before that ends it at 15:29)."""
 
     def __init__(self, rule: "Rule", state: dict | None = None, start_t: float = 0, cut_t: float = 0):
         self.rule, self.start_t, self.cut_t = rule, start_t, cut_t
         self.s = state or {"day": "", "done": -1, "over": True, "mem": {}, "groups": [], "fate": {}}
+        self.s.setdefault("keep", {})
 
     # what a rule may ask
     @property
     def mem(self) -> dict:
         """What the rule remembers until the session ends."""
         return self.s["mem"]
+
+    @property
+    def keep(self) -> dict:
+        """What it remembers from session to session."""
+        return self.s["keep"]
+
+    @property
+    def fills(self) -> int:
+        """Positions taken today."""
+        return self.mem.get("fills", 0)
 
     @property
     def busy(self) -> bool:
@@ -497,11 +574,30 @@ class Book:
     def holds(self, cp: str) -> bool:
         return any(x["cp"] == cp and x.get("in") is not None and x.get("out") is None for g in self.s["groups"] for x in g["legs"])
 
-    def open(self, D: Day, k: int, legs: list, say: str, view: int = 0, xmin: int = 360, until: str = "day", **out) -> None:
+    def waits(self, cp: str) -> bool:
+        """That side is held, or its order is on the way."""
+        return any(x["cp"] == cp and x.get("out") is None for g in self.s["groups"] if not g.get("shut") for x in g["legs"])
+
+    def stopped(self, D: Day, k: int, cp: str) -> bool:
+        """That side's own stop was hit in minute k."""
+        return any(x["cp"] == cp and x.get("out_day") == D.date and x["out_u"] == k + 1 and x["why"].startswith(("stop", "trailing stop"))
+                   for g in self.s["groups"] for x in g["legs"])
+
+    def open(self, D: Day, k: int, legs: list, say: str, view: int = 0, xmin: int = 360, until: str | int = "day", **out) -> None:
         """Order a position from what is known at the end of minute k."""
         self.saw(D, k)
         self.s["groups"].append({"day": D.date, "k": k, "legs": legs, "say": say, "view": view, "xmin": xmin, "until": until,
                                  "istop": None, "itgt": None, "cstop": None, "flip": None, **out})
+
+    def rest(self, D: Day, k: int, cp: str, K: float, exp: str, above: float, last: int, xmin: int, say: str, stop=None, gain=None, trail=None,
+             one: bool = False) -> None:
+        """Leave a buy order at the exchange from the end of minute k through minute `last`: bought when the option trades at `above`, sold by
+        snapshot xmin of the day; one: the first of the orders to be filled cancels the others."""
+        if D.t_of(k + 1) < self.cut_t:
+            return self.saw(D, k, "the desk saw it too late")
+        return self.mem.setdefault("rest", []).append({
+            "cp": cp, "K": float(K), "exp": exp, "level": round(above, 2), "from": k + 1, "until": last, "sl": stop, "tp": gain, "tr": trail,
+            "xmin": xmin, "hold": "day", "one": one, "tag": "", "say": say})
 
     def saw(self, D: Day, k: int, why: str | None = None) -> None:
         """The rule's setup came at the end of minute k (for the page); why: it was not taken."""
@@ -546,8 +642,11 @@ class Book:
             if not g.get("shut") and g["legs"][0].get("in") is None:
                 self._fill(D, g, u)
             for x in g["legs"]:
-                if x.get("in") is not None and x.get("out") is None and (p := D.price(key_of(x), u)) == p:
+                if x.get("in") is None or x.get("out") is not None:
+                    continue
+                if (p := D.price(key_of(x), u)) == p:
                     x["seen"] = [p, D.forward(x["exp"], u), D.years(x["exp"], u), D.nifty(u)]
+                self._follow(x, p if p == p or not x.get("tr") else D.worth(x, u)[0])
 
     def _fill(self, D: Day, g: dict, u: int) -> None:
         """All legs at once on the first snapshot that quotes every one of them."""
@@ -560,12 +659,27 @@ class Book:
             return self._drop(g, "the desk saw it too late")
         for x, q in zip(g["legs"], qs):
             self._in(D, x, u, q[1] if x["side"] > 0 else q[0])
+        self.mem["fills"] = self.fills + 1
         self.s["fate"].update(taken=True, why=None)
 
     def _in(self, D: Day, x: dict, u: int, px: float) -> None:
-        x.update({"in": px, "in_u": u, "in_t": D.t_of(u), "in_day": D.date, "mark": px,
-                  "stop": round(px * (1 - x["side"] * x["sl"] / 100), 2) if x["sl"] else None,
-                  "tgt": round(px + x["side"] * x["tp"], 2) if x["tp"] else None})
+        s = x["side"]
+        stop, goal = level(x["sl"], "pct", px, -s), level(x["tp"], "pts", px, s)
+        x.update({"in": px, "in_u": u, "in_t": D.t_of(u), "in_day": D.date, "mark": px, "best": px, "risk": abs(stop - px) if stop else None,
+                  "stop": round(stop, 2) if stop else None, "tgt": round(goal, 2) if goal else None})
+        self._follow(x, px)
+        x["moved"] = False
+
+    @staticmethod
+    def _follow(x: dict, p: float) -> None:
+        """The leg's best price at a minute's end, and the trailing stop behind it."""
+        if p == p:
+            x["best"] = max(x.get("best", x["in"]), p) if x["side"] > 0 else min(x.get("best", x["in"]), p)
+        if x.get("tr"):
+            start, far = x["tr"]
+            far = x["in"] * far[1] / 100 if isinstance(far, (list, tuple)) else far
+            if x["best"] - x["in"] >= start and round(x["best"] - far, 2) > (x["stop"] or 0.0):
+                x["stop"], x["moved"] = round(x["best"] - far, 2), True
 
     def _drop(self, g: dict, why: str) -> None:
         g["shut"] = True
@@ -575,9 +689,11 @@ class Book:
         x.update({"out": max(px, 0.0), "out_u": u, "out_t": D.t_of(u), "out_day": D.date, "why": why + (" (price estimated)" if est else "")})
         for o in self.mem.get("rest", []):                                    # that side may be bought again from the next minute
             if o["cp"] == x["cp"]:
-                o["from"] = max(o["from"], u if why in ("stop", "target") else u + 1)
+                o["from"] = max(o["from"], u if why in ("stop", "trailing stop", "target") else u + 1)
         if all(y.get("out") is not None for y in g["legs"]):
             g["shut"] = True
+            made = sum(a - b for a, b in (net_of(y, y["out"]) for y in g["legs"]))
+            self.mem["lost"] = self.mem.get("lost", 0) + 1 if made <= 0 else 0                                       # losing positions in a row today
 
     def _orders(self, D: Day, g: dict, m: int) -> None:
         """The legs' own stops and targets, resting at the exchange, against what minute m traded at. The stop counts first."""
@@ -593,7 +709,7 @@ class Book:
             est = not (D.on_grid(key_of(x), m) or D.on_grid(key_of(x), m + 1))
             if x["stop"] and (lo <= x["stop"] if s > 0 else hi >= x["stop"]):
                 at = min(first, x["stop"]) if s > 0 else max(first, x["stop"])
-                self._out(D, g, x, m + 1, at - s * gap, "stop", est)
+                self._out(D, g, x, m + 1, at - s * gap, "trailing stop" if x.get("moved") else "stop", est)
             elif x["tgt"] and (hi >= x["tgt"] + .05 if s > 0 else lo <= x["tgt"] - .05):
                 self._out(D, g, x, m + 1, max(first, x["tgt"]) if s > 0 else min(first, x["tgt"]), "target", est)
             if x.get("out") is not None:
@@ -603,8 +719,13 @@ class Book:
         """Why the position is over at the end of minute m."""
         if g.get("shut"):
             return None
-        due = g["xmin"] if (g["until"] == "day" and D.date == g["day"]) or (g["until"] == "next" and D.date > g["day"]) \
-            or (g["until"] == "expiry" and D.date == g["legs"][0]["exp"]) else 0 if g["until"] == "day" else None
+        until, ends = g["until"], D.date == g["legs"][0]["exp"]
+        if isinstance(until, int):
+            n = D.held_for(g["day"])
+            due = g["xmin"] if n == until else 0 if n > until else 374 if ends else None
+        else:
+            due = g["xmin"] if (until == "day" and D.date == g["day"]) or (until == "next" and D.date > g["day"]) or (until == "expiry" and ends) \
+                else 0 if until == "day" else None
         _, h, l, c = (float(x) for x in D.X[m])
         if (g["day"] != D.date or g["legs"][0]["in_u"] <= m) and (due is None or m < due):
             v = g["view"]
@@ -614,9 +735,13 @@ class Book:
                 return "target"
             if g["cstop"] is not None and (c < g["cstop"] if v > 0 else c > g["cstop"]):
                 return "stop"
+            if g.get("bstop") and (m + 1) % g["bstop"][0] == 0 and (c < g["bstop"][1] if v > 0 else c > g["bstop"][1]):
+                return "stop"
             if g["flip"] and m <= D.known and (m + 1) % g["flip"][0] == 0 and \
                     D.ix.line(g["flip"][0], "st", *g["flip"][1:])[self.bar(D, g["flip"][0], m)] == -v:
                 return "Supertrend turned"
+            if self.rule.out and (why := self.rule.out(self, D, g, m)):
+                return why
         return "time" if due is not None and m + 1 >= due else None
 
     @staticmethod
@@ -677,12 +802,22 @@ class Book:
                 continue
             o["done"] = True
             q = D.quote(key, m) or D.quote(key, m + 1)
-            x = leg(o["cp"], o["K"], o["exp"], 1, o["sl"], o["tp"], o["tag"])
-            self._in(D, x, m + 1, round(max(r[0], o["level"]) + max(slip(o["level"]), q[1] - q[0] if q else 0.0), 2))
+            gap = max(slip(o["level"]), q[1] - q[0] if q else 0.0)
+            x = leg(o["cp"], o["K"], o["exp"], 1, o["sl"], o["tp"], o["tag"], o.get("tr"))
+            self._in(D, x, m + 1, round(max(r[0], o["level"]) + gap, 2))
             self.saw(D, m)
             self.s["fate"].update(taken=True, why=None)
-            self.s["groups"].append({"day": D.date, "k": m, "legs": [x], "say": o["say"], "view": 1 if o["cp"] == "C" else -1, "xmin": o["xmin"],
-                                     "until": "next", "istop": None, "itgt": None, "cstop": None, "flip": None})
+            self.mem["fills"] = self.fills + 1
+            g = {"day": D.date, "k": m, "legs": [x], "say": o["say"], "view": 1 if o["cp"] == "C" else -1, "xmin": o["xmin"],
+                 "until": o.get("hold", "next"), "istop": None, "itgt": None, "cstop": None, "flip": None}
+            self.s["groups"].append(g)
+            p = D.price(key, m + 1)                                           # bought and already back through its stop within the minute
+            if x["stop"] and p <= x["stop"]:
+                self._out(D, g, x, m + 1, x["stop"] - gap, "stop")
+                self.mem.update(free=max(self.mem.get("free", 0), m), ended="stop")
+            if o.get("one"):
+                for y in self.mem["rest"]:
+                    y["done"] = True
 
     # the ledger
     def mark(self, D: Day) -> None:
@@ -693,28 +828,27 @@ class Book:
                     px = (self._value(D, x, u)[0] for u in range(min(self.s["done"] + 1, 376), -1, -1))
                     x["mark"] = next((round(p, 2) for p in px if p == p), x["mark"])
 
-    def docs(self, market: str) -> list[dict]:
-        """Ledger documents, one a leg: always one lot, r_net carrying that lot's exact charges."""
-        out = []
+    def docs(self, market: str, acct: str | None = None, lots: int = 1) -> list[dict]:
+        """Ledger documents of an account, one a leg: always `lots` lots, r_net carrying their exact charges."""
+        out, acct, n_q = [], acct or self.rule.id, LOT * lots
         for g in self.s["groups"]:
             for n, x in enumerate(g["legs"], 1):
                 if x.get("in") is None:
                     continue
                 is_open, s = x.get("out") is None, x["side"]
                 end = x["mark"] if is_open else x["out"]
-                gross = s * (end - x["in"]) * LOT
-                fee = fees((x["in"] if s > 0 else end) * LOT, (end if s > 0 else x["in"]) * LOT)
-                unit = x["in"] if s > 0 else x["in"] * (x["sl"] / 100 if x["sl"] else 2.0)       # at risk: the premium, or to the stop
+                gross, fee = net_of(x, end, lots)
+                unit = x["in"] if s > 0 else x.get("risk") or x["in"] * 2.0                          # at risk: the premium, or to the stop
                 unit = round(max(unit, .05), 4)                                                  # (no stop: to three times the price)
                 sym = f"NIFTY {datetime.strptime(x['exp'], '%Y-%m-%d').strftime('%d%b%y').upper()} {int(x['K'])} {x['cp']}E"
                 out.append({
-                    "_id": f"{self.rule.id}|{market}|{sym}|{x['in_t']}|{s}", "acct": self.rule.id, "book": f"{self.rule.id}|{market}",
+                    "_id": f"{acct}|{market}|{sym}|{x['in_t']}|{s}", "acct": acct, "book": f"{acct}|{market}",
                     "mkt": market, "sym": sym, "variant": "V0", "side": s, "date": x["in_day"], "entry_t": x["in_t"],
                     "setup": g["say"] + (f" · {x['tag']}" if x["tag"] else "") + (f" · leg {n} of {len(g['legs'])}" if len(g["legs"]) > 1 else ""),
                     "exit_t": None if is_open else x["out_t"], "exit_date": self.s["day"] if is_open else x["out_day"],
                     "entry": round(x["in"], 2), "stop": x["stop"], "target": x["tgt"], "exit": round(end, 2),
-                    "reason": "open" if is_open else x["why"], "unit": unit, "fixed_qty": LOT,
-                    "r_net": (gross - fee) / unit / LOT, "r_gross": gross / unit / LOT, "cost_r": fee / unit / LOT, "open": is_open, "last": round(x["mark"], 2),
+                    "reason": "open" if is_open else x["why"], "unit": unit, "fixed_qty": n_q,
+                    "r_net": (gross - fee) / unit / n_q, "r_gross": gross / unit / n_q, "cost_r": fee / unit / n_q, "open": is_open, "last": round(x["mark"], 2),
                     "rank": None})
         return out
 
@@ -886,18 +1020,20 @@ def ten_oclock(b: Book, D: Day, k: int) -> None:
            s, min(mm(1515), k + 1 + 120), istop=stop, itgt=tgt)
 
 
-def tomorrow_buy(b: Book, D: Day, k: int) -> None:
-    """287-1: the call and the put nearest Rs 62.5 at 09:20, each bought if it rises 50%, sold at 09:25 the next day."""
-    if k != mm(920) - 1:
-        return
-    e = D.exps[1] if D.left == 0 else D.exps[0]
-    late, rest = D.t_of(k + 1) < b.cut_t, []
-    for cp in "CP":
-        got = D.by_premium(e, cp, 62.5, k, .20)
-        if got and not late:
-            rest.append({"cp": cp, "K": float(got[0]), "exp": e, "level": round(got[1] * 1.5, 2), "from": k + 1, "until": mm(1500), "sl": 50.0, "tp": 75.0,
-                         "xmin": mm(925), "tag": "", "say": f"Up 50% from {got[1]:.1f} at 9:20"})
-    b.mem["rest"] = rest
+def tomorrow_buy(price: float, band: float, gain: float | None) -> Callable:
+    """287-1, 088-1, 090-1: the call and the put nearest that price at 09:20, each bought if it rises 50%, sold at 09:25 the next day."""
+    def at(b: Book, D: Day, k: int) -> None:
+        if k != mm(920) - 1:
+            return
+        e = D.exps[1] if D.left == 0 else D.exps[0]
+        late, rest = D.t_of(k + 1) < b.cut_t, []
+        for cp in "CP":
+            got = D.by_premium(e, cp, price, k, band)
+            if got and not late:
+                rest.append({"cp": cp, "K": float(got[0]), "exp": e, "level": round(got[1] * 1.5, 2), "from": k + 1, "until": mm(1500), "sl": 50.0, "tp": gain,
+                             "xmin": mm(925), "tag": "", "say": f"Up 50% from {got[1]:.1f} at 9:20"})
+        b.mem["rest"] = rest
+    return at
 
 
 @dataclass(frozen=True)
@@ -906,6 +1042,7 @@ class Rule:
     sid: str                                     # the study's number: video-strategy
     market: str                                  # NIFTY_OPT: buys only; NIFTY_OPTS: sells (with a hedge or without)
     at: Callable = field(repr=False)
+    out: Callable | None = field(default=None, repr=False)               # out(book, day, group, m): its own reason to close at the end of minute m
 
 
 RULES = (
@@ -920,7 +1057,7 @@ RULES = (
     Rule("NV-107-3", "107-3", "NIFTY_OPT", oversold_put),
     Rule("NV-034-1", "034-1", "NIFTY_OPT", second_quarter),
     Rule("NV-237-1", "237-1", "NIFTY_OPT", ten_oclock),
-    Rule("NV-287-1", "287-1", "NIFTY_OPT", tomorrow_buy),
+    Rule("NV-287-1", "287-1", "NIFTY_OPT", tomorrow_buy(62.5, .20, 75.0)),
 )
 BY_ID = {r.id: r for r in RULES}
 
@@ -943,7 +1080,7 @@ def save_json(path: Path, d: dict) -> None:
 
 def session_before(day: str, index: Index, files: dict, folder: Path, load) -> dict | None:
     """The session before `day` (`date`): what `closing` says of its recorded chain, worked out once and kept. Not recorded: only the
-    nearest expiry the last recorded session (`seen`) knew of, no open interest."""
+    nearest expiry the last recorded session (`seen`) knew of, no open interest, no volume and no candles."""
     older = [d for d in index.dates if d < day]
     seen = next((d for d in reversed(older[-5:]) if d in files), None)
     if seen is None:
@@ -957,4 +1094,4 @@ def session_before(day: str, index: Index, files: dict, folder: Path, load) -> d
             return None
         out = closing(ch)
         save_json(path, out)
-    return {**out, "date": older[-1], "oi": out["oi"] if seen == older[-1] else {}}
+    return {**out, "date": older[-1]} if seen == older[-1] else {**out, "date": older[-1], "oi": {}, "vol": [], "px": {}}

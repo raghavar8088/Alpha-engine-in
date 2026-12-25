@@ -3,14 +3,14 @@
 The owner's ask (24 Dec 2026), on the tables of the gold studies: "add these strategies for paper trading in the Premium
 Strategies module". catalog.G56_STRATEGIES holds what this desk did not trade yet:
   originals  eight Strategy Factory strategies of the best twenty on Delta since June 2026 (the other twelve of that table already
-             have their books here)
+             have their books here), and since 25 Dec 2026 four on 4-hour bars that both gold desks trade (catalog.G56B_IDS)
   versions   one version a strategy: the best of June - December 2026 (backend/research/delta_bt/gold20.py, N...) and the best of
              2009 - 2026 (gold56.py, O...). PR-12's version O002 has a book of its own and is not here
   groups     twelve groups of three to five originals, the money split equally
 None of them passed a luck test: forward paper books, never approved for real money.
 
   the paper trades   a Factory strategy (SF...): the Factory's own decision code (backend/app/services/strategy_factory, unchanged) on
-                     30 and 45-minute bars of every Delta XAUTUSD minute, weekends too, traded as the Gold Desk's tab trades it
+                     30-minute, 45-minute and 4-hour bars of every Delta XAUTUSD minute, weekends too, traded as the Gold Desk's tab trades it
                      (delta_bt/sf_layer1.replay, "tab"). Any other strategy: the trades its own book on this desk has recorded
   the version        its entry filters (versions.masks, versions2.masks2: the last CLOSED hour or day before the entry) and its exit
                      change (versions2.apply2)
@@ -32,6 +32,7 @@ import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -43,19 +44,29 @@ MARKET = "XAUTUSD"
 HOUR, DAY = 3600, 86400
 FILE_V = 1
 
-TF_S = {"30m": 1800, "45m": 2700, "4h": 14400}
-WINDOW = {"30m": 600, "45m": 400}                # closed bars the tab reads
+TF_S = {"5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "4h": 14400, "1d": 86400}
+WINDOW = {"5m": 600, "15m": 600, "30m": 600, "45m": 400, "1h": 600, "4h": 600}     # closed bars the tab reads
 HTF_LIMIT = 400
-MAX_HOLD_BARS = 64                               # strategy_factory.backtest.DEFAULT_MAX_HOLD, 30m and 45m
+MAX_HOLD_BARS = {"5m": 96, "15m": 80, "30m": 64, "45m": 64, "1h": 60, "4h": 45}        # strategy_factory.backtest.DEFAULT_MAX_HOLD
+# XAUTUSD's 4-hour bars from 17 April to 1 October 2026 00:00 UTC, of Delta's own minutes (the backtest's store): this module reads the desk's
+# minutes from 1 October on (cci_versions.SINCE_YM), and a 4-hour strategy judges its last 600 bars, a hundred days
+SEED = Path(__file__).resolve().parent / "gold_4h_seed.npz"
+SEEDED = ("4h", "1d")
 SEEN_S = 60                                      # the tab acts this long after a bar's close
 
 _u = lambda s: int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())      # noqa: E731
 REPLAY_FROM = {"SF0156": _u("2026-12-12T00:00"), "SF0205": _u("2026-12-11T00:00"), "SF0228": _u("2026-12-10T12:00"),
                "SF0324": _u("2026-12-11T00:00"), "SF0355": _u("2026-12-14T12:00"), "SF0419": _u("2026-12-12T00:00"),
                "SF0426": _u("2026-12-11T00:00"), "SF0451": _u("2026-12-11T00:00"), "SF0466": _u("2026-12-11T00:00"),
-               "SF0497": _u("2026-12-12T00:00")}
+               "SF0497": _u("2026-12-12T00:00"), "SF0484": _u("2026-12-12T00:00"), "SF0469": _u("2026-12-12T00:00"),
+               "SF0023": _u("2026-12-10T00:00"), "SF0310": _u("2026-12-12T00:00"),
+               # only gold_top20.py's (25 Dec 2026): a moment the replay of the month before it was flat
+               "SF0385": _u("2026-12-24T10:00"), "SF0352": _u("2026-12-24T20:00"), "SF0265": _u("2026-12-25T03:00"),
+               "SF0117": _u("2026-12-24T12:00"), "SF0206": _u("2026-12-24T00:00"), "SF0408": _u("2026-12-24T22:00"),
+               "SF0384": _u("2026-12-25T03:00"), "SF0309": _u("2026-12-24T00:00")}
 TF_OF = {"SF0156": "30m", "SF0205": "45m", "SF0228": "30m", "SF0324": "45m", "SF0355": "45m", "SF0419": "45m", "SF0426": "30m",
-         "SF0451": "45m", "SF0466": "30m", "SF0497": "30m"}
+         "SF0451": "45m", "SF0466": "30m", "SF0497": "30m", "SF0484": "4h", "SF0469": "4h", "SF0023": "4h", "SF0310": "4h",
+         "SF0385": "15m", "SF0352": "5m", "SF0265": "5m", "SF0117": "45m", "SF0206": "1h", "SF0408": "5m", "SF0384": "5m", "SF0309": "1h"}
 
 # (entry delay, exit delay, a paper trade shorter than this is not copied), seconds: live_copy.delays, the median
 LAG = {"SF": (21.0, 21.0, 0.0), "premium": (147.0, 229.7, 30.0)}
@@ -139,7 +150,35 @@ def factory():
 
 
 def bars(m, tf: str) -> dict:
-    """Buckets anchored to UTC midnight, from every minute."""
+    """Buckets anchored to UTC midnight, from every minute; 4-hour and daily ones begin with the seed's."""
+    if tf in SEEDED:
+        return _seeded(m, tf)
+    return _buckets(m, tf)
+
+
+def _seeded(m, tf: str) -> dict:
+    try:
+        with np.load(SEED) as z:
+            old = {k: z[k] for k in ("ts", "o", "h", "l", "c", "v")}
+    except Exception:  # noqa: BLE001 - without it the 4-hour strategies wait for bars of their own; every other book goes on
+        return _buckets(m, tf)
+    cut = int(old["ts"][-1]) + TF_S["4h"]                          # a midnight, UTC
+    a = int(np.searchsorted(m.t, cut))
+    if int(m.t[0]) > cut + 60 * 60:                               # minutes are missing in between: no bars out of thin air
+        return _buckets(m, tf)
+    day = old["ts"] // TF_S[tf] * TF_S[tf]
+    i0 = np.flatnonzero(np.r_[True, day[1:] != day[:-1]])
+    i1 = np.r_[i0[1:], len(day)]
+    old = {"ts": day[i0], "o": old["o"][i0], "h": np.maximum.reduceat(old["h"], i0), "l": np.minimum.reduceat(old["l"], i0), "c": old["c"][i1 - 1],
+           "v": np.add.reduceat(old["v"], i0)}
+    old["end"] = old["ts"] + TF_S[tf]
+    if a >= len(m.t):
+        return old
+    new = _buckets(SimpleNamespace(**{k: getattr(m, k)[a:] for k in "tohlcv"}), tf)
+    return {k: np.r_[old[k], new[k]] for k in new}
+
+
+def _buckets(m, tf: str) -> dict:
     sec = TF_S[tf]
     start = m.t // DAY * DAY + (m.t % DAY) // sec * sec
     i0 = np.flatnonzero(np.r_[True, start[1:] != start[:-1]])
@@ -153,10 +192,10 @@ def _objs(b: dict, a: int, z: int) -> list:
                 float(b["c"][i]), float(b["v"][i])) for i in range(max(a, 0), z)]
 
 
-def signals(m, B: dict, path: Path | None, from_t: dict = REPLAY_FROM) -> dict:
+def signals(m, B: dict, path: Path | None, from_t: dict = REPLAY_FROM, sids: tuple | None = None) -> dict:
     """{sid: {bar close: (side, stop, target)}} of every bar closed since the replay's start whose entry minute is here. What an
-    earlier pass worked out is read from `path` and never worked out again."""
-    sids = [s for s in TF_OF if s in MEMBERS]
+    earlier pass worked out is read from `path` and never worked out again; `sids`: others than this module's, in a file of their own."""
+    sids = [s for s in TF_OF if s in (MEMBERS if sids is None else sids)]
     kept: dict = {}
     if path is not None and path.exists():
         try:
@@ -223,7 +262,7 @@ def factory_trades(sid: str, sig: dict, m, b: dict, start_t: int | None = None) 
                 p.update(reason="stoploss", exit_t=seen)
             elif (b["h"][i] >= p["_target"]) if s > 0 else (b["l"][i] <= p["_target"]):
                 p.update(reason="target", exit_t=seen)
-            elif p["held"] >= MAX_HOLD_BARS:
+            elif p["held"] >= MAX_HOLD_BARS[TF_OF[sid]]:
                 r = CV._row(m, seen)
                 if r < n:
                     p.update(reason="max_hold", exit_t=int(m.t[r]))

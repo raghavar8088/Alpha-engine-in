@@ -33,6 +33,8 @@ const GoldScalp = dynamic(() => import("./GoldScalp"), { ssr: false, loading: ()
 const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the option strategies…</p> });
 const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the history test's backtests…</p> });
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
+const GoldTop20 = dynamic(() => import("./GoldTop20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the month&apos;s table at 10x…</p> });
+const TripleT = dynamic(() => import("./TripleT"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Triple T backtest…</p> });
 const GoldFutures = dynamic(() => import("./GoldFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest tables at 10x…</p> });
 const GoldTuned10 = dynamic(() => import("./GoldTuned10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest at 10x…</p> });
 const GoldTuned = dynamic(() => import("./GoldTuned"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 backtest tables…</p> });
@@ -171,10 +173,10 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -265,6 +267,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
           </button>
+          <button role="tab" aria-selected={goldView === "g20"} className={`ps-chip${goldView === "g20" ? " on" : ""}`} onClick={() => setGoldView("g20")}>
+            Top 20 of the last month at 10x (new){goldBooks.gold_month_top20_10x ? ` · ${goldBooks.gold_month_top20_10x}` : ""}
+          </button>
           <button role="tab" aria-selected={goldView === "gf10"} className={`ps-chip${goldView === "gf10" ? " on" : ""}`} onClick={() => setGoldView("gf10")}>
             Gold futures strategies at 10x (YouTube, new){goldBooks.gold_futures_10x ? ` · ${goldBooks.gold_futures_10x}` : ""}
           </button>
@@ -307,6 +312,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Crypto views">
           <button role="tab" aria-selected={cryptoView === "accounts"} className={`ps-chip${cryptoView === "accounts" ? " on" : ""}`} onClick={() => setCryptoView("accounts")}>
             All crypto paper accounts{cryptoBooks.all ? ` · ${cryptoBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={cryptoView === "ttt"} className={`ps-chip${cryptoView === "ttt" ? " on" : ""}`} onClick={() => setCryptoView("ttt")}>
+            Triple T, held longer · BTC and ETH (new){cryptoBooks.triple_t ? ` · ${cryptoBooks.triple_t}` : ""}
           </button>
           <button role="tab" aria-selected={cryptoView === "dxo"} className={`ps-chip${cryptoView === "dxo" ? " on" : ""}`} onClick={() => setCryptoView("dxo")}>
             Bitcoin options · Delta (YouTube, new){cryptoBooks.youtube_delta_options ? ` · ${cryptoBooks.youtube_delta_options}` : ""}
@@ -352,7 +360,7 @@ export default function PremiumStrategiesPage() {
             Daily win · NIFTY option scalps (new){dwCount ? ` · ${dwCount}` : ""}
           </button>
           <button role="tab" aria-selected={indianView === "nv"} className={`ps-chip${indianView === "nv" ? " on" : ""}`} onClick={() => setIndianView("nv")}>
-            12 NIFTY option videos (new){nvCount ? ` · ${nvCount}` : ""}
+            NIFTY option videos (new){nvCount ? ` · ${nvCount}` : ""}
           </button>
         </div>
       )}
@@ -385,8 +393,8 @@ export default function PremiumStrategiesPage() {
           <DailyWin />
         </>
       )}
-      {/* Twelve NIFTY option strategies from YouTube videos (24 Dec 2026, the owner's ask on their backtest table), one lot an order: the
-          live board for their accounts, then their backtest and rules. */}
+      {/* The NIFTY option strategies from YouTube videos (24 and 25 Dec 2026, the owner's asks on their backtest tables), one lot an order or ten:
+          the live board for their accounts, then their backtest and rules. */}
       {tab === "indian" && indianView === "nv" && (
         <>
           <Segments key="indian-nv" market="indian" summary={summary} error={error} lockStudy="nifty_videos"
@@ -406,6 +414,14 @@ export default function PremiumStrategiesPage() {
           Its home module is Gold Desk › Version 2 (the same view). */}
       {/* SF0451 versions (22 and 24 Dec 2026, the owner's asks): 21 versions of the Gold Desk's CCI breakout, paper trading on
           Delta XAUTUSD: the same live board for their accounts (paper only), then each one's backtest, month by month. */}
+      {/* The last month's top 20 gold strategies at 10x (25 Dec 2026, the owner's ask on that table): the live board for their accounts, then the
+          table they were picked from. */}
+      {tab === "gold" && goldView === "g20" && (
+        <>
+          <Segments key="gold-g20" market="gold" summary={summary} error={error} lockStudy="gold_month_top20_10x" />
+          <GoldTop20 />
+        </>
+      )}
       {/* Gold futures strategies at 10x (25 Dec 2026, the owner's tables of ten YouTube strategies and their versions): 68 accounts paper trading
           on Delta XAUTUSD: the live board, then the three backtest tables, each beside the same months on Delta's own prices. */}
       {tab === "gold" && goldView === "gf10" && (
@@ -462,6 +478,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="gold-dxo" market="gold" summary={summary} error={error} lockStudy="youtube_delta_options" />
           <DeltaOptions und="XAUT" />
+        </>
+      )}
+      {/* The Triple T held longer (25 Dec 2026, the owner's ask on its table): five slower versions of a scalping video on Bitcoin and Ether, at the
+          account's own size and at 10x: the live board for their accounts, then their backtest and rules. */}
+      {tab === "crypto" && cryptoView === "ttt" && (
+        <>
+          <Segments key="crypto-ttt" market="crypto" summary={summary} error={error} lockStudy="triple_t" />
+          <TripleT />
         </>
       )}
       {tab === "crypto" && cryptoView === "dxo" && (

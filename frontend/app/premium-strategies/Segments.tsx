@@ -22,7 +22,9 @@ import { BX5_START } from "./bx02Top5Start";
 import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { CCI2_START, CCI_START } from "./cciGoldStart";
-import { G56_START } from "./gold56Start";
+import { G56B_START, G56_START } from "./gold56Start";
+import { GOLD20_START } from "./goldTop20Start";
+import { TTT_START } from "./tripleTStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { PR12T_START } from "./pr12TrendStart";
@@ -88,7 +90,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -143,8 +145,8 @@ const LEV: Partial<Record<SegId, Lev>> = {
   },
   crypto: TEN, gold: TEN, global: TEN,
 };
-/** The accounts that already trade at 10x (24 Dec 2026): in the 10x columns they show their own figures, not ten times them. */
-const AT_10X = new Set(["gold_tuned_10x", "gold_futures_10x"]);
+/** The accounts that already trade at 10x (24 Dec 2026; their names end in -10X): in the 10x columns they show their own figures, not ten times them. */
+const at10x = (id: string | undefined) => !!id?.endsWith("-10X");
 /** A percentage as the table prints it (3 decimals), times x. */
 const timesShown = (v: number, x: number) => Math.sign(v) * Number(Math.abs(v).toFixed(3)) * x;
 /** Rupees as the table prints them (whole rupees), times x. */
@@ -448,6 +450,16 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(PR12T_START) ? "Starts" : "Since"} {istTime(Date.parse(PR12T_START) / 1000)} IST</span>
           <span>{`This version of PR-12 trades forward from ${istTime(Date.parse(PR12T_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: PR-12's own paper trades, only those that agree with gold's daily trend (its last daily close against its 50-day average). Nothing before that is back-filled. Its backtest is below.`}</span>
         </div>
+      ) : study === "gold_month_top20_10x" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOLD20_START) ? "Starts" : "Since"} {istTime(Date.parse(GOLD20_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward at 10x from ${istTime(Date.parse(GOLD20_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: ₹1,00,00,000 of gold in every trade, after Delta's fees and funding, nothing reinvested. Nothing before that is back-filled. The 10x columns show their own figures. The table they were picked from is `}<a href="#gold-top20-table">below the board</a>.</span>
+        </div>
+      ) : study === "triple_t" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(TTT_START) ? "Starts" : "Since"} {istTime(Date.parse(TTT_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(TTT_START) / 1000)} IST on Delta Exchange's live BTCUSD and ETHUSD candles, after Delta's fees and funding: five strategies on two coins, each with the whole account in a trade and, where the name ends in -10X, with ten times it. Nothing before that is back-filled. The 10x columns show the -10X accounts' own figures. Their rules and backtest are below.`}</span>
+        </div>
       ) : study === "gold_futures_10x" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(GF10_START) ? "Starts" : "Since"} {istTime(Date.parse(GF10_START) / 1000)} IST</span>
@@ -466,7 +478,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "gold56_versions" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">Since {istTime(Date.parse(G56_START) / 1000)} IST</span>
-          <span>{`These accounts trade forward from ${istTime(Date.parse(G56_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles. Each trade is priced as the real-money engine's copy of the strategy's paper trade (its delays, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
+          <span>{`These accounts trade forward from ${istTime(Date.parse(G56_START) / 1000)} IST (the four added later, GLD-SF0484, GLD-SF0469, GLD-SF0023 and GLD-SF0310, from ${istTime(Date.parse(G56B_START) / 1000)} IST) on Delta Exchange's live XAUTUSD candles. Each trade is priced as the real-money engine's copy of the strategy's paper trade (its delays, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
         </div>
       ) : study === "sf0451_versions" ? (
         <div className="ps-banner pd-wait" role="status">
@@ -491,7 +503,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "nifty_videos" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NV_START) ? "Starts" : "Since"} {istTime(Date.parse(NV_START) / 1000)} IST</span>
-          <span>{`These 12 strategies trade forward from ${istTime(Date.parse(NV_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) an order: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their backtest is below.`}</span>
+          <span>{`These accounts trade forward from ${istTime(Date.parse(NV_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) an order, or ten lots where the name ends in -10X: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their backtest is below.`}</span>
         </div>
       ) : study === "dw_scalps" ? (
         <div className="ps-banner pd-wait" role="status">
@@ -592,7 +604,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   const cap = acct?.capital || null;
                   const days = acct ? tradingDays([{ start: startOf(acct.source, id, b.market, status as StartStatus), market: b.market, source: acct.source, id }], now) : null;
                   const f = dailyFigures(b.pnl, cap, days);
-                  const lx = !lev || AT_10X.has(acct?.source ?? "") ? 1 : lev.x;
+                  const lx = !lev || at10x(acct?.id) ? 1 : lev.x;
                   const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
                   const dayCells = (more: boolean) => (
@@ -660,7 +672,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
             </table>
           </ScrollBox>
           <p className="ps-foot"><DayLegend /></p>
-          <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}{inStudy.some((r) => AT_10X.has(r.acct?.source ?? "")) ? " The accounts that already trade at 10x show their own figures in those columns." : ""}</p>
+          <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}{inStudy.some((r) => at10x(r.acct?.id)) ? " The accounts that already trade at 10x show their own figures in those columns." : ""}</p>
         </>)}
       </GlassPanel>
 

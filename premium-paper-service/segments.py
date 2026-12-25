@@ -245,7 +245,7 @@ def _start_of(mk: str, acct=None) -> datetime:
         return datetime.fromtimestamp(_ST.PR12T_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "G56", None):   # the gold studies' originals, versions and groups
         import settings as _ST
-        return datetime.fromtimestamp(_ST.G56_START_T, timezone.utc)
+        return datetime.fromtimestamp(_ST.G56B_START_T if acct.id in getattr(C, "G56B_IDS", ()) else _ST.G56_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "TUNED", None):  # the 400 tuned gold versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TUNED_START_T, timezone.utc)
@@ -255,13 +255,16 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "GOLDFUT", None):  # the YouTube gold futures strategies at 10x: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.GOLDFUT_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "GOLD20", None):  # the gold month's top 20 at 10x: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.GOLD20_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "ND186", None):  # ND-186 and its versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.ND186_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "DW", None):     # the daily-win scalps: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.DW_START_T, timezone.utc)
-    if acct is not None and acct.source == getattr(C, "NV", None):     # the twelve NIFTY option videos: their own start
+    if acct is not None and acct.source == getattr(C, "NV", None):     # the NIFTY option videos: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.NV_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "BOV", None):   # the Bitcoin option-buying versions: their own start
@@ -270,6 +273,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "BOW", None):   # twelve more Bitcoin option buyers: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BOW_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "TTT", None):   # the "Triple T" versions on BTC and ETH: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.TTT_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "J8V", None):   # the ten J08 versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.J8V_START_T, timezone.utc)

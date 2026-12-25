@@ -48,7 +48,7 @@ acc = [a for a in C.ACCOUNTS if a.source == C.DW]
 check("one account a strategy", {a.id for a in acc} == set(DW.BY_ID) and len(acc) >= 23, str(len(acc)))
 check("ids unique across the desk", len(C.BY_ID) == len(C.ACCOUNTS), str(len(C.ACCOUNTS)))
 check("they start at DW_START_T with Rs 1 lakh", all(SG._start_of("NIFTY_OPT", a).timestamp() == S.DW_START_T and C.ACCOUNT_CAPITAL[a.id] == DW.CAPITAL for a in acc))
-check("nobody else has another capital", set(C.ACCOUNT_CAPITAL) == {a.id for a in acc})
+check("each has a capital of its own in the catalog", set(C.ACCOUNT_CAPITAL) >= {a.id for a in acc})
 check("a finished model file", DW.Bundle().cuts[-1] >= "2027-01-01" and len(DW.Bundle().days) >= DW.BACK)
 
 DAYS = ("2026-12-22", "2026-12-23")

@@ -178,6 +178,8 @@ PR12T_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_PR12T_START", "202
 # The gold leaderboard's originals, versions and groups (catalog.G56; gold_versions.py; the owner's ask of 24 Dec 2026): flat
 # until this minute, a few minutes after their deploy, then forward on Delta XAUTUSD; nothing before it is back-filled.
 G56_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56_START", "2026-12-24T16:30:00+00:00")).timestamp())
+# The four 4-hour originals added to them (catalog.G56B_IDS; the owner's ask of 25 Dec 2026): the same, from their own minute.
+G56B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56B_START", "2026-12-25T07:00:00+00:00")).timestamp())
 # The 400 tuned gold versions (catalog.TUNED; gold_tuned.py; the owner's ask of 24 Dec 2026): flat until this minute, a few
 # minutes after their deploy, then forward on Delta XAUTUSD; nothing before it is back-filled.
 TUNED_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED_START", "2026-12-24T17:35:00+00:00")).timestamp())
@@ -186,6 +188,9 @@ TUNED10_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED10_START", 
 # The gold futures strategies from YouTube at 10x (catalog.GOLDFUT; gold_futures.py; the owner's ask of 25 Dec 2026): the opening of
 # their first gold day, 18:00 New York on Sunday 27 Dec = Mon 28 Dec 04:30 IST (COMEX is shut on 25 Dec); nothing before it is back-filled.
 GOLDFUT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_GOLDFUT_START", "2026-12-27T23:00:00+00:00")).timestamp())
+# The gold month's top 20 at 10x (catalog.GOLD20; gold_top20.py; the owner's ask of 25 Dec 2026): flat until this minute, a few minutes
+# after their deploy, then forward on Delta XAUTUSD; nothing before it is back-filled.
+GOLD20_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_GOLD20_START", "2026-12-25T07:00:00+00:00")).timestamp())
 # ND-186 and 27 of its 500 versions (catalog.ND186; nd186_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, then forward on the recorded NIFTY option chain; nothing before it is back-filled.
 ND186_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_ND186_START", "2026-12-24T07:20:00+00:00")).timestamp())
@@ -194,7 +199,7 @@ ND186_START_DATE = datetime.fromtimestamp(ND186_START_T, IST).date()
 # 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
 DW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_DW_START", "2026-12-28T03:45:00+00:00")).timestamp())
 DW_START_DATE = datetime.fromtimestamp(DW_START_T, IST).date()
-# Twelve NIFTY option strategies from YouTube videos (catalog.NV; nifty_videos.py; the owner's ask of 24 Dec 2026): flat until the
+# The NIFTY option strategies from YouTube videos (catalog.NV; nifty_videos.py; the owner's asks of 24 and 25 Dec 2026): flat until the
 # next NSE session opens (Mon 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
 NV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NV_START", "2026-12-28T03:45:00+00:00")).timestamp())
 NV_START_DATE = datetime.fromtimestamp(NV_START_T, IST).date()
@@ -204,6 +209,9 @@ BOV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOV_START", "2026-12
 # Twelve more Bitcoin option buyers of the same study (catalog.BOW; btc_opt_web.py; the owner's ask of 24 Dec 2026): flat until
 # this minute, a few minutes after their deploy, then forward on the same quotes; nothing before it is back-filled.
 BOW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOW_START", "2026-12-24T17:30:00+00:00")).timestamp())
+# The five slower "Triple T" versions on BTCUSD and ETHUSD, normal and at 10x (catalog.TTT; triple_t.py; the owner's ask of 25 Dec 2026):
+# flat until this minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
+TTT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TTT_START", "2026-12-25T07:00:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

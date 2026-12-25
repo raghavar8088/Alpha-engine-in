@@ -29,6 +29,7 @@ class Money:
     overnight: bool = False
     fixed_inr: float = 0.0      # a fixed rupee amount per buy (accumulation) instead of risk sizing
     notional_pct: float = 0.0   # a fixed share of equity as each position's value instead of risk sizing (ACCOUNT_MONEY)
+    value_inr: float = 0.0      # every position worth this many rupees while the account has money, nothing reinvested (GOLD20)
 
 
 # 5x INTRADAY LEVERAGE (2026-11-16, the owner: "if the account and the strategies are in Indian equity intraday, do
@@ -2113,6 +2114,16 @@ G56_STRATEGIES = (    # (id, members, version, settings of delta_bt/versions3, s
     ("SF0355", "TS-04", "TPR-01", "TU-02"), ("SF0355", "YI-08", "DT-01", "TU-02"), ("SF0451", "TS-04", "TPR-01", "TU-02"),
     ("SF0355", "TS-04", "TU-02", "SB-06"), ("SF0355", "RU-04", "YI-08", "TS-04", "DT-01"),
     ("SF0355", "SF0451", "TS-04", "DT-01", "TU-02")), 1))
+# Four more originals, on 4-hour bars (25 Dec 2026, the owner, on the table of the strategies that trade on both real-money gold desks: "add
+# these strategies for paper trading"): the four of it without a paper book. Same engine and money, a start of their own (settings.G56B_START_T).
+G56B_STRATEGIES = (
+    ("GLD-SF0484", ("SF0484",), "original", "", 1, "original", "SF0484 Squeeze + Momentum + Volume, 4-hour gold"),
+    ("GLD-SF0469", ("SF0469",), "original", "", 1, "original", "SF0469 Breakout + Volume, 4-hour gold with the daily trend"),
+    ("GLD-SF0023", ("SF0023",), "original", "", 1, "original", "SF0023 Triple Top / Bottom, 4-hour gold"),
+    ("GLD-SF0310", ("SF0310",), "original", "", 1, "original", "SF0310 Change of Character, 4-hour gold"),
+)
+G56B_IDS = frozenset(_r[0] for _r in G56B_STRATEGIES)
+G56_STRATEGIES += G56B_STRATEGIES
 for _sid, _mem, _vid, _set, _mo, _kind, _name in G56_STRATEGIES:
     ACCOUNTS.append(_a(_sid, G56, _name, {"original": "Gold studies: original strategy", "group": "Gold studies: group"}.get(
         _kind, f"Gold studies: version {_vid}"), ("XAUTUSD", _vid)))
@@ -2137,6 +2148,37 @@ for _r in sorted((_r for _r in _TUNED_ROWS if _r[0] in _TUNED_TEN), key=lambda _
     ACCOUNTS.append(_a(_id, TUNED10, f"{_sid} {_TUNED_NAMES[_sid]} at 10x: {_r[10]}", f"Gold, top 50 versions at 10x: {_vid} of {_sid}", ("XAUTUSD", _vid)))
     ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.05, step=1e-6, notional_pct=10.0 / _r[9])
 G56_ALL_WEEK |= frozenset(f"{_i}-10X" for _i in _TUNED_TEN if _i.startswith("GLD-SF"))
+# The twenty gold strategies that made the most at 10x from 25 Nov to 25 Dec 2026 (25 Dec 2026, the owner, on that table: "add these strategies
+# to paper trading"), in its order. gold_top20.py runs them: ten of the Gold Desk's Factory tab, nine of this desk's own books and CCI-R428, each
+# trade copied to Delta's XAUTUSD as the table did. The money is the table's: Rs 10 lakh and Rs 1 crore of gold in every trade, nothing
+# reinvested, gone when a trade is liquidated; 5% of the value counts as margin. One month's best of hundreds, none proven.
+GOLD20 = "gold_month_top20_10x"
+GOLD20_STRATEGIES = (     # (id, strategy, name)
+    ("GLD-SF0426-10X", "SF0426", "SF0426 Parabolic SAR Flip, 30-minute gold"),
+    ("GLD-SF0385-10X", "SF0385", "SF0385 RSI Divergence, 15-minute gold"),
+    ("GLD-XI-10-10X", "XI-10", "XI-10 Smart-money liquidity sweep, 1-hour gold"),
+    ("GLD-XP-01-10X", "XP-01", "XP-01 Structure scalp, 5-minute gold"),
+    ("GLD-RU-07-10X", "RU-07", "RU-07 RSI under 30, then a close above the Bollinger middle, gold"),
+    ("GLD-RU-02-10X", "RU-02", "RU-02 Stochastic and MACD, 30-minute gold"),
+    ("GLD-SF0352-10X", "SF0352", "SF0352 EMA Crossover, 5-minute gold"),
+    ("GLD-CP-27-10X", "CP-27", "CP-27 Unicorn model, gold"),
+    ("GLD-CCI-R428-10X", "CCI-R428", "CCI-R428 CCI breakout, 45-minute gold"),
+    ("GLD-SF0355-10X", "SF0355", "SF0355 EMA Crossover, 45-minute gold"),
+    ("GLD-CP-22-10X", "CP-22", "CP-22 CISD after a liquidity sweep, gold"),
+    ("GLD-SF0265-10X", "SF0265", "SF0265 TTM Squeeze, 5-minute gold"),
+    ("GLD-SF0117-10X", "SF0117", "SF0117 Hammer / Shooting Star, 45-minute gold"),
+    ("GLD-SF0206-10X", "SF0206", "SF0206 Heikin Ashi Flip, 1-hour gold"),
+    ("GLD-SF0408-10X", "SF0408", "SF0408 ADX / DI Cross, 5-minute gold"),
+    ("GLD-YS-15-10X", "YS-15", "YS-15 EMA 200 and RSI 50, 5-minute gold"),
+    ("GLD-SF0384-10X", "SF0384", "SF0384 RSI Divergence, 5-minute gold"),
+    ("GLD-XI-03-10X", "XI-03", "XI-03 EMA 10/20 cross and CCI, 15-minute gold"),
+    ("GLD-SF0309-10X", "SF0309", "SF0309 Change of Character, 1-hour gold"),
+    ("GLD-CP-08-10X", "CP-08", "CP-08 Flag and pole, gold"),
+)
+for _n, (_id, _sid, _name) in enumerate(GOLD20_STRATEGIES, 1):
+    ACCOUNTS.append(_a(_id, GOLD20, f"{_name}, at 10x", f"Gold, top 20 of the last month at 10x: #{_n}", ("XAUTUSD", "V0")))
+    ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.05, step=1e-6, value_inr=1e7)
+G56_ALL_WEEK |= frozenset(_r[0] for _r in GOLD20_STRATEGIES if _r[1].startswith(("SF", "CCI")))      # these trade weekends too
 # Ten gold futures strategies from YouTube at 10x (25 Dec 2026, the owner, on the tables of their 500 versions each: "add these strategies
 # for the paper trading"): the 50 best of the last six months, the ten best of the last month and the best version of each of the ten, 68
 # accounts. gold_futures.py runs them on XAUTUSD, gold_futures_rows.py holds the rows. The money is the tables': ten times the account
@@ -2351,9 +2393,57 @@ NV_STRATEGIES = (      # (id, buys / sells, channel, name)
     ("237-1", "buys", "Dhan Kannada", "buy the ATM option when NIFTY passes the high or low of its 10:00-10:15 candle; target as far as the stop; after a stop the other side once, 1:1.5; out after 2 hours"),
     ("287-1", "buys", "Trading Edge by PhonePe Invest", "buy the call or the put near Rs 62.5 at 9:20 once it has risen 50%; stop 50%, target 75 points; sold at 9:25 the next day"),
 )
-for _sid, _kind, _by, _name in NV_STRATEGIES:
+# 29 more of the same 75 (25 Dec 2026, the owner, on seven pictures of the study's tables: "add these strategies for paper trading"), in the
+# order of their two years' result with one lot (nifty_videos_more.py). 15 of them lost over those two years.
+NV_MORE = (
+    ("330-1", "sells", "Definedge", "sell the call (put) at the channel's far line when a 15-minute Heikin Ashi candle closes under (over) the 20 channel; out when NIFTY touches the 34 channel, else at 15:15 two sessions later"),
+    ("090-1", "buys", "Sanket Thakar, CMT", "buy the call or the put near Rs 45 at 9:20 once it has risen 50%; stop 50%; sold at 9:25 the next day"),
+    ("088-1", "buys", "Upsurge Club", "buy the call or the put near Rs 62.5 at 9:20 once it has risen 50%; stop 50%; sold at 9:25 the next day"),
+    ("289-1", "sells", "TradBuilder", "sell the ATM call when the first 15-minute candle is red and the second closes under its low; out on a 15-minute close over its high or at 15:00"),
+    ("073-1", "buys", "A&A Trading Blog", "of the call and the put just under Rs 180 at 9:25 buy the first to pass Rs 180 by 9:35; stop Rs 160, target Rs 220; out at 9:45"),
+    ("200-1", "sells", "IBBM Academy", "at 9:30 sell a put (call) priced Rs 30-42, 1-1.5% away, when NIFTY is over (under) yesterday's 15:15; stop 19 points"),
+    ("107-2", "buys", "Upsurge Club", "buy the call nearest Rs 250 when a 3-minute candle closes over the Bollinger band, R1 and the Supertrend 10-3 with RSI over 75; stop 15%, raised in steps of 15%"),
+    ("116-1", "buys", "Saketh Ramakrishna", "on the expiry day and the day before, with India VIX under 14: the call and the put nearest Rs 50 at 9:20, each bought once it is up 10 points; trailing stop 20 points, target 40"),
+    ("415-1", "buys", "Tanisha Garg", "buy the ATM option on a 5-minute close beyond a first 15-minute candle that closed at its high or low; stop at the entry candle's other end, target 3 times that, on NIFTY"),
+    ("192-1", "buys", "TradBuilder", "expiry day, 14:30: the cheapest call and put from Rs 40, each bought once it is up 19%; trailing stop 10%; picked again after a stop, up to 6 times; out at 15:25"),
+    ("051-1", "sells", "Delta Exchange", "sell a 0.18-delta call and put at 9:30; out when 70% of the premium is won or all of it is lost, else at 15:00"),
+    ("028-1", "buys", "Craig Percoco", "NIFTY turns on 1-minute candles at an old 15-minute gap or at yesterday's high or low: buy the ATM option at the gap that the turn leaves; target 4 times the stop"),
+    ("084-1", "buys", "The Trading School", "buy the ATM option when a 1-hour candle passes the first hour's high or low and closes back inside; target twice the stop or the range's other end; out at 15:25"),
+    ("018-2", "buys", "Neeraj joshi", "a 1-hour swing high or low is swept and the way back is confirmed: buy the ATM option when NIFTY returns to that line; target twice the stop"),
+    ("059-1", "buys", "Jesse Rogers | Casper Trading", "the first 1-minute gap beyond the 9:15-9:20 candle, then an engulfing candle at that gap, by 10:45: buy the ATM option; target 3 times the stop"),
+    ("059-2", "buys", "Jesse Rogers | Casper Trading", "the first 5-minute gap beyond the 9:15-9:30 range: buy the ATM option when NIFTY comes back to it; target twice the stop"),
+    ("055-1", "buys", "Stock Burner", "buy the ATM option on a 15-minute close away from the EMA 9 and 20 after a pullback to them; stop at the last 5 candles' end, target the next swing; up to 3 a day"),
+    ("040-2", "buys", "Data Trader", "buy the ATM option on a 15-minute MACD cross on the side of the Chaikin money flow; stop at the nearest swing, target 1.5 times that"),
+    ("227-2", "buys", "Upsurge Club", "a big first 15-minute candle, the second goes the other way: buy the first strike out of the money on that side; target the first candle's other end, trailing stop 10 points"),
+    ("265-2", "buys", "Trading with Groww", "buy the ATM option on the second close beyond the first 30 minutes' range, when that range is at most 0.5% of NIFTY; out on a close beyond its other side or at 15:29"),
+    ("086-1", "buys", "Sagar Kummar", "buy the ATM option when NIFTY passes the 14:55-15:00 candle by 4 points before 15:05; stop at its other end; out at 15:15"),
+    ("294-1", "buys", "Dhan", "3-minute Heikin Ashi on the EMA 100's side: after a pullback buy the ATM option when a doji breaks, 10:00-12:00; target as far as the stop"),
+    ("001-1", "buys", "Delta Exchange", "buy the ATM straddle at 9:20 on the first day after an expiry, a 50% stop on each leg, and hold it to 15:29 on the expiry day"),
+    ("204-1", "buys", "Apna Trader", "the call and the put nearest Rs 45 at 9:30, each bought once it closes 10% up; trailing stop 8%; once more after a stop; out at 15:10"),
+    ("018-3", "buys", "Neeraj joshi", "NIFTY comes back to a 1-hour gap that a big candle left and turns up on 15-minute candles: buy the ATM call at that line; target twice the stop"),
+    ("185-1", "buys", "Strategy in minutes", "the colour of NIFTY's first minute picks the ATM call or put, bought at 9:16 over its own first minute's high; stop at that minute's low, target 10%; out at 9:30"),
+    ("029-2", "buys", "Brad Goh (The Trading Geek)", "a big 5-minute candle out of an hour's narrow range leaves a gap: buy the ATM option when NIFTY comes back to it; target twice the stop; up to 3 a day"),
+    ("080-1", "buys", "Learn 2 Earn", "buy the ATM option on the first touch beyond the 9:35-9:45 range; stop at its other end, target twice that, on NIFTY; out at 15:15"),
+    ("057-1", "buys", "Neeraj joshi", "buy the ATM option when the Ichimoku lines cross on 1-hour candles on the cloud's side; stop at that candle's end; out when they cross back"),
+)
+# Four more that are only in the study's table of its best month at 10x (25 Nov - 24 Dec 2026): ten lots only. All four lost over the two years.
+NV_TEN_ONLY = (
+    ("216-1", "buys", "Nifty Trading by Prabhat Sir G", "buy the ATM option when a 3-minute candle closes beyond the smaller body of the day's first two candles; stop on a close at its other end, target twice that; out at 9:30"),
+    ("173-1", "buys", "Sagar Sinha", "9:15-10:15, on the 1-minute Heikin Ashi charts of the call and the put at NIFTY's open: buy over the first green candle after a touch of the lower Bollinger band; stop under it, target twice that; once more after a stop"),
+    ("265-3", "buys", "Trading with Groww", "the first close beyond the first 5 minutes' range fails: buy the ATM option on the first close beyond its other side before noon; out on a close back beyond the first side or at 15:29"),
+    ("101-1", "buys", "Telugu Trader Aryan", "buy the ATM option when a 3-minute candle after 9:24 lies wholly beyond the Supertrend 10-3, VWAP and VWMA 20; stop on a close beyond its other end, target twice that; one a day"),
+)
+# Ten lots (650) an order on Rs 20 lakh, the account the study's tables at 10x are on: the 19 that the owner pictured in the first of them ("add
+# for paper trading", 25 Dec 2026), then the 12 more of the second one, the 20 best of its last month ("add this also"). In their order.
+NV_TEN = ("196-1", "196-2", "293-1", "330-1", "090-1", "385-1", "452-1", "088-1", "051-1", "287-1", "073-1", "289-1", "107-3", "204-1", "200-1", "192-1", "306-1", "116-1", "107-2",
+          "059-2", "196-3", "265-1", "018-2", "080-1", "216-1", "415-1", "173-1", "029-2", "265-3", "101-1", "294-1")
+for _sid, _kind, _by, _name in NV_STRATEGIES + NV_MORE:
     ACCOUNTS.append(_a(f"NV-{_sid}", NV, f"NIFTY options: {_name}", f"{_by} (YouTube), as taught",
                        ("NIFTY_OPT" if _kind == "buys" else "NIFTY_OPTS", "V0")))
+for _sid, _kind, _by, _name in sorted((r for r in NV_STRATEGIES + NV_MORE + NV_TEN_ONLY if r[0] in NV_TEN), key=lambda r: NV_TEN.index(r[0])):
+    ACCOUNTS.append(_a(f"NV-{_sid}-10X", NV, f"NIFTY options, 10 lots: {_name}", f"{_by} (YouTube), as taught, 10 lots",
+                       ("NIFTY_OPT" if _kind == "buys" else "NIFTY_OPTS", "V0")))
+    ACCOUNT_CAPITAL[f"NV-{_sid}-10X"] = 2_000_000.0
 # Twelve more Bitcoin option buyers from the study of BOV above (24 Dec 2026, the owner, on two of its tables: "add the BTC strategies
 # for paper trading in the Premium Strategies module"): the other two of its eight steadiest versions, which lost over their last six
 # months, and ten strategies with the rules as published, the best of its first run (btc_opt_web.py). Same market, fills and size.
@@ -2388,6 +2478,31 @@ for _sid, _rank, _name in BOW_STRATEGIES:
     ACCOUNTS.append(_a(_sid, BOW, f"BTC option buying, {_name}",
                        f"BTC option buying from the web, #{_rank}: as published" if _vid == "V000" else f"BTC option buying versions, #{_rank}: {_vid} of {_orig}",
                        ("BTC_OPT", _vid)))
+# Five slower versions of the "Triple T" (trend, touch, turn) scalping video on Delta's BTCUSD and ETHUSD perpetuals (25 Dec 2026, the owner, on
+# their table: "add for paper trading"), triple_t.py: No. 4, 1, 10, 5 and 6 of the ten that the study picked on 2017 - June 2026, in the table's
+# order. Twenty accounts: each on both coins, once with the whole account behind a trade and once with ten times it (liquidated about 9.5%
+# against), results reinvested. Picked after the six months their table shows and none proven, so only the trades from their start on test them.
+TTT = "triple_t"
+TTT_STRATEGIES = (     # (its number among the ten, name)
+    (4, "2-hour chart, buys only: above the 20-day EMA and the month's VWAP, the price comes back to the EMA 21 and turns up in a calm market; stop "
+        "under the pullback; out on a close below the 20-day EMA or after 2 days"),
+    (1, "1-hour chart, buys only, no weekends: above the 4-hour EMA 100 and the month's VWAP, back to the EMA 9 and a turn up in a calm market; limit "
+        "order at the candle's close; stop under the candle, moved to the entry at 1:2; out on a close below the 4-hour EMA 100"),
+    (10, "2-hour chart, buys only: above the 12-hour EMA 20 and the month's VWAP, back to the EMA 21 and a turn up in a calm market; limit order at "
+         "the candle's close; stop under the pullback, at least 2 usual candles away, moved to the entry at 1:2; out on a close below the 12-hour "
+         "EMA 20"),
+    (5, "1-hour chart, buys and sells: beyond the 4-hour EMA 100 and the week's VWAP, back to the EMA 21 and a turn in a calm market; stop beyond the "
+        "pullback, at least 4 usual candles away, moved to the entry at 1:2; out on a close beyond the 4-hour EMA 100"),
+    (6, "1-hour chart, buys only: above the 20-day EMA and the month's VWAP, back to the EMA 21 and a turn up in a calm market; stop under the candle; "
+        "out on a close below the 20-day EMA or after 3 days"),
+)
+for _ten in ("", "-10X"):
+    for _no, _name in TTT_STRATEGIES:
+        for _coin in ("BTC", "ETH"):
+            _sid = f"TTT-{_no}-{_coin}{_ten}"
+            ACCOUNTS.append(_a(_sid, TTT, f"Triple T No. {_no} on {_coin}{' at 10x' if _ten else ''}: {_name}",
+                               f"Triple T held longer: No. {_no}{', 10x' if _ten else ''}", (f"{_coin}USD", "V0")))
+            ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.1 if _ten else 1.0, step=1e-6, notional_pct=10.0 if _ten else 1.0)
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

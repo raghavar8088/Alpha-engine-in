@@ -682,13 +682,15 @@ def _run_dw(db, books, markets, final, now: datetime, errors: dict, touched: set
 
 
 def _run_nv(db, books, nifty, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:
-    """The twelve option strategies from YouTube videos (nifty_videos.py, 24 Dec 2026) on the recorded NIFTY option chain. A book works
-    forward from the minute it stopped at and keeps its place in DATA/nv: no minute is traded twice, a finished leg is sealed at
-    once, an open one is written again every cycle. Flat until settings.NV_START_T; an order this desk came too late for is not
-    taken. Returns (documents, the last snapshot's time)."""
+    """The option strategies from YouTube videos (nifty_videos.py, 24 Dec 2026; nifty_videos_more.py, 25 Dec) on the recorded NIFTY
+    option chain. A book works forward from the minute it stopped at and keeps its place in DATA/nv: no minute is traded twice, a
+    finished leg is sealed at once, an open one is written again every cycle. One run of a rule feeds both its accounts, one lot and
+    ten. Flat until settings.NV_START_T; an order this desk came too late for is not taken. Returns (documents, the last snapshot's
+    time)."""
     from pathlib import Path
 
     import nifty_videos as NV
+    import nifty_videos_more as NM
     import settings as _ST
     import ze_opt as O
     try:
@@ -697,16 +699,22 @@ def _run_nv(db, books, nifty, now: datetime, errors: dict, touched: set) -> tupl
         NSE_HOLIDAYS = {}
     folder, today, first = _ST.DATA / "nv", now.date().isoformat(), _ST.NV_START_DATE.isoformat()
     late, desk = time.time() - YC2_LATE_S.get("index", 1200), {}
+    accounts: dict = {}                                          # rule -> its accounts: (account, market, lots an order)
     for a, mk in books:
-        key = f"{a.id}|{mk}"
+        rule, lots = NM.rule_of(a.id)
+        accounts.setdefault(rule.id, []).append((a, mk, lots))
+
+    def broken(rid: str, exc: Exception) -> None:
+        log.exception("%s", rid)
+        errors.update({f"{a.id}|{mk}": str(exc)[:200] for a, mk, _ in accounts[rid]})
+    for rid, who in accounts.items():
         try:
-            state = NV.load_state(folder, a.id)
-            if state is None and db.premium_trades.count_documents({"book": key}, limit=1):
+            state = NV.load_state(folder, rid)
+            if state is None and db.premium_trades.count_documents({"book": {"$in": [f"{a.id}|{mk}" for a, mk, _ in who]}}, limit=1):
                 raise RuntimeError(f"its file in {folder} is gone: its trades are kept as they are")
-            desk[key] = NV.Book(NV.BY_ID[a.id], state, _ST.NV_START_T, late)
+            desk[rid] = NV.Book(NM.BY_ID[rid], state, _ST.NV_START_T, late)
         except Exception as exc:  # noqa: BLE001 - one broken book must not stop the others
-            log.exception("%s", key)
-            errors[key] = str(exc)[:200]
+            broken(rid, exc)
     files: dict = {}
     for p in Path(O.CHAIN_DIR).glob("*.jsonl*"):
         if p.suffix == ".gz" or p.name[:10] not in files:
@@ -720,29 +728,25 @@ def _run_nv(db, books, nifty, now: datetime, errors: dict, touched: set) -> tupl
         last_t = int(chain.t[-1])
         D = days[d] = NV.Day(chain, index, NV.session_before(d, index, files, folder, O.load_day), NSE_HOLIDAYS, now.timestamp(),
                              closed=d < today or now.strftime("%H:%M") >= "15:45")
-        for key in list(desk):
+        for rid in list(desk):
             try:
-                desk[key].work(D)
+                desk[rid].work(D)
             except Exception as exc:  # noqa: BLE001 - it starts again from its file in the next cycle
-                log.exception("%s", key)
-                errors[key] = str(exc)[:200]
-                del desk[key]
+                broken(rid, exc)
+                del desk[rid]
     n_docs = 0
-    for a, mk in books:
-        key = f"{a.id}|{mk}"
-        if key not in desk:
-            continue
+    for rid, b in desk.items():
         try:
-            b = desk[key]
             if b.s["day"] in days:
                 b.mark(days[b.s["day"]])
-                n_docs += L.persist(db, a.id, mk, b.docs(mk), first, "9999-12-31", True)
-                b.save(folder)
-            R.LAST_SIGNALS[key] = b.signal(today)
-            touched.add(a.id)
+                for a, mk, lots in accounts[rid]:
+                    n_docs += L.persist(db, a.id, mk, b.docs(mk, a.id, lots), first, "9999-12-31", True)
+                b.save(folder)                                   # only after every account has its trades
+            for a, mk, _ in accounts[rid]:
+                R.LAST_SIGNALS[f"{a.id}|{mk}"] = b.signal(today)
+                touched.add(a.id)
         except Exception as exc:  # noqa: BLE001
-            log.exception("%s", key)
-            errors[key] = str(exc)[:200]
+            broken(rid, exc)
     return n_docs, last_t
 
 
@@ -960,7 +964,7 @@ def _market_books(books: list, name: str) -> list:
     """The global group's books on one Yahoo or gold market (a XAUTUSD book belongs to the gold market)."""
     return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
             and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None), getattr(C, "TUNED", None),
-                                    getattr(C, "TUNED10", None), getattr(C, "GOLDFUT", None))]     # these run on their own
+                                    getattr(C, "TUNED10", None), getattr(C, "GOLDFUT", None), getattr(C, "GOLD20", None))]     # these run on their own
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1198,7 +1202,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     # bitcoin (Delta Exchange BTCUSD): the Crypto-playlist books, all intraday, trading from BTC_START_T
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
-                                         getattr(C, "TH4V", None))]
+                                         getattr(C, "TH4V", None), getattr(C, "TTT", None))]
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -1248,6 +1252,12 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     goldfut = [b for b in books if b[0].source == getattr(C, "GOLDFUT", None)]
     if goldfut:
         n_docs += _run_goldfut(db, goldfut, errors, touched)
+    gold20 = [b for b in books if b[0].source == getattr(C, "GOLD20", None)]
+    if gold20:
+        n_docs += _run_gold20(db, gold20, errors, touched)
+    ttt = [b for b in books if b[0].source == getattr(C, "TTT", None)]
+    if ttt:
+        n_docs += _run_ttt(db, ttt, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
@@ -1435,8 +1445,9 @@ def _run_cci(db, books, errors: dict, touched: set) -> int:
 
 def _run_g56(db, books, errors: dict, touched: set) -> int:
     """The gold studies' originals, versions and groups (gold_versions.py, 24 Dec 2026). After every other gold book of the pass:
-    a strategy with its own book here is read from the trades that book has just recorded. Flat until settings.G56_START_T; a
-    trade this desk has not recorded yet is taken only on fresh minutes. Its own function, so a fault here stops no other book."""
+    a strategy with its own book here is read from the trades that book has just recorded. Flat until settings.G56_START_T (the four
+    4-hour ones added on 25 Dec, catalog.G56B_IDS: settings.G56B_START_T); a trade this desk has not recorded yet is taken only on
+    fresh minutes. Its own function, so a fault here stops no other book."""
     try:
         import cci_versions as CV
         import gold_versions as GV
@@ -1459,13 +1470,14 @@ def _run_g56(db, books, errors: dict, touched: set) -> int:
         return 0
     final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
     late = time.time() - YC2_LATE_S.get("global", 1200)
-    start = datetime.fromtimestamp(_ST.G56_START_T, timezone.utc).date().isoformat()
     n_docs = 0
     for a, mk, _v, _on in books:
         key = f"{a.id}|{mk}"
         try:
             b = GV.BY_ID[a.id]
-            tr, fate = GV.run(b, papers, m, fund, _ST.G56_START_T)
+            since = _ST.G56B_START_T if a.id in getattr(C, "G56B_IDS", ()) else _ST.G56_START_T
+            start = datetime.fromtimestamp(since, timezone.utc).date().isoformat()
+            tr, fate = GV.run(b, papers, m, fund, since)
             R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
                                    "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
             known = {d["_id"] for d in db.premium_trades.find({"book": key}, {"_id": 1})}
@@ -1565,6 +1577,92 @@ def _run_goldfut(db, books, errors: dict, touched: set) -> int:
             errors[key] = str(exc)[:200]
         _tick(db)
     log.info("gold futures: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
+
+
+def _run_gold20(db, books, errors: dict, touched: set) -> int:
+    """The twenty gold strategies that made the most at 10x from 25 Nov to 25 Dec 2026 (gold_top20.py, 25 Dec 2026). After every other gold book
+    of the pass: ten of them are read from the trades their own books here have just recorded. Flat until settings.GOLD20_START_T; a trade this
+    desk has not recorded yet is taken only on fresh minutes. Its own function, so a fault here stops no other book."""
+    t0 = time.time()
+    try:
+        import cci_versions as CV
+        import gold_top20 as GM
+        import settings as _ST
+        m = CV.market(F._read_cols, F.DELTA_STORES["XAUTUSD"])
+        if m is None:
+            return 0
+        fund = CV.read_funding(_ST.DATA)            # _run_cci has just brought it up to date
+        since = _ST.GOLD20_START_T
+        papers = GM.papers(m, Path(_ST.DATA) / "gold56", lambda key: list(db.premium_trades.find({"book": key, "entry_t": {"$gte": since - 7 * 86400}})))
+        have: dict = {}
+        for d in db.premium_trades.find({"acct": {"$in": [b[0].id for b in books]}}, {"book": 1}):
+            have.setdefault(d["book"], set()).add(d["_id"])
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("gold_top20")
+        errors["gold_top20"] = str(exc)[:200]
+        return 0
+    final = F.btc_final_day()                       # its days are UTC dates, as bitcoin's
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    start = datetime.fromtimestamp(since, timezone.utc).date().isoformat()
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            docs, fate = GM.run(a.id, papers, m, fund, since, have.get(key, ()), late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    log.info("gold top 20: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
+
+
+def _run_ttt(db, books, errors: dict, touched: set) -> int:
+    """Five slower versions of the "Triple T" strategy on Delta's BTCUSD and ETHUSD, twenty accounts, ten of them at 10x (triple_t.py, 25 Dec
+    2026): each replayed from settings.TTT_START_T, flat until then; a trade this desk has not recorded yet is taken only on fresh minutes.
+    Its own function, so a fault here stops no other book."""
+    t0 = time.time()
+    try:
+        import hist_versions as HV
+        import settings as _ST
+        import triple_t as TT
+        try:
+            TT.update_funding(_ST.DATA, "ETHUSD", F.DELTA_API, F.UA)
+        except Exception as exc:  # noqa: BLE001 - an hour that is missing counts at the usual rate until it is here
+            errors["feed ETHUSD funding"] = str(exc)[:200]
+        funds = {"BTCUSD": HV.read_funding(_ST.DATA), "ETHUSD": TT.read_funding(_ST.DATA, "ETHUSD")}     # _run_hv keeps bitcoin's up to date
+        desk = TT.open_pass(F, funds, _ST.TTT_START_T)
+        have: dict = {}
+        for d in db.premium_trades.find({"acct": {"$in": [b[0].id for b in books]}}, {"book": 1, "sealed": 1}):
+            have.setdefault(d["book"], {})[d["_id"]] = bool(d.get("sealed"))
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("triple_t")
+        errors["triple_t"] = str(exc)[:200]
+        return 0
+    final = F.btc_final_day()
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    start = datetime.fromtimestamp(_ST.TTT_START_T, timezone.utc).date().isoformat()
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            mine = have.get(key, {})
+            docs, fate = desk.run(a.id, mine, late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            if docs or not all(mine.values()):      # nothing to write or to replace: the book's trades stay as they are
+                n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    log.info("triple t: %s books in %.1fs", len(books), time.time() - t0)
     return n_docs
 
 
