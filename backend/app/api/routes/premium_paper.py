@@ -285,6 +285,16 @@ async def live_desk_remove_pick(desk: str, payload: dict = Body(...), _user: dic
     return {**r, "page": await premium_live.page_picks()}
 
 
+@router.post("/live/desk/{desk}/delete-picks")
+async def live_desk_delete_picks(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """25 Dec 2026, the owner: delete switched-off strategies ({"keys": ["acct|mkt", ...], "confirm": "DELETE"}) from a
+    desk with all their data there. Never one that is ON or holds an open trade; it sends no order."""
+    from app.services import premium_live
+    _desk_or_404(desk)
+    r = await premium_live.delete_picks(desk, payload.get("keys"), payload.get("confirm"))
+    return {**r, "status": await premium_live.status(desk)}
+
+
 @router.post("/live/desk/{desk}/close")
 async def live_desk_close(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
     """One open real trade closed now (2 Dec 2026, the owner's ask): {"id": the trade, "confirm": "REAL MONEY"}. Its own

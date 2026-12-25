@@ -272,6 +272,16 @@ def desks() -> dict:
     return {k: d for k, d in pl().DESKS.items() if not getattr(d, "account", "")}
 
 
+async def deleted_trades(database, desk: str) -> list[dict]:
+    """The live trades of strategies the owner deleted from a desk (25 Dec 2026, premium_live.delete_picks), as they were
+    recorded: Delta's fills of them are still in its history, so this tracker still needs to know whose they are."""
+    coll = getattr(database, getattr(pl(), "DELETED_COLL", "live_deleted_strategies"), None)
+    if coll is None:
+        return []
+    return [dict(x["doc"]) async for x in coll.find({"kind": "trade", "desk": desk, "mode": "live"}, {"doc": 1})
+            if isinstance(x.get("doc"), dict)]
+
+
 # the names the desks' page shows (two books are both titled "Premium Strategies Set 01": the coin tells them apart)
 DESK_NAMES = {"crypto": "Bitcoin desk", "gold": "Gold desk", "premium_btc": "Premium 7 Strategies",
               "premium_gold": "Premium Gold Strategies", "premium_set01": "Premium Strategies Set 01 (bitcoin)",
@@ -355,6 +365,9 @@ class CidMap:
             m: dict[str, tuple[str, str, str]] = {}
             for k, d in desks().items():
                 async for t in getattr(database, d.trades_coll).find({"mode": "live"}, {"_id": 1}):
+                    b = cid_base(d.cid_salt, t["_id"])
+                    m[b[:24]] = (k, str(t["_id"]), b)
+                for t in await deleted_trades(database, k):
                     b = cid_base(d.cid_salt, t["_id"])
                     m[b[:24]] = (k, str(t["_id"]), b)
             salts = sorted({d.cid_salt for d in desks().values()})

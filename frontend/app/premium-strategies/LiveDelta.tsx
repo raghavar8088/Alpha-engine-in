@@ -71,6 +71,10 @@
 // tables only: right after Daily performance, Monthly performance (the strategy's own trading calendar, a month at a time,
 // each closed day's return % in its tile: DayMonthCell) and Equity curve (its running closed net P&L, the full panel's
 // curve in small: EquitySpark; a click opens View all details). Both read the row's days above; nothing else changes.
+// 25 Dec 2026 (the owner: "a delete button for the turned off strategies ... once I delete, all the data should be removed
+// from this module"), the same tables only: a switched-off strategy with no open trade has Delete under its switch, and
+// the Switched off filter deletes every one it lists. The server removes it from this desk with its trades, results, note
+// and settings here (POST /live/desk/{desk}/delete-picks); it sends no order. Shown once the server offers it (delete_pick).
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
@@ -160,7 +164,9 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
     // here with no order, and contracts no trade owns closed on Delta
     book_closed?: boolean; close_unmanaged?: boolean;
     // true on a server that matches the account to the trades with one order for the difference (4 Dec 2026)
-    match_account?: boolean };
+    match_account?: boolean;
+    // true on a server that deletes a switched-off strategy with its data on the desk (25 Dec 2026)
+    delete_pick?: boolean };
   rank_method?: string;
   pick_log?: { key: string; at: number; from: { contracts: number; on: boolean }; to: { contracts: number; on: boolean } }[];
   today: { live: number; shadow: number }; totals: { live: Totals; shadow: Totals }; picked_at: string; picks: Pick[];
@@ -484,6 +490,7 @@ type PFilter = "all" | "inTrade" | "real" | "waiting" | "off";
 const inTrade = (p: Pick) => !!p.paper && p.paper.open.length > 0;
 const isOff = (p: Pick) => p.cfg?.on === false;
 const pkey = (p: Pick) => `${p.acct}|${p.mkt}`;
+const DELETING = "deleting several";      // pickBusy while several strategies are deleted at once (never a strategy's key)
 
 /** A Delta desk strategy's View all details: its real trades and its return basis. Shared by the desk's own tab and the
  *  Delta page's Total strategies tabs (13 Dec 2026), so both open the same details. */
@@ -1128,7 +1135,7 @@ const COL_ORDER: Record<ColOrder, ColGroup[]> = {
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
   onShadow, onFlatten, onRisk, onSubmitPin, onCancel, onForgetPin, intro, onPick, pickBusy = null, pendingPick = null, pickMsg = null, notes = null, onNote, noteBusy = null,
   noteMax = 1000, scope = null, cols = "classic", onCloseTrade, closeBusy = null, closeMsg = null, onBookClosed,
-  bookBusy = null, alsoOn = null, addTo = null }: {
+  bookBusy = null, alsoOn = null, addTo = null, onDelete }: {
   s: LiveStatus; now: number; pin: string; setPin: (v: string) => void; remember: boolean; setRemember: (v: boolean) => void;
   saved: boolean; ask: Ask; pendingRisk: number | "min" | null; busy: string | null; msg: string | null; onToggle: () => void;
   onShadow: () => void; onFlatten: () => void; onRisk: (r: number | "min") => void; onSubmitPin: () => void; onCancel: () => void;
@@ -1155,6 +1162,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   // the desks a strategy can be added to from its row (10 Dec 2026, the owner: the Delta page's Main Desk offers the
   // Premium Gold Desk for gold, the Premium Crypto Desk for crypto); absent, no control
   addTo?: PageDeskKey[] | null;
+  // switched-off strategies deleted from this desk with their data (25 Dec 2026): the Delta Exchange Live Trading module
+  // passes it; absent, no Delete button
+  onDelete?: (ps: Pick[]) => void;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const pagePicks = usePagePicks(!!addTo?.length);      // what those desks list, read once for every row (DeltaAddPick)
@@ -1184,6 +1194,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
     return m;
   }, [canBook, s.books, s.desk]);
   const canPick = !!L.pick_cfg && !!onPick;     // a server that takes each strategy's own lots and switch
+  const canDelete = !!L.delete_pick && !!onDelete;      // ... and deletes a switched-off one (25 Dec 2026)
+  const heldHere = new Set(s.open.map((t) => `${t.acct}|${t.mkt}`));    // a trade still open on this desk: not yet
   const noDayStop = L.daily_stop_on === false;   // a desk that copies every signal (19 Nov)
   const noCap = L.contract_cap_on === false;
   const live = s.totals.live;
@@ -1280,6 +1292,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const picksShown = picksN.filter((p) => pf === "all" ? true : pf === "inTrade" ? inTrade(p)
     : pf === "real" ? (p.live?.trades ?? 0) + (p.live?.open ?? 0) > 0 : pf === "off" ? isOff(p) : !inTrade(p))
     .slice().sort(sc?.best ? byNet : (a, b) => (a.rank?.pos ?? 1e9) - (b.rank?.pos ?? 1e9));
+  const deletable = canDelete && pf === "off" ? picksShown.filter((p) => isOff(p) && !heldHere.has(pkey(p))) : [];
   const sig = s.signals ?? [];
   const sOpts = optsOf(sig);
   const sigN = sm ? sig.filter((x) => sm(x.acct)) : sig;
@@ -1665,6 +1678,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </p>
       )}
       {pickMsg && <div className="ld-note ld-pickmsg" role="status">{pickMsg}</div>}
+      {deletable.length > 1 && (
+        <div className="ld-delall">
+          <button type="button" className="ld-del" disabled={!!busy || !!pickBusy} onClick={() => onDelete?.(deletable)}>
+            {pickBusy === DELETING ? "Deleting…" : `Delete these ${deletable.length} switched-off strategies`}</button>
+          <span className="ld-dim">Removes them and their data from this desk. It asks first.</span>
+        </div>
+      )}
       {rank2 && (
         <div className="ld-tiers" role="note" aria-label="Strategies by tier">
           {TIER_KEYS.map((t) => (
@@ -1899,6 +1919,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         <span className="ld-mini-k" aria-hidden="true" />
                         <span className="ld-mini-t">{c?.on !== false ? "On" : "Off"}</span>
                       </button>
+                      {canDelete && isOff(p) ? (
+                        <button type="button" className="ld-del ld-del-row" aria-label={`Delete ${p.acct} ${p.product} and its data`}
+                          disabled={!!busy || !!pickBusy || heldHere.has(key)}
+                          title={heldHere.has(key) ? "It still has a trade open on this desk: delete it once that trade has closed."
+                            : "Delete this strategy and all its data from this desk. It asks first."}
+                          onClick={() => onDelete?.([p])}>{pickBusy === key ? "Deleting…" : "Delete"}</button>
+                      ) : null}
                     </td>
                   )}
                   {hasCfg && (
@@ -2438,6 +2465,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-mini { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; border-radius: 999px; cursor: pointer;
                        border: 1px solid var(--panel-border); background: var(--canvas-soft); color: var(--text-muted);
                        font-size: 11.5px; font-weight: 800; transition: background 0.15s; }
+        .ld .ld-del { padding: 4px 12px; border: 1px solid var(--loss); border-radius: 8px; background: transparent; color: var(--loss);
+                      font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .ld .ld-del:hover:not(:disabled) { background: var(--loss-dim); }
+        .ld .ld-del:disabled { cursor: not-allowed; opacity: 0.5; }
+        .ld .ld-del:focus-visible { outline: 2px solid var(--loss); outline-offset: 2px; }
+        .ld .ld-del-row { display: block; margin: 8px auto 0; padding: 3px 10px; }
+        .ld .ld-delall { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 12.5px; }
         .ld .ld-mini-k { width: 16px; height: 16px; border-radius: 50%; background: var(--text-faint); transition: background 0.15s; }
         .ld .ld-mini.on { background: var(--gain-dim); border-color: var(--gain); color: var(--gain); }
         .ld .ld-mini.on .ld-mini-k { background: var(--gain-solid); }
@@ -2817,6 +2851,46 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     setPendingPick({ ...ch, raises });
     setAsk("pick");
   };
+  // switched-off strategies deleted from this desk with all their data there (25 Dec 2026, the owner's ask). It asks once
+  // and sends the word the server needs; no order goes to Delta, and nothing on another desk changes.
+  const onDelete = async (ps: Pick[]) => {
+    if (!s || busy || pickBusy || !ps.length) return;
+    const one = ps.length === 1 ? ps[0] : null;
+    const names = ps.map((p) => p.acct);
+    const trades = ps.reduce((a, p) => a + (p.results?.trades ?? 0), 0);
+    const net = ps.reduce((a, p) => a + (p.results?.net_usd ?? 0), 0);
+    const desk_ = bookLabel(desk);
+    // a sub-account's desk is the only one on its account, so these are its own trades; another desk's row also counts
+    // the strategy's trades on the other books that list it, which stay there
+    const what = !trades ? "no closed real trade" : s.subaccount
+      ? `${plural(trades, "closed real trade")}, ${usd(net, true)} net` : "the closed real trades made on this desk";
+    if (!window.confirm(`Delete ${one ? `${one.acct} (${one.product})` : `${ps.length} switched-off strategies`} from ${desk_}?\n\n`
+      + (one ? "" : `${names.slice(0, 12).join(", ")}${names.length > 12 ? ` and ${names.length - 12} more` : ""}\n\n`)
+      + `All data here goes too: ${what}, plus lots, notes and history. ${desk_}'s P&L, win rate and equity curve will no longer `
+      + "count them, so they will differ from the money Delta shows.\n\n"
+      + "No order is sent to Delta. Paper trades and other desks are not changed. This page cannot undo it.")) return;
+    setPickBusy(one ? pkey(one) : DELETING);
+    setPickMsg(null);
+    try {
+      const r = await apiFetch(`/api/premium-paper/live/desk/${desk}/delete-picks`, { method: "POST",
+        body: JSON.stringify({ keys: ps.map(pkey), confirm: "DELETE" }) });
+      if (r?.status) setS(r.status);
+      const gone: string[] = r?.deleted ?? [];
+      const refused: { key: string; why: string }[] = r?.refused ?? [];
+      if (gone.length) {
+        setPickMsg(`Deleted ${gone.length === 1 ? gone[0].split("|")[0] : `${gone.length} strategies`} from ${desk_}, with `
+          + `${plural(r.trades ?? 0, "closed real trade")}${r.trades ? ` (${usd(r.net_usd, true)} net)` : ""}.`
+          + (refused.length ? ` Not deleted: ${refused.slice(0, 3).map((x) => x.why).join("; ")}${refused.length > 3 ? ` and ${refused.length - 3} more` : ""}.` : ""));
+        // the page's boxes, curve and labels read the desks again now
+        window.dispatchEvent(new Event("delta-picks-changed"));
+      } else setPickMsg(`Not deleted: ${r?.why ?? "refused"}.`);
+    } catch (e) {
+      setPickMsg(`Not deleted: ${e instanceof Error ? e.message : "the request failed"}.`);
+    } finally {
+      setPickBusy(null);
+      setNow(Date.now() / 1000);
+    }
+  };
   const onCancel = () => { setAsk(null); setPendingRisk(null); setPendingPick(null); if (!saved) setPin(""); };
   const onForgetPin = () => { forget(); setMsg("The PIN saved on this device is forgotten."); };
   // one open real trade closed now (2 Dec 2026, the owner's ask): its stop and target on Delta cancelled, its own
@@ -2911,5 +2985,6 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     notes={notes} onNote={onNote} noteBusy={noteBusy} noteMax={noteMax}
     scope={scoped ? { ...scoped.info, onMain } : null} cols={cols}
     onCloseTrade={cols === "delta" ? onCloseTrade : undefined} closeBusy={closeBusy} closeMsg={closeMsg}
-    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} alsoOn={alsoOn} addTo={addTo} />;
+    onBookClosed={cols === "delta" ? onBookClosed : undefined} bookBusy={bookBusy} alsoOn={alsoOn} addTo={addTo}
+    onDelete={cols === "delta" ? onDelete : undefined} />;
 }

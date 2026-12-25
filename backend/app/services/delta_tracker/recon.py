@@ -59,6 +59,9 @@ async def load(database, since: float | None = None) -> dict:
         async for t in getattr(database, d.trades_coll).find({"mode": "live"}, TRADE_FIELDS):
             t["desk"] = k
             trades.append(t)
+        for t in await core.deleted_trades(database, k):      # 25 Dec 2026: Delta's fills of them are still there
+            t["desk"] = k
+            trades.append(t)
     await as_traded(database, trades)
     return {"fills": fills, "trades": trades}
 
