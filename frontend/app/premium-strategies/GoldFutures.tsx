@@ -14,6 +14,8 @@ const tone = (x: number) => (Math.abs(x) < 0.005 ? "" : x > 0 ? "up" : "dn");
 const pc = (x: number, d = 0) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}%`;
 /** Whole per cents, but never a rounded "−100%" for an account that is not empty. */
 const whole = (x: number) => pc(x, Number.isInteger(x) ? 0 : 1);
+/** A 0 in these tables is a strategy that made no trades in that time (each one checked on 25 Dec 2026), never a break-even. */
+const orNone = (x: number, txt: string) => (x === 0 ? "no trades" : txt);
 const version = (id: string) => (id.endsWith("V000") ? "original" : id.slice(5));
 const COUNT = new Set([...GF_SIX, ...GF_MONTH, ...GF_BEST].map((r) => r[0])).size;
 const LOST = GF_SIX.filter((r) => r[8] === null || r[8] < 0).length;
@@ -45,13 +47,13 @@ function Results({ rows, other, days }: { rows: GfRow[]; other?: string; days?: 
               <td>{i + 1}</td>
               <td className="l" title={`Paper account ${id}-10X`}>{GF_NAME[id.slice(0, 4)]} <b>{version(id)}</b></td>
               <td className={tone(ten)} data-sort={ten}><b>{pc(ten)}</b></td>
-              <td className={tone(delta)} data-sort={delta}>{pc(delta)}</td>
+              <td className={tone(delta)} data-sort={delta}>{orNone(delta, pc(delta))}</td>
               <td className="dn" data-sort={fall}>{pc(fall)}</td>
               <td className={tone(one)} data-sort={one}>{pc(one, 1)}</td>
               <td data-sort={won / n}>{won} of {n}</td>
               {days && <td data-sort={parseInt(ud, 10)}>{ud}</td>}
               <td data-sort={parseInt(hold, 10) || 0}>{hold}</td>
-              {other && <td className={last === null ? "dn" : tone(last)} data-sort={last ?? -100}>{last === null ? "wiped out" : whole(last)}</td>}
+              {other && <td className={last === null ? "dn" : tone(last)} data-sort={last ?? -100}>{last === null ? "wiped out" : orNone(last, whole(last))}</td>}
               <td className="l w">{words}</td>
             </tr>
           ))}
