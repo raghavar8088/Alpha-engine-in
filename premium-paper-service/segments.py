@@ -276,6 +276,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "TTT", None):   # the "Triple T" versions on BTC and ETH: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TTT_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "BYT", None):   # the sixty bitcoin strategies from YouTube: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.BYT_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "J8V", None):   # the ten J08 versions: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.J8V_START_T, timezone.utc)

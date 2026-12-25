@@ -70,7 +70,7 @@ check("their start is their own, on the status page too", all(SG._start_of(a.boo
 def lists() -> tuple[dict, dict]:
     """What the desk's own pass hands to each of its lists."""
     ran = {}
-    fake = {n: getattr(CY, n) for n in ("_run_market_books", "_run_yc_btc", "_run_yc_eth", "_run_hv", "_run_th4v", "_run_cci", "_run_g56", "_run_tuned", "_run_goldfut", "_run_ttt")}
+    fake = {n: getattr(CY, n) for n in ("_run_market_books", "_run_yc_btc", "_run_yc_eth", "_run_hv", "_run_th4v", "_run_cci", "_run_g56", "_run_tuned", "_run_goldfut", "_run_ttt", "_run_byt")}
     for n in fake:
         setattr(CY, n, (lambda n: lambda db, *a, **k: ran.setdefault(n, []).extend(b[0].id for b in next(x for x in a if isinstance(x, list))) or 0)(n))
     keep = {(o, n): getattr(o, n) for o, n in ((F, "update_minutes"), (F, "usdinr"), (F, "backfill_delta_candles"), (F, "btc_market"), (L, "update_accounts"), (CY, "_quick_books"),

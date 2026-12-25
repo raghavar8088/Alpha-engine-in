@@ -212,6 +212,9 @@ BOW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOW_START", "2026-12
 # The five slower "Triple T" versions on BTCUSD and ETHUSD, normal and at 10x (catalog.TTT; triple_t.py; the owner's ask of 25 Dec 2026):
 # flat until this minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 TTT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TTT_START", "2026-12-25T07:00:00+00:00")).timestamp())
+# The sixty bitcoin strategies from YouTube (catalog.BYT; btc_youtube.py; the owner's ask of 25 Dec 2026): flat until this minute, a few minutes
+# after their deploy, then forward on Delta's candles; nothing before it is back-filled.
+BYT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYT_START", "2026-12-25T18:30:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

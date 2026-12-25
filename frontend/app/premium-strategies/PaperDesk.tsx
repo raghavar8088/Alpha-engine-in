@@ -70,6 +70,7 @@ SOURCE_LABEL.btc_option_web = "12 more Bitcoin option buyers (Delta)";
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
 SOURCE_LABEL.gold_month_top20_10x = "Top 20 gold strategies of the month at 10x";
 SOURCE_LABEL.triple_t = "Triple T, held longer (BTC and ETH)";
+SOURCE_LABEL.btc_youtube = "Bitcoin from YouTube: best 60 (BTC)";
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {

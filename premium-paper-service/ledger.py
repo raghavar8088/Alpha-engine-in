@@ -137,7 +137,7 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
         q = math.floor(cfg.value_inr / entry / cfg.step + 1e-9) * cfg.step
         return q, q * entry * cfg.margin, None
     if getattr(cfg, "notional_pct", 0.0):  # a fixed share of the money as the position's value (the history test's top 10)
-        q = min(cfg.notional_pct * cash / entry, free / (cfg.margin * entry))
+        q = min(cfg.notional_pct * (d.get("size_x") or 1.0) * cash / entry, free / (cfg.margin * entry))      # size_x: a rule's own bigger trade (BYT)
         q = math.floor(q / cfg.step + 1e-9) * cfg.step
         if q <= 0:
             return 0.0, 0.0, "below minimum size"

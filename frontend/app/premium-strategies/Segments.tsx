@@ -25,6 +25,7 @@ import { CCI2_START, CCI_START } from "./cciGoldStart";
 import { G56B_START, G56_START } from "./gold56Start";
 import { GOLD20_START } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
+import { BYT_START } from "./btcYoutubeStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
@@ -91,7 +92,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -456,6 +457,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOLD20_START) ? "Starts" : "Since"} {istTime(Date.parse(GOLD20_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward at 10x from ${istTime(Date.parse(GOLD20_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: ₹1,00,00,000 of gold in every trade, after Delta's fees and funding, nothing reinvested. Nothing before that is back-filled. The 10x columns show their own figures. The table they were picked from is `}<a href="#gold-top20-table">below the board</a>.</span>
+        </div>
+      ) : study === "btc_youtube" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(BYT_START) ? "Starts" : "Since"} {istTime(Date.parse(BYT_START) / 1000)} IST</span>
+          <span>{`These 60 accounts trade forward from ${istTime(Date.parse(BYT_START) / 1000)} IST on Delta Exchange's live BTCUSD candles, day and night: the whole account in every trade, after Delta's fees, slippage and funding. Nothing before that is back-filled. A new trade shows here within about 10 minutes. Their backtest tables and rules are `}<a href="#btc-youtube-tables">below the board</a>.</span>
         </div>
       ) : study === "triple_t" ? (
         <div className="ps-banner pd-wait" role="status">

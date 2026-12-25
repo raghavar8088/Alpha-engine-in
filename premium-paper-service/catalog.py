@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from btc_youtube_rows import BEST50 as _BYT_BEST, CHANGED as _BYT_CHANGED, NAMES as _BYT_NAMES, TAUGHT as _BYT_TAUGHT
 from gold_futures_rows import NAMES as _GF_NAMES, ROWS as _GF_ROWS, WINNERS as _GF_WINNERS
 from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS, TEN as _TUNED_TEN
 
@@ -2512,6 +2513,18 @@ for _ten in ("", "-10X"):
             ACCOUNTS.append(_a(_sid, TTT, f"Triple T No. {_no} on {_coin}{' at 10x' if _ten else ''}: {_name}",
                                f"Triple T held longer: No. {_no}{', 10x' if _ten else ''}", (f"{_coin}USD", "V0")))
             ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.1 if _ten else 1.0, step=1e-6, notional_pct=10.0 if _ten else 1.0)
+# Sixty bitcoin strategies from YouTube on Delta's BTCUSD perpetual (25 Dec 2026, the owner, on two tables of the 142-strategy study: "add this
+# strategies for Premium Strategies module, module paper trading"), btc_youtube.py, in the tables' order: for each of fifty strategies the version that
+# did best from 25 Nov to 24 Dec 2026, and the ten that did best exactly as taught (V000). The whole account behind every trade, results reinvested;
+# A007-2 puts five times the account into the trade after five losses in a row. Picked after that month was over and none proven, so only the trades
+# from their start on test them.
+BYT = "btc_youtube"
+for _rank, (_sid, _no) in enumerate((*((x[0], x[1]) for x in _BYT_BEST), *((x, 0) for x in _BYT_TAUGHT)), 1):
+    _id, _vid = f"BYT-{_sid}-V{_no:03d}", f"V{_no:03d}"
+    ACCOUNTS.append(_a(_id, BYT, f"{_BYT_NAMES[_sid]}: {_BYT_CHANGED[_sid] if _no else 'exactly as taught'}",
+                       f"Bitcoin from YouTube, #{_rank} of the 50 best versions: {_sid}, {_vid}" if _no else
+                       f"Bitcoin from YouTube, #{_rank - len(_BYT_BEST)} of the 10 best as taught: {_sid}", ("BTCUSD", _vid)))
+    ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.2 if _sid == "A007-2" else 1.0, step=1e-6, notional_pct=1.0)
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

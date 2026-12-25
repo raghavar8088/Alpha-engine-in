@@ -1203,7 +1203,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     # bitcoin (Delta Exchange BTCUSD): the Crypto-playlist books, all intraday, trading from BTC_START_T
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
-                                         getattr(C, "TH4V", None), getattr(C, "TTT", None))]
+                                         getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None))]
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -1259,6 +1259,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     ttt = [b for b in books if b[0].source == getattr(C, "TTT", None)]
     if ttt:
         n_docs += _run_ttt(db, ttt, errors, touched)
+    byt = [b for b in books if b[0].source == getattr(C, "BYT", None)]
+    if byt:
+        n_docs += _run_byt(db, byt, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
@@ -1664,6 +1667,48 @@ def _run_ttt(db, books, errors: dict, touched: set) -> int:
             errors[key] = str(exc)[:200]
         _tick(db)
     log.info("triple t: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
+
+
+def _run_byt(db, books, errors: dict, touched: set) -> int:
+    """Sixty bitcoin strategies from YouTube on Delta's BTCUSD (btc_youtube.py, 25 Dec 2026), flat until settings.BYT_START_T. An account goes on from
+    its recorded trades: one that is not sealed is followed from the signal kept with it, a new one is taken only on fresh minutes. Its own function,
+    so a fault here stops no other book."""
+    t0 = time.time()
+    try:
+        import btc_youtube as BY
+        import hist_versions as HV
+        import settings as _ST
+        desk = BY.open_pass(F, HV.read_funding(_ST.DATA), _ST.DATA / "btc_youtube", _ST.BYT_START_T,
+                            lambda why: errors.update({"feed Binance order flow": why}))                 # _run_hv keeps bitcoin's funding up to date
+        have: dict = {}
+        since = int(time.time()) - BY.MEMORY_DAYS * 86400
+        for d in db.premium_trades.find({"acct": {"$in": [b[0].id for b in books]}, "$or": [{"sealed": False}, {"entry_t": {"$gte": since}}]}).sort(
+                [("entry_t", 1), ("_id", 1)]):
+            have.setdefault(d["acct"], []).append(d)
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("btc_youtube")
+        errors["btc_youtube"] = str(exc)[:200]
+        return 0
+    final = F.btc_final_day()
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    start = datetime.fromtimestamp(_ST.BYT_START_T, timezone.utc).date().isoformat()
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            mine = have.get(a.id, [])
+            docs, fate = desk.run(BY.BY_ID[a.id], mine, late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            if docs or not all(d.get("sealed") for d in mine):      # nothing to write or to replace: the book's trades stay as they are
+                n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    log.info("youtube bitcoin: %s books in %.1fs", len(books), time.time() - t0)
     return n_docs
 
 
