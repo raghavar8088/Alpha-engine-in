@@ -16,6 +16,7 @@ import LibraryCards, { PaperLine } from "./LibraryCards";
 import PaperDesk, { SOURCE_LABEL, usePaperSummary, type Account } from "./PaperDesk";
 import Sel15Nifty50 from "./Sel15Nifty50";
 import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
+import { GOLD_WINNERS, GOLD_WINNER_IDS } from "./goldWinnersIds";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
 import Shortlist from "./Shortlist";
@@ -35,6 +36,7 @@ const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: ()
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
 const GoldTop20 = dynamic(() => import("./GoldTop20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the month&apos;s table at 10x…</p> });
 const TripleT = dynamic(() => import("./TripleT"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Triple T backtest…</p> });
+const GoldWinners = dynamic(() => import("./GoldWinners"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the winners&apos; tables…</p> });
 const GoldFutures = dynamic(() => import("./GoldFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest tables at 10x…</p> });
 const GoldTuned10 = dynamic(() => import("./GoldTuned10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest at 10x…</p> });
 const GoldTuned = dynamic(() => import("./GoldTuned"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 backtest tables…</p> });
@@ -173,7 +175,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
@@ -212,7 +214,10 @@ export default function PremiumStrategiesPage() {
       });
       return n;
     };
-    return { gold: count("gold"), crypto: count("crypto") };
+    const gold = count("gold");
+    // Gold Winners goes by its list of 30 (goldWinnersIds.ts): 8 of them are accounts of the gold futures study
+    if (gold[GOLD_WINNERS]) gold[GOLD_WINNERS] = [...GOLD_WINNER_IDS].filter((id) => src[id]).length;
+    return { gold, crypto: count("crypto") };
   }, [summary]);
   const goldBooks = segBooks.gold;
   const cryptoBooks = segBooks.crypto;
@@ -266,6 +271,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "gw"} className={`ps-chip${goldView === "gw" ? " on" : ""}`} onClick={() => setGoldView("gw")}>
+            Gold Winners (new){goldBooks[GOLD_WINNERS] ? ` · ${goldBooks[GOLD_WINNERS]}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "g20"} className={`ps-chip${goldView === "g20" ? " on" : ""}`} onClick={() => setGoldView("g20")}>
             Top 20 of the last month at 10x (new){goldBooks.gold_month_top20_10x ? ` · ${goldBooks.gold_month_top20_10x}` : ""}
@@ -420,6 +428,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="gold-g20" market="gold" summary={summary} error={error} lockStudy="gold_month_top20_10x" />
           <GoldTop20 />
+        </>
+      )}
+      {/* Gold Winners (25 Dec 2026, the owner's ask on three more tables of the gold futures study): the 30 versions that won every backtest trade of
+          the last six months, three months or month, at 10x: the live board for their accounts, then the three tables. */}
+      {tab === "gold" && goldView === "gw" && (
+        <>
+          <Segments key="gold-gw" market="gold" summary={summary} error={error} lockStudy={GOLD_WINNERS} />
+          <GoldWinners />
         </>
       )}
       {/* Gold futures strategies at 10x (25 Dec 2026, the owner's tables of ten YouTube strategies and their versions): 68 accounts paper trading

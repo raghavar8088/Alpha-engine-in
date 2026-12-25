@@ -1,5 +1,5 @@
-"""The 68 gold futures accounts at 10x (catalog.GOLDFUT; gold_futures.py) through the desk's own plumbing, pass after pass, into a throwaway
-in-memory database:
+"""The 90 gold futures accounts at 10x (catalog.GOLDFUT, 68, and GOLDWIN, the Gold Winners' 22; gold_futures.py) through the desk's own
+plumbing, pass after pass, into a throwaway in-memory database:
     python -I test_gold_futures.py                                   made-up gold minutes (a fixed random walk, day and night)
     GOLDFUT_TEST_DATA=<dir with DELTA_XAUTUSD/*.npz> GOLDFUT_TEST_FROM=2026-12-13T20:00:00 python -I test_gold_futures.py      the desk's own candles
 Needs mongomock; about a minute. Paper only: nothing here touches the real ledger or the network.
@@ -57,17 +57,19 @@ def check(name, cond, detail=""):
 
 
 # -- 1. the accounts -------------------------------------------------------------------------------------------------------------
-mine = [a for a in C.ACCOUNTS if a.source == C.GOLDFUT]
-check("68 accounts, ids unique across the desk, the engine runs exactly these", len(mine) == 68 == len(RW.ROWS) and {a.id for a in mine} == set(GF.BY_ID)
-      and len(C.BY_ID) == len(C.ACCOUNTS), str(len(C.ACCOUNTS)))
+KINDS = (C.GOLDFUT, C.GOLDWIN)
+mine = [a for a in C.ACCOUNTS if a.source in KINDS]
+check("68 and 22 accounts, ids unique across the desk, the engine runs exactly these", {a.id for a in mine} == set(GF.BY_ID) and len(C.BY_ID) == len(C.ACCOUNTS)
+      and [sum(a.source == k for a in mine) for k in KINDS] == [len(RW.ROWS), len(RW.WINNERS)] == [68, 22], str(len(C.ACCOUNTS)))
 check("the money: ten times the account, all of it margin", all((C.ACCOUNT_MONEY[a.id].notional_pct, C.ACCOUNT_MONEY[a.id].margin) == (10.0, 0.1) for a in mine))
 check("their start is their own, on the status page too", all(SG._start_of("XAUTUSD", a).timestamp() == START for a in mine))
 check("not among the gold market's own books, and on gold's week", not any(a.id in C.G56_ALL_WEEK for a in mine)
-      and not any(b[0].source == C.GOLDFUT for b in CY._market_books([(x, mk, v, False) for x, mk, v in C.books_in("global")], "XAUUSD")))
-USED = {1: {"tf": {0}, "vf": {0}, "wk": {0}}, 2: {"sk": {0, 2, 3}, "ex": {1, 2, 3, 7}, "pb": {0, 1}}, 3: {"bc": {0}}, 4: {"up": {0}, "sd": {0}},
-        5: {"dd": {1}}, 6: {"tf": {0}, "vf": {0}, "fr": {0}, "rs": {0}}, 7: {"T": {480, 1440}, "sk": {2}, "tk": {2}, "bk": {1, 2}}, 10: {"mcx": {1}}}
+      and not any(b[0].source in KINDS for b in CY._market_books([(x, mk, v, False) for x, mk, v in C.books_in("global")], "XAUUSD")))
+USED = {1: {"wk": {0, 1}}, 2: {"sk": {0, 2, 3}, "ex": {1, 2, 3, 7}, "pb": {0, 1}}, 4: {"up": {0}, "sd": {0}},
+        5: {"dd": {1}}, 6: {"tf": {0}, "vf": {0}, "fr": {0, 1}, "rs": {0}}, 7: {"T": {480, 1440}, "sk": {2}, "tk": {2}, "bk": {1, 2}}, 10: {"mcx": {1}}}
 check("no version uses a setting that is not carried out", all(v.p[k] in s for v in GF.VERSIONS for k, s in USED.get(v.no, {}).items())
-      and all(v.p["sl"] >= 0 for v in GF.VERSIONS if v.no == 5) and all(len(x.split()) == len(RW.SETTINGS[int(i[2:4])].split()) for i, x, _, _ in RW.ROWS))
+      and all(v.p["sl"] >= 0 or (v.no, v.p["sl"]) == (5, -1) for v in GF.VERSIONS if "sl" in v.p)
+      and all(len(x.split()) == len(RW.SETTINGS[int(i[2:4])].split()) for i, x, _, _ in RW.ROWS + RW.WINNERS))
 DAYS = {"2026-12-24": 1185, "2026-12-25": 0, "2026-12-28": 1380, "2027-01-01": 0, "2027-01-18": 1230, "2027-03-26": 0, "2027-06-18": 1140, "2027-07-05": 1230,
         "2027-11-26": 1245, "2027-12-24": 0, "2027-12-31": 1380, "2026-12-26": 0, "2026-12-27": 0, "2023-01-02": 0, "2022-12-26": 0, "2021-12-31": 1380}
 check("gold's holidays and early closes", all(GF.shuts((date.fromisoformat(d) - date(1970, 1, 1)).days) == m for d, m in DAYS.items()))
@@ -117,7 +119,7 @@ F._read_cols, GF._delta_silver = read, silver
 F.btc_final_day = lambda now=None: (at() - timedelta(days=1 if at().hour * 60 + at().minute >= 30 else 2)).date().isoformat()
 CY.time = types.SimpleNamespace(time=lambda: float(NOW[0]))
 
-books = [(x, mk, v, True) for x, mk, v in C.books_in("global") if x.source == C.GOLDFUT]
+books = [(x, mk, v, True) for x, mk, v in C.books_in("global") if x.source in KINDS]
 db, seen, errs, moved, late, early, n = mongomock.MongoClient().db, {}, {}, 0, 0, 0, 0
 KEY = ("entry_t", "side", "entry", "exit", "exit_t", "reason", "open", "unit", "r_net", "stop", "target", "setup", "date")
 rnd = np.random.default_rng(1)
@@ -148,6 +150,9 @@ NOW[0] = last
 one = GF.open_pass(F, CV.read_funding(S.DATA), DATA / "gold_futures" / "silver.json", START)
 want = {d["_id"]: d for v in GF.VERSIONS for d in one.run(v, {}, 0)[0]}
 other = [k for k in set(want) | set(seen) if k not in want or k not in seen or any(want[k][c] != seen[k][c] for c in KEY)]
+won = {i for i, *_ in RW.WINNERS}
+print("     of them the Gold Winners' own:", sum(d["acct"] in won for d in seen.values()), "trades of", len({d["acct"] for d in seen.values()} & won), "accounts; by strategy",
+      {n: sum(d["acct"][:4] == n for d in seen.values()) for n in sorted({d["acct"][:4] for d in seen.values()})})
 check("the same trades as one replay in one go", not other and len(seen) >= 10, f"{len(seen)} trades of {len({d['acct'] for d in seen.values()})} accounts, "
       f"{sum(not d['open'] for d in seen.values())} closed; different {len(other)} {other[:3]}")
 check("in gold's own days", all(one.m.seen[np.searchsorted(one.m.t, d["entry_t"])] for d in seen.values()))

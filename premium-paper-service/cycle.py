@@ -964,7 +964,8 @@ def _market_books(books: list, name: str) -> list:
     """The global group's books on one Yahoo or gold market (a XAUTUSD book belongs to the gold market)."""
     return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
             and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None), getattr(C, "TUNED", None),
-                                    getattr(C, "TUNED10", None), getattr(C, "GOLDFUT", None), getattr(C, "GOLD20", None))]     # these run on their own
+                                    getattr(C, "TUNED10", None), getattr(C, "GOLDFUT", None), getattr(C, "GOLDWIN", None),
+                                    getattr(C, "GOLD20", None))]     # these run on their own
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1249,7 +1250,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     tuned = [b for b in books if b[0].source in (getattr(C, "TUNED", None), getattr(C, "TUNED10", None))]
     if tuned:
         n_docs += _run_tuned(db, tuned, errors, touched)
-    goldfut = [b for b in books if b[0].source == getattr(C, "GOLDFUT", None)]
+    goldfut = [b for b in books if b[0].source in (getattr(C, "GOLDFUT", None), getattr(C, "GOLDWIN", None))]
     if goldfut:
         n_docs += _run_goldfut(db, goldfut, errors, touched)
     gold20 = [b for b in books if b[0].source == getattr(C, "GOLD20", None)]
@@ -1540,7 +1541,7 @@ def _run_tuned(db, books, errors: dict, touched: set) -> int:
 
 
 def _run_goldfut(db, books, errors: dict, touched: set) -> int:
-    """The gold futures strategies from YouTube at 10x, 68 accounts (gold_futures.py, 25 Dec 2026): each replayed on Delta XAUTUSD from its
+    """The gold futures strategies from YouTube at 10x, 90 accounts (gold_futures.py, 25 Dec 2026): each replayed on Delta XAUTUSD from its
     first gold day on. Flat until settings.GOLDFUT_START_T; a trade this desk has not recorded yet is taken only on fresh minutes. Its own
     function, so a fault here stops no other book."""
     t0 = time.time()

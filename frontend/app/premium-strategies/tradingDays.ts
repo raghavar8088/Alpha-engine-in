@@ -131,7 +131,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "triple_t") return TTT_START;
   if (source === "gold_tuned_versions") return GT_START;
   if (source === "gold_tuned_10x") return GT10_START;
-  if (source === "gold_futures_10x") return GF10_START;
+  if (source === "gold_futures_10x" || source === "gold_winners_10x") return GF10_START;
   if (source === "pr12_trend") return PR12T_START;
   if (source === "j08_versions") return J8V_START;
   if (source === "nd186_versions") return ND186_START;

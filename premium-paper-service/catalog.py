@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from gold_futures_rows import NAMES as _GF_NAMES, ROWS as _GF_ROWS
+from gold_futures_rows import NAMES as _GF_NAMES, ROWS as _GF_ROWS, WINNERS as _GF_WINNERS
 from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS, TEN as _TUNED_TEN
 
 BB, YT, VW = "booming_bulls", "youtube_top20", "vwap"
@@ -2187,6 +2187,15 @@ GOLDFUT = "gold_futures_10x"
 for _i, _x, _place, _words in _GF_ROWS:
     _sid, _vid = _GF_NAMES[int(_i[2:4])], _i.split("-")[1]
     ACCOUNTS.append(_a(_i, GOLDFUT, f"{_sid} {'original' if _vid == 'V000' else _vid} at 10x: {_words}", f"YouTube gold futures at 10x: {_place}", ("XAUTUSD", _vid)))
+    ACCOUNT_MONEY[_i] = Money("global", "USD", margin=0.1, step=1e-6, notional_pct=10.0)
+# Gold Winners (25 Dec 2026, the owner, on three more tables of that study: "create sub tab mention it as the Gold Winners, add these
+# strategies for the paper trading"): the versions that won every backtest trade of the last six months, three months or month, ten each.
+# 22 new accounts, run and paid for as the 68 above; the other 8 of the 30 are among those 68, and the page's tab shows all 30. Not
+# proven: from 2021 to June 2026 the 30 won 54% of their trades, and at 10x 23 of them lost money.
+GOLDWIN = "gold_winners_10x"
+for _i, _x, _place, _words in _GF_WINNERS:
+    _sid, _vid = _GF_NAMES[int(_i[2:4])], _i.split("-")[1]
+    ACCOUNTS.append(_a(_i, GOLDWIN, f"{_sid} {_vid} at 10x: {_words}", f"YouTube gold futures at 10x: {_place}", ("XAUTUSD", _vid)))
     ACCOUNT_MONEY[_i] = Money("global", "USD", margin=0.1, step=1e-6, notional_pct=10.0)
 # TH-04 in low volatility, the top 20 (22 Dec 2026, the owner: "add these strategies to the Premium paper desk with Rs 10
 # lakh of paper money, starting now"): the best twenty of 500 more versions of TH-04-O007 above (backend/research/

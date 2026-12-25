@@ -1,10 +1,13 @@
-"""Ten gold futures strategies from YouTube, 68 versions of them at 10x, paper traded forward on Delta's XAUTUSD (25 Dec 2026).
+"""Ten gold futures strategies from YouTube, 90 versions of them at 10x, paper traded forward on Delta's XAUTUSD (25 Dec 2026).
 
 The owner's ask (25 Dec 2026), on the tables of the study "10 gold futures strategies from YouTube, 500 versions of each"
 (D:/intraday_ai_data/gold_fut10): "add this statergies for the paper trading". The 50 best of the last six months at 10x, the ten best of
 the last month and the best version of each of the ten; one account a version, the ones named twice once. All of them were picked on the
 months the tables show, so those months flatter them: none of the 5,010 passed the study's luck test. Forward paper books, never approved
 for real money.
+The same day, on three more tables ("create sub tab mention it as the Gold Winners, add this statergies for the paper trading"): the
+versions that won every trade of the last six months, three months or month. 22 of the 30 were new (WINNERS); 121 of the 5,010 won every
+trade in six months, 48 of them with a single trade, and over 2021 - June 2026 the 30 won 41% to 74% of theirs.
 
 The rules are the study's engine (its code/eng.py) in plain numpy, trade for trade the same on the study's own data. What differs here:
   prices     Delta's XAUTUSD, which trades day and night. The rules still see gold's own trading day (18:00 - 17:00 New York, Monday to
@@ -34,7 +37,7 @@ import numpy as np
 import pandas as pd
 
 import cci_versions as CV
-from gold_futures_rows import ROWS, SETTINGS
+from gold_futures_rows import ROWS, SETTINGS, WINNERS
 
 log = logging.getLogger("premium.gold_futures")
 
@@ -52,7 +55,7 @@ class Version:
     p: dict
 
 
-VERSIONS = tuple(Version(i, int(i[2:4]), i.split("-")[1], dict(zip(SETTINGS[int(i[2:4])].split(), map(float, x.split())))) for i, x, _, _ in ROWS)
+VERSIONS = tuple(Version(i, int(i[2:4]), i.split("-")[1], dict(zip(SETTINGS[int(i[2:4])].split(), map(float, x.split())))) for i, x, _, _ in ROWS + WINNERS)
 BY_ID = {v.id: v for v in VERSIONS}
 
 
@@ -239,6 +242,13 @@ class Market:
     def chop(self, n: int) -> np.ndarray:
         return self.kept(("chop", n), lambda: chop(self.dH, self.dL, self.dC, n))
 
+    def week_open(self, d: int) -> float:
+        """The first price of day d's trading week."""
+        k, monday = d, int(self.D[d]) - self.wd[d]
+        while k and int(self.D[k - 1]) - self.wd[k - 1] == monday:
+            k -= 1
+        return float(self.dO[k])
+
     def ratio(self) -> np.ndarray:
         """Gold / silver at every close; the day before's where silver has no price, as in the study."""
         def make():
@@ -418,17 +428,18 @@ class Book:
         return -1, 0.0, None, st
 
 
-# -- the ten strategies: every one starts flat at day d0. The study's settings that none of the 68 uses (they are 0 in every row, or
+# -- the ten strategies: every one starts flat at day d0. The study's settings that none of the 90 uses (they are 0 in every row, or
 #    always the same) are not carried out: test_gold_futures.py checks that it stays so --------------------------------------------------
 
 def s1(m: Market, p: dict, d0: int) -> list:
-    """Weekend hold: buy on Friday at em, sell in Monday's session at xm (at 18:05 of the next day when Monday is shut)."""
+    """Weekend hold: buy on Friday at em, sell in Monday's session at xm (at 18:05 of the next day when Monday is shut). wk 1: only
+    while gold is up for the week."""
     b = Book(m)
     for d in range(d0, m.n):
-        if m.wd[d] != 4:
+        if m.wd[d] != 4 or not m.trend(p["tf"], 1, d - 1) or not m.calm(p["vf"], d - 1):
             continue
         i = m.at(d, p["em"])
-        if i < 0:
+        if i < 0 or (p["wk"] and not m.o[i] > m.week_open(d)):
             continue
         ep, a = float(m.o[i]), m.atr[d - 1]
         st, tg = levels(1, ep, a, p["sl"], p["tp"])
@@ -528,7 +539,8 @@ def s4(m: Market, p: dict, d0: int) -> list:
 
 
 def s3(m: Market, p: dict, d0: int) -> list:
-    """First-hour range: after the first break of the range w0 .. w0 + ln, trade the pullback to a level inside it."""
+    """First-hour range: after the first break of the range w0 .. w0 + ln, trade the pullback to a level inside it. A break is a touch, or
+    with bc the close of a bar of bc minutes outside the range."""
     b = Book(m)
     for d in range(d0, m.n):
         if p["wf"] and m.wd[d] == p["wf"] - 1:
@@ -543,6 +555,10 @@ def s3(m: Market, p: dict, d0: int) -> list:
         x = m.at(d, p["xm"])
         end = x if x >= 0 else m.de[d]
         u, v = m.h[e:end] > hi, m.l[e:end] < lo
+        if p["bc"]:
+            z = m.mod[e:m.de[d]] // int(p["bc"])
+            shut = np.r_[z[1:] != z[:-1], True][:end - e]                 # a bar's last minute (the newest one is not traded on yet)
+            u, v = shut & (m.c[e:end] > hi), shut & (m.c[e:end] < lo)
         k = _first(u | v, -1)
         if k < 0:
             continue
@@ -565,7 +581,8 @@ def s3(m: Market, p: dict, d0: int) -> list:
 
 
 def s5(m: Market, p: dict, d0: int) -> list:
-    """A day down (up) with a strong enough ADX, then a break of that day's high (low) the next day."""
+    """A day down (up) with a strong enough ADX, then a break of that day's high (low) the next day. sl -1: the stop is that day's other
+    end."""
     b, ax, C, free = Book(m), m.adx(int(p["al"])), m.dC, d0
     for d in range(d0, m.n):
         if d < free or not m.calm(p["vf"], d - 1):
@@ -582,6 +599,8 @@ def s5(m: Market, p: dict, d0: int) -> list:
         if not side:
             continue
         st, tg = levels(side, ep, a, p["sl"], p["tp"])
+        if p["sl"] < 0:
+            st = float(m.dL[d - 1] if side > 0 else m.dH[d - 1])
         free = d + 1
         if same_minute(m, i, side, st):
             b.put(i, side, ep, st, tg, a, True, i, st, STOP)
@@ -596,11 +615,11 @@ def s5(m: Market, p: dict, d0: int) -> list:
 
 
 def s6(m: Market, p: dict, d0: int) -> list:
-    """Monday short: sell in Monday's session at em, buy back at xm."""
+    """Monday short: sell in Monday's session at em, buy back at xm. fr 1: only after a day (Friday) that closed higher."""
     b = Book(m)
     for d in range(d0, m.n):
         i = m.at(d, p["em"]) if m.wd[d] == 0 else -1
-        if i < 0:
+        if i < 0 or (p["fr"] and not m.dC[d - 1] > m.dC[d - 2]):
             continue
         ep, a = float(m.o[i]), m.atr[d - 1]
         st, tg = levels(-1, ep, a, p["sl"], p["tp"])

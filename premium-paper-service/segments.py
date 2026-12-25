@@ -252,7 +252,7 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "TUNED10", None):  # the 50 best of them at 10x: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TUNED10_START_T, timezone.utc)
-    if acct is not None and acct.source == getattr(C, "GOLDFUT", None):  # the YouTube gold futures strategies at 10x: their own start
+    if acct is not None and acct.source in (getattr(C, "GOLDFUT", None), getattr(C, "GOLDWIN", None)):  # the YouTube gold futures strategies at 10x
         import settings as _ST
         return datetime.fromtimestamp(_ST.GOLDFUT_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "GOLD20", None):  # the gold month's top 20 at 10x: their own start

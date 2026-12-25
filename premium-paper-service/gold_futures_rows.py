@@ -1,7 +1,10 @@
 """The 68 accounts of the ten gold futures strategies from YouTube at 10x (gold_futures.py runs them; catalog.GOLDFUT; 25 Dec 2026).
 
 Written from the study's results (D:/intraday_ai_data/gold_fut10): the 50 best of 24 Jun - 23 Dec 2026 at 10x in their order, the ten best of
-24 Nov - 23 Dec 2026, and the best version of each strategy in that month; a version in two tables is here once."""
+24 Nov - 23 Dec 2026, and the best version of each strategy in that month; a version in two tables is here once.
+
+WINNERS (catalog.GOLDWIN, the page's tab Gold Winners; the owner, 25 Dec 2026): the versions that won every trade of the last six months, three
+months or month (its out/all_wins.md, ten each). 8 of those 30 are among the 68 already, so 22 accounts are new."""
 
 NAMES = {1: "Weekend hold", 2: "120-day trend", 3: "First-hour pullback", 4: "Gold/silver ratio", 5: "Dip and breakout", 6: "Monday short",
          7: "15-bar breakout", 8: "4-session breakout", 9: "False breakout", 10: "MCX Supertrend"}
@@ -147,4 +150,52 @@ ROWS = (
      "1-session break, entries 18:00-14:00, out 14:00, stop 0.75x, target 1x, no breakeven, longs only, not busy"),
     ("GF10-V371-10X", "30 1 10 2 1 0 50 6 0 0", "best of its strategy, 24 Nov - 23 Dec",
      "30-min bars, Supertrend(10, 2), with 50-day trend, low volatility"),
+)
+
+# (#1): the first of the ten; ordered by the number of trades, then by the money at 10x
+WINNERS = (
+    ("GF02-V495-10X", "150 10 46 2 1 1 3 0 6 1", "won every backtest trade, 24 Jun - 23 Dec (#1)",
+     "150-day trend, Choppiness(10) under 46, stop 1x, out after a close above the last close, 3 days max, also shorts, after a down day, low volatility"),
+    ("GF05-V226-10X", "10 0 35 1 0.2 0 1375 0 1.5 1 20 0", "won every backtest trade, 24 Jun - 23 Dec (#2)",
+     "ADX(10), longs without ADX, shorts ADX>35, entry 0.2x further, stop 1.5x, target 1x, with 20-day trend"),
+    ("GF04-V254-10X", "15 20 0 1 15 0 0 4 0 2 1", "won every backtest trade, 24 Jun - 23 Dec (#4)",
+     "15/20-day averages, out on opposite cross or 15 days, also shorts, stop 4x, not busy"),
+    ("GF08-V194-10X", "1 0.05 540 1375 1200 0.75 1 1 1 20 6 4", "won every backtest trade, 24 Jun - 23 Dec (#5)",
+     "1-session break, entry 0.05x further, entries from 3:00, out 14:00, stop 0.75x, target 1x, breakeven 1x, longs only, with 20-day trend, low volatility, no Thursdays"),
+    ("GF04-V098-10X", "8 20 0 1 20 0 0 3 20 6 1", "won every backtest trade, 24 Jun - 23 Dec (#6)",
+     "8/20-day averages, out on opposite cross or 20 days, also shorts, stop 3x, with 20-day trend, low volatility"),
+    ("GF04-V321-10X", "15 20 0 1 15 0 0 6 50 2 1", "won every backtest trade, 24 Jun - 23 Dec (#7)",
+     "15/20-day averages, out on opposite cross or 15 days, also shorts, stop 6x, with 50-day trend, not busy"),
+    ("GF04-V354-10X", "5 10 0 1 20 0 1 4 200 1 1", "won every backtest trade, 24 Jun - 23 Dec (#8)",
+     "5/10-day averages, out on opposite cross or 20 days, also shorts, re-entry, stop 4x, with 200-day trend, quiet only"),
+    ("GF01-V318-10X", "965 1085 1 2 20 0 1", "won every backtest trade, 24 Jun - 23 Dec (#9)",
+     "buy Fri 10:05, sell Mon 12:05, up for the week, stop 1x, target 2x, with 20-day trend"),
+    ("GF05-V363-10X", "14 0 25 1 0 0 1320 0 -1 3 20 6", "won every backtest trade, 24 Jun - 23 Dec (#10)",
+     "ADX(14), longs without ADX, shorts ADX>25, entries 18:00-16:00, stop at signal day's other end, target 3x, with 20-day trend, low volatility"),
+    ("GF05-V337-10X", "30 0 0 1 0 0 960 1 0 3 50 1", "won every backtest trade, 24 Sep - 23 Dec (#2)",
+     "ADX(30), longs without ADX, shorts without ADX, entries 18:00-10:00, 1 more day, target 3x, with 50-day trend, quiet only"),
+    ("GF06-V138-10X", "120 1020 0.5 2 0 0 1 0", "won every backtest trade, 24 Sep - 23 Dec (#3)",
+     "sell Sun 20:00, buy back 11:00, after an up Friday, stop 0.5x, target 2x"),
+    ("GF06-V241-10X", "120 1020 1.5 1 0 0 1 0", "won every backtest trade, 24 Sep - 23 Dec (#4)",
+     "sell Sun 20:00, buy back 11:00, after an up Friday, stop 1.5x, target 1x"),
+    ("GF01-V303-10X", "1145 65 2 2 0 3 0", "won every backtest trade, 24 Sep - 23 Dec (#6)",
+     "buy Fri 13:05, sell Sun 19:05, stop 2x, target 2x, not quiet"),
+    ("GF04-V414-10X", "2 10 0 0 10 0 1 4 100 6 1", "won every backtest trade, 24 Sep - 23 Dec (#8)",
+     "2/10-day averages, out after 10 days, also shorts, re-entry, stop 4x, with 100-day trend, low volatility"),
+    ("GF04-V212-10X", "8 10 0 1 10 0 1 0 100 6 1", "won every backtest trade, 24 Sep - 23 Dec (#10)",
+     "8/10-day averages, out on opposite cross or 10 days, also shorts, re-entry, with 100-day trend, low volatility"),
+    ("GF03-V141-10X", "960 45 10 100 30 0.3 2 1375 0 -20 5 5", "won every backtest trade, 24 Nov - 23 Dec (#3)",
+     "range 10:00-10:45, 5-min close, enter 10% in, stop 100%, target 30%, size 0.3-2%, out 16:55, against 20-day trend, no Fridays"),
+    ("GF09-V092-10X", "15 1 -0.1 0 960 1365 0 2 0.5 0 -50 3 0", "won every backtest trade, 24 Nov - 23 Dec (#5)",
+     "offset 0.1x, entries 18:00-10:00, stop 2x, target 0.5x, against 50-day trend, not quiet"),
+    ("GF09-V038-10X", "15 4 0.5 0 1380 1365 4 1.5 0.5 0 0 5 4", "won every backtest trade, 24 Nov - 23 Dec (#6)",
+     "4-session level, offset $0.50, up to 4 more days, stop 1.5x, target 0.5x, no Thursdays"),
+    ("GF09-V207-10X", "5 2 0 0 960 1320 6 1.5 0.5 0 -50 5 2", "won every backtest trade, 24 Nov - 23 Dec (#7)",
+     "5-min bars, 2-session level, no offset, entries 18:00-10:00, up to 6 more days, stop 1.5x, target 0.5x, against 50-day trend, no Tuesdays"),
+    ("GF09-V238-10X", "5 3 -0.1 0 1200 1200 6 2 0.5 0 0 5 5", "won every backtest trade, 24 Nov - 23 Dec (#8)",
+     "5-min bars, 3-session level, offset 0.1x, entries 18:00-14:00, up to 6 more days, stop 2x, target 0.5x, no Fridays"),
+    ("GF09-V385-10X", "15 4 0.3 0 960 1320 1 1 0.5 0 0 3 4", "won every backtest trade, 24 Nov - 23 Dec (#9)",
+     "4-session level, entries 18:00-10:00, up to 1 more day, stop 1x, target 0.5x, not quiet, no Thursdays"),
+    ("GF09-V243-10X", "60 2 0.3 0 1080 1365 2 1.5 0.5 0 -50 3 2", "won every backtest trade, 24 Nov - 23 Dec (#10)",
+     "60-min bars, 2-session level, entries 18:00-12:00, up to 2 more days, stop 1.5x, target 0.5x, against 50-day trend, not quiet, no Tuesdays"),
 )

@@ -27,6 +27,7 @@ import { GOLD20_START } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
+import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
@@ -90,7 +91,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -376,16 +377,17 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const studies = useMemo(() => {
     const n: Record<string, number> = {};
     rows.forEach((r) => { const s = r.acct?.source ?? "other"; n[s] = (n[s] ?? 0) + 1; });
+    if (n[GOLD_WINNERS]) n[GOLD_WINNERS] = rows.filter((r) => GOLD_WINNER_IDS.has(r.id)).length;
     return n;
   }, [rows]);
   const studyKeys = ["all", ...STUDY_ORDER.filter((s) => studies[s] || s === study),
     ...Object.keys(studies).filter((s) => !STUDY_ORDER.includes(s)).sort(),
     ...(study !== "all" && !STUDY_ORDER.includes(study) && !studies[study] ? [study] : [])];
-  const inStudy = useMemo(() => (study === "all" ? rows : rows.filter((r) => (r.acct?.source ?? "other") === study)), [rows, study]);
+  const inStudy = useMemo(() => (study === "all" ? rows : rows.filter((r) => onStudyBoard(study, r.id, r.acct?.source))), [rows, study]);
   const shownKeys = useMemo(() => (study === "all" ? undefined : inStudy.map((r) => `${r.id}|${r.b.mkt}`)), [study, inStudy]);
   const tot = useMemo(() => {
     if (study === "all" || !segTot) return segTot;
-    const mine = (t: SegTrade) => byId[t.acct]?.source === study;
+    const mine = (t: SegTrade) => onStudyBoard(study, t.acct, byId[t.acct]?.source);
     return totalsOf(inStudy, (segTot.positions ?? []).filter(mine), (segTot.recent ?? []).filter(mine));
   }, [study, segTot, inStudy, byId]);
   // The board's daily performance (5 Dec 2026): every strategy shown here (this study's), its days on this market added up
@@ -459,6 +461,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TTT_START) ? "Starts" : "Since"} {istTime(Date.parse(TTT_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(TTT_START) / 1000)} IST on Delta Exchange's live BTCUSD and ETHUSD candles, after Delta's fees and funding: five strategies on two coins, each with the whole account in a trade and, where the name ends in -10X, with ten times it. Nothing before that is back-filled. The 10x columns show the -10X accounts' own figures. Their rules and backtest are below.`}</span>
+        </div>
+      ) : study === GOLD_WINNERS ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GF10_START) ? "Starts" : "Since"} {istTime(Date.parse(GF10_START) / 1000)} IST</span>
+          <span>{`These ${GOLD_WINNER_IDS.size} accounts trade forward at 10x on Delta Exchange's live XAUTUSD candles, from their first gold session: ${istTime(Date.parse(GF10_START) / 1000)} IST (gold's market is shut for Christmas until then). ${GOLD_WINNERS_SHARED.size} of them also stay in the Gold futures strategies tab. All the money is behind every trade, after Delta's fees and funding; nothing before that is back-filled. The 10x columns show their own figures. Their backtest tables are `}<a href="#gold-winners-tables">below the board</a>.</span>
         </div>
       ) : study === "gold_futures_10x" ? (
         <div className="ps-banner pd-wait" role="status">
@@ -734,7 +741,7 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   summary.accounts.forEach((a) => { srcOf[a.id] = a.source; });
   // A sub-tab's count follows the study filter, so it says how many rows that sub-tab will show.
   const countIn = (s: SegId) => (study === "all" ? status.segments?.[s]?.books ?? 0
-    : Object.entries(status.books ?? {}).reduce((n, [id, bs]) => n + (srcOf[id] === study ? bs.filter((b) => b.segment === s).length : 0), 0));
+    : Object.entries(status.books ?? {}).reduce((n, [id, bs]) => n + (onStudyBoard(study, id, srcOf[id]) ? bs.filter((b) => b.segment === s).length : 0), 0));
   const deskMin = at ? Math.round((now - Date.parse(at)) / 60000) : null;
   // A study's own tab shows only the sub-tabs where that study has strategies (2 Dec 2026).
   const segsShown = lockStudy ? segs.filter((s) => s === seg || countIn(s) > 0) : segs;
