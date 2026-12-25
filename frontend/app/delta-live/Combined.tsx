@@ -228,10 +228,9 @@ const read = new Map<string, { n: number; rows: RealTrade[] }>();
 const cacheKey = (x: ComboItem) => `${SUB_ACCOUNTS.has(x.desk) ? x.desk : "main"}|${x.key}`;
 
 async function rowsOf(ask: string, desk: string, key: string): Promise<RealTrade[]> {
-  try { return await loadRealRows(ask, key); } catch (e) {
-    if (ask === desk) throw e;
-    return loadRealRows(desk, key);                     // that book did not answer: the strategy's own desk
-  }
+  try { return await loadRealRows(ask, key); } catch { /* a dropped connection, a busy server, a book that is gone */ }
+  await new Promise((r) => window.setTimeout(r, 2000));
+  return loadRealRows(desk, key);                       // once more, of the strategy's own desk; then "Try again" is shown
 }
 
 /** The strategies' real trades. `rows` holds what is read; `left` how many are still to read; `failed` how many the server
