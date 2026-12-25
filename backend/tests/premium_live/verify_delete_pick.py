@@ -8,7 +8,8 @@ premium_live.delete_picks. What this pins down:
 - it stays deleted over a restart, the code's own strategies too, and its stored switch is OFF;
 - added back, it starts from zero with the code's own data, and never copies a paper trade it already copied; nor does
   another desk of the account that lists it;
-- a desk's last strategy on a product stays while the account has a trade open there;
+- a delete running in the middle of another desk's pass, or while the desks' lists are being read, changes neither;
+- a desk's last strategy on a product stays only while a trade there needs the desk to list it;
 - the tracker still knows a deleted trade's fills; the route.
 
 Run:  python backend/tests/premium_live/verify_delete_pick.py     (no network, no database)
@@ -90,6 +91,9 @@ async def main():
     before = await M.status(PC)
     pnl_a = S.tr(db, PC, ta)["pnl_usd"]
     n_orders = orders(fm, fc, fg)
+    r = [await M.delete_picks(PC, [ka], w) for w in (None, "", "yes", "REAL MONEY")]
+    check("OFF and closed, but without the word DELETE: refused, nothing changed", all(not x["ok"] and WORD in x["why"]
+          for x in r) and (a.acct, a.mkt) in M.DESKS[PC].pick and S.tr(db, PC, ta) is not None, r[0])
     out = await M.delete_picks(PC, [ka, kb], WORD)
     check("a deleted; b (ON, open) refused by itself; the answer counts its trades and money",
           out["ok"] and out["deleted"] == [ka] and [x["key"] for x in out["refused"]] == [kb] and out["trades"] == 1
@@ -162,7 +166,125 @@ async def main():
     check("deleted from the bitcoin desk; the Premium 7 book, live with it ON, does not copy that trade",
           held == "open" and r["ok"] and S.tr(db, "premium_btc", ts) is None and orders(fm) == n_orders, (held, r))
 
+    section("D5b. ... nor when the delete runs in the middle of that desk's pass")
+    db, fm, fc, fg = S.scene()
+    new_colls(db)
+    ts = V.paper(db, shared.acct, shared.mkt, 1, 69000.0, 68500.0, 70000.0)
+    await V.cyc(db)
+    V.close_paper(db, ts, "target", 70000.0)
+    await settle(db)
+    next(x for x in db.premium_trades.docs if x["_id"] == ts)["open"] = True
+    db.live_pbtc_state.docs[:] = [{"_id": "state", "mode": "live", "since": V.CLOCK[0] - 3600, "errors_in_row": 0,
+                                   "pin_fails": [], "products": {x: {"leverage": 10} for x in V.SPECS}}]
+    await M.set_pick(ks, None, False, desk="crypto")
+    real, done = M._shared_owner, []
+
+    async def owner_mid_delete(db_, pk, tid):
+        if M._d().key == "premium_btc" and tid == ts and not done:      # its deleted list was read before: nothing in it
+            done.append(await asyncio.create_task(M.delete_picks("crypto", [ks], WORD)))
+        return await real(db_, pk, tid)
+
+    n_orders = orders(fm)
+    M._shared_owner = owner_mid_delete
+    try:
+        await V.cyc(db)
+    finally:
+        M._shared_owner = real
+    check("the delete finished inside the Premium 7 book's pass, and that pass did not copy the trade",
+          done and done[0]["ok"] and S.tr(db, "premium_btc", ts) is None and orders(fm) == n_orders, done)
+    check("nothing is left marked as being deleted", not M._DELETING)
+
+    db, fm, fc, fg = S.scene()
+    new_colls(db)
+    ts = V.paper(db, shared.acct, shared.mkt, 1, 69000.0, 68500.0, 70000.0)
+    await V.cyc(db)
+    V.close_paper(db, ts, "target", 70000.0)
+    await settle(db)
+    next(x for x in db.premium_trades.docs if x["_id"] == ts)["open"] = True
+    db.live_pbtc_state.docs[:] = [{"_id": "state", "mode": "live", "since": V.CLOCK[0] - 3600, "errors_in_row": 0,
+                                   "pin_fails": [], "products": {x: {"leverage": 10} for x in V.SPECS}}]
+    await M.set_pick(ks, None, False, desk="crypto")
+    db.live_strategy_notes.docs.append({"_id": f"crypto|{ks}", "desk": "crypto", "key": ks, "text": "x"})
+    gate, at_gate, wipe = asyncio.Event(), asyncio.Event(), db.live_strategy_notes.delete_many
+
+    async def held_delete(q):                       # the trades are gone from the desk, its list not written yet
+        at_gate.set()
+        await gate.wait()
+        return await wipe(q)
+
+    db.live_strategy_notes.delete_many = held_delete
+    n_orders = orders(fm)
+    task = asyncio.create_task(M.delete_picks("crypto", [ks], WORD))
+    await at_gate.wait()
+    half = S.tr(db, "crypto", ts) is None and (shared.acct, shared.mkt) in M.DESKS["crypto"].pick
+    await M.cycle("premium_btc")
+    gate.set()
+    r = await task
+    check("a delete only half done: the other book's pass does not copy the trade either", half and r["ok"]
+          and S.tr(db, "premium_btc", ts) is None and orders(fm) == n_orders, (half, r))
+
+    section("D5c. A delete while the desks' lists are being read: the page-added strategy does not come back")
+    db, fm, fc, fg = S.scene({PC: P.REAL[PC]}, sub_live=(PC,))
+    new_colls(db)
+    P.accounts(db, "ZZ-01")
+    await M.add_pick(PC, "ZZ-01|BTCUSD", None, None, "REAL MONEY")
+    await M.set_pick("ZZ-01|BTCUSD", None, False, desk=PC)
+    coll, hit = db.live_pcdesk_state, []
+    find_one = coll.find_one
+
+    async def slow_find_one(q=None, projection=None, sort=None):
+        got = await find_one(q, projection, sort)
+        if projection and "deleted_picks" in projection and not hit:    # read; the answer arrives after the delete
+            hit.append(await asyncio.create_task(M.delete_picks(PC, ["ZZ-01|BTCUSD"], WORD)))
+        return got
+
+    coll.find_one = slow_find_one
+    await M._load_added(db)
+    del coll.find_one
+    check("the older answer is not applied", hit and hit[0]["ok"] and ("ZZ-01", "BTCUSD") not in M.DESKS[PC].pick
+          and "ZZ-01|BTCUSD" in M._DELETED[PC], hit)
+    await M._load_added(db)
+    check("... and the next read agrees", ("ZZ-01", "BTCUSD") not in M.DESKS[PC].pick)
+
+    section("D5d. A delete that fails half way: still listed, still OFF, and a second one finishes it")
+    db, fm, fc, fg = S.scene({PC: P.REAL[PC]}, sub_live=(PC,))
+    new_colls(db)
+    t5 = V.paper(db, a.acct, a.mkt, 1, 69000.0, 68500.0, 70000.0)
+    await V.cyc(db)
+    V.close_paper(db, t5, "target", 70000.0)
+    await settle(db)
+    await M.set_pick(ka, None, False, desk=PC)
+    good = db.live_pcdesk_trades.delete_many
+
+    async def broken(q):
+        raise RuntimeError("the database went away")
+
+    db.live_pcdesk_trades.delete_many = broken
+    try:
+        await M.delete_picks(PC, [ka], WORD)
+        raised = False
+    except RuntimeError:
+        raised = True
+    db.live_pcdesk_trades.delete_many = good
+    await V.cyc(db)
+    with M._use(PC):
+        off = M._cfg(P.st_of(db, PC), a)["on"] is False
+    check("after the failure: listed, OFF, its trade still here, the lock free", raised and off and not M._DELETING
+          and (a.acct, a.mkt) in M.DESKS[PC].pick and S.tr(db, PC, t5) is not None and not M._LOCKS[PC].locked())
+    r = await M.delete_picks(PC, [ka], WORD)
+    kept = [x for x in db.live_deleted_strategies.docs if x["kind"] == "trade"]
+    check("the second delete finishes it, with one copy of the trade", r["ok"] and r["trades"] == 1
+          and S.tr(db, PC, t5) is None and [x["trade_id"] for x in kept] == [t5] and kept[0]["doc"]["_id"] == t5, r)
+
     section("D6. The tracker still knows whose a deleted trade's fills are")
+    db, fm, fc, fg = S.scene()
+    new_colls(db)
+    ts = V.paper(db, shared.acct, shared.mkt, 1, 69000.0, 68500.0, 70000.0)
+    await V.cyc(db)
+    V.close_paper(db, ts, "target", 70000.0)
+    await settle(db)
+    await M.set_pick(ks, None, False, desk="crypto")
+    await M.delete_picks("crypto", [ks], WORD)
     from app.services.delta_tracker import core
     got = await core.deleted_trades(db, "crypto")
     m = core.CidMap()
@@ -181,10 +303,27 @@ async def main():
     r = await M.delete_picks("crypto", [ks], WORD)
     db.live_pbtc_trades.docs.clear()
     r2 = await M.delete_picks("crypto", [ks], WORD)
-    check("refused while it is open, then deleted", not r["ok"] and "last BTCUSD" in r["why"] and r2["ok"]
-          and not M.DESKS["crypto"].picks, (r, r2))
+    check("the first desk listing bitcoin: refused while any is open on the account, then deleted", not r["ok"]
+          and "last BTCUSD" in r["why"] and r2["ok"] and not M.DESKS["crypto"].picks, (r, r2))
     check("a desk with no strategy left still reads and runs", (await M.status("crypto"))["picks"] == [])
     await V.cyc(db)
+    db, fm, fc, fg = S.scene()
+    new_colls(db)
+    two = M.DESKS["premium_btc"].picks[:2]
+    M.DESKS["premium_btc"] = replace(M.DESKS["premium_btc"], picks=two)
+    k2 = [f"{p.acct}|{p.mkt}" for p in two]
+    for k in k2:
+        await M.set_pick(k, None, False, desk="premium_btc")
+    db.live_crypto_trades.docs.append({"_id": "y", "acct": "Y", "mkt": "BTCUSD", "product": "BTCUSD", "mode": "live",
+                                       "status": "open", "side": 1, "contracts": 1})
+    db.live_pbtc_trades.docs.append({"_id": "x", "acct": "X", "mkt": "BTCUSD", "product": "BTCUSD", "mode": "live",
+                                     "status": "open", "side": 1, "contracts": 1})      # one it no longer lists
+    r = await M.delete_picks("premium_btc", k2, WORD)
+    db.live_pbtc_trades.docs.clear()
+    r2 = await M.delete_picks("premium_btc", k2[1:], WORD)
+    check("another desk: only a trade open on itself holds its last strategy back (and only that one), never the "
+          "bitcoin desk's", r["deleted"] == k2[:1] and [x["key"] for x in r["refused"]] == k2[1:]
+          and r2["deleted"] == k2[1:] and not M.DESKS["premium_btc"].picks, (r, r2))
 
     section("D8. The route")
     db, fm, fc, fg = S.scene({PC: P.REAL[PC]})

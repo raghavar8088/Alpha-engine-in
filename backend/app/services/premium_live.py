@@ -4223,7 +4223,8 @@ async def _cycle_one() -> dict:
         if st["mode"] == "off" or blocked or (st["mode"] == "live" and positions is None):
             return out
         decided = {t["_id"] async for t in _tc(db).find({"_id": {"$in": list(paper)}}, {"_id": 1})}
-        decided |= await _deleted_decided(db, list(paper))      # 25 Dec 2026: by a strategy since deleted
+        # 25 Dec 2026: and those a strategy since deleted from this desk had already decided
+        decided |= await _deleted_decided(db, [i for i in paper if i not in decided])
         books: dict[str, bool] = {}
         lev: dict[str, bool] = {}
         busy: set = set()
@@ -4268,6 +4269,8 @@ async def _cycle_one() -> dict:
                         waits[tid] = {"why": f"{_book_name(own[0])} takes it (one real trade a signal across the books "
                                              "that list this strategy)", "at": _now()}
                     continue
+                if await _deleted_decided(db, [tid], peers=True):   # 25 Dec 2026: another book traded it, and its
+                    continue                                        # strategy was deleted there since
             async with _plock(pk.product):             # 28 Nov: its fill and stop go in without the watcher between
                 res = await _enter(db, st, pk, p, products, busy, day_pnl, age_of(tid, p.get("src")), cache)
             if res.startswith("waiting:"):
@@ -5436,8 +5439,10 @@ async def _load_added(db) -> None:
     """Every page desk's page-added strategies, read from its state: at the start of every pass, and on the first page
     read after a restart (before any pass)."""
     for k in list(DESKS):                       # every desk since 25 Dec 2026: any of them may have deleted strategies
+        n = _DELETES.get(k, 0)
         st = await getattr(db, DESKS[k].state_coll).find_one({"_id": "state"}, {"added_picks": 1, "deleted_picks": 1}) or {}
-        _apply_added(k, st.get("added_picks") if k in PAGE_DESKS else None, st.get("deleted_picks") or [])
+        if _DELETES.get(k, 0) == n:             # else a delete finished while this was read: the list in memory is newer
+            _apply_added(k, st.get("added_picks") if k in PAGE_DESKS else None, st.get("deleted_picks") or [])
     _ADDED_LOADED["done"] = True
 
 
@@ -5668,23 +5673,72 @@ DELETED_COLL = "live_deleted_strategies"
 DELETE_WORD = "DELETE"
 DELETE_MAX = 500                            # strategies one request may delete
 _DELETED: dict[str, frozenset] = {}         # desk -> the keys deleted there (its state's deleted_picks, read each pass)
+_DELETING: set[str] = set()                 # the desks a delete is running on now
+_DELETES: dict[str, int] = {}               # desk -> the deletes this process finished there (_load_added)
 _CODE_PICKS: dict[tuple[str, str, str], Pick] = {(k, p.acct, p.mkt): p for k, d in DESKS.items() for p in d.picks}
 
 
-async def _deleted_decided(db, ids: list) -> set:
-    """Of these paper trades, those already decided by a strategy since deleted: any decision of this desk, and a real
-    trade of any desk on this Delta account (one real trade a signal). They are never copied again."""
+async def _deleted_decided(db, ids: list, peers: bool = False) -> set:
+    """Of these paper trades, those a strategy since deleted had already dealt with, never to be copied again: any
+    decision of this desk or, with `peers`, a real trade of another desk on this Delta account (one real trade a signal;
+    asked right before an entry, after the other desks' own records, so a delete running meanwhile is seen in one of the
+    two). Nothing is read where nothing was deleted; before the deleted lists have been read (a restart whose first read
+    failed) every desk is looked up."""
+    me = _d().key
+    desks = [d.key for d in _peers() if (d.key != me) == peers
+             and (_DELETED.get(d.key) or d.key in _DELETING or not _ADDED_LOADED["done"])]
     coll = getattr(db, DELETED_COLL, None)
-    # before the deleted lists have been read (a restart whose first read failed) every desk is looked up
-    desks = [d.key for d in _peers() if _DELETED.get(d.key) or not _ADDED_LOADED["done"]]
     if coll is None or not ids or not desks:
         return set()
-    me, out = _d().key, set()
-    async for x in coll.find({"_id": {"$in": [f"{k}|trade|{i}" for k in desks for i in ids]}},
-                             {"desk": 1, "trade_id": 1, "mode": 1, "status": 1}):
-        if x.get("desk") == me or (x.get("mode") == "live" and x.get("status") in _HELD):
-            out.add(x["trade_id"])
-    return out
+    return {x["trade_id"] async for x in coll.find({"_id": {"$in": [f"{k}|trade|{i}" for k in desks for i in ids]}},
+                                                   {"trade_id": 1, "mode": 1, "status": 1})
+            if not peers or (x.get("mode") == "live" and x.get("status") in _HELD)}
+
+
+async def _delete_now(db, desk: str, st: dict, picks: dict[str, Pick], trades: list) -> None:
+    """delete_picks' own writes, in the desk's lock: `picks` ({key: Pick}) and `trades` (every record of theirs here).
+    The copy first, then the data, the desk's list last: cut short anywhere, a strategy is still listed, still OFF, and
+    a second delete finishes it."""
+    at = _now()
+    log = [x for x in (st.get("pick_log") or []) if isinstance(x, dict)]
+    notes, fixes = {}, []
+    notes_c, fixes_c = getattr(db, "live_strategy_notes", None), getattr(db, FIXES_COLL, None)
+    if notes_c is not None:
+        async for x in notes_c.find({"_id": {"$in": [f"{desk}|{k}" for k in picks]}}):
+            notes[x["_id"]] = x
+    if fixes_c is not None:
+        async for x in fixes_c.find({"desk": desk, "acct": {"$in": sorted({p.acct for p in picks.values()})}}):
+            if f"{x.get('acct')}|{x.get('mkt')}" in picks:
+                fixes.append(x)
+    docs = [{"_id": f"{desk}|trade|{t['_id']}", "kind": "trade", "desk": desk, "trade_id": t["_id"],
+             "key": f"{t.get('acct')}|{t.get('mkt')}", "mode": t.get("mode"), "status": t.get("status"),
+             "deleted_at": at, "doc": t} for t in trades]
+    docs += [{"_id": f"{desk}|strategy|{k}|{at:.3f}", "kind": "strategy", "desk": desk, "key": k, "deleted_at": at,
+              "pick": asdict(p), "cfg": (st.get("pick_cfg") or {}).get(k), "log": [x for x in log if x.get("key") == k],
+              "note": notes.get(f"{desk}|{k}"),
+              "fixes": [x for x in fixes if f"{x.get('acct')}|{x.get('mkt')}" == k]} for k, p in picks.items()]
+    coll = getattr(db, DELETED_COLL)
+    for i in range(0, len(docs), 500):
+        part = docs[i:i + 500]
+        await coll.delete_many({"_id": {"$in": [x["_id"] for x in part]}})          # left by a delete cut short
+        await coll.insert_many(part)
+    for i in range(0, len(trades), 500):
+        await _tc(db).delete_many({"_id": {"$in": [t["_id"] for t in trades[i:i + 500]]}})
+    if notes:
+        await notes_c.delete_many({"_id": {"$in": sorted(notes)}})
+    if fixes:
+        await fixes_c.delete_many({"_id": {"$in": [x["_id"] for x in fixes]}})
+    added = [x for x in (st.get("added_picks") or []) if isinstance(x, dict)
+             and f"{x.get('acct')}|{x.get('mkt')}" not in picks]
+    dead = sorted({x for x in (st.get("deleted_picks") or []) if isinstance(x, str)} | set(picks))
+    await _set_state(db, added_picks=added, deleted_picks=dead, pick_log=[x for x in log if x.get("key") not in picks],
+                     **{f"pick_cfg.{k}": {"contracts": LOTS_DEFAULT, "on": False, "at": at} for k in picks})
+    _DELETES[desk] = _DELETES.get(desk, 0) + 1
+    _apply_added(desk, added, dead)
+    waits = _WAITING.get(desk) or {}
+    for tid in [i for i in waits if any(str(i).startswith(f"{k}|") for k in picks)]:
+        waits.pop(tid, None)
+    _books_c()["at"] = 0.0                          # the page's list of matched trades is read again
 
 
 async def delete_picks(desk: str, keys, confirm: str | None = None) -> dict:
@@ -5721,68 +5775,32 @@ async def delete_picks(desk: str, keys, confirm: str | None = None) -> dict:
                     refused[k] = f"{k} is ON: switch it OFF first"
                 elif any(t.get("status") in OPEN_STATUSES for t in rows[k]):
                     refused[k] = f"{k} still has a trade open on {name_}: delete it once that trade has closed"
-            # the first desk listing a product keeps that product's safety stop on Delta (_owner): a desk's last strategy
-            # on it stays while the account holds a trade there or that stop still rests
+            # a desk's last strategy on a product stays while a trade there still needs the desk to list it: one open on
+            # this desk (watched only on the products it lists) or, on the first desk listing it, any open on the account
+            # or the safety stop it keeps on Delta for all of them (_owner)
             going = {k for k in keys if k not in refused}
             for sym in sorted({by[k].product for k in going}):
                 if any(p.product == sym and k not in going for k, p in by.items()):
                     continue
-                held = bool(((st.get("safety") or {}).get(sym) or {}).get("id"))
-                for d in _peers():
+                first = _owner(sym) == desk
+                held = first and bool(((st.get("safety") or {}).get(sym) or {}).get("id"))
+                for d in (_peers() if first else [_d()]):
                     held = held or await getattr(db, d.trades_coll).find_one(
                         {"product": sym, "status": {"$in": list(OPEN_STATUSES)}}) is not None
-                if held:
-                    for k in [k for k in going if by[k].product == sym]:
-                        going.discard(k)
-                        refused[k] = (f"{k}: these are {name_}'s last {sym} strategies, and this Delta account has a "
-                                      f"{sym} trade open: delete them once it has closed")
+                if held:                        # one that keeps the product listed is enough: the rest go
+                    k = [k for k in keys if k in going and by[k].product == sym][-1]
+                    going.discard(k)
+                    refused[k] = (f"{k} is the last {sym} strategy of {name_}, which still looks after an open {sym} "
+                                  "trade: delete it once that trade has closed")
             gone = [k for k in keys if k in going]
             n, net = 0, 0.0
             if gone:
-                at = _now()
                 trades = [t for k in gone for t in rows[k]]
-                log = [x for x in (st.get("pick_log") or []) if isinstance(x, dict)]
-                notes = {}
-                notes_c, fixes_c = getattr(db, "live_strategy_notes", None), getattr(db, FIXES_COLL, None)
-                if notes_c is not None:
-                    async for x in notes_c.find({"_id": {"$in": [f"{desk}|{k}" for k in gone]}}):
-                        notes[x["_id"]] = x
-                fixes = []
-                if fixes_c is not None:
-                    async for x in fixes_c.find({"desk": desk, "acct": {"$in": sorted({by[k].acct for k in gone})}}):
-                        if f"{x.get('acct')}|{x.get('mkt')}" in going:
-                            fixes.append(x)
-                docs = [{"_id": f"{desk}|trade|{t['_id']}", "kind": "trade", "desk": desk, "trade_id": t["_id"],
-                         "key": f"{t.get('acct')}|{t.get('mkt')}", "mode": t.get("mode"), "status": t.get("status"),
-                         "deleted_at": at, "doc": t} for t in trades]
-                docs += [{"_id": f"{desk}|strategy|{k}|{at:.3f}", "kind": "strategy", "desk": desk, "key": k,
-                          "deleted_at": at, "pick": asdict(by[k]), "cfg": (st.get("pick_cfg") or {}).get(k),
-                          "log": [x for x in log if x.get("key") == k], "note": notes.get(f"{desk}|{k}"),
-                          "fixes": [x for x in fixes if f"{x.get('acct')}|{x.get('mkt')}" == k]} for k in gone]
-                # the copy first; then the data; the desk's list last: cut short anywhere, the strategy is still listed,
-                # still OFF, and a second delete finishes it
-                coll = getattr(db, DELETED_COLL)
-                for i in range(0, len(docs), 500):
-                    part = docs[i:i + 500]
-                    await coll.delete_many({"_id": {"$in": [x["_id"] for x in part]}})      # left by a delete cut short
-                    await coll.insert_many(part)
-                for i in range(0, len(trades), 500):
-                    await _tc(db).delete_many({"_id": {"$in": [t["_id"] for t in trades[i:i + 500]]}})
-                if notes:
-                    await notes_c.delete_many({"_id": {"$in": sorted(notes)}})
-                if fixes:
-                    await fixes_c.delete_many({"_id": {"$in": [x["_id"] for x in fixes]}})
-                added = [x for x in (st.get("added_picks") or []) if isinstance(x, dict)
-                         and f"{x.get('acct')}|{x.get('mkt')}" not in going]
-                dead = sorted({x for x in (st.get("deleted_picks") or []) if isinstance(x, str)} | going)
-                await _set_state(db, added_picks=added, deleted_picks=dead,
-                                 pick_log=[x for x in log if x.get("key") not in going],
-                                 **{f"pick_cfg.{k}": {"contracts": LOTS_DEFAULT, "on": False, "at": at} for k in gone})
-                _apply_added(desk, added, dead)
-                waits = _WAITING.get(desk) or {}
-                for tid in [i for i in waits if any(str(i).startswith(f"{k}|") for k in gone)]:
-                    waits.pop(tid, None)
-                _books_c()["at"] = 0.0                  # the page's list of matched trades is read again
+                _DELETING.add(desk)
+                try:
+                    await _delete_now(db, desk, st, {k: by[k] for k in gone}, trades)
+                finally:
+                    _DELETING.discard(desk)
                 real = [t for t in trades if t.get("mode") == "live" and t.get("status") == "closed"]
                 n, net = len(real), round(sum(float(t.get("pnl_usd") or 0.0) for t in real), 4)
                 logger.info("[premium live %s] deleted with their data: %s (%d records, %d closed real trades, %+.4f USD)",

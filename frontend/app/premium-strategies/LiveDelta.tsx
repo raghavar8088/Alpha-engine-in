@@ -2868,7 +2868,11 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       + (one ? "" : `${names.slice(0, 12).join(", ")}${names.length > 12 ? ` and ${names.length - 12} more` : ""}\n\n`)
       + `All data here goes too: ${what}, plus lots, notes and history. ${desk_}'s P&L, win rate and equity curve will no longer `
       + "count them, so they will differ from the money Delta shows.\n\n"
-      + "No order is sent to Delta. Paper trades and other desks are not changed. This page cannot undo it.")) return;
+      + (s.subaccount ? "No order is sent to Delta. Paper trades and other desks are not changed. "
+        : "No order is sent to Delta and paper trades are not changed. Another desk that lists "
+          + `${one ? "it" : "one of them"} keeps it with its own trades, but its totals stop counting the trades made here. `
+          + "The P&L & Activity Tracker still shows them: it reads Delta's own records. ")
+      + "This page cannot undo it.")) return;
     setPickBusy(one ? pkey(one) : DELETING);
     setPickMsg(null);
     try {
