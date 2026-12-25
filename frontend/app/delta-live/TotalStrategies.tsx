@@ -12,7 +12,10 @@
 // 13 Dec 2026 (the owner: the desk tables' Daily performance, Monthly performance and Equity curve, with the Winning
 // streak filter, on every strategies table): each row's days and View all details are its desk's own tab's - the same
 // read of the desk's real-money days, the same basis and the same details.
-import { useCallback, useState } from "react";
+// 25 Dec 2026, night (the owner: the trades, days and equity curve of the strategies ticked in the table, together): the
+// strategies table has the desks' own tick column, line, bar and combined view (Combined.tsx). A strategy on two books of
+// the main account has ONE set of real trades, shown on both rows: ticking either ticks both, and they count once.
+import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usd, tone, spct, px, ist, ago, freshStatus, deltaDayBasis, deltaDbdTarget, type LiveStatus, type LiveTrade, type Rank }
   from "../premium-strategies/LiveDelta";
@@ -24,6 +27,8 @@ import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-stra
 import { useDesksDays } from "../premium-strategies/deltaDays";
 import { dollars } from "../premium-strategies/format";
 import { lbAttrs } from "../../components/leaderboard/lbRegistry";
+import { ComboBar, ComboTools, SelBox, SelHead, selStore } from "./Combined";
+import type { ComboItem, Prods } from "./combine";
 
 /** One desk of the market as the page reads it: its status, or why not; sub = on a Delta sub-account of its own. */
 export type TotalDesk = { key: string; label: string; s: LiveStatus | null; err: string | null; sub: boolean };
@@ -123,6 +128,28 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
     || (name ?? "").toLowerCase().includes(needle);
   const inDesk = (d: TotalDesk) => only === "all" || d.key === only;
   const rowsShown = rows.filter((r) => inDesk(r.d) && hit(r.p.acct, r.p.name));
+
+  // the strategies as the combined view takes them, each set of real trades once: a main-account strategy with its open
+  // trades on every main-account book, a sub-account desk's with that desk's own
+  const table = useRef<HTMLTableElement>(null);
+  const ticks = selStore(`total:${market}`);
+  const idOf = (r: Row) => `${r.d.sub ? r.d.key : "main"}|${r.key}`;
+  const byId = new Map<string, ComboItem>();
+  for (const r of rows) {
+    const id = idOf(r), had = byId.get(id), open = r.open.map((t) => ({ ...t, book: t.book ?? r.d.key }));
+    if (had) {
+      had.open = [...had.open, ...open];
+      had.where = `${had.where}, ${r.d.label}`;
+      had.on = had.on || r.p.cfg?.on !== false;
+      continue;
+    }
+    byId.set(id, { id, key: r.key, desk: r.d.key, acct: r.p.acct, name: r.p.name, product: r.p.product, where: r.d.label,
+      on: r.p.cfg?.on !== false, res: r.p.results ?? null, open, days: (dd[r.d.s!.desk ?? ""]?.days?.[r.key] ?? []).map((x) => (
+        { date: x.date, pnl: x.pnl, trades: x.trades ?? 0, wins: x.wins ?? 0 })) });
+  }
+  const combo = [...byId.values()];
+  const prods = Object.assign({}, ...read.map((d) => d.s!.products ?? {})) as Prods;
+  const daysWait = read.some((d) => !!d.s!.desk && (dd[d.s!.desk!]?.state ?? "loading") === "loading");
 
   // the trades: every open real trade and the latest closed ones each desk reports, newest first
   const trades: TradeRow[] = [];
@@ -303,11 +330,13 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
           + "two of them shows the same figures on both rows; on a sub-account desk, that desk's own. Open now is the "
           + "desk's own. The paper record and rank are the desk's own table's too."}
       </p>
+      {combo.length > 1 ? <ComboTools store={ticks} table={table} items={combo} /> : null}
       {rowsShown.length ? (
         <div className="dts-scroll dts-tall">
-          <table className="dts-t">
+          <table className="dts-t dts-strats" ref={table}>
             <thead>
-              <tr><th className="l">Desk</th><th className="l">Strategy</th><th className="l">Product</th>
+              <tr><th className="cmb-c"><SelHead store={ticks} table={table} /></th>
+                <th className="l">Desk</th><th className="l">Strategy</th><th className="l">Product</th>
                 <th><span title="Its own switch on that desk (the desk's own Live trading switch is in the table above)">Switch</span></th>
                 <th>Lots</th><th><span title="Its open real trades on that desk">Open now</span></th><th>{"Open P&L"}</th>
                 <th><span title="Closed real trades">Real trades</span></th><th>Win %</th><th>{"Net P&L"}</th><th>Return %</th>
@@ -339,7 +368,8 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                 const dc = ds ? dayCounts(ds) : null;
                 const basis = deltaDayBasis(p);
                 return (
-                  <tr key={`${d.key}|${r.key}`} className={on === false ? "dts-off" : r.open.length ? "dts-in" : ""}>
+                  <tr key={`${d.key}|${r.key}`} data-sel={idOf(r)} className={on === false ? "dts-off" : r.open.length ? "dts-in" : ""}>
+                    <td className="cmb-c"><SelBox store={ticks} id={idOf(r)} label={`${p.acct} ${p.product}`} /></td>
                     <td className="l">{deskCell(d)}</td>
                     <td className="l dts-strat" {...(dk ? lbAttrs(r.key, { kind: "delta", desk: dk }, { name: p.name, market: p.product }) : {})}>
                       <b>{p.acct}</b>
@@ -391,6 +421,8 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
           {read.length ? (needle ? `No strategy matches "${q.trim()}".` : "No strategy on this desk.") : "No desk read yet."}
         </p>
       )}
+      {combo.length > 1 ? <ComboBar store={ticks} table={table} items={combo} prods={prods} wait={daysWait}
+        tab={`Total strategies, ${coin}`} /> : null}
 
       <h4 className="dts-h dts-h-row">
         <span>{`Live trades: open now and the latest closed (${tradesShown.length})`}</span>
@@ -499,6 +531,7 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
         .dts-t td.loss { color: var(--loss); }
         .dts-t tr.dts-in td { background: var(--panel-tint, transparent); }
         .dts-t tr.dts-off td { color: var(--text-muted); }
+        .dts-strats .cmb-c { width: 38px; min-width: 38px; padding: 4px 2px; text-align: center; }
         .dts-strat { white-space: normal !important; min-width: 220px; max-width: 360px; }
         .dts-why { white-space: normal !important; min-width: 160px; color: var(--text-secondary) !important; }
         .dts-sub { font-size: 11.5px; color: var(--text-muted); }

@@ -11,10 +11,11 @@ import { apiFetch } from "../../lib/api";
 import type { DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
 
-type RealTrade = { id: string; acct: string; mkt: string; product?: string; side?: number; contracts?: number | null;
+/** One real trade as the server keeps it: `pnl_usd` is after Delta's fees, `fees` those fees, `book` the desk it was on. */
+export type RealTrade = { id: string; acct: string; mkt: string; product?: string; side?: number; contracts?: number | null;
   fill?: number | null; exit_price?: number | null; mark?: number | null; status: string; pnl_usd?: number | null;
   unrealised_usd?: number | null; close_reason?: string | null; opened_at?: number | null; closed_at?: number | null;
-  created_at?: number | null; day_closed?: string | null; book?: string | null };
+  created_at?: number | null; day_closed?: string | null; book?: string | null; fees?: number | null };
 type DaysResp = { configured_db?: boolean; days?: Record<string, [string, number, number, number][]>; trades?: RealTrade[] };
 export type DeskDays = { days: Record<string, StripDay[]> | null; state: "loading" | "ok" | "missing" | "error" };
 
@@ -101,6 +102,15 @@ export function useDeskDayRows(desk: string | undefined, stamp: string): { rows:
 
 /** "2026-12-02" of an epoch second, in India time. */
 const istDay = (t: number | null | undefined) => (t ? new Date((t + 19800) * 1000).toISOString().slice(0, 10) : "");
+
+/** A strategy's every real trade, closed and open, newest first, as the server keeps them (25 Dec 2026: the ticked
+ *  strategies' combined view adds several strategies' up): its trades on every book of `desk`'s Delta account that lists
+ *  it. An answer without them is an error, never "no trade". */
+export async function loadRealRows(desk: string, key: string): Promise<RealTrade[]> {
+  const r = (await apiFetch(url(desk, key))) as DaysResp;
+  if (!Array.isArray(r?.trades)) throw new Error("the server sent no trades");
+  return r.trades;
+}
 
 /** A strategy's every real trade on a desk, newest first, as View all details reads trades: a closed one on the IST day
  *  it closed with its net P&L after Delta's fees, an open one with its P&L now (it counts in no day). Since 5 Dec 2026

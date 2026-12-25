@@ -78,6 +78,9 @@
 // screen names what is ticked, ticks every one shown, and deletes them in one request. The server removes them from this
 // desk with their trades, results, notes and settings here (POST /live/desk/{desk}/delete-picks); it sends no order.
 // Shown once the server offers it (delete_pick).
+// 25 Dec 2026, night (the owner: "when I select a few strategies I want to see the trades data, combined view, and the
+// equity curve only for the selected strategies"), the same tables only: a tick box as the first column, and with it a
+// line above the table, a bar on screen while something is ticked, and the combined view it opens (delta-live/Combined.tsx).
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
@@ -89,6 +92,8 @@ import { loadRealTrades, useDeskDays } from "./deltaDays";
 import { dollars } from "./format";
 // 10 Dec 2026 (the owner): the Delta page's Main Desk sets the desks a strategy trades on from its row (addTo)
 import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
+import { ComboBar, ComboTools, SelBox, SelHead, selStore } from "../delta-live/Combined";
+import type { ComboItem, Prods } from "../delta-live/combine";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
 /** A pick's own paper trades now (18 Nov): its closed record since the paper desk started it, and its open trades. */
@@ -1344,6 +1349,24 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const closedN = s.picks.reduce((a, p) => a + (p.results?.trades ?? 0), 0);
   const dd = useDeskDays(isDelta ? s.desk : undefined, String(closedN));
   const showDays = isDelta && !!s.desk && dd.state !== "missing";
+  // 25 Dec 2026, night: the strategies as the combined view takes them - each one's real results and days (the ones its row
+  // shows) and its open real trades. What is ticked is kept apart (selStore), so a tick does not redraw this table.
+  const together = showDays && s.picks.length > 1;
+  const combo = useMemo<ComboItem[]>(() => {
+    if (!together) return [];
+    const open = new Map<string, LiveTrade[]>();
+    for (const t of [...s.open, ...(s.strategy_level?.open ?? [])]) {
+      if (t.mode !== "live") continue;                  // a desk's test trades (shadow) are not real money
+      const k = `${t.acct}|${t.mkt}`;
+      open.set(k, [...(open.get(k) ?? []), t]);
+    }
+    return s.picks.map((p) => {
+      const k = pkey(p);
+      return { id: k, key: k, desk: s.desk!, acct: p.acct, name: p.name, product: p.product, on: !isOff(p), res: p.results ?? null,
+        days: (dd.days?.[k] ?? []).map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades ?? 0, wins: d.wins ?? 0 })), open: open.get(k) ?? [] };
+    });
+  }, [together, s, dd.days]);
+  const ticks = selStore(`${s.desk ?? ""}${scope ? `:${scope.key}` : ""}`);
   // 3 Dec 2026 (the owner): the whole group's daily performance at the top of each tab - a desk's own tab from the
   // desk's record (the server's by_day, every trade of the desk), a view from its strategies' own days added up
   const groupDays = useMemo<StripDay[] | null>(() => {
@@ -1711,6 +1734,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             : `${free.length} switched-off ${free.length === 1 ? "strategy" : "strategies"} can be deleted.`}</span>
         </div>
       )}
+      {together && !picking && <ComboTools store={ticks} table={stratTable} items={combo} />}
       {rank2 && (
         <div className="ld-tiers" role="note" aria-label="Strategies by tier">
           {TIER_KEYS.map((t) => (
@@ -1722,9 +1746,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </div>
       )}
       <ScrollX className="ld-card ld-scroll">
-        <table className="ld-table ld-strats" ref={stratTable}>
+        <table className={`ld-table ld-strats${picking ? " cmb-off" : ""}`} ref={stratTable}>
           <thead>
-            <tr>{hasRank && <th title={rank2 ? "Tier first (Proven, Promising, Unproven, Likely losing), then expected R. Hover a rank for its parts; the note under the table says how."
+            <tr>{together && <th className="cmb-c"><SelHead store={ticks} table={stratTable} /></th>}
+              {hasRank && <th title={rank2 ? "Tier first (Proven, Promising, Unproven, Likely losing), then expected R. Hover a rank for its parts; the note under the table says how."
               : "1 = most likely to make money from here (see the note under the table)"}>Rank</th>}
               <th className="l">Strategy</th>
               {hasCfg && <th title="ON: every new signal of this strategy becomes a real trade. OFF: none; one already open still closes at its stop, target or exit.">Trading</th>}
@@ -1911,8 +1936,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 ) : null,
               };
               return (
-                <tr key={key} data-pk={key} className={`${inTrade(p) ? "ld-row-on" : ""}${isOff(p) ? " ld-row-off" : ""}${
+                <tr key={key} data-pk={key} data-sel={together ? key : undefined} className={`${inTrade(p) ? "ld-row-on" : ""}${isOff(p) ? " ld-row-off" : ""}${
                   picking && isOff(p) && ticked.has(key) && !heldHere.has(key) ? " ld-row-sel" : ""}`}>
+                  {together && <td className="cmb-c"><SelBox store={ticks} id={key} label={`${p.acct} ${p.product}`} /></td>}
                   {hasRank && (
                     <td className={k2 ? `ld-rk ${TIERS[k2.tier ?? "unproven"].cls}` : k ? `ld-rk ${rankCls(k)}` : "ld-dim"}
                       data-tier={k2 ? TIERS[k2.tier ?? "unproven"].label : undefined}
@@ -2017,6 +2043,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           <p className="ld-foot">{`Shadow: ${s.picks.filter((p) => p.shadow).map((p) => `${p.acct} ${usd(p.shadow!.pnl_usd, true)} (${p.shadow!.trades})`).join(" · ") || "no shadow trade yet"}`}</p>
         )}
       </ScrollX>
+      {together && (
+        <ComboBar store={ticks} table={stratTable} items={combo} prods={(s.products ?? {}) as Prods} hidden={picking} wait={!dd.days && dd.state === "loading"}
+          tab={`${bookLabel(s.desk)}${scope ? ` · ${SCOPES[scope.key].label}` : ""}`} />
+      )}
       {picking && (
         <div className="ld-pickbar" role="region" aria-label="Delete the selected strategies">
           <div className="ld-pickbar-t">
@@ -2616,7 +2646,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-lot-save { height: 22px; padding: 0 9px; border-radius: 6px; border: 0; background: var(--text); color: var(--panel);
                            font-size: 11.5px; font-weight: 800; cursor: pointer; }
         .ld .ld-lot-save:disabled { opacity: 0.5; cursor: not-allowed; }
-        .ld .ld-row-off td:not(.ld-onoff):not(.ld-lots-c):not(.ld-rk) { opacity: 0.55; }
+        .ld .ld-row-off td:not(.ld-onoff):not(.ld-lots-c):not(.ld-rk):not(.cmb-c) { opacity: 0.55; }
+        /* the first column's tick boxes (delta-live/Combined.tsx, with a ticked row's tint) */
+        .ld .ld-strats .cmb-c { width: 38px; min-width: 38px; padding: 4px 2px; text-align: center; }
         .ld .ld-pickmsg { margin: 0 0 8px; }
         .ld .ld-note-i { display: inline-flex; vertical-align: -2px; margin-left: 5px; color: var(--warn); cursor: help; }
         .ld .ld-note-v { margin-top: 6px; padding: 6px 8px; border-left: 3px solid var(--warn-border); background: var(--warn-dim);
