@@ -521,7 +521,7 @@ async def apply(database, raised: dict[str, dict], src: str, at: float | None = 
             _m, kind_, group = ev or ("alert_raised", "alert_resolved", "recon")
             await _event(database, kind_, f"Resolved: {cur.get('title')}", group=group, severity="info",
                          detail=f"lasted {(at - float(cur.get('first_seen') or at)) / 60:.1f} min", product=cur.get("product"),
-                         desk=cur.get("desk"), data={"alert": cur["_id"]}, at=at)
+                         desk=cur.get("desk"), strategy=cur.get("strategy"), data={"alert": cur["_id"]}, at=at)
     return {"raised": len(raised), "new": made, "resolved": resolved}
 
 
@@ -568,8 +568,10 @@ async def health(database) -> dict:
     cs = checks(g)
     active = []
     if database is not None and g["db_error"] is None:
+        dead = await core.gone(database)
         async for a in database.dtk_alerts.find({"resolved_at": None}):
-            active.append(a)
+            if not about_deleted(dead, a):
+                active.append(a)
     return {"at": g["at"], "overall": overall(cs), "checks": cs,
             "alerts_active": {"critical": sum(1 for a in active if a.get("severity") == "critical"),
                               "warning": sum(1 for a in active if a.get("severity") == "warning")},
@@ -577,6 +579,11 @@ async def health(database) -> dict:
                                                   "since", "last_429_at")},
             "watcher": {k: g["watch"].get(k) for k in ("at", "errors", "last_error", "rest_at")},
             "tracker": {"read_only": True, "client": "GET only (ReadOnlyDelta)", "writes": "dtk_* collections only"}}
+
+
+def about_deleted(dead: core.Gone, a: dict) -> bool:
+    """A stored alert about a strategy since deleted from that desk (25 Dec 2026): kept, but shown and counted nowhere."""
+    return dead.hides(a.get("desk"), a.get("first_seen"), a.get("strategy"), a.get("product"), a.get("title"))
 
 
 async def alerts(database, *, status: str | None = None, severity: str | None = None, product: str | None = None,
@@ -591,7 +598,8 @@ async def alerts(database, *, status: str | None = None, severity: str | None = 
         q["product"] = product
     if strategy:
         q["strategy"] = strategy
-    rows = [a async for a in database.dtk_alerts.find(q).sort("last_seen", -1).limit(2000)]
+    dead = await core.gone(database)
+    rows = [a async for a in database.dtk_alerts.find(q).sort("last_seen", -1).limit(2000) if not about_deleted(dead, a)]
     if status == "resolved":
         rows = [a for a in rows if a.get("resolved_at")]
     if from_ts:

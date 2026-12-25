@@ -140,7 +140,7 @@ async def tracker_overview(_user: dict = Depends(get_current_user)):
     rejected = failed = 0
     for x in ds["join"]["per"].values():
         t = x["t"]
-        if float(t.get("created_at") or 0) < day0:
+        if t.get("deleted") or float(t.get("created_at") or 0) < day0:
             continue
         if t.get("status") == "error":
             rejected += 1
@@ -259,6 +259,9 @@ def _order_row(o: dict, w: dict, x: dict | None, fills: list[dict]) -> dict:
                        "role": f.get("role"), "pos_after": f.get("pos_after")} for f in fills]}
 
 
+ORDERS_SCAN = 20000             # copied orders one page of the history may read past
+
+
 @router.get("/orders")
 @_guard
 async def tracker_orders(scope: str = "open", from_: str | None = Query(None, alias="from"), to: str | None = None,
@@ -288,7 +291,7 @@ async def tracker_orders(scope: str = "open", from_: str | None = Query(None, al
             t = x["t"]
             st = t.get("status")
             at = float(t.get("updated_at") or t.get("created_at") or 0)
-            if st not in ("error", "skipped") or not (f_ts <= at < t_ts):
+            if t.get("deleted") or st not in ("error", "skipped") or not (f_ts <= at < t_ts):
                 continue
             reason = str(t.get("reason") or "")
             if st == "skipped" and not any(w in reason for w in ("did not fill", "refused", "rejected", "failed", "error")):
@@ -300,10 +303,14 @@ async def tracker_orders(scope: str = "open", from_: str | None = Query(None, al
         return {"scope": scope, "from": from_day, "to": to_day, "orders": out[:limit], "n": len(out)}
     database = ds["database"]
     hi = min(t_ts, before) if before else t_ts
-    raw = [o async for o in database.dtk_orders.find({"at": {"$gte": f_ts, "$lt": hi}}).sort("at", -1).limit(limit * 4)]
-    rows = []
-    for o in raw:
+    # read until the page is full or the range ends (at most ORDERS_SCAN): most of a desk's old orders may be a deleted
+    # strategy's (25 Dec 2026), or filtered out, and a page of none would leave no way to the older ones
+    rows, seen, last_at = [], 0, None
+    async for o in database.dtk_orders.find({"at": {"$gte": f_ts, "$lt": hi}}).sort("at", -1).limit(ORDERS_SCAN):
+        seen, last_at = seen + 1, o["at"]
         w = CIDS.who(o.get("cid"))
+        if w.get("deleted"):
+            continue
         x = per.get((w.get("desk"), w.get("trade_id"))) if w["kind"] == "app" else None
         if product and o.get("product") != product:
             continue
@@ -324,8 +331,8 @@ async def tracker_orders(scope: str = "open", from_: str | None = Query(None, al
         ql = q.lower()
         out = [r for r in out if ql in json.dumps(r, default=str).lower()]
     return {"scope": "history", "from": from_day, "to": to_day, "orders": out, "n": len(out),
-            "more": len(raw) >= limit * 4 or len(rows) >= limit,
-            "next_before": out[-1]["created"] if out else None, "at": now(),
+            "more": seen >= ORDERS_SCAN or len(rows) >= limit,
+            "next_before": last_at, "at": now(),
             "note": "Delta's order history holds closed and cancelled orders; an order Delta refused at placement is "
                     "not there (see Failed: the app's own record of the refusal)."}
 
@@ -349,7 +356,7 @@ async def tracker_fills(from_: str | None = Query(None, alias="from"), to: str |
             continue
         if f["at"] < f_ts:
             break
-        if product and f["product"] != product:
+        if k.get("deleted") or product and f["product"] != product:
             continue
         if kind and k["kind"] != kind:
             continue
@@ -453,20 +460,27 @@ async def tracker_strategies(from_: str | None = Query(None, alias="from"), to: 
     """The real-money strategy leaderboard (one row per strategy per desk), and how the strategies' total differs from
     the account's."""
     from app.services.delta_tracker import pnl
-    from app.services.delta_tracker.core import dz, fl
+    from app.services.delta_tracker.core import dz, fl, usd_text
     ds = await pnl.dataset()
     from_day, to_day, _a, _b = _days(from_, to, 30) if (from_ or to) else (None, None, None, None)
     rows = await asyncio.to_thread(pnl.strategies, ds, from_day, to_day)
     days = [r for r in ds["days"] if (from_day is None or r["day"] >= from_day) and (to_day is None or r["day"] <= to_day)]
     acct_realised_net = sum((r["realised_net"] for r in days), Decimal(0))
     strat_net = sum((dz(r["net"]) for r in rows), Decimal(0))
+    gone = [r for r in ds.get("gone") or [] if r["day_closed"] and (from_day is None or r["day_closed"] >= from_day)
+            and (to_day is None or r["day_closed"] <= to_day)]
+    gone_net = sum((dz(r["net"]) for r in gone if r["net"] is not None), Decimal(0))
     return {"from": from_day, "to": to_day, "strategies": rows, "at": ds["at"], "method": pnl.METHOD,
             "account_vs_strategies": {
                 "account_realised_net": fl(acct_realised_net, 6), "strategies_net": fl(strat_net, 6),
                 "strategies_funding_est": fl(sum((dz(r["funding_est"]) for r in rows), Decimal(0)), 6),
                 "difference": fl(acct_realised_net - strat_net, 6),
+                "deleted_trades": len(gone), "deleted_net": fl(gone_net, 6),
                 "explained_by": "orders no strategy owns (outside this app, the safety stop, page fixes), funding "
-                                "charged on the netted position, and trades closed in another period than they opened"}}
+                                "charged on the netted position, "
+                                + (f"the {len(gone)} closed trade{'' if len(gone) == 1 else 's'} of strategies deleted "
+                                   f"from a desk ({usd_text(gone_net)} net), " if gone else "")
+                                + "and trades closed in another period than they opened"}}
 
 
 @router.get("/strategy")

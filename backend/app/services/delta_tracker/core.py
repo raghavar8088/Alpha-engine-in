@@ -272,14 +272,64 @@ def desks() -> dict:
     return {k: d for k, d in pl().DESKS.items() if not getattr(d, "account", "")}
 
 
+# 25 Dec 2026, the owner: a strategy deleted from a desk (premium_live.delete_picks) leaves this tracker too. Delta's own
+# history still holds its orders and fills, so they are still READ and joined here - else they would look like orders sent
+# outside this app, and the account would seem to differ from the records - but each such trade is marked `deleted`, and
+# no tab shows it: no trade, order, fill, event, alert or strategy row. The account's own figures (the wallet, its ledger,
+# each day's P&L) are Delta's and stay whole.
+
+
+def _deleted_coll(database):
+    return getattr(database, getattr(pl(), "DELETED_COLL", "live_deleted_strategies"), None)
+
+
+def deletes_stamp() -> tuple:
+    """Changes with every delete (premium_live counts them in memory): what this tracker keeps is then read again at once,
+    not a minute later."""
+    return tuple(sorted((getattr(pl(), "_DELETES", None) or {}).items()))
+
+
 async def deleted_trades(database, desk: str) -> list[dict]:
-    """The live trades of strategies the owner deleted from a desk (25 Dec 2026, premium_live.delete_picks), as they were
-    recorded: Delta's fills of them are still in its history, so this tracker still needs to know whose they are."""
-    coll = getattr(database, getattr(pl(), "DELETED_COLL", "live_deleted_strategies"), None)
+    """The live trades of the strategies deleted from a desk, as they were recorded, each marked `deleted`."""
+    coll = _deleted_coll(database)
     if coll is None:
         return []
-    return [dict(x["doc"]) async for x in coll.find({"kind": "trade", "desk": desk, "mode": "live"}, {"doc": 1})
+    return [{**x["doc"], "deleted": True} async for x in coll.find({"kind": "trade", "desk": desk, "mode": "live"}, {"doc": 1})
             if isinstance(x.get("doc"), dict)]
+
+
+_WORD = re.compile(r"[A-Za-z0-9][\w-]*")
+
+
+class Gone:
+    """The strategies deleted from the desks, and when: which stored alerts and events are about one of them. One added
+    back to its desk since keeps what came after the delete; the same strategy on another desk keeps its own."""
+
+    def __init__(self, rows: list[dict]):
+        listed = {(k, f"{p.acct}|{p.mkt}") for k, d in desks().items() for p in d.picks}
+        self.by: dict[tuple[str, str], list] = {}
+        for x in rows:
+            desk, key = str(x.get("desk")), str(x.get("key") or "|")
+            sym = (x.get("pick") or {}).get("product")
+            self.by.setdefault((desk, key.split("|")[0]), []).append(
+                (sym, float(x.get("deleted_at") or 0), (desk, key) in listed))
+
+    def hides(self, desk, at, strategy=None, product=None, text=None) -> bool:
+        """Is this about a deleted strategy? By its strategy or, where it names none, the words of its title."""
+        if not self.by or not desk:
+            return False
+        for name in {strategy} if strategy else set(_WORD.findall(str(text or ""))):
+            for sym, t, back in self.by.get((desk, name), ()):
+                if (not product or not sym or product == sym) and (not back or float(at or 0) <= t):
+                    return True
+        return False
+
+
+async def gone(database) -> Gone:
+    coll = _deleted_coll(database)
+    if coll is None:
+        return Gone([])
+    return Gone([x async for x in coll.find({"kind": "strategy"}, {"desk": 1, "key": 1, "deleted_at": 1, "pick": 1})])
 
 
 # the names the desks' page shows (two books are both titled "Premium Strategies Set 01": the coin tells them apart)
@@ -350,26 +400,34 @@ class CidMap:
     def __init__(self):
         self.at = 0.0
         self.by24: dict[str, tuple[str, str, str]] = {}     # cid[:24] -> (desk | "safety", trade id | product, base)
+        self.gone: set[str] = set()                         # the cid[:24] of deleted strategies' trades (25 Dec 2026)
+        self.stamp: tuple = ()
         self.fixes: dict[str, dict] = {}
         self._lock = asyncio.Lock()
 
     async def refresh(self, database=None, force: bool = False) -> None:
-        if not force and now() - self.at < self.TTL_S:
+        stamp = deletes_stamp()
+        if not force and now() - self.at < self.TTL_S and self.stamp == stamp:
             return
         async with self._lock:
-            if not force and now() - self.at < self.TTL_S:
+            if not force and now() - self.at < self.TTL_S and self.stamp == stamp:
                 return
             database = database if database is not None else db()
             if database is None:
                 return
             m: dict[str, tuple[str, str, str]] = {}
+            dead: set[str] = set()
+            old = _deleted_coll(database)
             for k, d in desks().items():
                 async for t in getattr(database, d.trades_coll).find({"mode": "live"}, {"_id": 1}):
                     b = cid_base(d.cid_salt, t["_id"])
                     m[b[:24]] = (k, str(t["_id"]), b)
-                for t in await deleted_trades(database, k):
-                    b = cid_base(d.cid_salt, t["_id"])
-                    m[b[:24]] = (k, str(t["_id"]), b)
+                if old is not None:
+                    async for t in old.find({"kind": "trade", "desk": k, "mode": "live"}, {"trade_id": 1}):
+                        b = cid_base(d.cid_salt, t["trade_id"])
+                        if b[:24] not in m:             # a delete cut short leaves the trade on its desk too: still its own
+                            m[b[:24]] = (k, str(t["trade_id"]), b)
+                            dead.add(b[:24])
             salts = sorted({d.cid_salt for d in desks().values()})
             for sym in all_products():
                 for salt in salts:
@@ -381,10 +439,11 @@ class CidMap:
                 async for f in coll.find({}, {"cid": 1, "kind": 1, "product": 1, "at": 1}):
                     if f.get("cid"):
                         fixes[str(f["cid"])] = f
-            self.by24, self.fixes, self.at = m, fixes, now()
+            self.by24, self.gone, self.fixes, self.stamp, self.at = m, dead, fixes, stamp, now()
 
     def who(self, cid) -> dict:
-        """{"kind": app | safety | fix | outside | unknown_app, "desk", "trade_id", "role"} for one client order id."""
+        """{"kind": app | safety | fix | outside | unknown_app, "desk", "trade_id", "role"} for one client order id; and
+        "deleted" for an order of a deleted strategy's trade (known here, shown nowhere)."""
         c = str(cid or "")
         if not c.startswith("p5"):
             return {"kind": "outside", "desk": None, "trade_id": None, "role": None}
@@ -400,7 +459,10 @@ class CidMap:
         desk, tid, base = hit
         if desk == "safety":
             return {"kind": "safety", "desk": None, "trade_id": None, "role": "safety", "product": tid}
-        return {"kind": "app", "desk": desk, "trade_id": tid, "role": role_of(c, base)}
+        out = {"kind": "app", "desk": desk, "trade_id": tid, "role": role_of(c, base)}
+        if c[:24] in self.gone:
+            out["deleted"] = True
+        return out
 
 
 CIDS = CidMap()

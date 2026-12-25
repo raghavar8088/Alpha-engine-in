@@ -14,7 +14,8 @@ ETHUSD mismatches of 4-5 Dec 2026 rebuilt from orders sent outside the app (the 
 several strategies on one product (one netted row, no P&L counted twice); partial fills; a missing stop; a duplicate
 exit; a refused entry; Delta refusing the keys; Delta's rate limit; a restart; the database failing; history that
 starts after a mismatch began ("Unresolved - insufficient evidence"); exact P&L, fees and funding; the wallet chain;
-copies deduped; IST midnight; the speed on a large account; and that nothing here can trade.
+copies deduped; IST midnight; the speed on a large account; that nothing here can trade; and that a strategy deleted from
+a desk is gone from every tab, while the account's figures and the comparison with Delta stay as they were.
 """
 
 import asyncio
@@ -966,6 +967,191 @@ async def s12_one_lot_rewrite():
     check("no originals at all (before any rewrite): nothing read back", n == 0 and rows[0]["contracts"] == 1, (n, rows))
 
 
+async def every_tab(day_from):
+    """Every tab's answer, as the page reads it."""
+    w = dict(from_=day_from, to=None, _user={})
+    calls = {
+        "live": routes.tracker_live(force=True, _user={}), "overview": routes.tracker_overview(_user={}),
+        "orders_open": routes.tracker_orders(scope="open", product=None, desk=None, strategy=None, q=None, limit=2000, before=None, **w),
+        "orders_history": routes.tracker_orders(scope="history", product=None, desk=None, strategy=None, q=None, limit=2000, before=None, **w),
+        "orders_failed": routes.tracker_orders(scope="failed", product=None, desk=None, strategy=None, q=None, limit=2000, before=None, **w),
+        "fills": routes.tracker_fills(product=None, kind=None, desk=None, strategy=None, q=None, limit=3000, before=None, **w),
+        "trades": routes.tracker_trades(kind="all", desk=None, strategy=None, product=None, basis=None, status=None, q=None, limit=5000, **w),
+        "analytics": routes.tracker_analytics(**w), "strategies": routes.tracker_strategies(**w),
+        "timeline": routes.tracker_timeline(groups=None, product=None, desk=None, strategy=None, q=None, severity=None, limit=1000, before=None, **w),
+        "recon": routes.tracker_recon(_user={}),
+        "ledger": routes.tracker_ledger(kind=None, type=None, product=None, limit=2000, before=None, **w),
+        "health": routes.tracker_health(_user={}),
+        "alerts": routes.tracker_alerts(status=None, severity=None, product=None, strategy=None, from_=None, to=None, limit=2000, _user={}),
+    }
+    out = {}
+    for name, coro in calls.items():
+        routes._HEALTH.update(at=0.0, out=None)
+        r = await coro
+        out[name] = json.loads(r.body) if r.status_code == 200 else {"status": r.status_code, "body": r.body.decode()}
+    return out
+
+
+async def s13_deleted_strategy():
+    section("S13. A strategy deleted from a desk (25 Dec 2026): gone from every tab, the account's figures untouched")
+    reset()
+    desks0 = {k: PL.DESKS[k] for k in PL.DESKS}
+    PL._db, db0 = (lambda: DB), PL._db
+    states()
+    live.GAP_SHOW_S = 0.0
+    A, B = "H1-RIB", "RU-02"                       # A on the gold desk (deleted) and on Premium Gold (kept); B stays
+    t0, day = NOW - 30 * 3600, core.next_day(core.ist_day(NOW), -3)
+    pos, ids = [0], {"A": [], "keep": []}
+
+    def one(desk, tid, acct, t, side, px, out_px=None, held=600, stop=False):
+        """A real trade with its orders and fills on Delta, and what they moved in the wallet."""
+        n = 1 if side > 0 else -1
+        word, back = ("buy", "sell") if side > 0 else ("sell", "buy")
+        cash = (out_px - px) * side * 0.001 if out_px else None
+        f = lambda p: round(p * 0.001 * 0.0005 * 1.18, 8)
+        tr = trade(desk, tid, acct, "XAUTUSD", side, 1, px, t, stop_app=px * 0.98, **({} if out_px is None else dict(
+            status="closed", closed=t + held, exit_price=out_px, pnl_usd=round(cash - f(px) - f(out_px), 8),
+            fees=round(f(px) + f(out_px), 8))))
+        pos[0] += n
+        o = [add_order(t, "XAUTUSD", word, 1, cid(desk, tid))]
+        x = [add_fill(t, "XAUTUSD", word, 1, px, o[0], pos[0], fee=str(f(px)))["id"]]
+        add_tx(t, "commission", -f(px), sym="XAUTUSD", gst="0")
+        if out_px is not None:
+            pos[0] -= n
+            o.append(add_order(t + held, "XAUTUSD", back, 1, cid(desk, tid, "s" if stop else "x"), stype="stop_loss_order" if stop else None,
+                               stop_px=out_px if stop else None))
+            x.append(add_fill(t + held, "XAUTUSD", back, 1, out_px, o[1], pos[0], fee=str(f(out_px)))["id"])
+            add_tx(t + held, "cashflow", round(cash, 8), sym="XAUTUSD")
+            add_tx(t + held, "commission", -f(out_px), sym="XAUTUSD", gst="0")
+        ids["A" if (desk, acct) == ("gold", A) else "keep"] += [tid, *o, *x]
+        return tr
+    add_tx(t0 - 5000, "deposit", "300", "300")
+    one("gold", f"{A}|XAUTUSD|1", A, t0, 1, 3700.0, 3720.0)
+    one("gold", f"{A}|XAUTUSD|2", A, t0 + 2000, -1, 3710.0, 3750.0, stop=True)
+    one("gold", f"{A}|XAUTUSD|5", A, t0 + 2900, 1, 3700.0, 3701.0, held=300)      # ... and its exit filled twice: a mismatch
+    pos[0] -= 1
+    o = add_order(t0 + 3300, "XAUTUSD", "sell", 1, cid("gold", f"{A}|XAUTUSD|5", "x"))
+    ids["A"] += [o, add_fill(t0 + 3300, "XAUTUSD", "sell", 1, 3701.0, o, pos[0], fee="0.0021")["id"]]
+    one("gold", f"{B}|XAUTUSD|1", B, t0 + 4000, 1, 3705.0, 3712.0)
+    one("premium_gold", f"{A}|XAUTUSD|7", A, t0 + 6000, 1, 3700.0, 3730.0)
+    one("gold", f"{B}|XAUTUSD|2", B, t0 + 8000, 1, 3700.0)
+    for tid, st, why in ((f"{A}|XAUTUSD|3", "error", "Delta refused the order"), (f"{A}|XAUTUSD|4", "skipped", "the order did not fill")):
+        trade("gold", tid, A, "XAUTUSD", 1, 1, 3700.0, NOW - 900, status=st, reason=why)
+        ids["A"].append(tid)
+    o = add_order(t0 + 9000, "XAUTUSD", "sell", 1, "phone-1", src="mobile_app", ip=TEST_IP)      # an outside order
+    add_fill(t0 + 9000, "XAUTUSD", "sell", 1, 3702.0, o, pos[0] - 1, src="mobile_app")
+    EX.position("XAUTUSD", pos[0] - 1, 3700.0)
+    for n_, (desk, acct, title) in enumerate((("gold", A, f"High slippage: {A} XAUTUSD"), ("gold", None, f"Unconfirmed execution: {A}"),
+                                              ("gold", B, f"High slippage: {B} XAUTUSD"), ("premium_gold", A, f"High slippage: {A} XAUTUSD"),
+                                              ("gold", None, "Engine stalled with positions open: Gold desk"))):
+        who = {"severity": "warning", "title": title, "product": "XAUTUSD", "desk": desk, "strategy": acct}
+        DB.dtk_alerts.docs.append({"_id": f"al{n_}", "key": f"al{n_}", "src": "test", "kind": "slippage", "first_seen": t0 + 100,
+                                   "last_seen": t0 + 200, "resolved_at": None, "status": "active", "count": 1, **who})
+        DB.dtk_events.docs.append({"_id": f"ev{n_}", "at": t0 + 100, "kind": "alert_raised", "group": "recon", **who})
+    getattr(DB, core.desks()["gold"].state_coll).docs[0].update(
+        pick_cfg={f"{A}|XAUTUSD": {"on": False, "contracts": 1}},
+        pick_log=[{"key": f"{k}|XAUTUSD", "at": t0 + 50, "from": {"on": True, "contracts": 1}, "to": {"on": False, "contracts": 1}} for k in (A, B)])
+    await copy_all()
+    await runner.one_pass(DB, backfill=True, marks=True)
+    was = await every_tab(day)
+    gone_, kept_ = json.dumps("|".join(ids["A"])), ids["keep"]
+    miss = [i for i in ids["A"] if i not in json.dumps(was)]
+    check("before: the tabs show the strategy's trades, orders and fills", not miss, miss)
+
+    r = await PL.delete_picks("gold", [f"{A}|XAUTUSD"], "DELETE")
+    check("deleted from the gold desk with its 3 closed real trades", r["ok"] and r["trades"] == 3, r)
+    now_ = await every_tab(day)                       # at once: no cache emptied here, no minute waited
+    bad = {k: v for k, v in now_.items() if "status" in v and "body" in v}
+    check("every tab still answers", not bad, bad)
+    left = {i: [k for k, v in now_.items() if i in json.dumps(v)] for i in ids["A"]}
+    check("no trade, order or fill of it on any tab, at once", not any(left.values()), {i: v for i, v in left.items() if v})
+
+    def named(x, found, path=""):                     # every object that names the gold desk and the strategy
+        if isinstance(x, dict):
+            if x.get("desk") == "gold" and A in (str(x.get("strategy")), *re.findall(r"[\w-]+", str(x.get("title")))):
+                found.append((path, x))
+            for k, v in x.items():
+                named(v, found, f"{path}.{k}")
+        elif isinstance(x, list):
+            for v in x:
+                named(v, found, path)
+        return found
+    f0, f1 = named(was, []), named(now_, [])
+    check("nothing names it on the gold desk any more: rows, events, alerts, switch log", len(f0) > 10 and not f1, (len(f0), f1[:3]))
+    lost = [i for i in kept_ if i in json.dumps(was) and i not in json.dumps(now_)]
+    check("the same strategy on Premium Gold, and the gold desk's other strategy, keep every trade, order and fill", kept_ and not lost, lost)
+    own = lambda b: sorted((t["key"], t["net"], t["fees"], t["funding_est"]) for t in b["trades"]["trades"] if t["id"] in kept_)
+    check("... with the same results", len(own(now_)) == 3 and own(was) == own(now_), (own(was), own(now_)))
+    al = lambda b: sorted(a["id"] for a in b["alerts"]["alerts"] if a["id"].startswith("al"))
+    check("its two stored alerts are gone, the other three stay, and the active count follows",
+          al(was) == ["al0", "al1", "al2", "al3", "al4"] and al(now_) == ["al2", "al3", "al4"]
+          and was["health"]["alerts_active"]["warning"] - now_["health"]["alerts_active"]["warning"] >= 2,
+          (al(was), al(now_), was["health"]["alerts_active"], now_["health"]["alerts_active"]))
+    acct = lambda b: (b["overview"]["periods"], b["overview"]["lifetime"]["net_total"], b["overview"]["account"]["balance"], b["analytics"]["days"],
+                      b["analytics"]["by_product"], b["ledger"]["summary"], b["ledger"]["rows"], [x["ok"] for x in b["ledger"]["reconciliation"]])
+    drop = lambda x: re.sub(r'"(at|held_s|mtm|u_end|u_start)": [^,}]+', "", json.dumps(x))
+    check("the account's own figures (each day's P&L, the wallet and its ledger) are the same to the cent",
+          drop(acct(was)) == drop(acct(now_)), [i for i, (p, q) in enumerate(zip(acct(was), acct(now_))) if drop(p) != drop(q)])
+    rec = lambda b: ([(r["product"], r["app"], r["delta"], r["diff"], r["status"]) for r in b["recon"]["now"]], b["recon"]["gap_at_history_start"],
+                     [(e["product"], e["start"], e["end"], e["max_gap"], e["gap"], e["verdict"], e["steps_n"]) for e in b["recon"]["history"]],
+                     [o["order_id"] for o in b["recon"]["outside"]])
+    step = lambda b: [s for e in b["recon"]["history"] for s in e["steps"] if s["cause"] == "exit_size_differs"]
+    check("a mismatch one of its trades caused stays in the history, without its name", len(step(was)) == len(step(now_)) == 1
+          and step(was)[0].get("strategy") == A and not {"strategy", "trade_id", "desk"} & set(step(now_)[0]), (step(was), step(now_)))
+    iss = lambda b: [(d["kind"], d.get("desk"), d.get("strategy")) for d in b["recon"]["detections"]]
+    check("the issue found on that trade is no longer listed", ("duplicate", "gold", A) in iss(was) and not [d for d in iss(now_) if d[1:] == ("gold", A)],
+          (iss(was), iss(now_)))
+    check("the comparison with Delta is the same: none of its old orders reads as an outside or unknown one", rec(was) == rec(now_)
+          and len(now_["recon"]["outside"]) == 1 and now_["overview"]["activity"]["outside_orders_24h"] == was["overview"]["activity"]["outside_orders_24h"],
+          (rec(was), rec(now_)))
+    kinds = lambda b: sorted({f["kind"] for f in b["fills"]["fills"]})
+    check("the fills left: this app's and the outside one, none unknown", kinds(now_) == ["app", "outside"], kinds(now_))
+    s0, s1 = was["strategies"]["account_vs_strategies"], now_["strategies"]["account_vs_strategies"]
+    a_net = sum(t["net"] for t in was["trades"]["trades"] if t["id"] in ids["A"] and t["status"] == "closed")
+    check("the strategies' total loses exactly its result, the account's stays, and the page says how much was deleted, by no name",
+          abs(s0["strategies_net"] - s1["strategies_net"] - a_net) < 2e-6 and s0["account_realised_net"] == s1["account_realised_net"]
+          and s1["deleted_trades"] == 3 and abs(s1["deleted_net"] - a_net) < 2e-6 and "the 3 closed trades of strategies deleted" in s1["explained_by"]
+          and "deleted" not in s0["explained_by"] and A not in s1["explained_by"], (s0, s1, a_net))
+    check("trades counted today, refused today: without it", was["overview"]["activity"]["rejected_today"] == 1
+          and now_["overview"]["activity"]["rejected_today"] == 0 and now_["orders_failed"]["n"] == 0 and was["orders_failed"]["n"] == 2,
+          (was["overview"]["activity"], now_["overview"]["activity"]))
+    r1 = await routes.tracker_trace(desk="gold", id=f"{A}|XAUTUSD|1", extremes=False, _user={})
+    r2 = await routes.tracker_strategy(desk="gold", acct=A, mkt="XAUTUSD", from_=None, to=None, _user={})
+    r3 = await routes.tracker_strategy(desk="premium_gold", acct=A, mkt="XAUTUSD", from_=None, to=None, _user={})
+    check("its trace and its detail: not found; the other desk's: there", (r1.status_code, r2.status_code, r3.status_code) == (404, 404, 200),
+          (r1.status_code, r2.status_code, r3.status_code))
+    r = await routes.tracker_orders(scope="history", from_=day, to=None, product=None, desk=None, strategy=None, q=None, limit=3, before=None, _user={})
+    p1 = json.loads(r.body)
+    r = await routes.tracker_orders(scope="history", from_=day, to=None, product=None, desk=None, strategy=None, q=None, limit=2000,
+                                    before=p1["next_before"], _user={})
+    got = [x["id"] for x in p1["orders"] + json.loads(r.body)["orders"]]
+    check("the order history pages past the hidden orders: all the others, once each", p1["more"] and len(p1["orders"]) == 3
+          and got == [x["id"] for x in now_["orders_history"]["orders"]], (got, [x["id"] for x in now_["orders_history"]["orders"]]))
+
+    section("S13b. A delete cut short; a strategy added back")
+    half = dict(next(t for t in DB.live_delta_trades.docs if t["_id"] == f"{B}|XAUTUSD|1"))
+    DB.live_deleted_strategies.docs.append({"_id": f"gold|trade|{half['_id']}", "kind": "trade", "desk": "gold", "trade_id": half["_id"],
+                                            "key": f"{B}|XAUTUSD", "mode": "live", "status": "closed", "doc": half})
+    PL._DELETES["gold"] += 1
+    b = await every_tab(day)
+    check("a trade copied but not yet taken off its desk is still shown, once, with its orders and fills",
+          [t["id"] for t in b["trades"]["trades"]].count(half["_id"]) == 1 and own(b) == own(now_)
+          and [x["id"] for x in b["orders_history"]["orders"]] == [x["id"] for x in now_["orders_history"]["orders"]]
+          and b["fills"]["fills"] == now_["fills"]["fills"], own(b))
+    DB.live_deleted_strategies.docs.pop()
+    PL.DESKS["gold"] = desks0["gold"]                  # the strategy is on the desk again, with a trade made since
+    PL._DELETES["gold"] += 1
+    t = trade("gold", f"{A}|XAUTUSD|9", A, "XAUTUSD", 1, 1, 3700.0, NOW - 60)
+    DB.dtk_alerts.docs.append({**DB.dtk_alerts.docs[0], "_id": "al9", "key": "al9", "first_seen": time.time() + 1})
+    b = await every_tab(day)
+    mine = [x["id"] for x in b["trades"]["trades"] if x["desk"] == "gold" and x["strategy"] == A]
+    check("added back: its new trade and new alert show, none of the deleted ones", mine == [t["_id"]] and al(b) == ["al2", "al3", "al4", "al9"],
+          (mine, al(b)))
+    PL.DESKS.update(desks0)
+    PL._DELETED.clear()
+    PL._db = db0
+
+
 async def main():
     await s1_matched_and_netting()
     await s2_app_more_and_manual_btc()
@@ -978,6 +1164,7 @@ async def main():
     s9_daily_pnl_ist_midnight()
     await s10_routes_and_read_only()
     await s12_one_lot_rewrite()
+    await s13_deleted_strategy()
 
 
 if __name__ == "__main__":

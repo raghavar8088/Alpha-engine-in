@@ -1379,39 +1379,34 @@ PREMIUM_GOLD_PICKS: tuple[Pick, ...] = (
     _h1("H1-DCS", "donchian_slow", "Donchian Breakout (slow) · 4h", 7, 2.34, 0.54, 43, NEW_PICKED_AT_6),
     _h1("H1-KLT", "keltner_break", "Keltner Breakout · 4h", 17, 3.98, 0.64, 41, NEW_PICKED_AT_6),
 )
+# 25 Dec 2026, the owner: "remove the deleted strategies from the ... notes also". No fixed note names a strategy or counts
+# them: _now_note writes what is on the desk now, and STRATEGY_NOTES' lines show only while their strategy is on it.
 GOLD_NOTES = (
-    "Real money on 344 unproven gold strategies: five picked on 13 Nov, CP-06 on 15 Nov, TL-04's gold book on 16 Nov, "
-    "on 18 Nov seventeen more Premium gold books and six templates of the Gold Desk's H1 test, on 19 Nov the Gold "
-    "Desk Strategy Factory board's top 20, and on 22 Nov ten more Premium gold books, a seventh H1 template and 38 more "
-    "of the Factory board's top 56, on 24 Nov three more Premium gold books (JR-05, BG-05, JR-01), on 27 Nov "
-    "152 more of the Factory board's top 209, and on 28 Nov the other 90 gold books of the Premium paper desk (all "
-    "127 of its gold books are here now), at the owner's "
-    "chosen size: one contract a trade, the smallest order Delta allows "
-    "(or $1 to $5 of risk picked on this page).",
-    "Forty-six lose in their own backtests (2-year books, or the Booming Bulls and top-20 studies' hold-outs), eight "
-    "earn too little there to mean anything (t 2.0 at most, among many strategies tested), seventy-three were never "
-    "backtested, the seven H1 templates were tested only as a family and the 210 Factory strategies only by the "
-    "Factory's own backtest (whose replay reads future 4-hour bars); a few good paper trades picked them, and on 28 "
-    "Nov every remaining Premium gold book joined, whatever its record.",
+    "Real money on gold strategies the owner picked from 13 Nov 2026 on, from three places: the Premium paper desk's gold "
+    "books, the Gold Desk's H1 test and its Strategy Factory board. The size is the owner's choice: one contract a trade, "
+    "the smallest order Delta allows (or $1 to $5 of risk picked on this page).",
+    "Most were picked after a few good paper trades; on 28 Nov every Premium gold book not here yet joined, whatever its "
+    "record. The H1 templates were tested only as a family, and the Factory strategies only by the Factory's own backtest, "
+    "whose replay reads future 4-hour bars.",
     "Every one of them trades on Delta's own live data: the paper desk reads gold from Delta's XAUTUSD one-minute "
     "candles (not from COMEX or Yahoo), the Gold Desk's H1 test and its Strategy Factory tab trade Delta's XAUTUSD, and "
     "the real orders go to Delta's XAUTUSD perpetual.",
-    "EVERY signal becomes a real position (the owner's ask, 19 Nov): an open paper trade of any of the 344 is copied, "
-    "however late this desk sees it and however far the price has moved from the paper entry, including trades already "
+    "EVERY signal becomes a real position (the owner's ask, 19 Nov): an open paper trade of any strategy here is "
+    "copied, however late this desk sees it and however far the price has moved from the paper entry, including trades already "
     "open when the desk was switched on, with the paper's own stop and target. There is no daily loss stop and no cap on "
     "what one contract may lose: the only rule is the size, one contract.",
     "A copy waits, and is tried again every cycle, while the price is not at least a little inside the paper's stop and "
     "target (5 ticks and a tenth of its risk, so a fill cannot land past a level), while its source is silent, while "
     "Delta gives no quote, or while the wallet has too little free margin; it is never given up for being late. A paper "
     "trade that closes before it is copied is not copied, and the switches (this desk's and Main Control) still apply.",
-    "A paper trade with no stop at all (PR-12's Supertrend ladder) gets a protective stop 3% from its fill, so no "
+    "A paper trade with no stop at all gets a protective stop 3% from its fill, so no "
     "real trade is ever without a stop; it otherwise closes when its paper trade does. A stop farther than 7% from the "
     "price is pulled in to 7%: at 10x leverage Delta liquidates a position about 9.5% against it.",
-    "The seven H1 templates' trades are the Gold Desk's own H1 positions (4-hour bars, held up to ten days), and the 210 "
+    "The H1 templates' trades are the Gold Desk's own H1 positions (4-hour bars, held up to ten days), and the "
     "Factory strategies' are the positions of the Gold Desk's Strategy Factory tab ($1,111 paper sleeves on closed bars "
     "of 5 minutes to 4 hours); both are copied the same way, and this desk only reads them.",
     "One gold contract is 0.001 XAUT (about $4 of gold), so a trade of one contract loses cents at its stop.",
-    "All 344 can hold a trade at the same time (from 15 Nov), each its own trade, and Delta shows their sum as one gold "
+    "All of them can hold a trade at the same time (from 15 Nov), each its own trade, and Delta shows their sum as one gold "
     "position. From 28 Nov Delta's 100 open orders on XAUTUSD no longer cap how many: only the 80 stops nearest the "
     "price rest on Delta (below).",
     "This desk trades gold (XAUTUSD) only; the bitcoin desk is beside it on the Delta Exchange Live Trading page. Each "
@@ -1430,17 +1425,9 @@ GOLD_NOTES = (
     "Fees and funding are Delta's own, read from its fills. Profit and loss are in US dollars.",
 )
 CRYPTO_NOTES = (
-    "Real money on 32 strategies the owner picked: 28 on bitcoin (TH-05, TL-04, TH-01 on 14 Nov 2026 and TD-02 on 15 "
-    "Nov from the Crypto tab; TH-06, DT-02, RU-06, NJ-47, RU-03, TH-04, DT-01, TH-07, NJ-27, PT-04 and SB-04 on 18 Nov "
-    "from the Premium leaderboard; DT-05, TL-03, RU-04, KA-01, DD-01, TD-04 and TC-04 on 22 Nov and NJ-43, TD-03, "
-    "NJ-28, SC-02, NJ-37 and DD-04's bitcoin book on 24 Nov from the Crypto tab) and four ether books on Delta's "
-    "ETHUSD (DD-04 and BX-02 from 22 Nov, DD-03 and BX-01 from 24 Nov), at the owner's chosen size: one contract a "
-    "trade, the smallest order Delta allows (or $1 to $5 of risk picked on this page).",
-    "None is proven: eleven lose in their own 2-year bitcoin backtests (TL-04 -0.31R a trade over 2,134 trades, TD-02 "
-    "-0.37R over 998, DT-02 -0.18R over 1,170, RU-03 -0.081R over 417, DT-01 -0.11R over 281, PT-04 -0.20R over 270, "
-    "DT-05 -0.26R over 1,540, TL-03 -0.22R over 1,313, RU-04 -0.16R over 1,178, TD-04 -0.12R over 929, TD-03 -0.20R "
-    "over 1,092) and twenty-one, the four ether books among them, were never backtested; 0 to 27 paper trades picked "
-    "them.",
+    "Real money on strategies the owner picked from 14 Nov 2026 on, from the Premium Strategies board: bitcoin books on "
+    "Delta's BTCUSD and ether books on its ETHUSD. The size is the owner's choice: one contract a trade, the smallest order "
+    "Delta allows (or $1 to $5 of risk picked on this page). Most had only a few paper trades when they were picked.",
     "EVERY signal becomes a real position (the owner's ask, 19 Nov): each real trade is the paper desk's trade on "
     "Delta's live BTCUSD (or ETHUSD) candles, its entry, stop, target and exit, copied however late this desk sees it "
     "and however far the price has moved, including trades already open when the desk was switched on. There is no "
@@ -1450,10 +1437,10 @@ CRYPTO_NOTES = (
     "target, while the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin: "
     "each open bitcoin contract holds about a tenth of its notional (about $6) as margin, an ether contract about $2. "
     "A paper trade that closes before it is copied is not copied.",
-    "A stop farther than 7% from the price is pulled in to 7% on Delta (TH-04's paper stops have been 15-30% away): at "
+    "A stop farther than 7% from the price is pulled in to 7% on Delta: at "
     "10x leverage Delta liquidates a position about 9.5% against it, so a farther stop could never be reached. A paper "
     "trade with no stop gets one 3% away.",
-    "All 32 can hold a trade at the same time (from 15 Nov): each trade is its own order with its own stop and "
+    "All of them can hold a trade at the same time (from 15 Nov): each trade is its own order with its own stop and "
     "target on Delta, and Delta shows their sum as one position a product (one bitcoin, one ether).",
     "Each trade's stop and target live on Delta itself, so it stays protected if this server goes down.",
     "Leverage is set to 10x on BTCUSD before going live, and confirmed at 10x on ETHUSD before its first trade; "
@@ -1463,16 +1450,16 @@ CRYPTO_NOTES = (
     "Delta account and its keys; each has its own switch.",
 )
 PREMIUM_GOLD_NOTES = (
-    "Real money on six strategies of the Gold Desk's H1 test, picked by the owner on 24 Nov 2026 from its Strategy "
-    "records: EMA Ribbon Compression, Pivot R1/S1 Break, Donchian Breakout (fast and slow), Round Number Break and "
-    "Keltner Breakout, all on 4-hour bars. A separate book: the gold desk copies the same six at its own size, so each "
-    "of their signals opens two real positions on Delta, one a book.",
-    "None is proven: the H1 test's nine templates were tested only as a family (pooled, +12.2 bp a trade net on Delta's "
-    "2026 data, the data they were found in); these six had its best paper records at the pick (7 to 23 trades each).",
+    "Real money on strategies of the Gold Desk's H1 test, picked by the owner from 24 Nov 2026 on from its Strategy "
+    "records, all on 4-hour bars. A separate book with its own switches, trades and results. Since 5 Dec a signal opens "
+    "one real trade only, on the first live book that has its strategy ON, the gold desk before this one: to trade a "
+    "strategy here, switch it off there.",
+    "The H1 test's templates were tested only as a family (pooled, +12.2 bp a trade net on Delta's 2026 data, the data "
+    "they were found in); those picked had its best paper records then.",
     "Size: each strategy's own lots, 1 until changed in this book's table. One lot is 0.001 XAUT, about $3.6 of gold "
     "at $3,600 an ounce, and at 10x it holds a tenth of that as margin; the page shows any lots in dollars and rupees. "
     "Every trade is capped at $2,500 of notional and at the product's most lots a trade.",
-    "EVERY signal becomes a real position, as on the gold desk: an open H1 position of the six is copied however late "
+    "EVERY signal becomes a real position, as on the gold desk: an open H1 position of its strategies is copied however late "
     "this book sees it, with that position's own stop (a stop more than 7% away is pulled in to 7%) and its target, "
     "both handled as on the gold desk. "
     "A copy waits while the price is not inside its stop and target with room, while the Gold Desk is silent, while Delta "
@@ -1501,15 +1488,11 @@ PREMIUM_SET01_PICKS: tuple[Pick, ...] = (
          "stop, half at 1%, rest at 2%", 35, 1.37, 0.21, 40, "never backtested", NEW_PICKED_AT_9),
 )
 PREMIUM_SET01_NOTES = (
-    "Real money on four strategies you picked on 5 Dec 2026 from the Premium Strategies board's Crypto tab, as a group "
-    "of their own: TD-11 (Trader Dale: the first pullback to the previous session's point of control) and CP-14 "
-    "(Booming Bulls: order-flow absorption) on bitcoin, and the ether books of SA-02 (Algo-trading with Saleh: KAMA "
-    "trend) and DD-01 (Trading with DaviddTech: over-extended RSI) on Delta's ETHUSD. The other eight rows you sent "
-    "(DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) were already on the bitcoin desk, so they were "
-    "skipped: they trade there, at that desk's switches and lots.",
-    "None is proven: none was ever backtested, and 5 to 35 paper trades picked them (TD-11 8, CP-14 15, SA-02's ether "
-    "book 5, DD-01's ether book 35; t-stats 0.2 to 1.4).",
-    "EVERY signal becomes a real position, as on the bitcoin desk: an open paper trade of the four is copied however "
+    "Real money on strategies you picked from 5 Dec 2026 on from the Premium Strategies board's Crypto tab, as a group of "
+    "their own: bitcoin books on Delta's BTCUSD and ether books on its ETHUSD. Rows you sent that were already on the "
+    "bitcoin desk were not added here: they trade there, at that desk's switches. Most had only a few paper trades when "
+    "they were picked.",
+    "EVERY signal becomes a real position, as on the bitcoin desk: an open paper trade of its strategies is copied however "
     "late this book sees it and however far the price has moved, with the paper's own stop and target on Delta (a stop "
     "more than 7% away is pulled in to 7%). A copy waits while the price is not inside its stop and target with room, "
     "while the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No "
@@ -1587,25 +1570,15 @@ PREMIUM_GOLD_SET01_PICKS: tuple[Pick, ...] = (
          5, 5.26, 1.34, 60, "never backtested", NEW_PICKED_AT_11),
 )
 PREMIUM_GOLD_SET01_NOTES = (
-    "Real money on twenty gold strategies you picked on 5 Dec 2026 from the Premium Strategies board, as a group of "
-    "their own: YT-18, TNU-02, TC-11, RU-02, FL-02, FZ-02, CP-22, RU-03, TL-04, CP-27, DT-03, RU-06, DT-01, CP-24, "
-    "RU-04, MH-01, TS-04, TF-01, DT-02 and TP-02, all on Delta's XAUTUSD. Nineteen of them already trade on the gold "
-    "desk (it copies every Premium gold book); you asked for them here too, with their history: their real trades on "
-    "the gold desk are shown on this tab, read only. TNU-02 (Trading Nut, the Version 2 gold list) is on no other "
-    "book. On 9 Dec you added two more, on no other book either: XS-04 (Trading Journal, the YouTube 50 list) and "
-    "ARA-01 (Ara Kerbabian, the Version 2 gold list) - twenty-two in all.",
-    "A separate book: switched on, it copies every signal of the twenty-two at its own lots, while the gold desk goes "
-    "on copying the nineteen at its lots - so each of their signals then opens two real positions on Delta, one a book. "
-    "Switch a strategy off here, or on the gold desk, to trade it in one book only.",
-    "None is proven. Eight lose in their backtests (YT-18, RU-02, FZ-02, TL-04, DT-03, TS-04, TF-01 and TP-02), five "
-    "earn there without significance (RU-03, DT-01, RU-04, MH-01, DT-02) and seven were never backtested. Their paper"
-    " records at the pick run from TP-02's -14.2R over 50 trades to TNU-02's +4.3R over 6 (t-stats -1.5 to 3.0). Of "
-    "the two added on 9 Dec, XS-04 loses in its five-year backtest (-0.82R a trade over 3,357 trades, 0.85R a trade "
-    "of it costs: a 1-minute scalp with a close stop) and ARA-01 was never backtested; at the pick XS-04 had +3.5R "
-    "over 8 paper trades and ARA-01 +5.3R over 5.",
+    "Real money on gold strategies you picked from 5 Dec 2026 on from the Premium Strategies board, as a group of their "
+    "own, all on Delta's XAUTUSD. For those the gold desk has too, their real trades there are shown on this tab as well, "
+    "read only.",
+    "A separate book with its own switches, trades and results. Since 5 Dec a signal opens one real trade only, on the "
+    "first live book that has its strategy ON, the gold desk before this one: to trade a strategy here, switch it off "
+    "there.",
     "Size: each strategy's own lots, 1 until changed in this book's table (one lot is 0.001 XAUT); every trade is "
     "capped at $2,500 of notional and at the product's most lots a trade.",
-    "EVERY signal becomes a real position, as on the gold desk: an open paper trade of the twenty-two is copied "
+    "EVERY signal becomes a real position, as on the gold desk: an open paper trade of its strategies is copied "
     "however late this book sees it, with the paper's own stop (a stop more than 7% away is pulled in to 7%) and its target, "
     "both handled as on the gold desk. A copy waits while the price is not inside its stop and target with room, "
     "while the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No "
@@ -1658,12 +1631,9 @@ PREMIUM_CRYPTO_DESK_NOTES = (
     "Real money on its own Delta Exchange India sub-account (the crypto sub-account; its API keys in their own file on "
     "the server): nothing this desk does reaches the account the bitcoin desk, the gold desk and their books trade, "
     "and nothing they do reaches this one.",
-    "Six bitcoin strategies you sent on 9 Dec 2026 from your rows on the bitcoin desk: DT-01, TL-03, DT-05, SB-04, PT-04 "
-    "and TH-04, all on Delta's BTCUSD. Each is the bitcoin desk's own pick: the same paper book, record at its pick and "
-    "backtest note.",
-    "None is proven: four lose in their backtests (DT-01, TL-03, DT-05 and PT-04) and two were never backtested (SB-04 "
-    "and TH-04).",
-    "EVERY signal becomes a real position, as on the bitcoin desk: an open paper trade of the six is copied however late "
+    "Its strategies: the bitcoin ones you sent on 9 Dec 2026 from your rows on the bitcoin desk, each as it was there (the "
+    "same paper book, record at its pick and backtest note), and those you added since.",
+    "EVERY signal becomes a real position, as on the bitcoin desk: an open paper trade of its strategies is copied however late "
     "this desk sees it and however far the price has moved, with the paper's own stop and target on Delta (a stop more "
     "than 7% away is pulled in to 7%). A copy waits while the price is not inside its stop and target with room, while "
     "the paper desk is silent, while Delta gives no quote, or while the wallet has too little free margin. No daily "
@@ -1677,16 +1647,11 @@ PREMIUM_GOLD_DESK_NOTES = (
     "Real money on its own Delta Exchange India sub-account (the gold sub-account; its API keys in their own file on "
     "the server): nothing this desk does reaches the account the gold desk, the bitcoin desk and their books trade, "
     "and nothing they do reaches this one.",
-    "Twelve gold strategies you sent on 9 Dec 2026, all on Delta's XAUTUSD. Eleven from your rows on the gold desk: "
-    "SF0451, RU-02, SF0419, CP-27, RU-06, CP-22, SF0352, SF0228, SF0466, YT-18 and DT-01, each the gold desk's own pick: "
-    "the same paper book (the five SF ones: the Gold Desk's Strategy Factory tab), record at its pick and backtest note. "
-    "And that night TNU-02 (Trading Nut, the Version 2 gold list) from the Premium Strategies Gold board: the gold Set "
-    "01's own pick, the only gold book it was on.",
-    "None is proven: the five Factory strategies are graded only by the Factory's own backtest, whose replay reads "
-    "future 4-hour bars (none of its 546 is validated); RU-02 and YT-18 lose in their backtests, DT-01 earns there "
-    "without significance, and CP-27, RU-06, CP-22 and TNU-02 were never backtested.",
-    "EVERY signal becomes a real position, as on the gold desk: an open paper trade (or Factory position) of the twelve "
-    "is copied however late this desk sees it, with its own stop (a stop more than 7% away is pulled in to 7%) and its "
+    "Its strategies: the gold ones you sent on 9 Dec 2026, each as it was on the desk it came from (the same paper book or "
+    "Strategy Factory position, record at its pick and backtest note), and those you added since; all on Delta's XAUTUSD. "
+    "The Factory ones are graded only by the Factory's own backtest, whose replay reads future 4-hour bars.",
+    "EVERY signal becomes a real position, as on the gold desk: an open paper trade (or Factory position) of its "
+    "strategies is copied however late this desk sees it, with its own stop (a stop more than 7% away is pulled in to 7%) and its "
     "target: on XAUTUSD the 80 stops nearest the price rest on Delta, this server watches the others and every target, "
     "and one safety stop covers the account's gold position. A copy waits while the price is not inside its stop and "
     "target with room, while the paper desk is silent, while Delta gives no quote, or while the wallet has too little "
@@ -1738,10 +1703,9 @@ DESKS: dict[str, Desk] = {
     "premium_btc": Desk("premium_btc", "Premium 7 Strategies", PREMIUM_BTC_PICKS,
                         "live_pbtc_state", "live_pbtc_trades", CRYPTO_RISK_USD,
                         CRYPTO_DAILY_STOP_USD, "2026-11-28T19:38:00+05:30",
-                        ("Separate BTC book: DT-05, TH-05, TL-03, DT-02, TH-01, PV-04 and TD-02. "
-                         "Starts OFF, with independent lots, switches, notes, trades and results. "
-                         "PV-04 frozen paper R snapshot was not captured; see its current paper record. "
-                         "Shared signals can create a separate copy in each enabled book.",),
+                        ("A separate bitcoin book with its own switches, notes, trades and results; it starts OFF. "
+                         "Since 5 Dec a signal opens one real trade only, on the first live book that has its strategy "
+                         "ON, the bitcoin desk before this one: to trade a strategy here, switch it off there.",),
                         CRYPTO_MAX_LAG_S, follow_all=True, cid_salt="pbtc|", history_from="crypto"),
     # 5 Dec 2026: the bitcoin desk's third tab, the owner's "Premium Strategies Set 01" (two bitcoin and two ether
     # books); LAST, so every other desk's loop order and each product's safety-stop owner (_owner) stay as they were
@@ -5834,6 +5798,51 @@ async def page_picks() -> dict:
             "lots_default": LOTS_DEFAULT, "pin_required": REQUIRE_PIN, "confirm": CONFIRM}
 
 
+# What only one strategy needs said, on every desk that lists it (or the desk named) and only while it does.
+STRATEGY_NOTES: tuple[tuple[str | None, str, str, str], ...] = (
+    (None, "PR-12", "XAUTUSD", "PR-12 (a Supertrend ladder) sets no stop on paper: its real trades get the protective stop, 3% "
+                               "from the fill."),
+    (None, "TH-04", "BTCUSD", "TH-04's paper stops have been 15-30% away: on Delta they are pulled in to 7%."),
+    ("premium_btc", "PV-04", "BTCUSD", "PV-04's paper record at its pick was not kept: see its paper record now."),
+)
+_COIN = {"XAUTUSD": "gold", "BTCUSD": "bitcoin", "ETHUSD": "ether"}
+_BACKTESTS = (("loses", "loses in its own backtest", "lose in their own backtests"),
+              ("earns", "earns too little in its own to mean anything", "earn too little in their own to mean anything"),
+              ("never", "was never backtested here", "were never backtested here"),
+              ("pooled", "was tested only as part of a family", "were tested only as a family"),
+              ("factory", "is graded only by the Strategy Factory's own backtest",
+               "are graded only by the Strategy Factory's own backtest"))
+
+
+def _joined(xs: list[str]) -> str:
+    return xs[0] if len(xs) == 1 else f"{', '.join(xs[:-1])} and {xs[-1]}"
+
+
+def _now_note() -> list[str]:
+    """What is on the desk now, counted from its list (25 Dec 2026): how many strategies, on what, and what their backtests
+    said; then the lines of STRATEGY_NOTES for those it lists."""
+    picks = _d().picks
+    if not picks:
+        return ["No strategy is on this desk now. Add one from the Premium Strategies page."]
+    n = len(picks)
+    by = {c: sum(1 for p in picks if _COIN.get(p.product, p.product) == c)
+          for c in dict.fromkeys(_COIN.get(p.product, p.product) for p in picks)}
+    what = f"{next(iter(by))} " if len(by) == 1 else ""
+    split = f" ({_joined([f'{k} on {c}' for c, k in by.items()])})" if len(by) > 1 else ""
+    said = [f"{k} {one if k == 1 else many}" for word, one, many in _BACKTESTS
+            if (k := sum(1 for p in picks if str(p.backtest).startswith(word)))]
+    out = [f"On this desk now: {n} {what}strateg{'y' if n == 1 else 'ies'}{split}. No backtest proves any of them"
+           + (f": {_joined(said)}." if said else ".")]
+    have = {(p.acct, p.mkt) for p in picks}
+    return out + [text for desk, acct, mkt, text in STRATEGY_NOTES if desk in (None, _d().key) and (acct, mkt) in have]
+
+
+def _notes() -> list[str]:
+    """The desk's notes as the page shows them: what it is, what is on it now, how it works, what was added."""
+    fixed = list(_d().notes)
+    return fixed[:1] + _now_note() + fixed[1:] + _added_note()
+
+
 def _added_note() -> list[str]:
     """The desk's notes end with the strategies added from the page, when it has any (10 Dec 2026)."""
     added = [p for p in _d().picks if p.added_at]
@@ -5846,7 +5855,7 @@ def _added_note() -> list[str]:
         except ValueError:
             return str(p.added_at)
     names = ", ".join(f"{p.acct} ({when(p)})" for p in added)
-    return [f"Added from the Premium Strategies page, after the strategies above: {names}. Each trades real money here "
+    return [f"Added from the Premium Strategies page: {names}. Each trades real money here "
             "like the others, at its own lots and switch in the table; one added there can be removed there while it "
             "holds no open trade here."]
 
@@ -6495,7 +6504,8 @@ async def _status_one() -> dict:
                    "close_trade": True,        # this server closes one trade on the owner's ask (2 Dec 2026)
                    "book_closed": True, "close_unmanaged": True,    # ... and matches the account from the page (3 Dec)
                    "match_account": True,      # ... with one order for the difference (4 Dec)
-                   "delete_pick": True},       # ... and deletes a switched-off strategy with its data (25 Dec 2026)
+                   "delete_pick": True,        # ... and deletes a switched-off strategy with its data (25 Dec 2026)
+                   "delete_hides": True},      # ... from the P&L & Activity Tracker and the notes too
         "pick_log": [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-30:], "rank_method": RANK_METHOD,
         "today": today, "totals": totals, "picked_at": _d().picked_at, "picks": picks,
         "results": None if res is None else res["desk"],
@@ -6503,7 +6513,7 @@ async def _status_one() -> dict:
         "strategy_level": level,
         "desk": _d().key, "title": _d().title, "desk_products": _d().products,
         "open": [_clean(t) for t in rows if t.get("status") in ("entering", "open", "closing")],
-        "recent": [_clean(t) for t in rows[:150]], "notes": list(_d().notes) + _added_note(),
+        "recent": [_clean(t) for t in rows[:150]], "notes": _notes(),
         "signals": None if view is None else view["signals"],
         "paper_view": None if view is None else {k: view[k] for k in ("at", "paper_age_s", "gold_desk_age_s", "factory_age_s")
                                                           if k in view},

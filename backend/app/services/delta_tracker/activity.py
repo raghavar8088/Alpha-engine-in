@@ -149,6 +149,8 @@ def fill_event(f: dict, k: dict, trade: dict | None) -> list[dict]:
 def order_events(o: dict, at_from: float, at_to: float) -> list[dict]:
     """An order on Delta: sent or placed (its creation), and cancelled (its last update), by role."""
     w = CIDS.who(o.get("cid"))
+    if w.get("deleted"):
+        return []
     role, kind = w.get("role"), w["kind"]
     out = []
     tk = f"{w['desk']}|{w['trade_id']}" if kind == "app" else None
@@ -203,9 +205,12 @@ async def timeline(from_ts: float, to_ts: float, *, groups: set | None = None, p
     ds = await pnl.dataset()
     database = ds["database"]
     j = ds["join"]
+    dead = await core.gone(database)              # nothing of a strategy since deleted (25 Dec 2026)
     trades_by = {}
     events: list[dict] = []
     for key, x in j["per"].items():
+        if x["t"].get("deleted"):
+            continue
         trades_by[key] = x["t"]
         t = x["t"]
         span = [v for v in (t.get("paper_entry_t"), t.get("created_at"), t.get("closed_at"), x["t_close"]) if v]
@@ -213,7 +218,7 @@ async def timeline(from_ts: float, to_ts: float, *, groups: set | None = None, p
             continue
         events.extend(e for e in trade_events(key, x) if from_ts <= e["at"] < to_ts)
     for f, k in zip(j["fills"], j["kinds"]):
-        if not (from_ts <= f["at"] < to_ts):
+        if not (from_ts <= f["at"] < to_ts) or k.get("deleted"):
             continue
         tr = trades_by.get((k.get("desk"), k.get("trade_id"))) if k["kind"] == "app" else None
         events.extend(fill_event(f, k, tr))
@@ -228,6 +233,8 @@ async def timeline(from_ts: float, to_ts: float, *, groups: set | None = None, p
                               product=t.get("product"), source="Delta ledger", eid=f"tx|{t['_id']}",
                               data={"amount": t["amount"], "balance": t.get("balance")}))
     async for e in database.dtk_events.find({"at": {"$gte": from_ts, "$lt": to_ts}}):
+        if dead.hides(e.get("desk"), e["at"], e.get("strategy"), e.get("product"), e.get("title")):
+            continue
         events.append(_ev(e["at"], e["kind"], e.get("group") or "system",
                           e.get("title") or SYSTEM_TITLES.get(e["kind"], e["kind"]), severity=e.get("severity") or "info",
                           detail=e.get("detail"), product=e.get("product"), desk=e.get("desk"),
@@ -325,7 +332,7 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
     database = ds["database"]
     x = ds["join"]["per"].get((desk, str(trade_id)))
     d = core.desks().get(desk)
-    if x is None or d is None:
+    if x is None or d is None or x["t"].get("deleted"):
         return None
     t = x["t"]
     base = core.cid_base(d.cid_salt, t["_id"])

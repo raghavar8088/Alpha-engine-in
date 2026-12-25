@@ -56,12 +56,15 @@ async def load(database, since: float | None = None) -> dict:
     fills = [f async for f in database.dtk_fills.find(q, FILL_FIELDS).sort("us", 1)]
     trades = []
     for k, d in core.desks().items():
+        mine = set()
         async for t in getattr(database, d.trades_coll).find({"mode": "live"}, TRADE_FIELDS):
             t["desk"] = k
             trades.append(t)
+            mine.add(t["_id"])
         for t in await core.deleted_trades(database, k):      # 25 Dec 2026: Delta's fills of them are still there
-            t["desk"] = k
-            trades.append(t)
+            if t["_id"] not in mine:                          # (marked `deleted`: joined like any other, shown nowhere)
+                t["desk"] = k
+                trades.append(t)
     await as_traded(database, trades)
     return {"fills": fills, "trades": trades}
 
@@ -278,7 +281,7 @@ def _step_out(s: dict) -> dict:
                    price=f.get("price"), cid=f.get("cid"),
                    source=core.source_text(f.get("o_src") or f.get("src"), f.get("o_ip"), f.get("o_osrc")),
                    role=who.get("role"))
-    if t is not None:
+    if t is not None and not t.get("deleted"):
         out.update(desk=s.get("desk"), trade_id=str(t["_id"]), strategy=t.get("acct"), side_trade=t.get("side"),
                    contracts=t.get("contracts"), close_reason=t.get("close_reason"))
     return out
@@ -355,6 +358,8 @@ def detections(j: dict, at: float, cv: dict) -> list[dict]:
     out = []
     for (desk, tid), x in j["per"].items():
         t, q = x["t"], x["q"]
+        if t.get("deleted"):
+            continue
         base = {"desk": desk, "trade_id": tid, "strategy": t.get("acct"), "product": t.get("product")}
         if not x["entered"]:
             if x["entry"]:
@@ -517,7 +522,7 @@ def cv_map(sp: dict, positions: list[dict], fills: list[dict]) -> dict:
     return {k: v for k, v in cv.items() if v is not None}
 
 
-_DATA = {"at": 0.0, "data": None}
+_DATA = {"at": 0.0, "data": None, "stamp": None}
 _DATA_LOCK = asyncio.Lock()
 DATA_TTL_S = 30.0
 
@@ -528,7 +533,8 @@ async def shared(force: bool = False) -> dict:
     background pass copies Delta's history (a page view never waits on it)."""
     from app.services.delta_tracker import live
     async with _DATA_LOCK:
-        if not force and _DATA["data"] is not None and now() - _DATA["at"] < DATA_TTL_S:
+        stamp = core.deletes_stamp()
+        if not force and _DATA["data"] is not None and now() - _DATA["at"] < DATA_TTL_S and _DATA.get("stamp") == stamp:
             return _DATA["data"]
         database = core.db()
         if database is None:
@@ -543,7 +549,7 @@ async def shared(force: bool = False) -> dict:
         j = await asyncio.to_thread(join, data["fills"], data["trades"], cv)
         out = {"at": now(), "fills": data["fills"], "trades": data["trades"], "cv": cv, "specs": sp, "snap": snap,
                "join": j, "database": database}
-        _DATA.update(at=now(), data=out)
+        _DATA.update(at=now(), data=out, stamp=stamp)
         return out
 
 
@@ -558,7 +564,7 @@ def open_rows(snap: dict) -> list[dict]:
     return opens
 
 
-_CACHE = {"at": 0.0, "out": None}
+_CACHE = {"at": 0.0, "out": None, "stamp": None}
 _LOCK = asyncio.Lock()
 TTL_S = 15.0
 
@@ -568,7 +574,8 @@ async def report(force: bool = False) -> dict:
     mismatch in the available history with its evidence, and the issues found."""
     from app.services.delta_tracker import live, sync
     async with _LOCK:
-        if not force and _CACHE["out"] is not None and now() - _CACHE["at"] < TTL_S:
+        stamp = core.deletes_stamp()
+        if not force and _CACHE["out"] is not None and now() - _CACHE["at"] < TTL_S and _CACHE.get("stamp") == stamp:
             return _CACHE["out"]
         if core.db() is None:
             return {"configured": False}
@@ -583,5 +590,5 @@ async def report(force: bool = False) -> dict:
         out["copied_to"] = out["cut"]
         out["at"] = now()
         out["configured"] = True
-        _CACHE.update(at=now(), out=out)
+        _CACHE.update(at=now(), out=out, stamp=stamp)
         return out

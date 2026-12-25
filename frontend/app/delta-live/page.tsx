@@ -75,45 +75,40 @@ type GoldTab = "all" | "premium" | "set01" | ScopeKey | "total";
 const isScope = (t: string | null): t is ScopeKey => !!t && (SCOPE_KEYS as string[]).includes(t);
 // the four views' own lines at the top of their tab (29 Nov, evening)
 const SCOPE_INTRO: Record<ScopeKey, string> = {
-  books: "The gold desk's Premium Strategies books: the gold books of the Premium paper desk (the Premium Strategies module), picked from 13 Nov on, and every one of them since 28 Nov. They trade on the gold desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
-  module: "The gold desk's Gold Desk module strategies: the Gold Desk Strategy Factory board's picks (from 19 Nov, its whole top 209 since 27 Nov) and the templates of the Gold Desk's H1 test (from 18 Nov). They trade on the gold desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
+  books: "The gold desk's Premium Strategies books: the gold books of the Premium paper desk (the Premium Strategies module), picked from 13 Nov on. They trade on the gold desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
+  module: "The gold desk's Gold Desk module strategies: the Gold Desk Strategy Factory board's picks (from 19 Nov) and the templates of the Gold Desk's H1 test (from 18 Nov). They trade on the gold desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
   "best-module": `The Gold Desk module's best performers on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the gold desk like every other strategy there; this tab shows only them.`,
   "best-books": `The Premium Strategies books' best performers on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the gold desk like every other strategy there; this tab shows only them.`,
   // the bitcoin desk's four views (29 Nov, night)
   btc: "The bitcoin desk's strategies that trade bitcoin, on Delta's BTCUSD. Every strategy on the bitcoin desk is a Premium Strategies book, so its tabs split them by coin. They trade on the bitcoin desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
-  eth: "The bitcoin desk's strategies that trade ether, on Delta's ETHUSD (the ether books of DD-04, BX-02, DD-03 and BX-01 when this tab was made). Every strategy on the bitcoin desk is a Premium Strategies book, so its tabs split them by coin. They trade on the bitcoin desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
+  eth: "The bitcoin desk's strategies that trade ether, on Delta's ETHUSD. Every strategy on the bitcoin desk is a Premium Strategies book, so its tabs split them by coin. They trade on the bitcoin desk, with its switch, its Delta account and each one's own lots; this tab shows only them, with their own open positions, paper trades and decisions.",
   "best-btc": `The best performers on bitcoin (BTCUSD) on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the bitcoin desk like every other strategy there; this tab shows only them.`,
   "best-eth": `The best performers on ether (ETHUSD) on real money so far: in profit after Delta's fees, with ${BEST_MIN_TRADES} or more closed trades, the ${BEST_TOP} with the most profit first. They trade on the bitcoin desk like every other strategy there; this tab shows only them.`,
 };
 const DESKS: { key: DeskKey; label: string; product: string; path: string; intro: string }[] = [
   { key: "crypto", label: "Bitcoin desk", product: "BTCUSD · ETHUSD", path: "/api/premium-paper/live/desk/crypto",
-    intro: "TH-05, TL-04 and TH-01 were picked on 14 Nov, TD-02 on 15 Nov, eleven more on 18 Nov from the Premium leaderboard (TH-06, DT-02, RU-06, NJ-47, RU-03, TH-04, DT-01, TH-07, NJ-27, PT-04, SB-04), and nine on 22 Nov from its Crypto tab: seven on bitcoin (DT-05, TL-03, RU-04, KA-01, DD-01, TD-04, TC-04) and the ether books of DD-04 and BX-02, which trade Delta's ETHUSD, and eight on 24 Nov from the same tab: six on bitcoin (NJ-43, TD-03, NJ-28, SC-02, NJ-37 and DD-04's bitcoin book) and the ether books of DD-03 and BX-01; each after 0 to 27 paper trades. Every signal of the 32 is copied to Delta at one contract, however late it is seen and however far the price has moved." },
+    intro: "Strategies you picked from the Premium Strategies board from 14 Nov on: bitcoin books on Delta's BTCUSD and ether books on its ETHUSD, most after only a few paper trades. Every signal of a strategy that is ON is copied to Delta at the lots set in the table, however late it is seen and however far the price has moved." },
   { key: "gold", label: "Gold desk", product: "XAUTUSD", path: "/api/premium-paper/live",
-    intro: "RU-02, CP-23, YT-14, DR-01 and CP-05 were picked on 13 Nov, CP-06 on 15 Nov, TL-04's gold book on 16 Nov, and on 18 Nov seventeen more gold books from the Premium leaderboard and six templates of the Gold Desk's H1 test (EMA Ribbon, Round Number, Donchian fast and slow, Pivot R1/S1, Keltner), each after 0 to 20 paper trades, and on 19 Nov the Gold Desk Strategy Factory board's top 20 (SF0181, SF0020, SF0245 and on). On 22 Nov ten more gold books from the Premium Gold tab (CP-21, YT-18, TF-01, CP-01, FL-02, MH-01, DT-02, BG-08, RU-06, JR-03), the H1 test's Prior Session High/Low Break and 38 more of the Factory board's top 56 joined, on 24 Nov three more Premium gold books (JR-05, BG-05, JR-01), on 27 Nov 152 more of the Factory board's top 209 (every one of its top 209 not already here), and on 28 Nov the other 90 gold books of the Premium paper desk, so all 127 of its gold books are here, the never-backtested and the not-yet-traded ones too. Every gold signal comes from Delta's own XAUTUSD data. Every open paper trade of the 344 is copied to Delta at one contract, however late it is seen and however far the price has moved." },
+    intro: "Strategies you picked from 13 Nov on, from three places: the Premium paper desk's gold books, the Gold Desk's H1 test (templates on 4-hour bars) and its Strategy Factory board; most after only a few paper trades, some before any. Every gold signal comes from Delta's own XAUTUSD data. Every signal of a strategy that is ON is copied to Delta at the lots set in the table, however late it is seen and however far the price has moved." },
 ];
 // the gold desk's second tab (24 Nov 2026, evening): the six Gold Desk H1 templates the owner chose, traded as a
 // SEPARATE real-money book beside the gold desk's own copies of them
 const PG = { key: "premium_gold" as const, label: "Premium Gold Strategies", product: "XAUTUSD",
   path: "/api/premium-paper/live/desk/premium_gold",
-  intro: "The six Gold Desk H1 templates you picked on 24 Nov: EMA Ribbon Compression, Pivot R1/S1 Break, Donchian Breakout (fast), Round Number Break, Donchian Breakout (slow) and Keltner Breakout, all on 4-hour XAUTUSD bars from Delta's own data. This is a separate real-money book: the gold desk trades these six too, at its own lots, and each of their signals opens a second position here, at the lots set on this tab, beside the gold desk's copy. Their records were frozen at 24 Nov 20:30 IST (7 to 23 closed trades each, t-stats 0.5 to 1.0): none is proven to make money. The book starts OFF, and its own Live trading switch turns it on." };
+  intro: "Gold Desk H1 templates you picked from 24 Nov on, all on 4-hour XAUTUSD bars from Delta's own data: a separate real-money book with its own switches, trades and results. A signal opens one real trade only, on the first live book that has its strategy ON, and the gold desk comes before this one: to trade a strategy here, switch it off there. None is proven to make money. The book starts OFF, and its own Live trading switch turns it on." };
 const PB = { key: "premium_btc" as const, label: "Premium 7 Strategies", product: "BTCUSD",
   path: "/api/premium-paper/live/desk/premium_btc",
-  intro: "DT-05, TH-05, TL-03, DT-02, TH-01, PV-04 and TD-02 in a separate BTC book. It has its own lots, switches, notes, trades and results. It starts OFF. When both books are enabled, a shared signal can open a separate copy in each book, using the same Delta wallet." };
+  intro: "A separate bitcoin book with its own switches, notes, trades and results, on the same Delta wallet. It starts OFF. A signal opens one real trade only, on the first live book that has its strategy ON, and the bitcoin desk comes before this one: to trade a strategy here, switch it off there." };
 // the bitcoin desk's third tab (5 Dec 2026): the four of the owner's twelve Premium Crypto picks that were not already
 // here, as a SEPARATE real-money book (premium_live's desk premium_set01); the other eight are bitcoin desk picks
 const PS1 = { key: "premium_set01" as const, label: "Premium Strategies Set 01", product: "BTCUSD · ETHUSD",
   path: "/api/premium-paper/live/desk/premium_set01",
-  intro: "The four strategies you picked on 5 Dec from the Premium Strategies Crypto tab that were not already here: TD-11 (the first pullback to the previous session's point of control) and CP-14 (order-flow absorption) on bitcoin, and the ether books of SA-02 (KAMA trend) and DD-01 (over-extended RSI) on Delta's ETHUSD. The other eight you sent (DT-05, RU-06, TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) were already on the bitcoin desk, so they trade there, at its switches and lots. This is a separate real-money book with its own switch, lots, notes, trades and results; their records were frozen at 5 Dec 17:30 IST (5 to 35 closed paper trades each, t-stats 0.2 to 1.4, never backtested): none is proven to make money. It starts OFF, and its own Live trading switch turns it on." };
+  intro: "Strategies you picked from 5 Dec on from the Premium Strategies Crypto tab, on Delta's BTCUSD and ETHUSD, as a group of their own; those you sent that were already on the bitcoin desk trade there. This is a separate real-money book with its own switches, notes, trades and results. None is proven to make money. It starts OFF, and its own Live trading switch turns it on." };
 // the gold desk's third tab (5 Dec 2026, night): twenty Premium gold books the owner picked, as a SEPARATE real-money
 // book (premium_live's desk premium_gold_set01); nineteen are the gold desk's too, their real trades there its history
 const PGS1 = { key: "premium_gold_set01" as const, label: "Premium Strategies Set 01", product: "XAUTUSD",
   path: "/api/premium-paper/live/desk/premium_gold_set01",
-  intro: "Twenty gold strategies you picked on 5 Dec from the Premium Strategies board, as a group of their own: YT-18, "
-    + "TNU-02, TC-11, RU-02, FL-02, FZ-02, CP-22, RU-03, TL-04, CP-27, DT-03, RU-06, DT-01, CP-24, RU-04, MH-01, TS-04, "
-    + "TF-01, DT-02 and TP-02. Nineteen of them also trade on the gold desk, at its switches and lots; their real trades "
-    + "there are shown here as their history. TNU-02 is on no other book. A separate real-money book with its own "
-    + "lots, switches, trades and results. It starts OFF. With both books on, a shared signal opens a separate copy "
-    + "in each book, at each book's lots." };
+  intro: "Gold strategies you picked from 5 Dec on from the Premium Strategies board, as a group of their own: a separate real-money book with its own switches, trades and results. For those the gold desk has too, their real trades there are shown here as their history. It starts OFF. A signal opens one real trade only, on the first live book that has its strategy ON, and the gold desk comes before this one: to trade a strategy here, switch it off there." };
 const BOOKS: { key: BookKey; label: string; product: string; path: string; intro: string }[] = [...DESKS, PG, PB, PS1, PGS1];
 // 6 Dec 2026 (the owner: "all set addition should happen at the strategy level; a strategy in several sets that made $1
 // adds $1 once when every set is added up"): a desk's card shows its figures at the strategy level - its strategies' real
@@ -957,27 +952,28 @@ export default function DeltaLiveTradingPage() {
           XAUTUSD too.
         </p>
         <p>
-          The gold desk&apos;s second tab, <b>Premium Gold Strategies</b>, is a separate real-money book of six Gold Desk H1
-          templates (EMA Ribbon Compression, Pivot R1/S1 Break, Donchian Breakout fast and slow, Round Number Break and
-          Keltner Breakout, all on 4-hour bars). The gold desk trades these six too, at its own lots; this book opens its own
-          position beside that one, at the lots set on its tab, so each of their signals then holds both. It has its own
-          switch (it starts OFF), lots, trades and results, and its tab shows what any number of lots is worth in dollars
-          and rupees. Every desk&apos;s strategies table shows the same under each strategy&apos;s lots. All of them share
-          the one Delta account and its wallet.
+          The gold desk&apos;s second tab, <b>Premium Gold Strategies</b>, is a separate real-money book of Gold Desk H1
+          templates, all on 4-hour bars. It has its own switch (it starts OFF), trades and results, and its tab shows what
+          any number of lots is worth in dollars and rupees. Every desk&apos;s strategies table shows the same under each
+          strategy&apos;s lots. All of them share the one Delta account and its wallet.
         </p>
         <p>
           {"The bitcoin desk's third tab, "}<b>Premium Strategies Set 01</b>{" (5 Dec), is a separate real-money book of "
-            + "the four strategies you picked that day from the Premium Strategies Crypto tab that were not already here: "
-            + "TD-11 and CP-14 on bitcoin, and the ether books of SA-02 and DD-01. The other eight you sent (DT-05, RU-06, "
-            + "TH-05, SC-02, TH-06, DT-02, SB-04 and DT-01) trade on the bitcoin desk, at its switches and lots. The book "
-            + "has its own switch (it starts OFF), lots, trades and results, on the same Delta account and wallet."}
+            + "strategies you picked from the Premium Strategies Crypto tab; those you sent that were already on the bitcoin "
+            + "desk trade there. The book has its own switch (it starts OFF), trades and results, on the same Delta account "
+            + "and wallet."}
         </p>
         <p>
           {"The gold desk's third tab, "}<b>Premium Strategies Set 01</b>{" (5 Dec, night), is a separate real-money book "
-            + "of twenty gold strategies you picked from the Premium Strategies board. Nineteen of them also trade on the "
-            + "gold desk; this tab shows their real trades there as their history, read only, and its own results stay "
-            + "its own. With both books on, each of their signals opens a copy in each book, at each book's lots; switch a "
-            + "strategy off in one book to trade it in the other only. TNU-02 is on no other book. It starts OFF."}
+            + "of gold strategies you picked from the Premium Strategies board. For those the gold desk has too, this tab "
+            + "shows their real trades there as their history, read only, and its own results stay its own. It starts OFF."}
+        </p>
+        <p>
+          <b>Deleting strategies:</b>{" a switched-off strategy with no trade open can be deleted from its desk, one at a "
+            + "time with its Delete button, or many at once with Select several to delete, over the strategies table. It "
+            + "leaves the desk with its trades, results and notes there, and it leaves the P&L & Activity Tracker. The "
+            + "account's own totals in the tracker stay whole: they are Delta's figures. No order is sent, and paper trades "
+            + "are not changed."}
         </p>
         <p>
           {"Since 5 Dec a strategy has one lot size on every book that lists it: change it on one, it changes on "

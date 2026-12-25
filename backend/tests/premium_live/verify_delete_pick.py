@@ -10,12 +10,15 @@ premium_live.delete_picks. What this pins down:
   another desk of the account that lists it;
 - a delete running in the middle of another desk's pass, or while the desks' lists are being read, changes neither;
 - a desk's last strategy on a product stays only while a trade there needs the desk to list it;
-- the tracker still knows a deleted trade's fills; the route.
+- the tracker still knows a deleted trade's fills; the route;
+- many at once, in one go: the switched-off ones go, the ON ones stay and are named; the desks' notes count and name only
+  what is on the desk now, whatever was deleted.
 
 Run:  python backend/tests/premium_live/verify_delete_pick.py     (no network, no database)
 """
 
 import asyncio
+import re
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -339,6 +342,47 @@ async def main():
     except Exception as exc:  # noqa: BLE001
         code = getattr(exc, "status_code", None)
     check("an unknown desk is 404", code == 404, code)
+
+    section("D9. The desks' notes: what is on the desk now, never a deleted strategy")
+    db, fm, fc, fg = S.scene()
+    new_colls(db)
+    names = {p.acct for d in V._REAL_DESKS.values() for p in d.picks}
+    word = lambda n, text: re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", text)      # noqa: E731
+    counts = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|"
+                        r"sixty|seventy|\w+ty-\w+|\d+)\s+(?:(?:more|other|new|gold|bitcoin|ether|crypto|Premium|H1|Factory|"
+                        r"unproven|of|its|the|these|them)\s+)*(?:strateg|templates|picks|rows|lose\b|earn\b|were never)", re.I)
+    fixed = {k: " ".join(d.notes) for k, d in V._REAL_DESKS.items()}
+    bad = {k: [n for n in names if word(n, t)] + [m.group() for m in counts.finditer(t)] for k, t in fixed.items()}
+    check("the fixed notes name no strategy and count none, on any of the desks", len(fixed) == 8
+          and not any(bad.values()) and counts.search("the 210 Factory strategies") and counts.search("Forty-six lose in")
+          and counts.search("twenty gold strategies"), {k: v for k, v in bad.items() if v})
+    s = await M.status("crypto")
+    n0 = len(s["picks"])
+    said = lambda s_: next(n for n in s_["notes"] if n.startswith(("On this desk now", "No strategy")))      # noqa: E731
+    check("a desk's notes count its list, by coin and by backtest", said(s).startswith(f"On this desk now: {n0} strategies (")
+          and any(n.startswith("TH-04's paper stops") for n in s["notes"]) and s["limits"]["delete_hides"] is True, said(s))
+    off = ["TH-04|BTCUSD"] + [f"{p.acct}|{p.mkt}" for p in M.DESKS["crypto"].picks if p.acct != "TH-04"][:6]
+    on = f"{M.DESKS['crypto'].picks[-1].acct}|{M.DESKS['crypto'].picks[-1].mkt}"
+    for k in off:
+        await M.set_pick(k, None, False, desk="crypto")
+    r = await M.delete_picks("crypto", off + [on], WORD)
+    s = await M.status("crypto")
+    lose = sum(1 for p in M.DESKS["crypto"].picks if p.backtest.startswith("loses"))
+    check("seven switched-off ones deleted in one go; one ON among them refused by itself and kept", r["ok"]
+          and r["deleted"] == off and [x["key"] for x in r["refused"]] == [on] and "ON" in r["refused"][0]["why"]
+          and len(s["picks"]) == n0 - 7 and on in {f"{p['acct']}|{p['mkt']}" for p in s["picks"]}, r)
+    left = {p["acct"] for p in s["picks"]}
+    told = " ".join(s["notes"])
+    check("the notes: the new counts, and no line about a deleted one (TH-04's own line is gone with it)",
+          said(s).startswith(f"On this desk now: {n0 - 7} strategies (") and f": {lose} lose in their own" in said(s)
+          and not [k for k in off if k.split("|")[0] not in left and word(k.split("|")[0], told)], s["notes"])
+    all_off = [f"{p.acct}|{p.mkt}" for p in M.DESKS["premium_gold_set01"].picks]
+    for k in all_off:
+        await M.set_pick(k, None, False, desk="premium_gold_set01")
+    r = await M.delete_picks("premium_gold_set01", all_off, WORD)
+    s = await M.status("premium_gold_set01")
+    check("every strategy of a desk deleted: its notes say none is on it, and name none", r["ok"] and len(r["deleted"]) == len(all_off)
+          and said(s).startswith("No strategy is on this desk now") and not [n for n in names if word(n, " ".join(s["notes"]))], s["notes"][:3])
     finish()
 
 

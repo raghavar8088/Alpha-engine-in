@@ -66,7 +66,7 @@ def tx_kind(t: str) -> str:
 
 # ── the history dataset (shared, cached) ─────────────────────────────────────────────────────────────────────────
 
-_DS = {"at": 0.0, "data": None}
+_DS = {"at": 0.0, "data": None, "stamp": None}
 _DS_LOCK = asyncio.Lock()
 DS_TTL_S = 45.0
 
@@ -80,7 +80,8 @@ async def dataset(force: bool = False) -> dict:
     00:00 IST and the desks' switches; and, made once per load, every day's account P&L and every trade's row."""
     from app.services.delta_tracker import live
     async with _DS_LOCK:
-        if not force and _DS["data"] is not None and now() - _DS["at"] < DS_TTL_S:
+        stamp = core.deletes_stamp()
+        if not force and _DS["data"] is not None and now() - _DS["at"] < DS_TTL_S and _DS.get("stamp") == stamp:
             return _DS["data"]
         d = await recon.shared(force)
         database = d["database"]
@@ -93,7 +94,11 @@ async def dataset(force: bool = False) -> dict:
                                              live_marks(d["snap"]), at)
         ds["fshare"], ds["funding_left"] = await asyncio.to_thread(funding_shares, d["join"], txs)
         ds["rows"] = await asyncio.to_thread(trade_rows, d["join"], d["cv"], ds["fshare"], live_marks(d["snap"]), at)
-        _DS.update(at=now(), data=ds)
+        # the deleted strategies' closed trades, as a day and an amount only: what the account made that no strategy
+        # listed here did (tracker_strategies says how much, naming none)
+        ds["gone"] = [{"day_closed": r["day_closed"], "net": r["net"]} for r in await asyncio.to_thread(
+            trade_rows, d["join"], d["cv"], ds["fshare"], live_marks(d["snap"]), at, True) if r["status"] == "closed"]
+        _DS.update(at=now(), data=ds, stamp=stamp)
         return ds
 
 
@@ -411,9 +416,10 @@ def trade_row(key, x: dict, cv: dict, fshare: dict, marks: dict | None, at: floa
         "day_opened": ist_day(t_open) if t_open else None}
 
 
-def trade_rows(j: dict, cv: dict, fshare: dict, marks: dict, at: float) -> list[dict]:
-    """Every live trade that entered, one row each."""
-    return [trade_row(key, x, cv, fshare, marks, at) for key, x in j["per"].items() if x["entered"] and x["q"]]
+def trade_rows(j: dict, cv: dict, fshare: dict, marks: dict, at: float, deleted: bool = False) -> list[dict]:
+    """Every live trade that entered, one row each; those of deleted strategies apart (25 Dec 2026), only when asked for."""
+    return [trade_row(key, x, cv, fshare, marks, at) for key, x in j["per"].items()
+            if x["entered"] and x["q"] and bool(x["t"].get("deleted")) == deleted]
 
 
 KIND_WORDS = {"outside": "Outside this app", "safety": "Safety stop (this app)", "fix": "Page fix (this app)",
@@ -563,9 +569,9 @@ METHOD = {
                        "convention); each trade's margin = entry x contracts x contract value / its leverage (10).",
     "confirmed": "Exchange-confirmed = from Delta's fills (prices, sizes, fees) and ledger. App-calculated = the trade "
                  "record's own figure. Estimated = a funding share, or an exit booked with no order.",
-    "account_vs_strategy": "The account's P&L includes every order on Delta (outside orders, the safety stop, page fixes) "
-                           "and all funding; the strategies' P&L only their own trades' fills (funding as an estimated "
-                           "share). The two differ by exactly those.",
+    "account_vs_strategy": "The account's P&L includes every order on Delta (outside orders, the safety stop, page fixes, "
+                           "the trades of strategies since deleted) and all funding; the strategies' P&L only their own "
+                           "trades' fills (funding as an estimated share). The two differ by exactly those.",
     "drawdown": "Drawdown = cumulative net P&L below its running peak, in dollars; in % it is the fall of the daily "
                 "returns chained (time-weighted) from their running peak, so deposits and withdrawals never count.",
     "costs": "Trading costs = fees (GST included) + funding paid less received + other trading charges.",
@@ -718,6 +724,8 @@ def strategies(ds: dict, from_day: str | None, to_day: str | None) -> list[dict]
     attempts = defaultdict(lambda: {"sent": 0, "filled": 0, "rejected": 0, "skipped": 0})
     for (desk, _tid), x in j["per"].items():
         t = x["t"]
+        if t.get("deleted"):
+            continue
         k = (desk, t.get("acct"), t.get("mkt"))
         st = t.get("status")
         reason = str(t.get("reason") or "")

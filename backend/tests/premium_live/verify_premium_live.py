@@ -1810,15 +1810,21 @@ async def main():
           and rec("H1-PSB") == (26, 0.68, 0.09, 35) and rec("SF0315") == (30, 9.10, 0.84, 40)
           and rec("SF0474")[0] == 51 and rec("SF0344")[:2] == (154, -4.11))
     verdict = lambda ps: Counter(p.backtest.split(":")[0].split(" ")[0] for p in ps)   # noqa: E731 - as the page counts
+    M._CUR.set("gold")
+    ng = M._now_note()
+    M._CUR.set("crypto")
+    nc = M._now_note()
+    M._CUR.set("gold")
     check("what each one's own backtest said, counted the way the page counts it, is what the desks' notes say "
-          "(from 28 Nov with section 46's picks)",
+          "(from 28 Nov with section 46's picks; from 25 Dec counted from the desk's list, never fixed text)",
           verdict(gp) == {"loses": 46, "earns": 8, "never": 73, "pooled": 7, "factory": 210}
           and verdict(cp) == {"loses": 11, "never": 21}
-          and "344 unproven gold strategies" in M.GOLD_NOTES[0] and M.GOLD_NOTES[1].startswith("Forty-six lose")
-          and "eight earn" in M.GOLD_NOTES[1] and "seventy-three were" in M.GOLD_NOTES[1] and "the 210 Factory" in M.GOLD_NOTES[1]
-          and "32 strategies" in M.CRYPTO_NOTES[0] and "eleven lose" in M.CRYPTO_NOTES[1]
-          and "twenty-one" in M.CRYPTO_NOTES[1],
-          (verdict(gp), verdict(cp)))
+          and ng[0].startswith("On this desk now: 344 gold strategies. No backtest proves any of them: 46 lose ")
+          and all(x in ng[0] for x in ("8 earn too little", "73 were never backtested", "7 were tested only as a family",
+                                       "210 are graded only by the Strategy Factory's own backtest"))
+          and nc[0].startswith("On this desk now: 32 strategies (28 on bitcoin and 4 on ether). No backtest proves any of "
+                               "them: 11 lose ") and "21 were never backtested" in nc[0],
+          (verdict(gp), verdict(cp), ng, nc))
 
     # ether trades on the bitcoin desk
     db = fresh(btc=69000.0)
@@ -1991,7 +1997,7 @@ async def main():
     g = await M.status()
     check("the page: 344 gold picks, each new one with its pick time; the notes name 344",
           len(g["picks"]) == 344 and sum(1 for p in g["picks"] if p["picked_at"] == M.NEW_PICKED_AT_4) == 49
-          and "344" in g["notes"][0], len(g["picks"]))
+          and "344 gold strategies" in g["notes"][1], len(g["picks"]))
 
     # ── 37. 23 Nov: each strategy's own lot size and ON/OFF ────────────────────────────────────────────
     section("37. Each strategy's own lots (default one contract) and ON/OFF (default ON), set from the page")
@@ -2877,8 +2883,8 @@ async def main():
           "Factory strategies, and say Delta's 100 open orders cap how many hold a trade at once",
           len(g["picks"]) == 344 and len(new) == 152
           and all(p["cfg"]["contracts"] == 1 and p["cfg"]["on"] and p.get("rank") for p in new)
-          and "344 unproven gold strategies" in g["notes"][0] and "the 210 Factory" in g["notes"][1]
-          and any("All 344 can hold a trade at the same time" in n and "100 open orders" in n for n in g["notes"]),
+          and "344 gold strategies" in g["notes"][1] and "210 are graded only by the Strategy Factory" in g["notes"][1]
+          and any("All of them can hold a trade at the same time" in n and "100 open orders" in n for n in g["notes"]),
           (len(g["picks"]), len(new)))
     check("the bitcoin desk and the Premium Gold book are unchanged (32 and 6)",
           len(M.DESKS["crypto"].picks) == 32 and len(M.DESKS["premium_gold"].picks) == 6)
@@ -3242,9 +3248,9 @@ async def main():
           "28 Nov batch",
           len(g["picks"]) == 344 and len(new) == 90
           and all(p["cfg"]["contracts"] == 1 and p["cfg"]["on"] and p.get("rank") for p in new)
-          and "344 unproven gold strategies" in g["notes"][0]
-          and "on 28 Nov the other 90 gold books of the Premium paper desk" in g["notes"][0]
-          and any("All 344 can hold a trade at the same time" in n for n in g["notes"]),
+          and "344 gold strategies" in g["notes"][1]
+          and any("on 28 Nov every Premium gold book not here yet joined" in n for n in g["notes"])
+          and any("All of them can hold a trade at the same time" in n for n in g["notes"]),
           (len(g["picks"]), len(new)))
     M.APP_STOP_PRODUCTS, M.APP_TARGET_PRODUCTS = frozenset(), frozenset()
 
@@ -3560,13 +3566,13 @@ async def main():
         coll.docs[0].pop("sizing", None)                     # contract sizing, as both desks trade now
     s50 = await M.status("premium_set01")
     check("50: it starts OFF (a book with no state yet is off): its four strategies on its page at one contract and ON, "
-          "nothing open, no history; its notes name the four and the eight skipped",
+          "nothing open, no history; its notes count the four and say why the eight skipped are not here",
           s50["mode"] == "off" and [p["acct"] for p in s50["picks"]] == ["TD-11", "CP-14", "SA-02", "DD-01"]
           and not s50["open"] and s50["desk"] == "premium_set01" and s50["title"] == "Premium Strategies Set 01"
           and s50["desk_products"] == ["BTCUSD", "ETHUSD"] and s50.get("history") is None
           and all(p["cfg"]["contracts"] == 1 and p["cfg"]["on"] for p in s50["picks"])
-          and "four strategies you picked on 5 Dec 2026" in s50["notes"][0]
-          and all(a in s50["notes"][0] for a in SKIPPED),
+          and "Rows you sent that were already on the bitcoin desk were not added here" in s50["notes"][0]
+          and "On this desk now: 4 strategies (2 on bitcoin and 2 on ether)" in s50["notes"][1],
           (s50.get("mode"), [p["acct"] for p in s50.get("picks") or []]))
     a50 = paper(db, "TD-11", "BTCUSD", 1, 69000.0, 68650.0, 69350.0, ago=20)
     await cyc(db)
@@ -3762,12 +3768,12 @@ async def main():
         coll.docs[0].pop("sizing", None)                     # contract sizing, as both desks trade now
     s52 = await M.status("premium_gold_set01")
     check("52: it starts OFF: its twenty-two strategies (twenty of 5 Dec, two of 9 Dec) on its page at one contract and "
-          "ON, nothing open; its notes name the twenty and say a shared signal then opens a copy in each book",
+          "ON, nothing open; its notes count them and say a signal opens one real trade, on the first book that has it ON",
           s52["mode"] == "off" and len(s52["picks"]) == 22 and not s52["open"] and s52["desk"] == "premium_gold_set01"
           and s52["title"] == "Premium Strategies Set 01" and s52["desk_products"] == ["XAUTUSD"]
           and all(p["cfg"]["contracts"] == 1 and p["cfg"]["on"] for p in s52["picks"])
-          and "twenty gold strategies you picked on 5 Dec 2026" in s52["notes"][0]
-          and "two real positions on Delta, one a book" in s52["notes"][1],
+          and "On this desk now: 22 gold strategies" in s52["notes"][1]
+          and any("a signal opens one real trade only" in n and "the gold desk before this one" in n for n in s52["notes"]),
           (s52.get("mode"), len(s52.get("picks") or [])))
     h52 = paper(db, "TF-01", "XAUTUSD", 1, 3885.0, 3880.0, 3895.0, ago=20)
     await cyc(db)
@@ -4169,12 +4175,11 @@ async def main():
     s58 = await M.status("premium_gold_set01")
     p58 = {(p["acct"], p["mkt"]): p for p in s58["picks"]}
     check("58: live, its page lists twenty-two: the two new ones at one contract and ON, with their records; its notes "
-          "name them",
+          "count them",
           g58.get("ok") and s58["mode"] == "live" and len(s58["picks"]) == 22
           and all(p58[k]["cfg"]["contracts"] == 1 and p58[k]["cfg"]["on"] for k in new58)
           and (p58[("XS-04", "XAUTUSD")]["trades"], p58[("ARA-01", "XAUTUSD")]["trades"]) == (8, 5)
-          and "XS-04 (Trading Journal, the YouTube 50 list)" in s58["notes"][0]
-          and "twenty-two in all" in s58["notes"][0] and "XS-04 loses in its five-year backtest" in s58["notes"][2],
+          and "22 gold strategies" in s58["notes"][1] and "9 lose in their own backtests" in s58["notes"][1],
           (g58, s58.get("mode"), len(s58.get("picks") or [])))
     advance(20)
     x58 = paper(db, "XS-04", "XAUTUSD", 1, 3885.0, 3880.0, 3893.0, ago=10)
