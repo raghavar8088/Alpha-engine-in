@@ -72,6 +72,9 @@ SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";
 SOURCE_LABEL.gold_month_top20_10x = "Top 20 gold strategies of the month at 10x";
 SOURCE_LABEL.triple_t = "Triple T, held longer (BTC and ETH)";
 SOURCE_LABEL.btc_youtube = "Bitcoin from YouTube: best 60 (BTC)";
+SOURCE_LABEL.btc_top_grades = "BTC Top Grades (BTC)";
+SOURCE_LABEL.btc_top_grades_1x = "BTC Top Grades, normal";
+SOURCE_LABEL.btc_top_grades_10x = "BTC Top Grades at 10x";
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {
@@ -359,7 +362,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
 
       <GlassPanel title="Every strategy's account" note={noOpen ? "ranked · click a heading to sort" : "ranked · click a row for its trades · click a heading to sort"}>
         <div className="ps-chips">
-          {["all", "youtube_gold_scalp", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_traderoom", "youtube_shortlist", "vwap", "booming_bulls", "youtube_top20", "crypto_playlist", "sniper_headshot", "youtube_channels11", "youtube_channels20", "liquidity_sweep"].map((k) => (
+          {["all", "btc_top_grades", "youtube_gold_scalp", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_traderoom", "youtube_shortlist", "vwap", "booming_bulls", "youtube_top20", "crypto_playlist", "sniper_headshot", "youtube_channels11", "youtube_channels20", "liquidity_sweep"].map((k) => (
             <button key={k} className={`ps-chip${source === k ? " on" : ""}`} onClick={() => setSource(k)}>
               {k === "all" ? "All" : SOURCE_LABEL[k]} · {counts[k] ?? 0}
             </button>

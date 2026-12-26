@@ -26,6 +26,7 @@ import { G56B_START, G56_START } from "./gold56Start";
 import { GOLD20_START } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
+import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
@@ -92,12 +93,14 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
 const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping list · Version 2" : s === "youtube_delta_options" ? "Options on Delta (YouTube)" : s === "youtube_gold_100" ? "YouTube 100 Strategies" : s === "youtube_gold_50" ? "YouTube 50 Strategies" : s === "youtube_v2" ? "Version 2 · 100-channel Indian list" : s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
 
+/** The BTC Top Grades module's own boards (../btc-top-grades/page.tsx): bitcoin is all they trade, with their own costs. */
+const BTG_NOTE = "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-minute candles. Costs as on Delta: 0.05% a market order and 0.02% a limit order, plus 18% GST; slippage 0.01%, at a stop 0.035%; funding every 8 hours.";
 const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
     label: "Options & F&O",
@@ -339,6 +342,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 }) {
   const status = summary.status as SegStatus;
   const def = SEG[seg];
+  const btg = !!locked && (study === BTG_NORMAL || study === BTG_TEN);
   const segTot = status.segments?.[seg];
   const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
   const [openKey, setOpenKey] = useState<string | null>(initialOpen ?? null);
@@ -417,7 +421,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
   return (
     <div className="sg-seg">
-      <p className="sg-note">{def.note}</p>
+      <p className="sg-note">{btg ? BTG_NOTE : def.note}</p>
       {study === "youtube_delta_options" ? ((() => {
         // A start per list of the owner's (deltaOptionsStarts.ts, the desk's settings.dxo_start): DXG- gold, DXB- bitcoin.
         const own = Object.entries(DX_STARTS).filter(([id]) => id.startsWith(seg === "gold" ? "DXG-" : "DXB-"));
@@ -457,6 +461,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOLD20_START) ? "Starts" : "Since"} {istTime(Date.parse(GOLD20_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward at 10x from ${istTime(Date.parse(GOLD20_START) / 1000)} IST on Delta Exchange's live XAUTUSD candles: ₹1,00,00,000 of gold in every trade, after Delta's fees and funding, nothing reinvested. Nothing before that is back-filled. The 10x columns show their own figures. The table they were picked from is `}<a href="#gold-top20-table">below the board</a>.</span>
+        </div>
+      ) : study === BTG || study === BTG_NORMAL || study === BTG_TEN ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(BTG_START) ? "Starts" : "Since"} {istTime(Date.parse(BTG_START) / 1000)} IST</span>
+          <span>{`These ${study === BTG ? "twenty" : "ten"} accounts trade forward from ${istTime(Date.parse(BTG_START) / 1000)} IST on Delta Exchange's live BTCUSD candles, ₹10,00,000 each, results put back in; nothing before that is back-filled. ${study === BTG_NORMAL ? "They use only their own money, no leverage. " : `${study === BTG ? "Ten use only their own money; the same ten with -10X" : "They"} trade with up to ten times their money, and when an account's money is almost gone, everything is closed and it stops. `}A new trade shows here within about 10 minutes; the day columns count a trade on the day it was opened, as on every Premium table.`}</span>
         </div>
       ) : study === "btc_youtube" ? (
         <div className="ps-banner pd-wait" role="status">
@@ -547,8 +556,8 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
       <GlassPanel title="Market data" note="where each price comes from, and how fresh it is">
         <div className="sg-feeds">
-          {def.feeds.map((f) => <FeedCard key={f} id={f} f={status.feeds?.[f]} now={now} />)}
-          {seg === "crypto" && <RecorderCard r={status.recorder} now={now} />}
+          {(btg ? ["BTCUSD"] : def.feeds).map((f) => <FeedCard key={f} id={f} f={status.feeds?.[f]} now={now} />)}
+          {seg === "crypto" && !btg && <RecorderCard r={status.recorder} now={now} />}
         </div>
         <p className="ps-foot">
           A feed is <b>stale</b> when no new bar has arrived for a while; its strategies then stop instead of trading on old prices, and nothing is ever substituted for a missing price.

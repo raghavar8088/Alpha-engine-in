@@ -36,6 +36,7 @@ import { g56AllWeek, g56Start } from "./gold56Start";
 import { GOLD20_START, gold20AllWeek } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
+import { BTG, BTG_START } from "./btcTopGradesStart";
 import { GT10_START, GT_START, gtAllWeek } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { PR12T_START } from "./pr12TrendStart";
@@ -131,6 +132,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "gold_month_top20_10x") return GOLD20_START;
   if (source === "triple_t") return TTT_START;
   if (source === "btc_youtube") return BYT_START;
+  if (source === BTG) return BTG_START;
   if (source === "gold_tuned_versions") return GT_START;
   if (source === "gold_tuned_10x") return GT10_START;
   if (source === "gold_futures_10x" || source === "gold_winners_10x") return GF10_START;

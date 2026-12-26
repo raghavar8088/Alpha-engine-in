@@ -1264,7 +1264,8 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     # bitcoin (Delta Exchange BTCUSD): the Crypto-playlist books, all intraday, trading from BTC_START_T
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
-                                         getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None))]
+                                         getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None),
+                                         getattr(C, "BTG", None))]
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -1323,10 +1324,49 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     byt = [b for b in books if b[0].source == getattr(C, "BYT", None)]
     if byt:
         n_docs += _run_byt(db, byt, errors, touched)
+    btg = [b for b in books if b[0].source == getattr(C, "BTG", None)]
+    if btg:
+        n_docs += _run_btg(db, btg, errors, touched)
     if touched:
         L.update_accounts(db, sorted(touched))
     L.set_signature(db, "global", sig)
     return {"trades": n_docs, "new": new, "errors": errors, "first": sorted(first | _LIVE["done"])}
+
+
+def _run_btg(db, books, errors: dict, touched: set) -> int:
+    """The BTC Top Grades accounts on Delta's BTCUSD (btc_top_grades.py, 26 Dec 2026), flat until settings.BTG_START_T. All twenty go on from one kept
+    state (premium_meta "btc_top_grades"): the trades are written first and the state last, so a pass that breaks off is simply done again. A trade
+    seen later than YC2_LATE_S is not taken. Its own function, so a fault here stops no other book."""
+    import json
+    t0, n_docs = time.time(), 0
+    try:
+        import settings as _ST
+        if t0 < _ST.BTG_START_T + 60:                 # flat until its start
+            return 0
+        import btc_top_grades as BG
+        import hist_versions as HV
+        market = BG.open_market(F, HV.read_funding(_ST.DATA))             # _run_hv keeps bitcoin's funding up to date
+        kept = db.premium_meta.find_one({"_id": BG.STATE_ID})
+        if kept is None and db.premium_trades.find_one({"acct": {"$in": [b[0].id for b in books]}}, {"_id": 1}):
+            raise RuntimeError("trades are recorded but the kept state is gone: nothing is changed")
+        state = json.loads(kept["state"]) if kept else BG.new_state(_ST.BTG_START_T // 60)
+        if not BG.advance(state, market, late=int(t0 - YC2_LATE_S.get("global", 1200)) // 60):
+            return 0                                  # no new minute
+        rates = (db.premium_meta.find_one({"_id": "fx"}) or {}).get("rates") or {}
+        final, start = F.btc_final_day(), datetime.fromtimestamp(_ST.BTG_START_T, timezone.utc).date().isoformat()
+        fallback = rates[max(rates)] if rates else 94.0                   # as the ledger's own
+        for a, mk, _v, _on in books:
+            docs = BG.documents(state, market, a.id, C.ACCOUNT_CAPITAL.get(a.id, _ST.CAPITAL), lambda day: L._rate(rates, day, fallback))
+            R.LAST_SIGNALS[f"{a.id}|{mk}"] = BG.signal(state, a.id)
+            n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+            _tick(db)
+        db.premium_meta.replace_one({"_id": BG.STATE_ID}, {"_id": BG.STATE_ID, "state": json.dumps(state), "at": state["at"] * 60}, upsert=True)
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("btc_top_grades")
+        errors["btc_top_grades"] = str(exc)[:200]
+    log.info("btc top grades: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
 
 
 def _run_yc_btc(db, books, errors: dict, touched: set) -> int:

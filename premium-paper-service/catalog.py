@@ -2557,6 +2557,31 @@ for _rank, (_sid, _name) in enumerate(R2K_STRATEGIES, 1):
     ACCOUNTS.append(_a(_sid, R2K, f"NIFTY option buying, {_name}", f"NIFTY 2,000-round search, #{_rank} of its last round", ("NIFTY_OPT", _sid.split("-", 1)[1])))
     ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # each trade states its own lots
     ACCOUNT_CAPITAL[_sid] = 50_000.0
+# BTC Top Grades: the ten best accounts of round 2,200 of a search for bitcoin futures swing trading (26 Dec 2026, the owner: "add these 10 strategies
+# for paper trading, two sets: 1 is normal, no leverage, and 2nd is 10x leverage ... allocate 10 lakh per strategy"), btc_top_grades.py. Each is one
+# account that up to 36 versions of nine chart rules share; mostly the whole account goes behind a trade, results reinvested. Twenty accounts: the ten
+# at normal size, then the same ten with ten times the money behind every trade, which the exchange closes when the money is gone. Chosen on 25 December
+# 2024 - 24 December 2026; on 2017-2024, which the search had not seen, the first made +20% in eight years and lost in five of them. Not proven, so only
+# the trades from their start on test them. Shown on the page "BTC Top Grades Strategies" under Gold Backtesting.
+BTG = "btc_top_grades"
+_BTG_IN = (                                           # what is inside each account (btc_top_grades_rows.ACCOUNTS)
+    "36 versions (15 Power candle, 4 Last quarter of the range, 4 Gap with the trend, 13 others)",
+    "30 versions (10 Power candle, 4 Gap with the trend, 3 Pullback to the zone, 13 others)",
+    "30 versions (10 Power candle, 5 Gap with the trend, 4 Pullback to the zone, 11 others)",
+    "36 versions (13 Power candle, 5 Turn after a run, 5 Gap with the trend, 13 others)",
+    "36 versions (13 Power candle, 7 Pullback to the zone, 4 Last quarter of the range, 12 others)",
+    "36 versions (14 Power candle, 6 Gap with the trend, 4 Pullback to the zone, 12 others)",
+    "33 versions (13 Power candle, 4 Gap with the trend, 3 Turn after a run, 13 others)",
+    "29 versions (12 Power candle, 3 Gap with the trend, 3 Pullback to the zone, 11 others)",
+    "36 versions (10 Power candle, 7 Pullback to the zone, 6 Turn after a run, 13 others)",
+    "36 versions (14 Power candle, 5 Turn after a run, 4 Last quarter of the range, 13 others)",
+)
+for _ten in ("", "-10X"):
+    for _n, _in in enumerate(_BTG_IN, 1):
+        _sid = f"BTG-{_n:02d}{_ten}"
+        ACCOUNTS.append(_a(_sid, BTG, f"BTC Top Grade {_n}{' at 10x' if _ten else ''}: {_in}",
+                           f"BTC futures search, #{_n} of round 2,200{', 10x' if _ten else ''}", ("BTCUSD", "10x" if _ten else "1x")))
+        ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.1 if _ten else 1.0, step=1e-6, notional_pct=10.0 if _ten else 1.0)     # each trade states its size
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

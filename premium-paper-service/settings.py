@@ -219,6 +219,9 @@ TTT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TTT_START", "2026-12
 # The sixty bitcoin strategies from YouTube (catalog.BYT; btc_youtube.py; the owner's ask of 25 Dec 2026): flat until this minute, a few minutes
 # after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 BYT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYT_START", "2026-12-25T18:30:00+00:00")).timestamp())
+# The BTC Top Grades accounts, ten at normal size and the same ten at 10x (catalog.BTG; btc_top_grades.py; the owner's ask of 26 Dec 2026): flat
+# until this minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
+BTG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BTG_START", "2026-12-26T18:15:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

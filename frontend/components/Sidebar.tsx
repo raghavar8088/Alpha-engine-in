@@ -80,6 +80,19 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Directly below Gold BACKTESTING (and its child), as asked (2026-12-26). Paper trading only: the ten best accounts of the bitcoin
+        // futures search, at normal size and at 10x. A medal with bitcoin's two bars: the top grades.
+        href: "/btc-top-grades",
+        label: "BTC Top Grades Strategies",
+        icon: (
+          <>
+            <path d="M8.2 3l2.3 5M15.8 3l-2.3 5" />
+            <circle cx="12" cy="14.5" r="6.5" />
+            <path d="M10.4 11.6v5.8h2.1a1.5 1.5 0 000-3h-2.1 1.8a1.4 1.4 0 000-2.8z" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk and its backtests, as asked (2026-11-06). The VWAP study - the original two setups and the
         // upgrades U1-U4 - with exact rules and research results; nothing on it trades. A crown mark, so it
         // does not read as another desk.

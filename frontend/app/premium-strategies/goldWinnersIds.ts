@@ -1,3 +1,5 @@
+import { BTG, BTG_NORMAL, BTG_TEN } from "./btcTopGradesStart";
+
 // Gold Winners (25 Dec 2026, the owner: "create sub tab mention it as the Gold Winners, add these strategies for the paper trading"): the 30 gold
 // futures versions that won every backtest trade of the last six months, three months or month. 22 are the study's own accounts on the desk
 // (catalog.GOLDWIN); the other 8 were paper trading already among the 68 gold futures accounts and stay on that board too. So this one board
@@ -13,6 +15,8 @@ export const GOLD_WINNER_IDS = new Set([
   "GF09-V092-10X", "GF09-V038-10X", "GF09-V207-10X", "GF09-V238-10X", "GF09-V385-10X", "GF09-V243-10X",
   ...GOLD_WINNERS_SHARED,
 ]);
-/** Whether a strategy is on a study's board. */
+/** Whether a strategy is on a study's board. BTC Top Grades has a board for each of its two sets. */
 export const onStudyBoard = (study: string, id: string, source: string | undefined) =>
-  (study === GOLD_WINNERS ? GOLD_WINNER_IDS.has(id) : (source ?? "other") === study);
+  (study === GOLD_WINNERS ? GOLD_WINNER_IDS.has(id)
+    : study === BTG_NORMAL || study === BTG_TEN ? source === BTG && id.endsWith("-10X") === (study === BTG_TEN)
+      : (source ?? "other") === study);
