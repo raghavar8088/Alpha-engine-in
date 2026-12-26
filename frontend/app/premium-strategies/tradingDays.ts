@@ -46,6 +46,7 @@ import { ND186_START } from "./nd186Start";
 import { DW_START } from "./dailyWinStart";
 import { BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
+import { TPO, TPO_START } from "./topPerformersStart";
 import { NV_START } from "./niftyVideosStart";
 import { IV_BOOKS, IV_SETS } from "./indexV2Data";
 import { IV2_STARTS } from "./indiaV2Starts";
@@ -147,6 +148,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "dw_scalps") return DW_START;
   if (source === "btc_option_versions") return BOV_START;
   if (source === "btc_option_web") return BOW_START;
+  if (source === TPO) return TPO_START;
   if (source === "nifty_videos") return NV_START;
   if (source === "nifty_top_grade") return TGN_START;
   if (source === "nifty_top10") return "2026-12-28T03:45:00Z";      // settings.PREMIUM_R2K_START: the ten of the 2,000-round search

@@ -67,6 +67,7 @@ SOURCE_LABEL.nd186_versions = "ND-186 + 27 versions (NIFTY options)";
 SOURCE_LABEL.dw_scalps = "Daily win (NIFTY option scalps)";
 SOURCE_LABEL.btc_option_versions = "Best 6 Bitcoin option buyers (Delta)";
 SOURCE_LABEL.btc_option_web = "12 more Bitcoin option buyers (Delta)";
+SOURCE_LABEL.btc_option_top_performers = "Top Performers BTC Options Backtesting";
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
 SOURCE_LABEL.nifty_top_grade = "Top Grade NIFTY options";
 SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";

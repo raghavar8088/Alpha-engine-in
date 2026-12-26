@@ -50,6 +50,7 @@ const Th04Top20 = dynamic(() => import("./Th04Top20"), { ssr: false, loading: ()
 const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the J08 versions' backtest…</p> });
 const Nd186 = dynamic(() => import("./Nd186"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading ND-186&apos;s backtest…</p> });
 const BtcOptBest6 = dynamic(() => import("./BtcOptBest6"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin option buyers&apos; backtest…</p> });
+const TopPerformers = dynamic(() => import("./TopPerformers"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the top performers&apos; backtest…</p> });
 const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 12 Bitcoin option buyers&apos; backtest…</p> });
 const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the NIFTY option videos&apos; backtest…</p> });
 const HighGrade = dynamic(() => import("./HighGrade"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the High Grade Strategies&apos; orders…</p> });
@@ -181,7 +182,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -324,6 +325,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Crypto views">
           <button role="tab" aria-selected={cryptoView === "accounts"} className={`ps-chip${cryptoView === "accounts" ? " on" : ""}`} onClick={() => setCryptoView("accounts")}>
             All crypto paper accounts{cryptoBooks.all ? ` · ${cryptoBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={cryptoView === "tpo"} className={`ps-chip${cryptoView === "tpo" ? " on" : ""}`} onClick={() => setCryptoView("tpo")}>
+            Top Performers BTC Options Backtesting (new){cryptoBooks.btc_option_top_performers ? ` · ${cryptoBooks.btc_option_top_performers}` : ""}
           </button>
           <button role="tab" aria-selected={cryptoView === "byt"} className={`ps-chip${cryptoView === "byt" ? " on" : ""}`} onClick={() => setCryptoView("byt")}>
             Bitcoin from YouTube: best 60 of 142 (new){cryptoBooks.btc_youtube ? ` · ${cryptoBooks.btc_youtube}` : ""}
@@ -521,6 +525,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-byt" market="crypto" summary={summary} error={error} lockStudy="btc_youtube" />
           <BtcYoutube />
+        </>
+      )}
+      {/* Top Performers BTC Options Backtesting (27 Dec 2026, the owner's ask and name): the ten best accounts of the option-buying search's last
+          round: the live board for their accounts (paper only), then their backtest, month by month, and their rules. */}
+      {tab === "crypto" && cryptoView === "tpo" && (
+        <>
+          <Segments key="crypto-tpo" market="crypto" summary={summary} error={error} lockStudy="btc_option_top_performers" />
+          <TopPerformers summary={summary} />
         </>
       )}
       {/* The Triple T held longer (25 Dec 2026, the owner's ask on its table): five slower versions of a scalping video on Bitcoin and Ether, at the

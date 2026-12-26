@@ -2631,6 +2631,28 @@ for _n, _in in enumerate(_HG_LED, 1):
     _sid = f"HG-{_n:02d}"
     ACCOUNTS.append(_a(_sid, HG, f"High Grade {_n}: 36 share strategies, {_in} first", f"NSE share search, #{_n} of round 735", ("NSED", "swing")))
     ACCOUNT_MONEY[_sid] = Money("daily", margin=1.0, step=1, max_open=30, overnight=True, notional_pct=1.0)            # each trade states its own size
+# Top Performers BTC Options Backtesting (27 Dec 2026, the owner: "take latest round top 10 strategies, add it to the paper trading in the Premium
+# Strategies module, name this set Top Performers BTC Options Backtesting"), btc_opt_teams.py: the ten best accounts of round 63, the last one run, of a
+# search among Bitcoin option buyers on Delta's 1-minute option prices of 20 December 2024 - 22 June 2026. Each is one account that 20 to 24 rules share,
+# 0.5% to a few percent of the money in a trade, premium paid in full. Picked on those months out of 650,000 versions and not tested on any others, so not
+# proven: only the trades from their start on test them.
+TPO = "btc_option_top_performers"
+_TPO_IN = (                                           # what is inside each account (btc_opt_teams_rows.ACCOUNTS)
+    "21 rules (3 opening range, 2 Bollinger with trend, 2 midnight range, 14 others)",
+    "23 rules (5 opening range, 3 MFI turn, 2 Bollinger with trend, 13 others)",
+    "24 rules (4 Bollinger breakout, 2 opening range, 2 wide Bollinger, 16 others)",
+    "24 rules (5 opening range, 4 Bollinger with trend, 2 weekday calls, 13 others)",
+    "23 rules (4 opening range, 3 Bollinger with trend, 3 Ichimoku cloud, 13 others)",
+    "23 rules (4 opening range, 3 Bollinger breakout, 2 yesterday's high/low, 14 others)",
+    "22 rules (3 wide Bollinger, 3 opening range, 2 Bollinger touch, 14 others)",
+    "20 rules (4 opening range, 2 Bollinger touch, 2 Bollinger breakout, 12 others)",
+    "20 rules (3 Bollinger breakout, 3 Ichimoku cloud, 2 opening range, 12 others)",
+    "24 rules (5 Bollinger with trend, 3 RSI turn, 3 opening range, 13 others)",
+)
+for _n, _in in enumerate(_TPO_IN, 1):
+    _sid = f"TPO-{_n:02d}"
+    ACCOUNTS.append(_a(_sid, TPO, f"Top Performer {_n}, BTC option buying: {_in}", f"Top Performers BTC Options Backtesting, #{_n} of round 63", ("BTC_OPT", f"Round 63, #{_n}")))
+    ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
