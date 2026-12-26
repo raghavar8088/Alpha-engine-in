@@ -2582,6 +2582,42 @@ for _ten in ("", "-10X"):
         ACCOUNTS.append(_a(_sid, BTG, f"BTC Top Grade {_n}{' at 10x' if _ten else ''}: {_in}",
                            f"BTC futures search, #{_n} of round 2,200{', 10x' if _ten else ''}", ("BTCUSD", "10x" if _ten else "1x")))
         ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=0.1 if _ten else 1.0, step=1e-6, notional_pct=10.0 if _ten else 1.0)     # each trade states its size
+# Top Grade NIFTY Options Strategies (26 Dec 2026, the owner: "add this 10 strategies for paper trading, create sub module ... allocate 10 lakh for
+# each", then "add this strategies also" for the ten of the search's last round), nifty_top_grade.py. Option buying, same-day trades, one lot for every
+# Rs 50,000 (20 lots) as in the backtest, nothing reinvested. Each account is 5 to 8 entry rules of one idea that share one position. They were searched
+# on 24 Dec 2024 - 24 Dec 2026 for +50% a month and 90% winning trades; on the years the search had not seen, 3 Aug 2020 - 23 Dec 2024, the first ten all
+# lost money. TGN-21 is the open-interest rule the owner asked for on 26 Dec ("add it and put all 21 live"): one plain rule that no search chose, in
+# profit in every year of August 2020 - December 2026, 5% of the account a trade. Not proven, so only the trades from their start on test them. Shown on the page "Top Grade NIFTY Options Strategies".
+TGN = "nifty_top_grade"
+TGN_STRATEGIES = (     # (id, name): 01-10 = round 330, 11-20 = round 500, each in the order of its average month; 21 = one plain rule
+    ("TGN-01", "DD Nifty 3-min: Supertrend + RSI 70 + pivot + Bollinger"),
+    ("TGN-02", "Return to the candle where the move began"),
+    ("TGN-03", "9:25 premium 180, buy the break of 200, out 9:45"),
+    ("TGN-04", "Option of ₹50 at 9:20, buy at +50%"),
+    ("TGN-05", "Opening scalp, out by 9:30"),
+    ("TGN-06", "Expiry day ₹50 options at 9:20, buy after +20%"),
+    ("TGN-07", "5-min price gap beyond the first 15 minutes"),
+    ("TGN-08", "DD Nifty 5-min, with yesterday, not the day before expiry"),
+    ("TGN-09", "Heikin Ashi 20/34 channel, protected selling"),
+    ("TGN-10", "In-the-money option above its own CPR and VWAP"),
+    ("TGN-11", "Return to the candle where the move began, version 2"),
+    ("TGN-12", "In-the-money option above its own CPR and VWAP, version 2"),
+    ("TGN-13", "3-min close beyond Supertrend, VWAP and average"),
+    ("TGN-14", "DD Nifty 3-min: Supertrend + RSI 70 + pivot + Bollinger, version 2"),
+    ("TGN-15", "9:25 premium 180, buy the break of 200, out 9:45, version 2"),
+    ("TGN-16", "Opening scalp, out by 9:30, version 2"),
+    ("TGN-17", "Option of ₹50 at 9:20, buy at +50%, version 2"),
+    ("TGN-18", "Heikin Ashi 20/34 channel, protected selling, version 2"),
+    ("TGN-19", "5-min price gap beyond the first 15 minutes, version 2"),
+    ("TGN-20", "NIFTY crosses its day average (5-min)"),
+    ("TGN-21", "Lean: open interest"),
+)
+for _rank, (_sid, _name) in enumerate(TGN_STRATEGIES, 1):
+    ACCOUNTS.append(_a(_sid, TGN, _name, "NIFTY option buying, one plain open-interest rule, 5% of the account a trade" if _rank == 21 else
+                       f"NIFTY option buying, 90%-wins search, #{(_rank - 1) % 10 + 1} of round {330 if _rank <= 10 else 500}",
+                       ("NIFTY_OPT", _sid.split("-", 1)[1])))
+    ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # each trade states its own lots
+    ACCOUNT_CAPITAL[_sid] = 1_000_000.0
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

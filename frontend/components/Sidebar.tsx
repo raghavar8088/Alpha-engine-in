@@ -208,6 +208,20 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Indian Market Option Live Trading (2026-12-26, the owner's ask): Top Grade NIFTY Options Strategies - PAPER money, 21
+        // option buyers with Rs 10 lakh each on the Premium Strategies page's own board. The paper square with a medal.
+        href: "/top-grade-nifty",
+        label: "Top Grade NIFTY Options Strategies",
+        child: true,
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" strokeDasharray="3 2.4" />
+            <circle cx="12" cy="10.2" r="3.2" />
+            <path d="M10 12.8L9 17l3-1.6L15 17l-1-4.2" />
+          </>
+        ),
+      },
+      {
         // Child of Indian Market Option Live Trading (2026-12-26, the owner's ask): Top 10 NIFTY Strategies - PAPER money, the ten
         // highest-return strategies of the 2,000-round NIFTY option search, each on its own Rs 50,000 paper account, with their
         // backtest results. Its own address, so the real-money desk's switch never shows on it. The paper square with a "10".

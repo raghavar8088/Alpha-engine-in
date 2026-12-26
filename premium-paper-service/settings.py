@@ -207,6 +207,10 @@ NV_START_DATE = datetime.fromtimestamp(NV_START_T, IST).date()
 # NSE session opens (Mon 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
 R2K_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_R2K_START", "2026-12-28T03:45:00+00:00")).timestamp())
 R2K_START_DATE = datetime.fromtimestamp(R2K_START_T, IST).date()
+# Top Grade NIFTY Options Strategies (catalog.TGN; nifty_top_grade.py; the owner's ask of 26 Dec 2026): flat until the next NSE session opens (Mon
+# 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
+TGN_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TGN_START", "2026-12-28T03:45:00+00:00")).timestamp())
+TGN_START_DATE = datetime.fromtimestamp(TGN_START_T, IST).date()
 # The six Bitcoin option-buying versions (catalog.BOV; btc_opt_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, a few minutes after their deploy, then forward on Delta's recorded BTC option quotes; nothing before it is back-filled.
 BOV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOV_START", "2026-12-24T15:00:00+00:00")).timestamp())

@@ -68,6 +68,7 @@ SOURCE_LABEL.dw_scalps = "Daily win (NIFTY option scalps)";
 SOURCE_LABEL.btc_option_versions = "Best 6 Bitcoin option buyers (Delta)";
 SOURCE_LABEL.btc_option_web = "12 more Bitcoin option buyers (Delta)";
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
+SOURCE_LABEL.nifty_top_grade = "Top Grade NIFTY options";
 SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";
 SOURCE_LABEL.gold_month_top20_10x = "Top 20 gold strategies of the month at 10x";
 SOURCE_LABEL.triple_t = "Triple T, held longer (BTC and ETH)";
