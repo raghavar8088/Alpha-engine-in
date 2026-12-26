@@ -27,6 +27,7 @@ import { GOLD20_START } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
 import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
+import { HG, HG_START } from "./highGradeStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
@@ -93,7 +94,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -467,6 +468,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BTG_START) ? "Starts" : "Since"} {istTime(Date.parse(BTG_START) / 1000)} IST</span>
           <span>{`These ${study === BTG ? "twenty" : "ten"} accounts trade forward from ${istTime(Date.parse(BTG_START) / 1000)} IST on Delta Exchange's live BTCUSD candles, ₹10,00,000 each, results put back in; nothing before that is back-filled. ${study === BTG_NORMAL ? "They use only their own money, no leverage. " : `${study === BTG ? "Ten use only their own money; the same ten with -10X" : "They"} trade with up to ten times their money, and when an account's money is almost gone, everything is closed and it stops. `}A new trade shows here within about 10 minutes; the day columns count a trade on the day it was opened, as on every Premium table.`}</span>
         </div>
+      ) : study === HG ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(HG_START) ? "Starts" : "Since"} {istTime(Date.parse(HG_START) / 1000)} IST</span>
+          <span>{`These ten accounts trade NSE shares forward from ${istTime(Date.parse(HG_START) / 1000)} IST, ₹10,00,000 each, on NSE's official daily prices, after 0.25% costs a side; nothing before that is back-filled. They decide after each close and trade at the next session; a day's trades show here the same evening, once NSE has published its prices. The orders for the next session and the backtest are `}<a href="#high-grade-orders">below the board</a>.</span>
+        </div>
       ) : study === "btc_youtube" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BYT_START) ? "Starts" : "Since"} {istTime(Date.parse(BYT_START) / 1000)} IST</span>
@@ -590,7 +596,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
       {inStudy.length > 0 && (
         <GroupDays members={members} ready={!!risk.data} loaded={risk.loaded} total={risk.total} where={`on ${def.label}`}
-          what={study === "all" ? `every strategy of ${def.label} together` : `the ${studyLabel(study)} strategies on ${def.label} together`} />
+          what={study === "all" ? `every strategy of ${def.label} together` : `the ${studyLabel(study).replace(/ strategies$/i, "")} strategies on ${def.label} together`} />
       )}
 
       {opened && (

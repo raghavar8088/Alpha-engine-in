@@ -1942,8 +1942,43 @@ def _companion(sid: str, market: str, m):
 
 # ── daily markets ────────────────────────────────────────────────────────────────────
 
+def _run_high_grade(db) -> dict:
+    """The High Grade Strategies (high_grade.py, 26 Dec 2026): the result of their own evening job taken over into the ledger, once per result. The job works
+    in a container of its own, so this is one small file and no waiting. All ten are read before anything is written, and a result that does not know a trade
+    already sealed here is refused. Its own function, so a fault here stops no other book."""
+    try:
+        ids = [a.id for a, _mk, _v in C.books_in("daily") if a.source == getattr(C, "HG", None)]
+        if not ids:
+            return {}
+        import high_grade as HG
+        import settings as _ST
+        sig = HG.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, "high_grade"):
+            return {}
+        res, first = HG.read(_ST.DATA), datetime.fromtimestamp(_ST.HG_START_T, timezone.utc).date().isoformat()
+        docs = {i: HG.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError(f"{i}: trades are recorded that the evening job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError(f"{i}: a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, HG.MARKET, docs[i], first, res["last"], True)
+            R.LAST_SIGNALS[f"{i}|{HG.MARKET}"] = HG.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {"high_grade": HG.page(res)}}, upsert=True)
+        L.set_signature(db, "high_grade", sig)
+        log.info("high grade: up to %s, %d trades", res["last"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("high_grade")
+        return {"high_grade": str(exc)[:200]}
+
+
 def run_daily(db, now: datetime) -> dict:
-    info = {"nse": F.nse_daily_update(now)}
+    hg_errors = _run_high_grade(db)
+    info = {"nse": F.nse_daily_update(now), "errors": hg_errors}
     since = PAPER_START - timedelta(days=DAILY_WARM_DAYS)
     idx = {"SPX500_D": F.us_daily("SPX500_D"), "NAS100_D": F.us_daily("NAS100_D"), "NIFTY_D": F.nifty_daily(since, now)}
     lasts = {k: str(v.date[-1]) if v is not None else None for k, v in idx.items()}
@@ -1953,8 +1988,8 @@ def run_daily(db, now: datetime) -> dict:
     if now.date() < PAPER_START:
         L.set_signature(db, "daily", sig)
         return {**info, "waiting_for": PAPER_START.isoformat(), "lasts": lasts}
-    books = C.books_in("daily")
-    n_docs, errors, touched = 0, {}, set()
+    books = [b for b in C.books_in("daily") if b[0].source != getattr(C, "HG", None)]          # _run_high_grade
+    n_docs, errors, touched = 0, dict(hg_errors), set()
     for a, mk, v in books:
         if mk in ("NSED", "BTC_SPOT"):
             continue

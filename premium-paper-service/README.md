@@ -146,3 +146,21 @@ their first test. `runner.run_yc` calls the study's own `yc_run.run`, so a paper
   numbers the later ones (`#2`), so trade ids stay unique and stable.
 - Checks: `python -I test_yc.py` (every book through `run_yc`, documents and the ledger on research data; starts flat;
   the ETHUSD reader).
+
+## High Grade Strategies: HG-01 to HG-10 (source `high_grade`)
+
+Ten accounts of NSE shares held for days, Rs 10 lakh each, from `settings.HG_START_T` (Mon 28 Dec 2026, 09:15 IST). Each account is one sum of money
+that 40 rule settings share in order of priority: a rule met at the close buys at the next session, delivery only, 0.25% costs a side, at most 63
+trading days, up to the whole account in one share. They are the best ten accounts of a search on 2021-2026; on years the search had not seen the
+same way of choosing lost money. Not proven, and never re-tuned on paper results.
+
+- **Two parts.** The work is done by an evening job of its own (`high_grade_job/`), in a small container beside this one, because working out 194 rule
+  settings over 2,600 shares takes about a minute and 450 MB. This desk only takes the job's `result.json` over (`high_grade.py`,
+  `cycle._run_high_grade`, in the hourly daily pass) into the ledger, the status rows and the page's orders.
+- **Where it lives.** `/data/premium/high_grade` on this service's volume: `svc/` (the job's programs, as in `high_grade_job/`), `ref/` (NSE's lists,
+  `holidays.json`: renew it every December), `store_<day>.pkl` (adjusted prices from July 2023 on), `state.json` (the accounts), `kept/` (each evening's state
+  and result), `job.log`. `hg.sh` starts it and `hg.cron` holds its times (UTC); it ends at once when the day is already done.
+- **Rules it keeps.** A day is traded once and never worked out again. A missing session, a lost state or a result that does not know a recorded trade
+  stops it with a message on the page; nothing is traded on old prices.
+- Checks: `HG_TEST_RESULTS=<folder of result_<day>.json> python test_high_grade.py` (several evenings through the ledger: money to the rupee, no
+  recorded trade changes, late or broken evenings).

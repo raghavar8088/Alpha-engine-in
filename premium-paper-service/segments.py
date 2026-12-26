@@ -285,6 +285,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "BTG", None):   # the BTC Top Grades accounts: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BTG_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "HG", None):    # the High Grade Strategies: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.HG_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "BYT", None):   # the sixty bitcoin strategies from YouTube: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BYT_START_T, timezone.utc)
@@ -365,6 +368,10 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
     start = _start_of(mk, a)
     if key in errors:
         return "error", f"This book could not run in the last cycle: {errors[key]}"
+    if a.source == getattr(C, "HG", None) and sig.get("hg"):          # the High Grade Strategies: their evening job's word (high_grade.signal)
+        if now.timestamp() > sig["until"]:
+            return "stale", f"The evening job has brought nothing new since {sig['last']}: no later day of these accounts is known here yet."
+        return sig["hg"][0], sig["hg"][1]
     if now < start:
         return "waiting", f"Starts {start.astimezone(IST).strftime('%d %b, %H:%M IST')}; nothing is back-filled before that."
     if fd is None:

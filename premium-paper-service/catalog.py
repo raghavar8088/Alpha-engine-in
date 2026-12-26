@@ -2618,6 +2618,19 @@ for _rank, (_sid, _name) in enumerate(TGN_STRATEGIES, 1):
                        ("NIFTY_OPT", _sid.split("-", 1)[1])))
     ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # each trade states its own lots
     ACCOUNT_CAPITAL[_sid] = 1_000_000.0
+# High Grade Strategies: the ten best shared accounts of round 735 of a search for NSE share strategies (26 Dec 2026, the owner: "add these 10 strategies
+# for the paper trading in the Premium Strategies module, name this set of strategies as the High Grade Strategies"), high_grade.py. Each is one sum of
+# Rs 10 lakh that 40 rule settings of 36 kinds of strategies use in order of priority: delivery, long only, bought at the session after the signal, up to the
+# whole account in one share, at most 63 trading days. An evening job of its own works them out; the desk only takes its result over. Chosen on 2021 -
+# 24 December 2026 out of about 70 lakh versions; the same way of choosing lost money on the unseen years 2024, 2025 and 2026. Not proven, so only the
+# trades from their start on test them.
+HG = "high_grade"
+_HG_LED = ("many-factor ranking", "two-day reversal", "upper circuit", "market turn", "5-day fall in a strong share", "strong share far under its average",
+           "strong share opens far down", "strong share far under its average", "high tight flag", "month turn")       # the strategy that comes first in each
+for _n, _in in enumerate(_HG_LED, 1):
+    _sid = f"HG-{_n:02d}"
+    ACCOUNTS.append(_a(_sid, HG, f"High Grade {_n}: 36 share strategies, {_in} first", f"NSE share search, #{_n} of round 735", ("NSED", "swing")))
+    ACCOUNT_MONEY[_sid] = Money("daily", margin=1.0, step=1, max_open=30, overnight=True, notional_pct=1.0)            # each trade states its own size
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

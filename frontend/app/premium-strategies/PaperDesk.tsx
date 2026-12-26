@@ -73,6 +73,7 @@ SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";
 SOURCE_LABEL.gold_month_top20_10x = "Top 20 gold strategies of the month at 10x";
 SOURCE_LABEL.triple_t = "Triple T, held longer (BTC and ETH)";
 SOURCE_LABEL.btc_youtube = "Bitcoin from YouTube: best 60 (BTC)";
+SOURCE_LABEL.high_grade = "High Grade Strategies";
 SOURCE_LABEL.btc_top_grades = "BTC Top Grades (BTC)";
 SOURCE_LABEL.btc_top_grades_1x = "BTC Top Grades, normal";
 SOURCE_LABEL.btc_top_grades_10x = "BTC Top Grades at 10x";
