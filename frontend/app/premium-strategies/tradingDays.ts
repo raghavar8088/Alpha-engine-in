@@ -141,6 +141,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "btc_option_versions") return BOV_START;
   if (source === "btc_option_web") return BOW_START;
   if (source === "nifty_videos") return NV_START;
+  if (source === "nifty_top10") return "2026-12-28T03:45:00Z";      // settings.PREMIUM_R2K_START: the ten of the 2,000-round search
   if (source === "youtube_index_v2") return IV_STARTS.get(id) ?? null;
   if (source === "youtube_v2") return IV2_STARTS.get(id) ?? null;
   if (source === "youtube_traderoom") return TR_START;

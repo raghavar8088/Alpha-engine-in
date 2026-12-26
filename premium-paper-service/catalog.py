@@ -2525,6 +2525,38 @@ for _rank, (_sid, _no) in enumerate((*((x[0], x[1]) for x in _BYT_BEST), *((x, 0
                        f"Bitcoin from YouTube, #{_rank} of the 50 best versions: {_sid}, {_vid}" if _no else
                        f"Bitcoin from YouTube, #{_rank - len(_BYT_BEST)} of the 10 best as taught: {_sid}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.2 if _sid == "A007-2" else 1.0, step=1e-6, notional_pct=1.0)
+# The ten highest-return versions of the last round of a 2,000-round search on NIFTY's weekly options (26 Dec 2026, the owner: "add these 10
+# strategies to paper trading with 50K each"), nifty_top10.py, in the order of their two-year return. Option buying, same-day trades, the whole
+# account in every trade (the eighth: 75%), profit reinvested. The search kept the most profitable of 60 million versions on 24 Dec 2024 - 24 Dec
+# 2026 (+227,512% to +328,061% on Rs 10 lakh); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, all ten lost more than 99%. So nothing
+# here is proven, and only the trades from their start on test them. Shown on the page "Top 10 NIFTY Strategies" under Option Live Trading.
+R2K = "nifty_top10"
+R2K_STRATEGIES = (     # (id, name)
+    ("R2K-01", "Supertrend (10, 2.5) on 5-minute candles with RSI on its side of 50 and ADX over 15; 1 strike in the money; NIFTY stop 0.7%, target 100 "
+               "points; up to 150 minutes; expiry day and the two days before it"),
+    ("R2K-02", "Opening scalp, puts only: the first close below the range of 9:15-9:20, until 9:46; premium near Rs 100; NIFTY stop 0.5%, target 1.5%; "
+               "trailing stop after +75%"),
+    ("R2K-03", "10:30 range: a 5-minute close outside the range of 10:30-10:50, until 12:00; at the money; NIFTY stop 0.4%, target 100 points; expiry day "
+               "and the two days before it"),
+    ("R2K-04", "EMA pull-back, puts only: in a 15-minute downtrend (EMA 9 under 20) the price comes back to the averages and closes below them again; 1 "
+               "strike in the money; stop 50 points, target 100, trailing"),
+    ("R2K-05", "MACD (5, 35, 5) on 5-minute candles crosses its signal line on its own side of zero, 10:20-14:30; 1 strike in the money; NIFTY stop 0.7%, "
+               "target 1.4%; up to 4 hours"),
+    ("R2K-06", "Price gap, expiry day after 11:15: the touch of a gap left by three 3-minute candles; premium near Rs 62; stop 35%, target 100 points; up "
+               "to 2 hours"),
+    ("R2K-07", "Move start: after a close beyond the last swing, the return to the 5-minute candle where that move began, until 11:30; at the money; stop "
+               "75%, target 112%"),
+    ("R2K-08", "9:35 high, calls only: a 1-minute close above the range of 9:35-9:45; at the money; stop 50 points, target 125, trailing; out on a close "
+               "below the range"),
+    ("R2K-09", "First candle: the at-the-money call or put closes under the low of its own first 5 minutes, and the other side is bought, until 10:45; 1 "
+               "strike in the money; NIFTY stop 0.05%, target 100%; up to 30 minutes"),
+    ("R2K-10", "Stop hunt: a 5-minute candle runs beyond the high or low of the last full hour and closes back inside it; 1 strike in the money; stop 60%, "
+               "target 180%, trailing; up to 2 hours"),
+)
+for _rank, (_sid, _name) in enumerate(R2K_STRATEGIES, 1):
+    ACCOUNTS.append(_a(_sid, R2K, f"NIFTY option buying, {_name}", f"NIFTY 2,000-round search, #{_rank} of its last round", ("NIFTY_OPT", _sid.split("-", 1)[1])))
+    ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # each trade states its own lots
+    ACCOUNT_CAPITAL[_sid] = 50_000.0
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

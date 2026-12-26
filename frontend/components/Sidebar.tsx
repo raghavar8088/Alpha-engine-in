@@ -195,6 +195,21 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Indian Market Option Live Trading (2026-12-26, the owner's ask): Top 10 NIFTY Strategies - PAPER money, the ten
+        // highest-return strategies of the 2,000-round NIFTY option search, each on its own Rs 50,000 paper account, with their
+        // backtest results. Its own address, so the real-money desk's switch never shows on it. The paper square with a "10".
+        href: "/nifty-top10",
+        label: "Top 10 NIFTY Strategies",
+        child: true,
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" strokeDasharray="3 2.4" />
+            <path d="M7.5 9.5L9.2 8v8" />
+            <rect x="12" y="8" width="4.8" height="8" rx="2.4" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.
