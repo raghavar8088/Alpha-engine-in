@@ -30,6 +30,7 @@ import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
+import { HGG, HGG_START } from "./highGradeGoldData";
 import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
@@ -95,7 +96,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", TPO, "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -483,6 +484,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TTT_START) ? "Starts" : "Since"} {istTime(Date.parse(TTT_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(TTT_START) / 1000)} IST on Delta Exchange's live BTCUSD and ETHUSD candles, after Delta's fees and funding: five strategies on two coins, each with the whole account in a trade and, where the name ends in -10X, with ten times it. Nothing before that is back-filled. The 10x columns show the -10X accounts' own figures. Their rules and backtest are below.`}</span>
+        </div>
+      ) : study === HGG ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(HGG_START) ? "Starts" : "Since"} {istTime(Date.parse(HGG_START) / 1000)} IST</span>
+          <span>{`These ten accounts trade forward on Delta Exchange's live XAUTUSD candles from ${istTime(Date.parse(HGG_START) / 1000)} IST, when gold's market opens. No leverage: one trade at a time with all the account's money, after Delta's fees and funding. Nothing before that is back-filled. Their backtest is `}<a href="#high-grade-gold-table">below the board</a>.</span>
         </div>
       ) : study === GOLD_WINNERS ? (
         <div className="ps-banner pd-wait" role="status">

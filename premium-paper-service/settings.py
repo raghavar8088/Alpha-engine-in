@@ -232,6 +232,9 @@ HG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HG_START", "2026-12-2
 # The ten Top Performers BTC Options Backtesting accounts (catalog.TPO; btc_opt_teams.py; the owner's ask of 27 Dec 2026): flat until this minute, a
 # few minutes after their deploy, then forward on Delta's recorded quotes; nothing before it is back-filled.
 TPO_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TPO_START", "2026-12-26T19:38:00+00:00")).timestamp())
+# The High Grade Gold accounts (catalog.HGG; high_grade_gold.py; the owner's ask of 26 Dec 2026): flat until gold's next trading day opens
+# (Mon 28 Dec, 04:30 IST), then forward on Delta's XAUTUSD; nothing before it is back-filled.
+HGG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_START", "2026-12-27T23:00:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

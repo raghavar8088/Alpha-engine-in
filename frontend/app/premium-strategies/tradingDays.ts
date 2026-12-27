@@ -40,6 +40,7 @@ import { BTG, BTG_START } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
 import { GT10_START, GT_START, gtAllWeek } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
+import { HGG, HGG_START } from "./highGradeGoldData";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
@@ -141,6 +142,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === HG) return HG_START;
   if (source === "gold_tuned_versions") return GT_START;
   if (source === "gold_tuned_10x") return GT10_START;
+  if (source === HGG) return HGG_START;
   if (source === "gold_futures_10x" || source === "gold_winners_10x") return GF10_START;
   if (source === "pr12_trend") return PR12T_START;
   if (source === "j08_versions") return J8V_START;

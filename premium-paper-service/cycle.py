@@ -1088,7 +1088,7 @@ def _market_books(books: list, name: str) -> list:
     return [b for b in books if (b[1] == name or C.YC_BOOK_MARKET.get(b[1]) == name)
             and b[0].source not in (getattr(C, "CCI", None), getattr(C, "G56", None), getattr(C, "TUNED", None),
                                     getattr(C, "TUNED10", None), getattr(C, "GOLDFUT", None), getattr(C, "GOLDWIN", None),
-                                    getattr(C, "GOLD20", None))]     # these run on their own
+                                    getattr(C, "GOLD20", None), getattr(C, "HGG", None))]     # these run on their own
 
 
 def _run_market_books(db, name: str, mine: list, errors: dict, touched: set, window: list | None = None) -> int:
@@ -1380,6 +1380,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     gold20 = [b for b in books if b[0].source == getattr(C, "GOLD20", None)]
     if gold20:
         n_docs += _run_gold20(db, gold20, errors, touched)
+    hgg = [b for b in books if b[0].source == getattr(C, "HGG", None)]
+    if hgg:
+        n_docs += _run_hgg(db, hgg, errors, touched)
     ttt = [b for b in books if b[0].source == getattr(C, "TTT", None)]
     if ttt:
         n_docs += _run_ttt(db, ttt, errors, touched)
@@ -1786,6 +1789,44 @@ def _run_gold20(db, books, errors: dict, touched: set) -> int:
             errors[key] = str(exc)[:200]
         _tick(db)
     log.info("gold top 20: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
+
+
+def _run_hgg(db, books, errors: dict, touched: set) -> int:
+    """The High Grade Gold accounts on Delta's XAUTUSD (high_grade_gold.py, 26 Dec 2026), flat until settings.HGG_START_T. All ten go on from one kept
+    state (premium_meta "high_grade_gold"): the trades are written first and the state last, so a pass that breaks off is simply done again. A trade
+    seen later than YC2_LATE_S is not taken. Its own function, so a fault here stops no other book."""
+    import json
+    t0, n_docs = time.time(), 0
+    try:
+        import cci_versions as CV
+        import high_grade_gold as HG
+        import settings as _ST
+        if t0 < _ST.HGG_START_T + 60:                 # flat until its start
+            return 0
+        kept = db.premium_meta.find_one({"_id": HG.STATE_ID})
+        if kept is None and db.premium_trades.find_one({"acct": {"$in": [b[0].id for b in books]}}, {"_id": 1}):
+            raise RuntimeError("trades are recorded but the kept state is gone: nothing is changed")
+        state = json.loads(kept["state"]) if kept else HG.new_state(_ST.HGG_START_T)
+        p = HG.Pass(F, Path(_ST.DATA) / "high_grade_gold", CV.read_funding(_ST.DATA), C.MONEY["XAUTUSD"].risk_pct, t0)
+        errors.update({k if k.startswith("high_grade_gold") else f"high_grade_gold {k}": v for k, v in p.errors.items()})
+        view = HG.advance(state, p.M, p.signals, late=t0 - YC2_LATE_S.get("global", 1200))
+        if view is None:                              # gold's first bar has not come yet
+            return 0
+        rates = (db.premium_meta.find_one({"_id": "fx"}) or {}).get("rates") or {}
+        final, start = F.btc_final_day(), datetime.fromtimestamp(_ST.HGG_START_T, timezone.utc).date().isoformat()
+        fallback = rates[max(rates)] if rates else 94.0                   # as the ledger's own
+        for a, mk, _v, _on in books:
+            docs = HG.documents(view, p.M, a.id, C.ACCOUNT_CAPITAL.get(a.id, _ST.CAPITAL), lambda day: L._rate(rates, day, fallback))
+            R.LAST_SIGNALS[f"{a.id}|{mk}"] = HG.signal(view, p.M, a.id)
+            n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+            _tick(db)
+        db.premium_meta.replace_one({"_id": HG.STATE_ID}, {"_id": HG.STATE_ID, "state": json.dumps(state), "at": p.M.last_t}, upsert=True)
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("high_grade_gold")
+        errors["high_grade_gold"] = str(exc)[:200]
+    log.info("high grade gold: %s books in %.1fs", len(books), time.time() - t0)
     return n_docs
 
 

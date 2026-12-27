@@ -2653,6 +2653,27 @@ for _n, _in in enumerate(_TPO_IN, 1):
     _sid = f"TPO-{_n:02d}"
     ACCOUNTS.append(_a(_sid, TPO, f"Top Performer {_n}, BTC option buying: {_in}", f"Top Performers BTC Options Backtesting, #{_n} of round 63", ("BTC_OPT", f"Round 63, #{_n}")))
     ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
+# High Grade Gold: the ten best accounts of round 1,480 of a search for gold swing trading (26 Dec 2026, the owner: "add these 10 strategies for the paper
+# trading in the Premium Strategies module, name this set of strategies as the High Grade Gold Strategies"), high_grade_gold.py. Each is one account that
+# 12 to 15 versions of chart rules and of this desk's earlier gold strategies share, one trade at a time, no leverage, results reinvested. Chosen on
+# 26 December 2024 - 24 December 2026; on 2024, which the search had not seen, all ten lost money. Not proven: only the trades from their start on test them.
+HGG = "high_grade_gold"
+_HGG_IN = (                                           # the strategy that leads each account, and what is inside it (high_grade_gold_rows.ACCOUNTS)
+    ("Breakout", "15 versions of 12 strategies (2 Breakout of the last candles, 2 Weekday and hour, 2 London breakout, 9 others)"),
+    ("Ichimoku cloud", "15 versions of 11 strategies (2 Previous-day wick zones, 2 London breakout, 2 MACD, 9 others)"),
+    ("DI cross with ADX", "15 versions of 11 strategies (2 Structure scalp, 2 Weekday and hour, 2 Breakout of the last candles, 9 others)"),
+    ("Liquidity sweep", "12 versions of 9 strategies (2 Liquidity sweep, 2 MACD, 2 London breakout, 6 others)"),
+    ("London breakout", "13 versions of 11 strategies (2 London breakout, 2 MACD, 9 others)"),
+    ("Ichimoku 15-minute", "12 versions of 10 strategies (2 Inside bar breakout, 2 MACD, 8 others)"),
+    ("MACD", "13 versions of 9 strategies (2 MACD, 2 Ichimoku five-check, 2 Inside bar breakout, 7 others)"),
+    ("Structure scalp", "13 versions of 11 strategies (2 Structure scalp, 2 London breakout, 9 others)"),
+    ("New York 5-minute range", "12 versions of 9 strategies (2 New York 5-minute range, 2 Bollinger squeeze break, 2 New York 15-minute range, 6 others)"),
+    ("New York 15-minute range", "12 versions of 10 strategies (2 Weekday and hour, 2 New York 5-minute range, 8 others)"),
+)
+for _n, (_lead, _in) in enumerate(_HGG_IN, 1):
+    _sid = f"HGG-{_n:02d}"
+    ACCOUNTS.append(_a(_sid, HGG, f"High Grade Gold {_n}, {_lead}: {_in}", f"Gold swing search, #{_n} of round 1,480", ("XAUTUSD", "1x")))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)     # each trade states its size
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

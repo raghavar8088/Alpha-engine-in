@@ -18,6 +18,7 @@ import Sel15Nifty50 from "./Sel15Nifty50";
 import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
 import { GOLD_WINNERS, GOLD_WINNER_IDS } from "./goldWinnersIds";
 import { HG } from "./highGradeStart";
+import { HGG } from "./highGradeGoldData";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
 import Shortlist from "./Shortlist";
@@ -38,6 +39,7 @@ const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () =
 const GoldTop20 = dynamic(() => import("./GoldTop20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the month&apos;s table at 10x…</p> });
 const BtcYoutube = dynamic(() => import("./BtcYoutube"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin strategies&apos; tables…</p> });
 const TripleT = dynamic(() => import("./TripleT"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Triple T backtest…</p> });
+const HighGradeGold = dynamic(() => import("./HighGradeGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the ten…</p> });
 const GoldWinners = dynamic(() => import("./GoldWinners"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the winners&apos; tables…</p> });
 const GoldFutures = dynamic(() => import("./GoldFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest tables at 10x…</p> });
 const GoldTuned10 = dynamic(() => import("./GoldTuned10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest at 10x…</p> });
@@ -179,7 +181,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
@@ -276,6 +278,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "hgg"} className={`ps-chip${goldView === "hgg" ? " on" : ""}`} onClick={() => setGoldView("hgg")}>
+            High Grade Gold Strategies (new){goldBooks[HGG] ? ` · ${goldBooks[HGG]}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gw"} className={`ps-chip${goldView === "gw" ? " on" : ""}`} onClick={() => setGoldView("gw")}>
             Gold Winners (new){goldBooks[GOLD_WINNERS] ? ` · ${goldBooks[GOLD_WINNERS]}` : ""}
@@ -451,6 +456,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="gold-g20" market="gold" summary={summary} error={error} lockStudy="gold_month_top20_10x" />
           <GoldTop20 />
+        </>
+      )}
+      {/* High Grade Gold Strategies (26 Dec 2026, the owner's ask): the ten best accounts of the gold swing search, no leverage: the live board, then
+          the backtest they were picked from, with 2024 beside it. */}
+      {tab === "gold" && goldView === "hgg" && (
+        <>
+          <Segments key="gold-hgg" market="gold" summary={summary} error={error} lockStudy={HGG} />
+          <HighGradeGold />
         </>
       )}
       {/* Gold Winners (25 Dec 2026, the owner's ask on three more tables of the gold futures study): the 30 versions that won every backtest trade of
