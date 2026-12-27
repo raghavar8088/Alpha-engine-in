@@ -1,0 +1,6 @@
+# Crypto, Gold and Equity intraday paper trading since 28 Dec 2026 (the strategies of Backtested Results and their 10 optimized versions): every five minutes, day
+# and night (shares only inside the session), and four times a day to close the finished days. Times are UTC.
+4-59/5 * * * * /home/ubuntu/cg_versions/cgv.sh >> /home/ubuntu/cg_versions/cron.log 2>&1
+51 18 * * * /home/ubuntu/cg_versions/cgv.sh final >> /home/ubuntu/cg_versions/cron.log 2>&1
+51 11,13 * * * /home/ubuntu/cg_versions/cgv.sh final >> /home/ubuntu/cg_versions/cron.log 2>&1
+21 1 * * * /home/ubuntu/cg_versions/cgv.sh final >> /home/ubuntu/cg_versions/cron.log 2>&1

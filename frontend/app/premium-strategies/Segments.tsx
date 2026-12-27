@@ -12,6 +12,7 @@ import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import GroupDays, { type GroupMember } from "./GroupDays";
+import { KITS, UNTESTED, type BoardTab } from "./btKits";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
@@ -850,6 +851,9 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const tabsHere = lockStudy ? [] : (studyTabs ?? []).filter((t) => t.segs.includes(seg));
   const tabOn = tabsHere.find((t) => t.study === inTab);
   const tabView = tabBacktest ? tabOn?.backtest?.view : null;
+  // the sub-tabs whose strategies have a two-year backtest and ten versions each (27 Dec 2026). Crypto, Gold and Equity intraday show it on their
+  // main board, not on a study's own tab; a study that came after the test has none
+  const testable = seg === "in_options" || (seg in KITS && !lockStudy && !tabOn?.group && !UNTESTED.has(tabOn?.study ?? study)) ? (seg as BoardTab) : null;
 
   if (error && !summary) return <GlassPanel title="Paper trading"><p className="ps-foot ps-neg">Could not read the paper desk: {error}</p></GlassPanel>;
   if (!summary) return <GlassPanel title="Paper trading"><p className="ps-foot">Loading the desk…</p></GlassPanel>;
@@ -915,10 +919,11 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
+          {!tabView && testable && seg !== "in_options" && <PaperOrBacktest backtest={backtest} set={setBacktest} count="last 2 years" />}
           {seg === "in_options" && <PaperOrBacktest backtest={backtest} set={setBacktest} count={versions?.first ?? "last 2 years"}
             more={versions && { label: versions.label, count: versions.count, on: versOn, set: setVersOn }} />}
-          {tabView ?? (seg === "in_options" && versions && versOn ? versions.view : seg === "in_options" && backtest ? (
-            <BacktestBoard study={tabOn?.study ?? study} setStudy={setStudy} locked={!!lockStudy || !!tabOn} order={STUDY_ORDER} label={studyLabel} />
+          {tabView ?? (seg === "in_options" && versions && versOn ? versions.view : testable && backtest ? (
+            <BacktestBoard key={seg} tab={testable} study={tabOn?.study ?? study} setStudy={setStudy} locked={!!lockStudy || !!tabOn} order={STUDY_ORDER} label={studyLabel} />
           ) : (
             <SegmentView key={tabOn ? `${seg}|${tabOn.study}` : seg} seg={seg} summary={summary} now={now} study={tabOn?.study ?? study}
               setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabOn} deltaPicks={deltaPicks}

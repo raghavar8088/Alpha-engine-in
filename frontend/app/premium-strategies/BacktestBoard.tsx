@@ -19,6 +19,7 @@ import { RowPickMark } from "../../components/leaderboard/RowPick";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import { RiskRankNote, RiskRankTd, RiskRankTh } from "./RiskRank";
+import { KITS, type BoardTab, type Kit } from "./btKits";
 import { loadBacktest, loadBtTrades, type BtFile, type BtRecent } from "./btData";
 import { REASON_LABEL, type DbdTrade } from "./dailyPnl";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
@@ -28,7 +29,6 @@ import type { RankAnswer, RankAsk } from "./rankWorker";
 import { useRowSeen } from "./rowSeen";
 import { OI, OI_FROM, PAPER_FROM, loadPaper, loadPaperRecent, loadPaperTrades, loadTopRecent, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
 
-const NOW = Date.parse("2026-12-18T06:00:00Z");        // the morning after the test's last day
 const FIRST = 40;                                       // rows drawn at once; the rest follow without holding the page up
 const IN = new Intl.NumberFormat("en-IN");
 const long = (iso: string) => (iso ? `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}` : "");
@@ -36,14 +36,16 @@ const INDEX = new Set(["NIFTY", "BANKNIFTY", "NIFTY_D"]);
 /** Picked because they did best on these same two years: their results here say nothing about the next ones. */
 const CHOSEN = new Set(["nifty_top_grade", "nifty_top10"]);
 /** The study with a tab of its own, and how many of the 1,746 are its. */
-const TOP = "nifty_top_grade", ALL_N = 1746, TOP_N = 21;
+const TOP = "nifty_top_grade", TOP_N = 21;
 const inTop = (study: string) => study === TOP;
+const hasTop = (kit: Kit) => kit.tab === "in_options";
 /** How many rows a list has: `v` the versions, `top` the Top Grade tab. */
-const size = (v: View, top: boolean) => IN.format((top ? TOP_N : ALL_N - TOP_N) * (v === "v" ? 10 : 1));
+const size = (v: View, top: boolean, kit: Kit) => IN.format((top ? TOP_N : kit.n - (hasTop(kit) ? TOP_N : 0)) * (v === "v" ? 10 : 1));
 /** Two studies the live board has no name for yet. */
 const NAMES: Record<string, string> = { yt592_videos: "592 NIFTY videos", yt200_videos: "NIFTY option buying, new videos" };
 /** How a row was priced, and what to know before trusting it. */
 function about(r: Rec): string {
+  if (r.kit.tab !== "in_options") return aboutSpot(r);
   if (r.live) {
     const how = INDEX.has(r.mkt) ? `${r.mkt === "BANKNIFTY" ? "Bank Nifty" : "Nifty"} signals on the real option` : "Real option prices";
     if (r.what) return r.trades || r.open ? `${how}. Its original's signals, this version's own rules.` : "Waiting for a signal of its original that fits its rules.";
@@ -67,23 +69,37 @@ function about(r: Rec): string {
   }
 }
 
-type Rec = VerRow & { sessions: string[]; live: boolean };
+/** The same for the three newer tabs (27 Dec 2026). */
+const FLOW = new Set(["CP-14", "CP-15", "SH-02"]);         // read who bought and who sold each second: not on record for past years
+function aboutSpot(r: Rec): string {
+  const opt = r.mkt.endsWith("_OPT"), share = r.kit.tab === "in_equity", gold = r.kit.tab === "gold", picked = r.kit.chosen.has(r.source);
+  const how = opt ? `${gold ? "Gold" : "Bitcoin"} options` : share ? "NSE shares, 5-minute prices" : gold ? "Gold prices, minute by minute" : `Delta's ${r.mkt === "ETHUSD" ? "Ether" : "Bitcoin"} prices, minute by minute`;
+  if (r.live) return r.what ? (r.trades || r.open ? `${how}. Its original's signals, this version's own rules.` : "Waiting for a signal of its original that fits its rules.")
+    : r.trades || r.open ? `${how}. The same trades as its main account, on a fresh account.` : "Waiting for its next signal.";
+  if (!r.trades) return FLOW.has(r.id) ? "Needs live order flow, which is not on record for past years: no test possible." : r.id === "CP-24" ? "Compares gold with silver, whose minute prices are not on record here: no test possible." : "Its rules found no trade in these two years.";
+  const est = opt ? ", at Delta's mark prices with a measured bid-ask gap" : "";
+  if (r.what && gold && opt) return `${how}${est}. Gold options began in July 2026, so its rules come from what worked for other gold strategies.`;
+  if (r.what) return `${how}${est}. Chosen on Dec 2024 to Apr 2026${picked ? "; its original was picked on these same years, so this looks better than it is" : ""}.`;
+  return `${how}${est}.${picked ? " Picked because it did well on these same years, so this looks better than it is." : ""}${r.id.endsWith("-10X") ? " It trades at 10 times its money." : ""}`;
+}
+
+type Rec = VerRow & { sessions: string[]; live: boolean; kit: Kit };
 type View = "o" | "v";                                  // the strategies of the backtest, or their versions
 type Mode = "test" | "paper";
 const PAGE = 200;                                       // versions shown at once
 
 /** The engine's words are a paper desk's; a backtest's say the same of its record (the figures are untouched). */
-function inWords(b: RiskBoard): RiskBoard {
-  Object.values(b.rows).forEach(testWords);
+function inWords(b: RiskBoard, kit: Kit): RiskBoard {
+  Object.values(b.rows).forEach((r) => testWords(r, kit));
   return b;
 }
-function testWords(r: RiskRow): RiskRow {
+function testWords(r: RiskRow, kit: Kit): RiskRow {
   {
     r.why = r.why.replace("forward-testing duration", "length of the test").replace("out-of-sample validation", "last third of the test in profit");
     r.checks = r.checks.map((c) => (c.key === "sessions" ? { ...c, label: "Length of the test" }
       : c.key === "oos" ? { ...c, label: "Last third of the test", need: "net positive" } : c));
-    r.validation = r.validation.map((v) => (v.label === "Fees and slippage" ? { ...v, note: "Angel One's charges, taxes and the bid-ask gap are in every trade" }
-      : v.label === "Market data" ? { ...v, note: "real one-minute option prices of those days; nothing here is live" } : v));
+    r.validation = r.validation.map((v) => (v.label === "Fees and slippage" ? { ...v, note: kit.fees }
+      : v.label === "Market data" ? { ...v, note: kit.data } : v));
   }
   return r;
 }
@@ -130,34 +146,34 @@ function part(m: Model, top: boolean): { rows: Rec[]; board: RiskBoard } {
 }
 
 const own = (r: BtFile["rows"][number], n: number): VerRow => ({ ...r, n, of: n, what: "", ready: true, open: 0, openPnl: 0, seen: null, unseen: null });
-function fromBacktest(f: BtFile): Model {
+function fromBacktest(f: BtFile, kit: Kit): Model {
   const late = f.days.filter((d) => d >= OI_FROM);
-  const rows = f.rows.map((r, n): Rec => ({ ...own(r, n), sessions: OI.has(r.id) ? late : f.days, live: false }));
-  const board = inWords(rankBoard(rows.map(input), NOW));
-  return { days: f.days, rows, board, recent: f.recent, positions: [], load: loadBtTrades, risk: async (r) => board.rows[r.key], topRecent: () => loadTopRecent("o") };
+  const rows = f.rows.map((r, n): Rec => ({ ...own(r, n), sessions: OI.has(r.id) ? late : f.days, live: false, kit }));
+  const board = inWords(rankBoard(rows.map(input), kit.now), kit);
+  return { days: f.days, rows, board, recent: f.recent, positions: [], load: (r) => loadBtTrades(r, kit), risk: async (r) => board.rows[r.key], topRecent: () => loadTopRecent("o") };
 }
-async function fromVersions(): Promise<Model> {
-  const f = await loadVersions();
+async function fromVersions(kit: Kit): Promise<Model> {
+  const f = await loadVersions(kit);
   const late = f.days.filter((d) => d >= OI_FROM);
-  const rows = f.rows.map((r): Rec => ({ ...r, sessions: OI.has(r.id.split("-OPT")[0]) ? late : f.days, live: false }));
-  return { days: f.days, rows, board: f.board, recent: f.recent, positions: [], split: f.split, orig: f.orig, ofDays: f.ofDays, load: loadVerTrades, topRecent: () => loadTopRecent("v"), risk: async (r) => {
-    await loadVerDays([r]);
-    const d = verDaysOf(r.n), q = f.board.rows[r.key];
+  const rows = f.rows.map((r): Rec => ({ ...r, sessions: OI.has(r.id.split("-OPT")[0]) ? late : f.days, live: false, kit }));
+  return { days: f.days, rows, board: f.board, recent: f.recent, positions: [], split: f.split, orig: f.orig, ofDays: f.ofDays, load: (r) => loadVerTrades(r, kit), topRecent: () => loadTopRecent("v"), risk: async (r) => {
+    await loadVerDays([r], kit);
+    const d = verDaysOf(r.n, kit), q = f.board.rows[r.key];
     if (!d) return undefined;
-    const x = input({ ...r, days: d.days }), full = testWords(riskRow(x, factorValues(x, "2026-12-18"), (k) => d.pct[FACTORS.findIndex((y) => y.key === k)], f.board.srBenchmark));
+    const x = input({ ...r, days: d.days }), full = testWords(riskRow(x, factorValues(x, kit.asof), (k) => d.pct[FACTORS.findIndex((y) => y.key === k)], f.board.srBenchmark), kit);
     return { ...full, rank: q.rank };
   } };
 }
-let before: { set: View; rows: Map<string, Rec> } | null = null;
-async function fromPaper(view: View, status: PaperStatus): Promise<Model> {
-  const f = await loadPaper(view, status);
-  const old = before?.set === view ? before.rows : null;
+let before: { set: string; rows: Map<string, Rec> } | null = null;
+async function fromPaper(view: View, status: PaperStatus, kit: Kit): Promise<Model> {
+  const f = await loadPaper(view, status, kit), set = `${kit.tab}${view}`;
+  const old = before?.set === set ? before.rows : null;
   const rows = f.rows.map((r): Rec => {                             // a row in which nothing happened stays the same one, and is not drawn again
     const o = old?.get(r.key);
-    return o && o.trades === r.trades && o.pnl === r.pnl && o.open === r.open && o.skipped === r.skipped && o.sessions.length === f.days.length ? o : { ...r, sessions: f.days, live: true };
+    return o && o.trades === r.trades && o.pnl === r.pnl && o.open === r.open && o.skipped === r.skipped && o.sessions.length === f.days.length ? o : { ...r, sessions: f.days, live: true, kit };
   });
-  before = { set: view, rows: new Map(rows.map((r) => [r.key, r])) };
-  const load = (r: Rec) => loadPaperTrades(view, r, status), topRecent = () => loadPaperRecent(view, rows.filter((r) => inTop(r.source)), status);
+  before = { set, rows: new Map(rows.map((r) => [r.key, r])) };
+  const load = (r: Rec) => loadPaperTrades(view, r, status, kit), topRecent = () => loadPaperRecent(view, rows.filter((r) => inTop(r.source)), status);
   const inputs = rows.map(input);
   const a = view === "v" ? await ask({ inputs }) : null;
   if (a && "ids" in a) return { days: f.days, rows, board: thin(a, rows), recent: f.recent, positions: f.positions, status, load, topRecent, risk: async (r) => { const b = await ask({ row: r.key }); return b && "row" in b ? b.risk ?? undefined : undefined; } };
@@ -168,8 +184,8 @@ async function fromPaper(view: View, status: PaperStatus): Promise<Model> {
 const last = new Map<string, { m: Model; tag: string }>();
 
 /** One list. The two years are read once; the paper trading is looked at every minute while the page is open. */
-function useModel(view: View, mode: Mode) {
-  const list = `${view}${mode}`;
+function useModel(view: View, mode: Mode, kit: Kit) {
+  const list = `${kit.tab}${view}${mode}`;
   const [m, setM] = useState<Model | null>(() => last.get(list)?.m ?? null);
   const [err, setErr] = useState<string | null>(null);
   const [soon, setSoon] = useState(false);
@@ -178,18 +194,18 @@ function useModel(view: View, mode: Mode) {
     const say = (e: unknown) => { if (on) setErr(e instanceof Error ? e.message : "The files could not be read."); };
     if (mode === "test") {
       if (last.has(list)) return;
-      (view === "o" ? loadBacktest().then(fromBacktest) : fromVersions()).then((x) => { last.set(list, { m: x, tag }); if (on) setM(x); }).catch(say);
+      (view === "o" ? loadBacktest(kit).then((f) => fromBacktest(f, kit)) : fromVersions(kit)).then((x) => { last.set(list, { m: x, tag }); if (on) setM(x); }).catch(say);
       return () => { on = false; };
     }
     const look = async () => {
       if (document.hidden) return;
       try {
-        const st = await paperStatus();
+        const st = await paperStatus(kit);
         if (!on) return;
         if (!st || !st.days.length) { setSoon(true); setErr(null); return; }
         const t = `${st.asof}|${st.seal[view]}`;
         if (t !== tag) {
-          const x = await fromPaper(view, st);
+          const x = await fromPaper(view, st, kit);
           if (!on) return;
           tag = t;
           last.set(list, { m: x, tag });
@@ -202,7 +218,7 @@ function useModel(view: View, mode: Mode) {
     const every = setInterval(look, 60000);
     document.addEventListener("visibilitychange", look);
     return () => { on = false; clearInterval(every); document.removeEventListener("visibilitychange", look); };
-  }, [view, mode, list]);
+  }, [view, mode, list, kit]);
   return { m, err, soon };
 }
 
@@ -210,7 +226,7 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
   const cell = useRef<HTMLTableCellElement>(null);
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
   useLayoutEffect(() => { setRowDays(cell.current, { days: r.days, capital: r.capital }); }, [r]);
-  const pick = useMemo<RowPick>(() => ({ board: `premium-${r.live ? "paper28" : "backtest"}|in_options${r.what ? "|versions" : ""}`, id: r.key, code: r.id, name: r.what || r.name, market: r.market, capital: r.capital, words: r.live ? PAPER : BACKTEST,
+  const pick = useMemo<RowPick>(() => ({ board: `premium-${r.live ? "paper28" : "backtest"}|${r.kit.tab}${r.what ? "|versions" : ""}`, id: r.key, code: r.id, name: r.what || r.name, market: r.market, capital: r.capital, words: r.live ? PAPER : BACKTEST,
     days: r.ready ? r.days : null, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, load]);
   const c = dayCounts(r.days), k = Math.max(r.sessions.length, 1), ret = (100 * r.pnl) / r.capital, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0;
   const days = (more: boolean) => (<>
@@ -278,7 +294,7 @@ type By = "rank" | "pnl" | "unseen" | "win" | "trades";
 const PICKS: [Pick, string][] = [["all", "All"], ["up", "In profit"], ["down", "In loss"], ["both", "In profit in both periods"], ["open", "Open now"], ["none", "No trade"]];
 const fits = (r: Rec, p: Pick) => (p === "all" ? true : p === "up" ? r.pnl > 0 : p === "down" ? r.pnl < 0 : p === "none" ? !r.trades && !r.open : p === "open" ? r.open > 0 : (r.seen?.pnl ?? 0) > 0 && (r.unseen?.pnl ?? 0) > 0);
 
-type Props = { study: string; setStudy: (s: string) => void; locked?: boolean;
+type Props = { tab?: BoardTab; study: string; setStudy: (s: string) => void; locked?: boolean;
   order: string[];                       // the study chips' order, as on the live board
   label: (s: string) => string };        // a study's name, as on the live board
 
@@ -287,6 +303,7 @@ export default function BacktestBoard(props: Props) {
   const [mode, setMode] = useState<Mode>("test");
   const [picked, setPicked] = useState(inTop(props.study));           // the Top Grade tab; a board locked to that study is that tab
   const top = props.locked ? inTop(props.study) : picked, apart = top && !props.locked;
+  const kit = KITS[props.tab ?? "in_options"];
   const list = (v: View) => { setView(v); setPicked(false); if (inTop(props.study) && !props.locked) props.setStudy("all"); };
   const tab = (on: boolean, go: () => void, name: string, note: string) => (
     <button role="tab" aria-selected={on} className={`sg-subtab${on ? " on" : ""}`} onClick={go}>{name}{note && <span className="sg-count">{note}</span>}</button>
@@ -295,9 +312,9 @@ export default function BacktestBoard(props: Props) {
     <div className="sg-seg">
       <div className="bt-tabs">
         <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Which strategies">
-          {tab(view === "o" && !apart, () => list("o"), "Original strategies", props.locked ? "" : size("o", false))}
-          {tab(view === "v" && !apart, () => list("v"), "10 Optimized Versions of each", props.locked ? "" : size("v", false))}
-          {!props.locked && tab(top, () => { if (!picked) { setPicked(true); setView("o"); } }, "Top Grade Strategies", IN.format(TOP_N * 11))}
+          {tab(view === "o" && !apart, () => list("o"), "Original strategies", props.locked ? "" : size("o", false, kit))}
+          {tab(view === "v" && !apart, () => list("v"), "10 Optimized Versions of each", props.locked ? "" : size("v", false, kit))}
+          {!props.locked && hasTop(kit) && tab(top, () => { if (!picked) { setPicked(true); setView("o"); } }, "Top Grade Strategies", IN.format(TOP_N * 11))}
         </div>
         <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Backtest or paper trading">
           {tab(mode === "test", () => setMode("test"), "Backtest", "last 2 years")}
@@ -306,11 +323,11 @@ export default function BacktestBoard(props: Props) {
       </div>
       {apart && (
         <div className="sg-subtabs sg-studytabs sg-grouptabs" role="tablist" aria-label="Top Grade Strategies">
-          {tab(view === "o", () => setView("o"), "Top Grade: original strategies", size("o", true))}
-          {tab(view === "v", () => setView("v"), "Top Grade: 10 Optimized Versions of each", size("v", true))}
+          {tab(view === "o", () => setView("o"), "Top Grade: original strategies", size("o", true, kit))}
+          {tab(view === "v", () => setView("v"), "Top Grade: 10 Optimized Versions of each", size("v", true, kit))}
         </div>
       )}
-      <Board key={`${view}${mode}${top}`} view={view} mode={mode} top={top} {...props} />
+      <Board key={`${kit.tab}${view}${mode}${top}`} kit={kit} view={view} mode={mode} top={top} {...props} />
       <style jsx global>{`
         .bt-tabs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
         .bt-cal { margin-top: 16px; }
@@ -326,11 +343,25 @@ export default function BacktestBoard(props: Props) {
   );
 }
 
-function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, label: given }: Props & { view: View; mode: Mode; top: boolean }) {
+/** How the Options & F&O accounts are priced, under their table. */
+function FootOptions({ vers, test, top }: { vers: boolean; test: boolean; top: boolean }) {
+  return (
+    <>
+      {"Each account starts with the same money as its main paper account and sizes trades by the paper desk's own rules; a strategy that names its own lots keeps them. "}
+      {vers ? "A version looks at the price once a minute and leaves at that minute's own quote. One that sells options keeps about 9% of the contract's value blocked, as a broker does. The arrows and filters over the table work on the rows shown; the boxes above it work on all. "
+        : test && !top ? "The Top 10 strategies are shown at 1 lot a trade here. " : ""}
+      {test ? "Prices are saved one-minute option prices with a measured bid-ask gap. "
+        : "Bought at the recorded ask and sold at the recorded bid, 5 paise worse each time, after Angel One's charges. "}
+      {"Brokerage is counted as Angel One takes it, ₹20 an order whatever its size. The Strategies tab counts it for every lot, so the same trade shows a little less there. The number of units follows the account's money, so it can differ between two accounts. If an account's money runs out, it stops."}
+    </>
+  );
+}
+
+function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, order, label: given }: Props & { kit: Kit; view: View; mode: Mode; top: boolean }) {
   const vers = view === "v", test = mode === "test";
   const study = top ? TOP : inTop(chosenStudy) ? "all" : chosenStudy, whole = top || study === "all";      // whole: every row of this tab
   const label = (s: string) => NAMES[s] ?? given(s);
-  const { m, err, soon } = useModel(view, mode);
+  const { m, err, soon } = useModel(view, mode, kit);
   const [pick, setPick] = useState<Pick>("all");
   const [find, setFind] = useState("");
   const [best, setBest] = useState(false);
@@ -366,14 +397,14 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
   const pages = vers ? Math.max(1, Math.ceil(list.length / PAGE)) : 1, at = Math.min(page, pages - 1);
   const cut = useMemo(() => (vers ? list.slice(at * PAGE, (at + 1) * PAGE) : list), [vers, list, at]);
   useEffect(() => {                                                  // the versions' days: only of the rows on screen
-    if (!vers || !test || !cut.some((r) => !verDaysOf(r.n))) return;
+    if (!vers || !test || !cut.some((r) => !verDaysOf(r.n, kit))) return;
     let on = true;
-    loadVerDays(cut).then(() => { if (on) startTransition(() => setGot((x) => x + 1)); }).catch(() => {});
+    loadVerDays(cut, kit).then(() => { if (on) startTransition(() => setGot((x) => x + 1)); }).catch(() => {});
     return () => { on = false; };
-  }, [vers, test, cut]);
+  }, [vers, test, cut, kit]);
   const shown = cut.map((r) => {
     if (r.ready) return r;
-    const had = done.current.get(r.n), d = had ? null : verDaysOf(r.n);
+    const had = done.current.get(r.n), d = had ? null : verDaysOf(r.n, kit);
     if (d) done.current.set(r.n, { ...r, days: d.days, ready: true });
     return done.current.get(r.n) ?? r;
   });
@@ -388,9 +419,9 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
         if (x) { x.pnl += d.pnl; x.trades = (x.trades ?? 0) + (d.trades ?? 0); x.wins = (x.wins ?? 0) + (d.wins ?? 0); } else day.set(d.date, { ...d });
       }
     }
-    const chosen = mine.filter((r) => CHOSEN.has(r.source)), rest = chosen.reduce((s, r) => s + r.pnl, 0);
+    const chosen = mine.filter((r) => kit.chosen.has(r.source)), rest = chosen.reduce((s, r) => s + r.pnl, 0);
     // the versions in the months their choice had not seen, beside their originals; the originals picked on those same months are left out
-    const mixed = chosen.length > 0 && chosen.length < mine.length, fair = m?.orig ? (mixed ? mine.filter((r) => !CHOSEN.has(r.source)) : mine).filter((r) => r.unseen?.trades) : [];
+    const mixed = chosen.length > 0 && chosen.length < mine.length, fair = m?.orig ? (mixed ? mine.filter((r) => !kit.chosen.has(r.source)) : mine).filter((r) => r.unseen?.trades) : [];
     const from = [...new Set(fair.map((r) => r.of))].map((i) => m!.orig![i]).filter((x) => x[1] > 0);
     const share = (up: number, of: number) => (of ? `${Math.round((100 * up) / of)}%` : "none"), each = (x: number, of: number) => inr(of ? x / of : 0);
     const later = fair.reduce((s, r) => s + r.unseen!.pnl, 0), theirs = from.reduce((s, x) => s + x[0], 0);
@@ -398,7 +429,7 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
       seen: mine.reduce((s, r) => s + (r.seen?.pnl ?? 0), 0), unseen: later, unseenUp: share(fair.filter((r) => r.unseen!.pnl > 0).length, fair.length), unseenEach: each(later, fair.length),
       origUp: share(from.filter((x) => x[0] > 0).length, from.length), origEach: each(theirs, from.length),
       days: m?.ofDays ? m.ofDays((s) => inTop(s) === top && (whole || s === study)) : [...day.values()].sort((a, b) => a.date.localeCompare(b.date)) };
-  }, [mine, m, study, top, whole]);
+  }, [mine, m, study, top, whole, kit]);
   const byKey = useMemo(() => new Map(recs.map((r) => [r.key, r])), [recs]);
   const open = useCallback((key: string) => setOpenKey(key), []);
   const close = useCallback(() => setOpenKey(null), []);
@@ -415,9 +446,9 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
     const q = risk?.key === r.key ? risk.row : null, last = r.sessions[r.sessions.length - 1];
     const rules = r.what ? ` This version of ${r.id.split("-OPT")[0]}: ${r.what}.` : "";
     return { id: r.id, name: r.what || r.name, capital: r.capital, mkt: r.mkt, market: r.market, channel: r.channel, stamp: m.status ? `${m.status.asof}` : "backtest", risk: q ? { row: q, n: board.n } : undefined,
-      own: test ? { load: () => m.load(r), trade: "backtest trade", until: last, basis: "the money the account starts with", source: "Backtest from saved one-minute option prices; nothing here is live.",
+      own: test ? { load: () => m.load(r), trade: "backtest trade", until: last, basis: "the money the account starts with", source: kit.tab === "in_options" ? "Backtest from saved one-minute option prices; nothing here is live." : `Backtest ${kit.prices}; nothing here is live.`,
         note: `Backtest, ${long(r.sessions[0])} to ${long(last)}.${rules} ${about(r)} Returns are the net P&L, after all charges, of all ${IN.format(r.trades)} trades, on ${rupees(r.capital)}. Good results in the past are no proof for the future.` }
-        : { load: () => m.load(r), basis: "the money the account started with", source: "Paper trading on the option quotes this app records every minute; no real order is placed." } };
+        : { load: () => m.load(r), basis: "the money the account started with", source: kit.tab === "in_options" ? "Paper trading on the option quotes this app records every minute; no real order is placed." : "Paper trading on the live prices this app records; no real order is placed." } };
   }, [openKey, byKey, board, m, risk, test]);
   const [topNew, setTopNew] = useState<BtRecent[] | null>(null);      // the Top Grade tab's newest trades: a small file, or its accounts' own
   useEffect(() => {
@@ -433,9 +464,9 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
   const title = vers ? "10 Optimized Versions" : "Backtested Results", heading = `${top && !locked ? "Top Grade Strategies · " : ""}${title}${test ? "" : ", paper trading"}`;
   if (err && !m) return <GlassPanel title={heading}><p className="ps-foot ps-neg">{err}</p></GlassPanel>;
   if (soon && !m) return (
-    <GlassPanel title={heading} note="starts Monday 28 Dec 2026, 9:15">
-      <p className="ps-foot">{`${top ? `The ${size(view, true)} Top Grade` : `All ${size(view, false)}`} ${vers ? "versions" : "strategies"} are set up, each with its own fresh account. `}
-        They start paper trading on Monday 28 December 2026 at 9:15, and their trades show here every two minutes. No real money is used.</p>
+    <GlassPanel title={heading} note={`starts ${kit.start}`}>
+      <p className="ps-foot">{`${top ? `The ${size(view, true, kit)} Top Grade` : `All ${size(view, false, kit)}`} ${vers ? "versions" : "strategies"} are set up, each with its own fresh account. `}
+        They start paper trading on {kit.start}, and their trades show here every two minutes. No real money is used.</p>
     </GlassPanel>
   );
   if (!m || !board) return <GlassPanel title={heading}><p className="ps-foot">{test ? "Loading the backtested results…" : "Loading the paper trades…"}</p></GlassPanel>;
@@ -450,7 +481,7 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
     const trs = Array.from(table.current?.tBodies[0]?.rows ?? []).filter((tr) => !tr.hasAttribute("data-lbf-hide"));
     const rows = vers ? list : full ? trs.map((tr) => byKey.get(tr.dataset.btKey ?? "")).filter((r): r is Rec => !!r) : list;
     const months = vers && test ? [] : [...new Set(m.days.map((d) => d.slice(0, 7)))];
-    saveCsv(`${top ? "top_grade_" : ""}${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
+    saveCsv(`${top ? "top_grade_" : hasTop(kit) ? "" : `${kit.tab.replace("in_", "")}_`}${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
       ...(vers && test ? [] : ["Win days", "Loss days", "Win days (% of days with a trade)"]), "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]),
       ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days", "Avg daily return (%)", "Avg daily profit (Rs)",
       "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`), "How it was priced"],
@@ -491,7 +522,7 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
           {" None is proven; the paper trading shows what they do from here."}
         </span>}
         {test && !vers && !top && <span>
-          <b>{`Past results, ${from} to ${to}, on real option prices, after all charges.`}</b>{" These are not the paper trades. None of these strategies is proven, and a high rank here can be luck: the best of "}
+          <b>{`Past results, ${from} to ${to}, ${kit.prices}, after all charges.`}</b>{" These are not the paper trades. None of these strategies is proven, and a high rank here can be luck: the best of "}
           {`${IN.format(recs.length)} will always look good. The Status column says how each one was priced.`}
         </span>}
         {test && vers && !top && <span>
@@ -519,14 +550,14 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
       <div className="pd-tiles">
         {tile(vers ? "Versions" : "Strategies", IN.format(mine.length), test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : `${IN.format(all.traded)} have traded, ${IN.format(mine.length - all.traded)} waiting`)}
         {tile("P&L, after costs", inr(all.pnl), !test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : vers ? `${inr(all.seen)} of it in the months they were chosen on: that part proves nothing` : all.mixed ? `without the ${IN.format(all.chosen)} picked on these same days: ${inr(all.rest)}` : all.cap ? `${pct((100 * all.pnl) / all.cap)} of all their money${top ? "; picked on these same days" : ""}` : "", tone(all.pnl))}
-        {test && vers && tile(`Unseen months, from ${newFrom}`, inr(all.unseen), `${all.unseenUp} in profit, ${all.unseenEach} an account. Their originals: ${all.origUp} in profit, ${all.origEach} an account${all.mixed ? " (Top 10 left out)" : ""}${top ? ", but picked on these months too" : ""}`, tone(all.unseen))}
+        {test && vers && tile(`Unseen months, from ${newFrom}`, inr(all.unseen), `${all.unseenUp} in profit, ${all.unseenEach} an account. Their originals: ${all.origUp} in profit, ${all.origEach} an account${all.mixed ? (hasTop(kit) ? " (Top 10 left out)" : " (those picked on these same years left out)") : ""}${top ? ", but picked on these months too" : ""}`, tone(all.unseen))}
         {!test && tile("Open now", IN.format(all.open), all.open ? `${inr(all.openPnl)} so far` : "no open position")}
         {tile("Trades", IN.format(all.trades), all.trades ? `${((100 * all.wins) / all.trades).toFixed(1)}% won` : "none")}
         {tile(test ? "Market days tested" : "Market days", m.days.length, test ? `${from} to ${to}` : `since ${long(PAPER_FROM)}; as of ${asof.slice(11, 16)}, ${long(asof.slice(0, 10))}`)}
       </div>
 
       {all.days.length > 0 && (
-        <GlassPanel title="Daily performance" note={`${study === "all" ? `every ${vers ? "version" : "strategy"} of Options & F&O together, without Top Grade` : `${label(study)} together`}, ${test ? "backtest" : "paper trading"}`}>
+        <GlassPanel title="Daily performance" note={`${study === "all" ? `every ${vers ? "version" : "strategy"} of ${kit.place} together${hasTop(kit) ? ", without Top Grade" : ""}` : `${label(study)} together`}, ${test ? "backtest" : "paper trading"}`}>
           <DayBlock days={all.days.slice(-60)} capital={all.cap} title={`All ${IN.format(mine.length)} together, ${all.days.length > 60 ? "the last 60 days" : "every day"}`} note={test ? "backtest" : "closed trades"} />
           <div className="bt-cal"><DayCalendar days={all.days} months={3} capital={all.cap} basis={`their combined money (${rupees(all.cap)})`} rest="each row's own calendar shows every month" /></div>
           <p className="ps-foot">Each day adds up the net P&amp;L of every trade these {vers ? "versions" : "strategies"} took that day. Each row below has its own full calendar and curve.</p>
@@ -550,7 +581,7 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
             {pager}
           </div>
         )}
-        <RiskRankNote board={board} loaded={recs.length} total={recs.length} failed={0} scope={`against all ${IN.format(m.rows.length)} ${vers ? "versions" : "strategies"}, Top Grade included`} ids={ids}
+        <RiskRankNote board={board} loaded={recs.length} total={recs.length} failed={0} scope={`against all ${IN.format(m.rows.length)} ${vers ? "versions" : "strategies"}${hasTop(kit) ? ", Top Grade included" : ""}`} ids={ids}
           foot={test ? <p className="ps-foot">The daily series has one value for each market day of the test, zero on a day without a trade. A trade counts on the day it was opened. The luck check counts only the {IN.format(m.rows.length)} {vers ? "versions" : "strategies"} of this module; many more were tried before these were chosen, so it is too kind.</p>
             : <p className="ps-foot">Every account started on 28 December 2026, so for the first three months the rank rests on few days. A trade counts on the day it was opened; open positions count at the last price.</p>} />
         {!list.length ? <p className="ps-foot">No {vers ? "version" : "strategy"} fits this filter.</p> : (<>
@@ -567,12 +598,8 @@ function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, l
           {pager}
           <p className="ps-foot"><DayLegend /></p>
           <p className="ps-foot">
-            {"Each account starts with the same money as its main paper account and sizes trades by the paper desk's own rules; a strategy that names its own lots keeps them. "}
-            {vers ? "A version looks at the price once a minute and leaves at that minute's own quote. One that sells options keeps about 9% of the contract's value blocked, as a broker does. The arrows and filters over the table work on the rows shown; the boxes above it work on all. "
-              : test && !top ? "The Top 10 strategies are shown at 1 lot a trade here. " : ""}
-            {test ? "Prices are saved one-minute option prices with a measured bid-ask gap. "
-              : "Bought at the recorded ask and sold at the recorded bid, 5 paise worse each time, after Angel One's charges. "}
-            {"Brokerage is counted as Angel One takes it, ₹20 an order whatever its size. The Strategies tab counts it for every lot, so the same trade shows a little less there. The number of units follows the account's money, so it can differ between two accounts. If an account's money runs out, it stops."}
+            {hasTop(kit) ? <FootOptions vers={vers} test={test} top={top} />
+              : `${kit.size}${vers ? "The arrows and filters over the table work on the rows shown; the boxes above it work on all. " : ""}If an account's money runs out, it stops.`}
           </p>
         </>)}
       </GlassPanel>
