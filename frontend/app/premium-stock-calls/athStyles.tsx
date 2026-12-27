@@ -174,6 +174,8 @@ export default function AthStyles() {
         .ath-checks { padding: 6px 14px 12px; }
         .psc-date select { max-width: none; }
         .ath-bar-r > .psc-dim { display: none; }
+        .psc-callbar { gap: 8px; }
+        .psc-callbar .psc-btn, .psc-callbar a { padding-left: 11px; padding-right: 11px; font-size: 12.5px; white-space: nowrap; }
       }
     `}</style>
   );
