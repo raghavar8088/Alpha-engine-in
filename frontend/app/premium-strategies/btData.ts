@@ -36,7 +36,10 @@ export function once<T>(key: string, load: () => Promise<T>): Promise<T> {
 const PARTS = ", part sold at the first target";
 export const reasonOf = (w: string) => (w.endsWith(PARTS) ? `${REASON_LABEL[w.slice(0, -PARTS.length)] ?? w.slice(0, -PARTS.length)}${PARTS} (average price)` : w);
 
-type RawIndex = { days: string[]; rows: RawRow[]; why: string[]; recent: [string, string, string, number, number, number, number, number, number, number, string][] };
+type RawRecent = [string, string, string, number, number, number, number, number, number, number, string];
+type RawIndex = { days: string[]; rows: RawRow[]; why: string[]; recent: RawRecent[] };
+/** One of a file's newest trades, as the board shows it. */
+export const ofBacktest = (t: RawRecent): BtRecent => ({ id: t[0], mkt: t[1], sym: t[2], side: t[3], qty: t[4], entryT: t[5], exitT: t[6], entry: t[7], exit: t[8], pnl: t[9], why: reasonOf(t[10]) });
 const loadIndex = () => once("index", () => read<RawIndex>("index"));
 
 /** Who the 1,746 strategies are, in the files' own order: the other boards count their accounts by it. */
@@ -55,8 +58,7 @@ export function loadBacktest(): Promise<BtFile> {
       return { key: `${r[0]}|${r[1]}`, id: r[0], mkt: r[1], market: r[2], source: r[3], name: r[4], channel: r[5], capital: r[6], trades: r[7], wins: r[8], pnl: r[9],
         won: r[10], lost: r[11], over: r[12], skipped: r[13], skipWhy: r[14], shard: r[15], at: r[16], first: r[17], last: r[18], days };
     });
-    return { days: ix.days, rows, why: ix.why, recent: ix.recent.map((t) => ({ id: t[0], mkt: t[1], sym: t[2], side: t[3], qty: t[4], entryT: t[5], exitT: t[6], entry: t[7],
-      exit: t[8], pnl: t[9], why: reasonOf(t[10]) })) };
+    return { days: ix.days, rows, why: ix.why, recent: ix.recent.map(ofBacktest) };
   });
 }
 

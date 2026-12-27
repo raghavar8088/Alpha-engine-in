@@ -8,6 +8,9 @@
 // The same day, his next two asks: "inside this tab create one more sub tab ... 10 optimized strategy versions ... with the same structure and the
 // features", and all of them on paper from Monday. So this is one board for four lists: the strategies of the backtest or the 10 versions of each
 // (verData.ts), each with its two years or with its paper trading since 28 Dec 2026, from fresh accounts. The versions come 200 rows at a time.
+//
+// And in the evening: the Top Grade strategies (TGN, picked on these same two years) out of both lists and in a tab of their own, "Top Grade Strategies",
+// with the same two lists inside it. Every other tab counts, ranks and adds up without them.
 import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
@@ -23,7 +26,7 @@ import { MONTHS, inr, istTime, pct, price, rupees, tone } from "./format";
 import { FACTORS, factorValues, rankBoard, riskRow, type RiskBoard, type RiskInput, type RiskRow, type Tier } from "./rankEngine";
 import type { RankAnswer, RankAsk } from "./rankWorker";
 import { useRowSeen } from "./rowSeen";
-import { OI, OI_FROM, PAPER_FROM, loadPaper, loadPaperTrades, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
+import { OI, OI_FROM, PAPER_FROM, loadPaper, loadPaperRecent, loadPaperTrades, loadTopRecent, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
 
 const NOW = Date.parse("2026-12-18T06:00:00Z");        // the morning after the test's last day
 const FIRST = 40;                                       // rows drawn at once; the rest follow without holding the page up
@@ -32,6 +35,11 @@ const long = (iso: string) => (iso ? `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5
 const INDEX = new Set(["NIFTY", "BANKNIFTY", "NIFTY_D"]);
 /** Picked because they did best on these same two years: their results here say nothing about the next ones. */
 const CHOSEN = new Set(["nifty_top_grade", "nifty_top10"]);
+/** The study with a tab of its own, and how many of the 1,746 are its. */
+const TOP = "nifty_top_grade", ALL_N = 1746, TOP_N = 21;
+const inTop = (study: string) => study === TOP;
+/** How many rows a list has: `v` the versions, `top` the Top Grade tab. */
+const size = (v: View, top: boolean) => IN.format((top ? TOP_N : ALL_N - TOP_N) * (v === "v" ? 10 : 1));
 /** Two studies the live board has no name for yet. */
 const NAMES: Record<string, string> = { yt592_videos: "592 NIFTY videos", yt200_videos: "NIFTY option buying, new videos" };
 /** How a row was priced, and what to know before trusting it. */
@@ -110,20 +118,29 @@ function ask(q: RankAsk): Promise<RankAnswer | null> {
 
 /** What a board shows, whichever list it is. */
 type Model = { days: string[]; rows: Rec[]; board: RiskBoard; recent: BtRecent[]; positions: BtRecent[]; status?: PaperStatus; split?: number; orig?: [number, number][];
-  ofDays?: (study: string) => StripDay[]; load: (r: Rec) => Promise<DbdTrade[]>; risk: (r: Rec) => Promise<RiskRow | undefined> };
+  ofDays?: (has: (study: string) => boolean) => StripDay[]; load: (r: Rec) => Promise<DbdTrade[]>; risk: (r: Rec) => Promise<RiskRow | undefined>;
+  topRecent: () => Promise<BtRecent[]> };                          // the newest closed trades of the Top Grade rows: `recent` holds the newest of all
+
+/** One tab's share of a list: the Top Grade rows, or all the others, in the list's own order and numbered from 1. The scores stay those against the whole list. */
+function part(m: Model, top: boolean): { rows: Rec[]; board: RiskBoard } {
+  const rows = m.rows.filter((r) => inTop(r.source) === top), counts: RiskBoard["counts"] = { S: 0, A: 0, B: 0, C: 0, D: 0, F: 0, U: 0 }, by: RiskBoard["rows"] = {};
+  const line = rows.map((r) => m.board.rows[r.key]).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+  line.forEach((q, i) => { by[q.id] = { ...q, rank: i + 1 }; counts[q.tier] += 1; });
+  return { rows, board: { ...m.board, rows: by, order: line.map((q) => q.id), counts, n: rows.length } };
+}
 
 const own = (r: BtFile["rows"][number], n: number): VerRow => ({ ...r, n, of: n, what: "", ready: true, open: 0, openPnl: 0, seen: null, unseen: null });
 function fromBacktest(f: BtFile): Model {
   const late = f.days.filter((d) => d >= OI_FROM);
   const rows = f.rows.map((r, n): Rec => ({ ...own(r, n), sessions: OI.has(r.id) ? late : f.days, live: false }));
   const board = inWords(rankBoard(rows.map(input), NOW));
-  return { days: f.days, rows, board, recent: f.recent, positions: [], load: loadBtTrades, risk: async (r) => board.rows[r.key] };
+  return { days: f.days, rows, board, recent: f.recent, positions: [], load: loadBtTrades, risk: async (r) => board.rows[r.key], topRecent: () => loadTopRecent("o") };
 }
 async function fromVersions(): Promise<Model> {
   const f = await loadVersions();
   const late = f.days.filter((d) => d >= OI_FROM);
   const rows = f.rows.map((r): Rec => ({ ...r, sessions: OI.has(r.id.split("-OPT")[0]) ? late : f.days, live: false }));
-  return { days: f.days, rows, board: f.board, recent: f.recent, positions: [], split: f.split, orig: f.orig, ofDays: f.ofDays, load: loadVerTrades, risk: async (r) => {
+  return { days: f.days, rows, board: f.board, recent: f.recent, positions: [], split: f.split, orig: f.orig, ofDays: f.ofDays, load: loadVerTrades, topRecent: () => loadTopRecent("v"), risk: async (r) => {
     await loadVerDays([r]);
     const d = verDaysOf(r.n), q = f.board.rows[r.key];
     if (!d) return undefined;
@@ -140,24 +157,28 @@ async function fromPaper(view: View, status: PaperStatus): Promise<Model> {
     return o && o.trades === r.trades && o.pnl === r.pnl && o.open === r.open && o.skipped === r.skipped && o.sessions.length === f.days.length ? o : { ...r, sessions: f.days, live: true };
   });
   before = { set: view, rows: new Map(rows.map((r) => [r.key, r])) };
-  const load = (r: Rec) => loadPaperTrades(view, r, status);
+  const load = (r: Rec) => loadPaperTrades(view, r, status), topRecent = () => loadPaperRecent(view, rows.filter((r) => inTop(r.source)), status);
   const inputs = rows.map(input);
   const a = view === "v" ? await ask({ inputs }) : null;
-  if (a && "ids" in a) return { days: f.days, rows, board: thin(a, rows), recent: f.recent, positions: f.positions, status, load, risk: async (r) => { const b = await ask({ row: r.key }); return b && "row" in b ? b.risk ?? undefined : undefined; } };
+  if (a && "ids" in a) return { days: f.days, rows, board: thin(a, rows), recent: f.recent, positions: f.positions, status, load, topRecent, risk: async (r) => { const b = await ask({ row: r.key }); return b && "row" in b ? b.risk ?? undefined : undefined; } };
   const board = rankBoard(inputs);
-  return { days: f.days, rows, board, recent: f.recent, positions: f.positions, status, load, risk: async (r) => board.rows[r.key] };
+  return { days: f.days, rows, board, recent: f.recent, positions: f.positions, status, load, topRecent, risk: async (r) => board.rows[r.key] };
 }
+/** Each list as it was last worked out, so the way from one tab to another does not work it out again. */
+const last = new Map<string, { m: Model; tag: string }>();
 
 /** One list. The two years are read once; the paper trading is looked at every minute while the page is open. */
 function useModel(view: View, mode: Mode) {
-  const [m, setM] = useState<Model | null>(null);
+  const list = `${view}${mode}`;
+  const [m, setM] = useState<Model | null>(() => last.get(list)?.m ?? null);
   const [err, setErr] = useState<string | null>(null);
   const [soon, setSoon] = useState(false);
   useEffect(() => {
-    let on = true, tag = "";
+    let on = true, tag = last.get(list)?.tag ?? "";
     const say = (e: unknown) => { if (on) setErr(e instanceof Error ? e.message : "The files could not be read."); };
     if (mode === "test") {
-      (view === "o" ? loadBacktest().then(fromBacktest) : fromVersions()).then((x) => { if (on) setM(x); }).catch(say);
+      if (last.has(list)) return;
+      (view === "o" ? loadBacktest().then(fromBacktest) : fromVersions()).then((x) => { last.set(list, { m: x, tag }); if (on) setM(x); }).catch(say);
       return () => { on = false; };
     }
     const look = async () => {
@@ -171,6 +192,7 @@ function useModel(view: View, mode: Mode) {
           const x = await fromPaper(view, st);
           if (!on) return;
           tag = t;
+          last.set(list, { m: x, tag });
           startTransition(() => setM(x));
         }
         setSoon(false); setErr(null);
@@ -180,7 +202,7 @@ function useModel(view: View, mode: Mode) {
     const every = setInterval(look, 60000);
     document.addEventListener("visibilitychange", look);
     return () => { on = false; clearInterval(every); document.removeEventListener("visibilitychange", look); };
-  }, [view, mode]);
+  }, [view, mode, list]);
   return { m, err, soon };
 }
 
@@ -263,6 +285,9 @@ type Props = { study: string; setStudy: (s: string) => void; locked?: boolean;
 export default function BacktestBoard(props: Props) {
   const [view, setView] = useState<View>("o");
   const [mode, setMode] = useState<Mode>("test");
+  const [picked, setPicked] = useState(inTop(props.study));           // the Top Grade tab; a board locked to that study is that tab
+  const top = props.locked ? inTop(props.study) : picked, apart = top && !props.locked;
+  const list = (v: View) => { setView(v); setPicked(false); if (inTop(props.study) && !props.locked) props.setStudy("all"); };
   const tab = (on: boolean, go: () => void, name: string, note: string) => (
     <button role="tab" aria-selected={on} className={`sg-subtab${on ? " on" : ""}`} onClick={go}>{name}{note && <span className="sg-count">{note}</span>}</button>
   );
@@ -270,15 +295,22 @@ export default function BacktestBoard(props: Props) {
     <div className="sg-seg">
       <div className="bt-tabs">
         <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Which strategies">
-          {tab(view === "o", () => setView("o"), "Original strategies", props.locked ? "" : "1,746")}
-          {tab(view === "v", () => setView("v"), "10 Optimized Versions of each", props.locked ? "" : "17,460")}
+          {tab(view === "o" && !apart, () => list("o"), "Original strategies", props.locked ? "" : size("o", false))}
+          {tab(view === "v" && !apart, () => list("v"), "10 Optimized Versions of each", props.locked ? "" : size("v", false))}
+          {!props.locked && tab(top, () => { if (!picked) { setPicked(true); setView("o"); } }, "Top Grade Strategies", IN.format(TOP_N * 11))}
         </div>
         <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Backtest or paper trading">
           {tab(mode === "test", () => setMode("test"), "Backtest", "last 2 years")}
           {tab(mode === "paper", () => setMode("paper"), "Paper trading", "from 28 Dec 2026")}
         </div>
       </div>
-      <Board key={`${view}${mode}`} view={view} mode={mode} {...props} />
+      {apart && (
+        <div className="sg-subtabs sg-studytabs sg-grouptabs" role="tablist" aria-label="Top Grade Strategies">
+          {tab(view === "o", () => setView("o"), "Top Grade: original strategies", size("o", true))}
+          {tab(view === "v", () => setView("v"), "Top Grade: 10 Optimized Versions of each", size("v", true))}
+        </div>
+      )}
+      <Board key={`${view}${mode}${top}`} view={view} mode={mode} top={top} {...props} />
       <style jsx global>{`
         .bt-tabs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
         .bt-cal { margin-top: 16px; }
@@ -294,8 +326,9 @@ export default function BacktestBoard(props: Props) {
   );
 }
 
-function Board({ view, mode, study, setStudy, locked, order, label: given }: Props & { view: View; mode: Mode }) {
+function Board({ view, mode, top, study: chosenStudy, setStudy, locked, order, label: given }: Props & { view: View; mode: Mode; top: boolean }) {
   const vers = view === "v", test = mode === "test";
+  const study = top ? TOP : inTop(chosenStudy) ? "all" : chosenStudy, whole = top || study === "all";      // whole: every row of this tab
   const label = (s: string) => NAMES[s] ?? given(s);
   const { m, err, soon } = useModel(view, mode);
   const [pick, setPick] = useState<Pick>("all");
@@ -310,10 +343,11 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
   const table = useRef<HTMLTableElement>(null);
   const done = useRef(new Map<number, Rec>());                       // versions whose days have come
   useEffect(() => { if (m && !full) startTransition(() => setFull(true)); }, [m, full]);
-  const recs = useMemo<Rec[]>(() => m?.rows ?? [], [m]);
-  const board = m?.board ?? null;
+  const share = useMemo(() => (m ? part(m, top) : null), [m, top]);
+  const recs = useMemo<Rec[]>(() => share?.rows ?? [], [share]);
+  const board = share?.board ?? null;
   const studies = useMemo(() => { const n: Record<string, number> = {}; recs.forEach((r) => { n[r.source] = (n[r.source] ?? 0) + 1; }); return n; }, [recs]);
-  const mine = useMemo(() => (study === "all" ? recs : recs.filter((r) => r.source === study)), [recs, study]);
+  const mine = useMemo(() => (whole ? recs : recs.filter((r) => r.source === study)), [recs, study, whole]);
   const found = useMemo(() => {
     const w = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return w.length ? mine.filter((r) => { const t = `${r.id} ${r.name} ${r.what}`.toLowerCase(); return w.every((x) => t.includes(x)); }) : mine;
@@ -343,7 +377,7 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
     if (d) done.current.set(r.n, { ...r, days: d.days, ready: true });
     return done.current.get(r.n) ?? r;
   });
-  const ids = useMemo(() => (study === "all" && pick === "all" && !find && !best ? undefined : list.map((r) => r.key)), [study, pick, find, best, list]);
+  const ids = useMemo(() => (whole && pick === "all" && !find && !best ? undefined : list.map((r) => r.key)), [whole, pick, find, best, list]);
   const all = useMemo(() => {
     const day = new Map<string, StripDay>();
     let cap = 0, pnl = 0, trades = 0, wins = 0, open = 0, openPnl = 0, traded = 0;
@@ -363,8 +397,8 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
     return { cap, pnl, trades, wins, open, openPnl, traded, chosen: chosen.length, rest: pnl - rest, mixed,
       seen: mine.reduce((s, r) => s + (r.seen?.pnl ?? 0), 0), unseen: later, unseenUp: share(fair.filter((r) => r.unseen!.pnl > 0).length, fair.length), unseenEach: each(later, fair.length),
       origUp: share(from.filter((x) => x[0] > 0).length, from.length), origEach: each(theirs, from.length),
-      days: m?.ofDays ? m.ofDays(study) : [...day.values()].sort((a, b) => a.date.localeCompare(b.date)) };
-  }, [mine, m, study]);
+      days: m?.ofDays ? m.ofDays((s) => inTop(s) === top && (whole || s === study)) : [...day.values()].sort((a, b) => a.date.localeCompare(b.date)) };
+  }, [mine, m, study, top, whole]);
   const byKey = useMemo(() => new Map(recs.map((r) => [r.key, r])), [recs]);
   const open = useCallback((key: string) => setOpenKey(key), []);
   const close = useCallback(() => setOpenKey(null), []);
@@ -372,9 +406,9 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
     const r = openKey && m ? m.rows.find((x) => x.key === openKey) : null;
     if (!r || !m) return;
     let on = true;
-    m.risk(r).then((row) => { if (on && row) setRisk({ key: r.key, row }); }).catch(() => {});
+    m.risk(r).then((row) => { if (on && row) setRisk({ key: r.key, row: { ...row, rank: board?.rows[r.key]?.rank ?? row.rank } }); }).catch(() => {});
     return () => { on = false; };
-  }, [openKey, m]);
+  }, [openKey, m, board]);
   const target = useMemo<DbdTarget | null>(() => {
     const r = openKey ? byKey.get(openKey) : null;
     if (!r || !m || !board) return null;
@@ -385,14 +419,22 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
         note: `Backtest, ${long(r.sessions[0])} to ${long(last)}.${rules} ${about(r)} Returns are the net P&L, after all charges, of all ${IN.format(r.trades)} trades, on ${rupees(r.capital)}. Good results in the past are no proof for the future.` }
         : { load: () => m.load(r), basis: "the money the account started with", source: "Paper trading on the option quotes this app records every minute; no real order is placed." } };
   }, [openKey, byKey, board, m, risk, test]);
-  const recent = useMemo(() => (m?.recent ?? []).filter((t) => study === "all" || byKey.get(`${t.id}|${t.mkt}`)?.source === study).slice(0, 40), [m, study, byKey]);
-  const positions = useMemo(() => (m?.positions ?? []).filter((t) => study === "all" || byKey.get(`${t.id}|${t.mkt}`)?.source === study), [m, study, byKey]);
+  const [topNew, setTopNew] = useState<BtRecent[] | null>(null);      // the Top Grade tab's newest trades: a small file, or its accounts' own
+  useEffect(() => {
+    if (!top || !m) return;
+    let on = true;
+    m.topRecent().then((x) => { if (on) setTopNew(x); }).catch(() => {});
+    return () => { on = false; };
+  }, [top, m]);
+  const isMine = useCallback((t: BtRecent) => { const r = byKey.get(`${t.id}|${t.mkt}`); return !!r && (whole || r.source === study); }, [byKey, study, whole]);
+  const recent = useMemo(() => (top && topNew ? topNew : (m?.recent ?? []).filter(isMine)).slice(0, 40), [m, top, topNew, isMine]);
+  const positions = useMemo(() => (m?.positions ?? []).filter(isMine), [m, isMine]);
 
-  const title = vers ? "10 Optimized Versions" : "Backtested Results", heading = `${title}${test ? "" : ", paper trading"}`;
+  const title = vers ? "10 Optimized Versions" : "Backtested Results", heading = `${top && !locked ? "Top Grade Strategies · " : ""}${title}${test ? "" : ", paper trading"}`;
   if (err && !m) return <GlassPanel title={heading}><p className="ps-foot ps-neg">{err}</p></GlassPanel>;
   if (soon && !m) return (
     <GlassPanel title={heading} note="starts Monday 28 Dec 2026, 9:15">
-      <p className="ps-foot">{vers ? "All 17,460 versions are set up, each with its own fresh account. " : "All 1,746 strategies are set up, each with its own fresh account. "}
+      <p className="ps-foot">{`${top ? `The ${size(view, true)} Top Grade` : `All ${size(view, false)}`} ${vers ? "versions" : "strategies"} are set up, each with its own fresh account. `}
         They start paper trading on Monday 28 December 2026 at 9:15, and their trades show here every two minutes. No real money is used.</p>
     </GlassPanel>
   );
@@ -408,7 +450,7 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
     const trs = Array.from(table.current?.tBodies[0]?.rows ?? []).filter((tr) => !tr.hasAttribute("data-lbf-hide"));
     const rows = vers ? list : full ? trs.map((tr) => byKey.get(tr.dataset.btKey ?? "")).filter((r): r is Rec => !!r) : list;
     const months = vers && test ? [] : [...new Set(m.days.map((d) => d.slice(0, 7)))];
-    saveCsv(`${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
+    saveCsv(`${top ? "top_grade_" : ""}${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
       ...(vers && test ? [] : ["Win days", "Loss days", "Win days (% of days with a trade)"]), "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]),
       ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days", "Avg daily return (%)", "Avg daily profit (Rs)",
       "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`), "How it was priced"],
@@ -443,11 +485,16 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
     <>
       <div className="ps-banner" role="note">
         <span className="ps-pill ps-pill-warn">{test ? "Backtest" : "Paper only"}</span>
-        {test && !vers && <span>
+        {test && top && <span>
+          <b>{`These ${TOP_N} strategies were picked on these same two years, ${from} to ${to}. So their results look better than they are.`}</b>
+          {vers ? ` Their versions were chosen on ${from} to ${seenTo}. The blue column has the months after that, but the originals were picked on those months too.` : " On the years before, 2020 to 2024, the first ten lost money."}
+          {" None is proven; the paper trading shows what they do from here."}
+        </span>}
+        {test && !vers && !top && <span>
           <b>{`Past results, ${from} to ${to}, on real option prices, after all charges.`}</b>{" These are not the paper trades. None of these strategies is proven, and a high rank here can be luck: the best of "}
           {`${IN.format(recs.length)} will always look good. The Status column says how each one was priced.`}
         </span>}
-        {test && vers && <span>
+        {test && vers && !top && <span>
           <b>{`The same signals as the original, with other rules. The rules were chosen on ${from} to ${seenTo}. The months from ${newFrom} to ${to} were kept apart, so the blue column is the honest one.`}</b>
           {" On those months most versions still lose money after charges. None is proven; the paper trading shows what they do from here."}
         </span>}
@@ -458,7 +505,7 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
       </div>
       {err && <p className="ps-foot ps-neg">{`The last refresh failed (${err}); showing the previous figures.`}</p>}
 
-      {!locked && (
+      {!locked && !top && (
         <div className="ps-chips sg-studies" role="group" aria-label="Study">
           <span className="sg-chiplabel">Study</span>
           {keys.map((k) => (
@@ -471,15 +518,15 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
 
       <div className="pd-tiles">
         {tile(vers ? "Versions" : "Strategies", IN.format(mine.length), test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : `${IN.format(all.traded)} have traded, ${IN.format(mine.length - all.traded)} waiting`)}
-        {tile("P&L, after costs", inr(all.pnl), !test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : vers ? `${inr(all.seen)} of it in the months they were chosen on: that part proves nothing` : all.mixed ? `without the ${IN.format(all.chosen)} picked on these same days: ${inr(all.rest)}` : all.cap ? `${pct((100 * all.pnl) / all.cap)} of all their money` : "", tone(all.pnl))}
-        {test && vers && tile(`Unseen months, from ${newFrom}`, inr(all.unseen), `${all.unseenUp} in profit, ${all.unseenEach} an account. Their originals: ${all.origUp} in profit, ${all.origEach} an account${all.mixed ? " (Top Grade and Top 10 left out)" : ""}`, tone(all.unseen))}
+        {tile("P&L, after costs", inr(all.pnl), !test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : vers ? `${inr(all.seen)} of it in the months they were chosen on: that part proves nothing` : all.mixed ? `without the ${IN.format(all.chosen)} picked on these same days: ${inr(all.rest)}` : all.cap ? `${pct((100 * all.pnl) / all.cap)} of all their money${top ? "; picked on these same days" : ""}` : "", tone(all.pnl))}
+        {test && vers && tile(`Unseen months, from ${newFrom}`, inr(all.unseen), `${all.unseenUp} in profit, ${all.unseenEach} an account. Their originals: ${all.origUp} in profit, ${all.origEach} an account${all.mixed ? " (Top 10 left out)" : ""}${top ? ", but picked on these months too" : ""}`, tone(all.unseen))}
         {!test && tile("Open now", IN.format(all.open), all.open ? `${inr(all.openPnl)} so far` : "no open position")}
         {tile("Trades", IN.format(all.trades), all.trades ? `${((100 * all.wins) / all.trades).toFixed(1)}% won` : "none")}
         {tile(test ? "Market days tested" : "Market days", m.days.length, test ? `${from} to ${to}` : `since ${long(PAPER_FROM)}; as of ${asof.slice(11, 16)}, ${long(asof.slice(0, 10))}`)}
       </div>
 
       {all.days.length > 0 && (
-        <GlassPanel title="Daily performance" note={`${study === "all" ? `every ${vers ? "version" : "strategy"} of Options & F&O together` : `${label(study)} together`}, ${test ? "backtest" : "paper trading"}`}>
+        <GlassPanel title="Daily performance" note={`${study === "all" ? `every ${vers ? "version" : "strategy"} of Options & F&O together, without Top Grade` : `${label(study)} together`}, ${test ? "backtest" : "paper trading"}`}>
           <DayBlock days={all.days.slice(-60)} capital={all.cap} title={`All ${IN.format(mine.length)} together, ${all.days.length > 60 ? "the last 60 days" : "every day"}`} note={test ? "backtest" : "closed trades"} />
           <div className="bt-cal"><DayCalendar days={all.days} months={3} capital={all.cap} basis={`their combined money (${rupees(all.cap)})`} rest="each row's own calendar shows every month" /></div>
           <p className="ps-foot">Each day adds up the net P&amp;L of every trade these {vers ? "versions" : "strategies"} took that day. Each row below has its own full calendar and curve.</p>
@@ -503,8 +550,8 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
             {pager}
           </div>
         )}
-        <RiskRankNote board={board} loaded={recs.length} total={recs.length} failed={0} scope={`against the other ${test ? "backtests" : "accounts"} of this list`} ids={ids}
-          foot={test ? <p className="ps-foot">The daily series has one value for each market day of the test, zero on a day without a trade. A trade counts on the day it was opened. The luck check counts only the {vers ? "versions" : "strategies"} on this board; many more were tried before these were chosen, so it is too kind.</p>
+        <RiskRankNote board={board} loaded={recs.length} total={recs.length} failed={0} scope={`against all ${IN.format(m.rows.length)} ${vers ? "versions" : "strategies"}, Top Grade included`} ids={ids}
+          foot={test ? <p className="ps-foot">The daily series has one value for each market day of the test, zero on a day without a trade. A trade counts on the day it was opened. The luck check counts only the {IN.format(m.rows.length)} {vers ? "versions" : "strategies"} of this module; many more were tried before these were chosen, so it is too kind.</p>
             : <p className="ps-foot">Every account started on 28 December 2026, so for the first three months the rank rests on few days. A trade counts on the day it was opened; open positions count at the last price.</p>} />
         {!list.length ? <p className="ps-foot">No {vers ? "version" : "strategy"} fits this filter.</p> : (<>
           <ScrollBox className="ps-scroll">
@@ -522,7 +569,7 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
           <p className="ps-foot">
             {"Each account starts with the same money as its main paper account and sizes trades by the paper desk's own rules; a strategy that names its own lots keeps them. "}
             {vers ? "A version looks at the price once a minute and leaves at that minute's own quote. One that sells options keeps about 9% of the contract's value blocked, as a broker does. The arrows and filters over the table work on the rows shown; the boxes above it work on all. "
-              : test ? "The Top 10 strategies are shown at 1 lot a trade here. " : ""}
+              : test && !top ? "The Top 10 strategies are shown at 1 lot a trade here. " : ""}
             {test ? "Prices are saved one-minute option prices with a measured bid-ask gap. "
               : "Bought at the recorded ask and sold at the recorded bid, 5 paise worse each time, after Angel One's charges. "}
             {"Brokerage is counted as Angel One takes it, ₹20 an order whatever its size. The Strategies tab counts it for every lot, so the same trade shows a little less there. The number of units follows the account's money, so it can differ between two accounts. If an account's money runs out, it stops."}
@@ -537,7 +584,7 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
           {positions.length ? <Trades list={positions.slice(0, 60)} open /> : <p className="ps-foot">No open position now.</p>}
         </GlassPanel>
       )}
-      <GlassPanel title="Latest closed trades" note={test ? "the test's newest 40" : "the newest 40"}>
+      <GlassPanel title="Latest closed trades" note={test ? `the test's newest ${top ? recent.length : 40}` : "the newest 40"}>
         {recent.length ? <Trades list={recent} /> : <p className="ps-foot">{test ? "None of the test's newest 40 trades is from this study." : "No closed trade yet."}</p>}
       </GlassPanel>
     </>

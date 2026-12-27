@@ -3,7 +3,7 @@
 //   the versions' two years   /fno-bt/v_*.bin, made on the owner's PC with the engine the paper trading uses (premium-paper-service/fno_versions)
 //   the paper trading         /api/premium-paper/live-versions/*.bin, which that job writes every two minutes of a session
 // Every file is gzipped JSON. Nothing here can place an order.
-import { istDay, loadWho, once, read, reasonOf, unzip, type BtRecent, type BtRow, type BtWho } from "./btData";
+import { istDay, loadWho, ofBacktest, once, read, reasonOf, unzip, type BtRecent, type BtRow, type BtWho } from "./btData";
 import type { DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
 import { evidence, type RiskBoard, type RiskRow, type Tier } from "./rankEngine";
@@ -30,7 +30,7 @@ function light(id: string, rank: number, tier: Tier, score: number | null, trade
     factors: [], checks: [], validation: [], sessions, activeDays: 0, psr: null, dsr: null, sharpe: null, maxDd, worstDay: null, oos: null };
 }
 
-export type VerFile = { days: string[]; split: number; rows: VerRow[]; board: RiskBoard; recent: BtRecent[]; ofDays: (study: string) => StripDay[]; orig: [number, number][] };
+export type VerFile = { days: string[]; split: number; rows: VerRow[]; board: RiskBoard; recent: BtRecent[]; ofDays: (has: (study: string) => boolean) => StripDay[]; orig: [number, number][] };
 /** The ten strategies that read open interest, on record only since 5 October 2026: their versions' test is as short. */
 export const OI_FROM = "2026-10-05";
 export const OI = new Set(["NJO-01", "DHT-02", "KSA-01", "E2C-03", "NMN-03", "SKA-01", "ARV-01", "E2C-07", "NMN-04", "NM2-01"]);
@@ -49,14 +49,25 @@ export function loadVersions(): Promise<VerFile> {
     });
     const board: RiskBoard = { rows: {}, order: [], counts: x.counts, n: rows.length, srBenchmark: x.bench, trials: x.trials };
     for (const r of rows) board.rows[r.key] = light(r.key, x.rank[r.n], x.tier[r.n] as Tier, x.score[r.n], r.trades, OI.has(who[r.of].id) ? late : x.days.length, x.dd[r.n]);
-    const ofDays = (study: string) => {
+    const ofDays = (has: (study: string) => boolean) => {
       const p = x.days.map((date): StripDay => ({ date, pnl: 0, trades: 0, wins: 0 }));
-      for (const [s, [d, pnl, n, w]] of Object.entries(x.studies)) if (study === "all" || s === study) d.forEach((i, k) => { p[i].pnl += pnl[k]; p[i].trades! += n[k]; p[i].wins! += w[k]; });
+      for (const [s, [d, pnl, n, w]] of Object.entries(x.studies)) if (has(s)) d.forEach((i, k) => { p[i].pnl += pnl[k]; p[i].trades! += n[k]; p[i].wins! += w[k]; });
       return p.filter((d) => d.trades);
     };
-    return { days: x.days, split: x.split, rows, board, ofDays, orig: x.orig,
-      recent: x.recent.map((t) => ({ id: rows[t[0]].id, mkt: rows[t[0]].mkt, sym: t[1], side: t[2], qty: t[3], entryT: t[4], exitT: t[5], entry: t[6], exit: t[7], pnl: t[8], why: WHY[x.why[t[9]]] ?? x.why[t[9]] })) };
+    return { days: x.days, split: x.split, rows, board, ofDays, orig: x.orig, recent: x.recent.map((t) => ofVersion(who, x, t)) };
   });
+}
+type RawRecent = VerIndex["recent"][number];
+const ofVersion = (who: BtWho[], x: VerIndex, t: RawRecent): BtRecent => {
+  const w = who[Math.floor(t[0] / 10)];
+  return { id: verId(w, t[0]), mkt: w.mkt, sym: t[1], side: t[2], qty: t[3], entryT: t[4], exitT: t[5], entry: t[6], exit: t[7], pnl: t[8], why: WHY[x.why[t[9]]] ?? x.why[t[9]] };
+};
+/** The test's newest 40 trades of the Top Grade strategies ("o") or of their versions ("v"): among everybody's newest there is none of theirs. */
+export async function loadTopRecent(set: "o" | "v"): Promise<BtRecent[]> {
+  const f = await once("top", () => read<{ o: Parameters<typeof ofBacktest>[0][]; v: RawRecent[] }>("top"));
+  if (set === "o") return f.o.map(ofBacktest);
+  const [who, x] = await Promise.all([loadWho(), loadVerIndex()]);
+  return f.v.map((t) => ofVersion(who, x, t));
 }
 const WHY: Record<string, string> = { "as the original": "Its original's exit", "trailing stop": "trail_stop", "back at the entry price": "be_stop", "day end": "time", "time limit": "Time limit" };
 
@@ -159,6 +170,15 @@ export async function loadPaper(set: "o" | "v", status: PaperStatus): Promise<Pa
   recent.sort((a, b) => b.exitT - a.exitT);
   positions.sort((a, b) => b.entryT - a.entryT);
   return { status, days, rows, recent, positions, tag: `${status.asof}|${status.seal[set]}` };
+}
+
+/** The newest 40 closed trades of a few accounts, from their own files (each read once) and today's. */
+export async function loadPaperRecent(set: "o" | "v", rows: VerRow[], status: PaperStatus): Promise<BtRecent[]> {
+  const of = new Map(rows.map((r) => [r.n, r]));
+  const [now, ...files] = await Promise.all([fresh<{ trades: Cols }>(`${set}_now`, String(status.asof)), ...[...new Set(rows.map((r) => r.shard))].map((k) => fresh<Cols>(`${set}_t${k}`, status.seal[set] ?? ""))]);
+  const out: BtRecent[] = [];
+  for (const c of [now?.trades, ...files]) c?.a.forEach((a, i) => { const r = of.get(a); if (r && !c.skip[i] && c.h[i] >= 0) out.push({ id: r.id, mkt: r.mkt, ...trade(c, i) }); });
+  return out.sort((a, b) => b.exitT - a.exitT).slice(0, 40);
 }
 
 /** One account's paper trades: the finished ones from its file, today's from the newest. */
