@@ -66,7 +66,7 @@ const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: 
 const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 strongest shares…</p> });
 const NnvVersions = dynamic(() => import("./NnvVersions"), { ssr: false, loading: () => <p className="ps-foot">Loading the optimised versions…</p> });
 const NiftyNewVideos = dynamic(() => import("./NiftyNewVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the new videos…</p> });
-const NiftyScalps10 = dynamic(() => import("./NiftyScalps10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the ten scalps…</p> });
+const NiftyScalps10 = dynamic(() => import("./NiftyScalps10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the scalps…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -478,7 +478,7 @@ export default function PremiumStrategiesPage() {
           <NiftyVideos />
         </>
       )}
-      {/* NIFTY scalps from YouTube (27 Dec 2026, the owner's ask): the live board for the ten accounts, then every rule and what its video left open. */}
+      {/* NIFTY scalps from YouTube (27 Dec 2026, the owner's ask): the live board for their accounts, then every rule and what its video left open. */}
       {tab === "indian" && indianView === "nsc" && (
         <>
           <Segments key="indian-nsc" market="indian" summary={summary} error={error} lockStudy="nifty_scalps10"

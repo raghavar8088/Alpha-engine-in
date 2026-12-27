@@ -209,6 +209,11 @@ NV_START_DATE = datetime.fromtimestamp(NV_START_T, IST).date()
 NB_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NB_START", "2026-12-28T03:45:00+00:00")).timestamp())
 NB_START_DATE = datetime.fromtimestamp(NB_START_T, IST).date()
 NB_LATE_S = 1200
+# Ten NIFTY option-buying scalps from new YouTube videos (catalog.NSC; the package nscalp; the owner's ask of 27 Dec 2026): flat until Mon 28 Dec 2026,
+# 09:15 IST, then forward on real quotes; nothing before it is back-filled, and an order this desk comes more than NSC_LATE_S late for is not taken.
+NSC_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NSC_START", "2026-12-28T03:45:00+00:00")).timestamp())
+NSC_START_DATE = datetime.fromtimestamp(NSC_START_T, IST).date()
+NSC_LATE_S = 1200
 # The ten best of the 2,000-round NIFTY option search (catalog.R2K; nifty_top10.py; the owner's ask of 26 Dec 2026): flat until the next
 # NSE session opens (Mon 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
 R2K_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_R2K_START", "2026-12-28T03:45:00+00:00")).timestamp())

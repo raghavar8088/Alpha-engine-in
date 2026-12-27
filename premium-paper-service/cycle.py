@@ -370,9 +370,10 @@ def run_index(db, now: datetime) -> dict:
     nv_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NV", None)]         # _run_nv
     r2k_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "R2K", None)]       # _run_r2k
     nb_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NB", None)]         # _run_nb
+    nsc_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NSC", None)]       # _run_nsc
     tgn_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "TGN", None)]       # _run_tgn
     books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index")
-             if a.source not in (getattr(C, "ND186", None), getattr(C, "NB", None), getattr(C, "DW", None), getattr(C, "NV", None), getattr(C, "R2K", None),
+             if a.source not in (getattr(C, "ND186", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "DW", None), getattr(C, "NV", None), getattr(C, "R2K", None),
                                  getattr(C, "TGN", None))]
     iv_books = [b for b in books if b[0].source == getattr(C, "YCI2", None)]   # Version 2: _run_iv2
     books = [b for b in books if b[0].source != getattr(C, "YCI2", None)]
@@ -459,6 +460,14 @@ def run_index(db, now: datetime) -> dict:
         except Exception as exc:  # noqa: BLE001
             log.exception("nifty top 10")
             errors["nifty top 10"] = str(exc)[:200]
+    if nsc_books:                     # nor these ten scalps; before the big sets, so that they are always in time
+        try:
+            n_nsc, nsc_to = _run_nsc(db, nsc_books, {n: mk[n][0] for n in mk}, now, errors, touched)
+            n_docs += n_nsc
+            opt_to = opt_to or nsc_to
+        except Exception as exc:  # noqa: BLE001
+            log.exception("nifty scalps")
+            errors["nifty scalps"] = str(exc)[:200]
     if nb_books:                      # nor these; with a time limit of their own
         try:
             n_nb, nb_to = _run_nb(db, nb_books, {n: mk[n][0] for n in mk}, now, errors, touched)
@@ -786,6 +795,20 @@ def _run_nv(db, books, nifty, now: datetime, errors: dict, touched: set) -> tupl
         except Exception as exc:  # noqa: BLE001
             broken(rid, exc)
     return n_docs, last_t
+
+
+def _run_nsc(db, books, markets, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:
+    """Ten NIFTY option-buying scalps from new YouTube videos (nscalp/run.py, 27 Dec 2026) on the recorded option chain: worked forward minute by
+    minute, their place kept in DATA/nscalp. Paper only. Flat until settings.NSC_START_T. Returns (documents, the last snapshot's time)."""
+    import settings as _ST
+    import ze_opt as O
+    from research import II
+    from nscalp import run as NSC
+    try:
+        from tradingai_shared.nse_calendar import NSE_HOLIDAYS
+    except Exception:  # noqa: BLE001 - the fixed holidays are in nscalp
+        NSE_HOLIDAYS = {}
+    return NSC.run(db, books, markets["NIFTY"], markets["BANKNIFTY"], now, errors, touched, F=F, II=II, O=O, L=L, R=R, S=_ST, holidays=NSE_HOLIDAYS)
 
 
 def _run_nb(db, books, markets, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:

@@ -2740,6 +2740,14 @@ YV = "btc_youtube_200"
 for _id, _rule, _tf, _name, _chan, _video in _YV_ROWS:
     ACCOUNTS.append(_a(_id, YV, _name, f"YouTube, {_chan}", ("BTCUSD", _tf)))
     ACCOUNT_MONEY[_id] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
+# NIFTY 50 option-buying SCALPS from new YouTube videos: ten, then 50 more (27 Dec 2026, the owner: "i want 10 nifty 50 option buying scalping strategies, extract from the
+# YouTube videos, then add it to the Premium Strategies module", "backtesting is not required"), the package nscalp. One lot (65) a trade on the recorded
+# NIFTY option quotes, Rs 10 lakh an account. No backtest was made, so nothing is known about them yet: only the trades from their start on test them.
+NSC = "nifty_scalps10"
+from nscalp.accounts import ROWS as _NSC_ROWS  # noqa: E402
+
+for _no, _of, _name, _by, _kind in _NSC_ROWS:
+    ACCOUNTS.append(_a(_no, NSC, f"NIFTY scalp: {_name}", f"{_by} (YouTube)", ("NIFTY_OPT", "V0")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

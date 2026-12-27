@@ -590,7 +590,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "nifty_scalps10" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NSC_START) ? "Starts" : "Since"} {istTime(Date.parse(NSC_START) / 1000)} IST</span>
-          <span>{`These ten accounts trade forward from ${istTime(Date.parse(NSC_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a trade, or two where half is sold early: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
+          <span>{`These accounts trade forward from ${istTime(Date.parse(NSC_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a trade, or two where half is sold early: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
         </div>
       ) : study === "nifty_videos" ? (
         <div className="ps-banner pd-wait" role="status">
