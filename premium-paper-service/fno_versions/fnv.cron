@@ -1,0 +1,5 @@
+# Options & F&O paper trading since 28 Dec 2026 (the strategies of Backtested Results and their 10 optimized versions): every two minutes of a session
+# (09:15-15:50 IST), then in the evening and once in the morning to close the finished day. Times are UTC. Every run ends at once when there is nothing to do.
+*/2 3-10 * * * /home/ubuntu/fno_versions/fnv.sh >> /home/ubuntu/fno_versions/cron.log 2>&1
+35 11,12,14 * * * /home/ubuntu/fno_versions/fnv.sh final >> /home/ubuntu/fno_versions/cron.log 2>&1
+35 1 * * * /home/ubuntu/fno_versions/fnv.sh final >> /home/ubuntu/fno_versions/cron.log 2>&1

@@ -30,6 +30,8 @@
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
+  GET  /api/premium-paper/live-versions/{name}   one file of the Options & F&O paper trading since 28 Dec 2026 (fno_versions: the
+       strategies of Backtested Results and their 10 optimized versions), gzipped JSON as that job wrote it. Paper only.
   GET  /api/premium-paper/version2/controls/{kind}   kind v2 | ycg2 | yci2 | yg50 | yg100 | ygs: the entry switches (master + one per
        strategy) and their history
   POST /api/premium-paper/version2/controls/{kind}   {"sid": null | "<id>", "on": true | false}: OFF stops new entries
@@ -45,11 +47,13 @@ never does.
 import json
 import logging
 import os
+import re
 import time
 from bisect import bisect_left, bisect_right
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response
+from fastapi.responses import FileResponse
 
 from app.api.deps import get_current_user
 
@@ -456,6 +460,19 @@ async def _v2_controls_view(db, kind: str) -> dict:
             "master": {"on": not _open_window(doc.get("master")), "off": (doc.get("master") or {}).get("off") or []},
             "books": {s: {"on": not _open_window(books.get(s)), "off": (books.get(s) or {}).get("off") or []} for s in sids},
             "log": (doc.get("log") or [])[-50:]}
+
+
+_VERSIONS_DIR = os.getenv("FNV_OUT", "/data/intraday/fno_versions")
+_VERSIONS_FILE = re.compile(r"(?:status|[ov]_(?:now|hist|t[0-9]{1,3}))\.bin")
+
+
+@router.get("/live-versions/{name}")
+def live_versions(name: str, user: dict = Depends(get_current_user)):
+    """One of the job's own files, by its exact name; nothing else in that folder or outside it can be asked for."""
+    path = os.path.join(_VERSIONS_DIR, name)
+    if not _VERSIONS_FILE.fullmatch(name) or not os.path.isfile(path):
+        raise HTTPException(404, "Not written yet")
+    return FileResponse(path, media_type="application/octet-stream")
 
 
 @router.get("/version2/controls/{kind}")

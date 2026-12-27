@@ -4,37 +4,45 @@
 // same leaderboard should be shown with all the features"): the Options & F&O board of Segments.tsx on the last two years' backtest instead of the
 // paper trades - the study filter, tiles, daily performance, risk-adjusted rank, the table with every column, day boxes, calendars, curves, tick boxes,
 // filters and View all details. A row that has only a few paper trades can be looked up here. The files are static (btData.ts); nothing is live.
-import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+//
+// The same day, his next two asks: "inside this tab create one more sub tab ... 10 optimized strategy versions ... with the same structure and the
+// features", and all of them on paper from Monday. So this is one board for four lists: the strategies of the backtest or the 10 versions of each
+// (verData.ts), each with its two years or with its paper trading since 28 Dec 2026, from fresh accounts. The versions come 200 rows at a time.
+import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
-import { BACKTEST, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
+import { BACKTEST, PAPER, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
-import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk } from "./RiskRank";
-import { loadBacktest, loadBtTrades, type BtFile, type BtRow } from "./btData";
-import { REASON_LABEL } from "./dailyPnl";
+import { RiskRankNote, RiskRankTd, RiskRankTh } from "./RiskRank";
+import { loadBacktest, loadBtTrades, type BtFile, type BtRecent } from "./btData";
+import { REASON_LABEL, type DbdTrade } from "./dailyPnl";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { MONTHS, inr, istTime, pct, price, rupees, tone } from "./format";
-import { rankBoard, type RiskBoard } from "./rankEngine";
+import { FACTORS, factorValues, rankBoard, riskRow, type RiskBoard, type RiskInput, type RiskRow, type Tier } from "./rankEngine";
+import type { RankAnswer, RankAsk } from "./rankWorker";
 import { useRowSeen } from "./rowSeen";
+import { OI, OI_FROM, PAPER_FROM, loadPaper, loadPaperTrades, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
 
 const NOW = Date.parse("2026-12-18T06:00:00Z");        // the morning after the test's last day
 const FIRST = 40;                                       // rows drawn at once; the rest follow without holding the page up
 const IN = new Intl.NumberFormat("en-IN");
 const long = (iso: string) => (iso ? `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}` : "");
 const INDEX = new Set(["NIFTY", "BANKNIFTY", "NIFTY_D"]);
-/** The ten strategies that read open interest, which is on record only since 5 October 2026. */
-const OI_FROM = "2026-10-05";
 /** Picked because they did best on these same two years: their results here say nothing about the next ones. */
 const CHOSEN = new Set(["nifty_top_grade", "nifty_top10"]);
 /** Two studies the live board has no name for yet. */
 const NAMES: Record<string, string> = { yt592_videos: "592 NIFTY videos", yt200_videos: "NIFTY option buying, new videos" };
-const OI = new Set(["NJO-01", "DHT-02", "KSA-01", "E2C-03", "NMN-03", "SKA-01", "ARV-01", "E2C-07", "NMN-04", "NM2-01"]);
-
 /** How a row was priced, and what to know before trusting it. */
-function about(r: BtRow): string {
+function about(r: Rec): string {
+  if (r.live) {
+    const how = INDEX.has(r.mkt) ? `${r.mkt === "BANKNIFTY" ? "Bank Nifty" : "Nifty"} signals on the real option` : "Real option prices";
+    if (r.what) return r.trades || r.open ? `${how}. Its original's signals, this version's own rules.` : "Waiting for a signal of its original that fits its rules.";
+    return r.trades || r.open ? `${how}. The same trades as its main account, on a fresh account from 28 Dec 2026.` : "Waiting for its next signal.";
+  }
   if (!r.trades) return "Its rules found no trade in these two years.";
+  if (r.what) return `${r.mkt === "NIFTY_OPTS" ? "Sold Nifty options, real prices" : r.mkt === "BANKNIFTY" ? "Real Bank Nifty option prices" : "Real Nifty option prices"}. Chosen on Dec 2024 to Apr 2026${CHOSEN.has(r.source) ? "; its original was picked on all these months, so this looks better than it is" : ""}.`;
   if (r.mkt === "BANKNIFTY") return "Bank Nifty signals, priced on the real Bank Nifty option: a buy signal buys the at-the-money call, a sell signal the put.";
   if (INDEX.has(r.mkt)) return "Nifty signals, priced on the real Nifty option: a buy signal buys the at-the-money call, a sell signal the put.";
   if (OI.has(r.id)) return "Needs open interest, which is on record only since 5 October 2026: a short test.";
@@ -50,42 +58,145 @@ function about(r: BtRow): string {
   }
 }
 
-type Rec = BtRow & { sessions: string[] };
+type Rec = VerRow & { sessions: string[]; live: boolean };
+type View = "o" | "v";                                  // the strategies of the backtest, or their versions
+type Mode = "test" | "paper";
+const PAGE = 200;                                       // versions shown at once
 
 /** The engine's words are a paper desk's; a backtest's say the same of its record (the figures are untouched). */
 function inWords(b: RiskBoard): RiskBoard {
-  for (const r of Object.values(b.rows)) {
+  Object.values(b.rows).forEach(testWords);
+  return b;
+}
+function testWords(r: RiskRow): RiskRow {
+  {
     r.why = r.why.replace("forward-testing duration", "length of the test").replace("out-of-sample validation", "last third of the test in profit");
     r.checks = r.checks.map((c) => (c.key === "sessions" ? { ...c, label: "Length of the test" }
       : c.key === "oos" ? { ...c, label: "Last third of the test", need: "net positive" } : c));
     r.validation = r.validation.map((v) => (v.label === "Fees and slippage" ? { ...v, note: "Angel One's charges, taxes and the bid-ask gap are in every trade" }
       : v.label === "Market data" ? { ...v, note: "real one-minute option prices of those days; nothing here is live" } : v));
   }
+  return r;
+}
+
+const input = (r: Rec): RiskInput => {
+  const byDay = r.days.reduce((s, d) => s + d.pnl, 0), closed = r.pnl - r.openPnl;
+  return { id: r.key, capital: r.capital, net: r.pnl, realised: closed, unrealised: r.openPnl, closed: r.trades, wins: r.wins, pf: r.lost > 0 ? r.won / r.lost : r.won > 0 ? Infinity : null,
+    days: r.days, sessions: r.sessions, overLimit: r.over, reconciled: Math.abs(byDay - closed) <= 1, equityOk: Math.abs(r.won - r.lost - closed) <= 1, feedStale: false };
+};
+
+/** A board of figures only, for lists too long to keep every row's factors on the page. */
+function thin(a: Extract<RankAnswer, { ids: string[] }>, recs: Rec[]): RiskBoard {
+  const b: RiskBoard = { rows: {}, order: [], counts: a.counts, n: a.ids.length, srBenchmark: a.bench, trials: a.trials };
+  a.ids.forEach((id, i) => { b.rows[id] = { id, rank: a.rank[i], tier: a.tier[i] as Tier, why: "press View all details for the reasons", score: a.score[i], factorScore: a.score[i], evidence: { level: "Limited", weight: 1, byTrades: 1, bySessions: 1 },
+    qualified: false, factors: [], checks: [], validation: [], sessions: recs[i].sessions.length, activeDays: 0, psr: null, dsr: null, sharpe: null, maxDd: a.dd[i], worstDay: null, oos: null }; });
   return b;
 }
-
-function rank(recs: Rec[]): RiskBoard {
-  return inWords(rankBoard(recs.map((r) => {
-    const byDay = r.days.reduce((s, d) => s + d.pnl, 0);
-    return { id: r.key, capital: r.capital, net: r.pnl, realised: r.pnl, unrealised: 0, closed: r.trades, wins: r.wins, pf: r.lost > 0 ? r.won / r.lost : r.won > 0 ? Infinity : null,
-      days: r.days, sessions: r.sessions, overLimit: r.over, reconciled: Math.abs(byDay - r.pnl) <= 1, equityOk: Math.abs(r.won - r.lost - r.pnl) <= 1, feedStale: false };
-  }), NOW));
+let worker: Worker | null = null;
+const waiting: ((a: RankAnswer | null) => void)[] = [];
+/** The ranking of the versions' paper accounts, worked out beside the page (rankWorker.ts); null: no worker here. */
+function ask(q: RankAsk): Promise<RankAnswer | null> {
+  try {
+    if (!worker) {
+      worker = new Worker(new URL("./rankWorker.ts", import.meta.url));
+      worker.onmessage = (e: MessageEvent<RankAnswer>) => waiting.shift()?.(e.data);
+      worker.onerror = () => { worker = null; waiting.splice(0).forEach((f) => f(null)); };
+    }
+    const w = worker;
+    return new Promise((ok) => { waiting.push(ok); w.postMessage(q); });
+  } catch { return Promise.resolve(null); }
 }
 
-const Row = memo(function Row({ r, board, study, onOpen }: { r: Rec; board: RiskBoard; study: string; onOpen: (key: string) => void }) {
+/** What a board shows, whichever list it is. */
+type Model = { days: string[]; rows: Rec[]; board: RiskBoard; recent: BtRecent[]; positions: BtRecent[]; status?: PaperStatus; split?: number; orig?: [number, number][];
+  ofDays?: (study: string) => StripDay[]; load: (r: Rec) => Promise<DbdTrade[]>; risk: (r: Rec) => Promise<RiskRow | undefined> };
+
+const own = (r: BtFile["rows"][number], n: number): VerRow => ({ ...r, n, of: n, what: "", ready: true, open: 0, openPnl: 0, seen: null, unseen: null });
+function fromBacktest(f: BtFile): Model {
+  const late = f.days.filter((d) => d >= OI_FROM);
+  const rows = f.rows.map((r, n): Rec => ({ ...own(r, n), sessions: OI.has(r.id) ? late : f.days, live: false }));
+  const board = inWords(rankBoard(rows.map(input), NOW));
+  return { days: f.days, rows, board, recent: f.recent, positions: [], load: loadBtTrades, risk: async (r) => board.rows[r.key] };
+}
+async function fromVersions(): Promise<Model> {
+  const f = await loadVersions();
+  const late = f.days.filter((d) => d >= OI_FROM);
+  const rows = f.rows.map((r): Rec => ({ ...r, sessions: OI.has(r.id.split("-OPT")[0]) ? late : f.days, live: false }));
+  return { days: f.days, rows, board: f.board, recent: f.recent, positions: [], split: f.split, orig: f.orig, ofDays: f.ofDays, load: loadVerTrades, risk: async (r) => {
+    await loadVerDays([r]);
+    const d = verDaysOf(r.n), q = f.board.rows[r.key];
+    if (!d) return undefined;
+    const x = input({ ...r, days: d.days }), full = testWords(riskRow(x, factorValues(x, "2026-12-18"), (k) => d.pct[FACTORS.findIndex((y) => y.key === k)], f.board.srBenchmark));
+    return { ...full, rank: q.rank };
+  } };
+}
+let before: { set: View; rows: Map<string, Rec> } | null = null;
+async function fromPaper(view: View, status: PaperStatus): Promise<Model> {
+  const f = await loadPaper(view, status);
+  const old = before?.set === view ? before.rows : null;
+  const rows = f.rows.map((r): Rec => {                             // a row in which nothing happened stays the same one, and is not drawn again
+    const o = old?.get(r.key);
+    return o && o.trades === r.trades && o.pnl === r.pnl && o.open === r.open && o.skipped === r.skipped && o.sessions.length === f.days.length ? o : { ...r, sessions: f.days, live: true };
+  });
+  before = { set: view, rows: new Map(rows.map((r) => [r.key, r])) };
+  const load = (r: Rec) => loadPaperTrades(view, r, status);
+  const inputs = rows.map(input);
+  const a = view === "v" ? await ask({ inputs }) : null;
+  if (a && "ids" in a) return { days: f.days, rows, board: thin(a, rows), recent: f.recent, positions: f.positions, status, load, risk: async (r) => { const b = await ask({ row: r.key }); return b && "row" in b ? b.risk ?? undefined : undefined; } };
+  const board = rankBoard(inputs);
+  return { days: f.days, rows, board, recent: f.recent, positions: f.positions, status, load, risk: async (r) => board.rows[r.key] };
+}
+
+/** One list. The two years are read once; the paper trading is looked at every minute while the page is open. */
+function useModel(view: View, mode: Mode) {
+  const [m, setM] = useState<Model | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [soon, setSoon] = useState(false);
+  useEffect(() => {
+    let on = true, tag = "";
+    const say = (e: unknown) => { if (on) setErr(e instanceof Error ? e.message : "The files could not be read."); };
+    if (mode === "test") {
+      (view === "o" ? loadBacktest().then(fromBacktest) : fromVersions()).then((x) => { if (on) setM(x); }).catch(say);
+      return () => { on = false; };
+    }
+    const look = async () => {
+      if (document.hidden) return;
+      try {
+        const st = await paperStatus();
+        if (!on) return;
+        if (!st || !st.days.length) { setSoon(true); setErr(null); return; }
+        const t = `${st.asof}|${st.seal[view]}`;
+        if (t !== tag) {
+          const x = await fromPaper(view, st);
+          if (!on) return;
+          tag = t;
+          startTransition(() => setM(x));
+        }
+        setSoon(false); setErr(null);
+      } catch (e) { say(e); }
+    };
+    look();
+    const every = setInterval(look, 60000);
+    document.addEventListener("visibilitychange", look);
+    return () => { on = false; clearInterval(every); document.removeEventListener("visibilitychange", look); };
+  }, [view, mode]);
+  return { m, err, soon };
+}
+
+const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec; board: RiskBoard; study: string; from: string; load: Model["load"]; onOpen: (key: string) => void }) {
   const cell = useRef<HTMLTableCellElement>(null);
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
   useLayoutEffect(() => { setRowDays(cell.current, { days: r.days, capital: r.capital }); }, [r]);
-  const pick = useMemo<RowPick>(() => ({ board: "premium-backtest|in_options", id: r.key, code: r.id, name: r.name, market: r.market, capital: r.capital, words: BACKTEST,
-    days: r.days, net: r.pnl, trades: r.trades, load: () => loadBtTrades(r) }), [r]);
-  const c = dayCounts(r.days), k = r.sessions.length, ret = (100 * r.pnl) / r.capital, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—";
+  const pick = useMemo<RowPick>(() => ({ board: `premium-${r.live ? "paper28" : "backtest"}|in_options${r.what ? "|versions" : ""}`, id: r.key, code: r.id, name: r.what || r.name, market: r.market, capital: r.capital, words: r.live ? PAPER : BACKTEST,
+    days: r.ready ? r.days : null, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, load]);
+  const c = dayCounts(r.days), k = Math.max(r.sessions.length, 1), ret = (100 * r.pnl) / r.capital, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0;
   const days = (more: boolean) => (<>
     {more ? (
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={r.key} data-lb-name={`${r.id} ${r.name}`} data-lb-cap={String(r.capital)} data-lb-mkt={r.market}>
         <RowPickMark pick={pick} />
-        <span ref={ref}>{!seen ? <span className="dst-count">…</span> : r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} /> : <span className="dst-count">no trade</span>}</span>
+        <span ref={ref}>{!seen || !r.ready ? <span className="dst-count">…</span> : r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} /> : <span className="dst-count">no trade</span>}</span>
       </td>
-    ) : <td className="dst-td">{seen && r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} /> : <span className="dst-count">{r.days.length ? "…" : "no trade"}</span>}</td>}
+    ) : <td className="dst-td">{seen && r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} /> : <span className="dst-count">{r.days.length || !r.ready ? "…" : "no trade"}</span>}</td>}
     {more && <MonthEquityTds id={r.key} label={`${r.id} ${r.name}`} days={r.days} capital={r.capital} money={inr} />}
     <td className="dst-num ps-pos">{c.n ? c.up : "—"}</td>
     <td className="dst-num ps-neg">{c.n ? c.down : "—"}</td>
@@ -95,31 +206,35 @@ const Row = memo(function Row({ r, board, study, onOpen }: { r: Rec; board: Risk
     <tr className="pd-row sg-still" data-bt-key={r.key}>
       <RiskRankTd board={board} id={r.key} />
       <td>
-        <span className="pd-name sg-still"><span className="pd-id">{r.id}</span> {r.name}</span>
-        <div className="pd-sub">{[r.channel, study].filter(Boolean).join(" · ")}</div>
-        <button type="button" className="ps-chip dbd-open" title="Its backtest day by day: P&L, curve, win rates, drawdown and every trade"
+        <span className="pd-name sg-still"><span className="pd-id">{r.id}</span> {r.what || r.name}</span>
+        <div className="pd-sub">{r.what ? `Version of ${from}: ${r.name} · ${study}` : [r.channel, study].filter(Boolean).join(" · ")}</div>
+        <button type="button" className="ps-chip dbd-open" title={`Its ${r.live ? "paper trading" : "backtest"} day by day: P&L, curve, win rates, drawdown and every trade`}
           onClick={(e) => { e.stopPropagation(); onOpen(r.key); }}>
           View all details
         </button>
       </td>
       <td className="pd-mkts">{r.market}</td>
       <td className="sg-status">
-        <span className="sg-pill idle">Backtest</span>
+        <span className={`sg-pill ${r.open ? "trade" : "idle"}`}>{!r.live ? "Backtest" : r.open ? `${r.open} open` : r.trades ? "Paper trading" : "Waiting"}</span>
         <div className="sg-why">{about(r)}{r.first ? ` First trade ${long(r.first)}, last ${long(r.last)}.` : ""}{r.skipWhy === "account empty" ? <b className="ps-neg">{` Its money ran out: ${IN.format(r.skipped)} later signals not taken.`}</b> : null}</div>
         <div className="sg-facts">
-          <span title="Market days in its test, whether or not it traded (the Trading days column)">Trading days <b>{k}</b></span>
+          <span title={`Market days ${r.live ? "since its start" : "in its test"}, whether or not it traded (the Trading days column)`}>Trading days <b>{r.sessions.length}</b></span>
           <span title="Winning trades as a share of its trades (the Win rate column)">Win rate <b>{win}</b></span>
         </div>
       </td>
       <td>{IN.format(r.trades)}{r.skipped ? <div className="pd-sub">{`${IN.format(r.skipped)} not taken`}</div> : null}</td>
       {days(true)}
       <td>{win}</td>
-      <td className={tone(r.pnl)}>{r.trades ? inr(r.pnl) : "—"}</td>
+      <td className={tone(r.pnl)}>{any ? inr(r.pnl) : "—"}{r.open ? <div className="pd-sub">{`${inr(r.openPnl)} still open`}</div> : null}</td>
+      {r.unseen && r.seen && (<>
+        <td className={tone(r.seen.pnl)}>{r.seen.trades ? inr(r.seen.pnl) : "—"}<div className="pd-sub">{`${IN.format(r.seen.trades)} trades`}</div></td>
+        <td className={`bt-new ${tone(r.unseen.pnl)}`}>{r.unseen.trades ? inr(r.unseen.pnl) : "—"}<div className="pd-sub">{r.unseen.trades ? `${pct((100 * r.unseen.pnl) / r.capital)} · ${IN.format(r.unseen.trades)} trades` : "no trade"}</div></td>
+      </>)}
       <td>{rupees(r.capital)}</td>
-      <td className={tone(ret)}>{r.trades ? pct(ret, 3) : "—"}</td>
-      <td>{k}</td>
-      <td className={tone(ret)}>{r.trades ? pct(ret / k, 3) : "—"}</td>
-      <td className={tone(r.pnl)}>{r.trades ? inr(r.pnl / k) : "—"}</td>
+      <td className={tone(ret)}>{any ? pct(ret, 3) : "—"}</td>
+      <td>{r.sessions.length}</td>
+      <td className={tone(ret)}>{any ? pct(ret / k, 3) : "—"}</td>
+      <td className={tone(r.pnl)}>{any ? inr(r.pnl / k) : "—"}</td>
       {days(false)}
     </tr>
   );
@@ -135,84 +250,174 @@ function saveCsv(name: string, rows: (string | number | null)[][]) {
 }
 const fix = (v: number, d = 2) => (Number.isFinite(v) ? Number(v.toFixed(d)) : null);
 
-type Pick = "all" | "up" | "down" | "none";
+type Pick = "all" | "up" | "down" | "none" | "both" | "open";
+type By = "rank" | "pnl" | "unseen" | "win" | "trades";
+const PICKS: [Pick, string][] = [["all", "All"], ["up", "In profit"], ["down", "In loss"], ["both", "In profit in both periods"], ["open", "Open now"], ["none", "No trade"]];
+const fits = (r: Rec, p: Pick) => (p === "all" ? true : p === "up" ? r.pnl > 0 : p === "down" ? r.pnl < 0 : p === "none" ? !r.trades && !r.open : p === "open" ? r.open > 0 : (r.seen?.pnl ?? 0) > 0 && (r.unseen?.pnl ?? 0) > 0);
 
-export default function BacktestBoard({ study, setStudy, locked, order, label: given }: {
-  study: string; setStudy: (s: string) => void; locked?: boolean;
+type Props = { study: string; setStudy: (s: string) => void; locked?: boolean;
   order: string[];                       // the study chips' order, as on the live board
-  label: (s: string) => string;          // a study's name, as on the live board
-}) {
+  label: (s: string) => string };        // a study's name, as on the live board
+
+export default function BacktestBoard(props: Props) {
+  const [view, setView] = useState<View>("o");
+  const [mode, setMode] = useState<Mode>("test");
+  const tab = (on: boolean, go: () => void, name: string, note: string) => (
+    <button role="tab" aria-selected={on} className={`sg-subtab${on ? " on" : ""}`} onClick={go}>{name}{note && <span className="sg-count">{note}</span>}</button>
+  );
+  return (
+    <div className="sg-seg">
+      <div className="bt-tabs">
+        <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Which strategies">
+          {tab(view === "o", () => setView("o"), "Original strategies", props.locked ? "" : "1,746")}
+          {tab(view === "v", () => setView("v"), "10 Optimized Versions of each", props.locked ? "" : "17,460")}
+        </div>
+        <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Backtest or paper trading">
+          {tab(mode === "test", () => setMode("test"), "Backtest", "last 2 years")}
+          {tab(mode === "paper", () => setMode("paper"), "Paper trading", "from 28 Dec 2026")}
+        </div>
+      </div>
+      <Board key={`${view}${mode}`} view={view} mode={mode} {...props} />
+      <style jsx global>{`
+        .bt-tabs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+        .bt-cal { margin-top: 16px; }
+        .bt-csv { margin-left: auto; }
+        .bt-find { min-width: 250px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
+        .bt-by { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
+        .bt-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--text-muted); }
+        .bt-pages button:disabled { opacity: .45; cursor: default; }
+        td.bt-new, th.bt-new { background: var(--brand-dim); }
+        @media (max-width: 640px) { .bt-csv { margin-left: 0; } .bt-find { width: 100%; } }
+      `}</style>
+    </div>
+  );
+}
+
+function Board({ view, mode, study, setStudy, locked, order, label: given }: Props & { view: View; mode: Mode }) {
+  const vers = view === "v", test = mode === "test";
   const label = (s: string) => NAMES[s] ?? given(s);
-  const [file, setFile] = useState<BtFile | null>(null);
-  const [err, setErr] = useState<string | null>(null);
+  const { m, err, soon } = useModel(view, mode);
   const [pick, setPick] = useState<Pick>("all");
+  const [find, setFind] = useState("");
+  const [best, setBest] = useState(false);
+  const [by, setBy] = useState<By>("rank");
+  const [page, setPage] = useState(0);
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const [risk, setRisk] = useState<{ key: string; row: RiskRow } | null>(null);
   const [full, setFull] = useState(false);
+  const [, setGot] = useState(0);
   const table = useRef<HTMLTableElement>(null);
-  useEffect(() => {
-    let live = true;
-    loadBacktest().then((f) => { if (live) setFile(f); }).catch((e) => { if (live) setErr(e instanceof Error ? e.message : "Could not read the backtest files."); });
-    return () => { live = false; };
-  }, []);
-  useEffect(() => { if (file && !full) startTransition(() => setFull(true)); }, [file, full]);
-  const recs = useMemo<Rec[]>(() => {
-    if (!file) return [];
-    const late = file.days.filter((d) => d >= OI_FROM);
-    return file.rows.map((r) => ({ ...r, sessions: OI.has(r.id) ? late : file.days }));
-  }, [file]);
-  const board = useMemo(() => rank(recs), [recs]);
+  const done = useRef(new Map<number, Rec>());                       // versions whose days have come
+  useEffect(() => { if (m && !full) startTransition(() => setFull(true)); }, [m, full]);
+  const recs = useMemo<Rec[]>(() => m?.rows ?? [], [m]);
+  const board = m?.board ?? null;
   const studies = useMemo(() => { const n: Record<string, number> = {}; recs.forEach((r) => { n[r.source] = (n[r.source] ?? 0) + 1; }); return n; }, [recs]);
   const mine = useMemo(() => (study === "all" ? recs : recs.filter((r) => r.source === study)), [recs, study]);
-  const n = useMemo<Record<Pick, number>>(() => ({ all: mine.length, up: mine.filter((r) => r.pnl > 0).length, down: mine.filter((r) => r.pnl < 0).length,
-    none: mine.filter((r) => !r.trades).length }), [mine]);
-  const shown = useMemo(() => sortByRisk(mine.filter((r) => pick === "all" || (pick === "up" ? r.pnl > 0 : pick === "down" ? r.pnl < 0 : !r.trades)), board, (r) => r.key), [mine, pick, board]);
-  const ids = useMemo(() => (study === "all" && pick === "all" ? undefined : shown.map((r) => r.key)), [study, pick, shown]);
+  const found = useMemo(() => {
+    const w = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return w.length ? mine.filter((r) => { const t = `${r.id} ${r.name} ${r.what}`.toLowerCase(); return w.every((x) => t.includes(x)); }) : mine;
+  }, [mine, find]);
+  const n = useMemo(() => Object.fromEntries(PICKS.map(([k]) => [k, found.filter((r) => fits(r, k)).length])) as Record<Pick, number>, [found]);
+  const list = useMemo(() => {
+    const place = (r: Rec) => board?.rows[r.key]?.rank ?? 1e9;
+    let l = found.filter((r) => fits(r, pick)).sort((a, b) => place(a) - place(b));
+    if (best) { const had = new Set<number>(); l = l.filter((r) => !had.has(r.of) && had.add(r.of)); }
+    if (by !== "rank") {
+      const v = (r: Rec) => (by === "pnl" ? r.pnl : by === "unseen" ? r.unseen?.pnl ?? 0 : by === "trades" ? r.trades : r.trades ? r.wins / r.trades : -1);
+      l = l.map((r) => [v(r), r] as const).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+    }
+    return l;
+  }, [found, pick, best, by, board]);
+  const pages = vers ? Math.max(1, Math.ceil(list.length / PAGE)) : 1, at = Math.min(page, pages - 1);
+  const cut = useMemo(() => (vers ? list.slice(at * PAGE, (at + 1) * PAGE) : list), [vers, list, at]);
+  useEffect(() => {                                                  // the versions' days: only of the rows on screen
+    if (!vers || !test || !cut.some((r) => !verDaysOf(r.n))) return;
+    let on = true;
+    loadVerDays(cut).then(() => { if (on) startTransition(() => setGot((x) => x + 1)); }).catch(() => {});
+    return () => { on = false; };
+  }, [vers, test, cut]);
+  const shown = cut.map((r) => {
+    if (r.ready) return r;
+    const had = done.current.get(r.n), d = had ? null : verDaysOf(r.n);
+    if (d) done.current.set(r.n, { ...r, days: d.days, ready: true });
+    return done.current.get(r.n) ?? r;
+  });
+  const ids = useMemo(() => (study === "all" && pick === "all" && !find && !best ? undefined : list.map((r) => r.key)), [study, pick, find, best, list]);
   const all = useMemo(() => {
-    const by = new Map<string, StripDay>();
-    let cap = 0, pnl = 0, trades = 0, wins = 0;
+    const day = new Map<string, StripDay>();
+    let cap = 0, pnl = 0, trades = 0, wins = 0, open = 0, openPnl = 0, traded = 0;
     for (const r of mine) {
-      cap += r.capital; pnl += r.pnl; trades += r.trades; wins += r.wins;
+      cap += r.capital; pnl += r.pnl; trades += r.trades; wins += r.wins; open += r.open; openPnl += r.openPnl; traded += r.trades || r.open ? 1 : 0;
       for (const d of r.days) {
-        const x = by.get(d.date);
-        if (x) { x.pnl += d.pnl; x.trades = (x.trades ?? 0) + (d.trades ?? 0); x.wins = (x.wins ?? 0) + (d.wins ?? 0); } else by.set(d.date, { ...d });
+        const x = day.get(d.date);
+        if (x) { x.pnl += d.pnl; x.trades = (x.trades ?? 0) + (d.trades ?? 0); x.wins = (x.wins ?? 0) + (d.wins ?? 0); } else day.set(d.date, { ...d });
       }
     }
-    const chosen = mine.filter((r) => CHOSEN.has(r.source));
-    return { cap, pnl, trades, wins, days: [...by.values()].sort((a, b) => a.date.localeCompare(b.date)), chosen: chosen.length,
-      rest: pnl - chosen.reduce((s, r) => s + r.pnl, 0) };
-  }, [mine]);
+    const chosen = mine.filter((r) => CHOSEN.has(r.source)), rest = chosen.reduce((s, r) => s + r.pnl, 0);
+    // the versions in the months their choice had not seen, beside their originals; the originals picked on those same months are left out
+    const mixed = chosen.length > 0 && chosen.length < mine.length, fair = m?.orig ? (mixed ? mine.filter((r) => !CHOSEN.has(r.source)) : mine).filter((r) => r.unseen?.trades) : [];
+    const from = [...new Set(fair.map((r) => r.of))].map((i) => m!.orig![i]).filter((x) => x[1] > 0);
+    const share = (up: number, of: number) => (of ? `${Math.round((100 * up) / of)}%` : "none"), each = (x: number, of: number) => inr(of ? x / of : 0);
+    const later = fair.reduce((s, r) => s + r.unseen!.pnl, 0), theirs = from.reduce((s, x) => s + x[0], 0);
+    return { cap, pnl, trades, wins, open, openPnl, traded, chosen: chosen.length, rest: pnl - rest, mixed,
+      seen: mine.reduce((s, r) => s + (r.seen?.pnl ?? 0), 0), unseen: later, unseenUp: share(fair.filter((r) => r.unseen!.pnl > 0).length, fair.length), unseenEach: each(later, fair.length),
+      origUp: share(from.filter((x) => x[0] > 0).length, from.length), origEach: each(theirs, from.length),
+      days: m?.ofDays ? m.ofDays(study) : [...day.values()].sort((a, b) => a.date.localeCompare(b.date)) };
+  }, [mine, m, study]);
   const byKey = useMemo(() => new Map(recs.map((r) => [r.key, r])), [recs]);
   const open = useCallback((key: string) => setOpenKey(key), []);
   const close = useCallback(() => setOpenKey(null), []);
+  useEffect(() => {
+    const r = openKey && m ? m.rows.find((x) => x.key === openKey) : null;
+    if (!r || !m) return;
+    let on = true;
+    m.risk(r).then((row) => { if (on && row) setRisk({ key: r.key, row }); }).catch(() => {});
+    return () => { on = false; };
+  }, [openKey, m]);
   const target = useMemo<DbdTarget | null>(() => {
     const r = openKey ? byKey.get(openKey) : null;
-    if (!r) return null;
-    const q = board.rows[r.key];
-    return { id: r.id, name: r.name, capital: r.capital, mkt: r.mkt, market: r.market, channel: r.channel, stamp: "backtest", risk: q ? { row: q, n: board.n } : undefined,
-      own: { load: () => loadBtTrades(r), trade: "backtest trade", until: r.sessions[r.sessions.length - 1], basis: "the money the account starts with", source: "Backtest from saved one-minute option prices; nothing here is live.",
-        note: `Backtest, ${long(r.sessions[0])} to ${long(r.sessions[r.sessions.length - 1])}. ${about(r)} Returns are the net P&L, after all charges, of all ${IN.format(r.trades)} trades, on ${rupees(r.capital)}. Good results in the past are no proof for the future.` } };
-  }, [openKey, byKey, board]);
-  const recent = useMemo(() => (file?.recent ?? []).filter((t) => study === "all" || byKey.get(`${t.id}|${t.mkt}`)?.source === study), [file, study, byKey]);
+    if (!r || !m || !board) return null;
+    const q = risk?.key === r.key ? risk.row : null, last = r.sessions[r.sessions.length - 1];
+    const rules = r.what ? ` This version of ${r.id.split("-OPT")[0]}: ${r.what}.` : "";
+    return { id: r.id, name: r.what || r.name, capital: r.capital, mkt: r.mkt, market: r.market, channel: r.channel, stamp: m.status ? `${m.status.asof}` : "backtest", risk: q ? { row: q, n: board.n } : undefined,
+      own: test ? { load: () => m.load(r), trade: "backtest trade", until: last, basis: "the money the account starts with", source: "Backtest from saved one-minute option prices; nothing here is live.",
+        note: `Backtest, ${long(r.sessions[0])} to ${long(last)}.${rules} ${about(r)} Returns are the net P&L, after all charges, of all ${IN.format(r.trades)} trades, on ${rupees(r.capital)}. Good results in the past are no proof for the future.` }
+        : { load: () => m.load(r), basis: "the money the account started with", source: "Paper trading on the option quotes this app records every minute; no real order is placed." } };
+  }, [openKey, byKey, board, m, risk, test]);
+  const recent = useMemo(() => (m?.recent ?? []).filter((t) => study === "all" || byKey.get(`${t.id}|${t.mkt}`)?.source === study).slice(0, 40), [m, study, byKey]);
+  const positions = useMemo(() => (m?.positions ?? []).filter((t) => study === "all" || byKey.get(`${t.id}|${t.mkt}`)?.source === study), [m, study, byKey]);
 
-  if (err) return <GlassPanel title="Backtested Results"><p className="ps-foot ps-neg">{err}</p></GlassPanel>;
-  if (!file) return <GlassPanel title="Backtested Results"><p className="ps-foot">Loading the backtested results…</p></GlassPanel>;
-  const from = long(file.days[0]), to = long(file.days[file.days.length - 1]);
+  const title = vers ? "10 Optimized Versions" : "Backtested Results", heading = `${title}${test ? "" : ", paper trading"}`;
+  if (err && !m) return <GlassPanel title={heading}><p className="ps-foot ps-neg">{err}</p></GlassPanel>;
+  if (soon && !m) return (
+    <GlassPanel title={heading} note="starts Monday 28 Dec 2026, 9:15">
+      <p className="ps-foot">{vers ? "All 17,460 versions are set up, each with its own fresh account. " : "All 1,746 strategies are set up, each with its own fresh account. "}
+        They start paper trading on Monday 28 December 2026 at 9:15, and their trades show here every two minutes. No real money is used.</p>
+    </GlassPanel>
+  );
+  if (!m || !board) return <GlassPanel title={heading}><p className="ps-foot">{test ? "Loading the backtested results…" : "Loading the paper trades…"}</p></GlassPanel>;
+  const from = long(m.days[0]), to = long(m.days[m.days.length - 1]);
   const keys = ["all", ...order.filter((s) => studies[s]), ...Object.keys(studies).filter((s) => !order.includes(s)).sort()];
+  const seenTo = m.split ? long(m.days[m.split - 1]) : "", newFrom = m.split ? long(m.days[m.split]) : "";
+  const go = <T,>(f: (v: T) => void) => (v: T) => { f(v); setPage(0); };
+  const asof = m.status ? new Date((m.status.asof + 19800) * 1000).toISOString() : "";
 
-  /** The rows as the table shows them now: its filters and its order. */
+  /** The rows as the table shows them now (its filters, its order); of the versions, every one the filters above leave. */
   const download = () => {
     const trs = Array.from(table.current?.tBodies[0]?.rows ?? []).filter((tr) => !tr.hasAttribute("data-lbf-hide"));
-    const list = full ? trs.map((tr) => byKey.get(tr.dataset.btKey ?? "")).filter((r): r is Rec => !!r) : shown;
-    const months = [...new Set(file.days.map((d) => d.slice(0, 7)))];
-    saveCsv(`backtested_results_${list.length}_strategies.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", "Channel", "Study", "Market", "First trade", "Last trade", "Trades", "Win days",
-      "Loss days", "Win days (% of days with a trade)", "Win rate (% of trades)", "P&L (Rs)", "Capital (Rs)", "Total return (%)", "Trading days", "Avg daily return (%)", "Avg daily profit (Rs)",
-      "Profit factor", "Deepest fall (%)", ...months.map((m) => `${m} (Rs)`), "How it was priced"],
-      ...list.map((r) => {
-        const q = board.rows[r.key], c = dayCounts(r.days), k = r.sessions.length, by: Record<string, number> = {};
-        r.days.forEach((d) => { by[d.date.slice(0, 7)] = (by[d.date.slice(0, 7)] ?? 0) + d.pnl; });
-        return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.name, r.channel, label(r.source), r.market, r.first, r.last, r.trades, c.up, c.down,
-          c.winPct == null ? null : fix(c.winPct, 1), r.trades ? fix((100 * r.wins) / r.trades, 1) : null, r.pnl, r.capital, fix((100 * r.pnl) / r.capital, 3), k, fix((100 * r.pnl) / r.capital / k, 4), fix(r.pnl / k),
-          r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((m) => by[m] ?? 0), about(r)];
+    const rows = vers ? list : full ? trs.map((tr) => byKey.get(tr.dataset.btKey ?? "")).filter((r): r is Rec => !!r) : list;
+    const months = vers && test ? [] : [...new Set(m.days.map((d) => d.slice(0, 7)))];
+    saveCsv(`${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
+      ...(vers && test ? [] : ["Win days", "Loss days", "Win days (% of days with a trade)"]), "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]),
+      ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days", "Avg daily return (%)", "Avg daily profit (Rs)",
+      "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`), "How it was priced"],
+      ...rows.map((r) => {
+        const q = board.rows[r.key], c = dayCounts(r.days), k = Math.max(r.sessions.length, 1), sum: Record<string, number> = {};
+        r.days.forEach((d) => { sum[d.date.slice(0, 7)] = (sum[d.date.slice(0, 7)] ?? 0) + d.pnl; });
+        return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.name, ...(vers ? [r.what] : []), r.channel, label(r.source), r.market, r.first, r.last, r.trades,
+          ...(vers && test ? [] : [c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1)]), r.trades ? fix((100 * r.wins) / r.trades, 1) : null, r.pnl, ...(test ? [] : [r.openPnl]),
+          ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), r.capital, fix((100 * r.pnl) / r.capital, 3), r.sessions.length, fix((100 * r.pnl) / r.capital / k, 4), fix(r.pnl / k),
+          r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => sum[x] ?? 0), about(r)];
       })]);
   };
   const heads = (more: boolean) => (<>
@@ -220,87 +425,131 @@ export default function BacktestBoard({ study, setStudy, locked, order, label: g
     {more && <><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th></>}
     <th title="Days in profit, of the days with a trade">Win days</th><th title="Days in loss, of the days with a trade">Loss days</th><th title="Days in profit as a share of the days with a trade; the bar shows profit, flat and loss days">Win/Loss %</th>
   </>);
+  const turn = (p: number) => { setPage(p); table.current?.closest(".panel")?.scrollIntoView({ block: "start" }); };
+  const pager = vers && pages > 1 && (
+    <div className="bt-pages">
+      <button type="button" className="ps-chip" disabled={at === 0} onClick={() => turn(at - 1)}>Back</button>
+      <span>{`${IN.format(at * PAGE + 1)} to ${IN.format(Math.min((at + 1) * PAGE, list.length))} of ${IN.format(list.length)}`}</span>
+      <button type="button" className="ps-chip" disabled={at >= pages - 1} onClick={() => turn(at + 1)}>Next {PAGE}</button>
+    </div>
+  );
+  const tile = (name: string, value: ReactNode, sub: string, cls = "") => (
+    <div className="pd-tile"><span className="ps-stat-label">{name}</span><span className={`pd-tile-val ${cls}`}>{value}</span><span className="pd-tile-sub">{sub}</span></div>
+  );
+  const upNow = mine.filter((r) => r.pnl > 0).length, downNow = mine.filter((r) => r.pnl < 0).length;
 
   return (
-    <div className="sg-seg">
+    <>
       <div className="ps-banner" role="note">
-        <span className="ps-pill ps-pill-warn">Backtest</span>
-        <span>
+        <span className="ps-pill ps-pill-warn">{test ? "Backtest" : "Paper only"}</span>
+        {test && !vers && <span>
           <b>{`Past results, ${from} to ${to}, on real option prices, after all charges.`}</b>{" These are not the paper trades. None of these strategies is proven, and a high rank here can be luck: the best of "}
           {`${IN.format(recs.length)} will always look good. The Status column says how each one was priced.`}
-        </span>
+        </span>}
+        {test && vers && <span>
+          <b>{`The same signals as the original, with other rules. The rules were chosen on ${from} to ${seenTo}. The months from ${newFrom} to ${to} were kept apart, so the blue column is the honest one.`}</b>
+          {" On those months most versions still lose money after charges. None is proven; the paper trading shows what they do from here."}
+        </span>}
+        {!test && <span>
+          <b>{vers ? "Every version trades on paper from 28 December 2026, on its own fresh account." : "Every strategy of the backtest trades on paper from 28 December 2026, on its own fresh account."}</b>
+          {vers ? " The rules were fixed on 27 December 2026 and are not changed." : " It takes the same trades as its main account in the Strategies tab; only the start is the same day for all."}{" No real money is used."}
+        </span>}
       </div>
+      {err && <p className="ps-foot ps-neg">{`The last refresh failed (${err}); showing the previous figures.`}</p>}
 
       {!locked && (
         <div className="ps-chips sg-studies" role="group" aria-label="Study">
           <span className="sg-chiplabel">Study</span>
           {keys.map((k) => (
-            <button key={k} className={`ps-chip${study === k ? " on" : ""}`} aria-pressed={study === k} onClick={() => setStudy(k)}>
-              {k === "all" ? `All studies · ${recs.length}` : `${label(k)} · ${studies[k] ?? 0}`}
+            <button key={k} className={`ps-chip${study === k ? " on" : ""}`} aria-pressed={study === k} onClick={() => go(setStudy)(k)}>
+              {k === "all" ? `All studies · ${IN.format(recs.length)}` : `${label(k)} · ${IN.format(studies[k] ?? 0)}`}
             </button>
           ))}
         </div>
       )}
 
       <div className="pd-tiles">
-        <div className="pd-tile"><span className="ps-stat-label">Strategies</span><span className="pd-tile-val">{IN.format(mine.length)}</span><span className="pd-tile-sub">{`${IN.format(n.up)} in profit, ${IN.format(n.down)} in loss`}</span></div>
-        <div className="pd-tile"><span className="ps-stat-label">P&amp;L, after costs</span><span className={`pd-tile-val ${tone(all.pnl)}`}>{inr(all.pnl)}</span><span className="pd-tile-sub">{all.chosen && all.chosen < mine.length ? `without the ${all.chosen} picked on these same days: ${inr(all.rest)}` : all.cap ? `${pct((100 * all.pnl) / all.cap)} of all their money` : ""}</span></div>
-        <div className="pd-tile"><span className="ps-stat-label">Trades</span><span className="pd-tile-val">{IN.format(all.trades)}</span><span className="pd-tile-sub">{all.trades ? `${((100 * all.wins) / all.trades).toFixed(1)}% won` : "none"}</span></div>
-        <div className="pd-tile"><span className="ps-stat-label">Market days tested</span><span className="pd-tile-val">{file.days.length}</span><span className="pd-tile-sub">{`${from} to ${to}`}</span></div>
+        {tile(vers ? "Versions" : "Strategies", IN.format(mine.length), test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : `${IN.format(all.traded)} have traded, ${IN.format(mine.length - all.traded)} waiting`)}
+        {tile("P&L, after costs", inr(all.pnl), !test ? `${IN.format(upNow)} in profit, ${IN.format(downNow)} in loss` : vers ? `${inr(all.seen)} of it in the months they were chosen on: that part proves nothing` : all.mixed ? `without the ${IN.format(all.chosen)} picked on these same days: ${inr(all.rest)}` : all.cap ? `${pct((100 * all.pnl) / all.cap)} of all their money` : "", tone(all.pnl))}
+        {test && vers && tile(`Unseen months, from ${newFrom}`, inr(all.unseen), `${all.unseenUp} in profit, ${all.unseenEach} an account. Their originals: ${all.origUp} in profit, ${all.origEach} an account${all.mixed ? " (Top Grade and Top 10 left out)" : ""}`, tone(all.unseen))}
+        {!test && tile("Open now", IN.format(all.open), all.open ? `${inr(all.openPnl)} so far` : "no open position")}
+        {tile("Trades", IN.format(all.trades), all.trades ? `${((100 * all.wins) / all.trades).toFixed(1)}% won` : "none")}
+        {tile(test ? "Market days tested" : "Market days", m.days.length, test ? `${from} to ${to}` : `since ${long(PAPER_FROM)}; as of ${asof.slice(11, 16)}, ${long(asof.slice(0, 10))}`)}
       </div>
 
       {all.days.length > 0 && (
-        <GlassPanel title="Daily performance" note={study === "all" ? "every strategy of Options & F&O together, backtest" : `${label(study)} together, backtest`}>
-          <DayBlock days={all.days.slice(-60)} capital={all.cap} title={`All ${IN.format(mine.length)} together, the last ${Math.min(60, all.days.length)} days`} note="backtest" />
+        <GlassPanel title="Daily performance" note={`${study === "all" ? `every ${vers ? "version" : "strategy"} of Options & F&O together` : `${label(study)} together`}, ${test ? "backtest" : "paper trading"}`}>
+          <DayBlock days={all.days.slice(-60)} capital={all.cap} title={`All ${IN.format(mine.length)} together, ${all.days.length > 60 ? "the last 60 days" : "every day"}`} note={test ? "backtest" : "closed trades"} />
           <div className="bt-cal"><DayCalendar days={all.days} months={3} capital={all.cap} basis={`their combined money (${rupees(all.cap)})`} rest="each row's own calendar shows every month" /></div>
-          <p className="ps-foot">Each day adds up the net P&amp;L of every trade these strategies took that day. Each row below has its own full calendar and curve.</p>
+          <p className="ps-foot">Each day adds up the net P&amp;L of every trade these {vers ? "versions" : "strategies"} took that day. Each row below has its own full calendar and curve.</p>
         </GlassPanel>
       )}
 
-      <GlassPanel title={locked ? `Backtested Results · ${label(study)}` : "Backtested Results"} note="ranked">
+      <GlassPanel title={locked ? `${heading} · ${label(study)}` : heading} note="ranked">
         <div className="ps-chips">
-          {([["all", "All"], ["up", "In profit"], ["down", "In loss"], ["none", "No trade"]] as const).filter(([k]) => k !== "none" || n.none > 0).map(([k, t]) => (
-            <button key={k} className={`ps-chip${pick === k ? " on" : ""}`} aria-pressed={pick === k} onClick={() => setPick(k)}>{`${t} · ${IN.format(n[k])}`}</button>
+          {PICKS.filter(([k]) => (k === "both" ? !!m.split : k === "open" ? !test : k !== "none" || n.none > 0)).map(([k, t]) => (
+            <button key={k} className={`ps-chip${pick === k ? " on" : ""}`} aria-pressed={pick === k} onClick={() => go(setPick)(k)}>{`${t} · ${IN.format(n[k])}`}</button>
           ))}
-          <button type="button" className="ps-chip bt-csv" title="Every column of the rows shown below, in their order, with each month" onClick={download}>Download CSV</button>
+          {vers && <button type="button" className={`ps-chip${best ? " on" : ""}`} aria-pressed={best} title="Of the ten versions of a strategy, only the one with the best rank" onClick={() => go(setBest)(!best)}>Best version of each</button>}
+          <button type="button" className="ps-chip bt-csv" title={vers ? "Every version the filters leave, not only the rows on this page" : "Every column of the rows shown below, in their order, with each month"} onClick={download}>Download CSV</button>
         </div>
-        <RiskRankNote board={board} loaded={recs.length} total={recs.length} failed={0} scope="against the other backtests of Options & F&O" ids={ids}
-          foot={<p className="ps-foot">The daily series has one value for each market day of the test, zero on a day without a trade. A trade counts on the day it was opened. The luck check counts only the strategies on this board; many more were tried before these were chosen, so it is too kind.</p>} />
-        {!shown.length ? <p className="ps-foot">No strategy fits this filter.</p> : (<>
+        {vers && (
+          <div className="ps-chips">
+            <input className="bt-find" type="search" value={find} placeholder={`Find in all ${IN.format(mine.length)}, e.g. AX-03`} aria-label="Find a strategy by its id or a word" onChange={(e) => go(setFind)(e.target.value)} />
+            <label className="bt-pages">Order by <select className="bt-by" value={by} onChange={(e) => go(setBy)(e.target.value as By)}>
+              <option value="rank">Rank</option><option value="pnl">P&amp;L</option>{m.split && <option value="unseen">P&amp;L in the unseen months</option>}<option value="win">Win rate</option><option value="trades">Trades</option>
+            </select></label>
+            {pager}
+          </div>
+        )}
+        <RiskRankNote board={board} loaded={recs.length} total={recs.length} failed={0} scope={`against the other ${test ? "backtests" : "accounts"} of this list`} ids={ids}
+          foot={test ? <p className="ps-foot">The daily series has one value for each market day of the test, zero on a day without a trade. A trade counts on the day it was opened. The luck check counts only the {vers ? "versions" : "strategies"} on this board; many more were tried before these were chosen, so it is too kind.</p>
+            : <p className="ps-foot">Every account started on 28 December 2026, so for the first three months the rank rests on few days. A trade counts on the day it was opened; open positions count at the last price.</p>} />
+        {!list.length ? <p className="ps-foot">No {vers ? "version" : "strategy"} fits this filter.</p> : (<>
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table" ref={table}>
-              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{heads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The money each account starts with">Capital</th>
-                <th title="Net P&L after all costs, as a share of the capital">Total return</th><th title="Market days in the test, whether or not it traded">Trading days</th>
+              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{heads(true)}<th>Win rate</th><th>P&amp;L</th>
+                {m.split && <><th title={`Net P&L from ${from} to ${seenTo}: the months the rules were chosen on, so it always looks good`}>Months it was chosen on</th><th className="bt-new" title={`Net P&L from ${newFrom} to ${to}: months the choice had not seen`}>Unseen months</th></>}
+                <th title="The money each account starts with">Capital</th>
+                <th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={`Market days ${test ? "in the test" : "since the start"}, whether or not it traded`}>Trading days</th>
                 <th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th>{heads(false)}</tr></thead>
-              <tbody>{(full ? shown : shown.slice(0, FIRST)).map((r) => <Row key={r.key} r={r} board={board} study={label(r.source)} onOpen={open} />)}</tbody>
+              <tbody>{(full ? shown : shown.slice(0, FIRST)).map((r) => <Row key={r.key} r={r} board={board} study={label(r.source)} from={r.what ? r.id.split("-OPT")[0] : ""} load={m.load} onOpen={open} />)}</tbody>
             </table>
           </ScrollBox>
+          {pager}
           <p className="ps-foot"><DayLegend /></p>
           <p className="ps-foot">
-            {"Each account starts with the same money as its paper account and sizes trades by the paper desk's own rules; a strategy that names its own lots keeps them. The Top 10 strategies are shown at 1 lot a trade here. "
-              + "Prices are saved one-minute option prices with a measured bid-ask gap; today's charges are used for all the option strategies. If an account's money runs out, it stops."}
+            {"Each account starts with the same money as its main paper account and sizes trades by the paper desk's own rules; a strategy that names its own lots keeps them. "}
+            {vers ? "A version looks at the price once a minute and leaves at that minute's own quote. One that sells options keeps about 9% of the contract's value blocked, as a broker does. The arrows and filters over the table work on the rows shown; the boxes above it work on all. "
+              : test ? "The Top 10 strategies are shown at 1 lot a trade here. " : ""}
+            {test ? "Prices are saved one-minute option prices with a measured bid-ask gap; today's charges are used for all the option strategies. If an account's money runs out, it stops."
+              : "Bought at the recorded ask and sold at the recorded bid, 5 paise worse each time, after Angel One's charges. If an account's money runs out, it stops."}
           </p>
         </>)}
       </GlassPanel>
 
       {target && <DayByDay target={target} onClose={close} />}
 
-      <GlassPanel title="Latest closed trades" note="the test's newest 40">
-        {recent.length ? (
-          <div className="ps-scroll"><table className="ps-table">
-            <thead><tr><th>Strategy</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Entered (IST)</th><th>Entry</th><th>Exit</th><th>Left (IST)</th><th>Why</th><th>Net P&amp;L</th></tr></thead>
-            <tbody>{recent.map((t, i) => (
-              <tr key={i}><td className="ps-name">{t.id}</td><td>{t.sym}</td><td>{t.side > 0 ? "Long" : "Short"}</td><td>{t.qty}</td><td>{istTime(t.entryT)}</td><td>{price(t.entry)}</td><td>{price(t.exit)}</td>
-                <td>{istTime(t.exitT)}</td><td>{REASON_LABEL[t.why] ?? t.why}</td><td className={tone(t.pnl)}>{inr(t.pnl)}</td></tr>
-            ))}</tbody>
-          </table></div>
-        ) : <p className="ps-foot">None of the test&apos;s newest 40 trades is from this study.</p>}
+      {!test && (
+        <GlassPanel title="Open positions" note={positions.length > 60 ? `the newest 60 of ${IN.format(positions.length)}` : `${IN.format(positions.length)} open`}>
+          {positions.length ? <Trades list={positions.slice(0, 60)} open /> : <p className="ps-foot">No open position now.</p>}
+        </GlassPanel>
+      )}
+      <GlassPanel title="Latest closed trades" note={test ? "the test's newest 40" : "the newest 40"}>
+        {recent.length ? <Trades list={recent} /> : <p className="ps-foot">{test ? "None of the test's newest 40 trades is from this study." : "No closed trade yet."}</p>}
       </GlassPanel>
-      <style jsx global>{`
-        .bt-cal { margin-top: 16px; }
-        .bt-csv { margin-left: auto; }
-        @media (max-width: 640px) { .bt-csv { margin-left: 0; } }
-      `}</style>
-    </div>
+    </>
+  );
+}
+
+function Trades({ list, open }: { list: BtRecent[]; open?: boolean }) {
+  return (
+    <div className="ps-scroll"><table className="ps-table">
+      <thead><tr><th>Strategy</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Entered (IST)</th><th>Entry</th><th>{open ? "Now" : "Exit"}</th>{!open && <><th>Left (IST)</th><th>Why</th></>}<th>Net P&amp;L</th></tr></thead>
+      <tbody>{list.map((t, i) => (
+        <tr key={i}><td className="ps-name">{t.id}</td><td>{t.sym}</td><td>{t.side > 0 ? "Long" : "Short"}</td><td>{t.qty}</td><td>{istTime(t.entryT)}</td><td>{price(t.entry)}</td><td>{price(t.exit)}</td>
+          {!open && <><td>{istTime(t.exitT)}</td><td>{REASON_LABEL[t.why] ?? t.why}</td></>}<td className={tone(t.pnl)}>{inr(t.pnl)}</td></tr>
+      ))}</tbody>
+    </table></div>
   );
 }

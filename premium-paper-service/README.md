@@ -251,3 +251,21 @@ nearest expiry, the next one on expiry day; bought at the recorded ask + Rs 0.05
 - A market is switched over once its option chain is recorded (`/data/intraday/optchain` for NIFTY, `optchain_bn` for Bank Nifty, written by the backend's
   `option_chain_recorder`). `IX_OPTIONS_ENABLED=0` shows the index records again.
 - `python ix_options.py backfill` prices every index record since the desk's start once. Checks: `PREMIUM_REPO_ROOT=<repo> python test_ix_options.py`.
+
+## Backtested Results on paper: the 1,746 strategies again, and 10 optimized versions of each (`fno_versions/`, from 28 December 2026)
+
+Premium Strategies > Options & F&O > Backtested Results has four lists: the 1,746 strategies or the 17,460 versions (ten of each), over the last two years or on
+paper since Monday 28 December 2026. This folder is the paper trading of both sets. It places no order and writes nothing to the desk's records.
+
+- **The two sets.** `o`: every strategy of the backtest on a fresh account, taking the same trades as its main account on this desk. `v`: ten versions of each, which
+  take the original's signals (same minute, same call or put) with their own filter, strike and way out (`fnv_core.py`, the engine of the two-year test too).
+- **How the versions were chosen.** On the sessions from 23 December 2024 to 30 April 2026 only, half by the version's own result and half by how its rules did on all
+  strategies of its kind. May to December 2026 was kept apart: there 38% of the versions made money (originals: 26%), so most still lose. The choice was fixed on
+  27 December 2026 (`book.json`) and is not changed on later results.
+- **How it runs.** `fnv.sh` from the server's crontab (`fnv.cron`): every two minutes of a session, then in the evening to close the day. One short run in a small
+  container of its own (read-only on the desk's database and the recorded quotes, 1 CPU at low priority), a plain recalculation: run late or twice, it gives the
+  same trades. The index's own minutes come from the backend's feed and are written down once (`index_<day>.json`).
+- **Prices.** The option quotes the app records every minute: bought at the ask and sold at the bid, 5 paise worse each time, after Angel One's charges. Sizes follow
+  this desk's rules. Bank Nifty joins once its option chain is recorded.
+- **Files.** `/data/intraday/fno_versions/*.bin`, served by the backend at `GET /api/premium-paper/live-versions/{name}` (read only).
+- Checks: `python fno_versions/test_fnv_live.py`.

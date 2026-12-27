@@ -17,23 +17,32 @@ export type BtFile = { days: string[]; rows: BtRow[]; why: string[]; recent: BtR
 type RawRow = [string, string, string, string, string, string, number, number, number, number, number, number, number, number, string, number, number, string, string];
 type RawTrades = [string[], number[], number[], number[], number | number[], number | number[], number[], number[], number[], number[]];
 
-const VERSION = "1";             // changes with the files, so a browser never mixes two makes of them
-async function read<T>(name: string): Promise<T> {
-  const r = await fetch(`/fno-bt/${name}.bin?v=${VERSION}`);
-  if (!r.ok || !r.body) throw new Error(`Could not read the backtest file (${r.status}).`);
+const VERSION = "2";             // changes with the files, so a browser never mixes two makes of them
+export async function unzip<T>(r: Response): Promise<T> {
+  if (!r.ok || !r.body) throw new Error(`Could not read the file (${r.status}).`);
   return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() as Promise<T>;
 }
+export async function read<T>(name: string): Promise<T> {
+  return unzip<T>(await fetch(`/fno-bt/${name}.bin?v=${VERSION}`));
+}
 const kept = new Map<string, Promise<unknown>>();
-function once<T>(key: string, load: () => Promise<T>): Promise<T> {
+export function once<T>(key: string, load: () => Promise<T>): Promise<T> {
   let p = kept.get(key) as Promise<T> | undefined;
   if (!p) { p = load(); kept.set(key, p); p.catch(() => kept.delete(key)); }
   return p;
 }
 
+type RawIndex = { days: string[]; rows: RawRow[]; why: string[]; recent: [string, string, string, number, number, number, number, number, number, number, string][] };
+const loadIndex = () => once("index", () => read<RawIndex>("index"));
+
+/** Who the 1,746 strategies are, in the files' own order: the other boards count their accounts by it. */
+export type BtWho = { id: string; mkt: string; market: string; source: string; name: string; channel: string; capital: number };
+export const loadWho = () => once("who", async () => (await loadIndex()).rows.map((r): BtWho => ({ id: r[0], mkt: r[1], market: r[2], source: r[3], name: r[4], channel: r[5], capital: r[6] })));
+
 export function loadBacktest(): Promise<BtFile> {
   return once("board", async () => {
     const [ix, dy] = await Promise.all([
-      read<{ days: string[]; rows: RawRow[]; why: string[]; recent: [string, string, string, number, number, number, number, number, number, number, string][] }>("index"),
+      loadIndex(),
       read<[number[], number[], number[], number[]][]>("days")]);
     const rows = ix.rows.map((r, i): BtRow => {
       const [gaps, pnl, n, w] = dy[i];
@@ -47,7 +56,7 @@ export function loadBacktest(): Promise<BtFile> {
   });
 }
 
-const istDay = (t: number) => new Date((t + 19800) * 1000).toISOString().slice(0, 10);
+export const istDay = (t: number) => new Date((t + 19800) * 1000).toISOString().slice(0, 10);
 
 /** One row's trades, oldest first, as View all details reads them. */
 export async function loadBtTrades(row: BtRow): Promise<DbdTrade[]> {
