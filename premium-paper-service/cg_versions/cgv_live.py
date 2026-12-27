@@ -273,7 +273,7 @@ def signals(docs: list, conf: dict, px: Prices, until: int, btc=None):
     rows.sort(key=lambda r: r[:4])
     n = len(rows)
     S = {k: np.zeros(n, ty) for k, ty in dict(b="i8", ser="i8", side="i8", real="i8", t0="i8", t1="i8", e="f8", unit="f8", xp="f8", net="f8", w="f8", risk="f8", lev="f8", slp="f8", fee="f8", ru="f8", R="f8", h="f8", last="i8",
-                                                a="i8", own="i8", hi="i8", lo="i8", start="i8", fixed="f8", qpx="f8").items()}
+                                                a="i8", own="i8", hi="i8", lo="i8", start="i8", fixed="f8", qpx="f8", e0="f8", sg="f8").items()}
     S["id"], S["sym"], S["why"] = [r[3] for r in rows], [], []
     F = lambda d, k: float(d[k]) if d.get(k) is not None else math.nan
     for i, (b, t0, _, _, s, d) in enumerate(rows):
@@ -316,6 +316,7 @@ def signals(docs: list, conf: dict, px: Prices, until: int, btc=None):
             w = c["cont"] * p["b"] / ((d.get("info") or {}).get("btc") or btc(t0)) if c["cont"] else 0.
         S["w"][i] = w if S["w"][i] == S["w"][i] else math.nan
         S["fixed"][i] = F(d, "fixed_qty")
+        S["e0"][i], S["sg"][i] = (float(d["entry"]), int(d["side"])) if opt else (e, 1)      # a sold position is worth more when its price falls: shown as the desk writes it
         S["sym"].append(d["sym"])
         S["why"].append("open" if not shut else SAY.get(d.get("reason") or "", d.get("reason") or "") or "exit rule")
     if share:                                                       # a share's own result after Angel One's charges on a trade of Rs 2 lakh, as in the test
@@ -417,7 +418,9 @@ def run_tab(tab: str, conf: dict, S: dict, px: Prices, feats: np.ndarray, until:
                 st.busy[n] = max(int(st.busy[n]), int(out[m, 1].max()))
             st.day[n] = upto
         for i in range(len(out)):
-            row = (n, S["sym"][who[i]], int(S["real"][who[i]]), round(float(q[i]), 6), round(float(out[i, 2]), 4), round(float(out[i, 3]), 4), int(out[i, 0]), int(out[i, 1]), int(p[i]), why[i], int(ov[i]), int(sk[i]))
+            sig = who[i]
+            en, ex = (round(float(S["e0"][sig] + S["sg"][sig] * (x - S["e"][sig])), 4) for x in out[i, 2:4])
+            row = (n, S["sym"][sig], int(S["real"][sig]), round(float(q[i]), 6), en, ex, int(out[i, 0]), int(out[i, 1]), int(p[i]), why[i], int(ov[i]), int(sk[i]))
             to = st.T if done[i] else made[s]
             for k, v in zip(FIELDS, row):
                 to[k].append(v)
