@@ -53,7 +53,7 @@ export const H_KEYS: Horizon[] = ["long", "short", "swing"];
 let fixedOnce: Promise<Fixed> | null = null;
 let candlesOnce: Promise<{ days: string[]; k: Record<string, number[]> }> | null = null;
 
-interface Sealed { salt: string; rounds: number; iv: string; data: string }
+export interface Sealed { salt: string; rounds: number; iv: string; data: string }
 /** No password yet on this browser, or not the right one. */
 export class Locked extends Error {}
 const KEEP = "premium-stock-calls-key";
@@ -61,7 +61,7 @@ let memory: string | null = null;                                          // fo
 const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 function kept(): string | null { try { return localStorage.getItem(KEEP) ?? memory; } catch { return memory; } }
 
-async function openSealed<T>(s: Sealed, key: string | null = kept()): Promise<T> {
+export async function openSealed<T>(s: Sealed, key: string | null = kept()): Promise<T> {
   if (!key) throw new Locked();
   let zipped: ArrayBuffer;
   try {
@@ -70,6 +70,8 @@ async function openSealed<T>(s: Sealed, key: string | null = kept()): Promise<T>
   } catch { throw new Locked(); }
   return new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 }
+/** This browser has a key. Whether it is the right one shows when something is opened with it. */
+export const hasKey = () => kept() != null;
 async function sealedFile(name: string): Promise<Sealed> {
   const r = await fetch(`/stock-calls/${name}`);
   if (!r.ok) throw new Error(`The calls of 2026 could not be read (${r.status}).`);
@@ -113,7 +115,7 @@ export async function loadQuotes(): Promise<Map<string, number>> {
   for (const r of d.rows ?? []) if (r?.symbol && r.ltp > 0) out.set(r.symbol, r.ltp);
   return out;
 }
-function unpack(x: number[], days: string[]): Series {
+export function unpack(x: number[], days: string[]): Series {
   const s: Series = { from: x[0], days: [], o: [], h: [], l: [], c: [], closesOnly: false };
   for (let i = 1, d = x[0]; i + 3 < x.length; i += 4, d++) {
     if (!x[i + 3]) continue;                                               // no trading on that session

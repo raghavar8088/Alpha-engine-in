@@ -43,6 +43,9 @@ export const BackChip = ({ c }: { c: Call }) =>
 export function Mark({ sym }: { sym: string }) {
   return <span className="psc-mark" aria-hidden="true">{sym.replace(/[^A-Z0-9]/g, "").slice(0, 2)}</span>;
 }
+export function Seg<T extends string>({ value, list, on, label, className = "" }: { value: T; list: [T, ReactNode][]; on: (v: T) => void; label: string; className?: string }) {
+  return <div className={`psc-seg ${className}`} role="group" aria-label={label}>{list.map(([k, t]) => <button type="button" key={k} aria-pressed={value === k} onClick={() => on(k)}>{t}</button>)}</div>;
+}
 /** A head cell with this mark gets no sort arrows (components/SortableTables). */
 export const NoSort = () => <span data-sort-mark="" hidden />;
 export function Move({ pct }: { pct: number | null }) {
@@ -84,18 +87,19 @@ export function Track({ c, price, big }: { c: Call; price: number | null; big?: 
   const small = w < 520, wide = (t: string) => Math.max(small ? 50 : 62, t.length * (small ? 6.2 : 7) + (small ? 6 : 14));
   const above = spread([{ key: "buy", v: (c.lo + c.hi) / 2, w: wide(`${rs(c.lo)}–${num(c.hi)}`) }, ...c.t.map((t, i) => ({ key: `t${i}`, v: t, w: wide(rs(t)) + (small ? 2 : 10) }))]);
   const below = spread([{ key: "sl", v: c.sl, w: raised && !small ? 118 : 74 }, ...(p != null ? [{ key: "now", v: p, w: c.st === "done" ? 74 : 82 }] : [])]);
+  const hidden = w > 0 ? undefined : { visibility: "hidden" as const };     // the room for the names is there from the first moment, so that nothing jumps
   return (
     <div className="psc-track big" role="img" aria-label={words}>
       <div ref={box} className="psc-track-in">
-        {w > 0 && <div className="psc-track-row top">
+        <div className="psc-track-row top" style={hidden}>
           <span className="buy" style={{ left: above.get("buy") }}><small>Buy range</small><b>{rs(c.lo)}–{num(c.hi, c.hi % 1 ? 2 : 0)}</b></span>
           {c.t.map((t, i) => <span key={i} className={(c.hit ?? 0) > i ? "goal hit" : "goal"} style={{ left: above.get(`t${i}`) }}><small>{small ? `T${i + 1}` : `Target ${i + 1}`}{(c.hit ?? 0) > i ? " ✓" : ""}</small><b>{rs(t)}</b></span>)}
-        </div>}
+        </div>
         {bar}
-        {w > 0 && <div className="psc-track-row bottom">
+        <div className="psc-track-row bottom" style={hidden}>
           <span className="stop" style={{ left: below.get("sl") }}><small>{raised && !small ? "Stop loss, moved up" : "Stop loss"}</small><b>{rs(c.sl)}</b></span>
           {p != null && <span className={`now ${side}`} style={{ left: below.get("now") }}><small>{c.st === "done" ? "Sold at" : "Price now"}</small><b>{rs(p)}</b></span>}
-        </div>}
+        </div>
       </div>
     </div>
   );
@@ -108,7 +112,7 @@ function ticks(a: number, b: number, n: number): number[] {
   for (let v = Math.ceil(a / step) * step; v <= b; v += step) out.push(v);
   return out;
 }
-export function CandleChart({ c, s, price }: { c: Call; s: Series; price: number | null }) {
+export function CandleChart({ c, s, price, word = "Call" }: { c: Call; s: Series; price: number | null; word?: string }) {
   const [box, W] = useWidth<HTMLDivElement>();
   const [at, setAt] = useState<number | null>(null);
   const n = s.c.length, small = W < 560, H = small ? 300 : 380, R = small ? 84 : 118, L = small ? 40 : 52, T = 14, B = 24;
@@ -143,7 +147,7 @@ export function CandleChart({ c, s, price }: { c: Call; s: Series; price: number
   return (
     <div className="psc-chart" ref={box}>
       {W > 0 && n > 1 && (
-        <svg width={W} height={H} role="img" tabIndex={0} aria-label={`Daily prices of ${c.sym} with the levels of the call. Use the arrow keys for one day.`} onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setAt(null)} onKeyDown={key} onBlur={() => setAt(null)}>
+        <svg width={W} height={H} role="img" tabIndex={0} aria-label={`Daily prices of ${c.sym} with the levels of the ${word.toLowerCase()}. Use the arrow keys for one day.`} onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setAt(null)} onKeyDown={key} onBlur={() => setAt(null)}>
           {ticks(lo, hi, small ? 4 : 6).map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} className="grid" /><text x={L - 7} y={Y(v) + 4} textAnchor="end" className="axis">{num(v, v < 20 ? 1 : 0)}</text></g>)}
           {months.map((m) => <g key={m.i}><line x1={X(m.i) - step / 2} x2={X(m.i) - step / 2} y1={H - B} y2={H - B + 4} className="tick" /><text x={X(m.i) - step / 2 + 3} y={H - 7} className="axis">{m.text}</text></g>)}
           {/* the levels stand from the call to its end */}
@@ -158,7 +162,7 @@ export function CandleChart({ c, s, price }: { c: Call; s: Series; price: number
                 <line x1={X(i)} x2={X(i)} y1={Y(s.h[i])} y2={Y(s.l[i])} />
                 <rect x={X(i) - body / 2} width={body} y={Y(Math.max(s.o[i], v))} height={Math.max(1, Math.abs(Y(s.o[i]) - Y(v)))} rx={body > 4 ? 1 : 0} />
               </g>); })}
-          {!s.closesOnly && <text x={Math.min(X(from) + 4, W - R - 30)} y={T + 8} className="made-text">Call</text>}
+          {!s.closesOnly && <text x={Math.min(X(from) + 4, W - R - 30)} y={T + 8} className="made-text">{word}</text>}
           {marks.map(({ e, i }) => { const sell = e[1] !== "buy", y = sell ? Y(s.h[i]) - 9 : Y(s.l[i]) + 9, d = sell ? -1 : 1, win = /^T/.test(e[1]) || (c.res ?? 0) > 0; return (
             <g key={`${e[0]}${e[1]}`} className={`mark ${sell ? (win ? "win" : "loss") : "in"}`}>
               <path d={`M${X(i)} ${y}l-5 ${8 * d}h10z`} /><text x={Math.min(Math.max(X(i), 22), W - R - 18)} y={y + (sell ? -12 : 19)} textAnchor="middle">{NAMES[e[1]] ?? e[1]}</text>

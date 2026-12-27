@@ -12,6 +12,10 @@ export default function Styles() {
       .psc-dim { color: var(--text-muted); }
       .psc-i { width: 1em; height: 1em; flex: none; }
       .psc a:focus-visible, .psc button:focus-visible, .psc input:focus-visible, .psc select:focus-visible, .psc summary:focus-visible, .psc svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .psc-top-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .psc-top-tabs a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 9px 22px; border-radius: 13px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text-muted); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: var(--shadow-sm); }
+      .psc-top-tabs a:hover { color: var(--text); border-color: var(--panel-border-hover); }
+      .psc-top-tabs a[aria-current="page"] { background: var(--brand-solid); border-color: var(--brand-solid); color: var(--on-brand); }
       .psc-notice { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--warn-border); background: var(--warn-dim); font-size: 13px; line-height: 1.5; }
       .psc-notice b { color: var(--warn); letter-spacing: 0.05em; }
       .psc-gate { align-self: center; width: min(440px, 100%); margin: 24px 0 60px; padding: 32px; display: flex; flex-direction: column; gap: 12px; border-radius: 20px; border: 1px solid var(--panel-border); background: var(--panel); box-shadow: var(--shadow-md); }
@@ -296,6 +300,8 @@ export default function Styles() {
       }
       @media (max-width: 640px) {
         .psc { gap: 14px; }
+        .psc-top-tabs { display: grid; grid-template-columns: 2fr 3fr; }
+        .psc-top-tabs a { padding: 8px 12px; font-size: 14px; }
         .psc-hero { padding: 20px 16px; border-radius: 18px; gap: 20px; }
         .psc-score { padding: 15px; }
         .psc-total b { font-size: 32px; }

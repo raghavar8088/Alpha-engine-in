@@ -4,20 +4,23 @@
 // advisory's "all recommendations" page: open calls, part profit booked, closed; long term, short term, swing; a page for every call).
 // The calls are the app's own: its server makes them every evening by fixed rules from NSE's closing prices, on PAPER. No order is ever sent.
 // The calls of 1 January to 24 December 2026 were worked out afterwards, once, with the same rules, and say so everywhere.
+// Second tab: all shares at their all-time high with their ratings, and the swing signals of five all-time-high strategies (AllTimeHigh.tsx).
 // Data: lib/stockCalls.ts. Everything that is chosen on the page stands in its address, so a view can be kept or sent.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { refreshing } from "../../lib/api";
 import {
-  HORIZONS, H_KEYS, LIVE_FROM, Locked, STAKE, lock, unlock, action, bookedOf, bought, begun, cls, day, heldDays, loadFixed, loadLive, loadQuotes, marketOpen, merge, num, ofKind, partSales, partWord, pc, priceOf, resultOf, rs, running, sp, srs, stats, history, weekday,
+  HORIZONS, H_KEYS, LIVE_FROM, Locked, STAKE, lock, action, bookedOf, bought, begun, cls, day, heldDays, loadFixed, loadLive, loadQuotes, marketOpen, merge, num, ofKind, partSales, partWord, pc, priceOf, resultOf, rs, running, sp, srs, stats, history, weekday,
   type Call, type Fixed, type Horizon, type Kind, type Live, type PartSale, type Quotes,
 } from "../../lib/stockCalls";
+import AllTimeHigh from "./AllTimeHigh";
 import CallView from "./CallView";
+import Gate from "./Gate";
 import Results from "./Results";
-import { ActionChip, HorizonChip, Icon, Mark, Move, NoSort, Track } from "./parts";
+import { ActionChip, HorizonChip, Icon, Mark, Move, NoSort, Seg, Track } from "./parts";
 import Styles from "./styles";
 
 type View = "open" | "part" | "closed" | "results";
@@ -46,9 +49,6 @@ function writeAddress(a: Address): string {
 type Link = (id: string) => { href: string; onClick: (e: MouseEvent) => void };
 
 const KINDS: [Kind, string][] = [["all", "All"], ["live", "Made live"], ["back", "2026, worked out"]];
-function Seg<T extends string>({ value, list, on, label, className = "" }: { value: T; list: [T, ReactNode][]; on: (v: T) => void; label: string; className?: string }) {
-  return <div className={`psc-seg ${className}`} role="group" aria-label={label}>{list.map(([k, t]) => <button type="button" key={k} aria-pressed={value === k} onClick={() => on(k)}>{t}</button>)}</div>;
-}
 
 // ---------------------------------------------------------------- the top of the page
 function Find({ calls, link }: { calls: Call[]; link: Link }) {
@@ -245,29 +245,8 @@ function Rules() {
   );
 }
 
-// ---------------------------------------------------------------- the lock
-function Gate({ onOpen }: { onOpen: () => void }) {
-  const [text, setText] = useState(""), [state, setState] = useState<"" | "busy" | "wrong" | "failed">("");
-  const send = async (e: FormEvent) => {
-    e.preventDefault();
-    setState("busy");
-    try { if (await unlock(text)) onOpen(); else setState("wrong"); } catch { setState("failed"); }
-  };
-  return (
-    <form className="psc-gate" onSubmit={send}>
-      <Icon><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Icon>
-      <h2>These calls are locked</h2>
-      <p>Type the password once. This browser keeps it until you lock the page again.</p>
-      <label htmlFor="psc-pw">Password</label>
-      <input id="psc-pw" type="password" autoComplete="current-password" autoCapitalize="none" spellCheck={false} autoFocus value={text} onChange={(e) => { setText(e.target.value); setState(""); }} aria-invalid={state === "wrong"} aria-describedby="psc-pw-say" />
-      <button type="submit" className="psc-btn" disabled={!text.trim() || state === "busy"}>{state === "busy" ? "Opening…" : "Open the calls"}</button>
-      <p id="psc-pw-say" role="status" className="psc-down">{state === "wrong" ? "This password is not right." : state === "failed" ? "The calls could not be read. Try again." : ""}</p>
-    </form>
-  );
-}
-
-// ---------------------------------------------------------------- the page
-export default function PremiumStockCallsPage() {
+// ---------------------------------------------------------------- the first tab
+function TradeCalls({ tabs }: { tabs: ReactNode }) {
   const [u, setU] = useState<Address | null>(null);                        // null until the address has been read in the browser
   const [fixed, setFixed] = useState<Fixed | null>(null);
   const [live, setLive] = useState<Live | null | undefined>(undefined);     // undefined: not read yet
@@ -362,15 +341,16 @@ export default function PremiumStockCallsPage() {
     <PageHeader onRefresh={refresh} refreshing={busy} crumb="Premium stock trade calls" title="Premium stock trade calls"
       subtitle="Calls for NSE shares with buy range, targets and stop loss: long term, short term and swing. Paper money, no real order is ever sent." />
   );
-  if (shut) return <div className="psc">{header}<Gate onOpen={() => { load().then(prices); }} /><Styles /></div>;
+  if (shut) return <div className="psc">{header}{tabs}<Gate onOpen={() => { load().then(prices); }} /><Styles /></div>;
   if (!u || !fixed) {
-    return <div className="psc">{header}{error ? <ErrorBanner message={error} onRetry={() => { setError(null); load(); }} /> : <div className="psc-loading" aria-busy="true"><span /><span /><span /></div>}<Styles /></div>;
+    return <div className="psc">{header}{tabs}{error ? <ErrorBanner message={error} onRetry={() => { setError(null); load(); }} /> : <div className="psc-loading" aria-busy="true"><span /><span /><span /></div>}<Styles /></div>;
   }
   if (open) {
     const c = calls.find((x) => x.id === open);
     return (
       <div className="psc">
         {header}
+        {tabs}
         {c ? <CallView key={c.id} c={c} live={live ?? null} quotes={quotes} others={calls.filter((x) => x.sym === c.sym && x.id !== c.id).sort((a, b) => b.made.localeCompare(a.made))} onBack={back} link={link} />
           : live === undefined ? <div className="psc-loading" aria-busy="true"><span /><span /><span /></div>
             : <GlassPanel><p className="psc-empty">There is no call “{open}”. <button type="button" className="psc-btn" onClick={() => go({ call: "" }, true)}>All calls</button></p></GlassPanel>}
@@ -386,6 +366,7 @@ export default function PremiumStockCallsPage() {
   return (
     <div className="psc">
       {header}
+      {tabs}
       {error && <ErrorBanner message={`${error} The calls stand as of ${day(live?.day ?? fixed.to)}.`} onRetry={refresh} />}
       {live?.problem && <p className="psc-note">{live.problem}</p>}
       <p className="psc-notice"><b>PAPER MONEY</b><span>Not proven, and no promise of a profit.</span><span>Prices of {weekday(live?.day ?? fixed.to)}{quotes.fresh ? "; Nifty 500 shares: prices of today" : ""}</span>{live?.checked && <span>Looked for new prices: {day(live.checked)}, {live.checked.slice(11)}</span>}</p>
@@ -443,4 +424,31 @@ export default function PremiumStockCallsPage() {
       <Styles />
     </div>
   );
+}
+
+// ---------------------------------------------------------------- the page: two tabs
+const TABS = [["calls", "Trade calls"], ["ath", "All time high stocks trading"]] as const;
+export default function PremiumStockCallsPage() {
+  const [tab, setTab] = useState<"calls" | "ath" | null>(null);            // null until the address has been read in the browser
+  useEffect(() => {
+    const read = () => setTab(new URLSearchParams(window.location.search).get("tab") === "ath" ? "ath" : "calls");
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, []);
+  const tabs = (
+    <nav className="psc-top-tabs" aria-label="Premium stock trade calls">
+      {TABS.map(([k, name]) => (
+        <a key={k} href={k === "ath" ? "?tab=ath" : "?"} aria-current={tab === k ? "page" : undefined} onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          if (tab === k) return;
+          window.history.pushState(null, "", window.location.pathname + (k === "ath" ? "?tab=ath" : ""));
+          setTab(k);
+        }}>{name}</a>
+      ))}
+    </nav>
+  );
+  if (!tab) return <div className="psc">{tabs}<div className="psc-loading" aria-busy="true"><span /><span /><span /></div><Styles /></div>;
+  return tab === "ath" ? <AllTimeHigh tabs={tabs} /> : <TradeCalls tabs={tabs} />;
 }
