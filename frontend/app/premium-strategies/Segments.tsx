@@ -95,8 +95,9 @@ export type SegFocus = { seg: SegId; study: string; book?: string; at: number };
  *  strategies" (the board as before, the study's strategies included) it shows the same board locked to that study, as
  *  the study's own tab does; `note` shows under the row while it is on, `below` under the board. Tabs with a `group` sit in
  *  a second row, behind a tab with the group's name (27 Dec 2026, the owner's ask: Equity daily > Stocks level day trading >
- *  Cupid stocks day trading). */
-export type StudyTab = { study: string; label: string; segs: SegId[]; group?: string; note?: ReactNode; below?: ReactNode };
+ *  Cupid stocks day trading). `backtest`: a second button at the top of the tab, "Backtested Results", which shows `view` in
+ *  place of the paper trades. */
+export type StudyTab = { study: string; label: string; segs: SegId[]; group?: string; note?: ReactNode; below?: ReactNode; backtest?: { count: string; view: ReactNode } };
 /** The Premium Strategies page's own boards (9 Dec 2026, the owner's ask): Daily performance, Win days, Loss days and
  *  Win/Loss % also right after Trades (they stay at the end too), and the Status cell also gives the strategy's trading
  *  days and win rate. premium-strategies/page.tsx turns it on for every board it shows, its study tabs' included; the
@@ -771,6 +772,20 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   );
 }
 
+/** Strategies (the paper trades) or Backtested Results. */
+function PaperOrBacktest({ backtest, set, count }: { backtest: boolean; set: (on: boolean) => void; count: string }) {
+  return (
+    <div className="sg-subtabs" role="tablist" aria-label="Paper trades or backtest">
+      <button role="tab" aria-selected={!backtest} className={`sg-subtab${backtest ? "" : " on"}`} onClick={() => set(false)}>
+        Strategies<span className="sg-count">paper trading now</span>
+      </button>
+      <button role="tab" aria-selected={backtest} className={`sg-subtab${backtest ? " on" : ""}`} onClick={() => set(true)}>
+        Backtested Results<span className="sg-count">{count}</span>
+      </button>
+    </div>
+  );
+}
+
 export default function Segments({ market, summary, error, focus, lockStudy, studyTabs, deltaLive }: {
   market: MarketTab; summary: Summary | null; error: string | null; focus?: SegFocus | null;
   // one study's own tab (1 Dec 2026, the gold studies): the same board, that study's strategies only, no study filter;
@@ -798,6 +813,8 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const [inTab, setInTab] = useState<string | null>(null);
   // Options & F&O: the paper trades, or the same strategies' backtest (BacktestBoard)
   const [backtest, setBacktest] = useState(false);
+  // a study tab that has a backtest of its own (StudyTab.backtest): the paper trades, or that
+  const [tabBacktest, setTabBacktest] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
@@ -806,6 +823,7 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const seg = segs.includes(sub) ? sub : segs[0];
   const tabsHere = lockStudy ? [] : (studyTabs ?? []).filter((t) => t.segs.includes(seg));
   const tabOn = tabsHere.find((t) => t.study === inTab);
+  const tabView = tabBacktest ? tabOn?.backtest?.view : null;
 
   if (error && !summary) return <GlassPanel title="Paper trading"><p className="ps-foot ps-neg">Could not read the paper desk: {error}</p></GlassPanel>;
   if (!summary) return <GlassPanel title="Paper trading"><p className="ps-foot">Loading the desk…</p></GlassPanel>;
@@ -854,7 +872,8 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
               {tabsHere.filter((t) => t.group === tabOn.group).map((t) => tabButton(t.label, t === tabOn, [t]))}
             </div>
           )}
-          {tabOn?.note}
+          {tabOn?.backtest && <PaperOrBacktest backtest={tabBacktest} set={setTabBacktest} count={tabOn.backtest.count} />}
+          {!tabView && tabOn?.note}
         </>
       )}
       {!at ? (
@@ -870,24 +889,15 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
-          {seg === "in_options" && (
-            <div className="sg-subtabs" role="tablist" aria-label="Paper trades or backtest">
-              <button role="tab" aria-selected={!backtest} className={`sg-subtab${backtest ? "" : " on"}`} onClick={() => setBacktest(false)}>
-                Strategies<span className="sg-count">paper trading now</span>
-              </button>
-              <button role="tab" aria-selected={backtest} className={`sg-subtab${backtest ? " on" : ""}`} onClick={() => setBacktest(true)}>
-                Backtested Results<span className="sg-count">last 2 years</span>
-              </button>
-            </div>
-          )}
-          {seg === "in_options" && backtest ? (
+          {seg === "in_options" && <PaperOrBacktest backtest={backtest} set={setBacktest} count="last 2 years" />}
+          {tabView ?? (seg === "in_options" && backtest ? (
             <BacktestBoard study={tabOn?.study ?? study} setStudy={setStudy} locked={!!lockStudy || !!tabOn} order={STUDY_ORDER} label={studyLabel} />
           ) : (
             <SegmentView key={tabOn ? `${seg}|${tabOn.study}` : seg} seg={seg} summary={summary} now={now} study={tabOn?.study ?? study}
               setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabOn} deltaPicks={deltaPicks}
               subTags={subTags} pagePicks={pagePicks} />
-          )}
-          {tabOn?.below}
+          ))}
+          {!tabView && tabOn?.below}
         </>
       )}
       <style jsx global>{`

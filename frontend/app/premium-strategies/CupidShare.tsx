@@ -77,7 +77,7 @@ function Next({ page }: { page: Page }) {
 }
 
 /** The width of an element, followed as it changes. */
-function useWidth<T extends HTMLElement>() {
+export function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [w, setW] = useState(0);
   useEffect(() => {

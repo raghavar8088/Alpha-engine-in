@@ -60,6 +60,7 @@ const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: 
 const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the NIFTY option videos&apos; backtest…</p> });
 const HighGrade = dynamic(() => import("./HighGrade"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the High Grade Strategies&apos; orders…</p> });
 const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Stocks Intraday Top 10&apos;s backtest…</p> });
+const Cupid264 = dynamic(() => import("./Cupid264"), { ssr: false, loading: () => <p className="ps-foot">Loading the backtested results…</p> });
 const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Cupid strategies…</p> });
 const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 strongest shares…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
@@ -667,7 +668,7 @@ export default function PremiumStrategiesPage() {
           as a sub-tab (6 Dec 2026, the owner's ask): the same board as Intraday Stocks > Version 2, on that market; that tab
           stays where it is, and the list's strategies stay on All strategies too. Equity daily also has "Stocks level day trading", one
           tab per share inside it (27 Dec 2026, the owner's ask). Cupid: what each of its five strategies does next, their live board, Rs 10 lakh
-          each, no leverage, then the share's chart, the rules and the backtest. */}
+          each, no leverage, then the share's chart, the rules and the backtest; its second button, the 264 equity strategies' backtest on that share. */}
       {((tab === "indian" && indianView === "accounts") || (tab === "crypto" && cryptoView === "accounts") || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus}
           deltaLive={tab === "crypto" || tab === "gold"}
@@ -682,6 +683,7 @@ export default function PremiumStrategiesPage() {
           }, {
             study: CUP, label: "Cupid stocks day trading", group: "Stocks level day trading", segs: ["in_equity_daily"],
             note: <CupidShare summary={summary} part="next" />, below: <CupidShare summary={summary} part="more" />,
+            backtest: { count: "264 strategies, last 2 years", view: <Cupid264 /> },
           }] : undefined} />
       )}
 
