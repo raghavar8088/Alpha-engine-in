@@ -2108,7 +2108,48 @@ def run_daily(db, now: datetime) -> dict:
     return {**info, "trades": n_docs, "lasts": lasts, "errors": errors}
 
 
-GROUPS = {"live": run_live, "index": run_index, "stocks": run_stocks, "global": run_global, "daily": run_daily}
+def _run_stocks_top(db) -> dict:
+    """The Stocks Intraday Top 10 (stocks_top.py, 27 Dec 2026): the result of their own five-minute job taken over into the ledger, once per result. The job
+    works in a container of its own, so this is one small file and no waiting. All ten are read before anything is written, and a result that does not know a
+    trade already sealed here is refused. Its own function, so a fault here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("stocks_top")]
+    if not ids:
+        return {}
+    try:
+        import settings as _ST
+        import stocks_top as SIT
+        sig = SIT.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, "stocks_top"):
+            return {}
+        res, first = SIT.read(_ST.DATA), datetime.fromtimestamp(_ST.SIT_START_T, timezone.utc).date().isoformat()
+        docs = {i: SIT.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, SIT.MARKET, docs[i], first, res["final"], False)
+            R.LAST_SIGNALS[f"{i}|{SIT.MARKET}"] = SIT.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {"stocks_top": SIT.page(res)}}, upsert=True)
+        L.set_signature(db, "stocks_top", sig)
+        log.info("stocks intraday top 10: %s to %s, %d trades", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("stocks intraday top 10")
+        return {f"{i}|NSE5S": str(exc)[:200] for i in ids}
+
+
+def run_index_and_shares(db, now: datetime) -> dict:
+    """The index pass, and before it the Stocks Intraday Top 10's news: the pass itself is as it was."""
+    errors = _run_stocks_top(db)
+    info = run_index(db, now)
+    return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
+
+
+GROUPS = {"live": run_live, "index": run_index_and_shares, "stocks": run_stocks, "global": run_global, "daily": run_daily}
 
 
 def main(group: str) -> int:

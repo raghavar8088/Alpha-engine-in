@@ -18,6 +18,7 @@ import Sel15Nifty50 from "./Sel15Nifty50";
 import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
 import { GOLD_WINNERS, GOLD_WINNER_IDS } from "./goldWinnersIds";
 import { HG } from "./highGradeStart";
+import { SIT } from "./stocksTopStart";
 import { HGG } from "./highGradeGoldData";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
@@ -56,6 +57,7 @@ const TopPerformers = dynamic(() => import("./TopPerformers"), { ssr: false, loa
 const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 12 Bitcoin option buyers&apos; backtest…</p> });
 const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the NIFTY option videos&apos; backtest…</p> });
 const HighGrade = dynamic(() => import("./HighGrade"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the High Grade Strategies&apos; orders…</p> });
+const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Stocks Intraday Top 10&apos;s backtest…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -188,7 +190,7 @@ export default function PremiumStrategiesPage() {
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"hg" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<"hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -203,6 +205,7 @@ export default function PremiumStrategiesPage() {
   const { summary, error } = usePaperSummary();
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const hgCount = (summary?.accounts ?? []).filter((a) => a.source === HG).length;
+  const sitCount = (summary?.accounts ?? []).filter((a) => a.source === SIT).length;
   const ndCount = (summary?.accounts ?? []).filter((a) => a.source === "nd186_versions").length;
   const dwCount = (summary?.accounts ?? []).filter((a) => a.source === "dw_scalps").length;
   const nvCount = (summary?.accounts ?? []).filter((a) => a.source === "nifty_videos").length;
@@ -371,6 +374,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={indianView === "hg"} className={`ps-chip${indianView === "hg" ? " on" : ""}`} onClick={() => setIndianView("hg")}>
             High Grade Strategies (new){hgCount ? ` · ${hgCount}` : ""}
           </button>
+          <button role="tab" aria-selected={indianView === "sit"} className={`ps-chip${indianView === "sit" ? " on" : ""}`} onClick={() => setIndianView("sit")}>
+            Stocks Intraday Top 10 (new){sitCount ? ` · ${sitCount}` : ""}
+          </button>
           <button role="tab" aria-selected={indianView === "iv2"} className={`ps-chip${indianView === "iv2" ? " on" : ""}`} onClick={() => setIndianView("iv2")}>
             Version 2 · 100-channel index option-buying list (new){iv2Count ? ` · ${iv2Count}` : ""}
           </button>
@@ -398,6 +404,16 @@ export default function PremiumStrategiesPage() {
           <Segments key="indian-hg" market="indian" summary={summary} error={error} lockStudy={HG}
             focus={{ seg: "in_equity_daily", study: HG, at: 0 }} />
           <HighGrade summary={summary} />
+        </>
+      )}
+      {/* Stocks Intraday Top 10 (27 Dec 2026, the owner's ask): the ten best accounts of round 1,350 of the search among NSE share strategies that close
+          within the session, Rs 10 lakh each, no leverage: the live board for their accounts (equity intraday), then the orders that wait for a price,
+          their backtest and their rules. */}
+      {tab === "indian" && indianView === "sit" && (
+        <>
+          <Segments key="indian-sit" market="indian" summary={summary} error={error} lockStudy={SIT}
+            focus={{ seg: "in_equity", study: SIT, at: 0 }} />
+          <StocksTop summary={summary} />
         </>
       )}
       {tab === "indian" && indianView === "iv2" && <IndexV2 summary={summary} error={error} />}

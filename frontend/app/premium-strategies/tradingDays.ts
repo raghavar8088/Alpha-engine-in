@@ -38,6 +38,7 @@ import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
 import { BTG, BTG_START } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
+import { SIT, SIT_START } from "./stocksTopStart";
 import { GT10_START, GT_START, gtAllWeek } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { HGG, HGG_START } from "./highGradeGoldData";
@@ -140,6 +141,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "btc_youtube") return BYT_START;
   if (source === BTG) return BTG_START;
   if (source === HG) return HG_START;
+  if (source === SIT) return SIT_START;
   if (source === "gold_tuned_versions") return GT_START;
   if (source === "gold_tuned_10x") return GT10_START;
   if (source === HGG) return HGG_START;

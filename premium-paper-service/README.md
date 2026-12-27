@@ -164,3 +164,28 @@ same way of choosing lost money. Not proven, and never re-tuned on paper results
   stops it with a message on the page; nothing is traded on old prices.
 - Checks: `HG_TEST_RESULTS=<folder of result_<day>.json> python test_high_grade.py` (several evenings through the ledger: money to the rupee, no
   recorded trade changes, late or broken evenings).
+
+## Stocks Intraday Top 10: SIT-01 to SIT-10 (source `stocks_intraday_top10`)
+
+Ten accounts of NSE shares inside the session, Rs 10 lakh each, from `settings.SIT_START_T` (Mon 28 Dec 2026, 09:15 IST). Each account is one sum of money
+that 40 versions of 22 or 23 strategies share in order of priority, on the 200 shares with the highest turnover (those the app has live 5-minute candles
+for). No leverage: open positions and waiting orders together are never more than the account; every position is closed by 15:10. They are the best ten
+accounts of round 1,350 of a search on 19 December 2024 - 18 December 2026; on 2024, which the search had not seen, all ten made money (+57% to +167%). Not
+proven, and never re-tuned on paper results.
+
+- **Two parts.** The work is done by a job of its own (`stocks_top_job/`), in a small container beside this one, after every 5-minute candle of a session:
+  394 versions over 200 shares take about 15 seconds and 270 MB. This desk only takes the job's `result.json` over (`stocks_top.py`, `cycle._run_stocks_top`, in front of
+  every index pass) into the ledger, the status rows and the page's waiting orders. The accounts have a market key of their own (`NSE5S`), so no pass of the
+  share pools runs them and the pools' 5x intraday money does not reach them.
+- **Where it lives.** `/data/premium/stocks_top` on this service's volume: `svc/` (the job's programs, as in `stocks_top_job/`, and `svc/app`, a frozen copy of
+  `backend/research`, so that a later change to a study cannot change these accounts), `history.npz` (the last 64 sessions' candles, completed every morning
+  from the backend's store), `days/<day>/` (what was known before the opening, and the live candles as they were first seen), `trades/<day>.json` (a finished
+  day, written once), `state.json` (the money), `kept/`, `job.log`. It reads `/data/premium/high_grade` for the official daily prices and the holidays.
+  `sit.sh` starts it and `sit.cron` holds its times (UTC); it ends at once when there is nothing to do.
+- **Rules it keeps.** A decision uses only candles that were finished before it, and a candle counts as it was first seen, so a trade never changes
+  afterwards (the job compares every run with the one before and says so in its log if one did). A candle that is missing when the others have moved on stays
+  missing. A day the live candles did not cover to its end is finished in the evening from the exchange's candles. A lost state, or a result that does not
+  know a recorded trade, stops it with a message on the page.
+- Checks: `SIT_TEST_RESULTS=<folder of result_<day>_<hhmm>.json> python test_stocks_top.py` (three simulated sessions with late and missing candles through
+  the ledger: money to the rupee, no recorded trade changes, a job that stays away, broken results). Against the search's own backtest program the whole job
+  gave the same money in all ten accounts on 14-18 December 2026 (largest gap 0.06%). On the server it made the same trades for 24 December as on the PC.

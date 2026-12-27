@@ -2674,6 +2674,30 @@ for _n, (_lead, _in) in enumerate(_HGG_IN, 1):
     _sid = f"HGG-{_n:02d}"
     ACCOUNTS.append(_a(_sid, HGG, f"High Grade Gold {_n}, {_lead}: {_in}", f"Gold swing search, #{_n} of round 1,480", ("XAUTUSD", "1x")))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)     # each trade states its size
+# Stocks Intraday Top 10 (27 Dec 2026, the owner: "1,350  34,198%  take this round top 10 strategies, deploy this top 10 strategies for the paper trading"),
+# stocks_top.py: the ten best accounts of round 1,350 of a search among share strategies that close inside the session. Each is one account of Rs 10 lakh
+# that 40 versions share in order of priority on the 200 most traded NSE shares. No leverage: all open positions together are never worth more than the
+# account. The best of about 1.4 crore versions on 19 December 2024 - 18 December 2026; on 2024 alone, which the search had not seen, all ten ended higher
+# (+57% to +167%). Not proven: only the trades from their start on test them. A market key of their own, with a cycle group no pass of the share pools
+# reads, because a job of its own works them out (cycle._run_stocks_top only takes its result over) and the pools' 5x intraday money is not theirs.
+SIT = "stocks_intraday_top10"
+MONEY["NSE5S"] = Money("stocks_top", margin=1.0, step=1, max_open=30, notional_pct=1.0)          # each trade states its own shares
+LABEL["NSE5S"] = "NSE stocks 5m, no leverage"
+_SIT_IN = (                                           # the strategy that leads each account; how many versions of how many strategies share it
+    ("S05", "With the move after one hour", 40, 22),
+    ("J10-04", "First 15-minute candle broken by the next", 40, 23),
+    ("J07-02", "One-hour momentum", 40, 22),
+    ("EC-02", "First candle on double volume", 40, 23),
+    ("S09", "Break of yesterday's high or low", 40, 23),
+    ("TW-01", "15-minute range breakout on volume", 40, 23),
+    ("S06", "Against the first hour's move", 40, 23),
+    ("J17-04", "Top mover back after a rest day", 40, 22),
+    ("N14", "Stronger or weaker than NIFTY at 11:15", 40, 23),
+    ("S03", "Against the opening gap", 40, 23),
+)
+for _n, (_lead, _words, _many, _kinds) in enumerate(_SIT_IN, 1):
+    ACCOUNTS.append(_a(f"SIT-{_n:02d}", SIT, f"Stocks Intraday {_n}, {_words} ({_lead}) first: {_many} versions of {_kinds} strategies",
+                       f"NSE intraday search, #{_n} of round 1,350", ("NSE5S", "round 1350")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

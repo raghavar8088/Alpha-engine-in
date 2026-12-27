@@ -28,6 +28,7 @@ import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
 import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
+import { SIT, SIT_START } from "./stocksTopStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { HGG, HGG_START } from "./highGradeGoldData";
@@ -96,7 +97,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; note?: Rea
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -104,6 +105,8 @@ const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping l
 
 /** The BTC Top Grades module's own boards (../btc-top-grades/page.tsx): bitcoin is all they trade, with their own costs. */
 const BTG_NOTE = "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-minute candles. Costs as on Delta: 0.05% a market order and 0.02% a limit order, plus 18% GST; slippage 0.01%, at a stop 0.035%; funding every 8 hours.";
+/** The Stocks Intraday Top 10's own board: the same NSE candles, without the leverage the other intraday share accounts use. */
+const SIT_NOTE = "The 200 NSE shares with the highest turnover, as far as the app has live candles for them, on 5-minute candles, with Angel One's intraday charges and slippage. Every position closes by 15:10. No leverage: everything an account holds together is never worth more than its money.";
 const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
     label: "Options & F&O",
@@ -413,7 +416,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const winRate = tot && tot.closed ? (100 * tot.wins) / tot.closed : null;
   const states = Object.entries(tot?.states ?? {}).sort((a, b) => (STATE[a[0]]?.rank ?? 9) - (STATE[b[0]]?.rank ?? 9));
   const opened = rows.find((r) => `${r.id}|${r.b.mkt}` === openKey) ?? null;
-  const lev = LEV[seg];
+  const lev = study === SIT ? undefined : LEV[seg];      // these ten use no leverage
   const daysFirst = useContext(PremiumBoardLayout);
   // 13 Dec 2026 (the owner: Monthly performance and Equity curve on every strategies table): right after the row's first
   // Daily performance only - on the Premium Strategies page's boards the four day columns show twice (after Trades and
@@ -424,7 +427,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
   return (
     <div className="sg-seg">
-      <p className="sg-note">{btg ? BTG_NOTE : def.note}</p>
+      <p className="sg-note">{btg ? BTG_NOTE : study === SIT ? SIT_NOTE : def.note}</p>
       {study === "youtube_delta_options" ? ((() => {
         // A start per list of the owner's (deltaOptionsStarts.ts, the desk's settings.dxo_start): DXG- gold, DXB- bitcoin.
         const own = Object.entries(DX_STARTS).filter(([id]) => id.startsWith(seg === "gold" ? "DXG-" : "DXB-"));
@@ -474,6 +477,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(HG_START) ? "Starts" : "Since"} {istTime(Date.parse(HG_START) / 1000)} IST</span>
           <span>{`These ten accounts trade NSE shares forward from ${istTime(Date.parse(HG_START) / 1000)} IST, ₹10,00,000 each, on NSE's official daily prices, after 0.25% costs a side; nothing before that is back-filled. They decide after each close and trade at the next session; a day's trades show here the same evening, once NSE has published its prices. The orders for the next session and the backtest are `}<a href="#high-grade-orders">below the board</a>.</span>
+        </div>
+      ) : study === SIT ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(SIT_START) ? "Starts" : "Since"} {istTime(Date.parse(SIT_START) / 1000)} IST</span>
+          <span>{`These ten accounts buy and sell short NSE shares within the session from ${istTime(Date.parse(SIT_START) / 1000)} IST, ₹10,00,000 each, on the app's live 5-minute candles; nothing before that is back-filled. Each candle is worked out right after it ends, and a trade shows here within about 10 minutes. Expect one or two trades a day in an account. They are not proven: the backtest and the rules are `}<a href="#stocks-top">below the board</a>.</span>
         </div>
       ) : study === "btc_youtube" ? (
         <div className="ps-banner pd-wait" role="status">

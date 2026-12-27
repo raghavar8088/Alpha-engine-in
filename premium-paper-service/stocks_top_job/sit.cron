@@ -1,0 +1,5 @@
+# Stocks Intraday Top 10 (paper trading, 27 Dec 2026): every five minutes of an NSE session, one minute after each candle ends (08:31-15:56 IST), then in
+# the evening for what the live candles missed. Times are UTC. Every run ends at once when there is nothing to do.
+1-56/5 3-9 * * * /home/ubuntu/stocks_top/sit.sh >> /home/ubuntu/stocks_top/cron.log 2>&1
+1-26/5 10 * * * /home/ubuntu/stocks_top/sit.sh >> /home/ubuntu/stocks_top/cron.log 2>&1
+25 12,14,16 * * * /home/ubuntu/stocks_top/sit.sh >> /home/ubuntu/stocks_top/cron.log 2>&1
