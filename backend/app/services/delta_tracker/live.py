@@ -14,7 +14,7 @@ import logging
 import re
 from decimal import Decimal
 
-from app.services.delta_tracker import core
+from app.services.delta_tracker import core, options
 from app.services.delta_tracker.core import (C, CIDS, ZERO, TrackerError, dec, dz, fl, now, num, sgn, side_word,
                                              us_of)
 from app.services.delta_tracker.sync import norm_order
@@ -173,13 +173,24 @@ TRADE_FIELDS = {"_id": 1, "acct": 1, "mkt": 1, "name": 1, "product": 1, "side": 
 
 
 async def open_trades(database) -> list[dict]:
-    """Every desk's live trades entering, open or closing (mode live only: shadow and paper trades never count)."""
+    """Every desk's live trades entering, open or closing (mode live only: shadow and paper trades never count), and each
+    option leg the options desks hold."""
     out = []
     for k, d in core.desks().items():
         async for t in getattr(database, d.trades_coll).find({"mode": "live", "status": {"$in": list(OPEN)}}, TRADE_FIELDS):
             t["desk"] = k
             out.append(t)
-    return out
+    return out + await options.open_legs(database)
+
+
+def in_flight(t: dict, at: float) -> bool:
+    """A trade whose record may lag Delta for a moment (entering or closing; an option just expired): its product is
+    settling, not a mismatch."""
+    if t.get("status") not in ("entering", "closing"):
+        return False
+    if t.get("opt"):
+        return not options.booking_late(t, at)
+    return at - float(t.get("updated_at") or t.get("created_at") or 0) < SETTLE_S
 
 
 STATE_FIELDS = ("mode", "since", "errors_in_row", "last_error", "last_error_at", "switched_off", "mismatch",
@@ -195,7 +206,8 @@ def clean_error(v) -> str | None:
     return re.sub(r"\s+", " ", s).strip()[:300]
 
 
-async def desk_states(database) -> dict[str, dict]:
+async def desk_states(database, trades: list[dict] | None = None) -> dict[str, dict]:
+    """Every desk's switch, strategies and last pass; an options desk's products are the contracts it holds in `trades`."""
     out = {}
     for k, d in core.desks().items():
         st = await getattr(database, d.state_coll).find_one({"_id": "state"}) or {}
@@ -204,6 +216,8 @@ async def desk_states(database) -> dict[str, dict]:
         out[k]["title"] = core.desk_title(k)
         out[k]["products"] = list(d.products)
         out[k]["picks_n"] = len(d.picks)             # a count only: the page polls this every 2 s (names: /strategies)
+    for k, st in (await options.states(database, [t for t in trades or [] if t.get("opt")])).items():
+        out[k] = {**st, "last_error": clean_error(st.get("last_error"))}
     return out
 
 
@@ -258,10 +272,13 @@ def build(positions: list[dict], orders: list[dict], wallet: dict | None, ticker
         return t.get("mark") or (pos_by.get(sym) or {}).get("mark")
 
     # orders, attributed
+    def protect(t):
+        return options.protection(t, states.get(t["desk"]), at) if t.get("opt") else _protection(t, resting_ids)
+
     order_rows = []
     trade_by_id = {(t["desk"], str(t["_id"])): t for t in trades}
     for o in orders:
-        w = CIDS.who(o.get("cid"))
+        w = CIDS.who(o.get("cid"), o.get("side"))
         t = trade_by_id.get((w.get("desk"), w.get("trade_id"))) if w["kind"] == "app" else None
         orphan = w["kind"] == "app" and t is None
         order_rows.append({**_order_out(o), "kind": w["kind"], "desk": w.get("desk"), "trade_id": w.get("trade_id"),
@@ -277,13 +294,12 @@ def build(positions: list[dict], orders: list[dict], wallet: dict | None, ticker
         mine = [t for t in trades if t.get("product") == sym]
         counted = [t for t in mine if t.get("status") in ("open", "closing")]
         want = sum(int(t["side"]) * int(t.get("contracts") or 0) for t in counted)
-        settling = any(t.get("status") in ("entering", "closing") and
-                       at - float(t.get("updated_at") or t.get("created_at") or 0) < SETTLE_S for t in mine)
+        settling = any(in_flight(t, at) for t in mine)
         diff = have - want
         held = min(abs(have), abs(want)) if have * want > 0 else 0      # premium_live._split, exactly
         unheld, unmanaged = abs(want) - held, abs(have) - held
         orphans = [o for o in order_rows if o.get("product") == sym and o.get("orphan")]
-        bare = [t for t in counted if _protection(t, resting_ids)["state"] == "unprotected"]
+        bare = [t for t in counted if protect(t)["state"] == "unprotected"]
         if diff:
             status = "pending" if settling else "mismatch"
         elif orphans or bare:
@@ -314,7 +330,7 @@ def build(positions: list[dict], orders: list[dict], wallet: dict | None, ticker
                               "strategy": t.get("acct"), "strategy_name": t.get("name"), "side": int(t["side"]),
                               "contracts": int(t.get("contracts") or 0), "status": t.get("status"),
                               "fill": t.get("fill"), "opened_at": t.get("opened_at") or t.get("created_at"),
-                              "unrealised_usd": fl(u, 6), "protection": _protection(t, resting_ids),
+                              "unrealised_usd": fl(u, 6), "protection": protect(t),
                               "entry_order_id": (t.get("entry_order") or {}).get("id")})
         stops = [o for o in order_rows if o.get("product") == sym and o.get("stype") == "stop_loss_order"]
         targets = [o for o in order_rows if o.get("product") == sym and o.get("stype") == "take_profit_order"]
@@ -327,6 +343,8 @@ def build(positions: list[dict], orders: list[dict], wallet: dict | None, ticker
             prot = "flat"
         elif cover >= abs(have):
             prot = "protected"
+        elif watched >= abs(have) and options.is_option(sym):    # an option never has a stop on Delta: its desk closes it
+            prot = "watched"
         elif cover > 0 or watched:
             prot = "partial"
         else:
@@ -347,7 +365,7 @@ def build(positions: list[dict], orders: list[dict], wallet: dict | None, ticker
             "realised_usd": fl((p or {}).get("rpnl"), 8), "funding_usd": fl((p or {}).get("rfunding"), 8),
             "opened_at": (p or {}).get("created"), "updated_at": (p or {}).get("updated"),
             "held_s": (at - (p or {}).get("created")) if (p or {}).get("created") else None,
-            "source": src, "sync": next((r["status"] for r in recon if r["product"] == sym), "matched"),
+            "opt": options.is_option(sym), "source": src, "sync": next((r["status"] for r in recon if r["product"] == sym), "matched"),
             "app_net": want, "protection": prot, "stop_cover": cover, "watched": watched,
             "safety": None if safety is None else {"size": safety.get("unfilled"), "trigger": safety.get("stop_px"),
                                                     "id": safety.get("id")},
@@ -356,7 +374,7 @@ def build(positions: list[dict], orders: list[dict], wallet: dict | None, ticker
             "trades": breakdown})
     acct = _account(wallet, positions, mark_of, cv_of)
     return {"at": at, "account": acct, "positions": pos_rows, "orders": order_rows, "recon": recon,
-            "desks": {k: {kk: v for kk, v in st.items() if kk not in ("pick_cfg", "pick_log")} for k, st in states.items()},
+            "desks": {k: {kk: v for kk, v in st.items() if kk not in ("pick_cfg", "pick_log", "picks")} for k, st in states.items()},
             "tickers": {s: {k: fl(v, 8) if isinstance(v, Decimal) else v for k, v in x.items()} for s, x in tickers.items()}}
 
 
@@ -432,7 +450,7 @@ async def snapshot(force: bool = False) -> dict:
         tick_s = await _cached("tickers", TICK_TTL_S, lambda: _tickers(syms))
         sp = await specs(syms)
         trades = await open_trades(database) if database is not None else []
-        states = await desk_states(database) if database is not None else {}
+        states = await desk_states(database, trades) if database is not None else {}
         out = await asyncio.to_thread(build, pos_s.data or [], ord_s.data or [], wal_s.data, tick_s.data or {}, trades,
                                       states, sp)
         _age_gaps(out)

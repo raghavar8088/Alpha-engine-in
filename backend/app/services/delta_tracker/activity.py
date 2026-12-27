@@ -19,7 +19,7 @@ import logging
 from collections import OrderedDict
 from decimal import Decimal
 
-from app.services.delta_tracker import core, pnl
+from app.services.delta_tracker import core, options, pnl
 from app.services.delta_tracker.core import C, CIDS, ROLE_WORDS, TrackerError, dec, dz, fl, ist_text, now, sgn
 
 logger = logging.getLogger("delta_tracker")
@@ -61,6 +61,8 @@ def trade_events(key, x: dict) -> list[dict]:
     sym, acct = t.get("product"), t.get("acct")
     side = "long" if int(t.get("side") or 0) > 0 else "short"
     out = []
+    if x.get("opt"):
+        return leg_events(x, dict(product=sym, desk=desk, strategy=acct, trade_key=tk, source="desk"))
     if t.get("paper_entry_t"):
         out.append(_ev(t["paper_entry_t"], "signal", "signal", f"{acct}: {side} signal",
                        detail=f"strategy price {t.get('paper_entry')}" + (f", setup {t.get('setup')}" if t.get("setup") else ""),
@@ -96,6 +98,26 @@ def trade_events(key, x: dict) -> list[dict]:
     return out
 
 
+def _leg_text(t: dict) -> str:
+    return f"{'bought' if int(t.get('side') or 0) > 0 else 'sold'} {t.get('contracts')} {t.get('product')}"
+
+
+def leg_events(x: dict, who: dict) -> list[dict]:
+    """An option leg's milestones: open, and closed by its order or by its expiry."""
+    t, out = x["t"], []
+    if x["entered"] and x["t_open"]:
+        out.append(_ev(x["t_open"], "opened", "signal", f"{t.get('acct')}: {_leg_text(t)}, open",
+                       detail=f"filled at {t.get('fill')}", **who))
+    if x["closed"] and x["t_close"]:
+        end = fl(x["exit_px"], 8) if x["exit_px"] is not None else t.get("exit_price")
+        net = fl(x["net"], 6) if x["net"] is not None else t.get("pnl_usd")
+        out.append(_ev(x["t_close"], "closed", "signal", f"{t.get('acct')}: option closed ({_leg_text(t)})",
+                       detail=f"{t.get('close_reason') or ''}; {'worth' if x['how'] == options.SETTLED else 'exit'} {end}, "
+                              f"net {core.usd_text(net)} for this leg",
+                       severity="warning" if x["how"] == "no fill read" else "info", **who))
+    return out
+
+
 def fill_event(f: dict, k: dict, trade: dict | None) -> list[dict]:
     """One fill, and the account's position change it made."""
     out = []
@@ -108,6 +130,9 @@ def fill_event(f: dict, k: dict, trade: dict | None) -> list[dict]:
     if kind == "outside":
         title = f"External execution: {f['side']} {f['size']} {f['product']} at {f['price']}"
         ev_kind, group, sev = "external_fill", "external", "critical"
+    elif kind == "settlement":
+        title = f"Settled by Delta at expiry: {f['size']} {f['product']} at {f['price']}"
+        ev_kind, group, sev, src = "settled", "fill", "info", "Delta"
     elif kind in ("safety", "fix"):
         title = f"{ROLE_WORDS.get(role or '', kind)} filled: {f['side']} {f['size']} at {f['price']}"
         ev_kind, group, sev = f"{kind}_fill", "fill", "warning"
@@ -148,8 +173,8 @@ def fill_event(f: dict, k: dict, trade: dict | None) -> list[dict]:
 
 def order_events(o: dict, at_from: float, at_to: float) -> list[dict]:
     """An order on Delta: sent or placed (its creation), and cancelled (its last update), by role."""
-    w = CIDS.who(o.get("cid"))
-    if w.get("deleted"):
+    w = options.sender(o)
+    if w.get("deleted") or w["kind"] == "settlement":      # an expiry is told by its fill
         return []
     role, kind = w.get("role"), w["kind"]
     out = []
@@ -213,7 +238,7 @@ async def timeline(from_ts: float, to_ts: float, *, groups: set | None = None, p
             continue
         trades_by[key] = x["t"]
         t = x["t"]
-        span = [v for v in (t.get("paper_entry_t"), t.get("created_at"), t.get("closed_at"), x["t_close"]) if v]
+        span = [v for v in (t.get("paper_entry_t"), t.get("created_at"), t.get("closed_at"), x["t_open"], x["t_close"]) if v]
         if span and (max(span) < from_ts or min(span) >= to_ts):
             continue
         events.extend(e for e in trade_events(key, x) if from_ts <= e["at"] < to_ts)
@@ -332,14 +357,23 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
     database = ds["database"]
     x = ds["join"]["per"].get((desk, str(trade_id)))
     d = core.desks().get(desk)
-    if x is None or d is None or x["t"].get("deleted"):
+    opt = bool((x or {}).get("opt"))
+    if x is None or d is None and not opt or x["t"].get("deleted"):
         return None
     t = x["t"]
-    base = core.cid_base(d.cid_salt, t["_id"])
-    orders = [o async for o in database.dtk_orders.find({"cid24": base[:24]}).sort("at", 1)]
+    if opt:                                       # an option leg: every order has an id of its own
+        base = options.cids(t["copy"], t["leg"], 1)[0]
+        mine = sorted({c[:24] for c in options.cids(t["copy"], t["leg"], t["tries"])})
+    else:
+        base = core.cid_base(d.cid_salt, t["_id"])
+        mine = [base[:24]]
+
+    def role(o):
+        return CIDS.who(o.get("cid"), o.get("side")).get("role") if opt else core.role_of(o.get("cid") or "", base)
+    orders = [o async for o in database.dtk_orders.find({"cid24": {"$in": mine}}).sort("at", 1)]
     seen = {o["_id"] for o in orders}
     for o in ds["snap"].get("orders") or []:
-        if (o.get("cid") or "")[:24] == base[:24] and o["id"] not in seen:
+        if (o.get("cid") or "")[:24] in mine and o["id"] not in seen:
             orders.append({"_id": o["id"], "at": o.get("created"), "upd": o.get("updated"), "cid": o.get("cid"),
                            "product": o.get("product"), "side": o.get("side"), "size": o.get("size"),
                            "filled": o.get("filled"), "unfilled": o.get("unfilled"), "state": o.get("state"),
@@ -356,14 +390,19 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
             steps.append({"at": float(at), "when": ist_text(at), "what": what, "detail": detail, "evidence": evidence,
                           "kind": kind})
     plan = t.get("plan") or {}
-    step(t.get("paper_entry_t"), "Signal", f"the strategy's {'long' if int(t['side']) > 0 else 'short'} signal at "
-         f"{t.get('paper_entry')}", {"setup": t.get("setup")})
-    step(t.get("created_at"), "Received and checked by the desk",
-         f"{t.get('contracts')} contract(s) {_plan_text(plan)}", {"plan": plan, "late_s": t.get("late_s")})
+    if opt:
+        step(t.get("paper_entry_t"), "Signal", "the strategy opened its option position on paper", {"setup": t.get("setup")})
+        step(t.get("created_at"), "Copied by the options desk", f"at {t.get('lots')} lot(s); this leg: {_leg_text(t)}",
+             {"copy": t["copy"], "leg": t["leg"] + 1})
+    else:
+        step(t.get("paper_entry_t"), "Signal", f"the strategy's {'long' if int(t['side']) > 0 else 'short'} signal at "
+             f"{t.get('paper_entry')}", {"setup": t.get("setup")})
+        step(t.get("created_at"), "Received and checked by the desk",
+             f"{t.get('contracts')} contract(s) {_plan_text(plan)}", {"plan": plan, "late_s": t.get("late_s")})
     if t.get("status") in ("skipped", "error"):
         step(t.get("updated_at") or t.get("created_at"), "Not entered", str(t.get("reason") or ""), None, "warning")
     for o in orders:
-        w = core.role_of(o.get("cid") or "", base)
+        w = role(o)
         step(o.get("at"), f"{ROLE_WORDS.get(w, 'Order')} sent to Delta",
              f"{o.get('side')} {o.get('size')} ({o.get('otype')}{', ' + str(o.get('stype')) if o.get('stype') else ''})"
              + (f" trigger {o.get('stop_px')}" if o.get("stop_px") else "")
@@ -373,8 +412,8 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
         if o.get("state") == "cancelled" and o.get("upd"):
             step(o["upd"], f"{ROLE_WORDS.get(w, 'Order')} cancelled", o.get("cancel"),
                  {"order_id": o["_id"], "filled_first": o.get("filled")}, "order")
-    for f in own:
-        r = core.role_of(f.get("cid") or "", base)
+    for f, k in x["own"]:
+        r = k["role"] if opt else core.role_of(f.get("cid") or "", base)
         step(f["at"], f"{ROLE_WORDS.get(r, 'Fill')} filled", f"{f['side']} {f['size']} at {f['price']}, fee ${f.get('fee')}",
              {"fill_id": f["_id"], "order_id": f.get("order_id"), "account_position_after": f.get("pos_after"),
               "liquidation_after": f.get("liq_after"), "role": f.get("role")}, "fill")
@@ -383,7 +422,8 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
     if x["closed"]:
         step(t.get("closed_at") or x["t_close"], "Recorded closed",
              f"{t.get('close_reason')}; exit {t.get('exit_price')} ({t.get('exit_basis') or x['how']})",
-             {"app_net": t.get("pnl_usd"), "orders": t.get("orders")}, "warning" if x["how"] != "own order" else "info")
+             {"app_net": t.get("pnl_usd"), "orders": t.get("orders")},
+             "info" if x["how"] in ("own order", options.SETTLED) else "warning")
     for tx in txs:
         step(tx["at"], f"Delta ledger: {pnl.TX_WORDS.get(pnl.tx_kind(tx['type']), tx['type'])}", core.usd_text(tx.get("amount")),
              {"transaction": tx["_id"], "fill": tx.get("fill"), "gst": tx.get("gst")}, "ledger")
@@ -391,7 +431,7 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
     lat = {}
     if t.get("paper_entry_t") and t.get("created_at"):
         lat["signal_to_decision_s"] = round(float(t["created_at"]) - float(t["paper_entry_t"]), 3)
-    entry_orders = [o for o in orders if core.role_of(o.get("cid") or "", base) == "entry"]
+    entry_orders = [o for o in orders if role(o) == "entry"]
     if entry_orders and t.get("created_at") and entry_orders[0].get("at"):
         lat["decision_to_order_s"] = round(float(entry_orders[0]["at"]) - float(t["created_at"]), 3)
     if entry_orders and x["entry"] and entry_orders[0].get("at"):
@@ -405,7 +445,7 @@ async def trace(desk: str, trade_id: str, with_extremes: bool = True) -> dict | 
         k: t.get(k) for k in ("acct", "name", "mkt", "product", "side", "contracts", "status", "fill", "exit_price",
                               "pnl_usd", "fees", "entry_fee", "exit_fee", "close_reason", "exit_basis", "stop", "target",
                               "legs", "plan", "reason", "r", "opened_at", "closed_at", "created_at", "paper_entry",
-                              "paper_entry_t", "setup", "late_s")},
+                              "paper_entry_t", "setup", "late_s", *(("copy", "leg", "lots", "settle_t", "rec") if opt else ()))},
         "row": row, "steps": steps, "orders": [{k: v for k, v in o.items() if k not in ("ip",)} for o in orders],
         "fills": own, "ledger": [pnl.tx_out(tx) for tx in txs], "latency": lat, "extremes": ext,
-        "client_order_id_base": base[:core.CID_LEN], "how_closed": x["how"]}
+        "client_order_id_base": base if opt else base[:core.CID_LEN], "how_closed": x["how"]}

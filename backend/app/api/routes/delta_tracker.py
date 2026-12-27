@@ -117,7 +117,7 @@ async def _health_cached(database):
 @_guard
 async def tracker_overview(_user: dict = Depends(get_current_user)):
     """The Overview tab and the top strip: the account, P&L by period, activity, and the ten quick answers."""
-    from app.services.delta_tracker import core, live, pnl, recon
+    from app.services.delta_tracker import core, health, live, pnl, recon
     from app.services.delta_tracker.core import fl, ist_day, next_day, now
     database = await _db()
     snap = await live.snapshot()
@@ -129,9 +129,9 @@ async def tracker_overview(_user: dict = Depends(get_current_user)):
                                     pnl.live_marks(snap), at, yday)
     days = [r for r in ds["days"] if r["day"] < yday] + fresh
     periods = pnl.period_sums(days, today)
-    closed_all = [t for t in ds["rows"] if t["status"] == "closed"]
+    rows = pnl.whole(ds["rows"])                             # an option position of several legs is one trade
+    closed_all = [t for t in rows if t["status"] == "closed"]
     life = pnl.metrics(days, closed_all)
-    rows = ds["rows"]
     closed_today = [t for t in rows if t["status"] == "closed" and t["day_closed"] == today]
     opened_today = [t for t in rows if t["day_opened"] == today]
     wins = [t for t in closed_today if (t.get("net") or 0) > 0]
@@ -152,6 +152,9 @@ async def tracker_overview(_user: dict = Depends(get_current_user)):
         st = (ds.get("states") or {}).get(k) or {}
         if st.get("mode") == "live":
             active += sum(1 for p in d.picks if live.pick_on(st, p.acct, p.mkt))
+    for st in (ds.get("states") or {}).values():             # the options desks
+        if st.get("opt") and st.get("mode") == "live":
+            active += sum(1 for acct, mkt, _name in st["picks"] if live.pick_on(st, acct, mkt))
     rec = snap.get("recon") or []
     mism = [r for r in rec if r["status"] == "mismatch"]
     unmanaged = [r for r in rec if r.get("unmanaged")]
@@ -159,6 +162,7 @@ async def tracker_overview(_user: dict = Depends(get_current_user)):
     outside24 = [o for o in rep.get("outside") or [] if at - o["at"] < 86400]
     hl = await _health_cached(database)
     pos = [p for p in snap["positions"] if p["size"]]
+    seen = [p for p in pos if p["protection"] == "watched"]
     acct = snap["account"]
     crit = (hl.get("alerts_active") or {}).get("critical", 0)
     exe = [c for c in hl["checks"] if c["group"] == "execution" and c["key"] in ("unconfirmed", "failures") or
@@ -184,7 +188,8 @@ async def tracker_overview(_user: dict = Depends(get_current_user)):
         ans("All protected?", "Yes" if all(p["protection"] == "protected" for p in pos) else "No",
             "ok" if all(p["protection"] == "protected" for p in pos) else
             "bad" if any(p["protection"] == "unprotected" for p in pos) else "warn",
-            "; ".join(f"{p['product']}: {p['protection']}" for p in pos if p["protection"] != "protected") or None),
+            "; ".join([f"{p['product']}: {p['protection']}" for p in pos if p["protection"] not in ("protected", "watched")]
+                      + ([health.options_watched(len(seen))] if seen else [])) or None),
         ans("App = Delta?", "Yes" if not mism else "No", "ok" if not mism else "bad",
             "; ".join(f"{r['product']}: Delta {r['delta']:+d}, app {r['app']:+d}" for r in mism) or None),
         ans("Strategies executing correctly?", "Yes" if not exe_bad else "Check", "ok" if not exe_bad else "warn",
@@ -252,7 +257,7 @@ def _order_row(o: dict, w: dict, x: dict | None, fills: list[dict]) -> dict:
             "stop_px": o.get("stop_px"), "avg": o.get("avg"), "trig": o.get("trig"), "tif": o.get("tif"),
             "reduce_only": o.get("reduce_only"), "state": o.get("state"), "cancel": o.get("cancel"),
             "created": o.get("at"), "updated": o.get("upd"), "fee": o.get("fee"),
-            "source": core.source_text(o.get("src"), o.get("ip"), o.get("osrc")),
+            "source": "Delta" if w["kind"] == "settlement" else core.source_text(o.get("src"), o.get("ip"), o.get("osrc")),
             "delta_pnl": o.get("pnl"), "delta_net_pnl": o.get("net_pnl"),
             "slippage_bps": slip, "slippage_ref": ref_what, "latency_s": lat,
             "fills": [{"id": f["_id"], "at": f["at"], "size": f["size"], "price": f["price"], "fee": f.get("fee"),
@@ -269,8 +274,8 @@ async def tracker_orders(scope: str = "open", from_: str | None = Query(None, al
                          q: str | None = None, limit: int = 300, before: float | None = None,
                          _user: dict = Depends(get_current_user)):
     """Orders: resting now (open), Delta's order history (history), or the app's requests that failed (failed)."""
-    from app.services.delta_tracker import live, pnl
-    from app.services.delta_tracker.core import CIDS, now
+    from app.services.delta_tracker import live, options, pnl
+    from app.services.delta_tracker.core import now
     limit = max(1, min(int(limit), 2000))
     if scope == "open":
         snap = await live.snapshot()
@@ -308,7 +313,7 @@ async def tracker_orders(scope: str = "open", from_: str | None = Query(None, al
     rows, seen, last_at = [], 0, None
     async for o in database.dtk_orders.find({"at": {"$gte": f_ts, "$lt": hi}}).sort("at", -1).limit(ORDERS_SCAN):
         seen, last_at = seen + 1, o["at"]
-        w = CIDS.who(o.get("cid"))
+        w = options.sender(o)
         if w.get("deleted"):
             continue
         x = per.get((w.get("desk"), w.get("trade_id"))) if w["kind"] == "app" else None
@@ -372,7 +377,8 @@ async def tracker_fills(from_: str | None = Query(None, alias="from"), to: str |
                "kind_text": pnl.KIND_WORDS.get(k["kind"], "This app's trade" if k["kind"] == "app" else k["kind"]),
                "role": k.get("role"), "role_text": core.ROLE_WORDS.get(k.get("role") or ""), "desk": k.get("desk"),
                "trade_id": k.get("trade_id"), "strategy": t.get("acct"),
-               "source": core.source_text(f.get("o_src") or f.get("src"), f.get("o_ip"), f.get("o_osrc")),
+               "source": "Delta" if k["kind"] == "settlement" else
+               core.source_text(f.get("o_src") or f.get("src"), f.get("o_ip"), f.get("o_osrc")),
                "otype": f.get("o_type") or f.get("otype"), "pos_after": f.get("pos_after"), "liq_after": f.get("liq_after"),
                "partial": (f.get("ounfilled") or 0) > 0 if f.get("ounfilled") is not None else None}
         if q and q.lower() not in json.dumps(row, default=str).lower():
@@ -488,11 +494,13 @@ async def tracker_strategies(from_: str | None = Query(None, alias="from"), to: 
 async def tracker_strategy(desk: str, acct: str, mkt: str, from_: str | None = Query(None, alias="from"),
                            to: str | None = None, _user: dict = Depends(get_current_user)):
     """One strategy on one desk: its leaderboard row, every trade, its cumulative P&L by day and its switch log."""
-    from app.services.delta_tracker import pnl
+    from app.services.delta_tracker import options, pnl
     from app.services.delta_tracker.core import dz, fl
     ds = await pnl.dataset()
     from_day, to_day, _a, _b = _days(from_, to, 30) if (from_ or to) else (None, None, None, None)
     rows = await asyncio.to_thread(pnl.strategies, ds, from_day, to_day)
+    if desk in options.desks():                              # the position rows name the contract, the strategy its market
+        mkt = options.desks()[desk].mkt
     row = next((r for r in rows if r["desk"] == desk and r["strategy"] == acct and r["mkt"] == mkt), None)
     if row is None:
         return _json({"error": "no such strategy on this desk"}, 404)

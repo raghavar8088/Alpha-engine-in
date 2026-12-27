@@ -20,6 +20,8 @@ STRATEGY LEVEL (the app's records joined to Delta's fills by client order id)
 - funding is charged on the netted position, never per trade: each trade is given an ESTIMATED share of every funding
   charge while it was open, in proportion to its signed contracts against the account's position then (exact if each
   trade were its own position); what the trades do not cover stays unallocated;
+- an option position of the options desks has a row for each of its legs (Delta nets by contract) and counts as ONE
+  trade of its strategy (`whole`); an expiry's price and fee are those of Delta's settlement fill;
 - the app's own figure (the record's pnl_usd) is shown beside it. Account and strategy totals differ by the orders no
   trade owns (outside orders, the safety stop, page fixes), funding not allocated, and open trades.
 """
@@ -32,8 +34,9 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from types import SimpleNamespace
 
-from app.services.delta_tracker import core, recon
+from app.services.delta_tracker import core, options, recon
 from app.services.delta_tracker.core import ZERO, dec, dz, fl, ist_day, now, day_start, next_day, side_word
 
 logger = logging.getLogger("delta_tracker")
@@ -380,6 +383,9 @@ def trade_row(key, x: dict, cv: dict, fshare: dict, marks: dict | None, at: floa
     unreal = None
     if not x["closed"] and e_px is not None and c is not None and marks and marks.get(sym) is not None:
         unreal = Decimal(side) * (marks[sym] - e_px) * Decimal(contracts) * c - fees
+        if x.get("opt"):                          # a leg may be part closed: its fills' cash, and what is left at the mark
+            unreal = (Decimal(x["E"] + x["X"]) * marks[sym]
+                      - sum((Decimal(int(f["signed"])) * dz(f["price"]) for f, _k in x["own"]), ZERO)) * c - fees
     margin = dec(plan.get("margin_usd"))
     if (margin is None or margin == 0) and e_px is not None and c is not None:
         margin = e_px * Decimal(contracts) * c / LEVERAGE_DEFAULT
@@ -413,7 +419,8 @@ def trade_row(key, x: dict, cv: dict, fshare: dict, marks: dict | None, at: floa
         "signal_at": t.get("paper_entry_t"), "decided_at": t.get("created_at"),
         "entry_order": (t.get("entry_order") or {}).get("id"), "mfe": None, "mae": None,
         "own_fills": len(x["own"]), "day_closed": ist_day(t_close) if t_close else None,
-        "day_opened": ist_day(t_open) if t_open else None}
+        "day_opened": ist_day(t_open) if t_open else None,
+        **({k: t.get(k) for k in ("copy", "copy_open", "copy_margin", "leg")} if x.get("opt") else {})}
 
 
 def trade_rows(j: dict, cv: dict, fshare: dict, marks: dict, at: float, deleted: bool = False) -> list[dict]:
@@ -422,17 +429,30 @@ def trade_rows(j: dict, cv: dict, fshare: dict, marks: dict, at: float, deleted:
             if x["entered"] and x["q"] and bool(x["t"].get("deleted")) == deleted]
 
 
+def whole(rows: list[dict]) -> list[dict]:
+    """Rows to count and to rate: an option position of several legs is ONE trade of its strategy (options.whole), every
+    other row a trade as it is."""
+    out: list[dict] = []
+    by_copy: dict[tuple, list] = {}
+    for r in rows:
+        if r.get("copy"):
+            by_copy.setdefault((r["desk"], r["copy"]), []).append(r)
+        else:
+            out.append(r)
+    return out + [options.whole(legs) for legs in by_copy.values()]
+
+
 KIND_WORDS = {"outside": "Outside this app", "safety": "Safety stop (this app)", "fix": "Page fix (this app)",
               "unknown_app": "This app's id, no trade", "unlinked": "Order not read yet",
-              "unattributed": "Order no longer served"}
+              "unattributed": "Order no longer served", "settlement": "Settled by Delta at expiry"}
 
 
 def outside_rows(j: dict) -> list[dict]:
     """Orders no strategy owns (sent outside this app, this app's safety stop, the page's fixes), one row per order,
-    for the trade history. Never assigned to a strategy."""
+    for the trade history. Never assigned to a strategy. An expiry is one only for contracts no trade here held."""
     rows: dict[str, dict] = {}
     for f, k in zip(j["fills"], j["kinds"]):
-        if k["kind"] == "app":
+        if k["kind"] == "app" or k["kind"] == "settlement" and not recon.unowned(j, f):
             continue
         o = rows.setdefault(f.get("order_id") or f["_id"], {
             "kind": k["kind"], "id": f.get("order_id") or f["_id"], "product": f["product"], "side": f["side"],
@@ -606,7 +626,8 @@ def _agg(ts: list[dict]) -> dict:
 def analytics(ds: dict, from_day: str, to_day: str) -> dict:
     """Every chart and figure of the P&L Analytics tab for [from_day, to_day] (IST). Pure on the dataset."""
     days = [r for r in ds["days"] if from_day <= r["day"] <= to_day]
-    closed = [t for t in ds["rows"] if t["status"] == "closed" and t["day_closed"] and from_day <= t["day_closed"] <= to_day]
+    closed = [t for t in whole(ds["rows"]) if t["status"] == "closed" and t["day_closed"]
+              and from_day <= t["day_closed"] <= to_day]
     cum, peak, series = ZERO, ZERO, []
     tw, tw_peak = Decimal(1), Decimal(1)              # the time-weighted index: its fall is the drawdown in %
     for r in days:
@@ -716,10 +737,16 @@ def _peak_margin(ts: list[dict]) -> Decimal:
     return peak
 
 
+def worst_sync(statuses) -> str | None:
+    """The worst of several contracts' app-against-Delta statuses (None: none open)."""
+    order = ("mismatch", "stale", "partial", "pending", "matched")
+    return min((s for s in statuses if s in order), key=order.index, default=None)
+
+
 def strategies(ds: dict, from_day: str | None, to_day: str | None) -> list[dict]:
     """The real-money leaderboard: one row per strategy per desk (the same strategy on two desks is two rows)."""
     from app.services.delta_tracker.live import pick_on
-    j, rows, states = ds["join"], ds["rows"], ds.get("states") or {}
+    j, rows, states = ds["join"], whole(ds["rows"]), ds.get("states") or {}
     live_status = {r["product"]: r["status"] for r in ds["snap"].get("recon") or []}
     attempts = defaultdict(lambda: {"sent": 0, "filled": 0, "rejected": 0, "skipped": 0})
     for (desk, _tid), x in j["per"].items():
@@ -746,6 +773,9 @@ def strategies(ds: dict, from_day: str | None, to_day: str | None) -> list[dict]
     for dk, d in core.desks().items():
         for p in d.picks:
             picks[(dk, p.acct, p.mkt)] = p
+    for dk, st in states.items():                     # an options desk's: listed in its module or added from the page
+        for acct, mkt, name in st.get("picks") or []:
+            picks[(dk, acct, mkt)] = SimpleNamespace(acct=acct, mkt=mkt, name=name, product=options.word(dk))
     out = []
     for k in set(groups) | set(attempts) | set(picks):
         desk, acct, mkt = k
@@ -785,7 +815,7 @@ def strategies(ds: dict, from_day: str | None, to_day: str | None) -> list[dict]
             "key": f"{desk}|{acct}|{mkt}", "desk": desk, "desk_title": core.desk_title(desk), "strategy": acct,
             "strategy_name": (p.name if p else None) or (ts[0]["strategy_name"] if ts else None), "mkt": mkt,
             "product": product, "picked": p is not None, "status": status, "desk_mode": st.get("mode"),
-            "contracts_open": sum(t["side"] * t["contracts"] for t in opens),
+            "contracts_open": sum(t.get("contracts_held", t["side"] * t["contracts"]) for t in opens),
             "contracts_traded": sum(t["contracts"] for t in in_range),
             "margin_open": fl(sum((dz(t["margin"]) for t in opens), ZERO), 6), "margin_peak": fl(pm, 6),
             "trades": len(in_range), "open": len(opens), "closed": len(closed), "wins": len(w), "losses": len(lo),
@@ -803,7 +833,8 @@ def strategies(ds: dict, from_day: str | None, to_day: str | None) -> list[dict]
             "sent": a["sent"], "filled": a["filled"], "rejected": a["rejected"], "skipped": a["skipped"],
             "slippage_bps": fl(sum(slips, ZERO) / len(slips), 3) if slips else None,
             "estimated": sum(1 for t in closed if t["basis"] != "confirmed"),
-            "recon": live_status.get(product) if product else None})
+            "recon": worst_sync(live_status.get(s) for t in opens for s in t["products_open"]) if st.get("opt")
+            else live_status.get(product) if product else None})
     out.sort(key=lambda r: (-(r["net"] or 0), r["desk"], r["strategy"] or ""))
     for i, r in enumerate(out, 1):
         r["rank"] = i

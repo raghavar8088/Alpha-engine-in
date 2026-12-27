@@ -13,7 +13,7 @@ import statistics
 import uuid
 from decimal import Decimal
 
-from app.services.delta_tracker import core, live, sync
+from app.services.delta_tracker import core, live, options, sync
 from app.services.delta_tracker.core import C, TrackerError, dz, fl, ist_text, now
 
 logger = logging.getLogger("delta_tracker")
@@ -54,6 +54,19 @@ def _pct(vals, q):
         return None
     vals = sorted(vals)
     return vals[min(len(vals) - 1, int(round(q * (len(vals) - 1))))]
+
+
+def unconfirmed(t: dict, at: float) -> bool:
+    """An order whose answer has not come in time, or an expired option the desk has not booked."""
+    if t.get("status") not in ("entering", "closing"):
+        return False
+    if t.get("opt"):
+        return options.booking_late(t, at)
+    return at - float(t.get("updated_at") or t.get("created_at") or at) > UNCONFIRMED_S
+
+
+def _since(t: dict):
+    return t.get("settle_t") if t.get("opt") else t.get("updated_at") or t.get("created_at")
 
 
 # ── what both the checks and the alerts look at ──────────────────────────────────────────────────────────────────
@@ -208,6 +221,11 @@ def checks(g: dict) -> list[dict]:
                 det = f"no cycle for {age / 60:.1f} min" + (f" while {', '.join(sorted(mine))} positions are open" if mine else "")
             elif int(st_.get("errors_in_row") or 0) >= 3:
                 st, det = "degraded", f"{st_.get('errors_in_row')} failed cycles in a row: {st_.get('last_error')}"
+            elif mine and options.paper_quiet_s(st_):
+                quiet = options.paper_quiet_s(st_)
+                st, det = "attention", ("the paper desk it copies has been silent "
+                                        + ("a long time" if quiet == float("inf") else f"{quiet / 60:.0f} min")
+                                        + f" while {', '.join(sorted(mine))} are open: their exits wait for it")
             else:
                 st, det = "healthy", f"last cycle {age:.0f} s ago (every {g['tick_s']:.0f} s)"
             out.append(_check(f"engine_{k}", "execution", f"Engine: {st_.get('title') or k}", st,
@@ -249,21 +267,22 @@ def checks(g: dict) -> list[dict]:
         pos = [p for p in snap["positions"] if p["size"]]
         bare = [p for p in pos if p["protection"] == "unprotected"]
         half = [p for p in pos if p["protection"] == "partial"]
+        seen = [p for p in pos if p["protection"] == "watched"]     # options: no stop rests on Delta, their desk closes them
         st = "critical" if bare else "attention" if half else "healthy"
+        det = [f"{p['product']} {p['size']:+d}: {p['protection']} (stop cover {p['stop_cover']}, watched {p['watched']})"
+               for p in bare + half] + ([options_watched(len(seen))] if seen else [])
         out.append(_check("protection", "execution", "Positions protected", st,
-                          f"{len(pos) - len(bare) - len(half)} of {len(pos)} fully",
-                          "; ".join(f"{p['product']} {p['size']:+d}: {p['protection']} (stop cover {p['stop_cover']}, "
-                                    f"watched {p['watched']})" for p in bare + half) or None))
+                          f"{len(pos) - len(bare) - len(half) - len(seen)} of {len(pos)} fully"
+                          + (f", {len(seen)} watched by this server" if seen else ""), "; ".join(det) or None))
         liq = [p for p in pos if p.get("liq_risk") in ("critical", "warning")]
         st = "critical" if any(p["liq_risk"] == "critical" for p in liq) else "attention" if liq else "healthy"
         out.append(_check("liquidation", "execution", "Liquidation distance", st,
                           ", ".join(f"{p['product']} {p['liq_distance_pct']}%" for p in pos if p.get("liq_distance_pct") is not None) or None,
                           "the mark's distance to the liquidation price"))
-    unconf = [t for t in g["open"] if t.get("status") in ("entering", "closing")
-              and at - float(t.get("updated_at") or t.get("created_at") or at) > UNCONFIRMED_S]
+    unconf = [t for t in g["open"] if unconfirmed(t, at)]
     out.append(_check("unconfirmed", "execution", "Unconfirmed orders", "critical" if unconf else "healthy",
                       str(len(unconf)), "; ".join(f"{t['desk']} {t.get('acct')} {t.get('status')} since "
-                                                  f"{ist_text(t.get('updated_at') or t.get('created_at'))}" for t in unconf[:5]) or None))
+                                                  f"{ist_text(_since(t))}" for t in unconf[:5]) or None))
     lat = [float(t["opened_at"]) - float(t["created_at"]) for t in g["recent"]["opened"]
            if t.get("opened_at") and t.get("created_at") and float(t["opened_at"]) >= float(t["created_at"])]
     if lat:
@@ -281,6 +300,12 @@ def checks(g: dict) -> list[dict]:
                       f"{ist_text(g['recent']['last_ok']) or '—'} / {ist_text(g['recent']['last_fail']) or '—'}",
                       None, g["recent"]["last_ok"]))
     return out
+
+
+def options_watched(n: int) -> str:
+    """The one way the options are guarded, said wherever they are counted: a green light must not read as a stop."""
+    return (f"{n} option position{'' if n == 1 else 's'}: no stop rests on Delta; the options desk closes "
+            f"{'it' if n == 1 else 'them'} from this server when the paper trade closes")
 
 
 def overall(cs: list[dict]) -> dict:
@@ -371,11 +396,15 @@ def live_alerts(g: dict) -> dict[str, dict]:
             continue
         sym = p["product"]
         if p["protection"] == "unprotected":
+            ours = bool(p.get("opt") and p.get("trades"))      # an options desk's: its pass has stopped
             out[f"unprotected|{sym}"] = _alert("critical", "unprotected", f"Unprotected position: {sym}", product=sym,
                                                description=f"{p['size']:+d} contracts with no stop resting on Delta and "
-                                                           "none watched by this server",
+                                                           + ("the options desk that closes them not running" if ours
+                                                              else "none watched by this server"),
                                                impact=f"${p.get('value_usd') or 0:,.2f} notional",
-                                               action="See Live Positions; the desk restores its stops each cycle.")
+                                               action="Check the backend: nothing follows this option's exit until the "
+                                                      "options desk runs again." if ours else
+                                                      "See Live Positions; the desk restores its stops each cycle.")
         if p.get("liq_risk") in ("critical", "warning"):
             out[f"liq|{sym}"] = _alert("critical" if p["liq_risk"] == "critical" else "warning", "liquidation",
                                        f"Liquidation risk: {sym}", product=sym,
@@ -394,11 +423,12 @@ def live_alerts(g: dict) -> dict[str, dict]:
                                                            f"{o.get('unfilled')} resting",
                                                evidence={"order_id": o["id"], "cid": o.get("cid")})
     for t in g["open"]:
-        if t.get("status") in ("entering", "closing") and at - float(t.get("updated_at") or t.get("created_at") or at) > UNCONFIRMED_S:
+        if unconfirmed(t, at):
             out[f"unconfirmed|{t['desk']}|{t['_id']}"] = _alert(
                 "critical", "unconfirmed", f"Unconfirmed execution: {t.get('acct')}", product=t.get("product"),
                 desk=t["desk"], strategy=t.get("acct"),
-                description=f"{t.get('status')} since {ist_text(t.get('updated_at') or t.get('created_at'))}",
+                description=(f"expired {ist_text(_since(t))}, not booked by the options desk yet" if t.get("opt") else
+                             f"{t.get('status')} since {ist_text(_since(t))}"),
                 evidence={"trade_id": str(t["_id"]), "reason": t.get("reason")})
     open_syms = {p["product"] for p in snap["positions"] if p["size"]}
     for k, st_ in (snap.get("desks") or {}).items():

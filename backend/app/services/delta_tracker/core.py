@@ -119,9 +119,15 @@ def num(v, default: float = 0.0) -> float:
     return DR.num(v, default)
 
 
+def is_app_cid(cid) -> bool:
+    """Sent by this app: premium_live's client order ids start "p5", the options desks' (delta_options_live) "o5"."""
+    return str(cid or "").startswith(("p5", "o5"))
+
+
 def learn_server_ip(cid, ip) -> None:
-    """An order this app sent (its client order id starts "p5") came from this server: remember the address."""
-    if ip and cid and str(cid).startswith("p5"):
+    """An order this app sent (its client order id starts "p5", an option's "o5") came from this server: remember the
+    address."""
+    if ip and is_app_cid(cid):
         SERVER_IPS.add(str(ip).strip())
 
 
@@ -165,14 +171,17 @@ class ReadOnlyDelta:
 
     SYNC_GAP_S = float(os.getenv("DELTA_TRACKER_SYNC_GAP_S", "1.2"))
     TIMEOUT_S = float(os.getenv("DELTA_TRACKER_TIMEOUT_S", "12"))
+    KEEP = 6000
 
     def __init__(self, client: httpx.AsyncClient | None = None):
         self._http = client
         self._pace = asyncio.Lock()
         self._last_paced = 0.0
         self.cool_until = 0.0
-        self.lat: deque = deque(maxlen=300)        # (at, ms, kind)
-        self.fails: deque = deque(maxlen=100)      # (at, kind, what)
+        # one length for both, and more than five busy minutes: at 300 and 100 the health tab could never say more than
+        # "100 of 300 failed", whatever had really failed (28 Dec 2026)
+        self.lat: deque = deque(maxlen=self.KEEP)      # (at, ms, kind)
+        self.fails: deque = deque(maxlen=self.KEEP)    # (at, kind, what)
         self.stats = {"ok": 0, "failed": 0, "rate_limited": 0, "last_ok_at": None, "last_fail_at": None,
                       "last_fail": None, "auth_ok": None, "auth_at": None, "last_429_at": None, "since": now()}
 
@@ -268,7 +277,8 @@ def pl():
 def desks() -> dict:
     """Every real-money desk premium_live runs now (a desk added later is picked up with no change here) on the account
     this tracker reads. 8 Dec 2026: a desk on a Delta sub-account of its own (Desk.account) is left out - the tracker
-    signs with the original account's keys (delta_rest.secrets) and reads that account only."""
+    signs with the original account's keys (delta_rest.secrets) and reads that account only. The two options desks on the
+    same account have a module and records of their own: options.desks()."""
     return {k: d for k, d in pl().DESKS.items() if not getattr(d, "account", "")}
 
 
@@ -341,8 +351,14 @@ DESK_NAMES = {"crypto": "Bitcoin desk", "gold": "Gold desk", "premium_btc": "Pre
 def desk_title(key: str | None) -> str:
     if key in DESK_NAMES:
         return DESK_NAMES[key]
-    d = desks().get(key or "")
+    d = desks().get(key or "") or _options().desks().get(key or "")
     return d.title if d else (key or "—")
+
+
+def _options():
+    """The options desks' records (options.py; imported when needed, as it uses this module)."""
+    from app.services.delta_tracker import options
+    return options
 
 
 def all_products() -> list[str]:
@@ -357,7 +373,7 @@ ROLE_WORDS = {"entry": "Entry", "close": "Close (market)", "offset": "Offset of 
               "stop": "Stop-loss", "target": "Take-profit", "stop2": "Stop-loss (replaced)",
               "target2": "Take-profit (replaced)", "stop_rotated": "Stop-loss (put back on Delta)",
               "safety": "Safety stop (whole position)", "fix_close": "Close unmanaged (page)", "fix_match": "Match (page)",
-              "unknown": "This app's id, role unknown"}
+              "settlement": "Settled by Delta at expiry", "unknown": "This app's id, role unknown"}
 _TAIL = re.compile(r"^(r|z)(\d+)$")
 
 
@@ -392,8 +408,9 @@ TARGET_ROLES = frozenset({"target", "target2"})
 
 
 class CidMap:
-    """Client order id -> (desk, trade, role), for every live trade of every desk, each product's safety stop and the
-    page's fixes. Rebuilt at most every TTL_S (about 4,000 hashes and one indexed read a desk)."""
+    """Client order id -> (desk, trade, role), for every live trade of every desk, each product's safety stop, the page's
+    fixes and (28 Dec 2026) every leg of the options desks. Rebuilt at most every TTL_S (about 4,000 hashes and one
+    indexed read a desk, and an id for each try of an option leg)."""
 
     TTL_S = 60.0
 
@@ -403,6 +420,7 @@ class CidMap:
         self.gone: set[str] = set()                         # the cid[:24] of deleted strategies' trades (25 Dec 2026)
         self.stamp: tuple = ()
         self.fixes: dict[str, dict] = {}
+        self.opt: dict[str, tuple[str, str, int]] = {}      # an option order's id -> (desk, leg, the leg's side)
         self._lock = asyncio.Lock()
 
     async def refresh(self, database=None, force: bool = False) -> None:
@@ -439,12 +457,20 @@ class CidMap:
                 async for f in coll.find({}, {"cid": 1, "kind": 1, "product": 1, "at": 1}):
                     if f.get("cid"):
                         fixes[str(f["cid"])] = f
-            self.by24, self.gone, self.fixes, self.stamp, self.at = m, dead, fixes, stamp, now()
+            opt = await _options().cid_map(database)
+            self.by24, self.gone, self.fixes, self.opt, self.stamp, self.at = m, dead, fixes, opt, stamp, now()
 
-    def who(self, cid) -> dict:
+    def who(self, cid, side=None) -> dict:
         """{"kind": app | safety | fix | outside | unknown_app, "desk", "trade_id", "role"} for one client order id; and
-        "deleted" for an order of a deleted strategy's trade (known here, shown nowhere)."""
+        "deleted" for an order of a deleted strategy's trade (known here, shown nowhere). `side` (the order's: buy or
+        sell) tells an option leg's entry from its close, whose ids say only which leg they are of."""
         c = str(cid or "")
+        if c.startswith("o5"):
+            leg = self.opt.get(c)
+            if leg is None:
+                return {"kind": "unknown_app", "desk": None, "trade_id": None, "role": "unknown"}
+            closing = side in ("buy", "sell") and (1 if side == "buy" else -1) != leg[2]
+            return {"kind": "app", "desk": leg[0], "trade_id": leg[1], "role": "close" if closing else "entry", "opt": True}
         if not c.startswith("p5"):
             return {"kind": "outside", "desk": None, "trade_id": None, "role": None}
         f = self.fixes.get(c)

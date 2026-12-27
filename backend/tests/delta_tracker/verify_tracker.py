@@ -15,7 +15,8 @@ several strategies on one product (one netted row, no P&L counted twice); partia
 exit; a refused entry; Delta refusing the keys; Delta's rate limit; a restart; the database failing; history that
 starts after a mismatch began ("Unresolved - insufficient evidence"); exact P&L, fees and funding; the wallet chain;
 copies deduped; IST midnight; the speed on a large account; that nothing here can trade; and that a strategy deleted from
-a desk is gone from every tab, while the account's figures and the comparison with Delta stay as they were.
+a desk is gone from every tab, while the account's figures and the comparison with Delta stay as they were; and that the
+options desks' positions, orders and expiries are known as this app's own, while a real fault in them still shows.
 """
 
 import asyncio
@@ -26,6 +27,7 @@ import re
 import sys
 import tempfile
 import time
+import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -40,8 +42,9 @@ from _harness import Coll, check, finish, section  # noqa: E402
 import httpx  # noqa: E402
 
 from app.services import delta_rest as DR  # noqa: E402
+from app.services import delta_options_live as OD  # noqa: E402
 from app.services import premium_live as PL  # noqa: E402
-from app.services.delta_tracker import activity, core, health, live, pnl, recon, runner, sync  # noqa: E402
+from app.services.delta_tracker import activity, core, health, live, options, pnl, recon, runner, sync  # noqa: E402
 from app.api.routes import delta_tracker as routes  # noqa: E402
 
 UTC = timezone.utc
@@ -1152,6 +1155,356 @@ async def s13_deleted_strategy():
     PL._db = db0
 
 
+# ── the options desks (28 Dec 2026) ──────────────────────────────────────────────────────────────────────────────
+
+_REAL_TIME = time.time
+OPOS: dict = {}                                       # contract -> what the account holds of it
+
+
+def clock(t=None):
+    """The time every module reads: `t`, running on from there (None: the real one)."""
+    if t is None:
+        time.time = _REAL_TIME
+        return
+    m0 = time.monotonic()
+    time.time = lambda: t + (time.monotonic() - m0)
+
+
+def contract(sym, mark):
+    CV[sym], PID[sym] = "0.001", 170000 + len(PID)
+    EX.marks[sym], EX.funding[sym] = str(mark), None
+
+
+def opt_copy(desk, acct, pid, legs, lots=1, at=None):
+    """A copy as delta_options_live makes it (its own functions), before any order: legs = [(contract, side, ratio)]."""
+    d = OD.DESKS[desk]
+    pick = next(p for p in d.picks if p.acct == acct)
+    doc = {"_id": f"{acct}|{d.mkt}|{pid}", "entry_t": at - 60, "setup": "test", "entry": 100.0, "open": True,
+           "legs": [{"sym": s, "side": sd, "ratio": r, "entry_t": at - 60, "exit_t": None} for s, sd, r in legs]}
+    c = OD._new_copy(d, pick, doc, lots)
+    c.update(created_at=at - 1, updated_at=at, capital_usd=10.0)
+    DB.live_opt_trades.docs.append(c)
+    return c
+
+
+def opt_fill(c, i, qty, px, t, *, recorded=True, fee="0.002"):
+    """One order of a leg: on Delta, and in the desk's record as delta_options_live._manage writes it."""
+    x = c["legs"][i]
+    oid = add_order(t, x["sym"], "buy" if qty > 0 else "sell", abs(qty),
+                    OD._cid(c["_id"], i, len(x["fills"]) + int(x.get("tries") or 0)), otype="limit_order", limit_px=str(px))
+    x["tries"] = int(x.get("tries") or 0) + 1
+    OPOS[x["sym"]] = OPOS.get(x["sym"], 0) + qty
+    add_fill(t, x["sym"], "buy" if qty > 0 else "sell", abs(qty), px, oid, OPOS[x["sym"]], fee=fee)
+    if recorded:
+        x["held"], x["cash"], x["fees"] = x["held"] + qty, x["cash"] - qty * px, x["fees"] + float(fee)
+        x["fills"].append({"at": t + 0.3, "qty": qty, "price": px, "fee": float(fee), "id": oid})
+        c.update(opened_at=c.get("opened_at") or t, filled=True)
+    return oid
+
+
+def opt_settle(sym, t, px, fee):
+    """Delta settles a contract: one fill for the whole position, its order a code; and the order it writes for itself."""
+    n = OPOS.get(sym, 0)
+    if not n:
+        return None
+    side = "buy" if n < 0 else "sell"
+    f = add_fill(t, sym, side, abs(n), px, uuid.uuid4().hex, 0, fee=fee, src=None)
+    f["fill_type"] = "settlement"
+    add_order(t, sym, side, abs(n), None, otype="limit_order", limit_px=str(px), src=None, ip=None)
+    OPOS[sym] = 0
+    EX.positions.pop(sym, None)
+    return f
+
+
+def opt_book(c, i, px, t, fee=0.0):
+    """The desk books an expired leg, as delta_options_live._manage does (the fee its own estimate)."""
+    x = c["legs"][i]
+    h = x["held"]
+    x["fees"], x["cash"] = x["fees"] + fee, x["cash"] + h * px
+    x["fills"].append({"at": t, "qty": -h, "price": px, "fee": None, "id": None, "settle": True})
+    x.update(settled=True, settle_px=px, settle_src="Delta's settlement price", held=0)
+
+
+def opt_positions():
+    for sym, n in OPOS.items():
+        if n:
+            EX.position(sym, n, float(EX.marks[sym]))
+
+
+def opt_states(at, **live_):
+    DB.live_opt_state.docs[:] = [
+        {"_id": "opt_crypto", "mode": "live", "last_cycle_at": at - 5, "errors_in_row": 0, "paper_age_s": 60.0,
+         "pick_cfg": {"DXB-07|BTC_OPT": {"lots": 1, "on": False}}, "added_picks": [], "pick_log": [], **live_},
+        {"_id": "opt_gold", "mode": "off", "last_cycle_at": at - 9e5, "errors_in_row": 0}]
+
+
+async def looks(t, beat=False):
+    """The account, the alerts and the health checks as they are at time t (every cache emptied first); `beat`: every
+    desk's pass and the copy of Delta's history ran just before it."""
+    clock(t)
+    if beat:
+        opt_states(t)
+        for k, d in core.desks().items():
+            for st in getattr(DB, d.state_coll).docs:
+                st["last_cycle_at"] = t - 5
+        for st in DB.dtk_state.docs:
+            if st.get("last_ok"):
+                st["last_ok"] = t - 5
+    reset(EX, DB)
+    core.C.stats.update(auth_ok=True, auth_at=t, last_ok_at=t)
+    snap = await live.snapshot(force=True)
+    g = await health.gather(DB)
+    rep = await recon.report(force=True)
+    al = {**health.live_alerts(g), **health.deep_alerts(rep, [], [], [], t)}
+    return snap, rep, al, {c["key"]: c for c in health.checks(g)}
+
+
+async def s14_options_desks():
+    section("S14. The options desks (28 Dec 2026): their positions, orders and trades known as this app's own")
+    reset()
+    states()
+    OPOS.clear()
+    live.GAP_SHOW_S = 0.0
+    day = datetime.fromtimestamp(NOW + 2 * 86400, UTC).strftime("%d%m%y")
+    late = datetime.fromtimestamp(NOW + 9 * 86400, UTC).strftime("%d%m%y")
+    CALL, PUT, WING, FAR = f"C-BTC-52400-{day}", f"P-BTC-46800-{day}", f"C-BTC-54000-{day}", f"P-BTC-38000-{late}"
+    for s, m in ((CALL, 90), (PUT, 45), (WING, 20), (FAR, 700)):
+        contract(s, m)
+    exp = OD.parse(CALL)[3]
+    t0 = NOW - 5 * 3600
+    a = opt_copy("opt_crypto", "DXB-17", 1, [(CALL, -1, 1), (PUT, -1, 1)], at=t0)
+    opt_fill(a, 0, -1, 91.0, t0)
+    opt_fill(a, 1, -1, 54.0, t0 + 1)
+    b = opt_copy("opt_crypto", "DXB-16", 2, [(CALL, -1, 2), (WING, 1, 2)], at=t0 + 600)
+    b["legs"][1]["tries"] = 3                          # three tries that did not fill: the next order's id counts them
+    opt_fill(b, 1, 2, 22.0, t0 + 600)
+    opt_fill(b, 0, -2, 95.0, t0 + 601)
+    far = opt_copy("opt_crypto", "DXB-07", 3, [(FAR, -1, 1)], lots=2, at=t0 + 700)
+    opt_fill(far, 0, -2, 800.0, t0 + 700)
+    opt_fill(far, 0, 1, 750.0, t0 + 900)               # part closed: one of its two contracts bought back
+    f = trade("crypto", "FU|1", "FU-01", "BTCUSD", 1, 1, 42000.0, t0)
+    o = add_order(t0, "BTCUSD", "buy", 1, cid("crypto", f["_id"]))
+    add_fill(t0, "BTCUSD", "buy", 1, 42000.0, o, 1)
+    f["legs"]["stop_id"] = add_order(t0 + 1, "BTCUSD", "sell", 1, cid("crypto", f["_id"], "s"), otype="limit_order",
+                                     stype="stop_loss_order", stop_px="41000", limit_px="40900", state="pending", unfilled=1,
+                                     resting=True)
+    EX.position("BTCUSD", 1, 42000.0)
+    opt_positions()
+    opt_states(NOW)
+    await copy_all()
+    snap, rep, al, cs = await looks(NOW)
+    rec = {r["product"]: r for r in snap["recon"]}
+    check("each contract: Delta = the desk's legs (CALL -3 from two strategies, WING +2, FAR -1 of a leg part closed)",
+          {s: (rec[s]["app"], rec[s]["delta"], rec[s]["status"]) for s in (CALL, PUT, WING, FAR)} ==
+          {CALL: (-3, -3, "matched"), PUT: (-1, -1, "matched"), WING: (2, 2, "matched"), FAR: (-1, -1, "matched")}, rec)
+    pos = {p["product"]: p for p in snap["positions"]}
+    check("each option 'watched' (its desk closes it from this server), never 'unprotected'; the futures trade 'protected'",
+          [pos[s]["protection"] for s in (CALL, PUT, WING, FAR, "BTCUSD")] == ["watched"] * 4 + ["protected"],
+          {s: p["protection"] for s, p in pos.items()})
+    check("the position names its desk and strategies", (pos[CALL]["desks"], pos[CALL]["strategies"], pos[CALL]["source"]) ==
+          (["opt_crypto"], ["DXB-16", "DXB-17"], "app"), pos[CALL])
+    check("nothing to alert: no mismatch, no unexpected position, no outside order", not al, sorted(al))
+    check("no mismatch in the history, no order outside this app, no issue found", not rep["history"] and not rep["outside"]
+          and not rep["detections"], (rep["history"][:1], rep["outside"][:1], rep["detections"][:1]))
+    check("health: the options desk's engine checked like the others, and healthy; the one that is off says so",
+          cs["engine_opt_crypto"]["status"] == "healthy" and cs["engine_opt_gold"]["detail"] == "off, nothing open",
+          (cs["engine_opt_crypto"], cs["engine_opt_gold"]))
+    p_ = cs["protection"]
+    check("'Positions protected': healthy, and it says plainly that no stop rests on Delta for the 4 options",
+          p_["status"] == "healthy" and p_["value"] == "1 of 5 fully, 4 watched by this server" and
+          "4 option positions: no stop rests on Delta" in p_["detail"], p_)
+    exe = [c for c in cs.values() if c["group"] == "execution" and c["status"] in ("critical", "attention")]
+    check("no execution check is red or orange", not exe, exe)
+    ov = json.loads((await routes.tracker_overview(_user={})).body)
+    ans = {x["q"]: x for x in ov["answers"]}
+    check("the page's answers: App = Delta yes, no unknown trade, 'All protected?' still No with the reason, not red",
+          (ans["App = Delta?"]["a"], ans["Unknown or manual trades?"]["a"], ans["All protected?"]["a"],
+           ans["All protected?"]["status"]) == ("Yes", "None", "No", "warn")
+          and "no stop rests on Delta" in ans["All protected?"]["detail"], ans)
+    picks_on = sum(1 for p in OD.DESKS["opt_crypto"].picks) - 1        # DXB-07 is off
+    check("the options desk's strategies that are on count as active", ov["activity"]["active_strategies"] ==
+          sum(len(d.picks) for k, d in core.desks().items() if k != "premium_set01") + picks_on, ov["activity"])
+    j = (await recon.shared())["join"]
+    check("an order's role from its side: 5 entries and the one buy-back", sorted(k["role"] for k in j["kinds"] if k.get("opt")) ==
+          ["close"] + ["entry"] * 5, [k for k in j["kinds"]])
+    ds = await pnl.dataset(force=True)
+    lb = {r["strategy"]: r for r in pnl.strategies(ds, None, None) if r["desk"] == "opt_crypto"}
+    check("the leaderboard: a position of two legs is one trade; the desk's strategies listed, DXB-07 off with its trade open",
+          (lb["DXB-16"]["open"], lb["DXB-16"]["contracts_open"], lb["DXB-07"]["status"], lb["DXB-07"]["open"], lb["DXB-04"]["trades"])
+          == (1, 0, "off", 1, 0) and lb["DXB-17"]["recon"] == "matched", lb["DXB-16"])
+    # FAR: sold 2 at 800, one bought back at 750, the other at the mark (700): (1600 - 750 - 700) x 0.001 - 0.004 of fees
+    check("the open result of a leg part closed: its fills' cash and the rest at the mark, less fees",
+          abs(lb["DXB-07"]["unrealised"] - 0.146) < 1e-9, lb["DXB-07"]["unrealised"])
+    one = json.loads((await routes.tracker_strategy(desk="opt_crypto", acct="DXB-17", mkt=CALL, from_=None, to=None, _user={})).body)
+    check("the strategy opens from a position row, which names the contract", (one.get("row") or {}).get("strategy") == "DXB-17"
+          and len(one["trades"]) == 2, one.get("error"))
+    tr = json.loads((await routes.tracker_trace(desk="opt_crypto", id=f"{b['_id']}|L2", extremes=False, _user={})).body)
+    check("a leg's trace: its order (after three tries that did not fill), its fill and its record",
+          [s_["what"] for s_ in tr["steps"]][:2] == ["Signal", "Copied by the options desk"] and
+          {"Entry sent to Delta", "Entry filled", "Recorded open"} <= {s_["what"] for s_ in tr["steps"]}, tr["steps"])
+
+    section("S14b. The options desk stalled, or the paper desk it copies silent: said, and red when nothing follows the exits")
+    opt_states(NOW, last_cycle_at=NOW - 900)
+    snap, _rep, al, cs = await looks(NOW)
+    check("no pass for 15 minutes with options open: its engine critical, the options unprotected, alerts for both",
+          cs["engine_opt_crypto"]["status"] == "critical" and cs["protection"]["status"] == "critical" and
+          "engine|opt_crypto" in al and al[f"unprotected|{CALL}"]["severity"] == "critical" and
+          "options desk that closes them not running" in al[f"unprotected|{CALL}"]["description"], sorted(al))
+    opt_states(NOW, paper_age_s=2400.0)
+    snap, _rep, al, cs = await looks(NOW)
+    check("the paper desk silent 40 minutes: attention, with why", cs["engine_opt_crypto"]["status"] == "attention" and
+          "silent 40 min" in cs["engine_opt_crypto"]["detail"], cs["engine_opt_crypto"])
+    opt_states(NOW, errors_in_row=5, last_error="Delta refused the order", last_error_at=NOW - 60)
+    _s, _r, _a, cs = await looks(NOW)
+    was = cs["engine_opt_crypto"]["status"]
+    opt_states(NOW, errors_in_row=5, last_error="Delta refused the order", last_error_at=NOW - 7200)
+    _s, _r, _a, cs = await looks(NOW)
+    check("five refused orders in a row now: degraded; the same count two hours old (only a fill resets it): healthy",
+          (was, cs["engine_opt_crypto"]["status"]) == ("degraded", "healthy"), (was, cs["engine_opt_crypto"]))
+    opt_states(NOW)
+
+    section("S14c. A real fault in the options still shows: a hand trade, a contract nobody here holds, a lost fill")
+    th = NOW - 1800
+    o = add_order(th, PUT, "sell", 2, None, src="mobile_app", ip=TEST_IP)
+    OPOS[PUT] -= 2
+    add_fill(th, PUT, "sell", 2, 50.0, o, OPOS[PUT], src="mobile_app")
+    STRANGER = f"C-BTC-60000-{late}"
+    contract(STRANGER, 300)
+    o = add_order(th + 60, STRANGER, "sell", 1, None, src="web", ip=TEST_IP)
+    OPOS[STRANGER] = -1
+    add_fill(th + 60, STRANGER, "sell", 1, 310.0, o, -1, src="web")
+    ghost = opt_copy("opt_crypto", "DXB-73", 5, [(FAR, -1, 1)], at=th + 90)
+    opt_fill(ghost, 0, -1, 690.0, th + 90)
+    EX.fills.pop()                                                           # in the record, not on Delta
+    EX.orders.pop()
+    OPOS[FAR] += 1
+    lost = opt_copy("opt_crypto", "DXB-04", 4, [(WING, -1, 1)], at=th + 120)
+    opt_fill(lost, 0, -1, 21.0, th + 120, recorded=False)                    # filled on Delta, its answer lost
+    opt_positions()
+    await copy_all()
+    snap, rep, al, cs = await looks(NOW)
+    rec = {r["product"]: r for r in snap["recon"]}
+    check("each difference seen: PUT -2, the stranger -1, WING -1 (not in the record), FAR +1 (not on Delta)",
+          {s: rec[s]["diff"] for s in (PUT, STRANGER, WING, FAR)} == {PUT: -2, STRANGER: -1, WING: -1, FAR: 1} and
+          rec[CALL]["status"] == "matched", {s: r["diff"] for s, r in rec.items()})
+    check("alerts: the four mismatches, the unexpected position, both hand orders", {f"mismatch|{s}" for s in (PUT, STRANGER, WING, FAR)}
+          | {f"unexpected|{STRANGER}"} <= set(al) and sum(1 for k in al if k.startswith("outside|")) == 2, sorted(al))
+    cur = {c["product"]: c for c in rep["current"]}
+    check("each with its cause: the phone's order confirmed; the lost fill; the fill Delta does not have unresolved",
+          cur[PUT]["by_cause"] == {"outside": -2} and cur[PUT]["confidence"] == "confirmed" and
+          cur[WING]["by_cause"] == {"option_fill_unrecorded": -1} and cur[WING]["confidence"] == "confirmed" and
+          cur[FAR]["by_cause"] == {"option_fill_missing": 1} and cur[FAR]["confidence"] == "unresolved",
+          {s: (c["by_cause"], c["confidence"]) for s, c in cur.items()})
+    check("the lost fill and the missing one are issues found on their trades", sorted((d_["trade_id"], d_["severity"]) for d_ in
+          rep["detections"]) == sorted([(f"{lost['_id']}|L1", "critical"), (f"{ghost['_id']}|L1", "critical")]), rep["detections"])
+    check("a stranger's option is unprotected (red); PUT, part ours, 'partial'", cs["protection"]["status"] == "critical" and
+          {p["product"]: p["protection"] for p in snap["positions"]}[PUT] == "partial" and f"unprotected|{STRANGER}" in al,
+          {p["product"]: p["protection"] for p in snap["positions"]})
+    check("the lost fill on this app's own order is not called an outside one", all(o_["product"] in (PUT, STRANGER) for o_ in
+                                                                                  rep["outside"]), rep["outside"])
+
+    section("S14d. Expiry: Delta settles the contract itself; the desk books it two minutes later")
+    for oid_ in (PUT, STRANGER, WING, FAR):                                  # the account as it was before S14c
+        EX.fills[:] = [f_ for f_ in EX.fills if not (f_["product_symbol"] == oid_ and core.us_of(f_["created_at"]) / 1e6 >= th - 1)]
+        EX.orders[:] = [o_ for o_ in EX.orders if not (o_["product_symbol"] == oid_ and core.us_of(o_["created_at"]) / 1e6 >= th - 1)]
+    DB.live_opt_trades.docs[:] = [a, b, far]
+    for n_ in ("dtk_fills", "dtk_orders", "dtk_state"):
+        getattr(DB, n_).docs.clear()
+    long_ = opt_copy("opt_crypto", "DXB-04", 6, [(FLAT := f"P-BTC-44000-{day}", 1, 1)], at=t0 + 800)
+    contract(FLAT, 5)
+    opt_fill(long_, 0, 1, 6.0, t0 + 800)
+    short_ = opt_copy("opt_crypto", "DXB-73", 7, [(FLAT, -1, 1)], at=t0 + 900)
+    opt_fill(short_, 0, -1, 5.0, t0 + 900)                                    # the two cancel out: Delta holds none
+    OPOS.update({CALL: -3, PUT: -1, WING: 2, FAR: -1, FLAT: 0})
+    OPOS.pop(STRANGER, None)
+    EX.positions = {k: v for k, v in EX.positions.items() if k == "BTCUSD"}
+    opt_positions()
+    # Delta: the call ends worth 150 (one fill of 3 for two strategies), the put and the wing worthless
+    opt_settle(CALL, exp + 0.4, 150.0, "0.03")
+    opt_settle(PUT, exp + 0.5, 0.0, "0")
+    opt_settle(WING, exp + 0.6, 0.0, "0")
+    clock(exp + 30)
+    opt_states(exp + 30)
+    EX.requests.clear()
+    await copy_all()
+    asked = [p for _m, p, _s in EX.requests if p.startswith("/v2/orders/") and not p.startswith("/v2/orders/history")]
+    check("the expiries' codes are never asked for as orders (each was a failed read, every pass for a day)", not asked, asked)
+    st_ = [f_ for f_ in DB.dtk_fills.docs if f_.get("fill_type") == "settlement"]
+    check("... and are done with at once", len(st_) == 3 and all(f_["linked"] and not f_.get("order_missing") for f_ in st_), st_)
+    snap, rep, al, cs = await looks(exp + 30, beat=True)
+    rec = {r["product"]: r for r in snap["recon"]}
+    check("30 s after the expiry, not booked yet: 'settling', no mismatch, no alert", {rec[s]["status"] for s in (CALL, PUT, WING)}
+          == {"pending"} and not al and cs["unconfirmed"]["status"] == "healthy" and not rep["current"],
+          ({s: rec[s]["status"] for s in rec}, sorted(al), rep["current"]))
+    snap, rep, al, cs = await looks(exp + 700, beat=True)
+    check("not booked after 11 minutes: that IS a fault (mismatch, not confirmed, found on the trade)",
+          f"mismatch|{CALL}" in al and cs["unconfirmed"]["status"] == "critical" and
+          any(d_["kind"] == "unconfirmed" and d_["trade_id"] == f"{a['_id']}|L1" for d_ in rep["detections"]), sorted(al))
+    for c_, i, px in ((a, 0, 150.0), (a, 1, 0.0), (b, 0, 150.0), (b, 1, 0.0), (long_, 0, 0.0), (short_, 0, 0.0)):
+        opt_book(c_, i, px, exp + 130, fee=0.012 * abs(c_["legs"][i]["held"]) if px else 0.0)       # its estimate of the fee
+    for c_ in (a, b, long_, short_):
+        c_.update(status="closed", closed_at=exp + 131, close_reason="its paper trade closed (expiry)")
+    snap, rep, al, cs = await looks(exp + 400, beat=True)
+    check("booked: all matched, no alert, no mismatch in the whole history, nothing found",
+          all(r["status"] == "matched" for r in snap["recon"]) and not al and not rep["history"] and not rep["detections"],
+          (sorted(al), rep["history"][:2], rep["detections"][:2]))
+    ds = await pnl.dataset(force=True)
+    legs_ = {r["id"]: r for r in ds["rows"] if r["desk"] == "opt_crypto"}
+    ca, cb = legs_[f"{a['_id']}|L1"], legs_[f"{b['_id']}|L1"]
+    check("the settlement shared by the legs that held it: each at Delta's price, its fee by size (0.01 and 0.02 of 0.03)",
+          (ca["exit_px"], ca["exit_fee"], cb["exit_px"], cb["exit_fee"]) == (150.0, 0.01, 150.0, 0.02), (ca, cb))
+    # a: sold 91, worth 150: -59 x 0.001 - 0.002 - 0.01 = -0.071; b: 2 x (95 - 150) x 0.001 - 0.002 - 0.02 = -0.132
+    check("their results exact from Delta's fills, confirmed", (ca["net"], ca["basis"], cb["net"], cb["basis"]) ==
+          (-0.071, "confirmed", -0.132, "confirmed") and ca["how"] == options.SETTLED, (ca["net"], cb["net"], ca["how"]))
+    lb = {r["strategy"]: r for r in pnl.strategies(ds, None, None) if r["desk"] == "opt_crypto"}
+    # DXB-17 = the call -0.071 and the put 54 x 0.001 - 0.002 = +0.052; DXB-16 = -0.132 and the wing -0.044 - 0.002
+    check("one closed trade each, both legs in it", (lb["DXB-17"]["closed"], lb["DXB-17"]["net"], lb["DXB-16"]["closed"],
+                                                    lb["DXB-16"]["net"]) == (1, -0.019, 1, -0.178), (lb["DXB-17"], lb["DXB-16"]))
+    fl_ = [legs_[f"{c_['_id']}|L1"] for c_ in (long_, short_)]
+    check("two legs that cancel out: Delta has nothing to settle; each closed from the record (estimated)",
+          [(r["status"], r["basis"], r["net"]) for r in fl_] == [("closed", "estimated", -0.008), ("closed", "estimated", 0.003)],
+          [(r["status"], r["basis"], r["net"]) for r in fl_])
+    hist = json.loads((await routes.tracker_orders(scope="history", from_=core.ist_day(NOW - 86400), to=core.ist_day(exp), product=None, desk=None, strategy=None,
+                                                   q=None, limit=500, before=None, _user={})).body)["orders"]
+    check("the order Delta writes for itself at an expiry reads 'Settled by Delta at expiry', never 'outside this app'",
+          sum(1 for o_ in hist if o_["role_text"] == "Settled by Delta at expiry") == 3 and
+          not any(o_["kind"] == "outside" for o_ in hist), [(o_["kind"], o_["role_text"]) for o_ in hist])
+    tl = await activity.timeline(NOW - 86400, exp + 400, limit=1000)
+    ev = [e for e in tl["events"] if e["kind"] == "settled"]
+    check("the timeline: three expiries told by their fills, nothing external or critical", len(ev) == 3 and
+          not tl["counts"].get("external") and not any(e["severity"] == "critical" for e in tl["events"]), tl["counts"])
+    check("an expiry of this app's own contracts is in no 'orders no strategy owns' list", not pnl.outside_rows(ds["join"]),
+          pnl.outside_rows(ds["join"]))
+    st_ = next(f_ for f_ in DB.dtk_fills.docs if f_.get("fill_type") == "settlement")
+    st_.update(order_missing=True)                                           # as the ones copied before 28 Dec were marked
+    _s, rep, al, _c = await looks(exp + 400, beat=True)
+    check("an expiry copied before this fix ('order no longer served') is read as one too", not al and not rep["history"],
+          (sorted(al), rep["history"][:1]))
+    f_ = next(x for x in EX.fills if x["fill_type"] == "settlement" and x["product_symbol"] == CALL)
+    f_.update(size="5")
+    DB.dtk_fills.docs[:] = [d_ for d_ in DB.dtk_fills.docs if d_["_id"] != f_["id"]]
+    DB.dtk_state.docs.clear()
+    await copy_all()
+    _s, rep, _a, _c = await looks(exp + 400)
+    j = (await recon.shared())["join"]
+    check("Delta settles more than the desks held (5, not 3): the 2 left over are seen", sorted(j["settle_left"].values()) ==
+          [0, 0, 2] and any(h["by_cause"].get("settlement") == 2 for h in rep["history"]), (j["settle_left"], rep["history"][:1]))
+    check("the desk's records never written; Delta asked with GET only, its order client never reached",
+          DB.live_opt_trades.writes == 0 and DB.live_opt_state.writes == 0 and all(m == "GET" for m, _p, _s in EX.requests)
+          and not ORDER_CALLS, (DB.live_opt_trades.writes, DB.live_opt_state.writes))
+    DB.live_opt_trades.docs.append({"_id": "broken", "desk": "opt_crypto", "mode": "live", "status": "open", "legs": [{"i": 0}, None]})
+    said = []
+    warn, options.logger.warning = options.logger.warning, lambda *a_, **_k: said.append(a_)
+    snap, _r, _a, _c = await looks(exp + 400)
+    await looks(exp + 402)
+    options.logger.warning = warn
+    check("a record that cannot be read is left out, the page still answers, and the log says it once",
+          bool(snap["positions"]) and len(said) == 1, (len(snap["positions"]), said))
+    check("the read counters hold five busy minutes, both the same (at 300 and 100 they could only ever say '100 of 300')",
+          core.C.lat.maxlen == core.C.fails.maxlen and core.C.fails.maxlen >= 3000, (core.C.lat.maxlen, core.C.fails.maxlen))
+    clock()
+
+
 async def main():
     await s1_matched_and_netting()
     await s2_app_more_and_manual_btc()
@@ -1165,6 +1518,7 @@ async def main():
     await s10_routes_and_read_only()
     await s12_one_lot_rewrite()
     await s13_deleted_strategy()
+    await s14_options_desks()
 
 
 if __name__ == "__main__":

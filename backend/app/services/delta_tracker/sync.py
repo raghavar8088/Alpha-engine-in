@@ -84,7 +84,7 @@ def norm_order(r: dict) -> dict | None:
     unfilled = int(round(num(r.get("unfilled_size"))))
     upd = us_of(r.get("updated_at"))
     return {"_id": str(oid), "us": us, "at": us / 1e6, "upd": None if upd is None else upd / 1e6, "cid": cid,
-            "cid24": cid[:24] if cid else None, "app": bool(cid and cid.startswith("p5")),
+            "cid24": cid[:24] if cid else None, "app": core.is_app_cid(cid),
             "product": r.get("product_symbol"), "pid": int(num(r.get("product_id"))), "side": r.get("side"),
             "size": size, "unfilled": unfilled, "filled": max(0, size - unfilled), "state": r.get("state"),
             "otype": r.get("order_type"), "stype": r.get("stop_order_type"), "stop_px": _s(r.get("stop_price")),
@@ -224,11 +224,18 @@ async def backfill(database, name: str, pages: int = BACK_PAGES) -> bool:
 
 async def link_fills(database) -> int:
     """Each copied fill joined to its order: client order id, order type, source. Orders not in the history yet (still
-    open, or only part-filled) are asked for by id, a few a pass."""
+    open, or only part-filled) are asked for by id, a few a pass. An expiry is no order's fill: Delta settles the option
+    itself and gives the fill a code of its own, not an order's number. Asked for as an order, Delta refused it, eight of
+    them every pass for a day after each expiry (28 Dec 2026: every read this tracker had failed)."""
     fills, orders = database.dtk_fills, database.dtk_orders
-    todo = [f async for f in fills.find({"linked": False}, {"order_id": 1, "at": 1}).sort("at", -1).limit(LINK_BATCH)]
+    todo = [f async for f in fills.find({"linked": False}, {"order_id": 1, "at": 1, "fill_type": 1}).sort("at", -1).limit(LINK_BATCH)]
+    expired = [f["_id"] for f in todo if f.get("fill_type") == "settlement"]
+    if expired:
+        await fills.bulk_write([UpdateOne({"_id": i}, {"$set": {"linked": True, "cid": None, "app": False}}) for i in expired],
+                               ordered=False)
+        todo = [f for f in todo if f.get("fill_type") != "settlement"]
     if not todo:
-        return 0
+        return len(expired)
     ids = sorted({f["order_id"] for f in todo if f.get("order_id")})
     found: dict[str, dict] = {}
     for i in range(0, len(ids), 500):
@@ -238,7 +245,7 @@ async def link_fills(database) -> int:
             found[o["_id"]] = o
     asked = 0
     for oid in ids:
-        if oid in found or asked >= LOOKUP_PER_PASS:
+        if oid in found or asked >= LOOKUP_PER_PASS or not str(oid).isdigit():     # an order's id is a number
             continue
         asked += 1
         try:
@@ -250,7 +257,7 @@ async def link_fills(database) -> int:
             found[oid] = d
             if d.get("state") in ("closed", "cancelled"):
                 await orders.update_one({"_id": d["_id"]}, {"$set": d}, upsert=True)
-    ops, linked = [], 0
+    ops, linked = [], len(expired)
     for f in todo:
         o = found.get(f.get("order_id") or "")
         if o is None:

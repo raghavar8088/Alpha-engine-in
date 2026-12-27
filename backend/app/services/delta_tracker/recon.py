@@ -11,7 +11,9 @@ cause that the data shows:
 - a fill of this app's safety stop or of a page fix (close unmanaged / match), which no trade owns;
 - a trade's own fills that differ from its record (a size, a second exit: a duplicate or a missing fill);
 - a trade the app opened or closed with no fill on Delta (booked closed here, closed outside, or a record without a
-  fill: a database sync failure).
+  fill: a database sync failure);
+- an option's fill or expiry that its desk's record and Delta do not both have (options.py; an expiry both have is no
+  cause: Delta settles the contract and the desk books it).
 A trade's own entry and exit fills (matched by its client order ids) move the account and the app together, so they
 never change the gap. The gap now is known exactly (Delta's positions against the open trades); walking the causes
 back from now gives the gap at every moment of the available history, when each mismatch started and ended, and
@@ -25,7 +27,7 @@ import logging
 from collections import defaultdict
 from decimal import Decimal
 
-from app.services.delta_tracker import core
+from app.services.delta_tracker import core, options
 from app.services.delta_tracker.core import (CIDS, EXIT_ROLES, ZERO, dec, dz, fl, ist_text, now, sgn)
 
 logger = logging.getLogger("delta_tracker")
@@ -40,7 +42,7 @@ UNCONFIRMED_S = 120.0
 FILL_FIELDS = {"_id": 1, "us": 1, "at": 1, "product": 1, "side": 1, "size": 1, "signed": 1, "price": 1, "fee": 1,
                "fee_ex_gst": 1, "order_id": 1, "cid": 1, "cid24": 1, "app": 1, "linked": 1, "order_missing": 1,
                "pos_after": 1, "o_src": 1, "o_ip": 1, "o_osrc": 1, "o_type": 1, "o_stype": 1, "o_reduce": 1, "role": 1,
-               "src": 1, "mark": 1, "otype": 1, "cv": 1, "liq_after": 1, "osize": 1, "ounfilled": 1}
+               "src": 1, "mark": 1, "otype": 1, "cv": 1, "liq_after": 1, "osize": 1, "ounfilled": 1, "fill_type": 1}
 TRADE_FIELDS = {"_id": 1, "acct": 1, "mkt": 1, "name": 1, "product": 1, "side": 1, "contracts": 1, "status": 1, "fill": 1,
                 "opened_at": 1, "created_at": 1, "updated_at": 1, "closed_at": 1, "close_reason": 1, "exit_price": 1,
                 "exit_fee": 1, "entry_fee": 1, "fees": 1, "pnl_usd": 1, "r": 1, "exit_basis": 1, "plan": 1, "legs": 1,
@@ -51,7 +53,8 @@ LOT_FIX_COLL = "live_lot1_fix"  # 9 Dec 2026: what each trade rewritten at one l
 
 
 async def load(database, since: float | None = None) -> dict:
-    """Copied fills (oldest first) and every desk's live trades (records only: mode live), each as it was traded."""
+    """Copied fills (oldest first) and every desk's live trades (records only: mode live), each as it was traded; the
+    options desks' legs after them."""
     q = {"at": {"$gte": since}} if since else {}
     fills = [f async for f in database.dtk_fills.find(q, FILL_FIELDS).sort("us", 1)]
     trades = []
@@ -66,6 +69,7 @@ async def load(database, since: float | None = None) -> dict:
                 t["desk"] = k
                 trades.append(t)
     await as_traded(database, trades)
+    trades += options.rows(await options.copies(database))
     return {"fills": fills, "trades": trades}
 
 
@@ -94,13 +98,16 @@ async def as_traded(database, trades: list[dict]) -> int:
 
 
 def fill_kind(f: dict) -> dict:
-    """Who a fill belongs to: this app's trade (desk, trade, role), its safety stop, a page fix, an outside order, or
-    not known yet (its order not read) / not known at all (Delta no longer serves its order)."""
+    """Who a fill belongs to: this app's trade (desk, trade, role), its safety stop, a page fix, an outside order,
+    Delta itself (an option settled at its expiry: no order), or not known yet (its order not read) / not known at all
+    (Delta no longer serves its order)."""
+    if f.get("fill_type") == "settlement":
+        return dict(options.SETTLE_ROLE)
     if f.get("order_missing"):
         return {"kind": "unattributed", "role": None, "desk": None, "trade_id": None}
     if not f.get("linked"):
         return {"kind": "unlinked", "role": None, "desk": None, "trade_id": None}
-    return CIDS.who(f.get("cid"))
+    return CIDS.who(f.get("cid"), f.get("side"))
 
 
 def _vwap(fs: list[dict]) -> Decimal | None:
@@ -122,11 +129,16 @@ OUTSIDE_CLOSE_WORDS = ("outside this app", "closed on delta")
 def join(fills: list[dict], trades: list[dict], cv: dict) -> dict:
     """Every live trade with its own fills (by client order id), and every fill classified. Pure."""
     by24: dict[str, list] = defaultdict(list)
+    legs, ended = defaultdict(list), defaultdict(list)       # an option leg's fills; each expired contract's settlement
     kinds = []
     for f in fills:
         k = fill_kind(f)
         kinds.append(k)
-        if k["kind"] == "app" and f.get("cid24"):
+        if k.get("opt"):
+            legs[(k["desk"], k["trade_id"])].append((f, k))
+        elif k["kind"] == "settlement":
+            ended[f["product"]].append((f, k))
+        elif k["kind"] == "app" and f.get("cid24"):
             by24[f["cid24"]].append((f, k))
     first_fill_at = fills[0]["at"] if fills else None
     per = {}
@@ -167,7 +179,15 @@ def join(fills: list[dict], trades: list[dict], cv: dict) -> dict:
             "exit_fee": sum((dz(f["fee"]) for f in exits + offsets), ZERO),
             "gross": gross, "net": None if gross is None else gross - own_fee,
             "confirmed": bool(flat and E == q), "first_fill_at": first_fill_at}
-    return {"per": per, "kinds": kinds, "fills": fills}
+    opt, left = options.join_legs([t for t in trades if t.get("opt")], legs, ended, cv, first_fill_at,
+                                  fills[-1]["at"] if fills else None)
+    per.update(opt)
+    return {"per": per, "kinds": kinds, "fills": fills, "settle_left": left}
+
+
+def unowned(j: dict, f: dict) -> int:
+    """What a settlement fill closed that no option leg here held (0: every contract of it was this app's)."""
+    return int((j.get("settle_left") or {}).get(f["_id"], f["signed"]))
 
 
 # ── the gap over time ────────────────────────────────────────────────────────────────────────────────────────────
@@ -181,10 +201,16 @@ def steps(j: dict) -> dict[str, list[dict]]:
     for f, k in zip(fills, kinds):
         if k["kind"] == "app":
             continue                                  # a trade's own fill: accounted for with its trade below
-        out[f["product"]].append({"at": f["at"], "delta": f["signed"], "cause": k["kind"], "fill": f, "who": k})
+        n = unowned(j, f) if k["kind"] == "settlement" else f["signed"]
+        if n:                                         # an expiry: only what no option leg here held
+            out[f["product"]].append({"at": f["at"], "delta": n, "cause": k["kind"], "fill": f, "who": k})
     for (desk, tid), x in j["per"].items():
         t, q = x["t"], x["q"]
         sym = t.get("product")
+        if x.get("opt"):
+            for g in x["gaps"]:
+                out[sym].append({"at": g["at"], "delta": g["delta"], "cause": g["cause"], "trade": t, "desk": desk})
+            continue
         if not x["entered"] or not q:
             if x["entry"]:                            # fills on a trade recorded as never entered (skipped / error)
                 out[sym].append({"at": x["entry"][0]["at"], "delta": x["E"], "cause": "fill_on_unentered_trade",
@@ -231,6 +257,7 @@ CAUSE_TEXT = {
     "closed_by_safety": "a trade booked closed at the safety stop's fill",
     "closed_without_fill": "a trade recorded closed with no exit fill on Delta",
     "exit_fill_open_record": "a trade's own stop or target filled while its record is still open",
+    **options.CAUSE_TEXT,
 }
 
 
@@ -287,7 +314,8 @@ def _step_out(s: dict) -> dict:
     return out
 
 
-AMBIGUOUS = frozenset({"unlinked", "unattributed", "unknown_app", "open_without_fill", "closed_without_fill"})
+AMBIGUOUS = frozenset({"unlinked", "unattributed", "unknown_app", "open_without_fill", "closed_without_fill"}) | \
+    options.AMBIGUOUS
 
 
 def explain(sym: str, ep: dict, gap: int, cv, mark, open_trades: list[dict], row_now: dict | None) -> dict:
@@ -359,6 +387,9 @@ def detections(j: dict, at: float, cv: dict) -> list[dict]:
     for (desk, tid), x in j["per"].items():
         t, q = x["t"], x["q"]
         if t.get("deleted"):
+            continue
+        if x.get("opt"):
+            out.extend(options.issues(desk, tid, x, at))
             continue
         base = {"desk": desk, "trade_id": tid, "strategy": t.get("acct"), "product": t.get("product")}
         if not x["entered"]:
@@ -465,6 +496,9 @@ def at_cut(j: dict, live_delta: dict[str, int]) -> tuple[float | None, dict[str,
             acct[f["product"]] = int(f["pos_after"])
     app: dict[str, int] = defaultdict(int)
     for x in j["per"].values():
+        if x.get("opt"):                              # an option leg: what its record held then, fill by fill
+            app[x["t"]["product"]] += sum(n for t, n in x["moves"] if cut is None or t <= cut)
+            continue
         if not x["entered"] or not x["q"] or x["t_open"] is None or (cut is not None and x["t_open"] > cut):
             continue
         if x["closed"] and x["t_close"] is not None and (cut is None or x["t_close"] <= cut):
