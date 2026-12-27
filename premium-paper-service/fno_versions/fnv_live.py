@@ -42,6 +42,8 @@ NV, MIN, TICK = 10, 376, .05
 MON = {m: i for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(), 1)}
 SYM = re.compile(r"^(NIFTY|BANKNIFTY) (\d\d)([A-Z]{3})(\d\d) (\d+) ([CP])E(?: / (\d+) [CP]E sold)?$")
 BLOCK = {"NIFTY_OPTS": 20.0}                       # the desk's own rule for a sold option: 20 times its premium stays blocked
+COMM, PCT = 20 * 1.18 / 65, .0005 + .0003503 * 1.18 + .000015 + .000001        # the study engine's costs, a unit: of each order, and of a rupee of premium
+IN_PARTS = ", part sold at the first target"
 FIELDS = ("a", "u", "exp", "strike", "cp", "side", "qty", "en", "ex", "t", "xt", "pnl", "why", "over", "skip", "pos", "opened")
 SKIP = (None, "account empty", "no risk unit")
 SHARDS = {"o": 24, "v": 96}
@@ -195,7 +197,7 @@ class Book:
 
 def read_desk(db, ids, since: str) -> dict:
     """Their records from `since` on, read twice: the desk replaces an account's open records in one stroke, and a read could fall into that moment."""
-    want = {k: 1 for k in ("acct", "mkt", "sym", "side", "entry_t", "exit_t", "entry", "exit", "last", "open", "unit", "fixed_qty", "reason", "date", "exit_date", "no_quote", "rank")}
+    want = {k: 1 for k in ("acct", "mkt", "sym", "side", "entry_t", "exit_t", "entry", "exit", "last", "open", "unit", "r_net", "r_gross", "fixed_qty", "reason", "date", "exit_date", "no_quote", "rank")}
     q = {"acct": {"$in": ids}, "entry_t": {"$gte": open_t(since)}, "mkt": {"$in": ["NIFTY_OPT", "NIFTY_OPTS", "NIFTY_IXO", "NIFTY_D_IXO", "BANKNIFTY_IXO"]}}
     docs = {}
     for n in (0, 1):
@@ -211,6 +213,20 @@ def as_of(docs: dict, until: float) -> dict:
         if d["entry_t"] <= until:
             out[i] = {**d, "exit_t": None, "open": True} if d.get("exit_t") and d["exit_t"] > until else d
     return out
+
+
+def in_parts(d: dict):
+    """The average price of a trade that was sold in parts, None for every other one. The strategies of the YouTube studies that sell a part at the first target
+    keep the price of the LAST sale in `exit`; the part sold before is only in the profit (r_net, which is after the study engine's costs). The books that
+    choose their own size, and ND-186, write their average price themselves: there the profit before costs is exactly exit less entry."""
+    en, ex, sd, u = d["entry"], d.get("exit"), d["side"], d.get("unit") or 0.
+    if d["mkt"] not in ("NIFTY_OPT", "NIFTY_OPTS") or d.get("fixed_qty") or u <= 0 or ex is None or d.get("r_net") is None or d.get("r_gross") is None:
+        return None
+    last = sd * (ex - en)
+    if abs(d["r_gross"] * u - last) < .02:
+        return None
+    made = d["r_net"] * u + 2 * COMM + PCT * (en + ex)
+    return max(en + sd * made, 0.) if abs(made - last) > 1e-4 else None
 
 
 class Legs:
@@ -251,9 +267,10 @@ class Legs:
             if shut:
                 k1 = nearer(rec1, k1, d["exit"], False)
                 k1 = min(k0 + 1, K.LAST) if g == 0 and k1 <= k0 else k1
+            parts = in_parts(d)
             for strike, sd in ks:
-                en, ex = d["entry"], d["exit"] if shut else d.get("exit") or d.get("last") or d["entry"]
-                if len(ks) > 1 or not shut:                         # still open: what closing it brings now; a spread is recorded at its net price: each leg at its own
+                en, ex = d["entry"], parts if parts is not None else d["exit"] if shut else d.get("exit") or d.get("last") or d["entry"]
+                if len(ks) > 1 or not shut and parts is None:       # still open: what closing it brings now; a spread is recorded at its net price: each leg at its own
                     q = rec1.quotes((exp, strike, cp)) if rec1 else np.full((2, MIN), np.nan)
                     f = np.flatnonzero(np.isfinite(q[0]))
                     kk = k1 if shut else int(f[-1]) if len(f) else 0
@@ -265,7 +282,7 @@ class Legs:
                     if not (math.isfinite(en) and math.isfinite(mark)):
                         en, ex = (d["entry"], d["exit"] or d["entry"]) if sd == side else (0., 0.)
                 line.append((rows[d["acct"], d["mkt"].removesuffix("_IXO")], int(d["entry_t"]), int(d["exit_t"]) if shut else 0, u, exp, strike, cp, sd, k0, k1, g if shut else 0, shut,
-                             float(en), float(ex), float(d.get("unit") or 0), int(d.get("fixed_qty") or 0), d.get("reason") or "", len(line) if sd == side else -1,
+                             float(en), float(ex), float(d.get("unit") or 0), int(d.get("fixed_qty") or 0), (d.get("reason") or "") + (IN_PARTS if parts is not None else ""), len(line) if sd == side else -1,
                              float(d["entry"]) * BLOCK.get(d["mkt"], 1.) if sd == side else 0.))
         z = list(zip(*line)) if line else [[] for _ in range(19)]
         for i, (n, ty) in enumerate((("o", "i4"), ("t", "i8"), ("xt", "i8"), ("u", "i4"), ("exp", "i4"), ("strike", "i4"), ("cp", "i4"), ("side", "i4"), ("k0", "i4"), ("k1", "i4"), ("dx", "i4"), ("closed", "?"),
@@ -317,6 +334,8 @@ def versions(L: Legs, V: dict, row, Q, days) -> dict:
     why = np.array(K.WHY, "O")[R["why"]]
     own = R["why"] == K.OWN
     why[own] = L.reason[g][own]
+    other = own & (V["j"][v] != 2)                                 # at another strike it sells its own contract, all of it at once
+    why[other] = [w.removesuffix(IN_PARTS) for w in why[other]]
     blocks = np.zeros(len(v))
     if len(v):
         pos = np.flatnonzero(np.r_[True, (R["pos"][1:] != R["pos"][:-1]) | (v[1:] != v[:-1])])
@@ -341,6 +360,7 @@ def money(T: dict, cash: np.ndarray):
     n, after = len(T["a"]), cash.copy()
     qty, pnl, over, skip = np.zeros(n, "i8"), np.zeros(n, "i8"), np.zeros(n, bool), np.zeros(n, "i1")
     C = {k: T[k].tolist() for k in ("a", "pos", "day", "t", "xt", "unit", "own", "u", "blocks", "en", "ex", "side")}
+    orders = [3 if w.endswith(IN_PARTS) else 2 for w in T["why"].tolist()]
     i = 0
     while i < n:
         a, tr, at = C["a"][i], [], []
@@ -349,7 +369,7 @@ def money(T: dict, cash: np.ndarray):
             while j < n and C["a"][j] == a and C["pos"][j] == C["pos"][i] and C["day"][j] == C["day"][i]:
                 j += 1
             xt = [C["xt"][x] for x in range(i, j)]
-            tr.append((C["t"][i], None if 0 in xt else max(xt), C["unit"][i], C["own"][i], C["u"][i], C["blocks"][i], [(C["en"][x], C["ex"][x], C["side"][x]) for x in range(i, j)]))
+            tr.append((C["t"][i], None if 0 in xt else max(xt), C["unit"][i], C["own"][i], C["u"][i], C["blocks"][i], [(C["en"][x], C["ex"][x], C["side"][x], orders[x]) for x in range(i, j)]))
             at.append(i)
             i = j
         after[a], res, _ = K.walk(float(cash[a]), tr)

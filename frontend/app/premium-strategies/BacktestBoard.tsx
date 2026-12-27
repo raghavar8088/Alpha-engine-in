@@ -54,7 +54,8 @@ function about(r: Rec): string {
     case "nd186_versions": return "Real Nifty option prices, 1% of the account at risk in a trade.";
     case "nifty_videos": return `Real Nifty option prices, ${r.id.endsWith("-10X") ? "10 lots" : "1 lot"} an order. Picked after seeing these results.`;
     case "yt592_videos": case "yt200_videos": return "Real Nifty option prices, 1 lot an order (more where the video says so).";
-    default: return "Real Nifty option prices, 1% of the account at risk in a trade.";
+    // the studies whose live paper trades run on the app's own recording: the same recording here from its first day, so both take the same trades
+    default: return "Real Nifty option prices, 1% of the account at risk in a trade. From 5 October 2026 on the prices this app recorded itself, as its live paper trades; before that another source, which can differ by a few points.";
   }
 }
 
@@ -522,8 +523,9 @@ function Board({ view, mode, study, setStudy, locked, order, label: given }: Pro
             {"Each account starts with the same money as its main paper account and sizes trades by the paper desk's own rules; a strategy that names its own lots keeps them. "}
             {vers ? "A version looks at the price once a minute and leaves at that minute's own quote. One that sells options keeps about 9% of the contract's value blocked, as a broker does. The arrows and filters over the table work on the rows shown; the boxes above it work on all. "
               : test ? "The Top 10 strategies are shown at 1 lot a trade here. " : ""}
-            {test ? "Prices are saved one-minute option prices with a measured bid-ask gap; today's charges are used for all the option strategies. If an account's money runs out, it stops."
-              : "Bought at the recorded ask and sold at the recorded bid, 5 paise worse each time, after Angel One's charges. If an account's money runs out, it stops."}
+            {test ? "Prices are saved one-minute option prices with a measured bid-ask gap. "
+              : "Bought at the recorded ask and sold at the recorded bid, 5 paise worse each time, after Angel One's charges. "}
+            {"Brokerage is counted as Angel One takes it, ₹20 an order whatever its size. The Strategies tab counts it for every lot, so the same trade shows a little less there. The number of units follows the account's money, so it can differ between two accounts. If an account's money runs out, it stops."}
           </p>
         </>)}
       </GlassPanel>

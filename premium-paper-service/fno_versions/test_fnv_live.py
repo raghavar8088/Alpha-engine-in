@@ -134,6 +134,28 @@ check("one run from scratch gives the same accounts", all(one_way[s][0] == S[s].
 import gzip
 H, w = (json.loads(gzip.decompress((F.OUT / f).read_bytes())) for f in ("v_hist.bin", "status.bin"))
 check("the page's files add up", sum(H["pnl"]) == int(S["v"].T["pnl"].sum()) == sum(H["dy"]["p"]) and sum(H["trades"]) == len(S["v"].T["a"]) == sum(H["dy"]["n"]) and w["final"] == D2 and sum(len(json.loads(gzip.decompress((F.OUT / f"v_t{k}.bin").read_bytes()))["a"]) for k in range(F.SHARDS["v"])) == len(S["v"].T["a"]))
+# a strategy that sells a part at its first target: the record keeps the last sale's price, its profit (r_net, after the study engine's costs) has both sales
+rec = lambda en, ex, made, gross=.1, **w: {**dict(_id="h", acct="AA-1", mkt="NIFTY_OPT", sym="NIFTY 29DEC26 25000 CE", side=1, entry_t=t(D1, 10), exit_t=t(D1, 100), entry=en, exit=ex, open=False, unit=20., reason="target",
+                                              r_net=(made - 2 * F.COMM - F.PCT * (en + ex)) / 20, r_gross=(made + gross) / 20), **W, **w}
+e, x = ask(25000, "C", 10), bid(25000, "C", 100)
+mean = (140 + x) / 2
+two = rec(e, x, mean - e)                                         # half at 140, the rest at x
+check("sold in two parts: the average price", abs(F.in_parts(two) - mean) < 1e-6 and abs(F.in_parts({**two, "open": True, "exit_t": None}) - mean) < 1e-6)
+check("sold at once: its own price", F.in_parts(rec(100., 110., 10.)) is None)
+check("a book that writes its average price itself, with charges of its own", F.in_parts({**rec(100., 110., 10., 0.), "r_net": .3}) is None and F.in_parts({**two, "fixed_qty": 65}) is None)
+check("an option sold and bought back in two parts", abs(F.in_parts({**rec(100., 90., 15.), "side": -1}) - 85) < 1e-6)
+book = F.Book(t(D1, 375) + 3600)
+book.days = [D1]
+same, further, held = [[[none, j, find(k=k)]] * 10 for j, k in ((2, 1), (3, 1), (2, 0))]
+L = F.Legs([two, {**two, "_id": "h2", "acct": "BB-1", "mkt": "NIFTY_OPT"}, {**two, "_id": "h3", "acct": "CC-1"}], {("AA-1", "NIFTY_OPT"): 0, ("BB-1", "NIFTY_OPT"): 1, ("CC-1", "NIFTY_OPT"): 2}, D1, book, [D1])
+X = F.versions(L, F.table([same, further, held]), *F.sessions(L, book, [D1], K.LAST), [D1])
+w = {n: [i for i in range(len(X["a"])) if X["a"][i] // 10 == n][0] for n in (0, 1, 2)}
+check("a version that leaves with the original has its average price and says so", abs(X["ex"][w[0]] - mean) < .006 and X["why"][w[0]] == "target" + F.IN_PARTS, (X["ex"][w[0]], X["why"][w[0]]))
+check("at another strike it sells its own contract at once", X["why"][w[1]] == "target" and X["ex"][w[1]] == round(bid(25050, "C", 100), 2), (X["ex"][w[1]], X["why"][w[1]]))
+check("held to its own end: nothing of the original's sales", X["why"][w[2]] == "day end" and X["ex"][w[2]] == round(bid(25000, "C", 365), 2), (X["ex"][w[2]], X["why"][w[2]]))
+out = K.walk(1e6, [(t(D1, 10), t(D1, 100), 20., 0, 0, 100., [(100., 115., 1, 3)])])[1][0]
+check("its charges are those of three orders", out[1] == [int(round(15 * out[0] - K.fees(100., 115., out[0], 3)))] and K.fees(100., 115., 65, 3) - K.fees(100., 115., 65) > 23, out)
+
 # a contract the recorder no longer follows
 r = F.Recorded(TMP / "nf" / f"{D1}.jsonl", D1, 0, 1e12)
 b_, a_ = r.quotes((F.num(EXP), 24000, 1))

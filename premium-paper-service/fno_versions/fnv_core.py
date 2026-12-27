@@ -279,7 +279,7 @@ def size(cash, used, blocks, unit, own, u):
 
 
 def walk(cash, trades):
-    """One account's positions in order of entry: (t in, t out or None, unit, own units, index market, blocks, legs [(entry, exit, side)]). Returns the cash
+    """One account's positions in order of entry: (t in, t out or None, unit, own units, index market, blocks, legs [(entry, exit, side)] or [(entry, exit, side, orders)]). Returns the cash
     after the closed ones, one (quantity, [net rupees of each leg], past the limits?, why not) a position, and the money its open ones keep blocked."""
     live, out = [], []
     for t, xt, unit, own, u, blocks, legs in trades:
@@ -294,7 +294,7 @@ def walk(cash, trades):
         if why:
             out.append((0, [0] * len(legs), False, why))
             continue
-        pnl = [int(round(sd * (ex - en) * q - (fees(en, ex, q) if sd > 0 else fees(ex, en, q)))) for en, ex, sd in legs]
+        pnl = [int(round(sd * (ex - en) * q - (fees(en, ex, q, *n) if sd > 0 else fees(ex, en, q, *n)))) for en, ex, sd, *n in legs]
         live.append((xt, sum(pnl), q * blocks))
         out.append((q, pnl, over, None))
     for q in live:

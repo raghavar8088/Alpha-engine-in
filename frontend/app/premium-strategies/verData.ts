@@ -3,7 +3,7 @@
 //   the versions' two years   /fno-bt/v_*.bin, made on the owner's PC with the engine the paper trading uses (premium-paper-service/fno_versions)
 //   the paper trading         /api/premium-paper/live-versions/*.bin, which that job writes every two minutes of a session
 // Every file is gzipped JSON. Nothing here can place an order.
-import { istDay, loadWho, once, read, unzip, type BtRecent, type BtRow, type BtWho } from "./btData";
+import { istDay, loadWho, once, read, reasonOf, unzip, type BtRecent, type BtRow, type BtWho } from "./btData";
 import type { DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
 import { evidence, type RiskBoard, type RiskRow, type Tier } from "./rankEngine";
@@ -129,7 +129,7 @@ async function fresh<T>(name: string, tag: string): Promise<T | null> {
 export const paperStatus = () => live<PaperStatus>("status");
 
 const trade = (c: Cols, i: number) => ({ sym: c.sym[c.s[i]], side: c.sd[i], qty: c.q[i], entryT: c.t0 + c.t[i], exitT: c.h[i] < 0 ? 0 : c.t0 + c.t[i] + c.h[i], entry: c.en[i] / 100, exit: c.ex[i] / 100, pnl: c.p[i],
-  why: WHY[c.why[c.w[i]]] ?? c.why[c.w[i]] });
+  why: WHY[c.why[c.w[i]]] ?? reasonOf(c.why[c.w[i]]) });
 
 /** One set's accounts as the job's files have them now. set "o": the strategies of the backtest; "v": their versions. */
 export async function loadPaper(set: "o" | "v", status: PaperStatus): Promise<PaperFile> {
