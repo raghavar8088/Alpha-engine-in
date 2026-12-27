@@ -51,6 +51,7 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Best Backtested Strategies", href: "/best-backtested", hint: "78 backtested option buyers on ₹50,000 paper accounts, 1 lot" },
   { label: "Top Grade NIFTY Options Strategies", href: "/top-grade-nifty", hint: "21 NIFTY option buyers on ₹10,00,000 paper accounts" },
   { label: "Top 10 NIFTY Strategies", href: "/nifty-top10", hint: "ten NIFTY option buyers on ₹50,000 paper accounts, with backtests" },
+  { label: "Premium stock trade calls", href: "/premium-stock-calls", hint: "NSE shares: buy range, targets, stop loss, on paper" },
   { label: "Delta Options Trading", href: "/delta-options", hint: "real-money BTC and gold options on Delta" },
   { label: "Chart", href: "/chart", hint: "candles and drawings" },
   { label: "Portfolio", href: "/portfolio", hint: "holdings and P&L" },

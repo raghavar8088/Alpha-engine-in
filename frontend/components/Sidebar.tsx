@@ -237,6 +237,19 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Below Indian Market Option Live Trading and its sub-pages (2026-12-27, the owner's ask): Premium stock trade calls - PAPER money, the
+        // app's own calls for NSE shares with buy range, targets and stop loss, made every evening by the server. A rising line that passes a target.
+        href: "/premium-stock-calls",
+        label: "Premium stock trade calls",
+        icon: (
+          <>
+            <path d="M3.5 17.5l5-5 3.5 3 5-6" />
+            <circle cx="18.2" cy="7.2" r="3.1" />
+            <path d="M18.2 7.2h.01" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.
