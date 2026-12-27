@@ -1,0 +1,5 @@
+# The 3,000 optimised versions of the NIFTY option buyers from new YouTube videos (NB-001-O01 ...), paper only: every two minutes of a session (09:16-15:50 IST),
+# then in the evening and once in the morning to close the finished day. Times are UTC. A run ends at once when there is nothing to do.
+1-59/2 3-10 * * * /home/ubuntu/nb_versions/nbv.sh >> /home/ubuntu/nb_versions/cron.log 2>&1
+45 11,13 * * * /home/ubuntu/nb_versions/nbv.sh final >> /home/ubuntu/nb_versions/cron.log 2>&1
+45 1 * * * /home/ubuntu/nb_versions/nbv.sh final >> /home/ubuntu/nb_versions/cron.log 2>&1

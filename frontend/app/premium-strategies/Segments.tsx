@@ -778,27 +778,34 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   );
 }
 
-/** Strategies (the paper trades) or Backtested Results. */
-function PaperOrBacktest({ backtest, set, count }: { backtest: boolean; set: (on: boolean) => void; count: string }) {
+/** Strategies (the paper trades) or Backtested Results; `more`: a study's own third view (its optimised versions). */
+function PaperOrBacktest({ backtest, set, count, more }: { backtest: boolean; set: (on: boolean) => void; count: string;
+  more?: { label: string; count: string; on: boolean; set: (on: boolean) => void } }) {
+  const at = more?.on ? 2 : backtest ? 1 : 0;
+  const go = (k: number) => { more?.set(k === 2); if (k < 2) set(k === 1); };
+  const tab = (k: number, name: string, note: string) => (
+    <button role="tab" aria-selected={at === k} className={`sg-subtab${at === k ? " on" : ""}`} onClick={() => go(k)}>
+      {name}<span className="sg-count">{note}</span>
+    </button>
+  );
   return (
     <div className="sg-subtabs" role="tablist" aria-label="Paper trades or backtest">
-      <button role="tab" aria-selected={!backtest} className={`sg-subtab${backtest ? "" : " on"}`} onClick={() => set(false)}>
-        Strategies<span className="sg-count">paper trading now</span>
-      </button>
-      <button role="tab" aria-selected={backtest} className={`sg-subtab${backtest ? " on" : ""}`} onClick={() => set(true)}>
-        Backtested Results<span className="sg-count">{count}</span>
-      </button>
+      {tab(0, "Strategies", "paper trading now")}
+      {tab(1, "Backtested Results", count)}
+      {more && tab(2, more.label, more.count)}
     </div>
   );
 }
 
-export default function Segments({ market, summary, error, focus, lockStudy, studyTabs, deltaLive }: {
+export default function Segments({ market, summary, error, focus, lockStudy, studyTabs, deltaLive, versions }: {
   market: MarketTab; summary: Summary | null; error: string | null; focus?: SegFocus | null;
   // one study's own tab (1 Dec 2026, the gold studies): the same board, that study's strategies only, no study filter;
   // each rank stays its place among every strategy of the market
   lockStudy?: string;
   // studies' own sub-tabs inside the sub-tabs they name (6 Dec 2026, StudyTab); a board without them is as before
   studyTabs?: StudyTab[];
+  // a study's own board of optimised versions, a third button beside Strategies and Backtested Results (27 Dec 2026, NnvVersions)
+  versions?: { label: string; count: string; view: ReactNode; first?: string };   // first: what the Backtested Results button says here
   // "Part of Delta Live" under a strategy the Delta Exchange Live Trading module lists (7 Dec 2026): the Premium
   // Strategies page's Crypto and Gold boards set it; a board without it is as before (deltaLiveMark.tsx)
   deltaLive?: boolean;
@@ -819,6 +826,7 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const [inTab, setInTab] = useState<string | null>(null);
   // Options & F&O: the paper trades, or the same strategies' backtest (BacktestBoard)
   const [backtest, setBacktest] = useState(false);
+  const [versOn, setVersOn] = useState(false);
   // a study tab that has a backtest of its own (StudyTab.backtest): the paper trades, or that
   const [tabBacktest, setTabBacktest] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -895,8 +903,9 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
-          {seg === "in_options" && <PaperOrBacktest backtest={backtest} set={setBacktest} count="last 2 years" />}
-          {tabView ?? (seg === "in_options" && backtest ? (
+          {seg === "in_options" && <PaperOrBacktest backtest={backtest} set={setBacktest} count={versions?.first ?? "last 2 years"}
+            more={versions && { label: versions.label, count: versions.count, on: versOn, set: setVersOn }} />}
+          {tabView ?? (seg === "in_options" && versions && versOn ? versions.view : seg === "in_options" && backtest ? (
             <BacktestBoard study={tabOn?.study ?? study} setStudy={setStudy} locked={!!lockStudy || !!tabOn} order={STUDY_ORDER} label={studyLabel} />
           ) : (
             <SegmentView key={tabOn ? `${seg}|${tabOn.study}` : seg} seg={seg} summary={summary} now={now} study={tabOn?.study ?? study}

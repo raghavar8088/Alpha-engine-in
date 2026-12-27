@@ -63,6 +63,7 @@ const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: ()
 const Cupid264 = dynamic(() => import("./Cupid264"), { ssr: false, loading: () => <p className="ps-foot">Loading the backtested results…</p> });
 const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Cupid strategies…</p> });
 const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 strongest shares…</p> });
+const NnvVersions = dynamic(() => import("./NnvVersions"), { ssr: false, loading: () => <p className="ps-foot">Loading the optimised versions…</p> });
 const NiftyNewVideos = dynamic(() => import("./NiftyNewVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the new videos…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
@@ -473,7 +474,7 @@ export default function PremiumStrategiesPage() {
       {tab === "indian" && indianView === "nnv" && (
         <>
           <Segments key="indian-nnv" market="indian" summary={summary} error={error} lockStudy="yt200_videos"
-            focus={{ seg: "in_options", study: "yt200_videos", at: 0 }} />
+            focus={{ seg: "in_options", study: "yt200_videos", at: 0 }} versions={{ label: "10 Optimized Versions, all 300", count: "3,000 on paper", view: <NnvVersions />, first: "the first 200, last 2 years" }} />
           <NiftyNewVideos />
         </>
       )}

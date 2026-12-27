@@ -1,12 +1,12 @@
 "use client";
 
 // NIFTY option-buying strategies taken from new YouTube videos (27 Dec 2026, the owner: "200 more NIFTY 50 option buying strategies, extract from
-// YouTube, then add it to the Premium Strategies module for the paper trading"; without a backtest). Their paper accounts (source yt200_videos,
-// premium-paper-service/yt200) show on the live board above this; here is each one's rule, what its video left open and how that was filled.
-// Data: ./niftyNewVideosData.ts. Paper only: nothing here can place an order.
+// YouTube, then add it to the Premium Strategies module for the paper trading"; without a backtest; the same evening "100 more"). Their paper accounts
+// (source yt200_videos, premium-paper-service/yt200) show on the live board above this; here is each one's rule, what its video left open, how that was
+// filled, and what the rule did over two years (the test made for its versions, NnvVersions). Data: ./niftyNewVideosData.ts. Nothing here can place an order.
 import { useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
-import { istTime } from "./format";
+import { inr, istTime, tone } from "./format";
 import { NNV_FAMILIES, NNV_LIST, type NnvRow } from "./niftyNewVideosData";
 import { NNV_START } from "./niftyNewVideosStart";
 
@@ -15,6 +15,8 @@ const RULE = ["Complete in the video", "One or two choices were open", "Only par
 const START_IST = istTime(Date.parse(NNV_START) / 1000);
 const BUYERS = NNV_LIST.filter((r) => r.option).length;
 const VIDEOS = new Set(NNV_LIST.map((r) => r.video)).size;
+const TESTED = NNV_LIST.filter((r) => r.test), UP = TESTED.filter((r) => r.test![1] > 0).length;
+const IN = new Intl.NumberFormat("en-IN");
 const words = (r: NnvRow) => `${r.id} ${r.name} ${r.by} ${r.played} ${r.filled}`.toLowerCase();
 
 function Row({ r }: { r: NnvRow }) {
@@ -28,6 +30,7 @@ function Row({ r }: { r: NnvRow }) {
       <td className="l">{NNV_FAMILIES[r.family]}<span className="nnv-sub">{r.option ? "The video buys options" : "The video gives NIFTY's direction"}</span></td>
       <td className="l nnv-rule">{r.played}</td>
       <td className="l nnv-rule"><span className="nnv-state">{RULE[r.rule]}</span>{r.filled || "Nothing had to be added."}</td>
+      <td className="nnv-test" data-v={r.test ? r.test[1] : ""}>{r.test ? <><span className={tone(r.test[1])}>{inr(r.test[1])}</span><span className="nnv-sub">{`${IN.format(r.test[0])} trades`}</span></> : "—"}</td>
     </tr>
   );
 }
@@ -51,7 +54,8 @@ export default function NiftyNewVideos() {
           {`Each strategy has its own paper account and trades forward from ${START_IST} IST. Where a video left something out, the gap was filled beforehand, without looking at any result, and the last column says what was put in.`}
         </p>
         <ul className="nnv-notes">
-          <li>None of them has been backtested and none is proven. Their paper trades are the first test.</li>
+          <li>{`They went on paper without a test first. Tested afterwards on two years of real option prices, one lot a trade and after all charges, ${UP} of ${TESTED.length} ended in profit; the last column shows each one. None is proven.`}</li>
+          <li>Ten optimised versions of each trade on paper too: press “10 Optimized Versions, all 300” above.</li>
           <li>{`${BUYERS} come from videos that buy options. The other ${NNV_LIST.length - BUYERS} come from videos that teach only when NIFTY goes up or down: here the call or the put is bought on that signal.`}</li>
           <li>Many videos teach nearly the same rule, so some of these accounts will trade alike.</li>
           <li>Paper only: these accounts place no real orders.</li>
@@ -87,11 +91,12 @@ export default function NiftyNewVideos() {
                 <th scope="col" className="l">Type<span data-sort-mark="" hidden /></th>
                 <th scope="col" className="l">How it trades here<span data-sort-mark="" hidden /></th>
                 <th scope="col" className="l">What was missing, and what was put in<span data-sort-mark="" hidden /></th>
+                <th scope="col" className="nnv-test">Two years&apos; test, one lot<span data-sort-mark="" hidden /></th>
               </tr>
             </thead>
             <tbody>
               {list.slice(0, shown).map((r) => <Row key={r.id} r={r} />)}
-              {!list.length && <tr><td className="l" colSpan={4}>No strategy matches. Clear the search or choose All.</td></tr>}
+              {!list.length && <tr><td className="l" colSpan={5}>No strategy matches. Clear the search or choose All.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -119,6 +124,8 @@ export default function NiftyNewVideos() {
         .nnv-sub { display: block; font-size: 10.5px; font-weight: 400; color: var(--text-muted); }
         .nnv-tbl a.nnv-sub { text-decoration: underline; }
         .nnv-rule { min-width: 280px; line-height: 1.5; }
+        .nnv-tbl .nnv-test { text-align: right; white-space: nowrap; }
+        .nnv-tbl thead .nnv-test { white-space: normal; min-width: 92px; }
         .nnv-state { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); }
         @media (max-width: 640px) {
           .nnv .panel-head { flex-wrap: wrap; row-gap: 2px; }
