@@ -215,3 +215,27 @@ On the page: Premium Strategies > Indian Market > All Indian paper accounts > Eq
 - Checks: `CUP_TEST_DATA=<sample.json> python test_cupid_share.py` (28 real sessions pass by pass through the ledger). On 430 real sessions of April 2025 - December 2026,
   with the bonus of March 2026 among them, pass by pass gave the same trades as the whole period in one go, also with missing candles, days without a feed and late
   files; and the four day rules and CUP-05 make exactly the trades of the study.
+
+## The 20 strongest shares: TOP20-01 (source `strongest_shares`)
+
+One account of Rs 10 lakh that holds the 20 strongest of NSE's 200 most traded companies and is changed once a month, from `settings.STRONG_START_T`: the first list is
+made after the close of Thu 31 Dec 2026, the first purchases are booked on Fri 1 Jan 2027. The list: only companies above the average of their last 200 closes, sorted by
+the gain from 189 to 21 sessions ago, the best 20, 1/20 of the account each. Everything is booked at NSE's average price of the session after the list. Delivery only,
+nothing borrowed, no stop-loss and no target; 0.25% costs a side and Rs 16 a company sold. In the test on 2014 to 2024 the rule made +26.5% a year after costs, NIFTY 500
+with dividends +16.0%; 3 of 11 years lost money and the deepest fall was 45.6%. It was chosen after looking at old years, so it is not proven. The rules were sealed
+before the start (`strongest_shares_job/RULES.md`, its md5 is checked on every run) and are not changed on paper results; the first judgement is on 31 December 2027.
+
+On the page: Premium Strategies > 20 strongest shares, a tab of its own (the owner's ask, 27 December 2026), and as one row on Indian Market > Equity daily.
+
+- **Two parts.** The work is done by an evening job of its own (`strongest_shares_job/`), in a small container beside this one (about 2 seconds, 310 MB). This desk only takes
+  the job's `result.json` over (`strongest_shares.py`, `cycle._run_strongest`, in front of every index pass) into the ledger, the status row and `status.strongest_shares`, the
+  page's part. One ledger trade is one holding period, from the first purchase of a share until none is left; its P&L is the account's own rupees, with part sales,
+  dividends and costs. The account has a market key of its own (`NSE20`) and a cycle group no pass runs, so the share pools never touch it.
+- **Where it lives.** `/data/premium/top20` on this service's volume: `core.py` and `top20.py` (the programs), `RULES.md`, `by_hand.csv` (corrections where NSE's list of
+  corporate actions is wrong), `ref/` (`base.npz`: NSE's official daily rows up to the start, the base for every average; `holidays.json`: renew it every December;
+  `normal_range.json`, `rules_seal.json`), `days/` (each session's files from NSE), `lists/` (a list is made once and stays), `kept/`, `job.log`. `top20.sh` starts it and
+  `top20.cron` holds its times (UTC); it ends at once when the day is already done.
+- **Rules it keeps.** The account is worked out again from its first day on every run, so a missed evening is made good; what was booked is compared with it and never changed. A
+  session missing between two files, a refusal by NSE or a result that does not know a recorded trade stops it with a message on the page; nothing is booked on old prices.
+- Checks: `STRONG_TEST_RESULTS=<folder of result_<day>.json> python test_strongest_shares.py` (the evenings of an old year, one after the other, through the ledger: money to the
+  rupee, no recorded trade changes, a job that stays away, broken results).

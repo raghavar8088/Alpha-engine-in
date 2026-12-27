@@ -78,6 +78,7 @@ SOURCE_LABEL.btc_youtube = "Bitcoin from YouTube: best 60 (BTC)";
 SOURCE_LABEL.high_grade = "High Grade Strategies";
 SOURCE_LABEL.stocks_intraday_top10 = "Stocks Intraday Top 10";
 SOURCE_LABEL.cupid_share = "Cupid stocks day trading";
+SOURCE_LABEL.strongest_shares = "20 strongest shares";
 SOURCE_LABEL.btc_top_grades = "BTC Top Grades (BTC)";
 SOURCE_LABEL.btc_top_grades_1x = "BTC Top Grades, normal";
 SOURCE_LABEL.btc_top_grades_10x = "BTC Top Grades at 10x";

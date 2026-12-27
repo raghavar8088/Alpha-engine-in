@@ -40,6 +40,7 @@ import { BTG, BTG_START } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
 import { CUP, CUP_START } from "./cupidStart";
+import { STRONG, STRONG_START } from "./strongest20Start";
 import { GT10_START, GT_START, gtAllWeek } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { HGG, HGG_START } from "./highGradeGoldData";
@@ -144,6 +145,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === HG) return HG_START;
   if (source === SIT) return SIT_START;
   if (source === CUP) return CUP_START;
+  if (source === STRONG) return STRONG_START;
   if (source === "gold_tuned_versions") return GT_START;
   if (source === "gold_tuned_10x") return GT10_START;
   if (source === HGG) return HGG_START;

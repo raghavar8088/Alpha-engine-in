@@ -2710,6 +2710,16 @@ for _id, _words, _when in (
         ("CUP-03", "New 1-year high", "holds for months"), ("CUP-04", "Two-day panic, RSI(2) under 10", "holds a few days"),
         ("CUP-05", "First-hour breakout", "inside the day")):
     ACCOUNTS.append(_a(_id, CUP, f"Cupid {int(_id[-2:])}, {_words}: {_when}", "Cupid share report, 27 Dec 2026", ("CUPID", "v1")))
+# 20 strongest shares (27 Dec 2026, the owner: "start the 20 strongest shares on paper from 1 January", "move this paper account to your server and show it in
+# your app under Premium Strategies", in a tab of its own), strongest_shares.py: after the close of a month's last session the 20 shares with the biggest gain
+# from 189 to 21 sessions ago, out of the 200 most traded companies of NSE and only those above their 200-day average; 1/20 of the money in each from the next
+# session on. Delivery, nothing borrowed, no stop-loss. In the test on 2014 to 2024: +26.5% a year after costs, NIFTY 500 with dividends +16.0%, deepest fall
+# 45.6%. Chosen after looking at old years, so not proven; first judgement on 31 December 2027. A market key and a cycle group of their own: no pass of the
+# share pools runs it, because an evening job works it out (cycle._run_strongest only takes its result over).
+STRONG = "strongest_shares"
+MONEY["NSE20"] = Money("strongest", margin=1.0, step=1, max_open=30, overnight=True, notional_pct=1.0)          # each trade states its own shares
+LABEL["NSE20"] = "NSE stocks, 1/20 each"
+ACCOUNTS.append(_a("TOP20-01", STRONG, "20 strongest shares, new list once a month", "Momentum rule, tested on 2014 to 2024", ("NSE20", "v1")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

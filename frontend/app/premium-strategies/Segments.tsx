@@ -30,6 +30,7 @@ import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
 import { CUP, CUP_START } from "./cupidStart";
+import { STRONG, STRONG_START } from "./strongest20Start";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { HGG, HGG_START } from "./highGradeGoldData";
@@ -100,7 +101,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -487,6 +488,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(CUP_START) ? "Starts" : "Since"} {istTime(Date.parse(CUP_START) / 1000)} IST</span>
           <span>{`These five accounts trade only the Cupid share, forward from ${istTime(Date.parse(CUP_START) / 1000)} IST, ₹10,00,000 each; nothing before that is back-filled. Four hold for days and trade at the market's opening price; one buys and sells within the day. A trade shows here within about 10 minutes. They are not proven: `}{locked ? <>the chart, the rules and the backtest are <a href="#cupid-share">below the board</a></> : "what each does next, the rules and the backtest are in Stocks level day trading › Cupid stocks day trading"}.</span>
+        </div>
+      ) : study === STRONG ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(STRONG_START) ? "Starts" : "Since"} {istTime(Date.parse(STRONG_START) / 1000)} IST</span>
+          <span>{`This account buys the 20 strongest of NSE's 200 most traded shares, ₹10,00,000 without leverage, forward from ${istTime(Date.parse(STRONG_START) / 1000)} IST; nothing before that is back-filled. A new list is made after the last session of each month and booked at the next session's average prices. It is not proven. Its value against NIFTY 500, its shares and its next list are in the tab “20 strongest shares”.`}</span>
         </div>
       ) : study === SIT ? (
         <div className="ps-banner pd-wait" role="status">

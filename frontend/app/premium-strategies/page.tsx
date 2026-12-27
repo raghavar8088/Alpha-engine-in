@@ -20,6 +20,7 @@ import { GOLD_WINNERS, GOLD_WINNER_IDS } from "./goldWinnersIds";
 import { HG } from "./highGradeStart";
 import { SIT } from "./stocksTopStart";
 import { CUP } from "./cupidStart";
+import { STRONG } from "./strongest20Start";
 import { HGG } from "./highGradeGoldData";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
@@ -60,14 +61,16 @@ const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading
 const HighGrade = dynamic(() => import("./HighGrade"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the High Grade Strategies&apos; orders…</p> });
 const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Stocks Intraday Top 10&apos;s backtest…</p> });
 const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Cupid strategies…</p> });
+const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 strongest shares…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
 
-type Tab = "indian" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
+type Tab = "indian" | "strongest" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
   { id: "indian", label: "Indian Market" },
+  { id: "strongest", label: "20 strongest shares (new)" },
   { id: "crypto", label: "Crypto" },
   { id: "gold", label: "Gold" },
   { id: "global", label: "Forex & US" },
@@ -279,6 +282,9 @@ export default function PremiumStrategiesPage() {
       </div>
 
       {tab === "paper" && <PaperDesk summary={summary} error={error} noOpen />}
+      {/* The 20 strongest shares (27 Dec 2026, the owner: "create separate tab for this"): one paper account of ₹10,00,000, a new list once a month; its row also
+          stands on Indian Market > Equity daily. */}
+      {tab === "strongest" && <Strongest20 summary={summary} error={error} onBoard={() => openSeg({ seg: "in_equity_daily", study: STRONG })} />}
       {tab === "gold" && (
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>

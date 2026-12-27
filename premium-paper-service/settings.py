@@ -241,6 +241,9 @@ SIT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_SIT_START", "2026-12
 # The five Cupid strategies on the share itself (catalog.CUP; cupid_share.py; the owner's ask of 27 Dec 2026): flat until the next session opens
 # (Mon 28 Dec, 09:15 IST), then forward on the app's live 5-minute candles and NSE's official days; nothing before it is back-filled.
 CUP_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CUP_START", "2026-12-28T03:45:00+00:00")).timestamp())
+# The 20 strongest shares, one account changed once a month (catalog.STRONG; strongest_shares.py; the owner's ask of 27 Dec 2026): the first list is made after
+# the close of Thu 31 Dec, the first purchases are booked on Fri 1 Jan 2027; nothing before that session is back-filled.
+STRONG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_STRONG_START", "2027-01-01T03:45:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

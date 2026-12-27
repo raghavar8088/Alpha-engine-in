@@ -2177,9 +2177,46 @@ def _run_cupid(db, now: datetime) -> dict:
         return {f"{i}|CUPID": str(exc)[:200] for i in ids}
 
 
+def _run_strongest(db) -> dict:
+    """The 20 strongest shares (strongest_shares.py, 27 Dec 2026): the result of their own evening job taken over into the ledger, once per result. The job works
+    in a container of its own, so this is one small file and no waiting. A result that does not know a trade already sealed here is refused. Its own function,
+    so a fault here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("strongest")]
+    if not ids:
+        return {}
+    i = ids[0]
+    try:
+        import settings as _ST
+        import strongest_shares as SS
+        res = SS.read(_ST.DATA)
+        if res is None:
+            return {}
+        sig = SS.signature(res)
+        if sig == L.signature(db, SS.SOURCE):
+            db.premium_meta.update_one({"_id": "status"}, {"$set": {f"{SS.SOURCE}.checked": res["checked"]}})
+            return {}
+        docs, first = SS.documents(res, i), datetime.fromtimestamp(_ST.STRONG_START_T, _ST.IST).date().isoformat()
+        sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True}, {"_id": 1})}
+        if sealed - {d["_id"] for d in docs}:
+            raise RuntimeError("trades are recorded that the evening job's result does not know: nothing is changed")
+        if any(d["date"] < first for d in docs):
+            raise RuntimeError("a trade from before the start: nothing is changed")
+        L.persist(db, i, SS.MARKET, docs, first, res["day"], True)
+        R.LAST_SIGNALS[f"{i}|{SS.MARKET}"] = SS.signal(res)
+        L.update_accounts(db, [i])
+        row = db.premium_accounts.find_one({"_id": i}, {"equity": 1})
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {SS.SOURCE: SS.page(res, row["equity"])}}, upsert=True)
+        L.set_signature(db, SS.SOURCE, sig)
+        log.info("20 strongest shares: up to %s, %d holdings, %d finished", res["day"], len(res["hold"]), len(res["done"]))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("20 strongest shares")
+        return {f"{i}|NSE20": str(exc)[:200]}
+
+
 def run_index_and_shares(db, now: datetime) -> dict:
-    """The index pass, and before it the Stocks Intraday Top 10's news and the five Cupid strategies: the pass itself is as it was."""
-    errors = {**_run_stocks_top(db), **_run_cupid(db, now)}
+    """The index pass, and before it the Stocks Intraday Top 10's news, the five Cupid strategies and the 20 strongest shares: the pass itself is as it was."""
+    errors = {**_run_stocks_top(db), **_run_cupid(db, now), **_run_strongest(db)}
     info = run_index(db, now)
     return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
 
