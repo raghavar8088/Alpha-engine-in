@@ -13,12 +13,11 @@ import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { refreshing } from "../../lib/api";
 import {
-  HORIZONS, H_KEYS, LIVE_FROM, Locked, STAKE, lock, action, bookedOf, bought, begun, cls, day, heldDays, loadFixed, loadLive, loadQuotes, marketOpen, merge, num, ofKind, partSales, partWord, pc, priceOf, resultOf, rs, running, sp, srs, stats, history, weekday,
+  HORIZONS, H_KEYS, LIVE_FROM, STAKE, action, bookedOf, bought, begun, cls, day, heldDays, loadFixed, loadLive, loadQuotes, marketOpen, merge, num, ofKind, partSales, partWord, pc, priceOf, resultOf, rs, running, sp, srs, stats, history, weekday,
   type Call, type Fixed, type Horizon, type Kind, type Live, type PartSale, type Quotes,
 } from "../../lib/stockCalls";
 import AllTimeHigh from "./AllTimeHigh";
 import CallView from "./CallView";
-import Gate from "./Gate";
 import Results from "./Results";
 import { ActionChip, HorizonChip, Icon, Mark, Move, NoSort, Seg, Track } from "./parts";
 import Styles from "./styles";
@@ -253,7 +252,6 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
   const [map, setMap] = useState<Map<string, number>>(() => new Map());
   const [now, setNow] = useState(0);                                       // the clock of the browser; 0 while the page is made ahead of time
   const [error, setError] = useState<string | null>(null);
-  const [shut, setShut] = useState(false);                                 // no password on this browser yet
   const [busy, setBusy] = useState(false);
   const here = useRef<Address>(START), scroll = useRef<number | null>(null), alive = useRef(true), next = useRef(LIVE_FROM), list = useRef<HTMLDivElement>(null);
 
@@ -267,16 +265,15 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
   const load = useCallback(async () => {
     try {
       const f = await loadFixed();
-      if (alive.current) { setFixed(f); setShut(false); }
+      if (alive.current) setFixed(f);
     } catch (e) {
-      if (e instanceof Locked) { if (alive.current) { setShut(true); setFixed(null); setLive(undefined); setError(null); } return; }
       if (alive.current) setError(e instanceof Error ? e.message : String(e));
     }
     try {
       const l = await loadLive();
       if (l) next.current = l.next;
       if (alive.current) { setLive(l); setError(null); }
-    } catch (e) { if (alive.current) { setLive((x) => x ?? null); setError(e instanceof Locked ? "The newest calls are locked with another password." : e instanceof Error ? e.message : String(e)); } }
+    } catch (e) { if (alive.current) { setLive((x) => x ?? null); setError(e instanceof Error ? e.message : String(e)); } }
   }, []);
   const prices = useCallback(async () => {
     if (!begun(next.current, Date.now())) return;                          // evenings, weekends: the closing prices are the newest there are
@@ -341,7 +338,6 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
     <PageHeader onRefresh={refresh} refreshing={busy} crumb="Premium stock trade calls" title="Premium stock trade calls"
       subtitle="Calls for NSE shares with buy range, targets and stop loss: long term, short term and swing. Paper money, no real order is ever sent." />
   );
-  if (shut) return <div className="psc">{header}{tabs}<Gate onOpen={() => { load().then(prices); }} /><Styles /></div>;
   if (!u || !fixed) {
     return <div className="psc">{header}{tabs}{error ? <ErrorBanner message={error} onRetry={() => { setError(null); load(); }} /> : <div className="psc-loading" aria-busy="true"><span /><span /><span /></div>}<Styles /></div>;
   }
@@ -419,7 +415,6 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
       </section>
 
       <Rules />
-      <p className="psc-foot psc-end"><button type="button" className="psc-btn" onClick={() => { lock(); setFixed(null); setLive(undefined); setShut(true); }}>Lock this page</button></p>
       <p className="psc-foot psc-end">Paper money. No order is sent anywhere, and nothing here is investment advice.</p>
       <Styles />
     </div>

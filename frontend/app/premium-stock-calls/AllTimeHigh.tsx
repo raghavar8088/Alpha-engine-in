@@ -10,14 +10,13 @@ import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { refreshing } from "../../lib/api";
-import { PLAN_KEYS, forget, loadAth, quotesOf, type Ath, type Plan } from "../../lib/athStocks";
-import { Locked, day, lock, num, running, weekday } from "../../lib/stockCalls";
+import { PLAN_KEYS, loadAth, quotesOf, type Ath, type Plan } from "../../lib/athStocks";
+import { day, num, running, weekday } from "../../lib/stockCalls";
 import AthShare from "./AthShare";
 import AthSignalView from "./AthSignalView";
 import AthSignals from "./AthSignals";
 import AthStocks, { SORT_KEYS, type Sort } from "./AthStocks";
 import AthStyles from "./athStyles";
-import Gate from "./Gate";
 import Styles from "./styles";
 
 export interface Address {
@@ -53,7 +52,6 @@ export default function AllTimeHigh({ tabs }: { tabs: ReactNode }) {
   const [u, setU] = useState<Address | null>(null);                        // null until the address has been read in the browser
   const [a, setA] = useState<Ath | null | undefined>(undefined);           // undefined: not read yet, null: the server has not sent it yet
   const [error, setError] = useState<string | null>(null);
-  const [shut, setShut] = useState(false);
   const [busy, setBusy] = useState(false);
   const [wide, setWide] = useState(true);
   const here = useRef<Address>(START), alive = useRef(true), scrolls = useRef<number[]>([]), to = useRef<number | null>(null);
@@ -75,10 +73,9 @@ export default function AllTimeHigh({ tabs }: { tabs: ReactNode }) {
   const load = useCallback(async () => {
     try {
       const x = await loadAth();
-      if (alive.current) { setA(x); setShut(false); setError(null); }
+      if (alive.current) { setA(x); setError(null); }
     } catch (e) {
-      if (!alive.current) return;
-      if (e instanceof Locked) { setShut(true); setA(undefined); setError(null); } else setError(e instanceof Error ? e.message : String(e));
+      if (alive.current) setError(e instanceof Error ? e.message : String(e));
     }
   }, []);
   useEffect(() => {
@@ -116,7 +113,6 @@ export default function AllTimeHigh({ tabs }: { tabs: ReactNode }) {
     </>
   );
   const styles = <><Styles /><AthStyles /></>;
-  if (shut) return <div className="psc">{top}<Gate onOpen={load} />{styles}</div>;
   if (!u || !a) {
     return (
       <div className="psc">
@@ -153,7 +149,6 @@ export default function AllTimeHigh({ tabs }: { tabs: ReactNode }) {
         {a.checked && <span>Looked for new prices: {day(a.checked)}, {a.checked.slice(11)}</span>}
       </p>
       {u.sub === "stocks" ? <AthStocks a={a} u={u} go={go} link={link} wide={wide} /> : <AthSignals a={a} u={u} quotes={quotes} go={go} link={link} wide={wide} />}
-      <p className="psc-foot psc-end"><button type="button" className="psc-btn" onClick={() => { lock(); forget(); setA(undefined); setShut(true); }}>Lock this page</button></p>
       <p className="psc-foot psc-end">Paper money. No order is sent anywhere, and nothing here is investment advice.</p>
       {styles}
     </div>

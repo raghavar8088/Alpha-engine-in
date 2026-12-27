@@ -1,13 +1,13 @@
 // All time high stocks trading (27 Dec 2026, the owner's ask): the data of the second tab of /premium-stock-calls. PAPER ONLY, nothing here can place an order.
 //
-// One source: /api/premium-paper/summary, status.ath_stocks, locked with the same password as the trade calls (lib/stockCalls.ts):
+// One source: /api/premium-paper/summary, status.ath_stocks:
 //   list   every share of NSE's main board within 5% of its all-time high, with the app's three ratings; closing prices in the evening, NSE's prices every 10 minutes during the day
 //   sig    paper swing signals of five all-time-high strategies, made by the server every evening by fixed rules
 // The all-time highs are worked out by the server from the traded highs since the share was listed, corrected for splits and bonus issues.
 // /api/fundamentals/nse-ratings/stock/{symbol} is asked only when one share is opened.
 
 import { apiFetch, type GradeKey } from "./api";
-import { COST, Locked, day, hasKey, month, openSealed, unpack, type Call, type CallEvent, type CallState, type Quotes, type Sealed, type Series } from "./stockCalls";
+import { COST, day, month, unpack, unzip, type Call, type CallEvent, type CallState, type Packed, type Quotes, type Series } from "./stockCalls";
 
 export type Part = "quality" | "growth" | "quarter" | "valuation" | "strength" | "momentum";
 export interface Share {
@@ -54,21 +54,19 @@ export interface Ath {
 interface RawList extends Omit<AthList, "live" | "shares"> { live: 0 | 1; sectors: string[]; cols: string[]; rows: unknown[][] }
 interface RawSignals { day: string; next: string; sig: Signal[]; days: string[]; k: Record<string, number[]>; value: [string, number][] }
 const opened = new Map<string, unknown>();                                  // the last list and the last signals, so that nothing is opened twice
-async function open<T>(what: string, s: Sealed): Promise<T> {
-  const kept = opened.get(what) as { iv: string; data: T } | undefined;
-  if (kept?.iv === s.iv && hasKey()) return kept.data;
-  const data = await openSealed<T>(s);
-  opened.set(what, { iv: s.iv, data });
+async function open<T>(what: string, p: Packed): Promise<T> {
+  const kept = opened.get(what) as { gz: string; data: T } | undefined;
+  if (kept?.gz === p.gz) return kept.data;
+  const data = await unzip<T>(p);
+  opened.set(what, { gz: p.gz, data });
   return data;
 }
-export const forget = () => opened.clear();
 
 const sector = (s: string | undefined) => (s && s !== "Unclassified" ? s : "");  // the ratings know no sector for the newest listings
 /** null: the server has not sent this part yet. */
 export async function loadAth(): Promise<Ath | null> {
-  if (!hasKey()) throw new Locked();
   const a = (await apiFetch("/api/premium-paper/summary"))?.status?.ath_stocks;
-  if (!a?.list || !a?.sig) return null;
+  if (!a?.list?.gz || !a?.sig?.gz) return null;
   const [L, S] = await Promise.all([open<RawList>("list", a.list), open<RawSignals>("sig", a.sig)]);
   const shares = L.rows.map((r) => {
     const x = Object.fromEntries(L.cols.map((c, i) => [c, r[i]])) as unknown as Share & { sec: unknown; new: unknown };

@@ -18,14 +18,6 @@ export default function Styles() {
       .psc-top-tabs a[aria-current="page"] { background: var(--brand-solid); border-color: var(--brand-solid); color: var(--on-brand); }
       .psc-notice { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--warn-border); background: var(--warn-dim); font-size: 13px; line-height: 1.5; }
       .psc-notice b { color: var(--warn); letter-spacing: 0.05em; }
-      .psc-gate { align-self: center; width: min(440px, 100%); margin: 24px 0 60px; padding: 32px; display: flex; flex-direction: column; gap: 12px; border-radius: 20px; border: 1px solid var(--panel-border); background: var(--panel); box-shadow: var(--shadow-md); }
-      .psc-gate > .psc-i { width: 34px; height: 34px; color: var(--accent); }
-      .psc-gate h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; }
-      .psc-gate p { font-size: 14px; line-height: 1.55; color: var(--text-muted); }
-      .psc-gate p.psc-down { min-height: 1.5em; color: var(--loss); }
-      .psc-gate label { font-size: 13px; font-weight: 700; }
-      .psc-gate input { height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--canvas-soft); color: var(--text); font: inherit; font-size: 16px; }
-      .psc-gate .psc-btn { justify-content: center; min-height: 46px; }
       .psc-note { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--brand-border); background: var(--brand-dim); font-size: 13.5px; line-height: 1.5; }
 
       .psc-hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 28px; padding: 30px; border-radius: 22px; color: var(--chrome-strong); box-shadow: var(--shadow-md);
