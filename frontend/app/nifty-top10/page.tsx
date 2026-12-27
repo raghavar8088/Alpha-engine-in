@@ -14,6 +14,7 @@ import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { refreshing } from "../../lib/api";
 import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { analyse, type DbdTrade } from "../premium-strategies/dailyPnl";
 import { DayStrip, WinLossBar, dayCounts, loadTrades } from "../premium-strategies/dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
@@ -139,6 +140,8 @@ function Paper({ got, gotTrades, now, onDetails }: { got: (T10Account | null)[] 
                 return (
                   <tr key={s.id}>
                     <td className="t10-name">
+                      <RowPickMark pick={{ board: "top10", id: s.id, code: s.name, capital: T10_CAPITAL, days: gotTrades ? ds : null, net: a?.realised, trades: a?.closed,
+                        stamp: a?.updated_at, load: () => (any ? loadTrades(a.id, a.updated_at) : Promise.resolve([])) }} />
                       <b>{s.no}. {s.name}</b>
                       <div className="t10-dim">Buys {s.buys}. {s.when.charAt(0).toUpperCase() + s.when.slice(1)}.</div>
                       {any && <button type="button" className="t10-btn" onClick={() => onDetails(i)}>View all details</button>}

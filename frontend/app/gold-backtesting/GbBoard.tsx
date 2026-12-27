@@ -12,14 +12,15 @@
 import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
-import { setRowDays } from "../../components/leaderboard/lbRegistry";
+import { BACKTEST, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk } from "../premium-strategies/RiskRank";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "../premium-strategies/dailyStrip";
 import { inr, istTime, pct, price, rupees, tone } from "../premium-strategies/format";
 import { rankBoard, type RiskBoard, type RiskInput } from "../premium-strategies/rankEngine";
 import { useRowSeen } from "../premium-strategies/rowSeen";
-import GbDetails, { TEST_MONTHS, dayYear, fix, ounces, saveCsv } from "./GbDetails";
+import GbDetails, { TEST_MONTHS, dbdTrades, dayYear, fix, ounces, saveCsv } from "./GbDetails";
 import { CAPITAL, istDay, sessionsOf, type BtRow, type BtRun, type GbIndex } from "./gbData";
 
 export type GbBoardProps = {
@@ -92,6 +93,9 @@ const BoardRow = memo(function BoardRow({ x, lev, board, onOpen }: { x: Rec; lev
   const cell = useRef<HTMLTableCellElement>(null);
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
   useLayoutEffect(() => { setRowDays(cell.current, { days, capital: CAPITAL }); }, [days]);
+  // its tick box and the combined view (26 Dec 2026)
+  const pick = useMemo<RowPick>(() => ({ board: `gold-backtest|${lev}x`, id: x.key, code: row.id, name: row.name, market: "Delta XAUTUSD", capital: CAPITAL, words: BACKTEST, days,
+    load: () => Promise.resolve(dbdTrades(row, lev)) }), [x.key, row, lev, days]);
   const c = dayCounts(days), win = winPct(r), k = x.sessions.length;
   const winText = win == null ? "—" : `${win.toFixed(1)}%`;
   return (
@@ -120,6 +124,7 @@ const BoardRow = memo(function BoardRow({ x, lev, board, onOpen }: { x: Rec; lev
       </td>
       <td>{lakhs(n)}</td>
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={row.id} data-lb-name={`${row.id} ${row.name}`} data-lb-cap={String(CAPITAL)} data-lb-mkt="Delta XAUTUSD">
+        <RowPickMark pick={pick} />
         <span ref={ref}>
           {!seen ? <span className="dst-count">…</span> : days.length ? <DayStrip days={days} max={12} capital={CAPITAL} /> : <span className="dst-count">no closed trade</span>}
         </span>

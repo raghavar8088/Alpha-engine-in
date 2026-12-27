@@ -17,6 +17,8 @@ import { dollars } from "../premium-strategies/format";
 import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
 import type { DbdTrade } from "../premium-strategies/dailyPnl";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { REAL_DELTA } from "../../components/leaderboard/lbRegistry";
 
 type DeskId = "crypto" | "gold";
 const DESK_KEY: Record<DeskId, string> = { crypto: "opt_crypto", gold: "opt_gold" };
@@ -482,6 +484,9 @@ export default function DeltaOptionsTradingPage() {
                   return (
                     <tr key={p.key} className={p.cfg.on ? "" : "dox-row-dim"}>
                       <td className="l dox-strat">
+                        <RowPickMark pick={{ board: `delta-options|${desk}`, id: p.key, code: p.acct, name: p.name, market: DESK_INFO[desk].product, capital: r.capital_usd || null, usd: true, words: REAL_DELTA,
+                          days: r.by_day, stamp: `${r.trades}|${r.open}`,
+                          load: async () => (((await apiFetch(`${BASE}/desk/${DESK_KEY[desk]}/trades?key=${encodeURIComponent(p.key)}`))?.trades ?? []) as Copy[]).map(toDbd) }} />
                         <b>{p.acct}</b>
                         {p.added_at ? <span className="dox-chip">added from Premium Strategies</span> : null}
                         <div className="dox-sub">{p.name}</div>

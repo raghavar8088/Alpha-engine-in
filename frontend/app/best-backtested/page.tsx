@@ -24,6 +24,8 @@ import { DayStrip, WinLossBar, dayCounts } from "../premium-strategies/dailyStri
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 import { fetchBbClosed, fetchBbSummary, type BbBook, type BbPosition, type BbSummary } from "../../lib/bestBt";
 import { BEST_BT, type BtBook } from "../../lib/bestBtData";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import type { RowPick } from "../../components/leaderboard/lbRegistry";
 
 const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
@@ -283,8 +285,8 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
   );
 });
 
-function GroupPanel({ g, live, onDetails, showMonths, onToggle, ready, pDays }: {
-  g: string; live: Map<string, BbBook>; onDetails: (b: BtBook, x: BbBook) => void; showMonths: boolean;
+function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, pDays }: {
+  g: string; live: Map<string, BbBook>; onDetails: (b: BtBook, x: BbBook) => void; pickOf: (b: BtBook, x: BbBook) => RowPick; showMonths: boolean;
   onToggle: () => void; ready: boolean; pDays: number | null }) {
   const t = BEST_BT.tables[g];
   const books = BEST_BT.books.filter((b) => b.g === g);
@@ -354,6 +356,7 @@ function GroupPanel({ g, live, onDetails, showMonths, onToggle, ready, pDays }: 
               return (
                 <tr key={b.id}>
                   <td className="bb-name">
+                    {x ? <RowPickMark pick={pickOf(b, x)} /> : null}
                     <div><b>{b.name}</b> <span className="bb-chip">{marketOf(b)}</span> <span className="bb-chip bb-fam">{FAMILY[b.family]}</span></div>
                     <div className="bb-desc">{b.sub}</div>
                     <div className="bb-dim">{howHere(b)}</div>
@@ -472,6 +475,11 @@ export default function BestBacktestedPage() {
       } });
   }, [s]);
 
+  // a row's tick box and the combined view (26 Dec 2026); its ten tables share one selection
+  const pickOf = useCallback((b: BtBook, x: BbBook): RowPick => ({ board: "best-backtested", id: b.id, code: b.name, market: marketOf(b), capital: x.start_cash,
+    days: x.by_day, stamp: `${x.trades}|${x.open}`,
+    load: async () => toDbd((await fetchBbClosed(2000, x.book)).positions, (s?.open_positions ?? []).filter((p) => p.book === x.book)) }), [s]);
+
   const toggle = useCallback((g: string) => setMonths((m) => ({ ...m, [g]: !m[g] })), []);
   const t = s?.totals;
   const d = s?.desk;
@@ -583,7 +591,7 @@ export default function BestBacktestedPage() {
       )}
 
       {GROUPS.map((g) => (
-        <GroupPanel key={g} g={g} live={live} onDetails={openDetails} showMonths={!!months[g]} onToggle={() => toggle(g)}
+        <GroupPanel key={g} g={g} live={live} onDetails={openDetails} pickOf={pickOf} showMonths={!!months[g]} onToggle={() => toggle(g)}
           ready={!!s} pDays={g in ownStart ? paperDays(ownStart[g], d?.last_tick) : pDays} />
       ))}
 

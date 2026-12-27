@@ -14,6 +14,9 @@ import { lab, labPost, usePoll, rs, pc, n0, px, rr, tone, pf, t2, words, toStrip
   LabStyles, LabLine } from "./WmiLabParts";
 import { DayBlock } from "../premium-strategies/dailyStrip";
 import { PositionsTab, TradesTab, DailyTab, PerformanceTab, RiskTab, LogsTab, SettingsTab } from "./WmiLabBooks";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { istDayOf } from "../../components/leaderboard/positionTrades";
+import type { DbdTrade } from "../premium-strategies/dailyPnl";
 
 export type LabSub = "overview" | "market" | "research" | "library" | "board" | "signals" | "positions" | "trades" | "daily"
   | "perf" | "risk" | "logs" | "settings";
@@ -565,6 +568,18 @@ function TradeMini({ rows }: { rows: Any[] }) {
 }
 
 // ================================================================================================ Leaderboard
+/** One strategy's own forward record (book = its record, not the shared desk's trades of it). */
+async function labTrades(key: string): Promise<DbdTrade[]> {
+  const out: Any[] = [];
+  for (let skip = 0; skip < 20000; skip += 1000) {
+    const xs: Any[] = (await lab(`/trades?book=records&key=${enc(key)}&limit=1000&skip=${skip}`))?.trades ?? [];
+    out.push(...xs);
+    if (xs.length < 1000) break;
+  }
+  return out.map((t): DbdTrade => ({ id: String(t._id ?? ""), date: istDayOf(t.exit_t ?? null), pnl: t.net_inr ?? 0, sym: "BTCUSD",
+    side: Number(t.side) || (t.side === "long" ? 1 : t.side === "short" ? -1 : undefined), qty: t.qty ?? null, entry: t.entry_px ?? null, exit: t.exit_px ?? null,
+    entry_t: t.entry_t ?? null, exit_t: t.exit_t ?? null, reason: t.reason ?? null }));
+}
 function BoardTab({ open, writeKey }: { open: (k: string) => void; writeKey: string }) {
   const { data, error, loading, reload } = usePoll(() => lab("/board"), 30000);
   const w = useWrite(writeKey, reload);
@@ -609,7 +624,9 @@ function BoardTab({ open, writeKey }: { open: (k: string) => void; writeKey: str
             <tbody>{rows.map((r) => (
               <tr key={r.key}>
                 <td>{r.rank}</td>
-                <td className="l"><span className="lab-name"><button className="wmi-link" onClick={() => open(r.key)}>{r.name}</button><small>{r.key}</small></span></td>
+                <td className="l"><RowPickMark pick={{ board: "wmi-lab", id: r.key, name: r.name, market: "BTCUSD", capital: r.capital, net: r.net_inr, trades: r.trades,
+                  stamp: `${r.trades}|${r.position ? 1 : 0}`, load: () => labTrades(r.key) }} />
+                  <span className="lab-name"><button className="wmi-link" onClick={() => open(r.key)}>{r.name}</button><small>{r.key}</small></span></td>
                 <td className="l">{r.cat_label}</td><td>{r.tf}</td><td className="l"><StatusBadge s={r.status} /></td>
                 <td>{rs(r.capital, false)}</td><td>{r.utilised_now ? rs(r.utilised_now, false) : "—"}</td>
                 <td>{n0(r.trades)}</td><td>{n0(r.wins)}</td><td>{n0(r.losses)}</td><td>{r.win_rate == null ? "—" : `${n0(r.win_rate, 1)}%`}</td>

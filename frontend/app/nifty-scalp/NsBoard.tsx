@@ -24,6 +24,7 @@ import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch, type StrategyRankBoard } from "../../lib/api";
 import type { Top10Position, Top10Summary } from "../../lib/top10Books";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
 
 /** The market every strategy here trades, as the Market column and the NSE calendar (tradingDays.calendarOf) read it. */
 export const NS_MARKET = "NIFTY 50 options";
@@ -290,6 +291,7 @@ function OwnDetails({ r, risk }: { r: NsRow; risk?: { row: RiskRow; n: number } 
     },
   }), [tag, name, capital, load, basis, risk]);
   return (<>
+    <RowPickMark pick={{ board: "nifty-scalp|accounts", id: r.id, code: tag, name, market: NS_MARKET, capital, days: r.days, load: load ?? (async () => []) }} />
     <span className="sdy-open-row" data-lb-name={name} data-lb-cap={String(capital)} data-lb-mkt={NS_MARKET}>
       <button type="button" className="sdy-open" title="Day-by-day P&L, equity curve, win rates, drawdown, projection and its ranking"
         onClick={(e) => { e.stopPropagation(); setOpen(true); }}>

@@ -14,7 +14,8 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
-import { NEED_DAYS, lbAttrs, setRowDays } from "../../components/leaderboard/lbRegistry";
+import { NEED_DAYS, lbAttrs, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { analyse, type DbdTrade } from "./dailyPnl";
 import { MONTHS, day, inr, pct } from "./format";
 import { useRowSeen } from "./rowSeen";
@@ -24,16 +25,23 @@ export type StripDay = { date: string; pnl: number; trades?: number; wins?: numb
 
 const MAX_PARALLEL = 8;
 let running = 0;
-const waiting: (() => void)[] = [];
-async function slot<T>(fn: () => Promise<T>): Promise<T> {
-  while (running >= MAX_PARALLEL) await new Promise<void>((r) => waiting.push(r));
+const waiting: (() => void)[] = [];      // what the reader looks at: rows on screen, ticked strategies, an opened one
+const behind: { of: string; go: () => void }[] = [];       // the rank, which reads every strategy: only when nothing above waits (26 Dec 2026)
+/** A read of the rank's that the reader now looks at too: it moves up. */
+function sooner(of: string) {
+  const at = behind.findIndex((x) => x.of === of);
+  if (at >= 0) waiting.push(behind.splice(at, 1)[0].go);
+}
+/** `back`: whose read it is, when it can wait behind the others. */
+async function slot<T>(fn: () => Promise<T>, back?: string): Promise<T> {
+  while (running >= MAX_PARALLEL) await new Promise<void>((r) => (back ? behind.push({ of: back, go: r }) : waiting.push(r)));
   running += 1;
   try {
     return await fn();
   } finally {
     running -= 1;
     // newest first: the rows on screen now asked last, so they load before reads queued for rows scrolled past
-    waiting.pop()?.();
+    (waiting.pop() ?? behind.shift()?.go)?.();
   }
 }
 
@@ -49,15 +57,20 @@ function cached<T>(key: string, stamp: string, load: () => Promise<T>, maxAgeMs 
   return p;
 }
 
+/** The last trades read of an account, whoever asked (the rank reads every one): for a quick look, no request. */
+const lastRead = new Map<string, DbdTrade[]>();
+
 /** Every trade of an account, all pages, newest first (as the API sorts them). */
 export function loadTrades(id: string, stamp: string, maxAgeMs = 0): Promise<DbdTrade[]> {
+  if (!maxAgeMs) sooner(id);
   return cached(`trades:${id}`, stamp, async () => {
     const out: DbdTrade[] = [];
     for (let offset = 0; offset <= 50000; offset += 500) {
-      const t = await slot(() => apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(id)}/trades?limit=500&offset=${offset}`));
+      const t = await slot(() => apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(id)}/trades?limit=500&offset=${offset}`), maxAgeMs > 0 ? id : undefined);
       out.push(...(t.trades as DbdTrade[]));
       if (!t.trades.length || out.length >= t.total) break;
     }
+    lastRead.set(id, out);
     return out;
   }, maxAgeMs);
 }
@@ -601,7 +614,11 @@ export function Consistency({ days, title }: { days: StripDay[]; title?: string 
 }
 
 /** A leaderboard row's four cells - Daily performance, Win days, Loss days, Win/Loss % - loaded once the row is on screen. */
-export function DayCells({ id, stamp, mkt, capital, max = 12, extra }: { id: string; stamp: string; mkt: string | null; capital?: number; max?: number;
+export function DayCells({ id, stamp, mkt, capital, max = 12, extra, pick }: { id: string; stamp: string; mkt: string | null; capital?: number; max?: number;
+  /** its tick box and the combined view (26 Dec 2026): the board it is added up in, its name and market */
+  pick?: { board: string; name?: string; market?: string;
+    /** the page's own closed net P&L and trades: which ones made the most is known before any trade is read */
+    net?: number | null; trades?: number | null };
   /** cells right after Daily performance, given its days once read (13 Dec 2026: Monthly performance, Equity curve) */
   extra?: (days: StripDay[] | null, state: "ready" | "loading" | "error") => ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -626,9 +643,15 @@ export function DayCells({ id, stamp, mkt, capital, max = 12, extra }: { id: str
     return () => { live = false; };
   }, [seen, id, stamp, mkt]);
   const c = days ? dayCounts(days) : null;
+  const board = pick?.board, name = pick?.name, market = pick?.market, net = pick?.net, trades = pick?.trades;
+  const row = useMemo<RowPick | null>(() => (board ? { board, id: mkt ? `${id}|${mkt}` : id, code: id, name, market, capital, net, trades, stamp, days: err ? undefined : days,
+    load: () => loadTrades(id, stamp).then((ts) => (mkt ? ts.filter((t) => t.mkt === mkt) : ts)),
+    seen: () => { const ts = lastRead.get(id); return ts ? (mkt ? ts.filter((t) => t.mkt === mkt) : ts) : null; } } : null),
+  [board, name, market, net, trades, id, mkt, capital, stamp, days, err]);
   return (<>
     <td className="dst-td" data-lb-days={days ? "ready" : err ? "error" : "loading"}
       {...lbAttrs(mkt ? `${id}|${mkt}` : id, { kind: "premium" }, { capital })}>
+      {row ? <RowPickMark pick={row} /> : null}
       <span ref={ref}>
         {days ? (days.length ? <DayStrip days={days} max={max} capital={capital} /> : <span className="dst-count">no closed trade yet</span>)
           : <span className="dst-count">{err ? "could not read" : "…"}</span>}

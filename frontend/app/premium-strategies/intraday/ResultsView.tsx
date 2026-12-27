@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import GlassPanel from "../../../components/GlassPanel";
 import { RESEARCH } from "./researchData";
 import { API, LEVEL, R, bp, inr, num, pct, share, statusClass, tone, useDesk } from "./desk";
+import { RowPickMark } from "../../../components/leaderboard/RowPick";
+import type { DbdTrade } from "../dailyPnl";
 
 function fmtCheck(v: any): string {
   if (v === null || v === undefined) return "—";
@@ -46,6 +48,10 @@ function SideBlock({ side, x }: { side: string; x: any }) {
   );
 }
 
+/** A closed position of a book as "See strategies together" lists it (26 Dec 2026). */
+const bookTrade = (p: any): DbdTrade => ({ id: p.id, open: false, date: p.day, pnl: p.net || 0, sym: p.symbol, side: p.side, qty: p.qty,
+  entry: p.entry, exit: p.exit, entry_t: p.t_entry, exit_t: p.t_exit, reason: p.reason });
+
 function Forward() {
   const { data: books } = useDesk<any>(`${API}/books`, 120_000);
   const { data: closed } = useDesk<any>(`${API}/positions?status=CLOSED&limit=5000`, 120_000);
@@ -59,7 +65,7 @@ function Forward() {
       const losses = -nets.filter((n: number) => n <= 0).reduce((a: number, c: number) => a + c, 0);
       const days = new Set(ps.map((p: any) => p.day)).size;
       return {
-        id: b.id, equity: b.equity, trades: ps.length, days, open: b.open,
+        id: b.id, equity: b.equity, ps, trades: ps.length, days, open: b.open,
         meanR: ps.length ? ps.reduce((a: number, p: any) => a + (p.r_net || 0), 0) / ps.length : null,
         pf: losses > 0 ? wins / losses : null, net: nets.reduce((a: number, c: number) => a + c, 0),
         missed: null,
@@ -77,7 +83,10 @@ function Forward() {
         <thead><tr><th>Book</th><th className="r">Equity</th><th className="r">Net since start</th><th className="r">Trades</th>
           <th className="r">Days</th><th className="r">Mean net R</th><th className="r">PF</th><th className="r">Open</th></tr></thead>
         <tbody>{rows.map((r: any) => (
-          <tr key={r.id}><td className="pis-strong">{r.id === "portfolio" ? "Shared portfolio (eligible strategies only)" : r.id}</td>
+          <tr key={r.id}><td className="pis-strong">
+            <RowPickMark pick={{ board: "intraday-books", id: r.id, name: r.id === "portfolio" ? "Shared portfolio" : undefined, capital: 1000000,
+              net: r.net, trades: r.trades, load: async () => r.ps.map(bookTrade) }} />
+            {r.id === "portfolio" ? "Shared portfolio (eligible strategies only)" : r.id}</td>
             <td className="r">{inr(r.equity)}</td><td className={`r ${tone(r.net)}`}>{inr(r.net)}</td><td className="r">{r.trades}</td>
             <td className="r">{r.days}</td><td className={`r ${tone(r.meanR)}`}>{R(r.meanR)}</td><td className="r">{num(r.pf)}</td>
             <td className="r">{r.open ?? 0}</td></tr>))}</tbody>

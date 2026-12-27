@@ -12,6 +12,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf } from "../../lib/dayReturns";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import type { RowPick } from "../../components/leaderboard/lbRegistry";
+import { goldTrades } from "./GoldSfBooksPanel";
 
 type Pick = { n: number; key: string; template: string; timeframe: string; name: string; score: number; trades: number;
   bp: number; net_usd: number; t: number };
@@ -83,6 +86,11 @@ function Card({ title, sub, m, on, onClick }: { title: string; sub: string; m: M
     </button>
   );
 }
+
+/** A row's tick box and combined view: the strategy's own account, the one the row's return and days columns show. */
+const ownPick = (board: string, p: { name: string; template: string }, a: Money & { id: string }): RowPick => ({ board: `gold-top5|${board}`, id: a.id, code: p.name,
+  market: "XAUTUSD", capital: a.capital, net: a.realized_pnl, trades: a.closed_positions, stamp: `${a.closed_positions}|${a.open_positions}`,
+  load: () => goldTrades("top5", `book=${encodeURIComponent(a.id)}`) });
 
 export default function GoldTop5Panel({ view = "top5" }: { view?: View }) {
   const [ov, setOv] = useState<Overview | null>(null);
@@ -237,7 +245,7 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
                       return (
                         <tr key={p.key}>
                           <td>{p.n}</td>
-                          <td className="l"><b>{p.name}</b><div className="t5-dim">H1 template · {p.template}</div></td>
+                          <td className="l">{a ? <RowPickMark pick={ownPick("h1own2L", p, a)} /> : null}<b>{p.name}</b><div className="t5-dim">H1 template · {p.template}</div></td>
                           <td className="l">
                             score {p.score.toFixed(1)} · {p.trades} trades
                             <div className="t5-dim">{`${p.bp >= 0 ? "+" : ""}${p.bp.toFixed(1)} bp a trade · t ${p.t.toFixed(2)} · ${usd(p.net_usd)} on the desk`}</div>
@@ -323,7 +331,7 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
                   return (
                     <tr key={p.key}>
                       <td>{p.n}</td>
-                      <td className="l"><b>{p.name}</b><div className="t5-dim">H1 template · {p.template}</div></td>
+                      <td className="l">{a ? <RowPickMark pick={ownPick("own2L", p, a)} /> : null}<b>{p.name}</b><div className="t5-dim">H1 template · {p.template}</div></td>
                       <td className="l">
                         score {p.score.toFixed(1)} · {p.trades} trades
                         <div className="t5-dim">{`${p.bp >= 0 ? "+" : ""}${p.bp.toFixed(1)} bp a trade · t ${p.t.toFixed(2)} · ${usd(p.net_usd)} on the desk`}</div>
@@ -390,7 +398,7 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
               return (
                 <tr key={p.key}>
                   <td>{p.n}</td>
-                  <td className="l"><b>{p.name}</b><div className="t5-dim">H1 template · {p.template}</div></td>
+                  <td className="l">{own ? <RowPickMark pick={ownPick("each10L", p, own)} /> : null}<b>{p.name}</b><div className="t5-dim">H1 template · {p.template}</div></td>
                   <td className="l">
                     score {p.score.toFixed(1)} · {p.trades} trades
                     <div className="t5-dim">{`${p.bp >= 0 ? "+" : ""}${p.bp.toFixed(1)} bp a trade · t ${p.t.toFixed(2)} · ${usd(p.net_usd)} on the desk`}</div>

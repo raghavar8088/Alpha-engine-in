@@ -30,6 +30,10 @@ import {
   fetchBankNiftyResearch,
   refreshing,
 } from "../../lib/api";
+import type { RowPick } from "../../components/leaderboard/lbRegistry";
+import { istDayOf, secsOf } from "../../components/leaderboard/positionTrades";
+import type { DbdTrade } from "../premium-strategies/dailyPnl";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
 
 const inr = (v: number | null | undefined) =>
   v === null || v === undefined ? "–" : `₹${Math.round(v).toLocaleString("en-IN")}`;
@@ -69,6 +73,20 @@ function Period({ s }: { s: BnPeriodStats }) {
 function legText(p: BnPosition) {
   const l = p.legs[0];
   return `${l?.expiry ?? p.expiry} ${l ? l.strike.toFixed(0) : ""} ${p.kind}`;
+}
+
+/** A strategy's forward record, at the prices the order book really offered (the table's Forward column). */
+function bnPick(s: BnStrategy, desk: BnDesk): RowPick {
+  const sum = (p: BnPosition, k: "real_entry" | "real_exit" | "mark") => {
+    const xs = p.legs.map((l) => (l as unknown as Record<string, unknown>)[k]);
+    return xs.every((x) => typeof x === "number") ? xs.reduce<number>((a, x) => a + (x as number), 0) : null;
+  };
+  const one = (p: BnPosition, open: boolean): DbdTrade => ({ date: open ? "" : istDayOf(secsOf(p.closed_at)), open, pnl: (open ? p.unrealized_real : p.real_pnl) ?? 0,
+    sym: p.legs.map((l) => (l as unknown as { tradingsymbol?: string }).tradingsymbol).filter(Boolean).join(" + "), side: 1,
+    qty: (p.legs[0] as unknown as { qty?: number })?.qty ?? null, entry: sum(p, "real_entry"), exit: open ? null : sum(p, "real_exit"), last: open ? sum(p, "mark") : null,
+    entry_t: secsOf(p.opened_at), exit_t: open ? null : secsOf(p.closed_at), reason: p.exit_reason ?? null });
+  return { board: "banknifty-desk", id: s.key, code: s.label, market: "BANKNIFTY options", capital: desk.account.per_strategy_capital, net: s.forward.real_net, trades: s.forward.trades,
+    load: async () => [...desk.trades.filter((p) => p.strategy === s.key).map((p) => one(p, false)), ...desk.open.filter((p) => p.strategy === s.key).map((p) => one(p, true))] };
 }
 
 export default function BankNiftyDesk({ refreshKey = 0 }: { refreshKey?: number }) {
@@ -207,7 +225,9 @@ export default function BankNiftyDesk({ refreshKey = 0 }: { refreshKey?: number 
                       <tr className={`row ${open ? "open" : ""}`} onClick={() => setExpanded(open ? null : s.key)}>
                         <td>{s.rank}</td>
                         <td><span className={`pill ${t.cls}`} title={t.help}>{t.label}</span></td>
-                        <td className="l"><b>{s.label}</b><div className="small muted">{s.family} · {s.sid}{s.tf !== "1d" ? `@${s.tf}` : ""}</div></td>
+                        <td className="l">
+                          {desk ? <RowPickMark pick={bnPick(s, desk)} /> : null}
+                          <b>{s.label}</b><div className="small muted">{s.family} · {s.sid}{s.tf !== "1d" ? `@${s.tf}` : ""}</div></td>
                         <td className="small">{KIND[s.source] ?? s.source}</td>
                         <td className="small"><Period s={s.research.explore} /></td>
                         <td className="small"><Period s={s.research.holdout} /></td>

@@ -69,7 +69,10 @@ export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | unde
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
-    let live = true;
+    let live = true, done = 0, timer = 0;
+    // the count is shown once a second: each change of it draws the whole board again, and 850 of them, one per strategy
+    // read, kept the page too busy for a click (26 Dec 2026)
+    const count = () => { if (!timer) timer = window.setTimeout(() => { timer = 0; if (live) setLoaded(done); }, 1000); };
     setLoaded(0);
     setFailed(0);
     const list = specs.filter((s) => s.acct);
@@ -85,11 +88,12 @@ export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | unde
         } catch {
           bad += 1;
         }
-        if (live) setLoaded((x) => x + 1);
+        done += 1;
+        count();
       }));
-      if (live) { setData(out); setFailed(bad); }
+      if (live) { setLoaded(done); setData(out); setFailed(bad); }
     })();
-    return () => { live = false; };
+    return () => { live = false; window.clearTimeout(timer); };
     // members / tick decide when to read again; the figures inside specs are re-ranked below without a re-read
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [members, tick]);

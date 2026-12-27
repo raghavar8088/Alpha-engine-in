@@ -7,6 +7,8 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import ErrorBanner from "./ErrorBanner";
 import { apiFetch } from "../lib/api";
+import { RowPickMark } from "./leaderboard/RowPick";
+import { closedAndOpen, toTrade } from "./leaderboard/positionTrades";
 
 export type RankBandKey = "top5" | "top5_10" | "top10_15" | "top15_20";
 export const RANK_BANDS: { key: RankBandKey; label: string }[] = [
@@ -157,7 +159,12 @@ export default function RankBandBook({ book }: { book: RankBandKey }) {
                     + (r.picked_net_pnl != null ? `, ${signed(r.picked_net_pnl)} net there` : "")}>
                     {r.picked_rank}{r.picked_score != null && <span className="dim"> · {r.picked_score.toFixed(1)}</span>}
                   </td>
-                  <td style={{ textAlign: "left" }}>{r.name}</td>
+                  <td style={{ textAlign: "left" }}>
+                    <RowPickMark pick={{ board: `rank-band|${book}`, id: r.key, name: r.name, capital: r.allocation, net: r.net_pnl, trades: r.trades, stamp: `${r.trades}|${r.open_positions}`,
+                      load: async () => (await closedAndOpen(`/api/rank-band-books/positions?book=${encodeURIComponent(book)}`, (u) => apiFetch(u) as Promise<{ positions: Position[] }>))
+                        .filter((p) => (p as Position & { key?: string }).key === r.key).map(toTrade) }} />
+                    {r.name}
+                  </td>
                   <td>{inr(r.allocation)}</td>
                   <td>{inr(r.equity)}</td>
                   <td className={tone(r.roi_pct)}>{r.trades || r.open_positions ? pctText(r.roi_pct, 3) : "—"}</td>

@@ -24,6 +24,7 @@ import {
   type PaperPosition,
   type PaperSummary,
 } from "../../lib/optionPaper";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
 
 const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
@@ -207,6 +208,8 @@ export default function OptionPaperTradesPage() {
                     return (
                       <tr key={x.book}>
                         <td className="op-name">
+                          <RowPickMark pick={{ board: "option-paper", id: x.book, code: x.acct, name: x.name, market: x.market_label, capital: x.start_cash, days: ds, stamp: `${x.trades}|${x.open}`,
+                            load: async () => toDbd((await fetchPaperClosed(2000, x.book)).positions, (s.open_positions ?? []).filter((p) => p.book === x.book)) }} />
                           <div><b>{x.acct}</b> <span className="op-chip">{MKT[x.mkt] ?? x.mkt}</span></div>
                           <div className="op-desc">{x.name}</div>
                           <div className="op-dim">{x.channel}{x.channel ? " · " : ""}{x.market_label}</div>

@@ -16,6 +16,9 @@ import {
   fetchAutoSummary,
   fetchAutoTrades,
 } from "../lib/autoSelling";
+import { RowPickMark } from "./leaderboard/RowPick";
+import { once, toTrade } from "./leaderboard/positionTrades";
+import type { DbdTrade } from "../app/premium-strategies/dailyPnl";
 
 const REFRESH_MS = 30000;
 const SIZES = [500000, 1000000, 2000000, 5000000, 10000000];
@@ -34,6 +37,14 @@ const when = (v: string | null | undefined) =>
   v ? new Date(v).toLocaleString("en-IN", { weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
 const tone = (v: number | null | undefined) => ((v ?? 0) >= 0 ? "gain" : "loss");
 const px = (v: number | null | undefined) => (v === null || v === undefined ? "—" : v.toLocaleString("en-IN", { maximumFractionDigits: 2 }));
+
+/** One account's pairs as trades: a call and a put sold together, in at both premiums and out at what buying them back cost. */
+async function pairTrades(api: AutoDeskApi, r: AutoAccount): Promise<DbdTrade[]> {
+  const all = await once(`auto|${api}|${r.instrument}|${r.size}`, () => fetchAutoTrades(api, r.instrument, r.size, 1000));
+  const one = (p: AutoPosition): DbdTrade => ({ ...toTrade(p), side: -1, sym: `${p.call.strike} CE + ${p.put.strike} PE`, entry: p.call.entry + p.put.entry,
+    exit: p.exit ? p.exit.call + p.exit.put : null, last: p.mark ? p.mark.call + p.mark.put : null });
+  return [...all.filter((p) => p.account_id === r.account_id), ...(r.open ? [{ ...r.open, status: "OPEN" as const }] : [])].map(one);
+}
 
 export default function AutoSellingDesk({
   api,
@@ -192,7 +203,11 @@ export default function AutoSellingDesk({
                     const skip = !o && r.last_entry?.outcome && !r.last_entry.outcome.startsWith("opened") ? r.last_entry.outcome : null;
                     return (
                       <tr key={r.account_id}>
-                        <td style={{ textAlign: "left" }}>{r.strategy}</td>
+                        <td style={{ textAlign: "left" }}>
+                          <RowPickMark pick={{ board: `auto-selling|${r.instrument}`, id: r.account_id, code: `${r.strategy} · ${sizeLabel(r.size)}`, market: label(r.instrument), capital: r.starting_capital,
+                            net: r.realized, trades: r.trades, stamp: `${r.trades}|${o ? 1 : 0}`, load: () => pairTrades(api, r) }} />
+                          {r.strategy}
+                        </td>
                         <td>{sizeLabel(r.size)}</td>
                         <td className={tone(r.equity - r.starting_capital)}>
                           {inr(r.equity)}

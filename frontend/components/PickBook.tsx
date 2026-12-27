@@ -22,6 +22,8 @@ import {
   fetchPickBookPositions,
   fetchPickBookSummary,
 } from "../lib/prelivePickBooks";
+import { RowPickMark } from "./leaderboard/RowPick";
+import { once, toTrade } from "./leaderboard/positionTrades";
 
 const REFRESH_MS = 30000;
 
@@ -222,7 +224,14 @@ export default function PickBook({ book, refreshKey = 0 }: { book: PickBookKey; 
                     + (r.picked_net_pnl != null ? `, ${signed(r.picked_net_pnl)} net there` : "")}>
                     {r.picked_rank ?? "—"}{r.picked_score != null && <span className="dim"> · {r.picked_score.toFixed(1)}</span>}
                   </td>
-                  <td style={{ textAlign: "left" }}>{r.name}</td>
+                  <td style={{ textAlign: "left" }}>
+                    {/* the server hands over an account's latest 500 trades: in one with more (all 546) a strategy's would be cut short */}
+                    <RowPickMark pick={(summary?.closed_positions ?? 501) > 500 ? null : { board: `pick-book|${book}`, id: r.key, name: r.name,
+                      capital: r.allocation ?? summary?.desk_capital ?? null, capKind: r.allocation == null ? "pool" : "account", net: r.net_pnl, trades: r.trades, stamp: `${r.trades}|${r.open_positions}`,
+                      load: async () => (await once(`pick|${book}`, async () => (await Promise.all([fetchPickBookPositions(book, "CLOSED", 500), fetchPickBookPositions(book, "OPEN", 500)])).flat()))
+                        .filter((p) => p.key === r.key).map(toTrade) }} />
+                    {r.name}
+                  </td>
                   {fromCol && <td className="from">{r.picked_from ?? "—"}</td>}
                   {perStrategy && <td>{inr(r.allocation)}</td>}
                   {perStrategy && <td>{inr(r.equity)}</td>}

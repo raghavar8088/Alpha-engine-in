@@ -32,6 +32,7 @@ import type { StripDay } from "../../app/premium-strategies/dailyStrip";
 import { exportCapabilities, openExport, type ExportContext, type ExportSource, type RangeKey } from "../../lib/strategyExport";
 import { needDays, rowDaysOf } from "./lbRegistry";
 import { DownloadIcon } from "./ExportPanel";
+import { TickTogether, TogetherBar, canTick } from "./Together";
 
 const EPS = 1e-9;
 
@@ -994,7 +995,9 @@ function anchorOf(t: HTMLTableElement): HTMLElement {
   return el;
 }
 
-type Entry = { t: HTMLTableElement; host: HTMLElement; key: number };
+/** `full`: a leaderboard, with the filter bar; `tick`: its rows can be ticked and seen together (Together.tsx, 26 Dec 2026).
+ *  A strategy table without daily boxes can have the second alone. */
+type Entry = { t: HTMLTableElement; host: HTMLElement; key: number; full: boolean; tick: boolean };
 
 export default function LeaderboardTools() {
   const [list, setList] = useState<Entry[]>([]);
@@ -1007,22 +1010,29 @@ export default function LeaderboardTools() {
       raf = 0;
       let changed = false;
       for (const [t, e] of known) {
-        if (!t.isConnected || !isLeaderboard(t)) {
+        const full = t.isConnected && isLeaderboard(t), tick = t.isConnected && canTick(t);
+        if (!full && !tick) {
           e.host.remove();
           known.delete(t);
+          changed = true;
+        } else if (full !== e.full || tick !== e.tick) {
+          known.set(t, { ...e, full, tick });
           changed = true;
         }
       }
       document.querySelectorAll<HTMLTableElement>("table").forEach((t) => {
         if (known.has(t)) return;
         const sig = `${t.tHead?.rows[0]?.cells.length ?? 0}:${t.tHead?.textContent?.length ?? 0}`;
-        if (notLb.get(t) === sig) return;
-        if (!isLeaderboard(t)) { notLb.set(t, sig); return; }
+        const tick = canTick(t);
+        if (!tick && notLb.get(t) === sig) return;
+        const full = isLeaderboard(t);
+        if (!full) notLb.set(t, sig);
+        if (!full && !tick) return;
         const host = document.createElement("div");
         host.className = "lbf-host";
         host.setAttribute("data-lbf-host", "");
         seq += 1;
-        known.set(t, { t, host, key: seq });
+        known.set(t, { t, host, key: seq, full, tick });
         changed = true;
       });
       // keep each bar right above its table (a re-render can move what is around it)
@@ -1048,7 +1058,11 @@ export default function LeaderboardTools() {
     };
   }, []);
   return (<>
-    {list.map((e) => createPortal(<Toolbar key={e.key} table={e.t} />, e.host, String(e.key)))}
+    {list.map((e) => createPortal(<>
+      {e.full ? <Toolbar table={e.t} /> : null}
+      {e.tick ? <TickTogether table={e.t} nameOf={moduleName} /> : null}
+    </>, e.host, String(e.key)))}
+    <TogetherBar />
     <style jsx global>{`
       tr[data-lbf-hide] { display: none !important; }
       .lbf-host { margin: 0 0 10px; }

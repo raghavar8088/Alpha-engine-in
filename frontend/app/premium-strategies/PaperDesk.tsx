@@ -418,7 +418,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
                         <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
                       </>);
                     })()}
-                    <DayCells id={a.id} stamp={a.updated_at} mkt={null} capital={a.capital || 1000000}
+                    <DayCells id={a.id} stamp={a.updated_at} mkt={null} capital={a.capital || 1000000} pick={{ board: "premium|accounts", name: a.name, market: a.markets.join(", "), net: a.realised, trades: a.closed }}
                       extra={(ds, st) => <MonthEquityTds id={a.id} label={`${a.id} ${a.name ?? ""}`} days={ds} state={st}
                         capital={a.capital || 1000000} money={inr} />} />
                     <td className={tone(a.today_pnl)}>{a.today_pnl ? inr(a.today_pnl) : "—"}</td>

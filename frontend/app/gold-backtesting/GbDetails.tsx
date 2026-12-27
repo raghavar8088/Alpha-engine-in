@@ -51,7 +51,7 @@ function moneyAfter(ts: BtTrade[], x: BtRun): number[] {
 }
 
 /** The trades as the details view reads them. */
-function dbdTrades(row: BtRow, lev: 1 | 10): DbdTrade[] {
+export function dbdTrades(row: BtRow, lev: 1 | 10): DbdTrade[] {
   const ts = row.trades, x = row.at(lev), after = moneyAfter(ts, x);
   return ts.map((t, i) => ({ id: String(i), date: istDay(t.exitT), sym: "XAUTUSD", mkt: "XAUTUSD", side: t.side,
     qty: Number(ounces(x.notional[i], t.entry).toFixed(2)), entry: t.entry, exit: t.exit, entry_t: t.entryT, exit_t: t.exitT, pnl: x.pnl[i], reason: t.reason,

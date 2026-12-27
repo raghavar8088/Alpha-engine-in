@@ -8,6 +8,8 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { apiFetch } from "../../lib/api";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { closedAndOpen, toTrade } from "../../components/leaderboard/positionTrades";
 
 export type SellingEachKey = "sf10" | "desk10";
 
@@ -174,6 +176,9 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                     {r.picked_rank}<span className="dim"> · {r.picked_score.toFixed(1)}</span>
                   </td>
                   <td style={{ textAlign: "left" }}>
+                    <RowPickMark pick={{ board: `selling-each|${account}`, id: r.strategy_id, name: r.name, capital: r.capital, net: r.net_pnl, trades: r.trades, stamp: `${r.trades}|${r.open_positions}`,
+                      load: async () => (await closedAndOpen(`/api/selling-books/each/${account}/positions`, (u) => apiFetch(u) as Promise<{ positions: Position[] }>))
+                        .filter((p) => p.strategy_id === r.strategy_id).map(toTrade) }} />
                     {isFactory ? <><span className="dim">{r.strategy_id}</span> {r.name}</> : r.name}
                   </td>
                   <td className="dim">{r.picked_trades} trades · {signed(r.picked_net_pnl)}</td>

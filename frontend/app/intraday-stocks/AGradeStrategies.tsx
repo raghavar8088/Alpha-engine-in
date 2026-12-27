@@ -11,6 +11,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import MarginTiles from "./MarginTiles";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { toTrade } from "../../components/leaderboard/positionTrades";
 
 type Book = { book: string; strategy: string; name: string; board: string; rank: number; score: number; trades: number; net: number };
 // Where each was picked (the owner's screenshots of 11 Nov 2026) - the record it earns here is the test.
@@ -149,7 +151,14 @@ export default function AGradeStrategies() {
                 const status = x?.error ? "Not loaded" : !s ? "…" : s.paused ? "Paused" : s.breaker_tripped ? "Breaker: no new entries today" : "Trading";
                 return (
                   <tr key={b.book} className={sel === b.book ? "pick on" : "pick"} onClick={() => setSel(b.book)}>
-                    <td className="ag-name">{b.name}</td>
+                    <td className="ag-name">
+                      {s ? <RowPickMark pick={{ board: "a-grade", id: b.book, code: b.name, capital: s.initial_capital, net: s.realized_pnl, trades: s.closed_positions, stamp: `${s.closed_positions}|${s.open_positions}`,
+                        load: async () => {
+                          const [t, p] = await Promise.all([apiFetch(`/api/live-intraday/trades?book=${b.book}&limit=1000`), apiFetch(`/api/live-intraday/positions?book=${b.book}&status=OPEN&limit=50`)]);
+                          return [...((t?.trades ?? []) as Trade[]), ...((p?.positions ?? []) as Position[]).map((x) => ({ ...x, status: "OPEN" }))].map(toTrade);
+                        } }} /> : null}
+                      {b.name}
+                    </td>
                     <td className="ag-dim">#{b.rank} · {b.score} on {b.board} · {b.trades} trades, {inr(b.net, true)}</td>
                     <td>{inr(s?.equity)}</td>
                     <td className={tone(s?.roi_pct)}>{pct(s?.roi_pct)}</td>

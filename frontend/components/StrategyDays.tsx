@@ -25,7 +25,8 @@ import { dollars, inr } from "../app/premium-strategies/format";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../app/premium-strategies/EquitySpark";
 import type { RankParams } from "./StrategyRank";
 import type { RiskRow } from "../app/premium-strategies/rankEngine";
-import { lbAttrs } from "./leaderboard/lbRegistry";
+import { lbAttrs, type RowPick } from "./leaderboard/lbRegistry";
+import { useRowPick } from "./leaderboard/RowPick";
 import type { ExportContext, ExportSource } from "../lib/strategyExport";
 
 /** One strategy's record as the route sends it: [date, net P&L, trades, winning trades] oldest first. */
@@ -234,10 +235,16 @@ export function DayDetailsButton({ sd, id, name, market, capital, basis, source,
         + "performance count.",
     },
   }), [id, name, cap, market, board, query, usd, why, source, src, given, risk]);
+  // its tick box and the combined view (26 Dec 2026): the same trades, days and capital as this panel's
+  const mark = useRef<HTMLSpanElement>(null);
+  const load = target.own.load;
+  const pick = useMemo<RowPick>(() => ({ board: `rank|${board}|${query}`, id, name, market, capital: cap || null,
+    capKind: given ? "account" : "position", usd, days: sd.days(id), load }), [board, query, id, name, market, cap, given, usd, sd, load]);
+  useRowPick(mark, sd.ready && board ? pick : null);
   if (!sd.ready) return null;
   return (<>
     {/* its own line under the strategy's name, wherever the page puts it */}
-    <span className="sdy-open-row" {...(name ? { "data-lb-name": name } : {})} {...(given ? { "data-lb-cap": String(cap) } : {})}
+    <span className="sdy-open-row" ref={mark} data-lb-pick="" {...(name ? { "data-lb-name": name } : {})} {...(given ? { "data-lb-cap": String(cap) } : {})}
       {...(market ? { "data-lb-mkt": market } : {})}>
       <button type="button" className={`sdy-open${className ? ` ${className}` : ""}`}
         title="Day-by-day P&L, equity curve, win rates, drawdown and projection"

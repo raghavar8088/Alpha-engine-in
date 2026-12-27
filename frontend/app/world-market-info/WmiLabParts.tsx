@@ -381,6 +381,9 @@ export function LabStyles() {
       .lab-sticky th:first-child, .lab-sticky td:first-child { left: 0; width: 48px; min-width: 48px; max-width: 48px;
         box-sizing: border-box; padding-left: 8px; padding-right: 8px; }
       .lab-sticky th:nth-child(2), .lab-sticky td:nth-child(2) { left: 48px; }
+      /* with the tick boxes of "See strategies together" in the first column, it is wider by their strip */
+      .lab-sticky[data-lbp] th:first-child, .lab-sticky[data-lbp] td:first-child { width: 76px; min-width: 76px; max-width: 76px; }
+      .lab-sticky[data-lbp] th:nth-child(2), .lab-sticky[data-lbp] td:nth-child(2) { left: 76px; }
       .lab-name { display: flex; flex-direction: column; gap: 1px; min-width: 190px; text-align: left; white-space: normal; }
       .lab-name small { color: var(--text-faint); font-family: var(--font-data); font-size: 10.5px; }
       .lab-matrix td { padding: 4px 6px; font-size: 11px; }

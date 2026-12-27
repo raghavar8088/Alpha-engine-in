@@ -654,6 +654,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
                   const dayCells = (more: boolean) => (
                     <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000}
+                      pick={{ board: `premium|${seg}|${locked ? study : "all"}`, name: acct?.name, market: b.market, net: b.pnl, trades: b.closed }}
                       extra={more ? (ds, st) => <MonthEquityTds id={key} label={`${id} ${acct?.name ?? ""}`} days={ds} state={st}
                         capital={acct?.capital || 1000000} money={inr} /> : undefined} />
                   );

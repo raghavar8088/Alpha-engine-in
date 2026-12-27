@@ -37,6 +37,9 @@ import {
   setLiveTradingKillSwitch,
   setLiveTradingStrategyEnabled,
 } from "../../lib/api";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { REAL_ANGEL } from "../../components/leaderboard/lbRegistry";
+import type { StripDay } from "../premium-strategies/dailyStrip";
 
 const REFRESH_MS = 15000;
 
@@ -83,6 +86,8 @@ const onNames = (desk: (LiveTradingSummary & CopyDesk) | null): string => {
 
 // the Strategy Data Export reads this desk's real Angel One trades through its rank board (7 Dec 2026)
 const LT_SOURCE: ExportSource = { kind: "rank", board: "live-trading", currency: "INR" };
+
+const NO_DAYS: StripDay[] = [];
 
 export default function LiveTradingPage() {
   const [summary, setSummary] = useState<LiveTradingSummary | null>(null);
@@ -633,6 +638,11 @@ export default function LiveTradingPage() {
                   {ranks && <RankTd board={ranks} id={s.strategy_id} />}
                   <td className="stratcell" style={{ textAlign: "left" }}
                     {...lbAttrs(s.strategy_id, LT_SOURCE, { name: s.name, capital: s.allocated_capital || undefined })}>
+                    {closed ? (
+                      <RowPickMark pick={{ board: "live-trading", id: s.strategy_id, name: s.name, market: s.category, capital: deskCap || null, capKind: "pool", words: REAL_ANGEL,
+                        days: stratDays?.[s.strategy_id] ?? NO_DAYS,
+                        load: () => Promise.resolve(toDbd(closed.filter((t) => t.strategy_id === s.strategy_id), positions.filter((p) => openStrategy(p) === s.strategy_id))) }} />
+                    ) : null}
                     <span className="sname">
                       {s.is_anti && <span className="anti">ANTI</span>}
                       {s.name}

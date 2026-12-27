@@ -29,6 +29,8 @@ import {
   type Strategy,
   type Summary,
 } from "../../lib/optionLive";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { REAL_ANGEL } from "../../components/leaderboard/lbRegistry";
 
 const POLL_MS = 10_000;
 const SLOW_POLL_MS = 60_000;
@@ -87,6 +89,7 @@ const secs = (iso: string | null | undefined): number | null => {
 
 /** A strategy's real trades as View all details reads them, newest first: a closed one on the IST day it closed with its
  *  net P&L after Angel's charges, an open one with its P&L now (it counts in no day). */
+const NO_DAYS: StripDay[] = [];
 function toDbd(closed: Position[], open: Position[]): DbdTrade[] {
   const side = (p: Position) => (p.leg === "SELL" ? -1 : 1);
   const live = open.map((p): DbdTrade => ({ id: p.id, date: "", open: true, pnl: p.unrealized_pnl ?? 0, sym: p.tradingsymbol,
@@ -369,6 +372,9 @@ export default function OptionLiveTradingPage() {
                   {s.strategies.map((x) => (
                     <tr key={x.book} className={x.on ? "" : "off"}>
                       <td className="ol-name">
+                        <RowPickMark pick={{ board: "option-live", id: x.book, code: x.acct, name: x.name, market: x.market_label, capital: x.real.capital || null, words: REAL_ANGEL,
+                          days: bookDays ? bookDays[x.book] ?? NO_DAYS : daysSt === "error" ? undefined : null, stamp: `${x.real.trades}|${x.real.open}`,
+                          load: async () => toDbd((await fetchClosed(1000)).positions.filter((p) => p.book === x.book), (s.open_positions ?? []).filter((p) => p.book === x.book)) }} />
                         <div><b>{x.acct}</b> <span className="ol-chip">{MKT[x.mkt] ?? x.mkt}</span></div>
                         <div className="ol-desc">{x.name}</div>
                         <div className="ol-dim">{x.channel}{x.channel ? " · " : ""}{x.market_label}</div>

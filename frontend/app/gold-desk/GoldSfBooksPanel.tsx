@@ -8,6 +8,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf } from "../../lib/dayReturns";
 import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskTag";
+import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { toTrade } from "../../components/leaderboard/positionTrades";
+import type { DbdTrade } from "../premium-strategies/dailyPnl";
 
 type PickInfo = { rank: number; strategy_id: string; name: string; timeframe: string; family: string; score: number;
   trades: number; win_rate: number; profit_factor: number | null; net_usd: number; t: number | null; bp: number | null };
@@ -62,6 +65,12 @@ const ist = (iso: string | null | undefined) =>
   !iso ? "—" : new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short",
     hour: "2-digit", minute: "2-digit", hour12: false });
 const WHY: Record<string, string> = { target: "Target", stoploss: "Stop", max_hold: "Hold limit", void: "Void (no price)" };
+
+/** One gold paper account's trades, closed and open (its P&L in rupees, its prices in dollars an ounce). */
+export async function goldTrades(books: "sf-books" | "top5", which: string): Promise<DbdTrade[]> {
+  const [c, o] = await Promise.all((["CLOSED", "OPEN"] as const).map((st) => apiFetch(`/api/gold-desk/${books}/positions?${which}&status=${st}&limit=1000`)));
+  return [...(c?.positions ?? []), ...(o?.positions ?? [])].map(toTrade);
+}
 
 export default function GoldSfBooksPanel() {
   const [ov, setOv] = useState<SfOverview | null>(null);
@@ -241,7 +250,10 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                   title="Show this account's positions">
                   <td className="l">{bandOf(a.band)?.label ?? a.band}</td>
                   <td>{a.rank}</td>
-                  <td className="l"><span className="sf-dim">{a.strategy_id}</span> {a.name}
+                  <td className="l">
+                    <RowPickMark pick={{ board: "gold-sf-books", id: a.id, code: a.strategy_id, name: a.name, market: "XAUTUSD", capital: a.capital, net: a.realized_pnl, trades: a.closed_positions,
+                      stamp: `${a.closed_positions}|${a.open_positions}`, load: () => goldTrades("sf-books", `account=${encodeURIComponent(a.id)}`) }} />
+                    <span className="sf-dim">{a.strategy_id}</span> {a.name}
                     <DeltaSubDeskTags list={subTags?.sf.get(a.strategy_id)} /></td>
                   <td className="l sf-dim">{`${a.pick.score.toFixed(1)} · ${a.pick.trades} trades · ${usd(a.pick.net_usd, true)}`}</td>
                   <td>{inr(a.equity)}</td>
