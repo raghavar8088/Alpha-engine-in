@@ -11,7 +11,9 @@ import { NNV_LIST } from "./niftyNewVideosData";
 export const PER = 10;                                  // versions of a strategy
 export const CAPITAL = 1_000_000;                       // rupees each
 export const MARKET = "NIFTY options";
-export const VERSIONS = NNV_LIST.length * PER;
+/** The strategies that have versions: the first 300, NB-001 to NB-300. The 100 added in the night of 27 December have none. */
+export const WITH: typeof NNV_LIST = NNV_LIST.filter((r) => r.test);
+export const VERSIONS = WITH.length * PER;
 const FILES = "1";                                      // changes with the files, so a browser never mixes two makes of them
 
 /** A version. `n`: its place, ten times its original's plus 0 to 9. */
@@ -37,7 +39,7 @@ type Hist = { seal: string; days: string[]; trades: number[]; wins: number[]; pn
 
 const istDay = (t: number) => new Date((t + 19800) * 1000).toISOString().slice(0, 10);
 const two = (n: number) => String(n).padStart(2, "0");
-export const verId = (n: number) => `${NNV_LIST[Math.floor(n / PER)].id}-O${two((n % PER) + 1)}`;
+export const verId = (n: number) => `${WITH[Math.floor(n / PER)].id}-O${two((n % PER) + 1)}`;
 
 /** Why a trade ended, in words: the engine's own reasons read as they are, the desk's codes by the page's labels. */
 const WHY: Record<string, string> = { stop: "Stop on the option's price", target: "Target on the option's price", signal: "Exit signal", time: "Time", "trailing stop": "Trailing stop" };
@@ -71,7 +73,7 @@ const asDbd = (t: NvTrade, i: number, sealed: boolean): DbdTrade => ({ id: `${t.
 
 function blank(x: Index): NvRow[] {
   return x.w.map((w, n) => {
-    const of = Math.floor(n / PER), o = NNV_LIST[of], id = verId(n);
+    const of = Math.floor(n / PER), o = WITH[of], id = verId(n);
     return { key: `${id}|NIFTY_OPT`, id, n, of, what: w.map((k) => x.say[k]).join(" · "), name: o.name, by: o.by, trades: 0, wins: 0, pnl: 0, won: 0, lost: 0, first: "", last: "", days: [], open: 0, openPnl: 0, seen: null, unseen: null };
   });
 }
@@ -92,7 +94,7 @@ export const loadTest = () => once("test", async (): Promise<NvTest> => {
 /** The originals over the same two years: a row each, nothing chosen or changed. Their days stand behind the versions' in the file, their trades have the number PER. */
 export const loadOriginals = () => once("originals", async (): Promise<{ days: string[]; rows: NvRow[] }> => {
   const [x, dy] = await Promise.all([file<Index>("index"), file<Days[]>("days")]), iso = (d: number) => (d < 0 ? "" : x.days[d]);
-  return { days: x.days, rows: x.of.map(([trades, pnl], i): NvRow => ({ key: `${NNV_LIST[i].id}|NIFTY_OPT`, id: NNV_LIST[i].id, n: i * PER, of: i, what: NNV_LIST[i].name, name: NNV_LIST[i].name, by: NNV_LIST[i].by, trades, wins: x.o.wins[i], pnl,
+  return { days: x.days, rows: x.of.map(([trades, pnl], i): NvRow => ({ key: `${WITH[i].id}|NIFTY_OPT`, id: WITH[i].id, n: i * PER, of: i, what: WITH[i].name, name: WITH[i].name, by: WITH[i].by, trades, wins: x.o.wins[i], pnl,
     won: x.o.won[i], lost: x.o.lost[i], first: iso(x.o.first[i]), last: iso(x.o.last[i]), days: stripOf(x, dy[x.w.length + i]), open: 0, openPnl: 0, seen: null, unseen: null })) };
 });
 export async function loadTestTrades(r: NvRow, original = false): Promise<DbdTrade[]> {
@@ -152,7 +154,7 @@ export async function loadPaper(had?: string): Promise<NvPaper | "same" | null> 
 }
 /** One version's paper trades: the finished days' from its strategy's text, today's from the newest. */
 export async function loadPaperTrades(r: NvRow, seal: string): Promise<DbdTrade[]> {
-  const f = seal ? await fresh<Cols>(NNV_LIST[r.of].id, seal) : null, out: DbdTrade[] = [];
+  const f = seal ? await fresh<Cols>(WITH[r.of].id, seal) : null, out: DbdTrade[] = [];
   f?.a.forEach((a, i) => { if (a === r.n % PER) out.push(asDbd(tradeOf(f, i, r.n), i, true)); });
   today?.a.forEach((a, i) => { if (a === r.n) out.push(asDbd(tradeOf(today!, i, r.n), i, false)); });
   return out;

@@ -15,8 +15,7 @@ import { RiskRankNote, RiskRankTd, RiskRankTh } from "./RiskRank";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import type { DbdTrade } from "./dailyPnl";
 import { MONTHS, inr, istTime, pct, price, rupees, tone } from "./format";
-import { NNV_LIST } from "./niftyNewVideosData";
-import { CAPITAL, MARKET, PER, loadOriginals, loadPaper, loadPaperTrades, loadTest, loadTestTrades, type NvEffect, type NvOrig, type NvRow, type NvTrade } from "./nnvVersionsData";
+import { CAPITAL, MARKET, PER, WITH, loadOriginals, loadPaper, loadPaperTrades, loadTest, loadTestTrades, type NvEffect, type NvOrig, type NvRow, type NvTrade } from "./nnvVersionsData";
 import type { RiskBoard, RiskInput, RiskRow, Tier } from "./rankEngine";
 import type { RankAnswer, RankAsk } from "./rankWorker";
 import { useRowSeen } from "./rowSeen";
@@ -112,7 +111,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
   useLayoutEffect(() => { setRowDays(cell.current, { days: r.days, capital: CAPITAL }); }, [r]);
   const pick = useMemo<RowPick>(() => ({ board: `premium-nnv-versions|${orig ? "originals" : test ? "backtest" : "paper28"}`, id: r.key, code: r.id, name: r.what, market: MARKET, capital: CAPITAL, words: test ? BACKTEST : PAPER,
     days: r.days, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, test, orig, load]);
-  const c = dayCounts(r.days), k = Math.max(m.days.length, 1), ret = (100 * r.pnl) / CAPITAL, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0, of = NNV_LIST[r.of];
+  const c = dayCounts(r.days), k = Math.max(m.days.length, 1), ret = (100 * r.pnl) / CAPITAL, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0, of = WITH[r.of];
   const strip = r.days.length ? <DayStrip days={r.days} max={boxes(r.days)} capital={CAPITAL} /> : <span className="dst-count">no trade</span>;
   const days = (more: boolean) => (<>
     {more ? (
@@ -186,7 +185,7 @@ export default function NnvVersions() {
       <div className="sg-subtabs sg-studytabs" role="tablist" aria-label="Backtest or paper trading">
         {tab("test", "Backtest", "last 2 years")}
         {tab("paper", "Paper trading", "from 28 Dec 2026")}
-        {tab("orig", `The ${NNV_LIST.length} originals' backtest`, "last 2 years")}
+        {tab("orig", `The ${WITH.length} originals' backtest`, "last 2 years")}
       </div>
       <Board key={mode} mode={mode} />
       <style jsx global>{`
@@ -260,7 +259,7 @@ function Board({ mode }: { mode: Mode }) {
   const target = useMemo<DbdTarget | null>(() => {
     const r = openKey ? byKey.get(openKey) : null;
     if (!r || !m || !board) return null;
-    const o = NNV_LIST[r.of], last = m.days[m.days.length - 1];
+    const o = WITH[r.of], last = m.days[m.days.length - 1];
     return { id: r.id, name: r.what, capital: CAPITAL, mkt: "NIFTY_OPT", market: MARKET, channel: r.by, stamp: m.tag, risk: risk?.key === r.key ? { row: risk.row, n: board.n } : undefined,
       own: test ? { load: () => m.load(r), trade: "backtest trade", until: last, basis: "the money the account starts with", source: "Backtest on saved one-minute NIFTY option prices; nothing here is live.",
         note: orig ? `Backtest, ${long(m.days[0])} to ${long(last)}, of the rule as the paper account ${r.id} plays it. Returns are the net P&L, after all charges, of all ${IN.format(r.trades)} trades, on ${rupees(CAPITAL)}. Good results in the past are no proof for the future.`
@@ -270,7 +269,7 @@ function Board({ mode }: { mode: Mode }) {
   const recent = useMemo(() => (m?.recent ?? []).filter((t) => of === "all" || Math.floor(t.n / PER) === Number(of)), [m, of]);
   const positions = useMemo(() => (m?.positions ?? []).filter((t) => of === "all" || Math.floor(t.n / PER) === Number(of)), [m, of]);
 
-  const total = NNV_LIST.length * PER, heading = orig ? `The ${NNV_LIST.length} originals` : `10 Optimized Versions${test ? "" : ", paper trading"}`;
+  const total = WITH.length * PER, heading = orig ? `The ${WITH.length} originals` : `10 Optimized Versions${test ? "" : ", paper trading"}`;
   if (err && !m) return <GlassPanel title={heading}><p className="ps-foot ps-neg">{err}</p></GlassPanel>;
   if (soon && !m) return (
     <GlassPanel title={heading} note="starts Monday 28 Dec 2026, 9:15">
@@ -291,7 +290,7 @@ function Board({ mode }: { mode: Mode }) {
       ...list.map((r) => {
         const q = board.rows[r.key], c = dayCounts(r.days), k = Math.max(m.days.length, 1), sum: Record<string, number> = {};
         r.days.forEach((d) => { sum[d.date.slice(0, 7)] = (sum[d.date.slice(0, 7)] ?? 0) + d.pnl; });
-        return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.what, NNV_LIST[r.of].id, r.name, r.by, MARKET, r.first, r.last, r.trades, c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1),
+        return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.what, WITH[r.of].id, r.name, r.by, MARKET, r.first, r.last, r.trades, c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1),
           r.trades ? fix((100 * r.wins) / r.trades, 1) : null, Math.round(r.pnl), ...(test ? [] : [Math.round(r.openPnl)]), ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), CAPITAL, fix((100 * r.pnl) / CAPITAL, 3), m.days.length,
           fix((100 * r.pnl) / CAPITAL / k, 4), fix(r.pnl / k), r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => Math.round(sum[x] ?? 0))];
       })]);
@@ -317,7 +316,7 @@ function Board({ mode }: { mode: Mode }) {
     <>
       <div className="ps-banner" role="note">
         <span className="ps-pill ps-pill-warn">{test ? "Backtest" : "Paper only"}</span>
-        {orig ? <span><b>{`The ${NNV_LIST.length} strategies as their paper accounts play them, on two years of real one-minute option prices. Nothing in them was chosen or changed by these results.`}</b>{` ${IN.format(up)} of ${IN.format(mine.length)} ended in profit. None is proven.`}</span> : test ? <span>
+        {orig ? <span><b>{`The ${WITH.length} strategies as their paper accounts play them, on two years of real one-minute option prices. Nothing in them was chosen or changed by these results.`}</b>{` ${IN.format(up)} of ${IN.format(mine.length)} ended in profit. None is proven.`}</span> : test ? <span>
           <b>{`Each version keeps its original's signals and changes one to four settings. They were chosen on the months from ${from} to ${seenTo}, so those months look good by design. The blue column, ${newFrom} to ${to}, was not used to choose them and is the honest one.`}</b>
           {` There they lost ${all.laterEach.replace("−", "")} an account, their originals ${all.origEach.replace("−", "")}. None is proven.`}
         </span> : <span><b>{`All ${IN.format(total)} versions trade on paper from 28 December 2026, each on its own account.`}</b>{" Their rules were fixed on 27 December 2026 and are not changed. No real money is used."}</span>}
@@ -334,7 +333,7 @@ function Board({ mode }: { mode: Mode }) {
       </div>
 
       {all.days.length > 0 && (
-        <GlassPanel title="Daily performance" note={`${orig ? "every strategy together" : of === "all" ? "every version together" : `the versions of ${NNV_LIST[Number(of)].id} together`}, ${test ? "backtest" : "paper trading"}`}>
+        <GlassPanel title="Daily performance" note={`${orig ? "every strategy together" : of === "all" ? "every version together" : `the versions of ${WITH[Number(of)].id} together`}, ${test ? "backtest" : "paper trading"}`}>
           <DayBlock days={all.days.slice(-60)} capital={all.cap} title={`All ${IN.format(mine.length)} together, ${all.days.length > 60 ? "the last 60 days" : "every day"}`} note={test ? "backtest" : "closed trades"} />
           <div className="nvv-cal"><DayCalendar days={all.days} months={3} money={shortRs} rest="each row's own calendar shows every month. k is thousand rupees, L is lakh" /></div>
           <p className="ps-foot">Each day adds up the net P&amp;L of every trade {orig ? "they" : "these versions"} took that day. Each row below has its own full calendar and curve.</p>
@@ -352,8 +351,8 @@ function Board({ mode }: { mode: Mode }) {
         <div className="ps-chips">
           <input className="nvv-in nvv-find" type="search" value={find} placeholder={`Find in all ${IN.format(mine.length)}, e.g. NB-014 or ${orig ? "Supertrend" : "trailing stop"}`} aria-label="Find by id or a word" onChange={(e) => go(setFind)(e.target.value)} />
           {!orig && <label className="nvv-pages">Versions of <select className="nvv-in" value={of} onChange={(e) => go(setOf)(e.target.value)}>
-            <option value="all">{`all ${NNV_LIST.length} strategies`}</option>
-            {NNV_LIST.map((o, i) => <option key={o.id} value={i}>{`${o.id} ${o.name}`}</option>)}
+            <option value="all">{`all ${WITH.length} strategies`}</option>
+            {WITH.map((o, i) => <option key={o.id} value={i}>{`${o.id} ${o.name}`}</option>)}
           </select></label>}
           <label className="nvv-pages">Order by <select className="nvv-in" value={by} onChange={(e) => go(setBy)(e.target.value as By)}>
             <option value="rank">Rank</option><option value="pnl">P&amp;L</option>{m.split && <option value="unseen">P&amp;L in the unseen months</option>}<option value="win">Win rate</option><option value="trades">Trades</option>
@@ -397,7 +396,7 @@ function Board({ mode }: { mode: Mode }) {
 
 function Effects({ list, seenTo, newFrom }: { list: NvEffect[]; seenTo: string; newFrom: string }) {
   return (
-    <GlassPanel title="What each change did to a trade" note={`the average over all ${NNV_LIST.length} strategies, against the original's trades`}>
+    <GlassPanel title="What each change did to a trade" note={`the average over all ${WITH.length} strategies, against the original's trades`}>
       <div className="ps-scroll"><table className="ps-table nvv-fx">
         <thead><tr><th>Change</th><th>Strategies tried</th><th>{`Rupees a trade, until ${seenTo}`}</th><th className="nvv-new">{`Rupees a trade, from ${newFrom} (unseen)`}</th></tr></thead>
         <tbody>{list.map((e) => <tr key={e.what}><td>{e.what}</td><td>{e.strategies}</td><td className={tone(e.seen)}>{inr(e.seen)}</td><td className={`nvv-new ${tone(e.unseen)}`}>{inr(e.unseen)}</td></tr>)}</tbody>

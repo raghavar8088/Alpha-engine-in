@@ -491,7 +491,7 @@ export default function PremiumStrategiesPage() {
       {tab === "indian" && indianView === "nnv" && (
         <>
           <Segments key="indian-nnv" market="indian" summary={summary} error={error} lockStudy="yt200_videos"
-            focus={{ seg: "in_options", study: "yt200_videos", at: 0 }} versions={{ label: "10 Optimized Versions, all 300", count: "3,000 on paper", view: <NnvVersions />, first: "the first 200, last 2 years" }} />
+            focus={{ seg: "in_options", study: "yt200_videos", at: 0 }} versions={{ label: "10 Optimized Versions, first 300", count: "3,000 on paper", view: <NnvVersions />, first: "the first 200, last 2 years" }} />
           <NiftyNewVideos />
         </>
       )}
