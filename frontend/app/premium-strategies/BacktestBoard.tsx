@@ -466,7 +466,7 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
   if (soon && !m) return (
     <GlassPanel title={heading} note={`starts ${kit.start}`}>
       <p className="ps-foot">{`${top ? `The ${size(view, true, kit)} Top Grade` : `All ${size(view, false, kit)}`} ${vers ? "versions" : "strategies"} are set up, each with its own fresh account. `}
-        They start paper trading on {kit.start}, and their trades show here every two minutes. No real money is used.</p>
+        They start paper trading on {kit.start}, and their trades show here every {kit.tab === "in_options" ? "two" : "five"} minutes. No real money is used.</p>
     </GlassPanel>
   );
   if (!m || !board) return <GlassPanel title={heading}><p className="ps-foot">{test ? "Loading the backtested results…" : "Loading the paper trades…"}</p></GlassPanel>;

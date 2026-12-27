@@ -1,7 +1,7 @@
 // The boards beside the backtest of the originals (27 Dec 2026, the owner's ask): the 10 optimized versions of each strategy over the same two years, and
 // the paper trading of both sets, from fresh accounts, since Monday 28 Dec 2026.
 //   the versions' two years   /fno-bt/v_*.bin, made on the owner's PC with the engine the paper trading uses (premium-paper-service/fno_versions)
-//   the paper trading         /api/premium-paper/live-versions/*.bin, which that job writes every two minutes of a session
+//   the paper trading         /api/premium-paper/live-versions/*.bin, which that job writes every two minutes of a session (the three newer tabs: every five minutes)
 // Every file is gzipped JSON. Nothing here can place an order.
 import { istDay, loadWho, ofBacktest, once, read, reasonOf, unzip, type BtRecent, type BtRow, type BtWho } from "./btData";
 import { KITS, type Kit } from "./btKits";
