@@ -269,3 +269,12 @@ paper since Monday 28 December 2026. This folder is the paper trading of both se
   this desk's rules. Bank Nifty joins once its option chain is recorded.
 - **Files.** `/data/intraday/fno_versions/*.bin`, served by the backend at `GET /api/premium-paper/live-versions/{name}` (read only).
 - Checks: `python fno_versions/test_fnv_live.py`.
+
+## 200 bitcoin strategies from YouTube and 10 optimized versions of each (`btc200/`, from 27 December 2026)
+
+2,200 paper accounts of Rs 10,00,000 each at 1x on Delta's BTCUSD, all from one minute (`btc200/start.py`); nothing before it is back-filled.
+
+- `s01.py` to `s09.py` the rules, `rows.py` the 200 accounts, `versions.py` the ten versions of each (chosen on 2017 to 24 Dec 2024 only; never re-tuned).
+- `desk.py` is one pass over all of them. It has a job of its own: `yv.sh`, started by `yv.cron` every five minutes in a small container with limits. The desk's own pass leaves these accounts out.
+- A version's trades are in `premium_trades` with `hide` and with their size as `paper_qty` (`qty` 0), so no real-money desk can copy one. Its results stand in its strategy's account, field `versions`.
+- Health: `premium_meta.status.groups.btc200`.

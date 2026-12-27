@@ -232,6 +232,11 @@ BYT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYT_START", "2026-12
 # The BTC Top Grades accounts, ten at normal size and the same ten at 10x (catalog.BTG; btc_top_grades.py; the owner's ask of 26 Dec 2026): flat
 # until this minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 BTG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BTG_START", "2026-12-26T18:15:00+00:00")).timestamp())
+# The two hundred bitcoin strategies from YouTube and the ten versions of each (catalog.YV; the package btc200; the owner's ask of 27 Dec 2026): all
+# flat until one minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
+from btc200.start import START_T as YV_START_T  # noqa: E402
+
+
 # The High Grade Strategies, ten accounts of NSE shares held for days (catalog.HG; high_grade.py; the owner's ask of 26 Dec 2026): flat until the next
 # session opens (Mon 28 Dec, 09:15 IST), then forward on NSE's official daily prices; nothing before it is back-filled.
 HG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HG_START", "2026-12-28T03:45:00+00:00")).timestamp())

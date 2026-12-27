@@ -28,6 +28,7 @@ import { G56B_START, G56_START } from "./gold56Start";
 import { GOLD20_START } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
+import { YV_START } from "./btcYoutube200Start";
 import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
@@ -105,7 +106,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -508,6 +509,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(SIT_START) ? "Starts" : "Since"} {istTime(Date.parse(SIT_START) / 1000)} IST</span>
           <span>{`These ten accounts buy and sell short NSE shares within the session from ${istTime(Date.parse(SIT_START) / 1000)} IST, ₹10,00,000 each, on the app's live 5-minute candles; nothing before that is back-filled. Each candle is worked out right after it ends, and a trade shows here within about 10 minutes. Expect one or two trades a day in an account. They are not proven: the backtest and the rules are `}<a href="#stocks-top">below the board</a>.</span>
+        </div>
+      ) : study === "btc_youtube_200" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(YV_START) ? "Starts" : "Since"} {istTime(Date.parse(YV_START) / 1000)} IST</span>
+          <span>{`These 200 accounts trade forward on Delta Exchange's live BTCUSD candles, day and night, from ${istTime(Date.parse(YV_START) / 1000)} IST: ₹10,00,000 each, no leverage, after Delta's fees, slippage and funding. Nothing before that is back-filled. A new trade shows here within about 10 minutes. `}{locked ? <>Their rules and videos are <a href="#btc-youtube-200-rules">below the board</a>; the ten versions of each are in the tab beside this one.</> : "Their rules, their videos and the ten versions of each are in the tab “Bitcoin from YouTube: 200 + 2,000 versions”."}</span>
         </div>
       ) : study === "btc_youtube" ? (
         <div className="ps-banner pd-wait" role="status">

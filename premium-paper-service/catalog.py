@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from btc200.rows import ROWS as _YV_ROWS
 from btc_youtube_rows import BEST50 as _BYT_BEST, CHANGED as _BYT_CHANGED, NAMES as _BYT_NAMES, TAUGHT as _BYT_TAUGHT
 from gold_futures_rows import NAMES as _GF_NAMES, ROWS as _GF_ROWS, WINNERS as _GF_WINNERS
 from gold_tuned_rows import NAMES as _TUNED_NAMES, ROWS as _TUNED_ROWS, TEN as _TUNED_TEN
@@ -2729,6 +2730,16 @@ from yt200.accounts import ROWS as _NB_ROWS  # noqa: E402
 
 for _no, _of, _name, _by, _kind in _NB_ROWS:
     ACCOUNTS.append(_a(_no, NB, f"NIFTY options: {_name}", f"{_by} (YouTube)", ("NIFTY_OPT", "V0")))
+# Two hundred more bitcoin strategies from YouTube on Delta's BTCUSD perpetual (27 Dec 2026, the owner: "i want 200 more bitcoin trading strategies,
+# extract from the youtube then add it to the premium strategy module for the paper trading"), the package btc200: videos none of the earlier sets had
+# read. The whole account behind every trade, no leverage, results reinvested. Later that day: "for one create 10 optimized version strategies, do it
+# for all the 200 strategies, then push all the strategies to the paper trading". The ten versions of each were chosen on 2017 to 2024 only; none is
+# proven, only the trades from their start on test them. They are not listed here: their results stand in their strategy's account (field `versions`).
+# Their own job runs all of them, btc200/desk.py, started by btc200/yv.sh every five minutes.
+YV = "btc_youtube_200"
+for _id, _rule, _tf, _name, _chan, _video in _YV_ROWS:
+    ACCOUNTS.append(_a(_id, YV, _name, f"YouTube, {_chan}", ("BTCUSD", _tf)))
+    ACCOUNT_MONEY[_id] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

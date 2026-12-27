@@ -77,6 +77,7 @@ SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";
 SOURCE_LABEL.gold_month_top20_10x = "Top 20 gold strategies of the month at 10x";
 SOURCE_LABEL.triple_t = "Triple T, held longer (BTC and ETH)";
 SOURCE_LABEL.btc_youtube = "Bitcoin from YouTube: best 60 (BTC)";
+SOURCE_LABEL.btc_youtube_200 = "Bitcoin from YouTube: 200 more (BTC)";
 SOURCE_LABEL.high_grade = "High Grade Strategies";
 SOURCE_LABEL.stocks_intraday_top10 = "Stocks Intraday Top 10";
 SOURCE_LABEL.cupid_share = "Cupid stocks day trading";

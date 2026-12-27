@@ -300,6 +300,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "BTG", None):   # the BTC Top Grades accounts: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BTG_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "YV", None):    # the two hundred bitcoin strategies from YouTube: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.YV_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "HG", None):    # the High Grade Strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.HG_START_T, timezone.utc)
@@ -513,7 +516,7 @@ def _refresh(db, group: str, info: dict) -> None:
             t["unrealised"] += s["unrealised"]
         books[a.id] = rows
     recent: dict = {}
-    taken = {"$or": [{"qty": {"$gt": 0}}, {"paper_qty": {"$gt": 0}}]}
+    taken = {"$or": [{"qty": {"$gt": 0}}, {"paper_qty": {"$gt": 0}}], "hide": None}      # hide: the versions of the 200 bitcoin strategies (btc200/desk.py)
     for d in db.premium_trades.find({"open": False, "mkt": {"$nin": hidden}, **taken}, {"_id": 0}).sort("exit_t", -1).limit(800):
         seg = SEGMENT.get(d.get("mkt"), "global")
         if len(recent.setdefault(seg, [])) < 40:

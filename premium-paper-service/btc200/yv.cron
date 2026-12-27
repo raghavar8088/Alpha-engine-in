@@ -1,0 +1,2 @@
+# The two hundred bitcoin strategies from YouTube and their optimized versions on paper: two minutes after every five-minute candle, day and night.
+2-59/5 * * * * /home/ubuntu/btc200/yv.sh >> /home/ubuntu/btc200/job.log 2>&1

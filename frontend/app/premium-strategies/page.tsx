@@ -40,6 +40,7 @@ const DeltaOptions = dynamic(() => import("./DeltaOptions"), { ssr: false, loadi
 const HistTop10 = dynamic(() => import("./HistTop10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the history test's backtests…</p> });
 const Bx02Top5 = dynamic(() => import("./Bx02Top5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the BX-02 versions' backtests…</p> });
 const GoldTop20 = dynamic(() => import("./GoldTop20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the month&apos;s table at 10x…</p> });
+const BtcYoutube200 = dynamic(() => import("./BtcYoutube200"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 200 strategies and their versions…</p> });
 const BtcYoutube = dynamic(() => import("./BtcYoutube"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin strategies&apos; tables…</p> });
 const TripleT = dynamic(() => import("./TripleT"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Triple T backtest…</p> });
 const HighGradeGold = dynamic(() => import("./HighGradeGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the ten…</p> });
@@ -194,7 +195,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"yv" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -345,6 +346,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Crypto views">
           <button role="tab" aria-selected={cryptoView === "accounts"} className={`ps-chip${cryptoView === "accounts" ? " on" : ""}`} onClick={() => setCryptoView("accounts")}>
             All crypto paper accounts{cryptoBooks.all ? ` · ${cryptoBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={cryptoView === "yv"} className={`ps-chip${cryptoView === "yv" ? " on" : ""}`} onClick={() => setCryptoView("yv")}>
+            Bitcoin from YouTube: 200 + 2,000 versions (new)
           </button>
           <button role="tab" aria-selected={cryptoView === "tpo"} className={`ps-chip${cryptoView === "tpo" ? " on" : ""}`} onClick={() => setCryptoView("tpo")}>
             Top Performers BTC Options Backtesting (new){cryptoBooks.btc_option_top_performers ? ` · ${cryptoBooks.btc_option_top_performers}` : ""}
@@ -571,6 +575,13 @@ export default function PremiumStrategiesPage() {
           <Segments key="gold-dxo" market="gold" summary={summary} error={error} lockStudy="youtube_delta_options" />
           <DeltaOptions und="XAUT" />
         </>
+      )}
+      {/* Bitcoin from YouTube, 200 more (27 Dec 2026, the owner's ask): two hundred strategies from videos no earlier set had read and ten optimized
+          versions of each, all on paper: the live board of the strategies with their rules and videos, and the board of the versions. */}
+      {tab === "crypto" && cryptoView === "yv" && (
+        <BtcYoutube200 summary={summary}>
+          <Segments key="crypto-yv" market="crypto" summary={summary} error={error} lockStudy="btc_youtube_200" />
+        </BtcYoutube200>
       )}
       {/* Bitcoin from YouTube (25 Dec 2026, the owner's ask on its two tables of the 142-strategy study): the best version of each of fifty strategies
           and the ten best as taught: the live board for their sixty accounts, then the tables and the rules. */}
