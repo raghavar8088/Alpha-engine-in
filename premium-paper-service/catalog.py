@@ -2698,6 +2698,18 @@ _SIT_IN = (                                           # the strategy that leads 
 for _n, (_lead, _words, _many, _kinds) in enumerate(_SIT_IN, 1):
     ACCOUNTS.append(_a(f"SIT-{_n:02d}", SIT, f"Stocks Intraday {_n}, {_words} ({_lead}) first: {_many} versions of {_kinds} strategies",
                        f"NSE intraday search, #{_n} of round 1,350", ("NSE5S", "round 1350")))
+# Cupid Ltd (27 Dec 2026, the owner: "add these cupid strategies to paper trading"), cupid_share.py: the five rules of the Cupid share report's trading plan,
+# on the one share. Each account puts its whole money in one position, long only, nothing borrowed; four hold for days, CUP-05 is out by 15:15. As tested on
+# NSE's prices after costs: +1,703%, +899%, +5,909%, +210% and +70.6% (each over its own years: the page says which), and simply holding the share made
+# more. Not proven: one share, looked at after it had risen. A market key and a cycle group of their own: no pass of the share pools runs them.
+CUP = "cupid_share"
+MONEY["CUPID"] = Money("cupid", margin=1.0, step=1, max_open=1, overnight=True, notional_pct=1.0)          # each trade states its own shares
+LABEL["CUPID"] = "NSE: Cupid"
+for _id, _words, _when in (
+        ("CUP-01", "Above the 50-day average", "holds for months"), ("CUP-02", "Dip to the 21-day average", "holds up to 20 days"),
+        ("CUP-03", "New 1-year high", "holds for months"), ("CUP-04", "Two-day panic, RSI(2) under 10", "holds a few days"),
+        ("CUP-05", "First-hour breakout", "inside the day")):
+    ACCOUNTS.append(_a(_id, CUP, f"Cupid {int(_id[-2:])}, {_words}: {_when}", "Cupid share report, 27 Dec 2026", ("CUPID", "v1")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

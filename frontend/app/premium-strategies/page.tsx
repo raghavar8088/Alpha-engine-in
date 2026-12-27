@@ -19,6 +19,7 @@ import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segmen
 import { GOLD_WINNERS, GOLD_WINNER_IDS } from "./goldWinnersIds";
 import { HG } from "./highGradeStart";
 import { SIT } from "./stocksTopStart";
+import { CUP } from "./cupidStart";
 import { HGG } from "./highGradeGoldData";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
@@ -58,6 +59,7 @@ const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: 
 const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the NIFTY option videos&apos; backtest…</p> });
 const HighGrade = dynamic(() => import("./HighGrade"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the High Grade Strategies&apos; orders…</p> });
 const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Stocks Intraday Top 10&apos;s backtest…</p> });
+const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Cupid strategies…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -657,11 +659,13 @@ export default function PremiumStrategiesPage() {
       )}
       {/* All Indian paper accounts: Options & F&O, Equity intraday and Equity daily each carry the 100-channel Indian list
           as a sub-tab (6 Dec 2026, the owner's ask): the same board as Intraday Stocks > Version 2, on that market; that tab
-          stays where it is, and the list's strategies stay on All strategies too. */}
+          stays where it is, and the list's strategies stay on All strategies too. Equity daily also has "Stocks level day trading", one
+          tab per share inside it (27 Dec 2026, the owner's ask). Cupid: what each of its five strategies does next, their live board, Rs 10 lakh
+          each, no leverage, then the share's chart, the rules and the backtest. */}
       {((tab === "indian" && indianView === "accounts") || (tab === "crypto" && cryptoView === "accounts") || (tab === "gold" && goldView === "accounts") || tab === "global") && (
         <Segments key={`${tab}-${focus?.at ?? 0}`} market={tab} summary={summary} error={error} focus={focus}
           deltaLive={tab === "crypto" || tab === "gold"}
-          studyTab={tab === "indian" ? {
+          studyTabs={tab === "indian" ? [{
             study: "youtube_v2", label: "Version 2 · the 100-channel Indian list", segs: ["in_options", "in_equity", "in_equity_daily"],
             note: (
               <p className="ps-foot">
@@ -669,7 +673,10 @@ export default function PremiumStrategiesPage() {
                 <button className="ps-chip" onClick={() => setIndianView("india2")}>Version 2 · 100-channel Indian list (new)</button>
               </p>
             ),
-          } : undefined} />
+          }, {
+            study: CUP, label: "Cupid stocks day trading", group: "Stocks level day trading", segs: ["in_equity_daily"],
+            note: <CupidShare summary={summary} part="next" />, below: <CupidShare summary={summary} part="more" />,
+          }] : undefined} />
       )}
 
       {/* The study tabs (2 Dec 2026, the owner's ask): each opens on the live trading board of its own strategies, one chip

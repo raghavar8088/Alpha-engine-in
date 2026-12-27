@@ -52,6 +52,7 @@ SEGMENT = {"NIFTY": "in_options", "BANKNIFTY": "in_options", "NIFTY_D": "in_opti
 FEED_OF = {"XAUTUSD": "XAUUSD", "BTC_SPOT": "BTCUSD", "VWAP": "NSE", "NSE15": "NSE", "NSE5": "NSE", "MIRROR15": "NSE"}
 SEGMENT["NIFTY_OPTS"] = "in_options"          # Version 2's sold option books
 FEED_OF["NIFTY_OPTS"] = "NIFTY_OPT"
+SEGMENT["CUPID"], FEED_OF["CUPID"] = "in_equity_daily", "NSE"          # the five Cupid strategies: one share, full money
 SEGMENT["NSE5S"], FEED_OF["NSE5S"] = "in_equity", "NSE"          # the Stocks Intraday Top 10: shares inside the session, no leverage
 # The Delta-options books (dx_desk): real BTC and XAUT option quotes, recorded every minute by dx_chain.py
 SEGMENT["BTC_OPT"] = "crypto"
@@ -298,6 +299,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "SIT", None):   # the Stocks Intraday Top 10: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.SIT_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "CUP", None):   # the five Cupid strategies: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.CUP_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "BYT", None):   # the sixty bitcoin strategies from YouTube: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BYT_START_T, timezone.utc)
@@ -382,6 +386,9 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         if now.timestamp() > sig["until"]:
             return "stale", f"The evening job has brought nothing new since {sig['last']}: no later day of these accounts is known here yet."
         return sig["hg"][0], sig["hg"][1]
+    if a.source == getattr(C, "CUP", None):       # the five Cupid strategies: the words of their last pass, the first orders already before the start
+        import cupid_share
+        return cupid_share.state(sig, now, (fd or {}).get("state") == "live")
     if now < start:
         return "waiting", f"Starts {start.astimezone(IST).strftime('%d %b, %H:%M IST')}; nothing is back-filled before that."
     if a.source == getattr(C, "SIT", None):       # the Stocks Intraday Top 10: their own job's word

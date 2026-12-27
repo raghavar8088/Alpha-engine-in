@@ -29,6 +29,7 @@ import { BYT_START } from "./btcYoutubeStart";
 import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
+import { CUP, CUP_START } from "./cupidStart";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { HGG, HGG_START } from "./highGradeGoldData";
@@ -89,15 +90,17 @@ export type SegFocus = { seg: SegId; study: string; book?: string; at: number };
 /** A study's own sub-tab inside some of a market's sub-tabs (6 Dec 2026, the owner's ask: All Indian paper accounts'
  *  Options & F&O, Equity intraday and Equity daily carry "Version 2 · the 100-channel Indian list"). Beside "All
  *  strategies" (the board as before, the study's strategies included) it shows the same board locked to that study, as
- *  the study's own tab does; `note` shows under the row while it is on. */
-export type StudyTab = { study: string; label: string; segs: SegId[]; note?: ReactNode };
+ *  the study's own tab does; `note` shows under the row while it is on, `below` under the board. Tabs with a `group` sit in
+ *  a second row, behind a tab with the group's name (27 Dec 2026, the owner's ask: Equity daily > Stocks level day trading >
+ *  Cupid stocks day trading). */
+export type StudyTab = { study: string; label: string; segs: SegId[]; group?: string; note?: ReactNode; below?: ReactNode };
 /** The Premium Strategies page's own boards (9 Dec 2026, the owner's ask): Daily performance, Win days, Loss days and
  *  Win/Loss % also right after Trades (they stay at the end too), and the Status cell also gives the strategy's trading
  *  days and win rate. premium-strategies/page.tsx turns it on for every board it shows, its study tabs' included; the
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -107,6 +110,8 @@ const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping l
 const BTG_NOTE = "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-minute candles. Costs as on Delta: 0.05% a market order and 0.02% a limit order, plus 18% GST; slippage 0.01%, at a stop 0.035%; funding every 8 hours.";
 /** The Stocks Intraday Top 10's own board: the same NSE candles, without the leverage the other intraday share accounts use. */
 const SIT_NOTE = "The 200 NSE shares with the highest turnover, as far as the app has live candles for them, on 5-minute candles, with Angel One's intraday charges and slippage. Every position closes by 15:10. No leverage: everything an account holds together is never worth more than its money.";
+/** The five Cupid strategies' own board: one share, paid in full; Cupid 5 trades inside the day. */
+const CUP_NOTE = "One share: Cupid Ltd on NSE, on the exchange's official daily prices and the app's live 5-minute candles. Costs are 0.35% for a buy and a sale when a position is held for days, and 0.15% inside the day. Every position is paid in full: no leverage.";
 const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
     label: "Options & F&O",
@@ -427,7 +432,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
   return (
     <div className="sg-seg">
-      <p className="sg-note">{btg ? BTG_NOTE : study === SIT ? SIT_NOTE : def.note}</p>
+      <p className="sg-note">{btg ? BTG_NOTE : study === SIT ? SIT_NOTE : study === CUP ? CUP_NOTE : def.note}</p>
       {study === "youtube_delta_options" ? ((() => {
         // A start per list of the owner's (deltaOptionsStarts.ts, the desk's settings.dxo_start): DXG- gold, DXB- bitcoin.
         const own = Object.entries(DX_STARTS).filter(([id]) => id.startsWith(seg === "gold" ? "DXG-" : "DXB-"));
@@ -477,6 +482,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(HG_START) ? "Starts" : "Since"} {istTime(Date.parse(HG_START) / 1000)} IST</span>
           <span>{`These ten accounts trade NSE shares forward from ${istTime(Date.parse(HG_START) / 1000)} IST, ₹10,00,000 each, on NSE's official daily prices, after 0.25% costs a side; nothing before that is back-filled. They decide after each close and trade at the next session; a day's trades show here the same evening, once NSE has published its prices. The orders for the next session and the backtest are `}<a href="#high-grade-orders">below the board</a>.</span>
+        </div>
+      ) : study === CUP ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(CUP_START) ? "Starts" : "Since"} {istTime(Date.parse(CUP_START) / 1000)} IST</span>
+          <span>{`These five accounts trade only the Cupid share, forward from ${istTime(Date.parse(CUP_START) / 1000)} IST, ₹10,00,000 each; nothing before that is back-filled. Four hold for days and trade at the market's opening price; one buys and sells within the day. A trade shows here within about 10 minutes. They are not proven: `}{locked ? <>the chart, the rules and the backtest are <a href="#cupid-share">below the board</a></> : "what each does next, the rules and the backtest are in Stocks level day trading › Cupid stocks day trading"}.</span>
         </div>
       ) : study === SIT ? (
         <div className="ps-banner pd-wait" role="status">
@@ -585,7 +595,8 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         </div>
       ) : null}
 
-      <GlassPanel title="Market data" note="where each price comes from, and how fresh it is">
+      {/* the Cupid accounts do not use this market's feed: the table above their board gives the last price and its time */}
+      {!(locked && study === CUP) && <GlassPanel title="Market data" note="where each price comes from, and how fresh it is">
         <div className="sg-feeds">
           {(btg ? ["BTCUSD"] : def.feeds).map((f) => <FeedCard key={f} id={f} f={status.feeds?.[f]} now={now} />)}
           {seg === "crypto" && !btg && <RecorderCard r={status.recorder} now={now} />}
@@ -594,7 +605,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           A feed is <b>stale</b> when no new bar has arrived for a while; its strategies then stop instead of trading on old prices, and nothing is ever substituted for a missing price.
           Paper only: these prices drive simulated trades, and no order is ever sent to a broker or an exchange.
         </p>
-      </GlassPanel>
+      </GlassPanel>}
 
       {!locked && (
         <div className="ps-chips sg-studies" role="group" aria-label="Study">
@@ -746,13 +757,13 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   );
 }
 
-export default function Segments({ market, summary, error, focus, lockStudy, studyTab, deltaLive }: {
+export default function Segments({ market, summary, error, focus, lockStudy, studyTabs, deltaLive }: {
   market: MarketTab; summary: Summary | null; error: string | null; focus?: SegFocus | null;
   // one study's own tab (1 Dec 2026, the gold studies): the same board, that study's strategies only, no study filter;
   // each rank stays its place among every strategy of the market
   lockStudy?: string;
-  // one study's own sub-tab inside the sub-tabs it names (6 Dec 2026, StudyTab); a board without it is as before
-  studyTab?: StudyTab;
+  // studies' own sub-tabs inside the sub-tabs they name (6 Dec 2026, StudyTab); a board without them is as before
+  studyTabs?: StudyTab[];
   // "Part of Delta Live" under a strategy the Delta Exchange Live Trading module lists (7 Dec 2026): the Premium
   // Strategies page's Crypto and Gold boards set it; a board without it is as before (deltaLiveMark.tsx)
   deltaLive?: boolean;
@@ -769,16 +780,16 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const study = lockStudy ?? studyPicked;
   // A book opened from a link shows its trades once, on its own sub-tab; switching sub-tabs drops it.
   const [pendingBook, setPendingBook] = useState<string | null>(focus?.book ?? null);
-  // The study's own sub-tab, picked: it holds across the sub-tabs that carry it (StudyTab).
-  const [inTab, setInTab] = useState(false);
+  // The study whose own sub-tab is picked: it holds across the sub-tabs that carry it (StudyTab).
+  const [inTab, setInTab] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(t);
   }, []);
   const seg = segs.includes(sub) ? sub : segs[0];
-  const tabHere = !lockStudy && !!studyTab && studyTab.segs.includes(seg);
-  const tabStudy = tabHere && inTab && studyTab ? studyTab.study : null;
+  const tabsHere = lockStudy ? [] : (studyTabs ?? []).filter((t) => t.segs.includes(seg));
+  const tabOn = tabsHere.find((t) => t.study === inTab);
 
   if (error && !summary) return <GlassPanel title="Paper trading"><p className="ps-foot ps-neg">Could not read the paper desk: {error}</p></GlassPanel>;
   if (!summary) return <GlassPanel title="Paper trading"><p className="ps-foot">Loading the desk…</p></GlassPanel>;
@@ -792,9 +803,14 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const deskMin = at ? Math.round((now - Date.parse(at)) / 60000) : null;
   // A study's own tab shows only the sub-tabs where that study has strategies (2 Dec 2026).
   const segsShown = lockStudy ? segs.filter((s) => s === seg || countIn(s) > 0) : segs;
-  // the study's strategies in this sub-tab, for its own sub-tab's count
-  const inStudyTab = studyTab ? Object.entries(status.books ?? {}).reduce((n, [id, bs]) => n
-    + (srcOf[id] === studyTab.study ? bs.filter((b) => b.segment === seg).length : 0), 0) : 0;
+  // a study tab: its count is the strategies in this sub-tab, of its study or (a group's tab) of every study in the group
+  const tabButton = (label: string, on: boolean, tabs: StudyTab[]) => (
+    <button key={label} role="tab" aria-selected={on} className={`sg-subtab${on ? " on" : ""}`}
+      onClick={() => { setInTab(tabs[0].study); setPendingBook(null); }}>
+      {label}<span className="sg-count">{Object.entries(status.books ?? {}).reduce((n, [id, bs]) => n
+        + (tabs.some((t) => t.study === srcOf[id]) ? bs.filter((b) => b.segment === seg).length : 0), 0)}</span>
+    </button>
+  );
   return (
     <>
       {segsShown.length > 1 && (
@@ -807,19 +823,22 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
           ))}
         </div>
       )}
-      {at && tabHere && studyTab && (
+      {at && tabsHere.length > 0 && (
         <>
           <div className="sg-subtabs sg-studytabs" role="tablist" aria-label={`${SEG[seg].label}: which strategies`}>
-            <button role="tab" aria-selected={!tabStudy} className={`sg-subtab${tabStudy ? "" : " on"}`}
-              onClick={() => { setInTab(false); setPendingBook(null); }}>
+            <button role="tab" aria-selected={!tabOn} className={`sg-subtab${tabOn ? "" : " on"}`}
+              onClick={() => { setInTab(null); setPendingBook(null); }}>
               All strategies<span className="sg-count">{status.segments?.[seg]?.books ?? 0}</span>
             </button>
-            <button role="tab" aria-selected={!!tabStudy} className={`sg-subtab${tabStudy ? " on" : ""}`}
-              onClick={() => { setInTab(true); setPendingBook(null); }}>
-              {studyTab.label}<span className="sg-count">{inStudyTab}</span>
-            </button>
+            {tabsHere.filter((t) => !t.group).map((t) => tabButton(t.label, t === tabOn, [t]))}
+            {[...new Set(tabsHere.flatMap((t) => t.group ?? []))].map((g) => tabButton(g, tabOn?.group === g, tabsHere.filter((t) => t.group === g)))}
           </div>
-          {tabStudy && studyTab.note}
+          {tabOn?.group && (
+            <div className="sg-subtabs sg-studytabs sg-grouptabs" role="tablist" aria-label={tabOn.group}>
+              {tabsHere.filter((t) => t.group === tabOn.group).map((t) => tabButton(t.label, t === tabOn, [t]))}
+            </div>
+          )}
+          {tabOn?.note}
         </>
       )}
       {!at ? (
@@ -835,9 +854,10 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
-          <SegmentView key={tabStudy ? `${seg}|${tabStudy}` : seg} seg={seg} summary={summary} now={now} study={tabStudy ?? study}
-            setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabStudy} deltaPicks={deltaPicks}
+          <SegmentView key={tabOn ? `${seg}|${tabOn.study}` : seg} seg={seg} summary={summary} now={now} study={tabOn?.study ?? study}
+            setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabOn} deltaPicks={deltaPicks}
             subTags={subTags} pagePicks={pagePicks} />
+          {tabOn?.below}
         </>
       )}
       <style jsx global>{`
@@ -868,6 +888,7 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
         .sg-states { align-self: center; font-size: 12px; color: var(--text-faint); }
         .sg-studies { align-items: center; }
         .sg-studytabs { padding-left: 12px; border-left: 2px solid var(--panel-border); }
+        .sg-grouptabs { margin-left: 14px; }
         .sg-chiplabel { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint); margin-right: 2px; }
         .sg-table td { vertical-align: top; }
         .sg-table th:nth-child(2), .sg-table th:nth-child(3) { text-align: left; }

@@ -2142,9 +2142,44 @@ def _run_stocks_top(db) -> dict:
         return {f"{i}|NSE5S": str(exc)[:200] for i in ids}
 
 
+def _run_cupid(db, now: datetime) -> dict:
+    """The five strategies on the Cupid share (cupid_share.py, 27 Dec 2026), worked out again from their start at every pass, from NSE's official days and the
+    candles kept in the desk's own folder; written only when something changed. A result that does not know a trade already sealed here is refused. Its own
+    function, so a fault here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("cupid")]
+    if not ids:
+        return {}
+    try:
+        import cupid_share as CUP
+        import settings as _ST
+        start = datetime.fromtimestamp(_ST.CUP_START_T, _ST.IST).date().isoformat()
+        res = CUP.news(_ST.DATA, _ST.INTRADAY, start, now.astimezone(_ST.IST), F.today_bars)
+        sig = CUP.signature(res)
+        if sig == L.signature(db, "cupid_share"):
+            return {}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True}, {"_id": 1})}
+            if sealed - {d["_id"] for d in res["docs"][i]}:
+                raise RuntimeError("trades are recorded that the new result does not know: nothing is changed")
+            if any(d["date"] < start for d in res["docs"][i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, CUP.MARKET, res["docs"][i], start, res["final"][i], True)
+            R.LAST_SIGNALS[f"{i}|{CUP.MARKET}"] = res["signals"][i]
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {"cupid_share": res["page"]}}, upsert=True)
+        L.set_signature(db, "cupid_share", sig)
+        log.info("cupid: %s, %d trades, %s", res["page"]["today"] or res["page"]["last"], sum(len(x) for x in res["docs"].values()),
+                 {i: res["signals"][i]["cup"][0] for i in ids})
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("cupid share")
+        return {f"{i}|CUPID": str(exc)[:200] for i in ids}
+
+
 def run_index_and_shares(db, now: datetime) -> dict:
-    """The index pass, and before it the Stocks Intraday Top 10's news: the pass itself is as it was."""
-    errors = _run_stocks_top(db)
+    """The index pass, and before it the Stocks Intraday Top 10's news and the five Cupid strategies: the pass itself is as it was."""
+    errors = {**_run_stocks_top(db), **_run_cupid(db, now)}
     info = run_index(db, now)
     return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
 

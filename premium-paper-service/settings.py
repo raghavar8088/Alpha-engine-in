@@ -238,6 +238,9 @@ HGG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_START", "2026-12
 # The Stocks Intraday Top 10, ten accounts of NSE shares inside the session, no leverage (catalog.SIT; stocks_top.py; the owner's ask of 27 Dec 2026):
 # flat until the next session opens (Mon 28 Dec, 09:15 IST), then forward on the app's live 5-minute candles; nothing before it is back-filled.
 SIT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_SIT_START", "2026-12-28T03:45:00+00:00")).timestamp())
+# The five Cupid strategies on the share itself (catalog.CUP; cupid_share.py; the owner's ask of 27 Dec 2026): flat until the next session opens
+# (Mon 28 Dec, 09:15 IST), then forward on the app's live 5-minute candles and NSE's official days; nothing before it is back-filled.
+CUP_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CUP_START", "2026-12-28T03:45:00+00:00")).timestamp())
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

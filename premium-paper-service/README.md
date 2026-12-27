@@ -189,3 +189,29 @@ proven, and never re-tuned on paper results.
 - Checks: `SIT_TEST_RESULTS=<folder of result_<day>_<hhmm>.json> python test_stocks_top.py` (three simulated sessions with late and missing candles through
   the ledger: money to the rupee, no recorded trade changes, a job that stays away, broken results). Against the search's own backtest program the whole job
   gave the same money in all ten accounts on 14-18 December 2026 (largest gap 0.06%). On the server it made the same trades for 24 December as on the PC.
+
+## The Cupid share: CUP-01 to CUP-05 (source `cupid_share`)
+
+Five strategies on one share, Cupid Ltd (NSE: CUPID), Rs 10 lakh each, from `settings.CUP_START_T` (Mon 28 Dec 2026, 09:15 IST). They are the trading plan of the
+Cupid share report of 27 December 2026: above the 50-day average, a dip to the 21-day average, a new 1-year high, RSI(2) under 10, and the first-hour breakout
+(the only one inside the day). Each account puts its whole money in one position, long only, nothing borrowed; costs are 0.35% a round trip, 0.15% inside the
+day. Not proven: one share, looked at after it had risen almost 100 times, and simply holding it made more than any of the five. Never re-tuned on paper results.
+
+On the page: Premium Strategies > Indian Market > All Indian paper accounts > Equity daily > Stocks level day trading > Cupid stocks day trading (the owner's ask,
+27 December 2026).
+
+- **No job of its own.** `cupid_share.py` works all five out again from their start at every index pass (`cycle._run_cupid`, about 30 ms), from kept prices alone, so
+  there is no state that could be lost or drift. The accounts have a market key of their own (`CUPID`) and a cycle group no pass runs, so the share pools never
+  touch them.
+- **Prices.** `cupid_share_seed.npz` holds NSE's official daily prices from 2020 to 24 December 2026, adjusted for the splits and bonuses of 2024 and 2026. After it, each
+  day's official row comes from the files the High Grade Strategies' job keeps, else from NSE itself (from 19:30, at most every 25 minutes), and counts only if
+  its "previous close" is the close before. NSE's list of corporate actions names splits and bonuses ahead. The live 5-minute candles count as they were first
+  seen. All of it is in `/data/premium/cupid_share` (`days.json`, `candles/<day>.json`).
+- **In the evening** the day's candles are checked against NSE's row and the exchange's own candles. A day with holes, false prices or no feed is worked out again from
+  the exchange's candles in the backend's store, else from Yahoo's, so CUP-05's trade of such a day can still change until then; trades are sealed once the
+  day is settled. The four others take NSE's official opening price as soon as it is in; until then the first candle's open stands for it.
+- **What stops them.** A missing first candle, an opening far from the last close that nobody announced, or a missing official row of the day before: the trades
+  wait for NSE's file and the row says so. A result that does not know a sealed trade is refused.
+- Checks: `CUP_TEST_DATA=<sample.json> python test_cupid_share.py` (28 real sessions pass by pass through the ledger). On 430 real sessions of April 2025 - December 2026,
+  with the bonus of March 2026 among them, pass by pass gave the same trades as the whole period in one go, also with missing candles, days without a feed and late
+  files; and the four day rules and CUP-05 make exactly the trades of the study.
