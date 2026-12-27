@@ -63,6 +63,7 @@ const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: ()
 const Cupid264 = dynamic(() => import("./Cupid264"), { ssr: false, loading: () => <p className="ps-foot">Loading the backtested results…</p> });
 const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Cupid strategies…</p> });
 const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 strongest shares…</p> });
+const NiftyNewVideos = dynamic(() => import("./NiftyNewVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the new videos…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import IndexV2 from "./IndexV2";
@@ -196,7 +197,7 @@ export default function PremiumStrategiesPage() {
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<"hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "nnv" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -215,6 +216,7 @@ export default function PremiumStrategiesPage() {
   const ndCount = (summary?.accounts ?? []).filter((a) => a.source === "nd186_versions").length;
   const dwCount = (summary?.accounts ?? []).filter((a) => a.source === "dw_scalps").length;
   const nvCount = (summary?.accounts ?? []).filter((a) => a.source === "nifty_videos").length;
+  const nnvCount = (summary?.accounts ?? []).filter((a) => a.source === "yt200_videos").length;
   const j8vCount = (summary?.accounts ?? []).filter((a) => a.source === "j08_versions").length;
   // every strategy's gold book on the desk (what the All gold paper accounts board lists), and how many of them are
   // each study's - the counts on the Gold tab's chips
@@ -404,6 +406,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={indianView === "nv"} className={`ps-chip${indianView === "nv" ? " on" : ""}`} onClick={() => setIndianView("nv")}>
             NIFTY option videos (new){nvCount ? ` · ${nvCount}` : ""}
           </button>
+          <button role="tab" aria-selected={indianView === "nnv"} className={`ps-chip${indianView === "nnv" ? " on" : ""}`} onClick={() => setIndianView("nnv")}>
+            NIFTY option buying, new videos (new){nnvCount ? ` · ${nnvCount}` : ""}
+          </button>
         </div>
       )}
       {/* High Grade Strategies (27 Dec 2026, the owner's ask): the ten best shared accounts of the NSE share search, Rs 10 lakh each, held for days: the
@@ -461,6 +466,15 @@ export default function PremiumStrategiesPage() {
           <Segments key="indian-nv" market="indian" summary={summary} error={error} lockStudy="nifty_videos"
             focus={{ seg: "in_options", study: "nifty_videos", at: 0 }} />
           <NiftyVideos />
+        </>
+      )}
+      {/* NIFTY option buying, new videos (27 Dec 2026, the owner: "200 more NIFTY 50 option buying strategies, extract from YouTube, then add it to the
+          Premium Strategies module for the paper trading"): the live board for their accounts, then every rule and what its video left open. */}
+      {tab === "indian" && indianView === "nnv" && (
+        <>
+          <Segments key="indian-nnv" market="indian" summary={summary} error={error} lockStudy="yt200_videos"
+            focus={{ seg: "in_options", study: "yt200_videos", at: 0 }} />
+          <NiftyNewVideos />
         </>
       )}
       {/* The two gold studies (1 Dec 2026, the owner's ask): the same live board as All gold paper accounts - market data,

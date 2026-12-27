@@ -2720,6 +2720,15 @@ STRONG = "strongest_shares"
 MONEY["NSE20"] = Money("strongest", margin=1.0, step=1, max_open=30, overnight=True, notional_pct=1.0)          # each trade states its own shares
 LABEL["NSE20"] = "NSE stocks, 1/20 each"
 ACCOUNTS.append(_a("TOP20-01", STRONG, "20 strongest shares, new list once a month", "Momentum rule, tested on 2014 to 2024", ("NSE20", "v1")))
+# NIFTY option-buying strategies from new YouTube videos (27 Dec 2026, the owner: "200 more NIFTY 50 option buying strategies, extract from YouTube, then
+# add it to the Premium Strategies module for the paper trading", without a backtest), the package yt200. What a video leaves open is filled by fixed house
+# rules, said with each strategy on the page. One lot (65) a trade (two or three where it is sold in parts) on the recorded NIFTY option quotes, Rs 10 lakh an account. None is proven or
+# backtested. Shown on the tab "NIFTY option buying, new videos".
+NB = "yt200_videos"
+from yt200.accounts import ROWS as _NB_ROWS  # noqa: E402
+
+for _no, _of, _name, _by, _kind in _NB_ROWS:
+    ACCOUNTS.append(_a(_no, NB, f"NIFTY options: {_name}", f"{_by} (YouTube)", ("NIFTY_OPT", "V0")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
