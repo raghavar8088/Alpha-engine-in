@@ -36,7 +36,8 @@ export default function Styles() {
       .tgs-day h2 small { margin-left: 10px; font-size: 13px; font-weight: 400; color: var(--text-muted); }
       .tgs-scroll { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
       .tgs table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; font-size: 13.5px; }
-      .tgs .c1 { width: 62px; } .tgs .c2 { width: 19%; } .tgs .c3 { width: 82px; } .tgs .c4 { width: 12%; } .tgs .c5 { width: 13%; } .tgs .c6 { width: 9.5%; } .tgs .c7 { width: 10%; } .tgs .c8 { width: 18%; }
+      .tgs .c1 { width: 62px; } .tgs .c2 { width: 17%; } .tgs .c3 { width: 82px; } .tgs .c4 { width: 11%; } .tgs .c5 { width: 13%; } .tgs .c6 { width: 9%; } .tgs .c7 { width: 10.5%; } .tgs .c9 { width: 122px; }
+      .tgs .pl .strong { white-space: nowrap; }
       .tgs table.ch { table-layout: auto; min-width: 820px; }
       .tgs th { padding: 9px 11px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--canvas-soft); border-bottom: 1px solid var(--panel-border); }
       .tgs td { padding: 11px 11px; vertical-align: top; border-bottom: 1px solid var(--panel-border); font-variant-numeric: tabular-nums; }

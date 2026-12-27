@@ -112,7 +112,7 @@ export default function TelegramSignals() {
               <div className="tgs-scroll">
                 <table>
                   <colgroup><col className="c1" /><col className="c2" /><col className="c3" /><col className="c4" /><col className="c5" /><col className="c6" /><col className="c7" /><col className="c8" /><col className="c9" /></colgroup>
-                  <thead><tr>{["Time", tab === "in" ? "Share or option" : "Market", "Call", "Entry", "Target", "Stop loss", "Last price (LTP)", "Status", "Paper trade, ₹10 lakh"].map((h) => <th key={h} scope="col">{h}<span data-sort-mark="" hidden /></th>)}</tr></thead>
+                  <thead><tr>{["Time", tab === "in" ? "Share or option" : "Market", "Call", "Entry", "Target", "Stop loss", "Last price (LTP)", "Status", "Paper trade"].map((h) => <th key={h} scope="col">{h}<span data-sort-mark="" hidden /></th>)}</tr></thead>
                   <tbody>{list.map((s) => <Row key={s.k} s={s} name={names.get(s.c) ?? s.c} />)}</tbody>
                 </table>
               </div>
