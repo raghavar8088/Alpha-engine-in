@@ -250,6 +250,18 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Directly below Premium stock trade calls (2026-12-27, the owner's ask): the trading calls of public Telegram channels in three tabs, Indian market,
+        // Gold and Crypto. Shown only, never traded. A paper plane.
+        href: "/telegram-signals",
+        label: "Telegram signals",
+        icon: (
+          <>
+            <path d="M20.5 4L3.5 11l6 2.5L12 20l8.5-16z" />
+            <path d="M9.5 13.5L20.5 4" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.

@@ -52,6 +52,7 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Top Grade NIFTY Options Strategies", href: "/top-grade-nifty", hint: "21 NIFTY option buyers on ₹10,00,000 paper accounts" },
   { label: "Top 10 NIFTY Strategies", href: "/nifty-top10", hint: "ten NIFTY option buyers on ₹50,000 paper accounts, with backtests" },
   { label: "Premium stock trade calls", href: "/premium-stock-calls", hint: "NSE shares: buy range, targets, stop loss, on paper" },
+  { label: "Telegram signals", href: "/telegram-signals", hint: "calls of Telegram channels: entry, target, stop loss" },
   { label: "Delta Options Trading", href: "/delta-options", hint: "real-money BTC and gold options on Delta" },
   { label: "Chart", href: "/chart", hint: "candles and drawings" },
   { label: "Portfolio", href: "/portfolio", hint: "holdings and P&L" },
