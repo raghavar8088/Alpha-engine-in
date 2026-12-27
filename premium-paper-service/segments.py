@@ -21,6 +21,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import catalog as C
 import feeds as F
+import ix_options as IXO
 from settings import BTC_START_T, DATA, IST, NY, PAPER_START, SH_START_T, YC_START_T
 from settings import YC2_START_T  # noqa: E402
 from settings import YC3_START_T  # noqa: E402
@@ -52,6 +53,8 @@ SEGMENT = {"NIFTY": "in_options", "BANKNIFTY": "in_options", "NIFTY_D": "in_opti
 FEED_OF = {"XAUTUSD": "XAUUSD", "BTC_SPOT": "BTCUSD", "VWAP": "NSE", "NSE15": "NSE", "NSE5": "NSE", "MIRROR15": "NSE"}
 SEGMENT["NIFTY_OPTS"] = "in_options"          # Version 2's sold option books
 FEED_OF["NIFTY_OPTS"] = "NIFTY_OPT"
+for _m in IXO.UNDER:                           # the index strategies' option records (ix_options)
+    SEGMENT[_m + IXO.SUFFIX] = "in_options"
 SEGMENT["CUPID"], FEED_OF["CUPID"] = "in_equity_daily", "NSE"          # the five Cupid strategies: one share, full money
 SEGMENT["NSE20"], FEED_OF["NSE20"] = "in_equity_daily", "NSED"         # the 20 strongest shares: one account, changed once a month
 SEGMENT["NSE5S"], FEED_OF["NSE5S"] = "in_equity", "NSE"          # the Stocks Intraday Top 10: shares inside the session, no leverage
@@ -475,6 +478,10 @@ def _refresh(db, group: str, info: dict) -> None:
         else:
             s["closed"] += 1
             s["wins"] += (d.get("pnl") or 0) > 0
+    # The index strategies on the real option (ix_options): a row keeps its market and counts its option records; the index
+    # records underneath stay in the database, unshown.
+    as_option = set(IXO.markets())
+    hidden = [m if m in as_option else m + IXO.SUFFIX for m in IXO.UNDER]
     # 4. every book's state, and the segments' totals
     books: dict = {}
     seg_tot: dict = {}
@@ -483,7 +490,7 @@ def _refresh(db, group: str, info: dict) -> None:
         for mk, _v in a.books:
             seg = SEGMENT.get(mk, "global")
             key = f"{a.id}|{mk}"
-            s = stats.get(key, blank)
+            s = stats.get(key + IXO.SUFFIX if mk in as_option else key, blank)
             fid = FEED_OF.get(mk, mk)
             state, why = _book_state(a, mk, key, s, feeds.get(fid), signals.get(key) or {}, errors, rec, now)
             if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "BTG", None), getattr(C, "BOW", None), getattr(C, "TPO", None)):
@@ -491,7 +498,7 @@ def _refresh(db, group: str, info: dict) -> None:
                 extra = {"signal": {k: sg.get(k) for k in ("last_t", "today", "taken", "why", "n_today")}}
             else:
                 extra = {}
-            rows.append({**extra, "mkt": mk, "market": C.LABEL.get(mk, mk), "segment": seg, "feed": fid, "state": state, "reason": why,
+            rows.append({**extra, "mkt": mk, "market": C.LABEL.get(mk + IXO.SUFFIX if mk in as_option else mk, mk), "segment": seg, "feed": fid, "state": state, "reason": why,
                          **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in s.items()}})
             t = seg_tot.setdefault(seg, {"books": 0, "trades": 0, "closed": 0, "wins": 0, "pnl": 0.0, "open": 0, "unrealised": 0.0,
                                          "states": {}})
@@ -504,16 +511,16 @@ def _refresh(db, group: str, info: dict) -> None:
         books[a.id] = rows
     recent: dict = {}
     taken = {"$or": [{"qty": {"$gt": 0}}, {"paper_qty": {"$gt": 0}}]}
-    for d in db.premium_trades.find({"open": False, **taken}, {"_id": 0}).sort("exit_t", -1).limit(800):
+    for d in db.premium_trades.find({"open": False, "mkt": {"$nin": hidden}, **taken}, {"_id": 0}).sort("exit_t", -1).limit(800):
         seg = SEGMENT.get(d.get("mkt"), "global")
         if len(recent.setdefault(seg, [])) < 40:
             recent[seg].append(_trade_row(d))
     positions: dict = {}
-    for d in db.premium_trades.find({"open": True, **taken}, {"_id": 0}).sort("entry_t", -1):
+    for d in db.premium_trades.find({"open": True, "mkt": {"$nin": hidden}, **taken}, {"_id": 0}).sort("entry_t", -1):
         positions.setdefault(SEGMENT.get(d.get("mkt"), "global"), []).append(_trade_row(d))
     segs = {seg: {**{k: (round(v, 2) if isinstance(v, float) else v) for k, v in t.items()},
                   "recent": recent.get(seg, []), "positions": positions.get(seg, [])} for seg, t in seg_tot.items()}
-    db.premium_meta.update_one({"_id": "status"}, {"$set": {"feeds": feeds, "recorder": rec, "books": books, "segments": segs,
+    db.premium_meta.update_one({"_id": "status"}, {"$set": {"feeds": feeds, "recorder": rec, "books": books, "segments": segs, "as_option": sorted(as_option),
                                                             "segments_at": now.isoformat(),
                                                             "sh_start": datetime.fromtimestamp(SH_START_T, timezone.utc).isoformat(),
                                                             "yc2_start": datetime.fromtimestamp(YC2_START_T, timezone.utc).isoformat()}},
@@ -521,7 +528,7 @@ def _refresh(db, group: str, info: dict) -> None:
 
 
 def _trade_row(d: dict) -> dict:
-    return {"acct": d.get("acct"), "mkt": d.get("mkt"), "market": C.LABEL.get(d.get("mkt"), d.get("mkt")), "sym": d.get("sym"),
+    return {"acct": d.get("acct"), "mkt": IXO.base(d.get("mkt")), "market": C.LABEL.get(d.get("mkt"), d.get("mkt")), "sym": d.get("sym"),
             "side": d.get("side"), "setup": d.get("setup"), "entry_t": d.get("entry_t"), "exit_t": d.get("exit_t"),
             "entry": d.get("entry"), "exit": d.get("exit"), "last": d.get("last"), "stop": d.get("stop"), "target": d.get("target"),
             "qty": d.get("qty") or d.get("paper_qty"), "pnl": d.get("pnl"), "reason": d.get("reason"), "sealed": d.get("sealed"),

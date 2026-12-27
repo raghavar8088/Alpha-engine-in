@@ -295,18 +295,57 @@ def walk(trades: list[dict], rates: dict, today: str, capital: float = CAPITAL) 
     }
 
 
+def _as_option() -> set:
+    """The index markets shown on the real option now (ix_options). A fault there leaves every account as it always was."""
+    try:
+        import ix_options
+        return set(ix_options.markets())
+    except Exception:  # noqa: BLE001
+        log.exception("index strategies on options")
+        return set()
+
+
+def with_options(trades: list[dict], rates: dict, today: str, capital: float, as_option: set) -> dict:
+    """An account with index strategies (ix_options). Two walks: first the records the desk has always kept, at the size they
+    have always had - other desks copy those, so nothing about them may change; then the account as it is shown: the option
+    records instead of the index ones, and every other trade at the size the first walk gave it. The options' size is written
+    as `paper_qty` with `qty` 0, so no real-money desk can ever copy one."""
+    opt = [d for d in trades if str(d["mkt"]).endswith("_IXO")]
+    first = walk([d for d in trades if not str(d["mkt"]).endswith("_IXO")], rates, today, capital)
+    if not as_option:
+        return first
+    rest = []
+    for d in trades:
+        f = first["fields"].get(d["_id"])
+        q = f and (f["qty"] or f["paper_qty"])
+        if q and d["mkt"] not in as_option:
+            rest.append({**d, "fixed_qty": q})
+    res = walk(rest + [d for d in opt if d["mkt"][:-4] in as_option], rates, today, capital)
+    fields = dict(first["fields"])
+    for d in opt:
+        f = res["fields"].get(d["_id"])
+        if f:
+            fields[d["_id"]] = {**f, "qty": 0, "paper_qty": f["qty"] or f["paper_qty"], "over_limit": None, "skip": d.get("no_quote") or f["skip"]}
+    return {**res, "fields": fields}
+
+
 def update_accounts(db, ids: list[str] | None = None) -> None:
     rates = (db.premium_meta.find_one({"_id": "fx"}) or {}).get("rates") or {}
     today = datetime.now(IST).date().isoformat()
     T = db.premium_trades
     stamp = datetime.now(timezone.utc)
+    as_option = _as_option()
     for a in ([BY_ID[i] for i in ids] if ids else ACCOUNTS):
         trades = list(T.find({"acct": a.id}))
-        res = walk(trades, rates, today, getattr(_catalog, "ACCOUNT_CAPITAL", {}).get(a.id, CAPITAL))
+        capital = getattr(_catalog, "ACCOUNT_CAPITAL", {}).get(a.id, CAPITAL)
+        if any(d["mkt"] in as_option or str(d["mkt"]).endswith("_IXO") for d in trades):
+            res = with_options(trades, rates, today, capital, as_option)
+        else:
+            res = walk(trades, rates, today, capital)
         ops = []
         for d in trades:
-            f = res["fields"][d["_id"]]
-            if any(d.get(k) != f[k] for k in f):
+            f = res["fields"].get(d["_id"])
+            if f and any(d.get(k) != f[k] for k in f):
                 ops.append(UpdateOne({"_id": d["_id"]}, {"$set": f}))
         if ops:
             T.bulk_write(ops, ordered=False)

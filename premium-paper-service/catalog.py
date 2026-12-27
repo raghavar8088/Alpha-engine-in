@@ -2723,6 +2723,13 @@ ACCOUNTS.append(_a("TOP20-01", STRONG, "20 strongest shares, new list once a mon
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
+# The index strategies' trades priced on the real option (ix_options, 27 Dec 2026): never a book of its own, only the money rule
+# and the name of the option records written beside each index record.
+for _u, _lot, _word in (("NIFTY", 65, "Nifty"), ("NIFTY_D", 65, "Nifty"), ("BANKNIFTY", 30, "Bank Nifty")):
+    MONEY[_u + "_IXO"] = Money("index", margin=1.0, lot=_lot, max_open=2)
+    LABEL[_u + "_IXO"] = f"{_word} options (recorded quotes)"
+
+
 def books_in(group: str) -> list[tuple[Account, str, str]]:
     """(account, market, variant) of every book a cycle group runs."""
     return [(a, mk, v) for a in ACCOUNTS for mk, v in a.books if MONEY[mk].group == group]

@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { NEED_DAYS, lbAttrs, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { asShown } from "./asOption";
 import { analyse, type DbdTrade } from "./dailyPnl";
 import { MONTHS, day, inr, pct } from "./format";
 import { useRowSeen } from "./rowSeen";
@@ -70,8 +71,9 @@ export function loadTrades(id: string, stamp: string, maxAgeMs = 0): Promise<Dbd
       out.push(...(t.trades as DbdTrade[]));
       if (!t.trades.length || out.length >= t.total) break;
     }
-    lastRead.set(id, out);
-    return out;
+    const seen = asShown(out);
+    lastRead.set(id, seen);
+    return seen;
   }, maxAgeMs);
 }
 
@@ -334,8 +336,8 @@ function calMonths(days: StripDay[]): string[] {
  *  net P&L when there is no capital to measure it against - shaded green or red, deeper the bigger the day against the
  *  biggest day shown (three shades each); a day without one is grey; the latest is outlined. `months` keeps the latest
  *  that many (the desk cards). Hover a day for its card. Spans only, so it can sit inside a card that is a button. */
-export function DayCalendar({ days, capital, money = inr, months, basis }: { days: StripDay[]; capital?: number;
-  money?: (n: number) => string; months?: number; basis?: string }) {
+export function DayCalendar({ days, capital, money = inr, months, basis, rest = "every month is on the desk's own tab" }: { days: StripDay[]; capital?: number;
+  money?: (n: number) => string; months?: number; basis?: string; rest?: string }) {
   const { tip, show, hide } = useDayTip();
   const n = days.length;
   if (!n) return null;
@@ -385,7 +387,7 @@ export function DayCalendar({ days, capital, money = inr, months, basis }: { day
         {capital ? `Each day: its date and its return on ${basis ?? "the capital"}. `
           : "Each day: its date and its net P&L. "}
         {"The shade is the day's size against the biggest day shown; grey is a day without a closed trade."}
-        {months && list.length > months ? ` The latest ${months} months; every month is on the desk's own tab.` : ""}
+        {months && list.length > months ? ` The latest ${months} months; ${rest}.` : ""}
       </span>
       <DayTipCard tip={tip} days={days} capital={capital} money={money} />
       <style jsx global>{`

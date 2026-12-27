@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
+import { asShown, setAsOption } from "./asOption";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import GroupDays, { type GroupMember } from "./GroupDays";
@@ -89,7 +90,9 @@ export function usePaperSummary() {
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
     try {
-      setSummary(await apiFetch("/api/premium-paper/summary"));
+      const s = (await apiFetch("/api/premium-paper/summary")) as Summary;
+      setAsOption(s?.status);
+      setSummary(s);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not read the paper desk.");
@@ -149,6 +152,7 @@ function AccountDetail({ a }: { a: Account }) {
   const [detail, setDetail] = useState<Detail | null>(null);
   const [trades, setTrades] = useState<Trade[]>([]);
   const [total, setTotal] = useState(0);
+  const [read, setRead] = useState(0);        // records read so far; the index records behind option trades are read but not listed
   const [error, setError] = useState<string | null>(null);
   const [more, setMore] = useState(false);
   const stamp = a.updated_at;
@@ -162,7 +166,8 @@ function AccountDetail({ a }: { a: Account }) {
         ]);
         if (live) {
           setDetail(d);
-          setTrades(t.trades);
+          setTrades(asShown(t.trades as Trade[]));
+          setRead(t.trades.length);
           setTotal(t.total);
           setError(null);
         }
@@ -175,8 +180,9 @@ function AccountDetail({ a }: { a: Account }) {
   const loadMore = async () => {
     setMore(true);
     try {
-      const t = await apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(a.id)}/trades?limit=200&offset=${trades.length}`);
-      setTrades((x) => [...x, ...t.trades]);
+      const t = await apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(a.id)}/trades?limit=200&offset=${read}`);
+      setTrades((x) => [...x, ...asShown(t.trades as Trade[])]);
+      setRead(read + t.trades.length);
       setTotal(t.total);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not read more trades.");
@@ -241,7 +247,7 @@ function AccountDetail({ a }: { a: Account }) {
           </div>
         </>
       )}
-      <h4>Trades ({total})</h4>
+      <h4>Trades ({read < total ? `latest ${trades.length}` : trades.length})</h4>
       {trades.length === 0 ? <p className="ps-foot">No trades yet.</p> : (
         <div className="ps-scroll ps-tall">
           <table className="ps-table">
@@ -260,8 +266,8 @@ function AccountDetail({ a }: { a: Account }) {
           </table>
         </div>
       )}
-      {trades.length < total && (
-        <button className="ps-chip pd-more" onClick={loadMore} disabled={more}>{more ? "Loading…" : `Show more (${total - trades.length} left)`}</button>
+      {read < total && (
+        <button className="ps-chip pd-more" onClick={loadMore} disabled={more}>{more ? "Loading…" : "Show more"}</button>
       )}
     </div>
   );

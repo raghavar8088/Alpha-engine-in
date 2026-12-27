@@ -43,7 +43,8 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // wherever the text says paper trade. With it, `note` is the sentence about its returns, `tip` the Return card's, and
   // `unit` what Qty counts ("oz"). Absent: as before.
   own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string;
-    trade?: string; note?: string; tip?: string; unit?: string };
+    trade?: string; note?: string; tip?: string; unit?: string;
+    until?: string };                    // the record's last day, when it ended before today (a backtest)
   // the same module: its buttons beside Close, its own sections after the tiles (`extra`) and after the trade history
   // (`more`), and a wider box for the longer trade history. Absent: as before.
   acts?: ReactNode; extra?: ReactNode; more?: ReactNode; wide?: boolean;
@@ -211,7 +212,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
             {real ? <>Capital basis: <b>{bal(cap)}</b>, {angel ? angel.lead : "the most margin this strategy held on Delta at one time"}</>
               : ownBasis ? <>Capital basis: <b>{bal(cap)}</b>, {ownBasis}</>
               : <>Daily deployed capital: <b>{bal(cap)}{lakh}</b></>}
-            <br />Period: <b>{day(r.first!)} – {day(r.last!)} {year}</b>
+            <br />Period: <b>{day(r.first!)}{r.first!.slice(0, 4) === year ? "" : ` ${r.first!.slice(0, 4)}`} – {day(r.last!)} {year}</b>
           </p>
           {angel ? (
             <p className="ps-foot">
@@ -250,7 +251,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
 
           <div className="dbd-eq">
             <EquityCurve title={`Equity · ${target.id}`} pickLabel={eqSeries.length > 1 ? "Market" : "Strategy"} series={eqSeries}
-              basis={eqWhose} kind={kind}
+              basis={eqWhose} kind={kind} until={own?.until}
               plotNote={`Cumulative net P&L of its closed ${real ? "real trade" : bt ?? "paper trade"}s${oneMarket} (${usd ? "USD" : "INR"})`} />
           </div>
 

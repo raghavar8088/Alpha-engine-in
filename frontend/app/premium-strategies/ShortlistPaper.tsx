@@ -7,6 +7,7 @@
 // (rules incomplete, or a repeat of a library strategy) say so instead. Paper only: nothing here can place an order.
 import { useEffect, useState } from "react";
 import { apiFetch } from "../../lib/api";
+import { asShown } from "./asOption";
 import { inr, istTime, pct, price, rupees } from "./format";
 import type { Account } from "./PaperDesk";
 
@@ -49,7 +50,7 @@ function History({ acct }: { acct: string }) {
   useEffect(() => {
     let live = true;
     apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(acct)}/trades?limit=200`)
-      .then((t) => { if (live) { setRows(t.trades as Trade[]); setErr(null); } })
+      .then((t) => { if (live) { setRows(asShown(t.trades as Trade[])); setErr(null); } })
       .catch((e) => { if (live) setErr(e instanceof Error ? e.message : "Could not read the trades."); });
     return () => { live = false; };
   }, [acct]);

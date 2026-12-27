@@ -467,6 +467,16 @@ def run_index(db, now: datetime) -> dict:
             log.exception("nifty top grade")
             errors["nifty top grade"] = str(exc)[:200]
     L.update_accounts(db, sorted(touched))
+    try:                              # the index strategies on the real option: last, after every record above is saved and sized,
+        import ix_options as IXO      # so nothing here can delay or change what other desks copy
+        ixo = IXO.run(db, {n: mk[n][0] for n in mk}, now)
+        if ixo["touched"]:
+            L.update_accounts(db, sorted(ixo["touched"]))
+        if ixo["why"] or ixo["older"]:
+            log.info("index strategies on options: %s records; not priced: %s; before this cycle's bars: %s", ixo["written"], ixo["why"], ixo["older"])
+    except Exception as exc:  # noqa: BLE001
+        log.exception("index strategies on options")
+        errors["index strategies on options"] = str(exc)[:200]
     L.set_signature(db, "index", sig)
     return {"trades": n_docs, "final": final, "live_day": mk["NIFTY"][1], "bars_to": int(mk["NIFTY"][0].t[-1]), "errors": errors,
             "optchain_to": opt_to}

@@ -239,3 +239,15 @@ On the page: Premium Strategies > 20 strongest shares, a tab of its own (the own
   session missing between two files, a refusal by NSE or a result that does not know a recorded trade stops it with a message on the page; nothing is booked on old prices.
 - Checks: `STRONG_TEST_RESULTS=<folder of result_<day>.json> python test_strongest_shares.py` (the evenings of an old year, one after the other, through the ledger: money to the
   rupee, no recorded trade changes, a job that stays away, broken results).
+
+## The index strategies on the real option (`ix_options.py`, 27 December 2026)
+
+The strategies that read the NIFTY or Bank Nifty index itself were priced as one index-futures lot. Since the owner's order of 27 December 2026 the page shows and
+counts the option trade the same signal gives: a buy signal buys the call, a sell signal the put, at the strike nearest the index (a strategy's own strike rule kept),
+nearest expiry, the next one on expiry day; bought at the recorded ask + Rs 0.05, sold at the bid - Rs 0.05, Angel One's charges.
+
+- **The index records stay as they are**, with their size: other parts of the app copy them. The option trade is a second record under the market name plus `_IXO`,
+  with `qty` 0 and its size in `paper_qty`, so nothing that copies trades with `qty` above 0 can ever take one.
+- A market is switched over once its option chain is recorded (`/data/intraday/optchain` for NIFTY, `optchain_bn` for Bank Nifty, written by the backend's
+  `option_chain_recorder`). `IX_OPTIONS_ENABLED=0` shows the index records again.
+- `python ix_options.py backfill` prices every index record since the desk's start once. Checks: `PREMIUM_REPO_ROOT=<repo> python test_ix_options.py`.

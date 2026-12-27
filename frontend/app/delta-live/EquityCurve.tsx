@@ -288,7 +288,7 @@ function CurveChart({ pts, height = 300, subject, kind = DELTA_KIND }: { pts: { 
 
 // ── the panel ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 export default function EquityCurve({ title, pickLabel = "Strategy", series, basis, plotNote, wait, why,
-  kind = DELTA_KIND }: {
+  kind = DELTA_KIND, until }: {
   /** e.g. "Equity · Bitcoin desk" */
   title: string;
   /** the first picker's name: "Strategy" on a desk, set or view; "Desk" for all desks */
@@ -305,6 +305,8 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
   why?: string | null;
   /** its money and words; absent: Delta's real-money dollars */
   kind?: EqKind;
+  /** the last day of a record that ended before today (a backtest): every period ends there; absent, today */
+  until?: string;
 }) {
   const usd = kind.money;
   const [sel, setSel] = useState<string | null>(null);
@@ -325,7 +327,7 @@ export default function EquityCurve({ title, pickLabel = "Strategy", series, bas
     return () => ro.disconnect();
   }, []);
   const s: EqSeries | undefined = series.find((x) => x.key === sel) ?? series[0];
-  const today = todayIst();
+  const today = until ?? todayIst();
   // "From the start": the day of its first real trade (the server's first_at), or of its first close when unknown
   const startDay = s?.startedAt ? istDayOf(s.startedAt) : null;
   const firstClose = s?.days[0]?.date ?? null;

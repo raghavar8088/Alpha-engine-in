@@ -369,12 +369,22 @@ async def load_premium(req: dict, prog: Progress) -> Dataset:
     accounts = {d["_id"]: d async for d in db.premium_accounts.find({"_id": {"$in": accts}}, {"positions": 0})}
     total = await db.premium_trades.count_documents({"acct": {"$in": accts}})
     prog("Reading trades", 0, total)
+    # 27 Dec 2026: an index strategy's trade also has an option record (market + "_IXO", premium-paper-service ix_options); the
+    # pages show that one for the markets the desk has switched over, and so does the export. The index record is left out.
+    as_option = set((await db.premium_meta.find_one({"_id": "status"}, {"as_option": 1}) or {}).get("as_option") or [])
     n = 0
     async for t in db.premium_trades.find({"acct": {"$in": accts}}).batch_size(1000):
         n += 1
         if n % 500 == 0:
             prog("Reading trades", n, total)
-        acct, mk = t.get("acct"), t.get("mkt")
+        acct, mk = t.get("acct"), str(t.get("mkt") or "")
+        if mk.endswith("_IXO"):
+            mk = mk[:-4]
+            if mk not in as_option:
+                continue
+            t = {**t, "mkt": mk}
+        elif mk in as_option:
+            continue
         mkts = by_acct.get(acct, set())
         if mkts is not None and mk not in mkts:
             continue

@@ -5,7 +5,9 @@
 // book's state with the reason, and each segment's totals, latest trades and open positions; this view only reads them
 // from /api/premium-paper/summary. Paper only: live prices feed simulated trades and nothing here can place an order.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import GlassPanel from "../../components/GlassPanel";
+import { asShown } from "./asOption";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
@@ -113,11 +115,15 @@ const BTG_NOTE = "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-mi
 const SIT_NOTE = "The 200 NSE shares with the highest turnover, as far as the app has live candles for them, on 5-minute candles, with Angel One's intraday charges and slippage. Every position closes by 15:10. No leverage: everything an account holds together is never worth more than its money.";
 /** The five Cupid strategies' own board: one share, paid in full; Cupid 5 trades inside the day. */
 const CUP_NOTE = "One share: Cupid Ltd on NSE, on the exchange's official daily prices and the app's live 5-minute candles. Costs are 0.35% for a buy and a sale when a position is held for days, and 0.15% inside the day. Every position is paid in full: no leverage.";
+/** The index markets still priced as index futures: the desk says which ones it shows as options (asOption.ts). */
+const indexNote = (on: string[]) => (on.includes("BANKNIFTY") ? "" : on.includes("NIFTY")
+  ? " Rows marked Bank Nifty are priced as one index-futures lot of 30 until its option prices are recorded."
+  : " Rows marked Nifty or Bank Nifty are priced as one index-futures lot.");
 const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
   in_options: {
     label: "Options & F&O",
     feeds: ["NIFTY", "BANKNIFTY", "NIFTY_D"],
-    note: "Nifty and Bank Nifty strategies. Most run on 1-minute index bars, priced as one index-futures lot (Nifty 65, Bank Nifty 30) with Angel One's futures charges. The Version 2 strategies trade real Nifty option contracts on the recorded option chain instead: every buy at the ask, every sale at the bid.",
+    note: "Nifty and Bank Nifty strategies. The Nifty ones trade real Nifty option contracts on the recorded option chain: every buy at the ask, every sale at the bid, with Angel One's charges. A strategy whose rule reads the index itself buys the call on its buy signal and the put on its sell signal, at the strike nearest the index, and sells it when the rule says out.",
   },
   in_equity: {
     label: "Equity intraday",
@@ -145,6 +151,8 @@ const SEG: Record<SegId, { label: string; feeds: string[]; note: string }> = {
     note: "EUR/USD, GBP/USD, the Nasdaq 100 and Apple on 1-minute bars from Yahoo Finance (read every 9 minutes), and the S&P 500 and Nasdaq 100 on daily bars.",
   },
 };
+// The last two years' backtest of the same Options & F&O strategies, behind its own button (27 Dec 2026, the owner's ask; BacktestBoard.tsx)
+const BacktestBoard = dynamic(() => import("./BacktestBoard"), { ssr: false, loading: () => <p className="ps-foot">Loading the backtested results…</p> });
 const MARKET_SEGS: Record<MarketTab, SegId[]> = { indian: ["in_options", "in_equity", "in_equity_daily"], crypto: ["crypto"], gold: ["gold"], global: ["global"] };
 /** Leverage columns (the owner's asks, 25 Nov 2026), each right after the column it multiplies: Total return, Avg daily
  *  return and Avg daily profit, times 5 on Indian equity intraday and times 10 on crypto, gold and Forex & US. Options &
@@ -259,7 +267,7 @@ function BookTrades({ acct, mkt, positions }: { acct: string; mkt: string; posit
   useEffect(() => {
     let live = true;
     apiFetch(`/api/premium-paper/accounts/${encodeURIComponent(acct)}/trades?limit=500`)
-      .then((t) => { if (live) { setRows((t.trades as AcctTrade[]).filter((x) => x.mkt === mkt)); setErr(null); } })
+      .then((t) => { if (live) { setRows(asShown(t.trades as AcctTrade[]).filter((x) => x.mkt === mkt)); setErr(null); } })
       .catch((e) => { if (live) setErr(e instanceof Error ? e.message : "Could not read the trades."); });
     return () => { live = false; };
   }, [acct, mkt]);
@@ -433,7 +441,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
   return (
     <div className="sg-seg">
-      <p className="sg-note">{btg ? BTG_NOTE : study === SIT ? SIT_NOTE : study === CUP ? CUP_NOTE : def.note}</p>
+      <p className="sg-note">{btg ? BTG_NOTE : study === SIT ? SIT_NOTE : study === CUP ? CUP_NOTE : def.note}{seg === "in_options" ? indexNote((summary.status as { as_option?: string[] }).as_option ?? []) : ""}</p>
       {study === "youtube_delta_options" ? ((() => {
         // A start per list of the owner's (deltaOptionsStarts.ts, the desk's settings.dxo_start): DXG- gold, DXB- bitcoin.
         const own = Object.entries(DX_STARTS).filter(([id]) => id.startsWith(seg === "gold" ? "DXG-" : "DXB-"));
@@ -788,6 +796,8 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   const [pendingBook, setPendingBook] = useState<string | null>(focus?.book ?? null);
   // The study whose own sub-tab is picked: it holds across the sub-tabs that carry it (StudyTab).
   const [inTab, setInTab] = useState<string | null>(null);
+  // Options & F&O: the paper trades, or the same strategies' backtest (BacktestBoard)
+  const [backtest, setBacktest] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
@@ -860,9 +870,23 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
             </div>
           )}
           {error && <p className="ps-foot ps-neg">The last refresh failed ({error}); showing the previous figures.</p>}
-          <SegmentView key={tabOn ? `${seg}|${tabOn.study}` : seg} seg={seg} summary={summary} now={now} study={tabOn?.study ?? study}
-            setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabOn} deltaPicks={deltaPicks}
-            subTags={subTags} pagePicks={pagePicks} />
+          {seg === "in_options" && (
+            <div className="sg-subtabs" role="tablist" aria-label="Paper trades or backtest">
+              <button role="tab" aria-selected={!backtest} className={`sg-subtab${backtest ? "" : " on"}`} onClick={() => setBacktest(false)}>
+                Strategies<span className="sg-count">paper trading now</span>
+              </button>
+              <button role="tab" aria-selected={backtest} className={`sg-subtab${backtest ? " on" : ""}`} onClick={() => setBacktest(true)}>
+                Backtested Results<span className="sg-count">last 2 years</span>
+              </button>
+            </div>
+          )}
+          {seg === "in_options" && backtest ? (
+            <BacktestBoard study={tabOn?.study ?? study} setStudy={setStudy} locked={!!lockStudy || !!tabOn} order={STUDY_ORDER} label={studyLabel} />
+          ) : (
+            <SegmentView key={tabOn ? `${seg}|${tabOn.study}` : seg} seg={seg} summary={summary} now={now} study={tabOn?.study ?? study}
+              setStudy={setStudy} initialOpen={pendingBook} locked={!!lockStudy || !!tabOn} deltaPicks={deltaPicks}
+              subTags={subTags} pagePicks={pagePicks} />
+          )}
           {tabOn?.below}
         </>
       )}
