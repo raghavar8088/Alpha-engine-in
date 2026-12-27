@@ -87,7 +87,7 @@ function Chart({ p }: { p: Page }) {
       before = m;
     });
   } else {
-    for (let m = 0; m <= 12; m += small ? 3 : 2) ticks.push([Math.min(n, m * 20.667), m ? `${m} months` : "Start"]);
+    for (let m = 0; m <= 12; m += small ? 6 : 2) ticks.push([Math.min(n, m * 20.667), m ? `${m} months` : "Start"]);
   }
   const end = V.length - 1, now = V[end];
   let ya = Y(now[1]), yb = Y(now[2]);
@@ -137,7 +137,7 @@ function Chart({ p }: { p: Page }) {
           {at != null && <line x1={tipX} x2={tipX} y1={T} y2={H - B} className="s20-cross" />}
         </svg>
         {at != null && nr && (
-          <div className="s20-tip" style={tipX > W / 2 ? { right: W - tipX + 14 } : { left: tipX + 14 }}>
+          <div className="s20-tip" style={small ? { right: 0 } : tipX > W / 2 ? { right: W - tipX + 14 } : { left: tipX + 14 }}>
             <b>{run ? longDate(V[at][0]) : at ? `After ${count(at, "session")}` : "Start"}</b>
             {run && <span><i /><b>{`${rupees(V[at][1])} (${pc(100 * (V[at][1] / M - 1))})`}</b>Account</span>}
             {run && <span><i className="g" /><b>{`${rupees(V[at][2])} (${pc(100 * (V[at][2] / M - 1))})`}</b>NIFTY 500</span>}
