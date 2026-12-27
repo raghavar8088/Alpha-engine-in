@@ -6,13 +6,13 @@
 // The calls of 1 January to 24 December 2026 were worked out afterwards, once, with the same rules, and say so everywhere.
 // Data: lib/stockCalls.ts. Everything that is chosen on the page stands in its address, so a view can be kept or sent.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import { refreshing } from "../../lib/api";
 import {
-  HORIZONS, H_KEYS, LIVE_FROM, STAKE, action, bookedOf, bought, begun, cls, day, heldDays, loadFixed, loadLive, loadQuotes, marketOpen, merge, num, ofKind, partSales, partWord, pc, priceOf, resultOf, rs, running, sp, srs, stats, history, weekday,
+  HORIZONS, H_KEYS, LIVE_FROM, Locked, STAKE, lock, unlock, action, bookedOf, bought, begun, cls, day, heldDays, loadFixed, loadLive, loadQuotes, marketOpen, merge, num, ofKind, partSales, partWord, pc, priceOf, resultOf, rs, running, sp, srs, stats, history, weekday,
   type Call, type Fixed, type Horizon, type Kind, type Live, type PartSale, type Quotes,
 } from "../../lib/stockCalls";
 import CallView from "./CallView";
@@ -245,6 +245,27 @@ function Rules() {
   );
 }
 
+// ---------------------------------------------------------------- the lock
+function Gate({ onOpen }: { onOpen: () => void }) {
+  const [text, setText] = useState(""), [state, setState] = useState<"" | "busy" | "wrong" | "failed">("");
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    setState("busy");
+    try { if (await unlock(text)) onOpen(); else setState("wrong"); } catch { setState("failed"); }
+  };
+  return (
+    <form className="psc-gate" onSubmit={send}>
+      <Icon><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Icon>
+      <h2>These calls are locked</h2>
+      <p>Type the password once. This browser keeps it until you lock the page again.</p>
+      <label htmlFor="psc-pw">Password</label>
+      <input id="psc-pw" type="password" autoComplete="current-password" autoCapitalize="none" spellCheck={false} autoFocus value={text} onChange={(e) => { setText(e.target.value); setState(""); }} aria-invalid={state === "wrong"} aria-describedby="psc-pw-say" />
+      <button type="submit" className="psc-btn" disabled={!text.trim() || state === "busy"}>{state === "busy" ? "Opening…" : "Open the calls"}</button>
+      <p id="psc-pw-say" role="status" className="psc-down">{state === "wrong" ? "This password is not right." : state === "failed" ? "The calls could not be read. Try again." : ""}</p>
+    </form>
+  );
+}
+
 // ---------------------------------------------------------------- the page
 export default function PremiumStockCallsPage() {
   const [u, setU] = useState<Address | null>(null);                        // null until the address has been read in the browser
@@ -253,6 +274,7 @@ export default function PremiumStockCallsPage() {
   const [map, setMap] = useState<Map<string, number>>(() => new Map());
   const [now, setNow] = useState(0);                                       // the clock of the browser; 0 while the page is made ahead of time
   const [error, setError] = useState<string | null>(null);
+  const [shut, setShut] = useState(false);                                 // no password on this browser yet
   const [busy, setBusy] = useState(false);
   const here = useRef<Address>(START), scroll = useRef<number | null>(null), alive = useRef(true), next = useRef(LIVE_FROM), list = useRef<HTMLDivElement>(null);
 
@@ -266,13 +288,16 @@ export default function PremiumStockCallsPage() {
   const load = useCallback(async () => {
     try {
       const f = await loadFixed();
-      if (alive.current) setFixed(f);
-    } catch (e) { if (alive.current) setError(e instanceof Error ? e.message : String(e)); }
+      if (alive.current) { setFixed(f); setShut(false); }
+    } catch (e) {
+      if (e instanceof Locked) { if (alive.current) { setShut(true); setFixed(null); setLive(undefined); setError(null); } return; }
+      if (alive.current) setError(e instanceof Error ? e.message : String(e));
+    }
     try {
       const l = await loadLive();
       if (l) next.current = l.next;
       if (alive.current) { setLive(l); setError(null); }
-    } catch (e) { if (alive.current) { setLive((x) => x ?? null); setError(e instanceof Error ? e.message : String(e)); } }
+    } catch (e) { if (alive.current) { setLive((x) => x ?? null); setError(e instanceof Locked ? "The newest calls are locked with another password." : e instanceof Error ? e.message : String(e)); } }
   }, []);
   const prices = useCallback(async () => {
     if (!begun(next.current, Date.now())) return;                          // evenings, weekends: the closing prices are the newest there are
@@ -337,6 +362,7 @@ export default function PremiumStockCallsPage() {
     <PageHeader onRefresh={refresh} refreshing={busy} crumb="Premium stock trade calls" title="Premium stock trade calls"
       subtitle="Calls for NSE shares with buy range, targets and stop loss: long term, short term and swing. Paper money, no real order is ever sent." />
   );
+  if (shut) return <div className="psc">{header}<Gate onOpen={() => { load().then(prices); }} /><Styles /></div>;
   if (!u || !fixed) {
     return <div className="psc">{header}{error ? <ErrorBanner message={error} onRetry={() => { setError(null); load(); }} /> : <div className="psc-loading" aria-busy="true"><span /><span /><span /></div>}<Styles /></div>;
   }
@@ -412,6 +438,7 @@ export default function PremiumStockCallsPage() {
       </section>
 
       <Rules />
+      <p className="psc-foot psc-end"><button type="button" className="psc-btn" onClick={() => { lock(); setFixed(null); setLive(undefined); setShut(true); }}>Lock this page</button></p>
       <p className="psc-foot psc-end">Paper money. No order is sent anywhere, and nothing here is investment advice.</p>
       <Styles />
     </div>

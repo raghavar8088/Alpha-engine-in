@@ -1,10 +1,11 @@
 // Premium stock trade calls (27 Dec 2026): the data of the page /premium-stock-calls. PAPER ONLY, nothing here can place an order.
 //
 // Three sources:
-//   1. /stock-calls/2026.json           every call of 1 January to 24 December 2026, worked out afterwards with the same rules (a fixed file)
+//   1. /stock-calls/2026.sealed.json       every call of 1 January to 24 December 2026, worked out afterwards with the same rules (a fixed file)
 //   2. /api/premium-paper/summary       status.stock_calls: what the server's evening job adds since then (new calls, and how the open ones went on)
 //   3. /api/screener/momentum           prices of the Nifty 500 shares during the day; for every other share the last closing price is shown
-// Candles: /stock-calls/2026-candles.json for finished calls of 2026 (read only when a call is opened), status.stock_calls.k for the others.
+// All of them are locked (AES-256-GCM): the browser opens them with the owner's password, which is nowhere in the app or on the server.
+// Candles: /stock-calls/2026-candles.sealed.json for finished calls of 2026 (read only when a call is opened), status.stock_calls.k for the others.
 
 import { apiFetch } from "./api";
 
@@ -52,18 +53,56 @@ export const H_KEYS: Horizon[] = ["long", "short", "swing"];
 let fixedOnce: Promise<Fixed> | null = null;
 let candlesOnce: Promise<{ days: string[]; k: Record<string, number[]> }> | null = null;
 
-async function file<T>(name: string): Promise<T> {
+interface Sealed { salt: string; rounds: number; iv: string; data: string }
+/** No password yet on this browser, or not the right one. */
+export class Locked extends Error {}
+const KEEP = "premium-stock-calls-key";
+let memory: string | null = null;                                          // for a browser that keeps nothing: until the page is closed
+const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+function kept(): string | null { try { return localStorage.getItem(KEEP) ?? memory; } catch { return memory; } }
+
+async function openSealed<T>(s: Sealed, key: string | null = kept()): Promise<T> {
+  if (!key) throw new Locked();
+  let zipped: ArrayBuffer;
+  try {
+    const k = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]);
+    zipped = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(s.iv) }, k, bytes(s.data));
+  } catch { throw new Locked(); }
+  return new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
+async function sealedFile(name: string): Promise<Sealed> {
   const r = await fetch(`/stock-calls/${name}`);
   if (!r.ok) throw new Error(`The calls of 2026 could not be read (${r.status}).`);
   return r.json();
 }
+async function file<T>(name: string): Promise<T> {
+  return openSealed<T>(await sealedFile(name));
+}
+
+/** Opens the calls on this browser. False: not the right password. */
+export async function unlock(password: string): Promise<boolean> {
+  const s = await sealedFile("2026.sealed.json"), text = password.trim().toLowerCase().replace(/\s+/g, "-");
+  if (!text) return false;
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(text), "PBKDF2", false, ["deriveBits"]);
+  const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: bytes(s.salt), iterations: s.rounds }, k, 256));
+  const key = btoa(String.fromCharCode(...raw));
+  try { await openSealed(s, key); } catch (e) { if (e instanceof Locked) return false; throw e; }
+  memory = key;
+  try { localStorage.setItem(KEEP, key); } catch { /* memory does it */ }
+  return true;
+}
+export function lock() {
+  memory = null; fixedOnce = null; candlesOnce = null;
+  try { localStorage.removeItem(KEEP); } catch { /* nothing was kept */ }
+}
 export function loadFixed(): Promise<Fixed> {
-  fixedOnce ??= file<Fixed>("2026.json").catch((e) => { fixedOnce = null; throw e; });
+  fixedOnce ??= file<Fixed>("2026.sealed.json").catch((e) => { fixedOnce = null; throw e; });
   return fixedOnce;
 }
 export async function loadLive(): Promise<Live | null> {
   const d = await apiFetch("/api/premium-paper/summary");
   const s = d?.status?.stock_calls;
+  if (s?.sealed) return { ...(await openSealed<Live>(s.sealed)), checked: s.checked, problem: s.problem };
   return s && Array.isArray(s.calls) ? (s as Live) : null;
 }
 /** Prices during the day. Only the Nifty 500 is there; without an answer the page simply shows the last closing prices. */
@@ -89,7 +128,7 @@ export async function loadSeries(id: string, live: Live | null): Promise<Series 
     const c = l.slice(2).filter((v): v is number => typeof v === "number" && v > 0);
     return { from: 0, days: c.map((_, i) => (i === 0 ? String(l[0]) : i === c.length - 1 ? String(l[1]) : "")), o: c, h: c, l: c, c, closesOnly: true };
   }
-  candlesOnce ??= file<{ days: string[]; k: Record<string, number[]> }>("2026-candles.json").catch((e) => { candlesOnce = null; throw e; });
+  candlesOnce ??= file<{ days: string[]; k: Record<string, number[]> }>("2026-candles.sealed.json").catch((e) => { candlesOnce = null; throw e; });
   const f = await candlesOnce;
   return f.k[id] ? unpack(f.k[id], f.days) : null;
 }
