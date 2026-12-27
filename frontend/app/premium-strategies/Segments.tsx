@@ -46,6 +46,7 @@ import { BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
 import { NV_START } from "./niftyVideosStart";
+import { NSC_START } from "./niftyScalps10Start";
 import { NNV_START } from "./niftyNewVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
@@ -106,7 +107,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -584,6 +585,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NNV_START) ? "Starts" : "Since"} {istTime(Date.parse(NNV_START) / 1000)} IST</span>
           <span>{`These accounts trade forward from ${istTime(Date.parse(NNV_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a trade, or two or three where it is sold in parts: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
+        </div>
+      ) : study === "nifty_scalps10" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(NSC_START) ? "Starts" : "Since"} {istTime(Date.parse(NSC_START) / 1000)} IST</span>
+          <span>{`These ten accounts trade forward from ${istTime(Date.parse(NSC_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a trade, or two where half is sold early: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
         </div>
       ) : study === "nifty_videos" ? (
         <div className="ps-banner pd-wait" role="status">
