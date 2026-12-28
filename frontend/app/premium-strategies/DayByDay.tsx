@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import EquityCurve, { type EqKind, type EqSeries } from "../delta-live/EquityCurve";
 import { REASON_LABEL, analyse, type DbdResult, type DbdTrade } from "./dailyPnl";
 import { Consistency, DayCalendar, DayStrip, WinLossBar, dayCounts, loadTrades } from "./dailyStrip";
-import { day, dollars, inr, istTime, pct, price, rupees, tone } from "./format";
+import { day, dollars, inr, istTime, istTime12, pct, price, rupees, tone } from "./format";
 import { RiskBreakdown } from "./RiskRank";
 import type { RiskRow } from "./rankEngine";
 
@@ -44,6 +44,7 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // `unit` what Qty counts ("oz"). Absent: as before.
   own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string;
     trade?: string; note?: string; tip?: string; unit?: string;
+    h12?: boolean;                       // its trade times in 12 hours (28 Dec 2026, the Telegram signals page)
     until?: string };                    // the record's last day, when it ended before today (a backtest)
   // the same module: its buttons beside Close, its own sections after the tiles (`extra`) and after the trade history
   // (`more`), and a wider box for the longer trade history. Absent: as before.
@@ -99,6 +100,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const money = usd ? (n: number) => dollars(n) : inr;
   const bal = usd ? (n: number) => dollars(n, false) : rupees;
   const zero = usd ? "$0" : "₹0";
+  const clock = own?.h12 ? istTime12 : istTime;
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -411,7 +413,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
               <tbody>
                 {history.map((t) => (
                   <tr key={t.id ?? `${t.mkt}-${t.sym}-${t.entry_t}-${t.side}`}>
-                    <td data-sort={bt ? t.entry_t ?? "" : undefined}>{istTime(t.entry_t)}</td>
+                    <td data-sort={bt ? t.entry_t ?? "" : undefined}>{clock(t.entry_t)}</td>
                     <td>{t.sym ?? "—"}</td>
                     {manyMarkets && <td>{t.mkt ?? "—"}</td>}
                     <td>{(t.side ?? 0) > 0 ? "Long" : "Short"}</td>
@@ -419,7 +421,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
                     <td>{price(t.entry)}</td>
                     {has.stop && <td>{price(t.stopPx)}</td>}{has.target && <td>{price(t.targetPx)}</td>}
                     <td>{price(t.open ? t.last : t.exit)}</td>
-                    <td data-sort={bt ? t.exit_t ?? "" : undefined}>{t.open ? "—" : istTime(t.exit_t)}</td>
+                    <td data-sort={bt ? t.exit_t ?? "" : undefined}>{t.open ? "—" : clock(t.exit_t)}</td>
                     {has.held && <td data-sort={t.heldSec ?? ""}>{heldText(t.heldSec)}</td>}
                     {has.net && <td className={tone(t.netPct)}>{pct(t.netPct, 3)}</td>}{has.cost && <td>{t.costPct == null ? "—" : `${t.costPct < 0 ? "−" : ""}${Math.abs(t.costPct).toFixed(3)}%`}</td>}
                     <td className={tone(t.pnl)}>{money(t.pnl ?? 0)}</td>

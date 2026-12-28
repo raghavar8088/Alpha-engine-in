@@ -48,6 +48,13 @@ export function istTime(t: number | null | undefined): string {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${hh}:${mm}`;
 }
 
+/** The same in 12 hours: "9 Nov, 9:45 AM" (28 Dec 2026, the Telegram signals page). */
+export function istTime12(t: number | null | undefined): string {
+  if (t == null) return "—";
+  const d = new Date((t + 19800) * 1000), h = d.getUTCHours();
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
 export function ago(iso: string | null | undefined, now: number): string {
   if (!iso) return "not yet";
   const s = iso.endsWith("Z") || iso.includes("+") ? iso : `${iso}Z`;

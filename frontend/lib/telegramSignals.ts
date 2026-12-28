@@ -64,7 +64,9 @@ export const CAPITAL = 1_000_000;
 export const invested = (trades: number) => (trades < 10 ? `₹${trades * 10} lakh` : `₹${plain(trades / 10)} crore`);
 /** percent of Rs 10 lakh as "+₹12,345 (+1.23%)" */
 export const money = (pct: number, of = CAPITAL) => { const v = Math.round((pct * of) / 100), g = v < 0 ? "−" : v > 0 ? "+" : ""; return { rs: `${g}₹${Math.abs(v).toLocaleString("en-IN")}`, pct: `${g}${Math.abs(pct).toFixed(2)}%` }; };
-const at = (t: string) => `${day(t)}${t.length > 10 ? `, ${t.slice(11)}` : ""}`;
+/** the time of "2026-12-28T19:54" in 12 hours: "7:54 PM" (28 Dec 2026, the owner's ask) */
+export const clock = (t: string) => { const h = Number(t.slice(11, 13)); return `${h % 12 || 12}:${t.slice(14, 16)} ${h < 12 ? "AM" : "PM"}`; };
+export const at = (t: string) => `${day(t)}${t.length > 10 ? `, ${clock(t)}` : ""}`;
 
 export type Tone = "good" | "bad" | "live" | "none";
 export function statusOf(s: Signal): { text: string; tone: Tone; lines: string[] } {
@@ -95,7 +97,7 @@ export function account(list: Signal[]) {
 export function ltpOf(s: Signal): { text: string; small?: string } | null {
   if (s.xd && s.xd < dateBack(0)) return { text: "Expired", small: `on ${day(s.xd)}` };
   if (s.q == null) return null;
-  return { text: price(s.q, s.m), small: s.qt ? (s.qt.slice(0, 10) === dateBack(0) ? s.qt.slice(11) : at(s.qt)) : "market closed" };
+  return { text: price(s.q, s.m), small: s.qt ? (s.qt.slice(0, 10) === dateBack(0) ? clock(s.qt) : at(s.qt)) : "market closed" };
 }
 const plain = (v: number) => String(Number(v.toFixed(2)));
 const span = (a: number[], f: (v: number) => string) => (a.length > 1 && a[1] !== a[0] ? `${f(a[0])} to ${f(a[1])}` : f(a[0]));

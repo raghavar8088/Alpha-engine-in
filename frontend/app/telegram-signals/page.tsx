@@ -8,7 +8,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
-import { MARKETS, STATES, account, dateBack, invested, ltpOf, money, statusOf, day, entryOf, kindWord, loadSignals, minutesSince, postLink, stopOf, targetsOf, weekday, type Market, type Signal, type Signals } from "../../lib/telegramSignals";
+import { MARKETS, STATES, account, clock, dateBack, invested, ltpOf, money, statusOf, day, entryOf, kindWord, loadSignals, minutesSince, postLink, stopOf, targetsOf, weekday, type Market, type Signal, type Signals } from "../../lib/telegramSignals";
+import ChannelBoard from "./ChannelBoard";
 import Styles from "./styles";
 
 type Kind = "all" | "stock" | "option" | "watch";
@@ -21,10 +22,10 @@ function Row({ s, name }: { s: Signal; name: string }) {
   const e = entryOf(s), t = targetsOf(s), sl = stopOf(s), w = kindWord(s), p = ltpOf(s), st = statusOf(s), pl = s.x?.pl != null ? money(s.x.pl) : null, title = s.kind === "stock" && s.s ? s.s : s.n;
   return (
     <tr className={s.watch ? "watch" : ""}>
-      <td className="when" data-h="Time">{s.t.slice(11)}</td>
+      <td className="when" data-h="Time">{clock(s.t)}</td>
       <td className="what"><b>{title}</b>{title !== s.n && <small>{s.n}</small>}
         <span className="tags">{w && <i>{w}</i>}{s.hz && <i>{s.hz}</i>}{s.pic && <i title="Read from the picture of the post by the computer: check it in the post">from the picture</i>}</span>
-        <span className="chan"><span className="clock">{s.t.slice(11)} </span><span>{name}</span> <a href={postLink(s)} target="_blank" rel="noopener noreferrer" aria-label={`Open the post of ${name} about ${title} in Telegram`}>Open post</a></span></td>
+        <span className="chan"><span className="clock">{clock(s.t)} </span><span>{name}</span> <a href={postLink(s)} target="_blank" rel="noopener noreferrer" aria-label={`Open the post of ${name} about ${title} in Telegram`}>Open post</a></span></td>
       <td className="side">{s.watch ? <span className="tgs-side none">Watch</span> : <span className={`tgs-side ${s.side}`}><span aria-hidden="true">{s.side === "buy" ? "▲" : "▼"}</span> {s.side === "buy" ? "Buy" : "Sell"}</span>}</td>
       <td className="num" data-h="Entry"><span className={s.e ? "strong" : "dim"}>{e.text}</span>{e.small && <small>{e.small}</small>}</td>
       <td className="num" data-h="Target">{t.length ? <span className="goals">{t.map((x, i) => <span key={i}>{x}</span>)}</span> : <span className="dim">Not given</span>}</td>
@@ -80,7 +81,7 @@ export default function TelegramSignals() {
     return g;
   }, [rows, more]);
   const here = useMemo(() => { const n = new Map<string, Signal[]>(); for (const s of mine) n.set(s.c, [...(n.get(s.c) ?? []), s]); return n; }, [mine]);
-  const board = useMemo(() => (data?.channels ?? []).filter((c) => here.has(c.u) || (c.h ?? "in") === tab).map((c) => ({ c, a: account(here.get(c.u) ?? []) })).sort((x, y) => y.a.sum - x.a.sum || y.a.signals - x.a.signals), [data, here, tab]);
+  const board = useMemo(() => (data?.channels ?? []).filter((c) => here.has(c.u) || (c.h ?? "in") === tab).map((c) => ({ c, list: here.get(c.u) ?? [] })), [data, here, tab]);
   const late = data ? minutesSince(data.at) > 30 : false, filtered = !!(chan || q || kind !== "all" || state || days !== full(tab)), today = dateBack(0), yesterday = dateBack(1);
   const clear = () => { setChan(""); setQ(""); setKind("all"); setState(""); setDays(full(tab)); };
 
@@ -94,7 +95,7 @@ export default function TelegramSignals() {
       </div>
       {data === undefined ? <div className="tgs-loading" aria-busy="true"><span /><span /><span /></div>
         : data === null ? !error && <GlassPanel><p className="tgs-empty">The first signals are on their way. The server reads the channels every 5 minutes.</p></GlassPanel> : <>
-          <p className={`tgs-state${late ? " late" : ""}`}>{late ? `The channels were last read on ${day(data.at)} at ${data.at.slice(11)}. Newer posts are missing.` : `Channels read at ${data.at.slice(11)}, every 5 minutes. Status of shares every 15 minutes in market hours. Times are Indian time.`}</p>
+          <p className={`tgs-state${late ? " late" : ""}`}>{late ? `The channels were last read on ${day(data.at)} at ${clock(data.at)}. Newer posts are missing.` : `Channels read at ${clock(data.at)}, every 5 minutes. Status of shares every 15 minutes in market hours. Times are Indian time.`}</p>
           <div className="tgs-filter">
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tab === "in" ? "Find a share" : "Find a signal"} aria-label="Find a signal by name" />
             <select value={chan} onChange={(e) => setChan(e.target.value)} aria-label="Channel"><option value="">All channels</option>{data.channels.filter((c) => here.get(c.u)).map((c) => <option key={c.u} value={c.u}>{c.n} ({here.get(c.u)!.length})</option>)}</select>
@@ -120,28 +121,15 @@ export default function TelegramSignals() {
           ))}
           {rows.length > more && <button type="button" className="tgs-btn wide" onClick={() => setMore(more + 100)}>Show more ({rows.length - more} left)</button>}
           <section className="tgs-chans">
-            <h2>Channels, by paper result<small>last {full(tab)} days</small></h2>
-            <div className="tgs-scroll">
-              <table className="ch">
-                <thead><tr>{["Channel", "Signals", "Entered", "Open", "Closed in profit", "Paper profit or loss", "Last post"].map((h) => <th key={h} scope="col">{h}<span data-sort-mark="" hidden /></th>)}</tr></thead>
-                <tbody>{board.map(({ c, a }) => (
-                  <tr key={c.u}>
-                    <td className="what"><a href={`https://t.me/${c.u}`} target="_blank" rel="noopener noreferrer">{c.n}</a>{c.err && <small>could not be read just now</small>}</td>
-                    <td data-h="Signals">{a.signals}</td><td data-h="Entered">{a.entered}</td><td data-h="Open">{a.open}</td>
-                    <td data-h="Closed in profit">{a.closed ? `${a.won} of ${a.closed}` : <span className="dim">None closed</span>}</td>
-                    <td data-h="Paper profit or loss">{a.entered ? <><span className={`strong ${sign(a.sum)}`}>{money(a.sum).rs}</span><small>{money(a.avg).pct} on {invested(a.entered)}</small></> : <span className="dim">No trade</span>}</td>
-                    <td data-h="Last post">{c.last ? `${day(c.last)}, ${c.last.slice(11)}` : <span className="dim">No post</span>}</td>
-                  </tr>
-                ))}</tbody>
-              </table>
-            </div>
+            <h2>Channels, ranked<small>their signals of the last {full(tab)} days, ₹10 lakh in each</small></h2>
+            <ChannelBoard key={tab} market={tab} rows={board} days={full(tab)} at={data.at} />
             <div className="tgs-foot">
               <h3>How the paper trades work</h3>
               <ul>
                 <li>Every signal gets its own ₹10 lakh, without leverage. The first price counted is the one after the post.</li>
                 <li>The trade enters when the price reaches the given entry. “Buy now” or no entry price: it enters at the price of that moment.</li>
                 <li>Equal parts are sold at each target. If target and stop loss fall in the same bar (1 minute for gold and crypto, 5 minutes for shares), the stop loss counts.</li>
-                <li>An entry is waited for 8 days for shares, 2 days for gold and crypto, and the same day for intraday, BTST and option calls. Intraday closes at 15:20, BTST the next day, options at expiry, gold and crypto after 7 days, shares after 30 days.</li>
+                <li>An entry is waited for 8 days for shares, 2 days for gold and crypto, and the same day for intraday, BTST and option calls. Intraday closes at 3:20 PM, BTST the next day, options at expiry, gold and crypto after 7 days, shares after 30 days.</li>
                 <li>Costs are taken off: 0.25% for shares, 0.10% intraday, 1% options, 0.12% crypto, 0.06% gold.</li>
                 <li>Options are followed only from 28 December 2026, with one price every 5 minutes. The gold price can differ from your broker’s by a dollar or two.</li>
                 <li>The posts are read by fixed rules. Results, adverts and news are left out, and so are calls whose prices contradict each other. Several channels copy each other.</li>

@@ -6,7 +6,7 @@ export default function Styles() {
   return (
     <style jsx global>{`
       .tgs { display: flex; flex-direction: column; gap: 16px; min-width: 0; color: var(--text); }
-      .tgs h2, .tgs p, .tgs ul { margin: 0; }
+      .tgs h2, .tgs-state, .tgs-empty, .tgs-foot ul { margin: 0; }
       .tgs .dim { color: var(--text-muted); font-weight: 400; }
       .tgs a:focus-visible, .tgs button:focus-visible, .tgs input:focus-visible, .tgs select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .tgs-tabs { display: flex; gap: 6px 28px; flex-wrap: wrap; border-bottom: 1px solid var(--panel-border); }
@@ -35,38 +35,36 @@ export default function Styles() {
       .tgs-day h2, .tgs-chans h2 { font-size: 16px; font-weight: 800; }
       .tgs-day h2 small { margin-left: 10px; font-size: 13px; font-weight: 400; color: var(--text-muted); }
       .tgs-scroll { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
-      .tgs table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; font-size: 13.5px; }
-      .tgs .c1 { width: 62px; } .tgs .c2 { width: 17%; } .tgs .c3 { width: 82px; } .tgs .c4 { width: 11%; } .tgs .c5 { width: 13%; } .tgs .c6 { width: 9%; } .tgs .c7 { width: 10.5%; } .tgs .c9 { width: 122px; }
-      .tgs .pl .strong { white-space: nowrap; }
-      .tgs table.ch { table-layout: auto; min-width: 820px; }
-      .tgs th { padding: 9px 11px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--canvas-soft); border-bottom: 1px solid var(--panel-border); }
-      .tgs td { padding: 11px 11px; vertical-align: top; border-bottom: 1px solid var(--panel-border); font-variant-numeric: tabular-nums; }
-      .tgs tr:last-child td { border-bottom: 0; }
-      .tgs tbody tr:hover td { background: var(--canvas-soft); }
-      .tgs td small { display: block; font-size: 12px; color: var(--text-muted); }
-      .tgs .when { color: var(--text-muted); }
-      .tgs .what b { font-size: 14.5px; overflow-wrap: anywhere; }
-      .tgs .what small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .tgs .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-      .tgs .tags i { font-style: normal; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--panel-border); color: var(--text-muted); }
+      .tgs-day table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; font-size: 13.5px; }
+      .tgs-day .c1 { width: 86px; } .tgs-day .c2 { width: 17%; } .tgs-day .c3 { width: 82px; } .tgs-day .c4 { width: 11%; } .tgs-day .c5 { width: 13%; } .tgs-day .c6 { width: 9%; } .tgs-day .c7 { width: 10.5%; } .tgs-day .c9 { width: 122px; }
+      .tgs-day .pl .strong { white-space: nowrap; }
+      .tgs-day th { padding: 9px 11px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--canvas-soft); border-bottom: 1px solid var(--panel-border); }
+      .tgs-day td { padding: 11px 11px; vertical-align: top; border-bottom: 1px solid var(--panel-border); font-variant-numeric: tabular-nums; }
+      .tgs-day tr:last-child td { border-bottom: 0; }
+      .tgs-day tbody tr:hover td { background: var(--canvas-soft); }
+      .tgs-day td small { display: block; font-size: 12px; color: var(--text-muted); }
+      .tgs-day .when { color: var(--text-muted); white-space: nowrap; }
+      .tgs-day .what b { font-size: 14.5px; overflow-wrap: anywhere; }
+      .tgs-day .what small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tgs-day .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+      .tgs-day .tags i { font-style: normal; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--panel-border); color: var(--text-muted); }
       .tgs-side { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
       .tgs-side.buy { background: var(--gain-dim); color: var(--gain); }
       .tgs-side.sell { background: var(--loss-dim); color: var(--loss); }
       .tgs-side.none { background: var(--canvas-soft); color: var(--text-muted); }
-      .tgs .strong { font-weight: 700; }
-      .tgs .goals { display: flex; flex-wrap: wrap; gap: 2px 12px; }
-      .tgs .stop { color: var(--loss); font-weight: 700; }
-      .tgs .clock { display: none; }
-      .tgs .up { color: var(--gain); } .tgs .down { color: var(--loss); }
-      .tgs .what .chan { display: block; margin-top: 6px; font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
-      .tgs .chan a, .tgs-chans a { color: var(--brand); white-space: nowrap; }
-      .tgs-chans td a { font-size: 13.5px; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+      .tgs-day .strong { font-weight: 700; }
+      .tgs-day .goals { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+      .tgs-day .stop { color: var(--loss); font-weight: 700; }
+      .tgs-day .clock { display: none; }
+      :is(.tgs-day, .tgs-acc) .up { color: var(--gain); } :is(.tgs-day, .tgs-acc) .down { color: var(--loss); }
+      .tgs-day .what .chan { display: block; margin-top: 6px; font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
+      .tgs-day .chan a { color: var(--brand); white-space: nowrap; }
       .tgs-stat { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: var(--canvas-soft); color: var(--text); }
       .tgs-stat.good { background: var(--gain-dim); color: var(--gain); }
       .tgs-stat.bad { background: var(--loss-dim); color: var(--loss); }
       .tgs-stat.live { background: var(--brand-dim); color: var(--brand); }
       .tgs-stat.none { color: var(--text-muted); }
-      .tgs .stat small { margin-top: 3px; }
+      .tgs-day .stat small { margin-top: 3px; }
       .tgs-acc { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; margin: 0; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
       .tgs-acc > div { padding: 14px 18px; min-width: 0; }
       .tgs-acc > div + div { border-left: 1px solid var(--panel-border); }
@@ -89,21 +87,19 @@ export default function Styles() {
         .tgs-filter input, .tgs-filter select { flex: 1 1 140px; font-size: 16px; height: 42px; }
         .tgs-seg button { min-height: 36px; }
         .tgs-scroll { overflow: visible; border: 0; background: none; box-shadow: none; }
-        .tgs table, .tgs tbody { display: block; min-width: 0; }
-        .tgs colgroup, .tgs thead { display: none; }
-        .tgs tbody { display: grid; gap: 10px; }
-        .tgs tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; padding: 14px; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
-        .tgs td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
-        .tgs tbody tr:hover td { background: none; }
-        .tgs td[data-h]::before { content: attr(data-h); display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
-        .tgs .what { grid-column: 1 / 3; grid-row: 1; }
-        .tgs .side { grid-column: 3; grid-row: 1; justify-self: end; }
-        .tgs .goals { flex-direction: column; }
-        .tgs .stat { grid-column: 1 / 3; }
-        .tgs .when { display: none; }
-        .tgs .clock { display: inline; font-weight: 700; color: var(--text); }
-        .tgs table.ch { min-width: 0; }
-        .tgs table.ch .what { grid-column: 1 / -1; }
+        .tgs-day table, .tgs-day tbody { display: block; min-width: 0; }
+        .tgs-day colgroup, .tgs-day thead { display: none; }
+        .tgs-day tbody { display: grid; gap: 10px; }
+        .tgs-day tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 12px; padding: 14px; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-sm); }
+        .tgs-day td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
+        .tgs-day tbody tr:hover td { background: none; }
+        .tgs-day td[data-h]::before { content: attr(data-h); display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+        .tgs-day .what { grid-column: 1 / 3; grid-row: 1; }
+        .tgs-day .side { grid-column: 3; grid-row: 1; justify-self: end; }
+        .tgs-day .goals { flex-direction: column; }
+        .tgs-day .stat { grid-column: 1 / 3; }
+        .tgs-day .when { display: none; }
+        .tgs-day .clock { display: inline; font-weight: 700; color: var(--text); }
         .tgs-acc { grid-template-columns: 1fr 1fr 1fr; }
         .tgs-acc .main { grid-column: 1 / -1; border-bottom: 1px solid var(--panel-border); }
         .tgs-acc .main + div { border-left: 0; }
