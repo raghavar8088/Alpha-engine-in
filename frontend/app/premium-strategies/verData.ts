@@ -12,8 +12,9 @@ import { evidence, type RiskBoard, type RiskRow, type Tier } from "./rankEngine"
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 export const PAPER_FROM = "2026-12-28";
 
-/** A row of any of these boards. `n`: its account number (a version: ten times its original's, plus 0-9). `ready`: its days are here. */
-export type VerRow = BtRow & { n: number; of: number; what: string; ready: boolean; open: number; openPnl: number;
+/** A row of any of these boards. `n`: its account number (a version: ten times its original's, plus 0-9). `ready`: its days are here; `dn`: how many they are,
+ *  known before (the versions' two years: their days are read only for the rows on screen). */
+export type VerRow = BtRow & { n: number; of: number; what: string; ready: boolean; dn?: number; open: number; openPnl: number;
   seen: { trades: number; pnl: number } | null; unseen: { trades: number; wins: number; pnl: number } | null };
 
 type VerIndex = { days: string[]; split: number; per: number; shards: number; fw: string[]; sw: string[]; ew: string[]; why: string[]; f: number[]; j: number[]; e: number[];
@@ -34,18 +35,20 @@ function light(id: string, rank: number, tier: Tier, score: number | null, trade
 export type VerFile = { days: string[]; split: number; rows: VerRow[]; board: RiskBoard; recent: BtRecent[]; ofDays: (has: (study: string) => boolean) => StripDay[]; orig: [number, number][] };
 /** The ten strategies that read open interest, on record only since 5 October 2026: their versions' test is as short. */
 export const OI_FROM = "2026-10-05";
+/** A row's trading days: the days on which it closed a trade, one for each of its boxes. null: not known yet. */
+export const daysTraded = (r: VerRow): number | null => (r.ready ? r.days.length : r.dn ?? null);
 export const OI = new Set(["NJO-01", "DHT-02", "KSA-01", "E2C-03", "NMN-03", "SKA-01", "ARV-01", "E2C-07", "NMN-04", "NM2-01"]);
 
 /** The versions' two years: every figure at once, the days of the rows on screen when they are asked for (loadVerDays). */
 export function loadVersions(k: Kit = KITS.in_options): Promise<VerFile> {
   return once(`${k.tab}|versions`, async () => {
-    const [who, x] = await Promise.all([loadWho(k), loadVerIndex(k)]);
+    const [who, x, dn] = await Promise.all([loadWho(k), loadVerIndex(k), read<number[]>("v_dn", k).catch(() => null)]);
     const late = x.days.filter((d) => d >= OI_FROM).length;
     const day = (i: number) => (i < 0 ? "" : x.days[i]);
     const rows = x.f.map((_, n): VerRow => {
       const of = Math.floor(n / 10), w = who[of];
       return { ...w, id: verId(w, n), key: `${verId(w, n)}|${w.mkt}`, n, of, what: what(x, n), trades: x.trades[n], wins: x.wins[n], pnl: x.pnl[n], won: x.won[n], lost: x.lost[n], over: x.over[n],
-        skipped: x.skipped[n], skipWhy: x.skipped[n] ? "account empty" : "", shard: of % x.shards, at: Math.floor(of / x.shards), first: day(x.first[n]), last: day(x.last[n]), days: [], ready: false,
+        skipped: x.skipped[n], skipWhy: x.skipped[n] ? "account empty" : "", shard: of % x.shards, at: Math.floor(of / x.shards), first: day(x.first[n]), last: day(x.last[n]), days: [], ready: false, dn: dn?.[n],
         open: 0, openPnl: 0, seen: { trades: x.trades[n] - x.ut[n], pnl: x.pnl[n] - x.up[n] }, unseen: { trades: x.ut[n], wins: x.uw[n], pnl: x.up[n] } };
     });
     const board: RiskBoard = { rows: {}, order: [], counts: x.counts, n: rows.length, srBenchmark: x.bench, trials: x.trials };

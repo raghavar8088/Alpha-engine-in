@@ -10,7 +10,8 @@ import { asShown, setAsOption } from "./asOption";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import GroupDays, { type GroupMember } from "./GroupDays";
-import { DAYS_NOTE, dailyFigures, startOf, tradingDays, type StartStatus } from "./tradingDays";
+import { DAYS_NOTE, startOf, type StartStatus } from "./tradingDays";
+import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE, TradedDayTds } from "./tradedDays";
 import MarginTiles from "../intraday-stocks/MarginTiles";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
@@ -389,7 +390,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
         <ScrollBox className="ps-scroll">
           <table className="ps-table pd-table">
             <thead>
-              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th title="One box per day this strategy closed a trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
+              <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th><th title="One box per day this strategy closed a trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
             </thead>
             <tbody>
               {ranked.flatMap((a) => {
@@ -420,16 +421,8 @@ export default function PaperDesk({ summary, error, noOpen }: {
                     <td>{rupees(a.equity)}</td>
                     <td className={tone(pnl)}>{inr(pnl)}</td>
                     <td className={`ps-strong ${tone(a.return_pct)}`}>{a.capital ? pct(a.return_pct) : "N/A"}</td>
-                    {(() => {
-                      // every market of the account, each from its own start; a day counts once if any traded
-                      const days = tradingDays(a.markets.map((m) => ({ start: startOf(a.source, a.id, m, summary?.status as StartStatus), market: m, source: a.source, id: a.id })), now);
-                      const f = dailyFigures(pnl, a.capital, days);
-                      return (<>
-                        <td>{days ?? "N/A"}</td>
-                        <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
-                        <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
-                      </>);
-                    })()}
+                    {/* every market of the account together: a day on which it closed trades on two of them counts once */}
+                    <TradedDayTds id={a.id} mkt={null} closed={a.closed} net={pnl} capital={a.capital} />
                     <DayCells id={a.id} stamp={a.updated_at} mkt={null} capital={a.capital || 1000000} pick={{ board: "premium|accounts", name: a.name, market: a.markets.join(", "), net: a.realised, trades: a.closed }}
                       extra={(ds, st) => <MonthEquityTds id={a.id} label={`${a.id} ${a.name ?? ""}`} days={ds} state={st}
                         capital={a.capital || 1000000} money={inr} />} />

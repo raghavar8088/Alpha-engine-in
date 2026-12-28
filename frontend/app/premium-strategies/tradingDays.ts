@@ -1,8 +1,9 @@
-// Capital, total return and per-trading-day averages for the Premium Strategies leaderboards (13 Nov 2026).
+// The market sessions a strategy has been live for, its starts, and the averages of the leaderboards (13 Nov 2026).
 //
-// TRADING DAYS are the market's sessions a strategy has been live for since it STARTED trading, whether or not it traded
-// in them: a session counts once it has opened, if the strategy started before it closed. Each market keeps its own
-// calendar:
+// MARKET SESSIONS (sessionDates, tradingDays) are the market's days since a strategy STARTED trading, whether or not it traded
+// in them: a session counts once it has opened, if the strategy started before it closed. The rank works on them. The tables'
+// "Trading days" are not these since 28 Dec 2026 (the owner: a strategy with one day box said 3): they count the days on which
+// it closed a trade (tradedDays.tsx), and the daily averages divide by those. Each market keeps its own calendar:
 //   NSE (Nifty, Bank Nifty, NSE stocks)  09:15-15:30 IST, weekdays minus NSE's holidays
 //   US (Nasdaq 100, S&P 500, Apple)      09:30-16:00 New York time, weekdays minus the NYSE/Nasdaq full-day closures
 //   gold (Delta XAUTUSD), forex          each Indian weekday: these strategies follow the gold and forex week, as tested
@@ -22,7 +23,7 @@
 // (17 Dec 2026: 644 newer books were counted from 9 Nov).
 //
 // The figures are NET of brokerage, exchange fees, taxes and slippage, and INCLUDE open positions marked to the last bar.
-// The daily averages are arithmetic (total / days), not compounded.
+// The daily averages are arithmetic (total / trading days), not compounded.
 import { SL } from "./shortlistData";
 import { GV } from "./goldV2Data";
 import { GSC } from "./goldScalpData";
@@ -207,7 +208,7 @@ function session(cal: Cal, iso: string): [number, number] | null {
 const startAt = (start: string): number =>
   Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(start) ? `${start}T00:00:00+05:30` : start);
 
-/** Trading days a strategy has been live for, a date counted once across its markets. null when none of its books has
+/** Market sessions a strategy has been live for, a date counted once across its markets. null when none of its books has
  *  started (or its market or start is unknown); 0 when it started but none of its markets has had a session since. */
 export function tradingDays(books: DayBook[], now = Date.now()): number | null {
   const live = books
@@ -227,7 +228,7 @@ export function tradingDays(books: DayBook[], now = Date.now()): number | null {
   return n;
 }
 
-/** The trading days themselves (each date once, in order), by the same rule as tradingDays(): a session counts once it
+/** The market sessions themselves (each date once, in order), by the same rule as tradingDays(): a session counts once it
  *  has opened, if the strategy started before it closed. [] when none of its books has started. For the risk-adjusted
  *  rank (rankEngine.ts), whose daily series has a zero for each of these days with no closed trade. */
 export function sessionDates(books: DayBook[], now = Date.now()): string[] {
@@ -246,7 +247,7 @@ export function sessionDates(books: DayBook[], now = Date.now()): string[] {
   return out;
 }
 
-/** Total return (% of capital), and the arithmetic daily averages over the trading days. Null where not computable. */
+/** Total return (% of capital), and the arithmetic daily averages over `days`. Null where not computable. */
 export function dailyFigures(net: number | null | undefined, capital: number | null | undefined, days: number | null) {
   const ret = net != null && capital ? (net / capital) * 100 : null;
   return {
@@ -259,10 +260,8 @@ export function dailyFigures(net: number | null | undefined, capital: number | n
 
 export const DAYS_NOTE =
   "Capital is the strategy's own paper account. Total return and the daily averages are after brokerage, exchange fees, " +
-  "taxes and slippage, and include open positions marked to the last bar (unrealised P&L). Trading days are the " +
-  "market's sessions since the strategy started, whether or not it traded in them: a session counts once it has opened, " +
-  "if the strategy started before it closed, so a start after NSE's 15:30 close counts from the next session. Weekends " +
-  "and exchange holidays are left out (NSE's calendar for Indian markets, the US exchanges' for Nasdaq, S&P 500 and " +
-  "Apple, weekdays for gold and forex), and crypto counts every day. Average daily return is the total return divided " +
-  "by those days, not compounded. N/A means the strategy has not started, its capital is not known, or it has had no " +
-  "session yet.";
+  "taxes and slippage, and include open positions marked to the last bar (unrealised P&L). Trading days are the days on " +
+  "which the strategy closed a trade, one for each box of its Daily performance and the same number as in View all " +
+  "details; market days on which it closed none are not counted. Average daily return is the total return divided by " +
+  "those days, not compounded, and average daily profit the net P&L divided by them. N/A means it has not closed a " +
+  "trade yet, or its capital is not known.";

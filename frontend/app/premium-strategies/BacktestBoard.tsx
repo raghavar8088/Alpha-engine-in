@@ -27,7 +27,8 @@ import { MONTHS, inr, istTime, pct, price, rupees, tone } from "./format";
 import { FACTORS, factorValues, rankBoard, riskRow, type RiskBoard, type RiskInput, type RiskRow, type Tier } from "./rankEngine";
 import type { RankAnswer, RankAsk } from "./rankWorker";
 import { useRowSeen } from "./rowSeen";
-import { OI, OI_FROM, PAPER_FROM, loadPaper, loadPaperRecent, loadPaperTrades, loadTopRecent, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
+import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "./tradedDays";
+import { OI, OI_FROM, PAPER_FROM, daysTraded, loadPaper, loadPaperRecent, loadPaperTrades, loadTopRecent, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
 
 const FIRST = 40;                                       // rows drawn at once; the rest follow without holding the page up
 const IN = new Intl.NumberFormat("en-IN");
@@ -228,7 +229,7 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
   useLayoutEffect(() => { setRowDays(cell.current, { days: r.days, capital: r.capital }); }, [r]);
   const pick = useMemo<RowPick>(() => ({ board: `premium-${r.live ? "paper28" : "backtest"}|${r.kit.tab}${r.what ? "|versions" : ""}`, id: r.key, code: r.id, name: r.what || r.name, market: r.market, capital: r.capital, words: r.live ? PAPER : BACKTEST,
     days: r.ready ? r.days : null, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, load]);
-  const c = dayCounts(r.days), k = Math.max(r.sessions.length, 1), ret = (100 * r.pnl) / r.capital, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0;
+  const c = dayCounts(r.days), k = daysTraded(r), ret = (100 * r.pnl) / r.capital, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0;
   const days = (more: boolean) => (<>
     {more ? (
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={r.key} data-lb-name={`${r.id} ${r.name}`} data-lb-cap={String(r.capital)} data-lb-mkt={r.market}>
@@ -257,7 +258,7 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
         <span className={`sg-pill ${r.open ? "trade" : "idle"}`}>{!r.live ? "Backtest" : r.open ? `${r.open} open` : r.trades ? "Paper trading" : "Waiting"}</span>
         <div className="sg-why">{about(r)}{r.first ? ` First trade ${long(r.first)}, last ${long(r.last)}.` : ""}{r.skipWhy === "account empty" ? <b className="ps-neg">{` Its money ran out: ${IN.format(r.skipped)} later signals not taken.`}</b> : null}</div>
         <div className="sg-facts">
-          <span title={`Market days ${r.live ? "since its start" : "in its test"}, whether or not it traded (the Trading days column)`}>Trading days <b>{r.sessions.length}</b></span>
+          <span title={`${TRADED_TITLE} (the Trading days column)`}>Trading days <b>{k ?? "…"}</b></span>
           <span title="Winning trades as a share of its trades (the Win rate column)">Win rate <b>{win}</b></span>
         </div>
       </td>
@@ -271,9 +272,9 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
       </>)}
       <td>{rupees(r.capital)}</td>
       <td className={tone(ret)}>{any ? pct(ret, 3) : "—"}</td>
-      <td>{r.sessions.length}</td>
-      <td className={tone(ret)}>{any ? pct(ret / k, 3) : "—"}</td>
-      <td className={tone(r.pnl)}>{any ? inr(r.pnl / k) : "—"}</td>
+      <td>{k ?? "…"}</td>
+      <td className={tone(k ? ret : null)}>{k ? pct(ret / k, 3) : k == null ? "…" : "—"}</td>
+      <td className={tone(k ? r.pnl : null)}>{k ? inr(r.pnl / k) : k == null ? "…" : "—"}</td>
       {days(false)}
     </tr>
   );
@@ -486,11 +487,11 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
       ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days", "Avg daily return (%)", "Avg daily profit (Rs)",
       "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`), "How it was priced"],
       ...rows.map((r) => {
-        const q = board.rows[r.key], c = dayCounts(r.days), k = Math.max(r.sessions.length, 1), sum: Record<string, number> = {};
+        const q = board.rows[r.key], c = dayCounts(r.days), k = daysTraded(r), sum: Record<string, number> = {};
         r.days.forEach((d) => { sum[d.date.slice(0, 7)] = (sum[d.date.slice(0, 7)] ?? 0) + d.pnl; });
         return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.name, ...(vers ? [r.what] : []), r.channel, label(r.source), r.market, r.first, r.last, r.trades,
           ...(vers && test ? [] : [c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1)]), r.trades ? fix((100 * r.wins) / r.trades, 1) : null, r.pnl, ...(test ? [] : [r.openPnl]),
-          ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), r.capital, fix((100 * r.pnl) / r.capital, 3), r.sessions.length, fix((100 * r.pnl) / r.capital / k, 4), fix(r.pnl / k),
+          ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), r.capital, fix((100 * r.pnl) / r.capital, 3), k, k ? fix((100 * r.pnl) / r.capital / k, 4) : null, k ? fix(r.pnl / k) : null,
           r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => sum[x] ?? 0), about(r)];
       })]);
   };
@@ -590,8 +591,8 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
               <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{heads(true)}<th>Win rate</th><th>P&amp;L</th>
                 {m.split && <><th title={`Net P&L from ${from} to ${seenTo}: the months the rules were chosen on, so it always looks good`}>Months it was chosen on</th><th className="bt-new" title={`Net P&L from ${newFrom} to ${to}: months the choice had not seen`}>Unseen months</th></>}
                 <th title="The money each account starts with">Capital</th>
-                <th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={`Market days ${test ? "in the test" : "since the start"}, whether or not it traded`}>Trading days</th>
-                <th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th>{heads(false)}</tr></thead>
+                <th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th>
+                <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th>{heads(false)}</tr></thead>
               <tbody>{(full ? shown : shown.slice(0, FIRST)).map((r) => <Row key={r.key} r={r} board={board} study={label(r.source)} from={r.what ? r.id.split("-OPT")[0] : ""} load={m.load} onOpen={open} />)}</tbody>
             </table>
           </ScrollBox>

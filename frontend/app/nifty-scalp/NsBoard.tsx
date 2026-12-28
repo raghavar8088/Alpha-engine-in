@@ -18,7 +18,8 @@ import { inr, pct, rupees, tone } from "../premium-strategies/format";
 import PsBoardStyles from "../premium-strategies/PsBoardStyles";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk } from "../premium-strategies/RiskRank";
 import { QUAL, rankBoard, type RiskBoard, type RiskInput, type RiskRow } from "../premium-strategies/rankEngine";
-import { dailyFigures, sessionDates, tradingDays } from "../premium-strategies/tradingDays";
+import { dailyFigures, sessionDates } from "../premium-strategies/tradingDays";
+import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "../premium-strategies/tradedDays";
 import { DayDetailsButton, exportSource, type StrategyDays } from "../../components/StrategyDays";
 import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import { ScrollBox } from "../../components/TopScrollbar";
@@ -37,7 +38,7 @@ export type NsRow = {
   sub?: string;                  // the line under the name
   tf?: string;                   // its candle, for the status line
   capital: number;               // the money its returns are on
-  start: string | null;          // when it started trading here: its trading days and the rank's sessions count from it
+  start: string | null;          // when it started trading here: the rank's sessions count from it
   closed: number;
   wins: number;
   pf: number | null;             // profit factor of its closed trades (Infinity: no losing trade; null: not known)
@@ -384,9 +385,9 @@ export default function NsBoard({ rows, ready, loaded, total, failed = 0, desk, 
                 <th>Win rate</th><th title="Net P&L after all costs, closed and open">P&amp;L</th>{heads("mid")}
                 <th title="The money its returns are on">Capital</th>
                 <th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>
-                <th title="NSE trading days since it started here, today included, whether or not it traded">Trading days</th>
-                <th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>
-                <th title="Net P&L divided by the trading days">Avg daily profit</th>
+                <th title={TRADED_TITLE}>Trading days</th>
+                <th title={AVG_RET_TITLE}>Avg daily return</th>
+                <th title={AVG_RS_TITLE}>Avg daily profit</th>
                 {dayHeads(false)}{heads("end")}<th>Open</th>
               </tr>
             </thead>
@@ -394,7 +395,8 @@ export default function NsBoard({ rows, ready, loaded, total, failed = 0, desk, 
               {shown.map((r) => {
                 const s = states.get(r.id) ?? { st: "closed" as St, why: "" };
                 const net = r.realised + r.unrealised;
-                const tdays = tradingDays([{ start: r.start, market: NS_MARKET }], now);
+                // the days on which it closed a trade, one for each of its boxes (28 Dec 2026); null while they are read
+                const tdays = r.days ? r.days.length : r.closed <= 1 ? r.closed : null;
                 const f = dailyFigures(net, r.capital || null, tdays);
                 const winPct = r.closed ? `${((100 * r.wins) / r.closed).toFixed(1)}%` : "—";
                 const rk = board?.rows[r.id];
@@ -422,7 +424,7 @@ export default function NsBoard({ rows, ready, loaded, total, failed = 0, desk, 
                       <span className={`sg-pill ${STATE[s.st].cls}`}>{STATE[s.st].label}</span>
                       <div className="sg-why">{s.why}</div>
                       <div className="sg-facts">
-                        <span title="NSE trading days since it started here, today included, whether or not it traded (the Trading days column)">Trading days <b>{tdays ?? "N/A"}</b></span>
+                        <span title={`${TRADED_TITLE} (the Trading days column)`}>Trading days <b>{tdays ?? "…"}</b></span>
                         <span title="Winning trades as a share of its closed trades (the Win rate column)">Win rate <b>{winPct}</b></span>
                       </div>
                     </td>
@@ -434,9 +436,9 @@ export default function NsBoard({ rows, ready, loaded, total, failed = 0, desk, 
                     {cells("mid", r)}
                     <td>{r.capital ? rupees(r.capital) : "N/A"}</td>
                     <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(f.ret, 3)}</td>
-                    <td>{tdays ?? "N/A"}</td>
-                    <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
-                    <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
+                    <td>{tdays ?? "…"}</td>
+                    <td className={tone(f.avgPct)}>{tdays == null ? "…" : f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
+                    <td className={tone(f.avgRs)}>{tdays == null ? "…" : f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
                     <DayTdsOf r={r} more={false} first={false} />
                     {cells("end", r)}
                     <td>{r.open || "—"}</td>

@@ -19,6 +19,7 @@ import { CAPITAL, MARKET, PER, WITH, loadOriginals, loadPaper, loadPaperTrades, 
 import type { RiskBoard, RiskInput, RiskRow, Tier } from "./rankEngine";
 import type { RankAnswer, RankAsk } from "./rankWorker";
 import { useRowSeen } from "./rowSeen";
+import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "./tradedDays";
 
 type Mode = "test" | "paper" | "orig";                  // the versions' test, their paper trading, the originals' test
 const PAGE = 100;
@@ -111,7 +112,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
   useLayoutEffect(() => { setRowDays(cell.current, { days: r.days, capital: CAPITAL }); }, [r]);
   const pick = useMemo<RowPick>(() => ({ board: `premium-nnv-versions|${orig ? "originals" : test ? "backtest" : "paper28"}`, id: r.key, code: r.id, name: r.what, market: MARKET, capital: CAPITAL, words: test ? BACKTEST : PAPER,
     days: r.days, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, test, orig, load]);
-  const c = dayCounts(r.days), k = Math.max(m.days.length, 1), ret = (100 * r.pnl) / CAPITAL, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0, of = WITH[r.of];
+  const c = dayCounts(r.days), k = c.n, ret = (100 * r.pnl) / CAPITAL, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0, of = WITH[r.of];
   const strip = r.days.length ? <DayStrip days={r.days} max={boxes(r.days)} capital={CAPITAL} /> : <span className="dst-count">no trade</span>;
   const days = (more: boolean) => (<>
     {more ? (
@@ -138,7 +139,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
         <span className={`sg-pill ${r.open ? "trade" : "idle"}`}>{test ? "Backtest" : r.open ? `${r.open} open` : r.trades ? "Paper trading" : "Waiting"}</span>
         <div className="sg-why">{orig ? "Real NIFTY option prices, minute by minute, one lot a trade, two or three where it is sold in parts." : test ? "Real NIFTY option prices, minute by minute, one lot a trade as its original." : any ? "Its original's signals, with this version's own rules." : "Waiting for a signal of its original that fits its rules."}{r.first ? ` First trade ${long(r.first)}, last ${long(r.last)}.` : ""}</div>
         <div className="sg-facts">
-          <span title={`Market days ${test ? "in the test" : "since the start"}, whether or not it traded`}>Trading days <b>{m.days.length}</b></span>
+          <span title={TRADED_TITLE}>Trading days <b>{k}</b></span>
           <span title="Winning trades as a share of its trades">Win rate <b>{win}</b></span>
         </div>
       </td>
@@ -152,9 +153,9 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
       </>)}
       <td>{rupees(CAPITAL)}</td>
       <td className={tone(ret)}>{any ? pct(ret, 3) : "—"}</td>
-      <td>{m.days.length}</td>
-      <td className={tone(ret)}>{any ? pct(ret / k, 3) : "—"}</td>
-      <td className={tone(r.pnl)}>{any ? inr(r.pnl / k) : "—"}</td>
+      <td>{k}</td>
+      <td className={tone(k ? ret : null)}>{k ? pct(ret / k, 3) : "—"}</td>
+      <td className={tone(k ? r.pnl : null)}>{k ? inr(r.pnl / k) : "—"}</td>
       {days(false)}
     </tr>
   );
@@ -288,11 +289,11 @@ function Board({ mode }: { mode: Mode }) {
       "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]), ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days",
       "Avg daily return (%)", "Avg daily profit (Rs)", "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`)],
       ...list.map((r) => {
-        const q = board.rows[r.key], c = dayCounts(r.days), k = Math.max(m.days.length, 1), sum: Record<string, number> = {};
+        const q = board.rows[r.key], c = dayCounts(r.days), k = c.n, sum: Record<string, number> = {};
         r.days.forEach((d) => { sum[d.date.slice(0, 7)] = (sum[d.date.slice(0, 7)] ?? 0) + d.pnl; });
         return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.what, WITH[r.of].id, r.name, r.by, MARKET, r.first, r.last, r.trades, c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1),
-          r.trades ? fix((100 * r.wins) / r.trades, 1) : null, Math.round(r.pnl), ...(test ? [] : [Math.round(r.openPnl)]), ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), CAPITAL, fix((100 * r.pnl) / CAPITAL, 3), m.days.length,
-          fix((100 * r.pnl) / CAPITAL / k, 4), fix(r.pnl / k), r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => Math.round(sum[x] ?? 0))];
+          r.trades ? fix((100 * r.wins) / r.trades, 1) : null, Math.round(r.pnl), ...(test ? [] : [Math.round(r.openPnl)]), ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), CAPITAL, fix((100 * r.pnl) / CAPITAL, 3), k,
+          k ? fix((100 * r.pnl) / CAPITAL / k, 4) : null, k ? fix(r.pnl / k) : null, r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => Math.round(sum[x] ?? 0))];
       })]);
   };
   const heads = (more: boolean) => (<>
@@ -367,8 +368,8 @@ function Board({ mode }: { mode: Mode }) {
             <table className="ps-table sg-table" ref={table}>
               <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{heads(true)}<th>Win rate</th><th>P&amp;L</th>
                 {m.split && <><th title={`Net P&L from ${from} to ${seenTo}: the months the changes were chosen on, so it always looks good`}>Months it was chosen on</th><th className="nvv-new" title={`Net P&L from ${newFrom} to ${to}: months the choice had not seen`}>Unseen months</th></>}
-                <th title="The money each account starts with">Capital</th><th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={`Market days ${test ? "in the test" : "since the start"}, whether or not it traded`}>Trading days</th>
-                <th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th>{heads(false)}</tr></thead>
+                <th title="The money each account starts with">Capital</th><th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th>
+                <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th>{heads(false)}</tr></thead>
               <tbody>{cut.map((r) => <Row key={r.key} r={r} m={m} test={test} orig={orig} onOpen={open} />)}</tbody>
             </table>
           </ScrollBox>

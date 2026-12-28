@@ -11,7 +11,7 @@
 // rebuild that day for every market, so it is not used here.) One market of an account: its trades on that market.
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
 // the account's updated_at), shared with the details panel and the rank through one cache.
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { NEED_DAYS, lbAttrs, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
@@ -60,6 +60,45 @@ function cached<T>(key: string, stamp: string, load: () => Promise<T>, maxAgeMs 
 
 /** The last trades read of an account, whoever asked (the rank reads every one): for a quick look, no request. */
 const lastRead = new Map<string, DbdTrade[]>();
+/** Who shows a number of an account's own, to be told when its trades have been read (again): all together, once a second on a board
+ *  of up to 500 rows and less often on a bigger one (3,900 rows: every 8 seconds). Each change of a board has its filter bar look at
+ *  every row again, 0.3 s for 3,900 rows, and the rank reads them one after another. A row on screen is told at once, with its boxes. */
+const readers = new Map<string, Set<() => void>>();
+const news = new Set<string>();
+let telling = 0;
+function tell(id: string) {
+  if (!readers.has(id) || typeof window === "undefined") return;
+  news.add(id);
+  if (!telling) telling = window.setTimeout(() => { telling = 0; const ids = [...news]; news.clear(); ids.forEach((x) => readers.get(x)?.forEach((f) => f())); }, Math.max(1000, 2 * readers.size));
+}
+const counted = new WeakMap<DbdTrade[], Map<string, number>>();
+/** On how many days the trades last read closed, by their session date as the boxes group them; null: none read yet. */
+function daysRead(id: string, mkt: string | null): number | null {
+  const ts = lastRead.get(id);
+  if (!ts) return null;
+  let by = counted.get(ts);
+  if (!by) counted.set(ts, (by = new Map()));
+  let n = by.get(mkt ?? "");
+  if (n == null) {
+    const days = new Set<string>();
+    for (const t of ts) if (!t.skip && !t.open && t.date && (!mkt || t.mkt === mkt)) days.add(t.date);
+    by.set(mkt ?? "", (n = days.size));
+  }
+  return n;
+}
+/** A strategy's trading days: the days on which it closed a trade, one for each of its day boxes (28 Dec 2026, the owner; the
+ *  tables counted the market's days since its start). null while its trades are being read: the rank reads every strategy's, the
+ *  rows on screen first, so nothing is read for this. `closed`: the closed trades the page knows it has - none is no day, one is one. */
+export function useTradedDays(id: string, mkt: string | null, closed: number): number | null {
+  const sub = useCallback((f: () => void) => {
+    let on = readers.get(id);
+    if (!on) readers.set(id, (on = new Set()));
+    on.add(f);
+    return () => { on.delete(f); if (!on.size && readers.get(id) === on) readers.delete(id); };
+  }, [id]);
+  const n = useSyncExternalStore(sub, () => daysRead(id, mkt), () => null);
+  return n ?? (closed <= 1 ? Math.max(closed, 0) : null);
+}
 
 /** Every trade of an account, all pages, newest first (as the API sorts them). */
 export function loadTrades(id: string, stamp: string, maxAgeMs = 0): Promise<DbdTrade[]> {
@@ -73,6 +112,7 @@ export function loadTrades(id: string, stamp: string, maxAgeMs = 0): Promise<Dbd
     }
     const seen = asShown(out);
     lastRead.set(id, seen);
+    tell(id);
     return seen;
   }, maxAgeMs);
 }
@@ -641,7 +681,8 @@ export function DayCells({ id, stamp, mkt, capital, max = 12, extra, pick }: { i
   useEffect(() => {
     if (!seen) return;
     let live = true;
-    loadDays(id, stamp, mkt).then((d) => { if (live) { setDays(d); setErr(false); } }).catch(() => { if (live) setErr(true); });
+    // its number of trading days (useTradedDays) comes with its boxes, not a second later
+    loadDays(id, stamp, mkt).then((d) => { if (live) { setDays(d); setErr(false); readers.get(id)?.forEach((f) => f()); } }).catch(() => { if (live) setErr(true); });
     return () => { live = false; };
   }, [seen, id, stamp, mkt]);
   const c = days ? dayCounts(days) : null;

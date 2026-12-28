@@ -15,14 +15,15 @@ import { inr, pct, rupees, tone } from "../premium-strategies/format";
 import PsBoardStyles from "../premium-strategies/PsBoardStyles";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk } from "../premium-strategies/RiskRank";
 import { QUAL, rankBoard, type RiskInput, type RiskRow } from "../premium-strategies/rankEngine";
-import { dailyFigures, sessionDates, tradingDays } from "../premium-strategies/tradingDays";
+import { dailyFigures, sessionDates } from "../premium-strategies/tradingDays";
+import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "../premium-strategies/tradedDays";
 import { DownloadIcon } from "../../components/leaderboard/ExportPanel";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { CAPITAL, at as when, statusOf, type Channel, type Market, type Signal } from "../../lib/telegramSignals";
 
 /** the market as the table names it; tradingDays.ts finds its calendar by the first word (NSE days, weekdays, every day) */
-const MARKET: Record<Market, [string, string]> = { in: ["NSE shares and options", "NSE hours"], gold: ["Gold and silver", "Monday to Friday"], crypto: ["Bitcoin and other coins", "every day"] };
+const MARKET: Record<Market, string> = { in: "NSE shares and options", gold: "Gold and silver", crypto: "Bitcoin and other coins" };
 const BASIS = "the most money its trades held at one time, ₹10 lakh in each";
 const secs = (t: string) => Date.parse(`${t.length > 10 ? t : `${t}T15:30`}:00+05:30`) / 1000;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -81,7 +82,7 @@ type Filter = "all" | "trade" | "none";
 
 export default function ChannelBoard({ market, rows: input, days, at }: { market: Market; rows: { c: Channel; list: Signal[] }[]; days: number; at: string }) {
   const [filter, setFilter] = useState<Filter>("all"), [open, setOpen] = useState<{ u: string } | null>(null);
-  const [label, hours] = MARKET[market];
+  const label = MARKET[market];
   const rows = useMemo(() => input.map(({ c, list }) => rowOf(c, list)), [input]);
   const now = Date.parse(`${at}:00+05:30`), start = new Date(now - days * 86_400_000).toISOString();
   const board = useMemo(() => {
@@ -89,7 +90,6 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
     return rows.length ? rankBoard(rows.map((r): RiskInput => ({ id: r.c.u, capital: r.capital || CAPITAL, net: r.realised + r.openPnl, realised: r.realised, unrealised: r.openPnl, closed: r.closed, wins: r.wins, pf: r.pf,
       days: r.days.map((d) => ({ date: d.date, pnl: d.pnl })), sessions, overLimit: 0, reconciled: true, equityOk: null, feedStale: !!r.c.err })), now) : null;
   }, [rows, start, label, now]);
-  const tdays = tradingDays([{ start, market: label }], now);
   const inTrade = rows.filter((r) => r.open).length;
   const shown = sortByRisk(rows.filter((r) => filter === "all" || (filter === "trade" ? r.open > 0 : !r.open)), board, (r) => r.c.u);
   const states = (Object.keys(STATE) as St[]).map((s) => [s, rows.filter((r) => r.st === s).length] as const).filter(([, n]) => n).map(([s, n]) => `${n} ${STATE[s].label.toLowerCase()}`).join(" · ");
@@ -125,12 +125,12 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
               <th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade">Win/Loss %</th>
               <th title="Closed trades in profit as a share of all closed trades">Win rate</th><th title="Net P&L after costs, closed and open trades">P&amp;L</th>
               <th title={`The capital of the returns: ${BASIS}`}>Capital</th><th title="Net P&L, closed and open, as a share of the capital">Total return</th>
-              <th title={`Trading days of the last ${days} days (${hours})`}>Trading days</th><th title="Total return divided by the trading days">Avg daily return</th><th title="Net P&L divided by the trading days">Avg daily profit</th><th>Open</th>
+              <th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th><th>Open</th>
             </tr>
           </thead>
           <tbody>
             {shown.map((r) => {
-              const { c } = r, net = r.realised + r.openPnl, any = r.closed + r.open > 0, f = dailyFigures(net, any ? r.capital : null, tdays), n = dayCounts(r.days), win = r.closed ? `${((100 * r.wins) / r.closed).toFixed(1)}%` : "—";
+              const { c } = r, net = r.realised + r.openPnl, any = r.closed + r.open > 0, n = dayCounts(r.days), f = dailyFigures(net, any ? r.capital : null, n.n), win = r.closed ? `${((100 * r.wins) / r.closed).toFixed(1)}%` : "—";
               return (
                 <tr key={c.u} className="pd-row sg-still">
                   <RiskRankTd board={board} id={c.u} />
@@ -146,7 +146,7 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
                   <td className="pd-mkts">{label}</td>
                   <td className="sg-status">
                     <span className={`sg-pill ${STATE[r.st].cls}`}>{STATE[r.st].label}</span><div className="sg-why">{r.why}</div>
-                    <div className="sg-facts"><span>Trading days <b>{tdays ?? "N/A"}</b></span><span>Win rate <b>{win}</b></span></div>
+                    <div className="sg-facts"><span title={TRADED_TITLE}>Trading days <b>{n.n}</b></span><span>Win rate <b>{win}</b></span></div>
                   </td>
                   <td>{r.closed + r.open}</td>
                   <td className="dst-td" data-lb-days="ready">{r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital || undefined} /> : <span className="dst-count">no closed trade yet</span>}</td>
@@ -155,7 +155,7 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
                   <td className="tgb-wl">{n.n ? <WinLossBar days={r.days} /> : "—"}</td>
                   <td>{win}</td><td className={tone(net)}>{any ? inr(net) : "—"}</td>
                   <td>{any ? rupees(r.capital) : "—"}</td><td className={tone(f.ret)}>{f.ret == null ? "—" : pct(f.ret, 3)}</td>
-                  <td>{tdays ?? "—"}</td><td className={tone(f.avgPct)}>{f.avgPct == null ? "—" : pct(f.avgPct, 3)}</td><td className={tone(any ? f.avgRs : null)}>{any && f.avgRs != null ? inr(f.avgRs) : "—"}</td>
+                  <td>{n.n}</td><td className={tone(f.avgPct)}>{f.avgPct == null ? "—" : pct(f.avgPct, 3)}</td><td className={tone(any ? f.avgRs : null)}>{any && f.avgRs != null ? inr(f.avgRs) : "—"}</td>
                   <td>{r.open || "—"}</td>
                 </tr>
               );

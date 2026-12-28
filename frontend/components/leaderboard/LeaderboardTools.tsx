@@ -231,7 +231,7 @@ function passThr(v: number | null | undefined, t: Thr): boolean | undefined {
 }
 
 function passText(s: string, t: Thr): boolean {
-  const has = s.trim() !== "" && !/^[—–-]$/.test(s.trim()) && !/^n\/a$/i.test(s.trim());
+  const has = s.trim() !== "" && !/^[—–…-]$/.test(s.trim()) && !/^n\/a$/i.test(s.trim());
   if (t.op === "has") return has;
   if (t.op === "missing") return !has;
   const needle = (t.s ?? "").toLowerCase();
@@ -440,7 +440,7 @@ function isNumericCol(rows: Row[], c: ColInfo): boolean {
   let n = 0, num = 0;
   for (const r of rows.slice(0, 40)) {
     const s = cellText(cellAt(r.tr, c.pos));
-    if (!s || /^[—–-]$/.test(s) || /^n\/a$/i.test(s)) continue;
+    if (!s || /^[—–…-]$/.test(s) || /^n\/a$/i.test(s)) continue;
     n += 1;
     if (/^\d{4}-\d{2}-\d{2}/.test(s)) continue;
     if (parseNum(s) !== null) num += 1;

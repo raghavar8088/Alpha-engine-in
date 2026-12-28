@@ -18,7 +18,8 @@ import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
-import { DAYS_NOTE, dailyFigures, startOf, TGN_START, tradingDays, type StartStatus } from "./tradingDays";
+import { DAYS_NOTE, startOf, TGN_START, type StartStatus } from "./tradingDays";
+import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE, TradedDays, TradedDayTds, timesShown } from "./tradedDays";
 import { DX_STARTS } from "./deltaOptionsStarts";
 import { HV_START } from "./histTop10Start";
 import { BX5_START } from "./bx02Top5Start";
@@ -177,10 +178,6 @@ const LEV: Partial<Record<SegId, Lev>> = {
 };
 /** The accounts that already trade at 10x (24 Dec 2026; their names end in -10X): in the 10x columns they show their own figures, not ten times them. */
 const at10x = (id: string | undefined) => !!id?.endsWith("-10X");
-/** A percentage as the table prints it (3 decimals), times x. */
-const timesShown = (v: number, x: number) => Math.sign(v) * Number(Math.abs(v).toFixed(3)) * x;
-/** Rupees as the table prints them (whole rupees), times x. */
-const rupeesTimesShown = (v: number, x: number) => Math.sign(v) * Math.round(Math.abs(v)) * x;
 const FEED_NAME: Record<string, string> = {
   NIFTY: "Nifty 50", BANKNIFTY: "Nifty Bank", NIFTY_D: "Nifty 50 daily", NSE: "NSE stocks", NSED: "NSE stocks daily", BTCUSD: "Bitcoin", ETHUSD: "Ether",
   XAUUSD: "Gold", XAGUSD: "Silver", EURUSD: "EUR/USD", GBPUSD: "GBP/USD", NAS100: "Nasdaq 100", AAPL: "Apple",
@@ -693,15 +690,13 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           )}
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table">
-              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title="Market trading days since the strategy started, today included, whether or not it traded">Trading days</th><th title="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title="Net P&L divided by the trading days">Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
+              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title={AVG_RS_TITLE}>Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
               <tbody>
                 {shown.map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
                   const isOpen = openKey === key;
-                  // this book alone: its market's calendar from its own start; capital is the account's
-                  const cap = acct?.capital || null;
-                  const days = acct ? tradingDays([{ start: startOf(acct.source, id, b.market, status as StartStatus), market: b.market, source: acct.source, id }], now) : null;
-                  const f = dailyFigures(b.pnl, cap, days);
+                  // this book alone; capital is the account's
+                  const cap = acct?.capital || null, ret = cap ? (b.pnl / cap) * 100 : null;
                   const lx = !lev || at10x(acct?.id) ? 1 : lev.x;
                   const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
@@ -745,7 +740,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                       <td className="sg-status"><Pill state={b.state} /><div className="sg-why">{b.reason}</div>
                         {daysFirst && (
                           <div className="sg-facts">
-                            <span title="Market trading days since the strategy started, today included, whether or not it traded (the Trading days column)">Trading days <b>{days ?? "N/A"}</b></span>
+                            <span title={`${TRADED_TITLE} (the Trading days column)`}>Trading days <b><TradedDays id={id} mkt={b.mkt} closed={b.closed} /></b></span>
                             <span title="Winning trades as a share of its closed trades on this market (the Win rate column)">Win rate <b>{winPct}</b></span>
                           </div>
                         )}
@@ -755,13 +750,9 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                       <td>{winPct}</td>
                       <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
                       <td>{cap ? rupees(cap) : "N/A"}</td>
-                      <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(f.ret, 3)}</td>
-                      {lev && <td className={tone(f.ret)}>{f.ret == null ? "N/A" : pct(timesShown(f.ret, lx), 3)}</td>}
-                      <td>{days ?? "N/A"}</td>
-                      <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(f.avgPct, 3)}</td>
-                      {lev && <td className={tone(f.avgPct)}>{f.avgPct == null ? "N/A" : pct(timesShown(f.avgPct, lx), 3)}</td>}
-                      <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(f.avgRs)}</td>
-                      {lev && <td className={tone(f.avgRs)}>{f.avgRs == null ? "N/A" : inr(rupeesTimesShown(f.avgRs, lx))}</td>}
+                      <td className={tone(ret)}>{ret == null ? "N/A" : pct(ret, 3)}</td>
+                      {lev && <td className={tone(ret)}>{ret == null ? "N/A" : pct(timesShown(ret, lx), 3)}</td>}
+                      <TradedDayTds id={id} mkt={b.mkt} closed={b.closed} net={b.pnl} capital={cap} lev={lev ? lx : undefined} />
                       {dayCells(!daysFirst)}
                       <td>{b.open || "—"}</td>
                     </tr>

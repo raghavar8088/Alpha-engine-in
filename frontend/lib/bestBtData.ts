@@ -9,6 +9,8 @@
 
 export interface BtStats {
   trades: number;
+  /** The days on which the book closed a trade (the backtest window only; counted 28 Dec 2026 from the same stored trades). */
+  tdays?: number;
   won: number;
   net: number;
   pct: number;
@@ -46,14 +48,14 @@ export interface BtBook {
   unseen: BtStats | null;
 }
 
-/** `trading_days`: the NSE sessions in the window (the backtest window only), for the average a day. */
+/** `trading_days`: the days the market was open in the window (the backtest window only). */
 export interface BtWindow { from: string; to: string; months: string[]; n_months: number; trading_days?: number }
 
 export interface BestBtData {
   window: BtWindow;
   unseen_window: BtWindow;
   capital: number;
-  /** The app's NSE holiday list (weekday closures) and the last day it covers: the paper accounts' trading days. */
+  /** The app's NSE holiday list (weekday closures) and the last day it covers. */
   nse_holidays: string[];
   nse_holidays_through: string;
   tables: Record<string, { title: string; note: string }>;
@@ -183,6 +185,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 477,
+    "tdays": 352,
     "won": 40.5,
     "net": 49808,
     "pct": 99.6,
@@ -244,6 +247,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 130,
+    "tdays": 124,
     "won": 38.5,
     "net": 15736,
     "pct": 31.5,
@@ -305,6 +309,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 368,
+    "tdays": 275,
     "won": 37.2,
     "net": 28700,
     "pct": 57.4,
@@ -364,6 +369,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 294,
+    "tdays": 211,
     "won": 41.2,
     "net": 86983,
     "pct": 174.0,
@@ -443,6 +449,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 320,
+    "tdays": 280,
     "won": 40.9,
     "net": 84962,
     "pct": 169.9,
@@ -522,6 +529,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 231,
+    "tdays": 183,
     "won": 31.6,
     "net": 82508,
     "pct": 165.0,
@@ -601,6 +609,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 372,
+    "tdays": 371,
     "won": 43.3,
     "net": 71325,
     "pct": 142.6,
@@ -680,6 +689,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 18,
+    "tdays": 18,
     "won": 44.4,
     "net": 69733,
     "pct": 139.5,
@@ -759,6 +769,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 163,
+    "tdays": 163,
     "won": 39.9,
     "net": 69455,
     "pct": 138.9,
@@ -818,6 +829,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 123,
+    "tdays": 118,
     "won": 24.4,
     "net": 66882,
     "pct": 133.8,
@@ -877,6 +889,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 648,
+    "tdays": 373,
     "won": 34.0,
     "net": 63904,
     "pct": 127.8,
@@ -956,6 +969,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 406,
+    "tdays": 321,
     "won": 41.1,
     "net": 57468,
     "pct": 114.9,
@@ -1035,6 +1049,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 260,
+    "tdays": 221,
     "won": 41.9,
     "net": 52958,
     "pct": 105.9,
@@ -1114,6 +1129,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 269,
+    "tdays": 269,
     "won": 50.6,
     "net": 51472,
     "pct": 102.9,
@@ -1193,6 +1209,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 419,
+    "tdays": 419,
     "won": 36.5,
     "net": 51072,
     "pct": 102.1,
@@ -1252,6 +1269,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 359,
+    "tdays": 300,
     "won": 25.3,
     "net": 45998,
     "pct": 92.0,
@@ -1331,6 +1349,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 370,
+    "tdays": 303,
     "won": 40.0,
     "net": 43627,
     "pct": 87.3,
@@ -1410,6 +1429,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 419,
+    "tdays": 419,
     "won": 53.5,
     "net": 43206,
     "pct": 86.4,
@@ -1489,6 +1509,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 229,
+    "tdays": 129,
     "won": 31.4,
     "net": 42229,
     "pct": 84.5,
@@ -1568,6 +1589,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 176,
+    "tdays": 147,
     "won": 31.8,
     "net": 36898,
     "pct": 73.8,
@@ -1647,6 +1669,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 421,
+    "tdays": 421,
     "won": 44.7,
     "net": 36724,
     "pct": 73.4,
@@ -1726,6 +1749,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 71,
+    "tdays": 71,
     "won": 45.1,
     "net": 29083,
     "pct": 58.2,
@@ -1807,6 +1831,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 389,
+    "tdays": 307,
     "won": 42.7,
     "net": 133631,
     "pct": 267.3,
@@ -1868,6 +1893,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 294,
+    "tdays": 211,
     "won": 43.9,
     "net": 119451,
     "pct": 238.9,
@@ -1932,6 +1958,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 229,
+    "tdays": 163,
     "won": 43.7,
     "net": 111816,
     "pct": 223.6,
@@ -1993,6 +2020,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 323,
+    "tdays": 280,
     "won": 43.3,
     "net": 109979,
     "pct": 220.0,
@@ -2057,6 +2085,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 171,
+    "tdays": 141,
     "won": 35.7,
     "net": 101023,
     "pct": 202.0,
@@ -2118,6 +2147,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 294,
+    "tdays": 211,
     "won": 42.5,
     "net": 97887,
     "pct": 195.8,
@@ -2184,6 +2214,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 379,
+    "tdays": 216,
     "won": 52.0,
     "net": 135519,
     "pct": 271.0,
@@ -2268,6 +2299,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 497,
+    "tdays": 216,
     "won": 33.4,
     "net": 127458,
     "pct": 254.9,
@@ -2354,6 +2386,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 84,
+    "tdays": 75,
     "won": 45.2,
     "net": 33040,
     "pct": 66.1,
@@ -2423,6 +2456,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 72,
+    "tdays": 55,
     "won": 43.1,
     "net": 30907,
     "pct": 61.8,
@@ -2487,6 +2521,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 33,
+    "tdays": 33,
     "won": 57.6,
     "net": 16862,
     "pct": 33.7,
@@ -2551,6 +2586,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 101,
+    "tdays": 91,
     "won": 35.6,
     "net": 158816,
     "pct": 317.6,
@@ -2632,6 +2668,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 236,
+    "tdays": 231,
     "won": 42.4,
     "net": 122446,
     "pct": 244.9,
@@ -2713,6 +2750,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 419,
+    "tdays": 419,
     "won": 47.0,
     "net": 102951,
     "pct": 205.9,
@@ -2774,6 +2812,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 320,
+    "tdays": 280,
     "won": 40.6,
     "net": 106827,
     "pct": 213.7,
@@ -2853,6 +2892,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 104,
+    "tdays": 102,
     "won": 40.4,
     "net": 149382,
     "pct": 298.8,
@@ -2932,6 +2972,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 212,
+    "tdays": 174,
     "won": 36.3,
     "net": 141003,
     "pct": 282.0,
@@ -3011,6 +3052,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 283,
+    "tdays": 257,
     "won": 34.3,
     "net": 100360,
     "pct": 200.7,
@@ -3090,6 +3132,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 85,
+    "tdays": 78,
     "won": 36.5,
     "net": 46683,
     "pct": 93.4,
@@ -3169,6 +3212,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 234,
+    "tdays": 193,
     "won": 36.8,
     "net": 38266,
     "pct": 76.5,
@@ -3248,6 +3292,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 16,
+    "tdays": 16,
     "won": 43.8,
     "net": 87528,
     "pct": 175.1,
@@ -3327,6 +3372,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 7,
+    "tdays": 7,
     "won": 42.9,
     "net": 84230,
     "pct": 168.5,
@@ -3406,6 +3452,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 15,
+    "tdays": 15,
     "won": 40.0,
     "net": 81136,
     "pct": 162.3,
@@ -3485,6 +3532,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 7,
+    "tdays": 7,
     "won": 57.1,
     "net": 80817,
     "pct": 161.6,
@@ -3544,6 +3592,7 @@ export const BEST_BT: BestBtData = {
    "spec": {},
    "bt": {
     "trades": 46,
+    "tdays": 46,
     "won": 34.8,
     "net": 75700,
     "pct": 151.4,
@@ -3631,6 +3680,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 376,
+    "tdays": 216,
     "won": 54.0,
     "net": 148172,
     "pct": 296.3,
@@ -3713,6 +3763,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 320,
+    "tdays": 280,
     "won": 42.8,
     "net": 138705,
     "pct": 277.4,
@@ -3795,6 +3846,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 419,
+    "tdays": 419,
     "won": 46.8,
     "net": 124515,
     "pct": 249.0,
@@ -3856,6 +3908,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 97,
+    "tdays": 90,
     "won": 30.9,
     "net": 255074,
     "pct": 510.1,
@@ -3941,6 +3994,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 69,
+    "tdays": 65,
     "won": 44.9,
     "net": 239438,
     "pct": 478.9,
@@ -4026,6 +4080,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 266,
+    "tdays": 216,
     "won": 47.4,
     "net": 164431,
     "pct": 328.9,
@@ -4108,6 +4163,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 236,
+    "tdays": 231,
     "won": 48.3,
     "net": 144242,
     "pct": 288.5,
@@ -4191,6 +4247,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 138,
+    "tdays": 129,
     "won": 52.2,
     "net": 284101,
     "pct": 568.2,
@@ -4275,6 +4332,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 227,
+    "tdays": 210,
     "won": 34.8,
     "net": 154622,
     "pct": 309.2,
@@ -4356,6 +4414,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 465,
+    "tdays": 394,
     "won": 34.2,
     "net": 113869,
     "pct": 227.7,
@@ -4437,6 +4496,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 415,
+    "tdays": 415,
     "won": 42.4,
     "net": 114243,
     "pct": 228.5,
@@ -4506,6 +4566,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 151,
+    "tdays": 123,
     "won": 36.4,
     "net": 92045,
     "pct": 184.1,
@@ -4589,6 +4650,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 379,
+    "tdays": 379,
     "won": 39.8,
     "net": 74337,
     "pct": 148.7,
@@ -4650,6 +4712,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 96,
+    "tdays": 96,
     "won": 41.7,
     "net": 67811,
     "pct": 135.6,
@@ -4731,6 +4794,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 182,
+    "tdays": 182,
     "won": 46.7,
     "net": 48300,
     "pct": 96.6,
@@ -4792,6 +4856,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 116,
+    "tdays": 116,
     "won": 37.9,
     "net": 51945,
     "pct": 103.9,
@@ -4885,6 +4950,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 162,
+    "tdays": 162,
     "won": 59.3,
     "net": 49428,
     "pct": 98.9,
@@ -4954,6 +5020,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 418,
+    "tdays": 418,
     "won": 49.0,
     "net": 54145,
     "pct": 108.3,
@@ -5018,6 +5085,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 422,
+    "tdays": 422,
     "won": 55.9,
     "net": 33387,
     "pct": 66.8,
@@ -5082,6 +5150,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 422,
+    "tdays": 422,
     "won": 56.2,
     "net": 32916,
     "pct": 65.8,
@@ -5147,6 +5216,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 416,
+    "tdays": 416,
     "won": 44.0,
     "net": 53215,
     "pct": 106.4,
@@ -5211,6 +5281,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 422,
+    "tdays": 422,
     "won": 43.6,
     "net": 49186,
     "pct": 98.4,
@@ -5281,6 +5352,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 166,
+    "tdays": 166,
     "won": 45.2,
     "net": 32855,
     "pct": 65.7,
@@ -5346,6 +5418,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 344,
+    "tdays": 344,
     "won": 63.4,
     "net": 17528,
     "pct": 35.1,
@@ -5416,6 +5489,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 338,
+    "tdays": 338,
     "won": 58.9,
     "net": 11282,
     "pct": 22.6,
@@ -5485,6 +5559,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 263,
+    "tdays": 263,
     "won": 42.2,
     "net": 26127,
     "pct": 52.3,
@@ -5554,6 +5629,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 244,
+    "tdays": 244,
     "won": 56.6,
     "net": -3174,
     "pct": -6.3,
@@ -5626,6 +5702,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 196,
+    "tdays": 196,
     "won": 49.0,
     "net": 10955,
     "pct": 21.9,
@@ -5700,6 +5777,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 112,
+    "tdays": 112,
     "won": 48.2,
     "net": 15510,
     "pct": 31.0,
@@ -5769,6 +5847,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 294,
+    "tdays": 294,
     "won": 62.2,
     "net": -1516,
     "pct": -3.0,
@@ -5842,6 +5921,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 315,
+    "tdays": 315,
     "won": 47.9,
     "net": 39417,
     "pct": 78.8,
@@ -5916,6 +5996,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 253,
+    "tdays": 253,
     "won": 39.9,
     "net": 32735,
     "pct": 65.5,
@@ -5990,6 +6071,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 264,
+    "tdays": 264,
     "won": 43.2,
     "net": 99528,
     "pct": 199.1,
@@ -6065,6 +6147,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 288,
+    "tdays": 288,
     "won": 43.8,
     "net": 68546,
     "pct": 137.1,
@@ -6141,6 +6224,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 214,
+    "tdays": 214,
     "won": 45.3,
     "net": 92096,
     "pct": 184.2,
@@ -6214,6 +6298,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 156,
+    "tdays": 156,
     "won": 53.8,
     "net": 93445,
     "pct": 186.9,
@@ -6295,6 +6380,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 167,
+    "tdays": 167,
     "won": 45.5,
     "net": 109473,
     "pct": 218.9,
@@ -6373,6 +6459,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 217,
+    "tdays": 217,
     "won": 47.0,
     "net": 92049,
     "pct": 184.1,
@@ -6450,6 +6537,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 89,
+    "tdays": 89,
     "won": 47.2,
     "net": 70361,
     "pct": 140.7,
@@ -6524,6 +6612,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 156,
+    "tdays": 156,
     "won": 50.0,
     "net": 40362,
     "pct": 80.7,
@@ -6602,6 +6691,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 128,
+    "tdays": 128,
     "won": 47.7,
     "net": 74592,
     "pct": 149.2,
@@ -6670,6 +6760,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 116,
+    "tdays": 103,
     "won": 87.9,
     "net": 80748,
     "pct": 161.5,
@@ -6737,6 +6828,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 185,
+    "tdays": 157,
     "won": 84.3,
     "net": 105928,
     "pct": 211.9,
@@ -6806,6 +6898,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 148,
+    "tdays": 121,
     "won": 81.8,
     "net": 78720,
     "pct": 157.4,
@@ -6874,6 +6967,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 123,
+    "tdays": 116,
     "won": 79.7,
     "net": 64247,
     "pct": 128.5,
@@ -6941,6 +7035,7 @@ export const BEST_BT: BestBtData = {
    },
    "bt": {
     "trades": 80,
+    "tdays": 80,
     "won": 87.5,
     "net": 55746,
     "pct": 111.5,

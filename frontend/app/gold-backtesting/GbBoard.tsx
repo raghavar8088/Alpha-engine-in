@@ -21,6 +21,7 @@ import { inr, istTime, pct, price, rupees, tone } from "../premium-strategies/fo
 import { rankBoard, type RiskBoard, type RiskInput } from "../premium-strategies/rankEngine";
 import { useRowSeen } from "../premium-strategies/rowSeen";
 import GbDetails, { TEST_MONTHS, dbdTrades, dayYear, fix, ounces, saveCsv } from "./GbDetails";
+import { TRADED_TITLE } from "../premium-strategies/tradedDays";
 import { CAPITAL, istDay, sessionsOf, type BtRow, type BtRun, type GbIndex } from "./gbData";
 
 export type GbBoardProps = {
@@ -36,6 +37,10 @@ export type GbBoardProps = {
 /** A row with both its accounts worked out. */
 type Rec = { key: string; row: BtRow; r1: BtRun; r10: BtRun; sessions: string[]; first: string | null; last: string | null };
 const runOf = (x: Rec, lev: 1 | 10) => (lev === 10 ? x.r10 : x.r1);
+/** An account's days with a closed trade: its trading days, one for each of its boxes (28 Dec 2026; the days gold could trade before). */
+const daysOf = (r: BtRun) => r.days.length;
+/** A total spread over them; null with none. */
+const aDay = (v: number, r: BtRun) => (r.days.length ? v / r.days.length : null);
 const monthsUp = (r: BtRun) => r.months.filter((m) => m.pnl > 0).length;
 const winPct = (r: BtRun) => (r.pnl.length ? (100 * r.wins) / r.pnl.length : null);
 const IN = new Intl.NumberFormat("en-IN");
@@ -96,7 +101,7 @@ const BoardRow = memo(function BoardRow({ x, lev, board, onOpen }: { x: Rec; lev
   // its tick box and the combined view (26 Dec 2026)
   const pick = useMemo<RowPick>(() => ({ board: `gold-backtest|${lev}x`, id: x.key, code: row.id, name: row.name, market: "Delta XAUTUSD", capital: CAPITAL, words: BACKTEST, days,
     load: () => Promise.resolve(dbdTrades(row, lev)) }), [x.key, row, lev, days]);
-  const c = dayCounts(days), win = winPct(r), k = x.sessions.length;
+  const c = dayCounts(days), win = winPct(r), rs1 = aDay(r1.end - CAPITAL, r1), rs10 = aDay(r10.end - CAPITAL, r10);
   const winText = win == null ? "—" : `${win.toFixed(1)}%`;
   return (
     <tr className="pd-row sg-still" data-gb-key={x.key}>
@@ -118,7 +123,7 @@ const BoardRow = memo(function BoardRow({ x, lev, board, onOpen }: { x: Rec; lev
           {row.o ? ` +${row.o} still open on 18 Dec, left out.` : ""}
         </div>
         <div className="sg-facts">
-          <span title="Every day gold could trade in the test, whether or not it traded (the Trading days column)">Trading days <b>{k}</b></span>
+          <span title={`${TRADED_TITLE} (the Trading days column)`}>Trading days <b>{c.n}</b></span>
           <span title="Winning trades as a share of its closed trades (the Win rate column)">Win rate <b>{winText}</b></span>
         </div>
       </td>
@@ -138,11 +143,11 @@ const BoardRow = memo(function BoardRow({ x, lev, board, onOpen }: { x: Rec; lev
       <td>{rupees(CAPITAL)}</td>
       {pc(n ? r1.pct : null)}
       {pc(n ? r10.pct : null)}
-      <td>{k}</td>
-      {pc(n ? r1.pct / k : null, 3)}
-      {pc(n ? r10.pct / k : null, 3)}
-      <td className={tone(r1.end - CAPITAL)}>{n ? inr((r1.end - CAPITAL) / k) : "—"}</td>
-      <td className={tone(r10.end - CAPITAL)}>{n ? inr((r10.end - CAPITAL) / k) : "—"}</td>
+      <td>{c.n}</td>
+      {pc(aDay(r1.pct, r1), 3)}
+      {pc(aDay(r10.pct, r10), 3)}
+      <td className={tone(rs1)}>{rs1 == null ? "—" : inr(rs1)}</td>
+      <td className={tone(rs10)}>{rs10 == null ? "—" : inr(rs10)}</td>
       <td>{n ? monthsUp(r) : "—"}</td>
       {pc(n ? r1.fall : null)}
       {pc(n ? r10.fall : null)}
@@ -170,11 +175,11 @@ function Head({ lev }: { lev: 1 | 10 }) {
       <Th t="The money each row starts with. Every result is reinvested">Capital</Th>
       <Th t="Always the 1x account: net P&L after all costs as a share of the capital">Total return</Th>
       <Th t="Always the 10x account, worked out trade by trade: positions ten times the money in the account at that moment. It is not ten times the Total return">Leverage 10x return</Th>
-      <Th t="Every day gold could trade in the test, 1 June to 18 December 2026, whether or not it traded: Monday to Friday, weekends too for the SF strategies">Trading days</Th>
-      <Th t="Total return divided by the trading days (arithmetic, not compounded)">Avg daily return</Th>
-      <Th t="The 10x account's return divided by the trading days: its own figure, not ten times the one beside it">Avg daily return on leverage 10x</Th>
-      <Th t="The 1x account's net P&L divided by the trading days">Avg daily profit</Th>
-      <Th t="The 10x account's net P&L divided by the trading days: its own figure, not ten times the one beside it">Avg daily profit on leverage 10x</Th>
+      <Th t={`${TRADED_TITLE} (${at})`}>Trading days</Th>
+      <Th t="The 1x account's total return divided by its trading days (arithmetic, not compounded)">Avg daily return</Th>
+      <Th t="The 10x account's return divided by its trading days: its own figure, not ten times the one beside it">Avg daily return on leverage 10x</Th>
+      <Th t="The 1x account's net P&L divided by its trading days">Avg daily profit</Th>
+      <Th t="The 10x account's net P&L divided by its trading days: its own figure, not ten times the one beside it">Avg daily profit on leverage 10x</Th>
       <Th t={`Months of June to December in profit (${at})`}>Months up (of 7)</Th>
       <Th t="The deepest fall of the 1x account from its highest point, counted each time a trade closed">Deepest fall (1x)</Th>
       <Th t="The deepest fall of the 10x account from its highest point, counted each time a trade closed">Deepest fall (10x)</Th>
@@ -319,16 +324,16 @@ export default function GbBoard({ rows, lev, setLev, what, title, rules, order =
     const at = `at ${lev}x`;
     saveCsv(`gold_backtest_${lev}x_${list.length}_rows.csv`, ["Rank", "Tier", "Score (of 100)", "Strategy", "Name", "What it changes", "Market", "First trade", "Last trade closed",
       "Still open on 18 Dec, left out", "Trades", `Win days ${at}`, `Loss days ${at}`, `Win days (% of days with a trade) ${at}`, `Win rate (% of trades) ${at}`, `P&L (Rs) ${at}`, "Capital (Rs)",
-      "Total return 1x (%)", "Leverage 10x return (%)", "Trading days", "Avg daily return 1x (%)", "Avg daily return 10x (%)", "Avg daily profit 1x (Rs)", "Avg daily profit 10x (Rs)",
+      "Total return 1x (%)", "Leverage 10x return (%)", "Trading days 1x", "Trading days 10x", "Avg daily return 1x (%)", "Avg daily return 10x (%)", "Avg daily profit 1x (Rs)", "Avg daily profit 10x (Rs)",
       `Months up of 7 ${at}`, ...TEST_MONTHS.map((m) => `${m} (% of that month's opening money) ${at}`), "Deepest fall 1x (%)", "Deepest fall 10x (%)", "Wiped out at 10x on",
       "Same months on spot gold 1x (%)", "Trades there", "2009-2020 spot gold 1x (%)", "Trades 2009-2020", "2021-May 2026 spot gold 1x (%)", "Trades 2021-May 2026",
       "Slow fills + 1.5x costs 1x (%)", `Daily P&L (Rs) ${at}`],
       list.map((x) => {
-        const { row, r1, r10 } = x, r = runOf(x, lev), n = r.pnl.length, c = dayCounts(r.days), k = x.sessions.length, q = board.rows[x.key];
+        const { row, r1, r10 } = x, r = runOf(x, lev), n = r.pnl.length, c = dayCounts(r.days), q = board.rows[x.key];
         const some = <T,>(v: T) => (n ? v : null);
         return [q?.rank, q?.tier, fix(q?.score, 1), row.id, row.name, row.v === "original" ? "the original" : row.w, "Delta XAUTUSD", x.first, x.last,
           row.o ?? 0, n, c.up, c.down, fix(c.winPct, 1), fix(winPct(r), 1), some(fix(r.end - CAPITAL)), CAPITAL,
-          some(fix(r1.pct, 3)), some(fix(r10.pct, 3)), k, some(fix(r1.pct / k, 4)), some(fix(r10.pct / k, 4)), some(fix((r1.end - CAPITAL) / k)), some(fix((r10.end - CAPITAL) / k)),
+          some(fix(r1.pct, 3)), some(fix(r10.pct, 3)), daysOf(r1), daysOf(r10), fix(aDay(r1.pct, r1), 4), fix(aDay(r10.pct, r10), 4), fix(aDay(r1.end - CAPITAL, r1)), fix(aDay(r10.end - CAPITAL, r10)),
           some(monthsUp(r)), ...TEST_MONTHS.map((ym) => fix(r.months.find((m) => m.ym === ym)?.pct, 3)), some(fix(r1.fall, 3)), some(fix(r10.fall, 3)), r10.goneOn,
           fix(row.q, 3), row.qn, fix(row.a, 3), row.an, fix(row.b, 3), row.bn, fix(row.z, 3),
           r.days.map((d) => `${d.date}: ${Math.round(d.pnl)}`).join("; ")];

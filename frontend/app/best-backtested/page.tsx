@@ -31,10 +31,9 @@ const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
 const GROUPS = ["L", "K", "I", "A", "B", "C", "D", "F", "G", "H"];
 const CAP = BEST_BT.capital;
-/** The backtest window's NSE sessions, for the average a day: 424 (every weekday session, and the Budget-day Sunday
- *  session of 1 Feb 2026; the Diwali Muhurat hour is not a session). */
+/** The days the market was open in the backtest's window: 424 (every weekday session, and the Budget-day Sunday session of
+ *  1 Feb 2026; the Diwali Muhurat hour is not a session). */
 const TD = BEST_BT.window.trading_days ?? 0;
-const HOLIDAYS = new Set(BEST_BT.nse_holidays);
 const AX_N = BEST_BT.books.filter((b) => b.g === "I").length;
 const RB_N = BEST_BT.books.filter((b) => b.g === "K").length;
 const TP_N = BEST_BT.books.filter((b) => b.g === "L").length;
@@ -71,24 +70,10 @@ const NoSort = () => <span data-sort-mark="" hidden />;
  *  head's text (components/leaderboard/LeaderboardTools.tsx): a column filter then acts on the column it was set on. */
 const Half = ({ h }: { h: "backtest" | "paper" }) => <span hidden>{` (${h})`}</span>;
 
-/** A paper account's trading days: the NSE weekdays (less the app's holiday list) from the desk's first pass to its latest
- *  one, both counted; null before the first pass. Read off the server's own times, so it never depends on this screen's
- *  clock. */
-function paperDays(startIso: string | null | undefined, lastIso: string | null | undefined): number | null {
-  const t0 = startIso ? Date.parse(startIso) : NaN;
-  const t1 = lastIso ? Date.parse(lastIso) : NaN;
-  if (Number.isNaN(t0) || Number.isNaN(t1)) return null;
-  const istDay = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
-  const first = istDay(t0);
-  const last = istDay(t1);
-  let n = 0;
-  for (let d = new Date(`${first}T00:00:00Z`); d.toISOString().slice(0, 10) <= last; d = new Date(d.getTime() + 86_400_000)) {
-    const day = d.toISOString().slice(0, 10);
-    const wd = d.getUTCDay();
-    if (day === first || (wd !== 0 && wd !== 6 && !HOLIDAYS.has(day))) n += 1;
-  }
-  return n || null;
-}
+/** "Trading days" on this page, 28 Dec 2026 (the owner: the days in the table must be the days it traded): the days on which
+ *  the strategy closed a trade, one for each box of its Daily performance, as in Premium Strategies. The averages a day
+ *  divide by these same days. */
+const TRADED = "Days on which it closed a trade";
 
 const MKT: Record<string, string> = {
   NIFTY_OPT: "NIFTY options", NIFTY: "NIFTY index signals", NIFTY_D: "NIFTY daily signals", BANKNIFTY: "Bank Nifty index signals",
@@ -285,9 +270,9 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
   );
 });
 
-function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, pDays }: {
+function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready }: {
   g: string; live: Map<string, BbBook>; onDetails: (b: BtBook, x: BbBook) => void; pickOf: (b: BtBook, x: BbBook) => RowPick; showMonths: boolean;
-  onToggle: () => void; ready: boolean; pDays: number | null }) {
+  onToggle: () => void; ready: boolean }) {
   const t = BEST_BT.tables[g];
   const books = BEST_BT.books.filter((b) => b.g === g);
   const rows = books.map((b) => ({ b, x: live.get(b.id) }));
@@ -304,8 +289,8 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, p
           <thead>
             <tr className="bb-band">
               <th><NoSort /></th>
-              <th colSpan={11} className="bb-bt"><NoSort />{`Backtest, ${dayLabel(w.from)} - ${dayLabel(w.to)}, ${lotsOf(g)} a trade`}</th>
-              <th colSpan={15} className="bb-pp"><NoSort />{`Paper trading here, ₹50,000 each, ${lotsOf(g)} a trade`}</th>
+              <th colSpan={12} className="bb-bt"><NoSort />{`Backtest, ${dayLabel(w.from)} - ${dayLabel(w.to)}, ${lotsOf(g)} a trade`}</th>
+              <th colSpan={16} className="bb-pp"><NoSort />{`Paper trading here, ₹50,000 each, ${lotsOf(g)} a trade`}</th>
             </tr>
             <tr>
               <th><NoSort />Strategy</th>
@@ -313,9 +298,11 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, p
               <th className="r"><NoSort />Won</th>
               <th className="r" title="The backtest's net P&L at the table's lots, after Angel's option charges"><NoSort />Total return ₹<Half h="backtest" /></th>
               <th className="r" title="The backtest's net P&L as % of the ₹50,000 account, no reinvesting"><NoSort />Total return %<Half h="backtest" /></th>
-              <th className="r" title={`Total return ₹ ÷ the ${TD} NSE trading days of ${dayLabel(w.from)} - ${dayLabel(w.to)}`}>
+              <th className="r" title={`${TRADED}, of the ${TD} days the market was open ${dayLabel(w.from)} - ${dayLabel(w.to)}`}>
+                <NoSort />Trading days<Half h="backtest" /></th>
+              <th className="r" title="Total return ₹ ÷ its trading days (the days on which it closed a trade)">
                 <NoSort />Avg per day ₹<Half h="backtest" /></th>
-              <th className="r" title={`Total return % ÷ the ${TD} NSE trading days of ${dayLabel(w.from)} - ${dayLabel(w.to)}: % of ₹50,000 a day, no reinvesting`}>
+              <th className="r" title="Total return % ÷ its trading days (the days on which it closed a trade): % of ₹50,000 a day, no reinvesting">
                 <NoSort />Avg per day %<Half h="backtest" /></th>
               <th className="r" title="Average return a month on ₹50,000, no reinvesting"><NoSort />Per month</th>
               <th className="r" title="Months in profit, of the months in the window"><NoSort />Months up</th>
@@ -327,9 +314,11 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, p
               <th className="r" title="The account now less its ₹50,000: closed trades after Angel's charges, and open ones at their last price">
                 <NoSort />Total return ₹<Half h="paper" /></th>
               <th className="r" title="Total return ₹ as % of the ₹50,000 account"><NoSort />Total return %<Half h="paper" /></th>
-              <th className="r" title={`Total return ₹ ÷ its trading days here, from the desk's first pass to its latest${pDays ? ` (${pDays} so far)` : ""}`}>
+              <th className="r" title={`${TRADED} here: one for each box of its Daily performance`}>
+                <NoSort />Trading days<Half h="paper" /></th>
+              <th className="r" title="Total return ₹ ÷ its trading days (one for each box of its Daily performance)">
                 <NoSort />Avg per day ₹<Half h="paper" /></th>
-              <th className="r" title={`Total return % ÷ its trading days here${pDays ? ` (${pDays} so far)` : ""}: % of ₹50,000 a day, no reinvesting`}>
+              <th className="r" title="Total return % ÷ its trading days (one for each box of its Daily performance): % of ₹50,000 a day, no reinvesting">
                 <NoSort />Avg per day %<Half h="paper" /></th>
               <th className="r"><NoSort />Trades</th>
               <th className="r"><NoSort />Win %</th>
@@ -373,8 +362,9 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, p
                   <td className="r">{pct(b.bt.won)}</td>
                   <td className={`r ${tone(b.bt.net)}`}>{sinr0(b.bt.net)}</td>
                   <td className={`r ${tone(b.bt.pct)}`}><b>{spct(b.bt.pct, 1)}</b></td>
-                  <td className={`r ${tone(b.bt.net)}`}>{TD ? sinr0(b.bt.net / TD) : "—"}</td>
-                  <td className={`r ${tone(b.bt.pct)}`}>{TD ? spct(b.bt.pct / TD) : "—"}</td>
+                  <td className="r">{b.bt.tdays ?? "—"}</td>
+                  <td className={`r ${tone(b.bt.net)}`}>{b.bt.tdays ? sinr0(b.bt.net / b.bt.tdays) : "—"}</td>
+                  <td className={`r ${tone(b.bt.pct)}`}>{b.bt.tdays ? spct(b.bt.pct / b.bt.tdays) : "—"}</td>
                   <td className={`r ${tone(b.bt.pm)}`}><b>{spct(b.bt.pm)}</b></td>
                   <td className="r">{`${b.bt.green}/${b.bt.months}`}</td>
                   <td className={`r ${tone(b.bt.worst_m)}`}>{spct(b.bt.worst_m, 1)}</td>
@@ -385,8 +375,9 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready, p
                   <td className={`r bb-pp ${x ? tone(x.equity - x.start_cash) : ""}`}>{x ? inr(x.equity) : "—"}</td>
                   <td className={`r ${tone(active ? ret : null)}`}>{active ? sinr(ret) : "—"}</td>
                   <td className={`r ${tone(active ? x.return_pct : null)}`}>{active ? spct(x.return_pct) : "—"}</td>
-                  <td className={`r ${tone(active && pDays && ret != null ? ret : null)}`}>{active && pDays && ret != null ? sinr(ret / pDays) : "—"}</td>
-                  <td className={`r ${tone(active && pDays ? x.return_pct : null)}`}>{active && pDays ? spct(x.return_pct / pDays) : "—"}</td>
+                  <td className="r">{x ? dc.n : "—"}</td>
+                  <td className={`r ${tone(dc.n && ret != null ? ret : null)}`}>{dc.n && ret != null ? sinr(ret / dc.n) : "—"}</td>
+                  <td className={`r ${tone(dc.n && x ? x.return_pct : null)}`}>{dc.n && x ? spct(x.return_pct / dc.n) : "—"}</td>
                   <td className="r">{x ? x.trades : "—"}</td>
                   <td className="r">{pct(x?.win_rate)}</td>
                   <td className={`r ${tone(x?.today_trades ? x.today_net : null)}`}>{x?.today_trades ? sinr(x.today_net) : "—"}</td>
@@ -485,8 +476,7 @@ export default function BestBacktestedPage() {
   const d = s?.desk;
   const decisions = useMemo(() => [...(s?.decisions ?? [])].reverse(), [s]);
   const btTotal = BEST_BT.books.reduce((a, b) => a + b.bt.net, 0);
-  const pDays = paperDays(d?.started_at, d?.last_tick);
-  /** Tables added after the desk's first day count from their own. */
+  /** When the tables added after the desk's first day started. */
   const ownStart: Record<string, string | null> = {
     L: s?.books.find((b) => b.group === "L")?.started_at ?? null,
     K: s?.books.find((b) => b.group === "K")?.started_at ?? null,
@@ -551,8 +541,7 @@ export default function BestBacktestedPage() {
             + "The filters' day facts are measured as the backtests did: yesterday's close and its 09:15-15:14 range from Angel's 1-minute candles, today's open, India VIX at the moment of the trade."}
         </p>
         <p className="bb-foot">
-          {`Total return and average per day, in rupees and %: the backtest's net P&L after charges, and as % of ₹50,000; per day, that divided by the ${TD} NSE trading days of ${dayLabel(BEST_BT.window.from)} - ${dayLabel(BEST_BT.window.to)} (the Budget-day Sunday session of 1 Feb 2026 included). `
-            + "The paper accounts: the account now less ₹50,000 (open positions at their last price), divided by its trading days here from the desk's first pass to its latest. No reinvesting."}
+          {"Total return: the net P&L after charges, in rupees and as % of ₹50,000; for a paper account, the account now less ₹50,000, open positions at their last price. Trading days: the days on which the strategy closed a trade, one for each box of its daily performance. Average per day: the total return divided by those same days. No reinvesting."}
         </p>
         <p className="bb-foot">
           {"With real money these copies would not get the same prices: the Premium desk works in rounds and writes a trade down 3 to 7 minutes after its signal, at times 12. An order sent then gets the price of that later moment, better or worse. Until 28 Dec 2026 this page showed those later prices, so a day could win here and lose in Premium Strategies (SPI-01 on 23 Dec); all trades since 21 Dec now carry the desk's prices. A trade the desk takes back when it works the day out again in the evening is taken back here too."}
@@ -596,7 +585,7 @@ export default function BestBacktestedPage() {
 
       {GROUPS.map((g) => (
         <GroupPanel key={g} g={g} live={live} onDetails={openDetails} pickOf={pickOf} showMonths={!!months[g]} onToggle={() => toggle(g)}
-          ready={!!s} pDays={g in ownStart ? paperDays(ownStart[g], d?.last_tick) : pDays} />
+          ready={!!s} />
       ))}
 
       {s && d && (
