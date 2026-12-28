@@ -1,0 +1,2 @@
+# Top 50 BTC Options, 50 Rounds, on paper: every five minutes, day and night.
+3-59/5 * * * * /home/ubuntu/btc_top50/t50.sh >> /home/ubuntu/btc_top50/job.log 2>&1

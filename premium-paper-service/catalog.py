@@ -2654,6 +2654,16 @@ for _n, _in in enumerate(_TPO_IN, 1):
     _sid = f"TPO-{_n:02d}"
     ACCOUNTS.append(_a(_sid, TPO, f"Top Performer {_n}, BTC option buying: {_in}", f"Top Performers BTC Options Backtesting, #{_n} of round 63", ("BTC_OPT", f"Round 63, #{_n}")))
     ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
+# Top 50 BTC Options, 50 Rounds (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code now
+# only"), the package btc_top50: the 50 best of the 100 versions kept after round 50 of a search among Bitcoin option buyers on Delta's 1-minute option
+# prices of July 2024 - December 2025 (2,505,000 versions tried). Each is one account that 24 rules share; most stop for the day at +0.1%. On the months
+# kept apart from the search all 50 lost money (January - June 2024, and the whole of 2023), so nothing is proven: only the trades from their start on
+# count. A job of their own runs them every five minutes, btc_top50/desk.py, started by t50.sh.
+from btc_top50.names import CHANNEL as _TBO_CH, NAMES as _TBO_NAMES, VERSIONS as _TBO_V  # noqa: E402
+TBO = "btc_option_top50"
+for _sid, _name in _TBO_NAMES.items():
+    ACCOUNTS.append(_a(_sid, TBO, _name, _TBO_CH, ("BTC_OPT", _TBO_V[_sid])))
+    ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
 # High Grade Gold: the ten best accounts of round 1,480 of a search for gold swing trading (26 Dec 2026, the owner: "add these 10 strategies for the paper
 # trading in the Premium Strategies module, name this set of strategies as the High Grade Gold Strategies"), high_grade_gold.py. Each is one account that
 # 12 to 15 versions of chart rules and of this desk's earlier gold strategies share, one trade at a time, no leverage, results reinvested. Chosen on

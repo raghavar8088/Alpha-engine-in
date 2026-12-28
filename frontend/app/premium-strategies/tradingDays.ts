@@ -53,6 +53,7 @@ import { DW_START } from "./dailyWinStart";
 import { BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
+import { TBO, TBO_START } from "./top50Start";
 import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
@@ -165,6 +166,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "btc_option_versions") return BOV_START;
   if (source === "btc_option_web") return BOW_START;
   if (source === TPO) return TPO_START;
+  if (source === TBO) return TBO_START;
   if (source === GOB) return GOB_START;
   if (source === "nifty_videos") return NV_START;
   if (source === "nifty_scalps10") return NSC_START;

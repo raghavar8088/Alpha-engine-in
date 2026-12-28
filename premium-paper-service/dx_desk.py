@@ -138,7 +138,7 @@ def run(db, now: datetime) -> dict:
     import dx_strategies as DS
     start_t = _start_t()
     now_ts = time.time()
-    books = [(a, mk) for a, mk, _v in C.books_in("options") if a.source not in (getattr(C, "BOV", None), getattr(C, "BOW", None), getattr(C, "TPO", None),
+    books = [(a, mk) for a, mk, _v in C.books_in("options") if a.source not in (getattr(C, "BOV", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None),
                                                                                       getattr(C, "GOB", None))]      # GOB: their own job, gold_options50/desk.py
     # the Bitcoin option buyers have their own steps (btc_opt_versions.py, btc_opt_web.py)
     errors: dict = {}
