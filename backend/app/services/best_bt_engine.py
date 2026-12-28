@@ -12,6 +12,8 @@ Each book trades the way its backtest priced it (frontend/lib/bestBtData.ts hold
   copy    the source desk's own trade. An option trade buys the same option; an index signal buys the at-the-money call
           (buy) or put (sell) of the nearest expiry, the next one on an expiry day (Bank Nifty: monthly), and a position
           held over its expiry rolls to the next one at 15:10 that day. In when the source opens, out when it closes.
+          A copy of the Premium paper desk IS the desk's trade since 28 Dec 2026 (the owner: "same strategy is showing
+          different wins in two modules"): its option, its price, its time - best_bt_desk.py says why and how.
   vrun    a version of a Premium (727) strategy: the source's trade with the version's filters (no new trade before /
           from a time, one direction, expiry days, India VIX, with the day's trend, the opening gap, yesterday's range,
           trades a day), its contract change (strike steps, the next expiry) and its exits (hold to 15:14 with a premium
@@ -43,10 +45,12 @@ The filters' day facts are measured as the backtests did: yesterday's close and 
 
 SOURCES (read only, never written): the Premium paper desk (premium_trades, V0 books), the NIFTY 50 Option Scalping desk
 (nifty_scalp_positions) and the Index Option Buying Strategy Factory (factory_desk_positions, desk index-buying). Only a
-trade the source opens after this desk is running is copied (within COPY_WINDOW_S of its entry): books start at deploy.
+trade the source opens after this desk is running is copied (within COPY_WINDOW_S of its entry; a plain copy of the Premium
+desk holds every trade the desk has): books start at deploy.
 
 PAPER FILLS on Angel's live quotes: bought at the best offer, sold to close at the best bid (the last price when that side
-is empty), Angel's option charges on every close. A buy needs its premium in the account (Rs 50,000 + closed P&L - the
+is empty), Angel's option charges on every close. A trade copied from the Premium desk in the desk's own option carries the
+desk's price and time instead (best_bt_desk.py). A buy needs its premium in the account (Rs 50,000 + closed P&L - the
 premium of open trades); when the account cannot pay, the entry is skipped and says so.
 
 SEPARATE FROM EVERY OTHER DESK: its own collections (best_bt_positions, best_bt_state, best_bt_meta) and its own loop,
@@ -68,6 +72,7 @@ from pymongo.errors import DuplicateKeyError
 
 from app.core.db import db, nifty_scalp_positions_collection
 from app.services import best_bt_ax03 as AX
+from app.services import best_bt_desk as DESK
 from app.services import best_bt_ten as TEN
 from app.services import option_live_engine as LE      # read only: its contract lookup, quotes, symbols, charges, clock
 from app.services.angel_client import angel_client
@@ -76,6 +81,7 @@ logger = logging.getLogger("best_bt")
 
 ENABLED = os.getenv("BEST_BT_ENABLED", "1").strip().lower() not in ("0", "false", "off", "no")
 TICK_S = float(os.getenv("BEST_BT_TICK_S", "15"))
+DESK_PRICES = os.getenv("BEST_BT_DESK_PRICES", "1").strip().lower() not in ("0", "false", "off", "no")   # best_bt_desk.py
 START_DELAY_S = 100.0                  # after the live desk (60 s) and its paper twin (90 s)
 START_CASH = 50_000.0                  # the owner: "paper trading from money by 50 k for each strategy"
 LOTS = 1                               # a trade, unless the book's spec says otherwise (table L: 2)
@@ -455,13 +461,19 @@ async def _premium_entries(today: str, since_t: int) -> list[dict]:
         raise RuntimeError("the Premium paper desk's database is not configured (FACTORY_MONGO_URL)")
     out = []
     accts = sorted({k.split("|", 1)[0] for k in PREMIUM_KEYS})
-    q = {"acct": {"$in": accts}, "date": today, "open": True, "qty": {"$gt": 0}, "entry_t": {"$gte": since_t}}
+    q = {"acct": {"$in": accts}, "date": today, "qty": {"$gt": 0}, "entry_t": {"$gte": since_t}}
+    if not DESK_PRICES:
+        q["open"] = True
     async for t in pdb.premium_trades.find(q):
         if f"{t.get('acct')}|{t.get('mkt')}" not in BOOKS_BY_SRC or (t.get("variant") or "V0") != "V0":
             continue
         v = _prem_view(t)
         if v is not None:
-            out.append(v)
+            out.append({**v, "over": not t.get("open")})
+    index = {f"{v['id']}{DESK.IXO}": v for v in out if v["kind"] == "index"} if DESK_PRICES else {}
+    if index:                                # the option the desk itself holds for that index trade
+        async for x in pdb.premium_trades.find({"_id": {"$in": list(index)}}, {"sym": 1, "no_quote": 1}):
+            index[str(x["_id"])]["desk_option"] = None if x.get("no_quote") else LE.parse_paper_symbol(x.get("sym"))
     return out
 
 
@@ -646,6 +658,8 @@ async def contract_for(book: Book, v: dict, quotes: dict, today: str) -> tuple[t
     under = v["under"]
     if v["kind"] == "contract":
         _u, exp, k, opt = v["contract"]
+    elif v.get("desk_option"):
+        _u, exp, k, opt = v["desk_option"]
     else:
         spot = LE._index_ltp(quotes, under)
         if not spot:
@@ -699,7 +713,7 @@ async def account_cash(book: str) -> float:
     async for p in positions_coll.find({"book": book}, {"status": 1, "entry_price": 1, "qty": 1, "realized_pnl": 1}):
         if p.get("status") == "CLOSED":
             cash += float(p.get("realized_pnl") or 0.0)
-        else:
+        elif p.get("status") != DESK.REMOVED:
             cash -= float(p.get("entry_price") or 0.0) * int(p.get("qty") or 0)
     return round(cash, 2)
 
@@ -966,6 +980,8 @@ async def _manage(opn: list[dict], quotes: dict, now_ist: datetime, today: str) 
         closed, seen = {}, None
     n, notes = 0, []
     for p in opn:
+        if DESK_PRICES and p.get("follows") and p["contract"]["expiry"] >= today:
+            continue                                         # the desk's own trade: best_bt_desk.sync ends it when the desk does
         reason, save = exit_reason(p, quotes, closed, seen, now_ist)
         if save:
             await positions_coll.update_one({"_id": p["_id"]}, {"$set": save})
@@ -1006,7 +1022,7 @@ async def _book_state(book: Book, today: str, opn: list[dict]) -> dict:
     mine = [p for p in opn if p.get("book") == book.id and p.get("status") == "OPEN"]
     n_today, losses = 0, 0
     async for p in positions_coll.find({"book": book.id, "opened_on": today}, {"status": 1, "realized_pnl": 1, "rolled_from": 1}):
-        if p.get("rolled_from"):
+        if p.get("rolled_from") or p.get("status") == DESK.REMOVED:
             continue
         n_today += 1
         if p.get("status") == "CLOSED" and float(p.get("realized_pnl") or 0.0) < 0:
@@ -1027,6 +1043,9 @@ async def _enter(views: list[dict], quotes: dict, opn: list[dict], now_ist: date
             age = LE._now().timestamp() - v["entry_t"]
             if age > COPY_WINDOW_S:
                 await _decide(book, v, f"the source trade is more than {COPY_WINDOW_S / 60:.0f} minutes old")
+                continue
+            if v.get("over") and not DESK.same_option(book) and _exit_mode(book, True) != "own":
+                await _decide(book, v, "skipped: the desk was out again before this module saw the trade")
                 continue
             if v["kind"] == "contract" and v["side"] <= 0:
                 await _decide(book, v, "it opens by SELLING an option; this desk only buys options")
@@ -1098,7 +1117,8 @@ async def _enter(views: list[dict], quotes: dict, opn: list[dict], now_ist: date
             continue
         opn.append(doc)
         await _decide(book, v, "taken", tradingsymbol=c["tradingsymbol"], price=doc["entry_price"])
-        notes.append(f"Paper buy {qty} {c['tradingsymbol']} at {doc['entry_price']:g} ({label}).")
+        at = "" if DESK_PRICES and v["src"] == "premium" and not changed else f" at {doc['entry_price']:g}"      # the desk's: see sync
+        notes.append(f"Paper buy {qty} {c['tradingsymbol']}{at} ({label}).")
     return notes
 
 
@@ -1125,12 +1145,18 @@ async def tick() -> dict:
     closed_n, more = await _manage(opn, quotes, now_ist, today)
     notes += [m for m in more if m]
     opn = [p for p in await _open_positions()]
+    held = len(opn)
     if views and quotes:
         try:
             notes += await _enter(views, quotes, opn, now_ist, today)
         except Exception as exc:  # noqa: BLE001 - the entries not taken yet are tried again next pass
             logger.warning("[best_bt] entries stopped this pass: %s", str(exc)[:160])
             notes.append(f"Entries stopped this pass: {str(exc)[:120]}; tried again next pass.")
+    if DESK_PRICES:
+        try:
+            notes += await DESK.sync(sys.modules[__name__], now_ist, quotes, opn=opn, force=closed_n > 0 or bool(more) or len(opn) > held)
+        except Exception as exc:  # noqa: BLE001 - the live prices taken above stand until the next pass
+            logger.warning("[best_bt] the desk's prices could not be taken this pass: %s", str(exc)[:160])
     try:
         notes += await native_step(now_ist, today, quotes)
     except Exception as exc:  # noqa: BLE001 - the native book waits for the next bar
@@ -1165,6 +1191,7 @@ async def loop() -> None:
     await asyncio.sleep(START_DELAY_S)
     logger.info("[best_bt] loop started: %d paper accounts of Rs %.0f, ticks every %.0f s", len(BOOKS), START_CASH, TICK_S)
     ten = asyncio.create_task(TEN.loop(sys.modules[__name__]))      # table L's own pace; the name keeps the task alive  # noqa: F841
+    wide = -1e9
     while True:
         try:
             now = LE._ist()
@@ -1172,6 +1199,12 @@ async def loop() -> None:
                 await tick()
         except Exception:  # noqa: BLE001 - the loop survives any one bad pass
             logger.exception("[best_bt] pass failed")
+        if DESK_PRICES and LE._mono() - wide >= DESK.WIDE_S:         # day and night: the desk works its day out again at 17:40
+            wide = LE._mono()
+            try:
+                await DESK.sync(sys.modules[__name__], LE._ist(), wide=True)
+            except Exception:  # noqa: BLE001
+                logger.exception("[best_bt] the look back at the Premium desk's trades failed")
         await asyncio.sleep(TICK_S)
 
 
@@ -1180,6 +1213,7 @@ async def ensure_indexes() -> None:
         await positions_coll.create_index([("status", 1)])
         await positions_coll.create_index([("book", 1), ("status", 1)])
         await positions_coll.create_index([("book", 1), ("opened_on", 1)])
+        await positions_coll.create_index([("src_entry_t", 1)])
         await state_coll.create_index([("at", -1)])
     except Exception:  # noqa: BLE001 - a startup hook never raises
         logger.exception("[best_bt] could not create indexes")
@@ -1714,7 +1748,7 @@ def _row(p: dict) -> dict:
         "gross_pnl": p.get("gross_pnl"), "fees": p.get("fees"), "realized_pnl": p.get("realized_pnl"),
         "exit_reason": p.get("exit_reason"), "exit_estimated": p.get("exit_estimated"), "exit_mode": p.get("exit_mode"),
         "src": p.get("src"), "src_key": p.get("src_key"), "src_sym": p.get("src_sym"), "src_closed": p.get("src_closed"),
-        "contract_changed": p.get("contract_changed"), "rolls": p.get("rolls"),
+        "contract_changed": p.get("contract_changed"), "rolls": p.get("rolls"), "desk_price": bool(p.get("desk")),
         "part_price": (p.get("part") or {}).get("price"), "part_qty": (p.get("part") or {}).get("qty"),
         "opened_at": _iso(p.get("opened_at")), "closed_at": _iso(p.get("closed_at")), "opened_on": p.get("opened_on"),
         "closed_on": p.get("closed_on"),
@@ -1722,7 +1756,7 @@ def _row(p: dict) -> dict:
 
 
 async def positions(status: str | None = None, book: str | None = None, limit: int = 200) -> list[dict]:
-    q: dict = {}
+    q: dict = {"status": {"$ne": DESK.REMOVED}}
     if status in ("OPEN", "CLOSED"):
         q["status"] = status
     if book:
@@ -1738,7 +1772,7 @@ async def summary() -> dict:
                             for b in BOOKS}
     async for p in positions_coll.find({}):
         a = acc.get(p.get("book"))
-        if a is None:
+        if a is None or p.get("status") == DESK.REMOVED:
             continue
         if p.get("status") == "CLOSED":
             net = float(p.get("realized_pnl") or 0.0)
@@ -1799,7 +1833,7 @@ async def summary() -> dict:
         "desk": {"paper_only": True, "enabled": ENABLED, "start_cash": START_CASH, "lots": LOTS, "tick_s": TICK_S,
                  "books": len(BOOKS), "session": list(SESSION), "copy_window_min": int(COPY_WINDOW_S // 60),
                  "in_session": bool(market_calendar.is_trading_day(now) and SESSION[0] <= now.strftime("%H:%M") <= SESSION[1]),
-                 "last_tick": _iso(_last["at"]), "last_notes": _last["notes"],
+                 "last_tick": _iso(_last["at"]), "last_notes": _last["notes"], "desk_sync": _iso(DESK.last["at"]),
                  "started_at": _iso(began["desk"])},
         "groups": GROUPS, "totals": tot, "books": rows, "decisions": decisions, "facts": facts,
         "open_positions": await positions("OPEN", limit=500),

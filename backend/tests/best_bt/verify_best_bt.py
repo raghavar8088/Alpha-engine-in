@@ -3,7 +3,7 @@ the 15 versions of AX-03 added on 22 Dec and the ten range breakouts of 24 Dec, 
 1 lot a trade, the way their backtests priced them - can one ever open by selling, and can the desk ever write to a desk it
 copies or send an order?
 
-Run:  python backend/tests/best_bt/verify_best_bt.py
+Run:  python backend/tests/best_bt/verify_best_bt.py            (and once with BEST_BT_DESK_PRICES=0: this module's own live prices)
 
 No Mongo, no Angel, no network: in-memory collections, a fake Angel One that answers quotes and candles only (any other
 call fails the run) and a fake clock. The desks it copies (the Premium paper desk, the NIFTY 50 Option Scalping desk, the
@@ -37,6 +37,8 @@ for name in ("redis", "redis.asyncio"):
 import app.services.option_live_engine as LE  # noqa: E402
 import app.services.best_bt_engine as BB  # noqa: E402
 
+ON = BB.DESK_PRICES                          # a copy of the Premium desk is the desk's trade (28 Dec 2026, best_bt_desk.py)
+
 FAILURES: list[str] = []
 IST = LE.IST
 
@@ -56,6 +58,10 @@ def section(title):
 
 def _matches(doc, query):
     for key, want in (query or {}).items():
+        if key == "$or":
+            if not any(_matches(doc, q) for q in want):
+                return False
+            continue
         got = doc.get(key)
         if isinstance(want, dict) and want and all(str(k).startswith("$") for k in want):
             for op, val in want.items():
@@ -286,6 +292,7 @@ def fresh(day=DAY, hhmm="10:00", sec=0):
     BB._AXF.update(day=None, closes=None, closes_on=[], closes_try=None, vix={}, vix_try={}, started=None, known=None)
     BB._last.update(at=None, notes=[])
     BB._START["t"] = None
+    BB.DESK.last.update(at=None, wide=None, changed=0, held_back=None, seen=None)
     y, mo, d = map(int, day.split("-"))
     BB.meta_coll.docs.append({"_id": "desk", "started_at": datetime(y, mo, d, 9, 0, tzinfo=IST).astimezone(timezone.utc)})
     LE._expiry_cache.clear()
@@ -325,10 +332,26 @@ def paper(acct, mkt, sym, side, entry, stop, t, day=DAY, unit=None):
     return _id
 
 
-def close_paper(_id, reason="exit_signal"):
+def close_paper(_id, reason="exit_signal", exit_=None, t=None):
     for d in PAPER.premium_trades.docs:
         if d["_id"] == _id:
-            d.update(open=False, reason=reason)
+            d.update(open=False, reason=reason, exit=exit_, exit_t=t)
+
+
+def option_of(_id, sym, entry, t, n=1, **more):
+    """The option trade the desk keeps beside an index record (ix_options.py)."""
+    d = next(d for d in PAPER.premium_trades.docs if d["_id"] == _id)
+    x = f"{_id}_IXO" + (f"#{n}" if n > 1 else "")
+    PAPER.premium_trades.docs = [y for y in PAPER.premium_trades.docs if y["_id"] != x]
+    PAPER.premium_trades.docs.append({"_id": x, "of": _id, "acct": d["acct"], "mkt": d["mkt"] + "_IXO", "sym": sym, "side": 1,
+                                      "variant": "V0", "date": d["date"], "entry_t": t, "entry": entry, "open": True, "qty": 0,
+                                      "paper_qty": 65.0, "exit_t": None, "exit": entry, "last": entry, "reason": "open", **more})
+    return x
+
+
+def look_back(hhmm, day=None):
+    at(hhmm, day)
+    return run(BB.DESK.sync(BB, LE._ist(), wide=True))
 
 
 def scalp_pos(sid, strike, opt, entry, hhmm, sec=0, expiry="2026-12-22", day=DAY, name=None, spot=25660.0):
@@ -426,8 +449,10 @@ quote("NIFTY22DEC2625650CE", 121.0, 120.5, 121.5)
 quote("NIFTY22DEC2625550CE", 180.0, 179.5, 180.5)
 run(BB.tick())
 p = one("ioa01-niftyopt")
-check("the copy: 1 lot (65) of the very option, at the offer", p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE"
-      and p.get("qty") == 65 and p.get("lots") == 1 and p.get("entry_price") == 121.5 and p.get("leg") == "BUY"
+paid = 120.0 if ON else 121.5
+check("the copy: 1 lot (65) of the very option, at the desk's own price (without it: at the offer)",
+      p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE"
+      and p.get("qty") == 65 and p.get("lots") == 1 and p.get("entry_price") == paid and p.get("leg") == "BUY"
       and p.get("exit_mode") == "source", (p.get("contract", {}).get("tradingsymbol"), p.get("entry_price")))
 p = one("ioa01-v3")
 check("V3 (strike 2): two strikes in the money, out when the strategy is out",
@@ -438,22 +463,23 @@ check("V4 (next expiry on an expiry day): not an expiry day, so the same option"
       p.get("contract", {}).get("tradingsymbol") == "NIFTY22DEC2625650CE" and p.get("contract_changed") is False)
 check("V10 (India VIX above 11.58): VIX 11.00, skipped with the reason", pos("ioa01-v10") == []
       and "India VIX 11.00 is not above 11.58" in (decision("ioa01-v10") or ""), decision("ioa01-v10"))
-check("the account pays the premium", run(BB.account_cash("ioa01-niftyopt")) == round(50_000 - 121.5 * 65, 2))
+check("the account pays the premium", run(BB.account_cash("ioa01-niftyopt")) == round(50_000 - paid * 65, 2))
 run(BB.tick())
 check("the same trade is taken once", len(pos()) == 3)
 at("10:40")
-close_paper(sid, "exit_signal")
+close_paper(sid, "exit_signal", 138.25, epoch("10:36"))
 quote("NIFTY22DEC2625650CE", 140.0, 139.5, 140.5)
 quote("NIFTY22DEC2625550CE", 200.0, 199.5, 200.5)
 run(BB.tick())
 got = {p["book"]: (p["status"], p["exit_reason"], p["exit_price"]) for p in pos()}
-check("the strategy out: all three sold at the bid", got == {
-    "ioa01-niftyopt": ("CLOSED", "source_exit_signal", 139.5), "ioa01-v3": ("CLOSED", "source_exit_signal", 199.5),
-    "ioa01-v4": ("CLOSED", "source_exit_signal", 139.5)}, got)
+sold = 138.25 if ON else 139.5
+check("the strategy out: sold at the desk's price; V3, in another option, at the bid", got == {
+    "ioa01-niftyopt": ("CLOSED", "source_exit_signal", sold), "ioa01-v3": ("CLOSED", "source_exit_signal", 199.5),
+    "ioa01-v4": ("CLOSED", "source_exit_signal", sold)}, got)
 p = one("ioa01-niftyopt")
-check("net after Angel's charges", p.get("gross_pnl") == round(18.0 * 65, 2) and p.get("realized_pnl") == net(121.5, 139.5)
+check("net after Angel's charges", p.get("gross_pnl") == round((sold - paid) * 65, 2) and p.get("realized_pnl") == net(paid, sold)
       and p.get("fees") > 0, (p.get("gross_pnl"), p.get("realized_pnl")))
-check("the account: Rs 50,000 + its net", run(BB.account_cash("ioa01-niftyopt")) == round(50_000 + net(121.5, 139.5), 2))
+check("the account: Rs 50,000 + its net", run(BB.account_cash("ioa01-niftyopt")) == round(50_000 + net(paid, sold), 2))
 
 section("INDEX SIGNALS: THE AT-THE-MONEY OPTION")
 
@@ -1014,8 +1040,13 @@ index("NIFTY", 25640.0, 25610.0)
 paper("IOA-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 120.0, 60.0, epoch("09:35"))
 quote("NIFTY22DEC2625650CE", 121.0)
 run(BB.tick())
-check("a source trade older than the copy window: not copied", pos() == [] and (
-    "more than 20 minutes old" in (decision("ioa01-niftyopt") or "") or decision("ioa01-niftyopt") is None))
+if ON:
+    p = one("ioa01-niftyopt")
+    check("a source trade older than the copy window: no version takes it; the plain copy holds it, at the desk's price and time",
+          len(pos()) == 1 and p.get("entry_price") == 120.0 and LE._aware(p["opened_at"]).timestamp() == epoch("09:35"), len(pos()))
+else:
+    check("a source trade older than the copy window: not copied", pos() == [] and (
+        "more than 20 minutes old" in (decision("ioa01-niftyopt") or "") or decision("ioa01-niftyopt") is None))
 
 fresh()
 vix(12.5)
@@ -1045,7 +1076,9 @@ run(BB.tick())
 check("readable, the trade missing: a grace period first", len(pos(status="OPEN")) == 4)
 at("10:12")
 run(BB.tick())
-check("missing for 5 minutes: closed as gone", len(pos()) == 4 and all(p["exit_reason"] == "source_gone" for p in pos()))
+mine = [p for p in pos() if not p.get("follows")]
+check("missing for 5 minutes: closed as gone (what follows the desk waits for the look back)", len(pos()) == 4
+      and len(mine) == (2 if ON else 4) and all(p["exit_reason"] == "source_gone" for p in mine), len(mine))
 
 fresh(day="2026-12-18")
 BB.positions_coll.docs.append({
@@ -1057,6 +1090,182 @@ run(BB.tick())
 p = pos()[0]
 check("an intraday version left open from an earlier day: closed at its last price, marked estimated",
       p["status"] == "CLOSED" and p["exit_reason"] == "missed_exit" and p["exit_price"] == 91.0 and p["exit_estimated"] is True)
+
+if ON:
+    section("A COPY OF THE PREMIUM DESK IS THE DESK'S TRADE (28 Dec 2026)")
+
+    C1, C2 = "NIFTY22DEC2625650CE", "NIFTY22DEC2625700CE"
+    when = lambda x: LE._aware(x).timestamp()                                       # noqa: E731
+    fresh(hhmm="11:48", sec=43)
+    index("NIFTY", 25660.0, 25640.0)
+    spi = paper("SPI-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 147.10, 70.0, epoch("11:46", sec=2))
+    quote(C1, 139.4, 139.2, 139.4)
+    run(BB.tick())
+    p = one("spi01-niftyopt")
+    check("SPI-01, 23 Dec 2026: seen 3 minutes late, held at the desk's 147.10 from 11:46:02, not at its own 139.40",
+          p.get("entry_price") == 147.10 and when(p["opened_at"]) == epoch("11:46", sec=2) and p.get("premium") == round(147.10 * 65, 2)
+          and (p.get("own") or {}).get("entry_price") == 139.4, (p.get("entry_price"), p.get("own")))
+    at("12:21", sec=45)
+    close_paper(spi, "exit_signal", 130.50, epoch("12:13", sec=5))
+    quote(C1, 144.0, 143.7, 144.2)
+    run(BB.tick())
+    p = one("spi01-niftyopt")
+    check("sold when the desk sold (12:13:05 at 130.50): a loss here too; its own later quote (143.70) is kept beside it",
+          p.get("status") == "CLOSED" and p.get("exit_price") == 130.5 and when(p["closed_at"]) == epoch("12:13", sec=5)
+          and p.get("realized_pnl") == net(147.10, 130.50) < 0 and p["own"]["exit_price"] == 143.7 and p["exit_reason"] == "source_exit_signal",
+          (p.get("exit_price"), p.get("realized_pnl")))
+    b = next(r for r in run(BB.summary())["books"] if r["book"] == "spi01-niftyopt")
+    check("the account and its day say the same", (b["trades"], b["wins"], b["net_pnl"]) == (1, 0, net(147.10, 130.50))
+          and b["by_day"] == [{"date": DAY, "pnl": net(147.10, 130.50)}], b["by_day"])
+
+    fresh(hhmm="10:24")
+    index("NIFTY", 25660.0, 25640.0)
+    for a in ("HBH-01", "IOA-01", "ADC-01"):
+        close_paper(paper(a, "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 117.45, 60.0, epoch("10:16")), "exit_signal", 187.9, epoch("10:21"))
+    vix(12.5)
+    run(BB.tick())
+    p = one("hbh01-niftyopt")
+    check("a trade that opened and closed between two rounds of the desk: held too, though no live price was there",
+          p.get("status") == "CLOSED" and (p.get("entry_price"), p.get("exit_price")) == (117.45, 187.9)
+          and p.get("realized_pnl") == net(117.45, 187.9) and decision("hbh01-niftyopt") == "taken", p.get("status"))
+    quote(C1, 185.0)
+    quote("NIFTY22DEC2625550CE", 250.0)
+    run(BB.tick())
+    check("a version that only leaves trades out: the same trade", (one("adc01-v7").get("entry_price"), one("adc01-v7").get("exit_price"),
+          one("ioa01-v10").get("exit_price")) == (117.45, 187.9, 187.9), (one("adc01-v7").get("status"), decision("adc01-v7")))
+    check("a version in another option (V3): skipped, the desk was out already", pos("ioa01-v3") == []
+          and "out again" in (decision("ioa01-v3") or ""), decision("ioa01-v3"))
+    n0 = len(pos())
+    run(BB.tick())
+    look_back("10:30")
+    check("nothing is taken twice", len(pos()) == n0, (n0, len(pos())))
+
+    fresh()
+    index("NIFTY", 25660.0, 25640.0)
+    quote(C1, 120.0)
+    quote(C2, 95.0)
+    ss = paper("SS-05", "NIFTY", "NIFTY", 1, 25655.0, 25500.0, epoch("09:59"))
+    run(BB.tick())
+    p = one("ss05-nifty")
+    check("an index signal the desk has no option price for yet: this module's own option and price, as before",
+          p["contract"]["tradingsymbol"] == C1 and p["entry_price"] == 120.5 and not p.get("follows"), p["entry_price"])
+    option_of(ss, "NIFTY 22DEC26 25700 CE", 92.35, epoch("10:00"))
+    at("10:01")
+    run(BB.tick())
+    p = one("ss05-nifty")
+    check("the desk's option trade is there: its strike, price and minute", p["contract"]["tradingsymbol"] == C2 and p["entry_price"] == 92.35
+          and when(p["opened_at"]) == epoch("10:00") and p["qty"] == 65 and p["own"]["tradingsymbol"] == C1, p["contract"]["tradingsymbol"])
+    seen = BB.DESK.last["at"]
+    at("10:02")
+    PAPER.premium_trades.docs[-1].update(exit=97.0, last=97.0)
+    run(BB.tick())
+    check("only the running price moved: no pass over the app's database", BB.DESK.last["at"] == seen)
+    at("15:12", "2026-12-22")
+    option_of(ss, "NIFTY 22DEC26 25700 CE", 92.35, epoch("10:00"), open=False, exit=64.1, exit_t=epoch("15:10", "2026-12-22"), reason="expiry")
+    option_of(ss, "NIFTY 29DEC26 25750 CE", 141.2, epoch("15:10", "2026-12-22"), n=2)
+    run(BB.tick())
+    got = sorted((p["_id"].split("|")[-1], p["status"], p["contract"]["tradingsymbol"], p["entry_price"], p["exit_price"], p["exit_reason"])
+                 for p in pos("ss05-nifty"))
+    check("held past its expiry: both options, as at the desk", got == [
+        ("1", "CLOSED", C2, 92.35, 64.1, "roll"), ("r1", "OPEN", "NIFTY29DEC2625750CE", 141.2, None, None)], got)
+    b = next(r for r in run(BB.summary())["books"] if r["book"] == "ss05-nifty")
+    check("the change of option counts its money, not a trade", (b["trades"], b["open"], b["net_pnl"]) == (0, 1, net(92.35, 64.1)), b["net_pnl"])
+
+    fresh()
+    index("NIFTY", 25660.0, 25640.0)
+    quote(C1, 90.0, 89.0, 91.0)
+    ctr = paper("CTR-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 60.0, epoch("09:56"))
+    pnt = paper("PNT-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 60.0, epoch("09:56"))
+    run(BB.tick())
+    check("versions with exits of their own: bought at the desk's price", {p["book"]: p["entry_price"] for p in pos()} == {
+        "ctr01-v49": 100.0, "pnt01-niftyopt": 100.0, "pnt01-v8": 100.0, "pnt01-v15": 100.0, "pnt01-v15-v44": 100.0},
+        {p["book"]: p["entry_price"] for p in pos()})
+    at("10:20")
+    close_paper(pnt, "exit_signal", 104.0, epoch("10:12"))
+    quote(C1, 95.0, 94.5, 95.5)
+    run(BB.tick())
+    p = one("pnt01-v15")
+    check("the desk's exit ended it: the desk's price and time", (p["exit_price"], when(p["closed_at"]), p["realized_pnl"]) == (
+        104.0, epoch("10:12"), net(100.0, 104.0)), p["exit_price"])
+    at("10:40")
+    quote(C1, 69.0, 68.5, 69.5)
+    run(BB.tick())
+    p = one("ctr01-v49")
+    check("its own stop, 30% under the desk's price: at the live price", (p["exit_reason"], p["exit_price"], p["realized_pnl"]) == (
+        "premium_stop", 68.5, net(100.0, 68.5)), (p["exit_reason"], p["exit_price"]))
+    close_paper(ctr, "exit_signal", 60.0, epoch("10:50"))
+    look_back("10:55")
+    check("and it stays its own", one("ctr01-v49")["exit_price"] == 68.5)
+
+    fresh()
+    index("NIFTY", 25660.0, 25640.0)
+    quote(C1, 100.0)
+    ids_ = {a: paper(a, "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 60.0, epoch("09:56")) for a in ("SPI-01", "KRA-01", "DDN-08")}
+    run(BB.tick())
+    for a in ids_:
+        close_paper(ids_[a], "exit_signal", 110.0, epoch("10:05"))
+    at("10:07")
+    run(BB.tick())
+    cash = run(BB.account_cash("spi01-niftyopt"))
+    keep = [d for d in PAPER.premium_trades.docs]
+    PAPER.premium_trades.docs = [d for d in keep if d["_id"] != ids_["SPI-01"]]          # the desk's evening pass takes it back
+    look_back("17:42")
+    check("a trade the desk took back: five minutes first", one("spi01-niftyopt")["status"] == "CLOSED")
+    look_back("17:47")
+    b = next(r for r in run(BB.summary())["books"] if r["book"] == "spi01-niftyopt")
+    check("then taken back here: on file, in no sum and no list", one("spi01-niftyopt")["status"] == "REMOVED" and b["trades"] == 0
+          and b["net_pnl"] == 0 and b["open"] == 0 and run(BB.positions(book="spi01-niftyopt")) == []
+          and cash != 50_000 and run(BB.account_cash("spi01-niftyopt")) == 50_000, (b["trades"], b["net_pnl"]))
+    PAPER.premium_trades.docs = keep
+    look_back("17:52")
+    check("the desk has it again: so has this module", one("spi01-niftyopt")["status"] == "CLOSED"
+          and run(BB.account_cash("spi01-niftyopt")) == cash)
+    close_paper(ids_["KRA-01"], "target", 121.0, epoch("10:09"))
+    look_back("17:57")
+    check("the evening pass changed an exit: changed here", one("kra01-niftyopt")["exit_price"] == 121.0
+          and one("kra01-niftyopt")["realized_pnl"] == net(100.0, 121.0))
+    PAPER.premium_trades.docs = []
+    look_back("18:02")
+    look_back("18:08")
+    check("every record gone at once is a desk in trouble: nothing is taken back", {p["status"] for p in pos()} == {"CLOSED"}
+          and BB.DESK.last["held_back"], BB.DESK.last["held_back"])
+    PAPER.premium_trades.docs = keep
+
+    fresh()
+    index("NIFTY", 25660.0, 25640.0)
+    quote(C1, 100.0, 99.0, 101.0)
+    spi = paper("SPI-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 60.0, epoch("09:56"))
+    run(BB.tick())
+    close_paper(spi, "exit_signal")
+    at("10:03")
+    run(BB.tick())
+    at("10:04")
+    run(BB.tick())
+    p = one("spi01-niftyopt")
+    check("closed at the desk without a price: sold at the live bid", (p["status"], p["exit_price"]) == ("CLOSED", 99.0), (p["status"], p["exit_price"]))
+    fresh(day="2026-12-23")
+    old = paper("SPI-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 60.0, epoch("09:56", "2026-12-22"), day="2026-12-22")
+    BB._START["t"] = epoch("09:00", "2026-12-22")
+    BB.positions_coll.docs.append({"_id": f"bb|spi01-niftyopt|{old}", "book": "spi01-niftyopt", "name": "SPI-01", "status": "OPEN", "src": "premium",
+                                   "src_id": old, "src_entry_t": epoch("09:56", "2026-12-22"), "entry_price": 100.0, "qty": 65, "ltp": 4.0, "follows": True,
+                                   "desk": True, "exit_mode": "source", "spec": {}, "underlying": "NIFTY", "view": 1, "opened_on": "2026-12-22",
+                                   "opened_at": LE._now(), "contract": {"token": token_of(C1), "tradingsymbol": C1, "underlying": "NIFTY",
+                                                                        "expiry": "2026-12-22", "strike": 25650.0, "option_type": "CE"}})
+    run(BB.tick())
+    look_back("10:06")
+    run(BB.tick())
+    check("its option has expired and the desk never ended it: closed once, and it stays closed",
+          (one("spi01-niftyopt")["status"], one("spi01-niftyopt")["exit_reason"]) == ("CLOSED", "expired"), one("spi01-niftyopt")["status"])
+
+    fresh()
+    index("NIFTY", 25660.0, 25640.0)
+    quote(C1, 100.0)
+    BB.positions_coll.docs.append({"_id": "x", "book": "spi01-niftyopt", "status": "CLOSED", "realized_pnl": -45_000.0})
+    paper("SPI-01", "NIFTY_OPT", "NIFTY 22DEC26 25650 CE", 1, 100.0, 60.0, epoch("09:56"))
+    run(BB.tick())
+    look_back("10:06")
+    check("an account that cannot pay: not held, and it says so", len(pos("spi01-niftyopt")) == 1 and "5,000" in (decision("spi01-niftyopt") or ""),
+          decision("spi01-niftyopt"))
 
 section("AX-03'S VERSIONS: THEIR OWN SIGNALS ON NIFTY'S CLOSED 1-MINUTE CANDLES")
 
