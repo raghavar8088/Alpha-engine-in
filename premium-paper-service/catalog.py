@@ -2758,6 +2758,19 @@ from gold_options50.names import ROWS as _GOB_ROWS  # noqa: E402
 
 for _no, _line, _words in _GOB_ROWS:
     ACCOUNTS.append(_a(_no, GOB, f"Gold option buyer {int(_no[4:])}: {_words}", f"Gold option study of 28 Dec 2026, {_line}", ("XAUT_OPT", "V0")))
+# NIFTY Scalps Top 50 (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code now only"),
+# nifty_scalps50.py: the best version of each of the 50 best among the 60 NIFTY scalps above, after a search of 50 rounds and about 1.5 crore versions on
+# real 1-minute NIFTY option prices of January 2023 - December 2025. Its goal was a profit on every trading day: the best won 735 of 739 days. On August
+# 2020 - December 2022, which the search had not seen, every one of them lost money. One or two lots (65 each) a trade, bought at the ask and sold at the
+# bid of the recorded quotes, Rs 10 lakh an account. Not proven: only the trades from their start on test them. A market key and a cycle group of their
+# own: no pass of the desk runs them, because a job of its own works them out (cycle._run_ns50 only takes its result over).
+NS50 = "nifty_scalps50"
+MONEY["NIFTY_S50"] = Money("nifty_scalps50", margin=1.0, lot=65, max_open=2)          # each trade states its own size
+LABEL["NIFTY_S50"] = "Nifty options (recorded quotes)"
+from nifty_scalps50_rows import ROWS as _NS50_ROWS  # noqa: E402
+
+for _no, _of, _name, _by in _NS50_ROWS:
+    ACCOUNTS.append(_a(_no, NS50, f"NIFTY scalp, best version of {_of}: {_name}", f"50-round NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube)", ("NIFTY_S50", "R50")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

@@ -74,6 +74,7 @@ SOURCE_LABEL.btc_option_web = "12 more Bitcoin option buyers (Delta)";
 SOURCE_LABEL.btc_option_top_performers = "Top Performers BTC Options Backtesting";
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
 SOURCE_LABEL.nifty_scalps10 = "NIFTY scalps from YouTube";
+SOURCE_LABEL.nifty_scalps50 = "NIFTY Scalps Top 50";
 SOURCE_LABEL.yt200_videos = "NIFTY option buying, new videos";
 SOURCE_LABEL.nifty_top_grade = "Top Grade NIFTY options";
 SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";

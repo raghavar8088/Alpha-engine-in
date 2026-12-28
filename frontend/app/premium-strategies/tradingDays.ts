@@ -56,6 +56,7 @@ import { TPO, TPO_START } from "./topPerformersStart";
 import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
+import { NS50, NS50_START } from "./niftyScalps50Start";
 import { nnvStart } from "./niftyNewVideosStart";
 import { IV_BOOKS, IV_SETS } from "./indexV2Data";
 import { IV2_STARTS } from "./indiaV2Starts";
@@ -167,6 +168,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === GOB) return GOB_START;
   if (source === "nifty_videos") return NV_START;
   if (source === "nifty_scalps10") return NSC_START;
+  if (source === NS50) return NS50_START;
   if (source === "yt200_videos") return nnvStart(id);
   if (source === "nifty_top_grade") return TGN_START;
   if (source === "nifty_top10") return "2026-12-28T03:45:00Z";      // settings.PREMIUM_R2K_START: the ten of the 2,000-round search

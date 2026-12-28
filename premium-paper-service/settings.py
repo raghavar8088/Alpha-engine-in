@@ -270,6 +270,9 @@ CUP_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CUP_START", "2026-12
 # The 20 strongest shares, one account changed once a month (catalog.STRONG; strongest_shares.py; the owner's ask of 27 Dec 2026): the first list is made after
 # the close of Thu 31 Dec, the first purchases are booked on Fri 1 Jan 2027; nothing before that session is back-filled.
 STRONG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_STRONG_START", "2027-01-01T03:45:00+00:00")).timestamp())
+# NIFTY Scalps Top 50, the best versions of the NIFTY scalps after a search of 50 rounds (catalog.NS50; nifty_scalps50.py; the owner's ask of 29 Dec 2026):
+# flat until the next session opens (Tue 29 Dec, 09:15 IST), then forward on the recorded NIFTY option quotes; nothing before it is back-filled.
+NS50_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50_START", "2026-12-29T03:45:00+00:00")).timestamp())
 
 # The fifty gold option buyers on Delta (catalog.GOB; the package gold_options50; the owner's ask of 29 Dec 2026): flat until gold's next trading day opens
 # (Tue 29 Dec, 04:30 IST), then forward on Delta's recorded quotes; nothing before it is back-filled.
