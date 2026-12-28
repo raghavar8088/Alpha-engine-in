@@ -37,7 +37,7 @@ export const KITS: Record<BoardTab, Kit> = {
     data: "one-minute gold prices of those days; nothing here is live", fees: "Delta's fees, slippage and funding are in every trade",
     size: `${OWN_SIZE}${VERS}Delta's gold contract is on record from 17 April 2026; before that the prices are spot gold's (Dukascopy), with Delta's costs. Gold options began in July 2026, so their test is that short. An option position is shown at its net price: one that was sold gains when this price falls. `, start: "28 December 2026",
     chosen: new Set(["sf0451_versions", "pr12_trend", "gold56_versions", "gold_tuned_versions", "gold_tuned_10x", "gold_month_top20_10x", "gold_futures_10x", "gold_winners_10x", "high_grade_gold"]) },
-  in_equity: { tab: "in_equity", dir: "/bt-equity", v: "1", n: 192, file: hundred(100), now: Date.parse("2026-12-19T06:00:00Z"), asof: "2026-12-19", place: "Equity intraday", prices: "on NSE's five-minute prices",
+  in_equity: { tab: "in_equity", dir: "/bt-equity", v: "2", n: 192, file: hundred(100), now: Date.parse("2026-12-19T06:00:00Z"), asof: "2026-12-19", place: "Equity intraday", prices: "on NSE's five-minute prices",
     data: "real five-minute share prices of those days; nothing here is live", fees: "Angel One's charges, taxes and slippage are in every trade",
     size: `${OWN_SIZE}${VERS}Prices are NSE five-minute candles of the 200 most traded shares of each day, with Angel One's intraday charges and slippage. Positions are closed by 15:10; the few strategies that hold for days do so here too. `, start: "Monday 28 December 2026 at 9:15", chosen: new Set(["j08_versions", "stocks_intraday_top10"]) },
 };

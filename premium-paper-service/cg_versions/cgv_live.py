@@ -251,6 +251,18 @@ def option_path(d: dict, book: Quotes, hold: float, end: int):
 
 # -- the originals' signals as arrays: the same figures the two-year test was made of --------------------------------------------------------------------
 
+def sold_at(d: dict) -> float:
+    """What the whole quantity of a share trade was closed at, slippage in it, as in the two-year test. The desk's own `exit` is only the last part's when a trade was
+    sold in two parts; its net result has every part, after 0.03% a side. The VWAP accounts keep their slippage beside their prices: here both sides' is in the exit."""
+    e, x, s = float(d["entry"]), float(d["exit"]), int(d["side"])
+    if d.get("vwap_costs"):
+        return x * (1 - 2 * s * (d.get("slip") or 0.))
+    if d["mkt"] == "NSE5S" or d.get("r_net") is None or not d.get("unit"):
+        return x
+    net = d["r_net"] * d["unit"]
+    return x if abs(s * (x - e) - net - 3e-4 * (e + x)) < 3e-5 * e else e + s * (net + 6e-4 * e)
+
+
 def signals(docs: list, conf: dict, px: Prices, until: int, btc=None):
     """docs of one tab, their prices already in px (an option's under its own _id). -> dict of arrays, one row a signal, sorted by account and time"""
     ix = {(r["a"], r["m"]): n for n, r in enumerate(conf["rows"])}
@@ -286,8 +298,7 @@ def signals(docs: list, conf: dict, px: Prices, until: int, btc=None):
         xp = F(d, "exit") if shut else math.nan
         net = (d.get("r_net") or 0.) * unit
         if share:
-            if shut and d.get("r_gross") is not None and unit > 0:
-                xp = e + side * d["r_gross"] * unit                 # sold in parts: the average price
+            xp = sold_at(d) if shut else xp
             if hi > lo and a > lo:
                 r = float(px.C[min(a, hi - 1)]) / e
                 q = min(SPLIT, key=lambda x: abs(math.log(r / x)))
@@ -307,7 +318,7 @@ def signals(docs: list, conf: dict, px: Prices, until: int, btc=None):
         S["b"][i], S["ser"][i], S["side"][i], S["real"][i], S["t0"][i], S["t1"][i], S["e"][i], S["unit"][i], S["xp"][i], S["net"][i] = b, s, side, int(d["side"]), t0, t1, e, unit, xp, net
         S["R"][i], S["h"][i], S["a"][i], S["own"][i], S["hi"][i], S["lo"][i], S["start"][i] = R, hold, a, min(own, hi), hi, lo, a if at or a >= hi else a + 1
         S["last"][i] = start_of(day_no(t0)) + 15 * 3600 + 600 if share else int(t0 + min(max(3 * hold, 1800), 30 * DAY))
-        S["slp"][i] = K.SLIP[m] + K.SLIP_USD[m] / e
+        S["slp"][i] = 2 * d["slip"] if d.get("vwap_costs") and d.get("slip") else K.SLIP[m] + K.SLIP_USD[m] / e
         S["fee"][i] = float(K.order_fee(q * e, False) + K.order_fee(q * e, True)) / 2e5 if share else 2 * K.FEE[m]
         S["ru"][i], S["risk"][i], S["lev"][i] = unit / e, c["r"], min(1 / max(c["mg"], 1e-3), c["c"] if c["c"] > 0 else 1e9)
         w = c["p"] * (d.get("size_x") or 1.) if c["p"] > 0 else c["v"]
@@ -370,7 +381,18 @@ def account(st: Set, n: int, c: dict, share: bool, out, w, risk, dist, lev, side
     return q, p, ov, sk, cash, left[:k]
 
 
-def run_tab(tab: str, conf: dict, S: dict, px: Prices, feats: np.ndarray, until: int, fx: float, final: bool):
+def desk_final(db, docs: list, today: int) -> int:
+    """The last session whose share trades are final at the desk: after 17:30 it works the day out once more, with the exchange's candles in place of the live
+    ones, and marks what it keeps as sealed (28 Dec 2026: 1,484 trades became 1,038)."""
+    wait = min((int(day_no(x["entry_t"])) for x in docs if not x.get("open") and x.get("sealed") is False and day_no(x["entry_t"]) > today - 4), default=1 << 40)
+    d = str((db.premium_meta.find_one({"_id": "sig_stocks"}) or {}).get("sig") or "").rsplit("|", 1)[-1]
+    try:
+        return min(number(d), wait - 1)
+    except ValueError:
+        return 0
+
+
+def run_tab(tab: str, conf: dict, S: dict, px: Prices, feats: np.ndarray, until: int, fx: float, final: bool, desk: int = 1 << 40):
     share, start = tab == "equity", number(START)
     N = len(conf["rows"])
     caps = np.array([r["cap"] for r in conf["rows"]], "f8")
@@ -386,9 +408,10 @@ def run_tab(tab: str, conf: dict, S: dict, px: Prices, feats: np.ndarray, until:
     if share:
         end = int(px.T.max()) if len(px.T) else 0
         whole = int(day_no(end)) if end >= start_of(day_no(end)) + 55200 and until >= start_of(day_no(end)) + 59400 else int(day_no(end)) - 1       # its 15:20 candle, and 16:30
+        whole = min(whole, desk)                                    # and the desk's own trades of it are final
         whole = max(whole, today - 1) if not len(S["t0"]) or int(day.max()) <= whole else whole                                                   # days without a session
     else:
-        whole = min(today - 1, min((int(day_no(px.T[px.at[k + 1] - 1] + 60)) - 1 for k in range(3) if px.at[k + 1] > px.at[k]), default=today - 1))
+        whole = min(int(day_no(until - 3600)) - 1, min((int(day_no(px.T[px.at[k + 1] - 1] + 60)) - 1 for k in range(3) if px.at[k + 1] > px.at[k]), default=today - 1))
 
     def book(s, n, b, out, who, why, days_of, waits):
         """money, the finished part into the account's state, the rest into `made`"""
@@ -502,7 +525,7 @@ def publish(tab: str, sets: dict, made: dict, days: list, until: int, bad: dict,
 
 # -- one run ----------------------------------------------------------------------------------------------------------------------------------------------
 
-WANT = {k: 1 for k in ("acct", "mkt", "sym", "side", "entry_t", "exit_t", "entry", "exit", "open", "unit", "r_net", "r_gross", "fixed_qty", "size_x", "reason", "rank", "legs", "margin_unit", "info", "no_quote")}
+WANT = {k: 1 for k in ("acct", "mkt", "sym", "side", "entry_t", "exit_t", "entry", "exit", "open", "unit", "r_net", "r_gross", "fixed_qty", "size_x", "reason", "rank", "legs", "margin_unit", "info", "no_quote", "sealed", "slip", "vwap_costs")}
 
 
 def read_desk(db, ids, since: int) -> list:
@@ -605,7 +628,7 @@ def one(tab: str, conf: dict, db, until: int, final: bool, fx: float):
             past[b].append((int(d["entry_t"]), int(d["exit_t"]) if d.get("exit_t") and not d.get("open") else -1, float(d["fixed_qty"]), float(S["e"][k]) if k is not None else 0., net, str(d["_id"])))
         own_share(S, past, conf, tab == "equity", fx)
     feats = known(tab, S, px)
-    sets, made = run_tab(tab, conf, S, px, feats, until, fx, final)
+    sets, made = run_tab(tab, conf, S, px, feats, until, fx, final, desk_final(db, docs, int(day_no(until))) if tab == "equity" else 1 << 40)
     publish(tab, sets, made, days, until, bad, time.time() - t0, final)
     print(datetime.now(IST).strftime("%d %b %H:%M:%S"), tab, "final" if final else "run", "signals", len(docs), {s: (len(m["a"]), len(sets[s].T["a"])) for s, m in made.items()}, bad or "", f"{time.time() - t0:.1f} s", flush=True)
 

@@ -183,6 +183,13 @@ import importlib
 importlib.reload(F)
 x = F.index_bars(D1, F.open_t(D1) + 60 * 10)
 check("a past day is read from the app's own store, only what was finished by then", x[0] == {k: (100. + k, 200. + k) for k in range(10)} and x[1] == {})
+import io
+import time
+today = F.iso_day(time.time())
+say = {n: [[F.open_t(today) + 60 * k, v + k, 0, 0, v + k + .5, 0] for k in range(20)] for n, v in (("NIFTY", 25000.), ("BANKNIFTY", 55000.))}
+F.urllib.request.urlopen = lambda *a, **k: io.BytesIO(json.dumps(say).encode())
+x = F.index_bars(today, F.open_t(today) + 60 * 10)
+check("today's bars come from the app, both indexes in one answer", x == {u: {k: (v + k, v + k + .5) for k in range(10)} for u, v in ((0, 25000.), (1, 55000.))})
 shutil.rmtree(TMP)
 print("ALL PASSED" if not bad else f"{bad} FAILED")
 sys.exit(bool(bad))

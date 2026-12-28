@@ -124,7 +124,8 @@ def index_bars(day: str, until: float) -> dict:
     if day == iso_day(time.time()):
         try:
             with urllib.request.urlopen(FEED, timeout=20) as fh:
-                rows = {u: [(int(r[0]), float(r[1]), float(r[4])) for r in json.load(fh).get(n) or []] for u, n in ((0, "NIFTY"), (1, "BANKNIFTY"))}
+                got = json.load(fh)                                 # once: it holds both indexes
+            rows = {u: [(int(r[0]), float(r[1]), float(r[4])) for r in got.get(n) or []] for u, n in ((0, "NIFTY"), (1, "BANKNIFTY"))}
         except Exception as exc:  # noqa: BLE001 - the recorder's own readings stand in
             print("index bars:", str(exc)[:120])
     for u, n in ((0, "NIFTY"), (1, "BANKNIFTY")):
@@ -197,7 +198,7 @@ class Book:
 
 def read_desk(db, ids, since: str) -> dict:
     """Their records from `since` on, read twice: the desk replaces an account's open records in one stroke, and a read could fall into that moment."""
-    want = {k: 1 for k in ("acct", "mkt", "sym", "side", "entry_t", "exit_t", "entry", "exit", "last", "open", "unit", "r_net", "r_gross", "fixed_qty", "reason", "date", "exit_date", "no_quote", "rank")}
+    want = {k: 1 for k in ("acct", "mkt", "sym", "side", "entry_t", "exit_t", "entry", "exit", "last", "open", "unit", "r_net", "r_gross", "fixed_qty", "reason", "date", "exit_date", "no_quote", "rank", "sealed")}
     q = {"acct": {"$in": ids}, "entry_t": {"$gte": open_t(since)}, "mkt": {"$in": ["NIFTY_OPT", "NIFTY_OPTS", "NIFTY_IXO", "NIFTY_D_IXO", "BANKNIFTY_IXO"]}}
     docs = {}
     for n in (0, 1):
@@ -576,6 +577,9 @@ def main():
         low = min(int(np.load(OUT / f"state_{s}.npz")["seal_day"].min()) for s in ("o", "v") if (OUT / f"state_{s}.npz").exists())
         since = max(START, date.fromordinal(low + 1).isoformat()) if low else START
     docs = read_desk(db, sorted({r[0] for r in conf["rows"]}), since)
+    if final:                                                       # only a day the desk has finished: after 17:30 it works the day out once more and marks what it keeps as sealed
+        final = str((db.premium_meta.find_one({"_id": "sig_index"}) or {}).get("sig") or "").rsplit("|", 1)[-1] >= last
+        final = final and not any(not d.get("open") and d.get("sealed") is False and d["entry_t"] > until - 4 * 86400 for d in docs.values())
     S, made, bad = one_run(docs, book, conf, until, final)
     if made is None:
         put("status.bin", pack(dict(asof=int(until), start=START, days=[], seal={"o": "0-0", "v": "0-0"}, sets={}, not_priced={}, seconds=0, shards=SHARDS)))
