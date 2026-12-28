@@ -14,12 +14,17 @@ export default function Styles() {
       .tgs-tabs button:hover { color: var(--text); }
       .tgs-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--action); }
       .tgs-tabs i { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--brand-dim); color: var(--brand); font-variant-numeric: tabular-nums; }
+      .tgs-sub { display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--canvas-soft); }
+      .tgs-sub button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 16px; border: 0; border-radius: 9px; background: none; color: var(--text-muted); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+      .tgs-sub button:hover { color: var(--text); }
+      .tgs-sub button[aria-selected="true"] { background: var(--panel); color: var(--text); box-shadow: inset 0 0 0 1px var(--brand-border), var(--shadow-sm); }
+      .tgs-sub i { font-style: normal; font-size: 12px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
       .tgs-state { font-size: 13px; color: var(--text-muted); }
       .tgs-state.late { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--warn-border); background: var(--warn-dim); color: var(--text); }
       .tgs-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
       .tgs-filter input, .tgs-filter select { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel); color: var(--text); font: inherit; font-size: 13.5px; min-width: 0; }
-      .tgs-filter input { flex: 0 1 200px; }
-      .tgs-filter select { flex: 0 1 240px; }
+      .tgs-filter input { flex: 0 1 170px; }
+      .tgs-filter select { flex: 0 1 200px; }
       .tgs-filter input:hover, .tgs-filter select:hover { border-color: var(--panel-border-hover); }
       .tgs-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 11px; border: 1px solid var(--panel-border); background: var(--canvas-soft); }
       .tgs-seg button { min-height: 30px; padding: 4px 11px; border: 0; border-radius: 8px; background: none; color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -84,6 +89,9 @@ export default function Styles() {
         .tgs-tabs { gap: 4px 14px; }
         .tgs-tabs button { font-size: 14px; gap: 5px; }
         .tgs-tabs i { padding: 1px 6px; font-size: 11.5px; }
+        .tgs-sub { align-self: stretch; }
+        .tgs-sub button { flex: 1; justify-content: center; padding: 6px 8px; }
+        .tgs-seg { flex-wrap: wrap; }
         .tgs-filter input, .tgs-filter select { flex: 1 1 140px; font-size: 16px; height: 42px; }
         .tgs-seg button { min-height: 36px; }
         .tgs-scroll { overflow: visible; border: 0; background: none; box-shadow: none; }

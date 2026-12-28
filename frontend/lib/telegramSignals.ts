@@ -1,10 +1,11 @@
 // Telegram signals (27 Dec 2026): the data of the page /telegram-signals, written every 5 minutes by a job of its own on the server.
 // It reads the public web pages of the channels and turns the posts, and the words in their pictures, into calls by fixed rules (no AI).
 // A level that a post does not give stays empty. Read only: nothing here can place an order.
-
-import { apiFetch } from "./api";
+// Since 29 Dec 2026 four lists of 100 channels each: shares, option buying, gold, crypto. One packed file for each list.
 
 export type Market = "in" | "gold" | "crypto";
+/** a list of channels: the Indian market has two, shares and option buying */
+export type Board = "in" | "opt" | "gold" | "crypto";
 export interface Signal {
   k: string;
   /** channel, post number, time of the post (IST) */
@@ -31,21 +32,31 @@ export interface Signal {
 }
 /** The paper trade of one signal, Rs 10 lakh: waiting, open, all targets hit, stop loss hit, closed at the time limit, not entered, no prices */
 export interface Paper {
-  s: "wait" | "open" | "tp" | "sl" | "end" | "none" | "na"; w?: "ran" | "stop" | "time" | "old" | "src";
+  s: "wait" | "open" | "tp" | "sl" | "end" | "none" | "na"; w?: "ran" | "stop" | "time" | "old" | "src" | "split";
   ep?: number; et?: string; xp?: number; xt?: string | null;
   /** targets hit, of how many; profit or loss in percent, costs taken off */
   h?: number; n?: number; pl?: number;
 }
-export interface Channel { u: string; n: string; ok?: string | null; err?: 1 | null; last?: string | null; posts: number; calls: number; h?: "gold" | "crypto" }
-export interface Signals { at: string; days: number; daysH?: number; channels: Channel[]; calls: Signal[] }
+/** o: added by the owner of this page; err: the page of the channel did not open at the last try */
+export interface Channel { u: string; n: string; last?: string | null; calls: number; err?: 1; o?: 1 }
+/** one list: its channels and their calls of the last days, the newest first */
+export interface Signals { at: string; days: number; channels: Channel[]; calls: Signal[] }
+/** when the lists were written, with the number of calls and channels in each */
+export interface Head { at: string; n: Record<Board, number>; ch: Record<Board, number> }
 
 export const MARKETS: [Market, string][] = [["in", "Indian market"], ["gold", "Gold"], ["crypto", "Crypto"]];
+const FILE: Record<Board, number> = { in: 1, gold: 2, crypto: 3, opt: 4 };
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-export async function loadSignals(): Promise<Signals | null> {
-  const d = await apiFetch("/api/premium-paper/summary");
-  const s = d?.status?.telegram_signals;
-  return s && Array.isArray(s.calls) && Array.isArray(s.channels) ? (s as Signals) : null;
+/** The job writes JSON, packed (gzip) and spelled in letters, because the way to the browser passes only text. */
+async function file<T>(n: number): Promise<T> {
+  const r = await fetch(`${API_URL}/api/telegram-signals/image/${n}?at=${Math.floor(Date.now() / 60_000)}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(`The signals could not be read (${r.status}).`);
+  const bytes = Uint8Array.from(atob((await r.text()).trim()), (c) => c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json() as Promise<T>;
 }
+export const loadHead = () => file<Head>(0);
+export const loadSignals = (b: Board) => file<Signals>(FILE[b]);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const day = (t: string) => `${Number(t.slice(8, 10))} ${MONTHS[Number(t.slice(5, 7)) - 1] ?? ""}`;
@@ -82,7 +93,7 @@ export function statusOf(s: Signal): { text: string; tone: Tone; lines: string[]
     case "sl": return { text: h ? `Target ${h} hit, then stop loss` : "Stop loss hit", tone: "bad", lines };
     case "end": return { text: "Closed, time over", tone: "none", lines };
     case "none": return { text: "Not entered", tone: "none", lines: [x.w === "ran" ? "The target came before the entry price" : x.w === "stop" ? "The price was already past the stop loss" : "The entry price did not come in time"] };
-    default: return { text: "Not tracked", tone: "none", lines: [x.w === "old" ? "No option prices from that time" : "No price found for this name"] };
+    default: return { text: "Not tracked", tone: "none", lines: [x.w === "old" ? "The prices of that expiry are gone" : x.w === "split" ? "Share split, not followed further" : "No price found for this name"] };
   }
 }
 export const STATES: [string, string][] = [["", "Every status"], ["wait", "Waiting for entry"], ["open", "Open"], ["tp", "Targets hit"], ["sl", "Stop loss hit"], ["end", "Closed, time over"], ["none", "Not entered"]];
@@ -96,7 +107,7 @@ export function account(list: Signal[]) {
 }
 export function ltpOf(s: Signal): { text: string; small?: string } | null {
   if (s.xd && s.xd < dateBack(0)) return { text: "Expired", small: `on ${day(s.xd)}` };
-  if (s.q == null) return null;
+  if (!s.q) return null;
   return { text: price(s.q, s.m), small: s.qt ? (s.qt.slice(0, 10) === dateBack(0) ? clock(s.qt) : at(s.qt)) : "market closed" };
 }
 const plain = (v: number) => String(Number(v.toFixed(2)));
@@ -119,3 +130,9 @@ export function stopOf(s: Signal): string | null {
 }
 export const kindWord = (s: Signal) => (s.kind === "option" ? "Option" : s.kind === "index" ? "Index" : s.kind === "stock" ? "Share" : "");
 export const postLink = (s: Signal) => `https://t.me/${s.c}/${s.p}`;
+/** what an option is on */
+export type Under = "NIFTY" | "BANKNIFTY" | "SENSEX" | "index" | "stock";
+const OTHER = new Set(["MIDCAPNIFTY", "FINNIFTY", "NIFTYNXT50", "BANKEX"]);
+export const underOf = (s: Signal): Under => (s.s === "NIFTY" || s.s === "BANKNIFTY" || s.s === "SENSEX" ? s.s : OTHER.has(s.s ?? "") ? "index" : "stock");
+/** the expiry the trade follows, when the post does not name one */
+export const expiryOf = (s: Signal) => (s.xd && !/ [A-Z][a-z]{2}$/.test(s.n) ? `Expiry ${day(s.xd)}` : null);

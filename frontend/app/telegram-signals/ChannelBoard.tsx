@@ -20,10 +20,10 @@ import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "../premium-strategies
 import { DownloadIcon } from "../../components/leaderboard/ExportPanel";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { ScrollBox } from "../../components/TopScrollbar";
-import { CAPITAL, at as when, statusOf, type Channel, type Market, type Signal } from "../../lib/telegramSignals";
+import { CAPITAL, at as when, statusOf, type Board, type Channel, type Signal } from "../../lib/telegramSignals";
 
 /** the market as the table names it; tradingDays.ts finds its calendar by the first word (NSE days, weekdays, every day) */
-const MARKET: Record<Market, string> = { in: "NSE shares and options", gold: "Gold and silver", crypto: "Bitcoin and other coins" };
+const MARKET: Record<Board, string> = { in: "NSE shares", opt: "NSE and BSE options", gold: "Gold and silver", crypto: "Bitcoin and other coins" };
 const BASIS = "the most money its trades held at one time, ₹10 lakh in each";
 const secs = (t: string) => Date.parse(`${t.length > 10 ? t : `${t}T15:30`}:00+05:30`) / 1000;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -80,7 +80,7 @@ function download(r: Row) {
 
 type Filter = "all" | "trade" | "none";
 
-export default function ChannelBoard({ market, rows: input, days, at }: { market: Market; rows: { c: Channel; list: Signal[] }[]; days: number; at: string }) {
+export default function ChannelBoard({ board: market, rows: input, days, at }: { board: Board; rows: { c: Channel; list: Signal[] }[]; days: number; at: string }) {
   const [filter, setFilter] = useState<Filter>("all"), [open, setOpen] = useState<{ u: string } | null>(null);
   const label = MARKET[market];
   const rows = useMemo(() => input.map(({ c, list }) => rowOf(c, list)), [input]);
@@ -101,7 +101,7 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
     return { id: picked.c.n, name: `t.me/${picked.c.u}`, capital: picked.capital || CAPITAL, market: label, ...(rk ? { risk: { row: rk, n: board!.n } } : {}),
       acts: <button type="button" className="ps-chip dbd-export" title="Download this channel's paper trades for Excel" onClick={() => download(picked)}><DownloadIcon size={12} /> Export</button>,
       own: { h12: true, load: async () => picked.trades, basis: BASIS,
-        source: `Paper trades of ₹10 lakh on the channel's signals of the last ${days} days, after costs. ${market === "in" ? "Prices are in rupees." : "Prices are in dollars, so no quantity is shown."} Where parts were sold at several targets, the exit is the last price and the P&L counts every part.` } };
+        source: `Paper trades of ₹10 lakh on the channel's signals of the last ${days} days, after costs. ${market === "in" || market === "opt" ? "Prices are in rupees." : "Prices are in dollars, so no quantity is shown."} Where parts were sold at several targets, the exit is the last price and the P&L counts every part.` } };
   }, [picked, board, label, days, market]);
 
   return (
@@ -137,7 +137,7 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
                   <td>
                     <RowPickMark pick={{ board: `telegram|${market}`, id: c.u, code: c.n, name: `t.me/${c.u}`, market: label, capital: r.capital || null, days: r.days, net: r.realised, trades: r.closed, load: async () => r.trades, seen: () => r.trades }} />
                     <span className="pd-name sg-still"><a className="pd-id" href={`https://t.me/${c.u}`} target="_blank" rel="noopener noreferrer">{c.n}</a></span>
-                    <div className="pd-sub">{plural(r.signals, "signal")}, {r.closed + r.open} entered</div>
+                    <div className="pd-sub">{plural(r.signals, "signal")}, {r.closed + r.open} entered{c.o && <i className="tgb-own" title="You asked for this channel">Added by you</i>}</div>
                     <span className="tgb-acts" data-lb-name={c.n}>
                       <button type="button" className="ps-chip dbd-open" title="Day-by-day P&L, equity curve, win rates and every trade" onClick={() => setOpen({ u: c.u })}>View all details</button>
                       {any && <button type="button" className="tgb-dl" aria-label={`Download the trades of ${c.n}`} title="Download this channel's paper trades for Excel" onClick={() => download(r)}><DownloadIcon size={13} /></button>}
@@ -172,6 +172,7 @@ export default function ChannelBoard({ market, rows: input, days, at }: { market
         .tgb-table td:nth-child(2) { min-width: 250px; white-space: normal; text-align: left; }
         .tgb-table a.pd-id { color: var(--brand); overflow-wrap: anywhere; }
         .tgb-table .pd-sub { color: var(--text-muted); font-size: 11.5px; }
+        .tgb-own { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--brand-border); background: var(--brand-dim); color: var(--brand); font-style: normal; font-size: 11px; font-weight: 700; }
         .tgb .pd-row.sg-still, .tgb .pd-name.sg-still { cursor: auto; }
         .tgb .pd-name.sg-still { display: inline-block; }
         .tgb-acts { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
