@@ -48,7 +48,7 @@ import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
-import { NNV_START } from "./niftyNewVideosStart";
+import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
 import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
@@ -585,7 +585,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "yt200_videos" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NNV_START) ? "Starts" : "Since"} {istTime(Date.parse(NNV_START) / 1000)} IST</span>
-          <span>{`These accounts trade forward from ${istTime(Date.parse(NNV_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a trade, or two or three where it is sold in parts: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
+          <span>{`These accounts trade forward from ${istTime(Date.parse(NNV_START) / 1000)} IST (NB-401 to NB-500 from ${istTime(Date.parse(NNV5_START) / 1000)} IST) on the recorded NIFTY option chain, one lot (65) a trade, or more where the video buys or sells in parts: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
         </div>
       ) : study === "nifty_scalps10" ? (
         <div className="ps-banner pd-wait" role="status">

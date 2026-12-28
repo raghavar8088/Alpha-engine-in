@@ -26,6 +26,10 @@ def test_every_account_has_its_rule():
     assert all(a.books == (("NIFTY_OPT", "V0"),) and reg[R.sid_of(a.id)].KIND == "buy" and reg[R.sid_of(a.id)].NOTES for a in mine)
 
 
+def test_every_account_starts_when_it_was_added():
+    assert S.nb_start("NB-001") == S.nb_start("NB-400") == S.NB_START_T and S.nb_start("NB-401") == S.nb_start("NB-500") == S.NB5_START_T
+
+
 def test_flat_before_the_start():
     with tempfile.TemporaryDirectory() as t:
         s = NS(DATA=Path(t), NB_START_DATE=S.NB_START_DATE, NB_START_T=S.NB_START_T, NB_LATE_S=S.NB_LATE_S)

@@ -209,6 +209,16 @@ NV_START_DATE = datetime.fromtimestamp(NV_START_T, IST).date()
 NB_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NB_START", "2026-12-28T03:45:00+00:00")).timestamp())
 NB_START_DATE = datetime.fromtimestamp(NB_START_T, IST).date()
 NB_LATE_S = 1200
+# The next hundred of that set, NB-401 to NB-500 (the owner's ask of 28 Dec 2026): on the desk since that evening, flat until the next NSE session opens
+# (Tue 29 Dec, 09:15 IST); nothing before it is back-filled.
+NB5_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NB5_START", "2026-12-29T03:45:00+00:00")).timestamp())
+
+
+def nb_start(acct: str) -> int:
+    """when an account of that set starts (epoch seconds)"""
+    return NB5_START_T if acct > "NB-400" else NB_START_T
+
+
 # Ten NIFTY option-buying scalps from new YouTube videos (catalog.NSC; the package nscalp; the owner's ask of 27 Dec 2026): flat until Mon 28 Dec 2026,
 # 09:15 IST, then forward on real quotes; nothing before it is back-filled, and an order this desk comes more than NSC_LATE_S late for is not taken.
 NSC_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NSC_START", "2026-12-28T03:45:00+00:00")).timestamp())

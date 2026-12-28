@@ -26,7 +26,7 @@ from yt200.accounts import ROWS
 from yt200.stocks import Stocks
 
 log = logging.getLogger("premium.yt200")
-FILES = tuple(sorted(p.stem for p in Path(__file__).parent.glob("s[0-9][0-9].py")))
+FILES = tuple(sorted(p.stem for p in Path(__file__).parent.glob("s[0-9]*.py")))
 SID = {r[0]: r[1] for r in ROWS}                         # the account -> the strategy it plays (R1-186: round 1, video 186)
 HISTORY_DAYS, KEEP_TAPES, KEEP_STATES = 700, 40, 10       # calendar days of NIFTY minutes; sessions of quotes; days of state copies
 BUDGET_S, SAVE_EVERY = 75.0, 40
@@ -216,7 +216,8 @@ def run(db, books, nifty, bank, now: datetime, errors: dict, touched: set, *, F,
     files = {}
     for p in Path(O.CHAIN_DIR).glob("*.jsonl*"):
         if p.suffix == ".gz" or p.name[:10] not in files: files[p.name[:10]] = p
-    since = {s: _from(st["books"].get(s), first) for s in ids}; days = [d for d in sorted(files) if min(since.values()) <= d <= today]
+    start = {s: S.nb_start(acct[s][0].id) for s in ids}; since = {s: _from(st["books"].get(s), datetime.fromtimestamp(start[s], now.tzinfo).date().isoformat()) for s in ids}     # each from its own start
+    days = [d for d in sorted(files) if min(since.values()) <= d <= today]
     if not days: return 0, None
     tapes = Tapes(folder, files, O.load_day, today); H = {n: history(II, n, folder, today) for n in ("NIFTY", "BANKNIFTY", "INDIAVIX")}; last_t, D = None, {}
     for d in days:
@@ -240,7 +241,7 @@ def run(db, books, nifty, bank, now: datetime, errors: dict, touched: set, *, F,
         if sid not in reg: continue
         a, mk = acct[sid]
         try:
-            b = B.Book(reg[sid], st["books"].get(sid), S.NB_START_T, late); had = bool(b.s["pos"])
+            b = B.Book(reg[sid], st["books"].get(sid), start[sid], late); had = bool(b.s["pos"])
             for d in sorted(D):
                 if d >= since[sid]: b.work(D[d])
             if b.error is not None: log.error("%s: %s", sid, b.error); errors[key(sid)] = f"{type(b.error).__name__}: {b.error}"[:200]

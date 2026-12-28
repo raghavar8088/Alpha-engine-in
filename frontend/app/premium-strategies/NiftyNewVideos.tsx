@@ -1,23 +1,25 @@
 "use client";
 
 // NIFTY option-buying strategies taken from new YouTube videos (27 Dec 2026, the owner: "200 more NIFTY 50 option buying strategies, extract from
-// YouTube, then add it to the Premium Strategies module for the paper trading"; without a backtest; the same evening "100 more", and that night another
-// 100, straight to paper without a test or versions). Their paper accounts
+// YouTube, then add it to the Premium Strategies module for the paper trading"; without a backtest; the same evening "100 more", and that night twice
+// another 100, straight to paper without a test or versions). Their paper accounts
 // (source yt200_videos, premium-paper-service/yt200) show on the live board above this; here is each one's rule, what its video left open, how that was
 // filled, and what the rule did over two years (the test made for its versions, NnvVersions). Data: ./niftyNewVideosData.ts. Nothing here can place an order.
 import { useMemo, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { inr, istTime, tone } from "./format";
 import { NNV_FAMILIES, NNV_LIST, type NnvRow } from "./niftyNewVideosData";
-import { NNV_START } from "./niftyNewVideosStart";
+import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
 
 const PAGE = 50;
 const RULE = ["Complete in the video", "One or two choices were open", "Only part of the rule is given", "Leans on the trader's judgement"];
-const START_IST = istTime(Date.parse(NNV_START) / 1000);
+const [START_IST, START5_IST] = [NNV_START, NNV5_START].map((t) => istTime(Date.parse(t) / 1000));
 const BUYERS = NNV_LIST.filter((r) => r.option).length;
 const VIDEOS = new Set(NNV_LIST.map((r) => r.video)).size;
 const TESTED = NNV_LIST.filter((r) => r.test), UP = TESTED.filter((r) => r.test![1] > 0).length;
-const NEWEST = NNV_LIST.filter((r) => !r.test);         // the last ones added: on paper without a test
+const PLAIN = NNV_LIST.filter((r) => !r.test);          // the ones added after them: on paper without a test
+const span = (a: NnvRow[]) => `${a[0].id} to ${a[a.length - 1].id}`;
+const HUNDREDS = Array.from({ length: Math.ceil(PLAIN.length / 100) }, (_, k) => PLAIN.slice(100 * k, 100 * (k + 1))).reverse();   // the newest first
 const IN = new Intl.NumberFormat("en-IN");
 const words = (r: NnvRow) => `${r.id} ${r.name} ${r.by} ${r.played} ${r.filled}`.toLowerCase();
 
@@ -47,20 +49,21 @@ export default function NiftyNewVideos() {
   const list = useMemo(() => {
     const q = find.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return NNV_LIST.filter((r) => (family === "all" || r.family === Number(family)) && (rule === "all" || r.rule === Number(rule))
-      && (kind === "all" || r.option === (kind === "option")) && (age === "all" || !r.test === (age === "new")) && (!q.length || q.every((w) => words(r).includes(w))));
+      && (kind === "all" || r.option === (kind === "option")) && (age === "all" || (age === "first" ? !!r.test : HUNDREDS[Number(age)].includes(r))) && (!q.length || q.every((w) => words(r).includes(w))));
   }, [find, family, rule, kind, age]);
   const pick = (set: (v: string) => void) => (e: { target: { value: string } }) => { set(e.target.value); setShown(PAGE); };
   return (
     <div className="nnv">
-      <GlassPanel title={`${NNV_LIST.length} NIFTY option-buying strategies from ${VIDEOS} new YouTube videos · the rules`} note="NIFTY options · one lot (65) a trade, two or three where it is sold in parts · ₹10,00,000 each · paper">
+      <GlassPanel title={`${NNV_LIST.length} NIFTY option-buying strategies from ${VIDEOS} new YouTube videos · the rules`} note="NIFTY options · one lot (65) a trade, more where the video buys or sells in parts · ₹10,00,000 each · paper">
         <p className="nnv-intro">
-          {`Each strategy has its own paper account and trades forward from ${START_IST} IST. Where a video left something out, the gap was filled beforehand, without looking at any result; the column “What was missing” says what was put in.`}
+          {`Each strategy has its own paper account and trades forward from ${START_IST} IST, NB-401 to NB-500 from ${START5_IST} IST. Where a video left something out, the gap was filled beforehand, without looking at any result; the column “What was missing” says what was put in.`}
         </p>
         <ul className="nnv-notes">
           <li>{`They went on paper without a test first. The first ${TESTED.length} were tested afterwards on two years of real option prices, one lot a trade and after all charges: ${UP} of them ended in profit, and the last column shows each one. None is proven.`}</li>
-          {NEWEST.length > 0 && <li>{`The newest ${NEWEST.length}, ${NEWEST[0].id} to ${NEWEST[NEWEST.length - 1].id}, have not been tested and have no optimised versions.`}</li>}
+          {PLAIN.length > 0 && <li>{`The other ${PLAIN.length}, ${span(PLAIN)}, have not been tested and have no optimised versions.`}</li>}
           <li>{`Ten optimised versions of each of the first ${TESTED.length} trade on paper too: press “10 Optimized Versions, first ${TESTED.length}” above.`}</li>
           <li>{`${BUYERS} come from videos that buy options. The other ${NNV_LIST.length - BUYERS} come from videos that teach only when NIFTY goes up or down: here the call or the put is bought on that signal.`}</li>
+          <li>Most trades are one lot (65). Where a trade is sold in parts, or a call and a put are bought together, it is two to four. Three strategies buy in steps, as their videos do: NB-385 up to 6 lots, NB-452 and NB-453 up to 14.</li>
           <li>Many videos teach nearly the same rule, so some of these accounts will trade alike.</li>
           <li>Paper only: these accounts place no real orders.</li>
         </ul>
@@ -85,11 +88,11 @@ export default function NiftyNewVideos() {
               {RULE.map((k, i) => <option key={k} value={i}>{k}</option>)}
             </select>
           </label>
-          {NEWEST.length > 0 && (
+          {PLAIN.length > 0 && (
             <label>Added
               <select value={age} onChange={pick(setAge)}>
                 <option value="all">All</option>
-                <option value="new">{`The newest ${NEWEST.length}`}</option>
+                {HUNDREDS.map((h, k) => <option key={h[0].id} value={k}>{`${k ? "" : "The newest: "}${span(h)}`}</option>)}
                 <option value="first">{`The first ${TESTED.length}`}</option>
               </select>
             </label>

@@ -205,7 +205,7 @@ def aroon(h, l, n=14):
     ok = np.isfinite(h) & np.isfinite(l); H, L = h[ok], l[ok]; N = len(H); up = np.full(N, np.nan); dn = np.full(N, np.nan)
     if N > n:
         wh = np.lib.stride_tricks.sliding_window_view(H, n + 1); wl = np.lib.stride_tricks.sliding_window_view(L, n + 1)
-        ih = n - np.argmax(wh[:, ::-1], axis=1); il = n - np.argmax(wl[:, ::-1], axis=1)
+        ih = n - np.argmax(wh[:, ::-1], axis=1); il = n - np.argmin(wl[:, ::-1], axis=1)
         up[n:] = 100 * ih / n; dn[n:] = 100 * il / n
     return _spread(ok, up, len(h)), _spread(ok, dn, len(h)), _spread(ok, up - dn, len(h))
 

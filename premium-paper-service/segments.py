@@ -281,7 +281,7 @@ def _start_of(mk: str, acct=None) -> datetime:
         return datetime.fromtimestamp(_ST.NSC_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "NB", None):     # the option buyers of the new NIFTY videos: their own start
         import settings as _ST
-        return datetime.fromtimestamp(_ST.NB_START_T, timezone.utc)
+        return datetime.fromtimestamp(_ST.nb_start(acct.id), timezone.utc)
     if acct is not None and acct.source == getattr(C, "R2K", None):    # the ten of the 2,000-round search: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.R2K_START_T, timezone.utc)
