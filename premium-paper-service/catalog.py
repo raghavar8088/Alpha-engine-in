@@ -2748,6 +2748,16 @@ from nscalp.accounts import ROWS as _NSC_ROWS  # noqa: E402
 
 for _no, _of, _name, _by, _kind in _NSC_ROWS:
     ACCOUNTS.append(_a(_no, NSC, f"NIFTY scalp: {_name}", f"{_by} (YouTube)", ("NIFTY_OPT", "V0")))
+# Fifty gold option buyers on Delta (29 Dec 2026, the owner: "add the top 50 strategies for the paper trading and deploy the code now only"), the package
+# gold_options50: the first fifty of the study "every day in profit", 25 lakh versions searched on 2023 and 2024. Each buys calls and puts inside gold's
+# day, at most Rs 50,000 a trade, Rs 10 lakh an account. None is proven: the ten best all lost money on 2025 and on Delta's own prices of July to
+# December 2026, which the search had not seen. Never re-tune them. Their own job runs them, gold_options50/desk.py, started by gold_options50/go50.sh
+# every five minutes.
+GOB = "gold_option_top50"
+from gold_options50.names import ROWS as _GOB_ROWS  # noqa: E402
+
+for _no, _line, _words in _GOB_ROWS:
+    ACCOUNTS.append(_a(_no, GOB, f"Gold option buyer {int(_no[4:])}: {_words}", f"Gold option study of 28 Dec 2026, {_line}", ("XAUT_OPT", "V0")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

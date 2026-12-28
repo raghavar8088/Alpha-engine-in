@@ -1,0 +1,2 @@
+# The fifty gold option buyers on paper: three minutes after every five-minute candle, day and night.
+3-59/5 * * * * /home/ubuntu/gold_opt50/go50.sh >> /home/ubuntu/gold_opt50/job.log 2>&1

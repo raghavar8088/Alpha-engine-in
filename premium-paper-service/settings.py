@@ -271,6 +271,10 @@ CUP_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CUP_START", "2026-12
 # the close of Thu 31 Dec, the first purchases are booked on Fri 1 Jan 2027; nothing before that session is back-filled.
 STRONG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_STRONG_START", "2027-01-01T03:45:00+00:00")).timestamp())
 
+# The fifty gold option buyers on Delta (catalog.GOB; the package gold_options50; the owner's ask of 29 Dec 2026): flat until gold's next trading day opens
+# (Tue 29 Dec, 04:30 IST), then forward on Delta's recorded quotes; nothing before it is back-filled.
+from gold_options50.start import START_T as GOB_START_T  # noqa: E402
+
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")
 DATA = Path(os.getenv("PREMIUM_DATA_DIR", "/data/premium"))

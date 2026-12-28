@@ -47,6 +47,7 @@ import { DW_START } from "./dailyWinStart";
 import { BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
+import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
@@ -109,7 +110,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TPO, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -574,6 +575,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BOW_START) ? "Starts" : "Since"} {istTime(Date.parse(BOW_START) / 1000)} IST</span>
           <span>{`These 12 Bitcoin option buyers trade forward from ${istTime(Date.parse(BOW_START) / 1000)} IST on Delta Exchange India's real BTC option quotes, recorded every minute by the desk: they buy at the ask and sell at the bid of the minute after the signal. Nothing before that is back-filled. A new trade shows here within about 5 minutes. Their backtest is below.`}</span>
         </div>
+      ) : study === GOB ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOB_START) ? "Starts" : "Since"} {istTime(Date.parse(GOB_START) / 1000)} IST</span>
+          <span>{`These fifty accounts trade forward from ${istTime(Date.parse(GOB_START) / 1000)} IST on Delta Exchange India's real gold option quotes (XAUT), recorded every minute by the desk, ₹10,00,000 each, at most ₹50,000 a trade: they buy at the ask, sell at the bid and are out before gold's day ends. A trade shows here 3 to 8 minutes late. Nothing before the start is back-filled, and they are not proven. Their backtest and rules are below.`}</span>
+        </div>
       ) : study === TPO ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TPO_START) ? "Starts" : "Since"} {istTime(Date.parse(TPO_START) / 1000)} IST</span>
@@ -724,7 +730,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter(Boolean).join(" · ")}</div>
                         <DeltaLiveTag listings={deltaPicks?.get(key)} />
                         <DeltaSubDeskTags list={subTags?.book.get(key)} />
-                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && (
+                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && acct?.source !== GOB && (
                           <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={ADD_TO[b.mkt]} pagePicks={pagePicks} />
                         )}
                         <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
