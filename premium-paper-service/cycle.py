@@ -1444,7 +1444,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
                                          getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None),
                                          getattr(C, "BTG", None), getattr(C, "YV", None),
-                                         getattr(C, "BTF", None), getattr(C, "BT25", None))]      # YV, BTF and BT25: their own jobs, in btc200, btc_fut20 and btc_fut25
+                                         getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None))]      # YV, BTF, BT25 and BT27: their own jobs, in btc200 and btc_fut20, 25, 27
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))

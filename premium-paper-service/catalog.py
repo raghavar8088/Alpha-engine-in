@@ -2789,6 +2789,17 @@ from btc_fut25.names import CHANNEL as _BT25_CH, NAMES as _BT25_NAMES, VARIANT a
 for _sid, _name in _BT25_NAMES.items():
     ACCOUNTS.append(_a(_sid, BT25, _name, _BT25_CH[_sid], ("BTCUSD", _BT25_V)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
+# BTC Futures, 2,750 rounds (30 Dec 2026, the owner: "now put the 2,757 rounds top 20 strategies for paper trading in the premium strategy module"), the
+# package btc_fut27: the search keeps its full list of twenty every ten rounds, so these are the twenty of round 2,750; the first one has the same trades and
+# result as the first of round 2,757. Twenty accounts that 27 to 36 versions of 35 chart rules share, no leverage, results reinvested; none is one of the
+# accounts above. Chosen on 25 December 2024 - 24 December 2026 and not proven, so only the trades from their start on test them. A job of their own runs
+# them every five minutes, btc_fut27/desk.py, started by b27.sh.
+BT27 = "btc_futures_r2750"
+from btc_fut27.names import CHANNEL as _BT27_CH, NAMES as _BT27_NAMES, VARIANT as _BT27_V  # noqa: E402
+
+for _sid, _name in _BT27_NAMES.items():
+    ACCOUNTS.append(_a(_sid, BT27, _name, _BT27_CH[_sid], ("BTCUSD", _BT27_V)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
 # NIFTY 50 option-buying SCALPS from new YouTube videos: ten, then 50 more (27 Dec 2026, the owner: "i want 10 nifty 50 option buying scalping strategies, extract from the
 # YouTube videos, then add it to the Premium Strategies module", "backtesting is not required"), the package nscalp. One lot (65) a trade on the recorded
 # NIFTY option quotes, Rs 10 lakh an account. No backtest was made, so nothing is known about them yet: only the trades from their start on test them.

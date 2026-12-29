@@ -27,7 +27,7 @@ export const FUT25: Fut20Row[] = [
 ];
 /** Bitcoin itself in the same two years, %. */
 export const FUT25_BTC = -50.4;
-/** The first five days after those two years, 25 Dec 00:00 to 29 Dec 2026 22:46 IST: Rs 10,00,000 spread over all 20, %; how many of them were up; bitcoin itself, %. */
-export const FUT25_AFTER = { all: -3.1, up: 2, bitcoin: -1.6 };
+/** The first five days after those two years, 25 to 29 Dec 2026 (IST): Rs 10,00,000 spread over all 20, %; how many of them were up; bitcoin itself, %. */
+export const FUT25_AFTER = { all: -2.6, up: 2, bitcoin: -2.2 };
 /** How many versions the search tried. */
 export const FUT25_TRIED = 25020000;

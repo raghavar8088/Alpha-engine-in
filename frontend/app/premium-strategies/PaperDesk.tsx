@@ -10,6 +10,7 @@ import { asShown, setAsOption } from "./asOption";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import GroupDays, { type GroupMember } from "./GroupDays";
+import { FUT_SETS } from "./btcFuturesSets";
 import { DAYS_NOTE, startOf, type StartStatus } from "./tradingDays";
 import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE, TradedDayTds } from "./tradedDays";
 import MarginTiles from "../intraday-stocks/MarginTiles";
@@ -94,7 +95,7 @@ SOURCE_LABEL.btc_top_grades_1x = "BTC Top Grades, normal";
 SOURCE_LABEL.btc_top_grades_10x = "BTC Top Grades at 10x";
 SOURCE_LABEL.btc_futures_top20 = "Top 20 BTC Futures, #11 to #20";      // BTF: btcFutures20Start.ts
 SOURCE_LABEL.btc_futures_top20_all = "Top 20 BTC Futures, 2,000 rounds";      // BTF20: all twenty on one board
-SOURCE_LABEL.btc_futures_r2500 = "Top 20 BTC Futures, 2,500 rounds";      // BT25: btcFutures25Start.ts
+for (const s of FUT_SETS) SOURCE_LABEL[s.source] = `Top 20 BTC Futures, ${s.rounds} rounds`;      // btcFuturesSets.ts
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {

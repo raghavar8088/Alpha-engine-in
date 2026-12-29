@@ -2,6 +2,8 @@
 // evening, Crypto, Gold and Equity intraday: where a tab's files are, how the paper trading's files are named, its dates and its words. The files of the three
 // newer tabs: /bt-<tab>/, made on the owner's PC with the desk's own programs and, for the versions, with the engine the paper trading uses
 // (premium-paper-service/cg_versions). Nothing here is live and nothing can place an order.
+import { FUT_SETS } from "./btcFuturesSets";
+
 export type BoardTab = "in_options" | "crypto" | "gold" | "in_equity";
 export type Kit = {
   tab: BoardTab; dir: string; v: string;          // the files' folder, and their make (so a browser never mixes two)
@@ -43,5 +45,5 @@ export const KITS: Record<BoardTab, Kit> = {
 };
 
 /** Studies added after the backtest was made: their tab shows the paper trades only. */
-export const UNTESTED = new Set(["btc_youtube_200", "nifty_scalps50", "nifty_steady", "btc_futures_top20", "btc_futures_r2500"]);
+export const UNTESTED = new Set(["btc_youtube_200", "nifty_scalps50", "nifty_steady", "btc_futures_top20", ...FUT_SETS.map((s) => s.source)]);
 UNTESTED.add("top_graded_scalps");      // TGS: topGradedScalpsStart.ts
