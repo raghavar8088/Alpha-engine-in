@@ -183,6 +183,8 @@ def documents(acct: str, r: dict, D, T0: int, capital: float, rates: dict, final
              "r_net": net * scale, "r_gross": gain * scale, "cost_r": (gain - net) * scale, "open": is_open, "last": last, "rank": k,
              "fixed_qty": round(float(size) * capital / (ep * rate), 8), "paper_qty": None, "over_limit": None, "skip": None, "rate": rate}
         d["qty"] = d["fixed_qty"]
+        if is_open and hit:                                                                          # its first part is already closed: what is left
+            d["held"] = round(d["qty"] * (1 - float(x[10])), 8)
         d["pnl"] = round(d["qty"] * d["r_net"] * unit * rate, 2)
         d["sealed"] = not is_open and d["exit_date"] <= final
         out.append(d)
@@ -195,10 +197,11 @@ def summary(docs: list, capital: float, today: str) -> dict:
     cash, won, lost, wins, closed, by_day, positions, running, used = capital, 0.0, 0.0, 0, 0, {}, [], 0.0, 0.0
     for d in docs:
         if d["open"]:
-            value = d["qty"] * d["entry"] * d["rate"]
+            held = d.get("held", d["qty"])
+            value = held * d["entry"] * d["rate"]
             running, used = running + d["pnl"], used + value
-            positions.append({"sym": d["sym"], "mkt": LABEL, **{q: d[q] for q in ("side", "qty", "entry", "stop", "target", "last", "pnl", "entry_t", "setup")},
-                              "ccy": "USD", "value": round(value, 2), "margin": round(value, 2)})
+            positions.append({"sym": d["sym"], "mkt": LABEL, **{q: d[q] for q in ("side", "entry", "stop", "target", "last", "pnl", "entry_t", "setup")},
+                              "qty": held, "ccy": "USD", "value": round(value, 2), "margin": round(value, 2)})
             continue
         cash, closed, wins = cash + d["pnl"], closed + 1, wins + (d["pnl"] > 0)
         won, lost = won + max(d["pnl"], 0.0), lost + max(-d["pnl"], 0.0)

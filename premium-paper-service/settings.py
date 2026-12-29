@@ -257,6 +257,9 @@ from btc200.start import START_T as YV_START_T  # noqa: E402
 # The accounts #11 to #20 of the BTC futures search (catalog.BTF; the package btc_fut20; the owner's ask of 29 Dec 2026): flat until one minute, a few
 # minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled. Their own job runs them (btc_fut20/desk.py).
 from btc_fut20.start import START_T as BTF_START_T  # noqa: E402
+# The twenty best accounts of the same search after round 2,500 (catalog.BT25; the package btc_fut25; the owner's ask of 29 Dec 2026): the same way, with a
+# start and a job of their own (btc_fut25/desk.py).
+from btc_fut25.start import START_T as BT25_START_T  # noqa: E402
 
 
 # The High Grade Strategies, ten accounts of NSE shares held for days (catalog.HG; high_grade.py; the owner's ask of 26 Dec 2026): flat until the next

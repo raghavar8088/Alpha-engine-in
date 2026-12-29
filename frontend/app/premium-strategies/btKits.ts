@@ -43,5 +43,5 @@ export const KITS: Record<BoardTab, Kit> = {
 };
 
 /** Studies added after the backtest was made: their tab shows the paper trades only. */
-export const UNTESTED = new Set(["btc_youtube_200", "nifty_scalps50", "nifty_steady", "btc_futures_top20"]);
+export const UNTESTED = new Set(["btc_youtube_200", "nifty_scalps50", "nifty_steady", "btc_futures_top20", "btc_futures_r2500"]);
 UNTESTED.add("top_graded_scalps");      // TGS: topGradedScalpsStart.ts

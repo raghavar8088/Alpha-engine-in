@@ -3,7 +3,7 @@ BTF_TEST_DATA = the folder with min1/DELTA_BTCUSD, funding and btc_youtube (only
 BTF_TEST_DAYS = how far back to begin; BTF_TEST_PASSES = how many passes; BTF_TEST_SEED = another set of passes.
 Many passes, some broken off before they are kept, must give the same trades and money as one long pass; what began while the job stood still is not
 taken; a sealed trade can never vanish; every account's money must be the money the desk's ledger works out from its trades; and the catalog must hold
-the ten accounts with their start."""
+the accounts with their start. BTF_TEST_SET=25 checks the twenty accounts BT25-01 to BT25-20 (the package btc_fut25) in the same way."""
 import logging, os, random, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +16,11 @@ import ledger as L
 import segments as S
 import settings
 from btc_fut20 import book as B, desk as K, market as M
-from btc_fut20.names import IDS, NAMES, SOURCE
+
+SECOND = os.getenv("BTF_TEST_SET") == "25"
+if SECOND:
+    import btc_fut25.desk  # noqa: F401 - puts its twenty accounts in place of the ten
+IDS, NAMES, SOURCE = K.IDS, K.NAMES, K.SOURCE
 
 DATA, DAYS, N, SEED = Path(os.getenv("BTF_TEST_DATA", "/data/premium")), float(os.getenv("BTF_TEST_DAYS", "2")), int(os.getenv("BTF_TEST_PASSES", "8")), int(os.getenv("BTF_TEST_SEED", "1"))
 END = int(datetime.fromisoformat(os.environ["BTF_TEST_END"]).replace(tzinfo=timezone.utc).timestamp()) // 60 if os.getenv("BTF_TEST_END") else int(time.time()) // 60 - 2
@@ -97,7 +101,7 @@ with tempfile.TemporaryDirectory() as tmp:
         worst = max(worst, abs(w["equity"] - x["equity"]), abs(w["realised"] - x["realised"]))
         assert all(w[q] == x[q] for q in ("closed", "open", "wins", "capital")) and worst < 0.05 and not w["skipped"] and not w["over_limit"], (k, w, x)
         assert x["margin_used"] <= max(x["capital"] + x["realised"], 0) * 1.25                 # never more than the money when a trade opens
-    print(f"the ledger finds the same money in all ten accounts (largest difference Rs {worst:.2f})")
+    print(f"the ledger finds the same money in all {len(IDS)} accounts (largest difference Rs {worst:.2f})")
 
     hole = database()                                                   # the job stands still for half of the time
     a, b = START + int(DAYS * 1440 * 0.25), START + int(DAYS * 1440 * 0.75)
@@ -115,9 +119,10 @@ with tempfile.TemporaryDirectory() as tmp:
         else:
             raise AssertionError(what)
 
-mine = [a for a in C.ACCOUNTS if a.source == C.BTF]
-assert SOURCE == C.BTF and [a.id for a in mine] == list(IDS) and all(NAMES[a.id] == a.name for a in mine)
-assert all(S._start_of("BTCUSD", a).timestamp() == settings.BTF_START_T and C.ACCOUNT_MONEY[a.id].margin == 1.0 for a in mine)
-assert not {a.id for a in C.ACCOUNTS if a.source == C.BTG} & set(IDS)
-print("the catalog holds the ten accounts; versions", len(B.VERSIONS))
+first, start = (C.BT25, settings.BT25_START_T) if SECOND else (C.BTF, settings.BTF_START_T)
+mine = [a for a in C.ACCOUNTS if a.source == first]
+assert SOURCE == first and [a.id for a in mine] == list(IDS) and len(IDS) == (20 if SECOND else 10) and all(NAMES[a.id] == a.name for a in mine)
+assert all(S._start_of("BTCUSD", a).timestamp() == start and C.ACCOUNT_MONEY[a.id].margin == 1.0 for a in mine)
+assert sum(a.id in IDS for a in C.ACCOUNTS) == len(IDS)                    # no other set uses these ids
+print(f"the catalog holds the {len(IDS)} accounts; versions", len(B.VERSIONS))
 sys.exit(0)

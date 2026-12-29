@@ -320,6 +320,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "BTF", None):   # the accounts #11 to #20 of the BTC futures search: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BTF_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "BT25", None):  # the twenty accounts of round 2,500 of that search: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.BT25_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "HG", None):    # the High Grade Strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.HG_START_T, timezone.utc)
@@ -450,7 +453,7 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         if fd["state"] != "live":
             why += f" Its feed: {fd.get('short') or fd['reason']}"
         return "in trade", why
-    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None))
+    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None))
     if fd["state"] != "live":
         if yc2 and fd["state"] == "closed":
             return "armed", f"Armed — waiting for market open. {fd.get('short') or fd['reason']}"
@@ -528,7 +531,7 @@ def _refresh(db, group: str, info: dict) -> None:
             s = stats.get(key + IXO.SUFFIX if mk in as_option else key, blank)
             fid = FEED_OF.get(mk, mk)
             state, why = _book_state(a, mk, key, s, feeds.get(fid), signals.get(key) or {}, errors, rec, now)
-            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None)):
+            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None)):
                 sg = signals.get(key) or {}
                 extra = {"signal": {k: sg.get(k) for k in ("last_t", "today", "taken", "why", "n_today")}}
             else:

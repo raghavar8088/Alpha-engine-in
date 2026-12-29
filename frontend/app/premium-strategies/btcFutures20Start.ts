@@ -5,5 +5,5 @@ export const BTF_START = "2026-12-29T15:45:00+00:00";
 export const BTF = "btc_futures_top20";
 /** All twenty as one board (Segments' lockStudy; goldWinnersIds.ts says which accounts are on it). */
 export const BTF20 = "btc_futures_top20_all";
-/** An account's place in the search's table, 1 to 20: BTG-01 is #1, BTF-20 is #20. */
-export const btfPlace = (id: string) => Number(id.slice(4, 6));
+/** An account's place in its search table, 1 to 20: BTG-01 is #1, BTF-20 is #20, BT25-07 is #7. */
+export const btfPlace = (id: string) => Number(id.split("-")[1]);

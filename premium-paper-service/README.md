@@ -291,3 +291,12 @@ Places 1 to 10 of the same table are BTG-01 to BTG-10 (`btc_top_grades.py`).
   leaves these accounts out.
 - A trade that began while the job stood still for more than 20 minutes is not taken. The job refuses to write when its own record is gone or a finished trade would vanish.
 - Health: `premium_meta.status.groups.btc_fut20`. Checks: `python test_btc_fut20.py` (needs numba and mongomock, and the stored minutes in `BTF_TEST_DATA`).
+
+## Top 20 of the BTC futures search after round 2,500 (`btc_fut25/`, from 29 December 2026)
+
+Twenty paper accounts of Rs 10,00,000 each at 1x on Delta's BTCUSD (BT25-01 to BT25-20), all from one minute (`btc_fut25/start.py`); nothing before it is back-filled.
+
+- The code is that of `btc_fut20/`, unchanged: rules, prices, account, pass and the minutes from before the start. `btc_fut25/desk.py` puts its own accounts (`rows.json`),
+  names and start in their place. Chosen on 25 Dec 2024 to 24 Dec 2026, not proven, never re-tuned.
+- A job of its own: `b25.sh`, started by `b25.cron` every five minutes, four minutes after the full five so that it does not meet the job of `btc_fut20/`.
+- Health: `premium_meta.status.groups.btc_fut25`. Checks: `BTF_TEST_SET=25 python test_btc_fut20.py`.

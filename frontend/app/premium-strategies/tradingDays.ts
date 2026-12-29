@@ -40,6 +40,7 @@ import { BYT_START } from "./btcYoutubeStart";
 import { YV_START } from "./btcYoutube200Start";
 import { BTG, BTG_START } from "./btcTopGradesStart";
 import { BTF, BTF_START } from "./btcFutures20Start";
+import { BT25, BT25_START } from "./btcFutures25Start";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
 import { CUP, CUP_START } from "./cupidStart";
@@ -156,6 +157,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "btc_youtube_200") return YV_START;
   if (source === BTG) return BTG_START;
   if (source === BTF) return BTF_START;
+  if (source === BT25) return BT25_START;
   if (source === HG) return HG_START;
   if (source === SIT) return SIT_START;
   if (source === CUP) return CUP_START;

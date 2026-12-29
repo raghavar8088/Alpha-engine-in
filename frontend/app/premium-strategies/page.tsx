@@ -18,6 +18,7 @@ import Sel15Nifty50 from "./Sel15Nifty50";
 import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
 import { GOLD_WINNERS, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { BTF20 } from "./btcFutures20Start";
+import { BT25 } from "./btcFutures25Start";
 import { HG } from "./highGradeStart";
 import { SIT } from "./stocksTopStart";
 import { TGS } from "./topGradedScalpsStart";
@@ -206,7 +207,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"yv" | "btf" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"yv" | "bt25" | "btf" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -369,6 +370,9 @@ export default function PremiumStrategiesPage() {
           </button>
           <button role="tab" aria-selected={cryptoView === "yv"} className={`ps-chip${cryptoView === "yv" ? " on" : ""}`} onClick={() => setCryptoView("yv")}>
             Bitcoin from YouTube: 200 + 2,000 versions (new)
+          </button>
+          <button role="tab" aria-selected={cryptoView === "bt25"} className={`ps-chip${cryptoView === "bt25" ? " on" : ""}`} onClick={() => setCryptoView("bt25")}>
+            Top 20 BTC Futures, 2,500 rounds (new){cryptoBooks[BT25] ? ` · ${cryptoBooks[BT25]}` : ""}
           </button>
           <button role="tab" aria-selected={cryptoView === "btf"} className={`ps-chip${cryptoView === "btf" ? " on" : ""}`} onClick={() => setCryptoView("btf")}>
             Top 20 BTC Futures, 2,000 rounds (new){cryptoBooks[BTF20] ? ` · ${cryptoBooks[BTF20]}` : ""}
@@ -666,6 +670,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-tpo" market="crypto" summary={summary} error={error} lockStudy="btc_option_top_performers" />
           <TopPerformers summary={summary} />
+        </>
+      )}
+      {/* Top 20 BTC Futures, 2,500 rounds (29 Dec 2026, the owner's ask on the table after round 2,500): twenty new accounts, in the table's order: the live
+          board, then the test of each one. */}
+      {tab === "crypto" && cryptoView === "bt25" && (
+        <>
+          <Segments key="crypto-bt25" market="crypto" summary={summary} error={error} lockStudy={BT25} />
+          <Top20BtcFutures summary={summary} rounds={2500} />
         </>
       )}
       {/* Top 20 BTC Futures, 2,000 rounds (29 Dec 2026, the owner's ask on the search's table): its twenty best accounts in the table's order, the ten of
