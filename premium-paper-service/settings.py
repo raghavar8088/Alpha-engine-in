@@ -285,6 +285,10 @@ CUP_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_CUP_START", "2026-12
 # The 20 strongest shares, one account changed once a month (catalog.STRONG; strongest_shares.py; the owner's ask of 27 Dec 2026): the first list is made after
 # the close of Thu 31 Dec, the first purchases are booked on Fri 1 Jan 2027; nothing before that session is back-filled.
 STRONG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_STRONG_START", "2027-01-01T03:45:00+00:00")).timestamp())
+# Top Grade 20 Strategies of 2,850 Rounds, NIFTY 50 Option Buying: the twenty highest returns of round 2,850 of the NIFTY option search (catalog.R28;
+# top_grade_2850.py; the owner's ask of 30 Dec 2026): flat until the next session opens (Wed 30 Dec, 09:15 IST), then forward on the recorded quotes;
+# nothing before it is back-filled.
+R28_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_R28_START", "2026-12-30T03:45:00+00:00")).timestamp())
 # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: the twenty highest returns of round 2,750 of the NIFTY option search (catalog.R27;
 # top_grade_2750.py; the owner's ask of 30 Dec 2026): flat until the next session opens (Wed 30 Dec, 09:15 IST), then forward on the recorded quotes;
 # nothing before it is back-filled.
