@@ -59,6 +59,10 @@ SEGMENT["CUPID"], FEED_OF["CUPID"] = "in_equity_daily", "NSE"          # the fiv
 SEGMENT["NSE20"], FEED_OF["NSE20"] = "in_equity_daily", "NSED"         # the 20 strongest shares: one account, changed once a month
 SEGMENT["NSE5S"], FEED_OF["NSE5S"] = "in_equity", "NSE"          # the Stocks Intraday Top 10: shares inside the session, no leverage
 SEGMENT["NIFTY_S50"], FEED_OF["NIFTY_S50"] = "in_options", "NIFTY_OPT"          # NIFTY Scalps Top 50: the recorded option quotes
+SEGMENT["NIFTY_R28"], FEED_OF["NIFTY_R28"] = "in_options", "NIFTY_OPT"          # Top Grade 20 Strategies of 2,850 Rounds, NIFTY 50 Option Buying: likewise
+SEGMENT["NIFTY_R27"], FEED_OF["NIFTY_R27"] = "in_options", "NIFTY_OPT"          # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: likewise
+SEGMENT["NIFTY_R25"], FEED_OF["NIFTY_R25"] = "in_options", "NIFTY_OPT"          # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: likewise
+SEGMENT["NIFTY_S100"], FEED_OF["NIFTY_S100"] = "in_options", "NIFTY_OPT"        # NIFTY Scalps, round 100: likewise
 SEGMENT["NIFTY_TGS"], FEED_OF["NIFTY_TGS"] = "in_options", "NIFTY_OPT"          # Top Graded Strategies, NIFTY Scalping Round 50: likewise
 # The Delta-options books (dx_desk): real BTC and XAUT option quotes, recorded every minute by dx_chain.py
 SEGMENT["BTC_OPT"] = "crypto"
@@ -323,6 +327,12 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "BT25", None):  # the twenty accounts of round 2,500 of that search: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BT25_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "BT27", None):  # the twenty accounts of round 2,750 of that search: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.BT27_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "BT30", None):  # the twenty accounts of round 3,000 of that search: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.BT30_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "HG", None):    # the High Grade Strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.HG_START_T, timezone.utc)
@@ -335,6 +345,18 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "TGS", None):    # Top Graded Strategies, NIFTY Scalping Round 50: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.TGS_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "NS100", None):  # NIFTY Scalps, round 100: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.NS100_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "R25", None):    # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.R25_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "R27", None):    # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.R27_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "R28", None):    # Top Grade 20 Strategies of 2,850 Rounds, NIFTY 50 Option Buying: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.R28_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "CUP", None):   # the five Cupid strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.CUP_START_T, timezone.utc)
@@ -439,6 +461,18 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
     if a.source == getattr(C, "NS50", None):      # NIFTY Scalps Top 50: their own job's word
         import nifty_scalps50
         return nifty_scalps50.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source == getattr(C, "R28", None):       # Top Grade 20 Strategies of 2,850 Rounds, NIFTY 50 Option Buying: their own job's word
+        import top_grade_2850
+        return top_grade_2850.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source == getattr(C, "R27", None):       # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: their own job's word
+        import top_grade_2750
+        return top_grade_2750.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source == getattr(C, "R25", None):       # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: their own job's word
+        import top_grade_2500
+        return top_grade_2500.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source == getattr(C, "NS100", None):     # NIFTY Scalps, round 100: their own job's word
+        import nifty_scalps100
+        return nifty_scalps100.state(sig, now, (fd or {}).get("state") == "live")
     if a.source == getattr(C, "TGS", None):       # Top Graded Strategies, NIFTY Scalping Round 50: their own job's word
         import top_graded_scalps
         return top_graded_scalps.state(sig, now, (fd or {}).get("state") == "live")
@@ -453,7 +487,7 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
         if fd["state"] != "live":
             why += f" Its feed: {fd.get('short') or fd['reason']}"
         return "in trade", why
-    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None))
+    yc2 = a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None), getattr(C, "BT30", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None))
     if fd["state"] != "live":
         if yc2 and fd["state"] == "closed":
             return "armed", f"Armed — waiting for market open. {fd.get('short') or fd['reason']}"
@@ -531,7 +565,7 @@ def _refresh(db, group: str, info: dict) -> None:
             s = stats.get(key + IXO.SUFFIX if mk in as_option else key, blank)
             fid = FEED_OF.get(mk, mk)
             state, why = _book_state(a, mk, key, s, feeds.get(fid), signals.get(key) or {}, errors, rec, now)
-            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None)):
+            if a.source in (getattr(C, "YC2", None), getattr(C, "YCI2", None), getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None), getattr(C, "DXO", None), getattr(C, "J8V", None), getattr(C, "ND186", None), getattr(C, "DW", None), getattr(C, "BOV", None), getattr(C, "NV", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "R2K", None), getattr(C, "HGG", None), getattr(C, "TGN", None), getattr(C, "NST", None), getattr(C, "BTG", None), getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None), getattr(C, "BT30", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None), getattr(C, "GOB", None)):
                 sg = signals.get(key) or {}
                 extra = {"signal": {k: sg.get(k) for k in ("last_t", "today", "taken", "why", "n_today")}}
             else:

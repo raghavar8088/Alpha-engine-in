@@ -2789,6 +2789,26 @@ from btc_fut25.names import CHANNEL as _BT25_CH, NAMES as _BT25_NAMES, VARIANT a
 for _sid, _name in _BT25_NAMES.items():
     ACCOUNTS.append(_a(_sid, BT25, _name, _BT25_CH[_sid], ("BTCUSD", _BT25_V)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
+# BTC Futures, 2,750 rounds (30 Dec 2026, the owner: "now put the 2,757 rounds top 20 strategies for paper trading in the premium strategy module"), the
+# package btc_fut27: the search keeps its full list of twenty every ten rounds, so these are the twenty of round 2,750; the first one has the same trades and
+# result as the first of round 2,757. Twenty accounts that 27 to 36 versions of 35 chart rules share, no leverage, results reinvested; none is one of the
+# accounts above. Chosen on 25 December 2024 - 24 December 2026 and not proven, so only the trades from their start on test them. A job of their own runs
+# them every five minutes, btc_fut27/desk.py, started by b27.sh.
+BT27 = "btc_futures_r2750"
+from btc_fut27.names import CHANNEL as _BT27_CH, NAMES as _BT27_NAMES, VARIANT as _BT27_V  # noqa: E402
+
+for _sid, _name in _BT27_NAMES.items():
+    ACCOUNTS.append(_a(_sid, BT27, _name, _BT27_CH[_sid], ("BTCUSD", _BT27_V)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
+# BTC Futures, 3,000 rounds (30 Dec 2026, the owner: "after completion add the 3000 rounds top 20 strategies for paper trading"), the package
+# btc_fut30: twenty accounts that 30 to 36 versions of 30 chart rules share, no leverage, results reinvested. Chosen on 25 December 2024 - 24 December 2026 and not
+# proven, so only the trades from their start on test them. A job of their own runs them every five minutes, btc_fut30/desk.py, started by b30.sh.
+BT30 = "btc_futures_r3000"
+from btc_fut30.names import CHANNEL as _BT30_CH, NAMES as _BT30_NAMES, VARIANT as _BT30_V  # noqa: E402
+
+for _sid, _name in _BT30_NAMES.items():
+    ACCOUNTS.append(_a(_sid, BT30, _name, _BT30_CH[_sid], ("BTCUSD", _BT30_V)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
 # NIFTY 50 option-buying SCALPS from new YouTube videos: ten, then 50 more (27 Dec 2026, the owner: "i want 10 nifty 50 option buying scalping strategies, extract from the
 # YouTube videos, then add it to the Premium Strategies module", "backtesting is not required"), the package nscalp. One lot (65) a trade on the recorded
 # NIFTY option quotes, Rs 10 lakh an account. No backtest was made, so nothing is known about them yet: only the trades from their start on test them.
@@ -2838,6 +2858,70 @@ from top_graded_scalps_rows import ROWS as _TGS_ROWS  # noqa: E402
 for _no, _place, _name, _ret in _TGS_ROWS:
     ACCOUNTS.append(_a(_no, TGS, f"NIFTY option buying, {_name}", f"NIFTY 2,000-round search, #{_place} of its last round ({_ret} on the two years it was chosen on; not proven)",
                        ("NIFTY_TGS", "R2000")))
+# NIFTY Scalps, round 100 (30 Dec 2026, the owner, with a picture of the table of the ten: "now put this strategies for paper trading in the premium strategy
+# module"), nifty_scalps100.py: the ten best versions, one a strategy, of the 60 NIFTY scalps above after 100 rounds of the search that NS50-01 .. NS50-60
+# come from (about 3 crore versions, real 1-minute NIFTY option prices of January 2023 - December 2025, goal: a profit on every trading day). The best won
+# 735 of 739 days. On the years it had not seen all ten lost money in August 2020 - December 2022 and eight of the ten in 2026. One or two lots (65 each) a
+# trade, bought at the ask and sold at the bid of the recorded quotes, Rs 1 lakh an account as in the owner's table. Three play the same versions as accounts
+# of round 50 (NS50-01, NS50-05, NS50-06). Not proven: only the trades from their start on test them. A market key and a cycle group of their own: no pass of
+# the desk runs them, because a job of its own works them out (cycle._run_ns100 only takes its result over).
+NS100 = "nifty_scalps100"
+MONEY["NIFTY_S100"] = Money("nifty_scalps100", margin=1.0, lot=65, max_open=2)          # each trade states its own size
+LABEL["NIFTY_S100"] = "Nifty options (recorded quotes)"
+from nifty_scalps100_rows import ROWS as _NS100_ROWS  # noqa: E402
+
+for _no, _of, _name, _by, _same in _NS100_ROWS:
+    ACCOUNTS.append(_a(_no, NS100, f"NIFTY scalp, best version of {_of} after round 100: {_name}",
+                       f"100-round NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube)" + (f", the same version as {_same}" if _same else ""), ("NIFTY_S100", "R100")))
+    ACCOUNT_CAPITAL[_no] = 100_000.0
+# Top Grade 20 Strategies of 2,500 Rounds: NIFTY 50 Option Buying (29 Dec 2026, the owner: "for the 2,500th round top 20 strategies add it to the paper trading,
+# mention it like top grade 20 strategies of 2500 rounds nifty 50 option buying, to the premium strategy module"), top_grade_2500.py: the twenty highest returns of
+# round 2,500 of the NIFTY option search, in that order. Seventeen are the very same rules as TGR-01 .. TGR-17 above (the top twenty of round 2,000) and make the
+# same trades; R2500-12, R2500-18 and R2500-20 are new versions. Option buying on the nearest weekly expiry, same-day trades, the whole account in every trade (R2500-08 and
+# R2500-19: 75%, R2500-14: 50%), whole lots, profit reinvested, Rs 10 lakh an account. The search kept the most profitable of 75 million versions on
+# 24 Dec 2024 - 24 Dec 2026 (+186,868% to +328,061%); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, 16 of the 17 lost 97.5% to 99.9%; R2500-17 made +141.8%
+# and still lost in three of those five years; the three new ones were never tried there. Not proven: only the trades from their start on test them. A market
+# key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out (cycle._run_r25 only takes its result over).
+R25 = "top_grade_2500"
+MONEY["NIFTY_R25"] = Money("top_grade_2500", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_R25"] = "Nifty options (recorded quotes)"
+from top_grade_2500_rows import ROWS as _R25_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret, _same in _R25_ROWS:
+    ACCOUNTS.append(_a(_no, R25, f"NIFTY option buying, {_name}", f"NIFTY option search, round 2,500, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
+                       ("NIFTY_R25", "R2500")))
+# Top Grade 20 Strategies of 2,750 Rounds: NIFTY 50 Option Buying (the owner, 30 Dec 2026: "now put the 2,750 rounds top 20 strategies for paper trading in the premium strategy module"),
+# top_grade_2750.py: the twenty highest returns of round 2,750 of the NIFTY option search, in that order. Nineteen are the very same rules as in the top twenty of
+# round 2,500 above (sixteen of these also as in that of round 2,000) and make the same trades; R2750-01 is a new version. Option buying on the nearest weekly
+# expiry, same-day trades, the whole account in every trade (R2750-09 and R2750-19: 75%), whole lots, profit reinvested, Rs 10 lakh an account. The search kept the most
+# profitable of 82.5 million versions on 24 Dec 2024 - 24 Dec 2026 (+186,868% to +337,723%); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, 15 of the 16
+# tried there lost 97.5% to 99.9%; R2750-17 made +141.8% and still lost in three of those five years; the other four were never tried there. Not proven: only the trades
+# from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out
+# (cycle._run_r27 only takes its result over).
+R27 = "top_grade_2750"
+MONEY["NIFTY_R27"] = Money("top_grade_2750", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_R27"] = "Nifty options (recorded quotes)"
+from top_grade_2750_rows import ROWS as _R27_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret, _same in _R27_ROWS:
+    ACCOUNTS.append(_a(_no, R27, f"NIFTY option buying, {_name}", f"NIFTY option search, round 2,750, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
+                       ("NIFTY_R27", "R2750")))
+# Top Grade 20 Strategies of 2,850 Rounds: NIFTY 50 Option Buying (the owner, 30 Dec 2026: "add the latest round top 20 strategies to the paper trading in the premium strategies module, name the tab as the top grade strategies and mention the round number"),
+# top_grade_2850.py: the twenty highest returns of round 2,850 of the NIFTY option search, in that order. Nineteen are the very same rules as in the top twenty of
+# round 2,750 above (sixteen of these also as in that of round 2,000) and make the same trades; R2850-05 is a new version. Option buying on the nearest weekly
+# expiry, same-day trades, the whole account in every trade (R2850-10 and R2850-20: 75%), whole lots, profit reinvested, Rs 10 lakh an account. The search kept the most
+# profitable of 85.5 million versions on 24 Dec 2024 - 24 Dec 2026 (+188,210% to +337,723%); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, 15 of the 16
+# tried there lost 97.5% to 99.9%; R2850-18 made +141.8% and still lost in three of those five years; the other four were never tried there. Not proven: only the trades
+# from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out
+# (cycle._run_r28 only takes its result over).
+R28 = "top_grade_2850"
+MONEY["NIFTY_R28"] = Money("top_grade_2850", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_R28"] = "Nifty options (recorded quotes)"
+from top_grade_2850_rows import ROWS as _R28_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret, _same in _R28_ROWS:
+    ACCOUNTS.append(_a(_no, R28, f"NIFTY option buying, {_name}", f"NIFTY option search, round 2,850, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
+                       ("NIFTY_R28", "R2850")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

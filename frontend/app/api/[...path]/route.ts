@@ -62,11 +62,16 @@ async function proxy(req: NextRequest, path: string[]): Promise<NextResponse> {
     return new NextResponse(upstream.body, { status: upstream.status, headers: out });
   }
 
+  const out = new Headers({ "Content-Type": contentType });
+  // The app login (30 Dec 2026): the sign-in cookie on its way to the browser, and the mark of an answer that was refused
+  // for want of one, which lib/signInGuard.ts turns into the sign-in form.
+  for (const cookie of upstream.headers.getSetCookie()) out.append("Set-Cookie", cookie);
+  const login = upstream.headers.get("x-login");
+  if (login) out.set("x-login", login);
+  if (login || path[0] === "auth") out.set("Cache-Control", "no-store");
+
   const body = await upstream.text();
-  return new NextResponse(body, {
-    status: upstream.status,
-    headers: { "Content-Type": contentType },
-  });
+  return new NextResponse(body, { status: upstream.status, headers: out });
 }
 
 type RouteParams = { params: Promise<{ path: string[] }> };

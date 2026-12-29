@@ -2123,7 +2123,7 @@ async def _h1_age() -> float:
 SF_DESK = "gold"                               # the Factory tab whose positions the gold desk copies
 _SF_FIELDS = {"position_id": 1, "strategy_id": 1, "strategy_name": 1, "signal_side": 1, "side": 1, "entry_px": 1,
               "under_entry": 1, "stop": 1, "target": 1, "opened_at": 1, "status": 1, "exit_px": 1, "exit_reason": 1,
-              "pattern": 1, "capital_deployed": 1, "closed_at": 1, "under_ltp": 1, "realized_pnl": 1}
+              "pattern": 1, "capital_deployed": 1, "closed_at": 1, "under_ltp": 1, "realized_pnl": 1, "signal_bar_ts": 1}
 
 
 def _sf_coll():
@@ -2161,6 +2161,7 @@ def _sf_as_paper(pos: dict, pick: Pick | None) -> dict:
             "exit": float(pos["exit_px"]) if pos.get("exit_px") is not None else None,
             "reason": "stop" if reason == "stoploss" else reason,
             "setup": pos.get("pattern") or pos.get("strategy_name"),
+            "bar_t": _ts(pos.get("signal_bar_ts")),     # its signal candle: how the fast lane knows it (30 Dec 2026)
             "qty": float(pos.get("capital_deployed") or 0.0) / entry if entry else 0.0}
 
 
@@ -2263,6 +2264,9 @@ async def _paper_view(db, st: dict) -> dict | None:
         return hit[1]
     try:
         rows = await _paper_rows(db)
+        if st.get("fast_used"):                      # 30 Dec 2026: rows whose signal the fast lane took under its own id
+            from app.services import fast_door
+            await fast_door.view(db, rows)
         per: dict[str, dict] = {}
         # each closed paper trade (exit time, R, id, cost R, entry, risk a unit), for the rank; not shown
         rs: dict[str, list] = {}
@@ -2726,6 +2730,12 @@ async def _settle_entry(db, st: dict, t: dict, product: Product) -> None:
         await _set_trade(db, t["_id"], status="skipped", reason="entry not confirmed by Delta")
 
 
+def _lane_first(t: dict) -> dict | None:
+    """30 Dec 2026: the fast lane's marks on a trade it opened whose paper trade has not been seen yet, else None."""
+    f = t.get("fast")
+    return f if f and f.get("at") and not f.get("paper_at") else None
+
+
 async def _manage_own(db, st: dict, t: dict, paper: dict | None, positions: dict, product: Product, desk_age: float,
                       resting: dict) -> None:
     """One trade with its own stop and target on Delta."""
@@ -2777,10 +2787,11 @@ async def _manage_own(db, st: dict, t: dict, paper: dict | None, positions: dict
     reason = None
     if paper is None:
         gone = float(t.get("paper_missing_since") or 0)
+        first = _lane_first(t)
         if not gone:
             await _set_trade(db, t["_id"], paper_missing_since=_now())
-        elif _now() - gone > MISSING_GRACE_S:
-            reason = "the paper trade disappeared"
+        elif _now() - gone > (MISSING_GRACE_S if first is None else max(MISSING_GRACE_S, first.get("grace_s") or 0)):
+            reason = "the paper trade disappeared" if first is None else LANE_ONLY
     elif not paper.get("open"):
         reason = f"paper exit: {paper.get('reason') or 'closed'}"
     elif desk_age > DESK_DEAD_S:
@@ -2946,9 +2957,11 @@ def _l1(m, sym: str) -> tuple[float, float] | None:
     return (bid, ask) if 0 < bid <= ask else None
 
 
-async def _stream(sym: str) -> None:
+async def _stream(sym: str, syms: tuple[str, ...] = (), sink=None) -> None:
     """Delta's public best bid / ask stream for one product (ob_l1, ten messages a second) into _LIVEQ. Reconnects for
-    ever, pausing longer each time; without the websockets package it stops (the REST ticker serves)."""
+    ever, pausing longer each time; without the websockets package it stops (the REST ticker serves).
+    `syms` with `sink` (30 Dec 2026, the fast lane's door): one connection for these products, each price to
+    sink(product, bid, ask) and never into _LIVEQ; `sym` is then only its name in _WATCH."""
     try:
         import websockets
     except Exception:  # noqa: BLE001
@@ -2960,7 +2973,7 @@ async def _stream(sym: str) -> None:
             async with websockets.connect(WS_URL, open_timeout=15, ping_interval=20, ping_timeout=20, close_timeout=5,
                                           max_size=2 ** 20) as ws:
                 await ws.send(json.dumps({"type": "subscribe", "payload": {
-                    "channels": [{"name": "ob_l1", "symbols": [sym]}]}}))
+                    "channels": [{"name": "ob_l1", "symbols": list(syms or (sym,))}]}}))
                 _WATCH["stream"][sym] = {"connected_at": _now(), "error": None}
                 while True:
                     try:
@@ -2971,10 +2984,14 @@ async def _stream(sym: str) -> None:
                         m = json.loads(raw)
                     except (TypeError, ValueError):
                         continue
-                    q = _l1(m, sym)
+                    one = m["sy"] if syms and isinstance(m, dict) and m.get("sy") in syms else sym
+                    q = _l1(m, one)
                     if q is not None:
                         pause = 2.0
-                        _quote_in(sym, q[0], q[1], "stream")
+                        if sink is not None:
+                            sink(one, q[0], q[1])
+                        else:
+                            _quote_in(sym, q[0], q[1], "stream")
         except asyncio.CancelledError:
             raise
         except Exception as exc:  # noqa: BLE001 - the stream must outlive any one failure; the REST ticker serves
@@ -3374,6 +3391,8 @@ async def _check_books(db, st: dict, products: dict, positions: dict) -> dict[st
     seen on three checks in a row (about a minute), the desk switches off and touches nothing: someone looks at Delta."""
     want = await _expected_net(db)
     flight = await _in_flight_elsewhere(db)        # another desk's trade in flight: wait, never counted (24 Nov)
+    if _DOOR is not None:
+        flight |= _DOOR.in_flight()                 # nor an order of the fast lane sent a moment ago (30 Dec 2026)
     out, bad, nums = {}, [], []
     for sym in _d().products:
         p = products.get(sym)
@@ -3913,10 +3932,12 @@ _WAITING: dict[str, dict[str, dict]] = {}   # desk -> paper trade id -> why its 
 
 
 async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: set, day_pnl: float,
-                 desk_age: float, cache: dict | None = None) -> str:
+                 desk_age: float, cache: dict | None = None, door=None) -> str:
     """Decide one new paper trade, once. Returns what happened, for the cycle's report. On a desk that follows every
     paper trade (follow_all), a copy that cannot go in yet WAITS instead (nothing is recorded, it is tried again next
-    cycle, and the reason is kept in _WAITING for the page): see FOLLOW EVERY PAPER TRADE."""
+    cycle, and the reason is kept in _WAITING for the page): see FOLLOW EVERY PAPER TRADE.
+    `door` (30 Dec 2026, None in every pass): the fast lane asks. Every rule here is the same, but its "no" decides
+    nothing and leaves no record (the 20 s copy decides as ever), and in shadow it stops right before the order."""
     tid, mode = paper["_id"], st["mode"]
     follow = _d().follow_all
     waits = _WAITING.setdefault(_d().key, {})
@@ -3929,6 +3950,8 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
             "setup": paper.get("setup"), "day": _day(), "created_at": _now(), "protect": "own"}
 
     async def skip(why: str, **extra) -> str:
+        if door is not None:
+            return f"left: {why}"
         waits.pop(tid, None)
         try:
             await _tc(db).insert_one({**base, **extra, "status": "skipped", "reason": why})
@@ -3938,7 +3961,7 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
 
     async def hold(why: str, **extra) -> str:
         """Not yet: a follow_all desk waits and tries again next cycle; any other desk skips, as it always has."""
-        if not follow:
+        if not follow or door is not None:
             return await skip(why, **extra)
         waits[tid] = {"why": why, "at": _now()}
         return f"waiting: {why}"
@@ -4045,9 +4068,13 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
         cache["wallet"] = w
     if w["available"] < plan["margin_usd"] * MARGIN_BUFFER:
         return await hold(f"not enough free balance (${w['available']:.2f} for ${plan['margin_usd']:.2f} of margin)")
+    if door is not None and not door.go(base, plan):         # its marks go on the record; shadow: no order
+        return "shadow"
     waits.pop(tid, None)
     w["available"] -= plan["margin_usd"]
     await _tc(db).insert_one({**base, "status": "entering", "plan": plan, "contracts": contracts})
+    if door is not None:
+        door.sent_at = _now()
     try:
         o = await D.market(product.id, contracts, _side(side), client_order_id=_cid(tid))
     except DeltaError as exc:
@@ -4099,6 +4126,11 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
 # -- the cycle -----------------------------------------------------------------------------------------
 
 _LOCKS: dict[str, asyncio.Lock] = {k: asyncio.Lock() for k in DESKS}
+# 30 Dec 2026: the fast lane's door (fast_door.py): signals the moment a minute ends, beside this 20 s copy. None until a
+# desk's own `fast` setting is switched from off: then every pass is exactly what it was. A desk where the lane has
+# traded keeps `fast_used` in its state, so its trades find their paper rows after a restart too.
+_DOOR = None
+LANE_ONLY = "the fast lane was first and its paper trade never came"
 
 
 def _entries_blocked() -> bool:
@@ -4137,6 +4169,10 @@ async def _cycle_one() -> dict:
         follow = _d().follow_all
         waits = _WAITING.setdefault(_d().key, {})
         want = held + [i for i in waits if i not in held]   # a waiting copy is read even once it closes on paper
+        lane = None
+        if _DOOR is not None or st.get("fast_used"):        # 30 Dec 2026: the fast lane may trade, or has traded, here
+            from app.services import fast_door as lane
+            want += [t["fast"]["alias"] for t in open_rows if (t.get("fast") or {}).get("alias")]
         paper = await _paper(db, since, want)
         h1_age, h1_ok = float("inf"), True                 # the Gold Desk's H1 positions: the second source
         if _h1_picks() or any(is_h1(i) for i in want):
@@ -4157,6 +4193,13 @@ async def _cycle_one() -> dict:
                 out["factory"] = (f"the Gold Desk's Strategy Factory positions could not be read ({str(exc)[:120]}): "
                                   "its trades wait")
                 logger.warning("[premium live] the Gold Desk's Strategy Factory positions could not be read", exc_info=True)
+
+        if lane is not None:                                # a row whose signal the lane took is that trade's paper row
+            try:
+                await lane.rows(db, paper)
+            except Exception:  # noqa: BLE001 - nothing new this pass (it could be a second order); the open ones are managed
+                blocked, sf_ok = True, False
+                logger.warning("[premium live %s] the fast lane's trades could not be read", _d().key, exc_info=True)
 
         def unread(i: str) -> bool:                         # a source that could not be read this pass
             return (is_h1(i) and not h1_ok) or (is_sf(i) and not sf_ok)
@@ -4260,6 +4303,8 @@ async def _cycle_one() -> dict:
                 if await _deleted_decided(db, [tid], peers=True):   # 25 Dec 2026: another book traded it, and its
                     continue                                        # strategy was deleted there since
             async with _plock(pk.product):             # 28 Nov: its fill and stop go in without the watcher between
+                if lane is not None and lane.took(tid, p):
+                    continue                            # 30 Dec 2026: the fast lane took it while this pass ran
                 res = await _enter(db, st, pk, p, products, busy, day_pnl, age_of(tid, p.get("src")), cache)
             if res.startswith("waiting:"):
                 out["waiting"] = out.get("waiting", 0) + 1     # counted, not listed: the loop logs only real decisions

@@ -1444,7 +1444,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
                                          getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None),
                                          getattr(C, "BTG", None), getattr(C, "YV", None),
-                                         getattr(C, "BTF", None), getattr(C, "BT25", None))]      # YV, BTF and BT25: their own jobs, in btc200, btc_fut20 and btc_fut25
+                                         getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None), getattr(C, "BT30", None))]      # YV, BTF, BT25 and the sets after it: their own jobs, in btc200 and btc_fut20, 25, 27, 30
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -2328,6 +2328,145 @@ def _run_tgs(db) -> dict:
         return {f"{i}|NIFTY_TGS": str(exc)[:200] for i in ids}
 
 
+def _run_ns100(db) -> dict:
+    """NIFTY Scalps, round 100 (nifty_scalps100.py, 30 Dec 2026): the result of their own five-minute job taken over into the ledger, once per result. The
+    job works in a container of its own, so this is one small file and no waiting. All ten are read before anything is written, and a result that does not
+    know a trade already sealed here, on a day it covers, is refused. Its own function, so a fault here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("nifty_scalps100")]
+    if not ids:
+        return {}
+    try:
+        import nifty_scalps100 as NH
+        import settings as _ST
+        sig = NH.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, NH.SOURCE):
+            return {}
+        res, first = NH.read(_ST.DATA), datetime.fromtimestamp(_ST.NS100_START_T, _ST.IST).date().isoformat()
+        docs = {i: NH.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True, "date": {"$in": res["days"]}}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, NH.MARKET, docs[i], first, res["final"] or "0000-00-00", False)
+            R.LAST_SIGNALS[f"{i}|{NH.MARKET}"] = NH.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {NH.SOURCE: NH.page(res)}}, upsert=True)
+        L.set_signature(db, NH.SOURCE, sig)
+        log.info("nifty scalps round 100: %s to %s, %d lines", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("nifty scalps round 100")
+        return {f"{i}|NIFTY_S100": str(exc)[:200] for i in ids}
+
+
+def _run_r25(db) -> dict:
+    """Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying (top_grade_2500.py, 29 Dec 2026): the result of their own five-minute job taken over into the
+    ledger, once per result. The job works in a container of its own, so this is one small file and no waiting. All twenty are read before anything is
+    written, and a result that does not know a trade already sealed here, on a day it covers, is refused. Its own function, so a fault here stops no
+    other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("top_grade_2500")]
+    if not ids:
+        return {}
+    try:
+        import settings as _ST
+        import top_grade_2500 as TG
+        sig = TG.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, TG.SOURCE):
+            return {}
+        res, first = TG.read(_ST.DATA), datetime.fromtimestamp(_ST.R25_START_T, _ST.IST).date().isoformat()
+        docs = {i: TG.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True, "date": {"$in": res["days"]}}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, TG.MARKET, docs[i], first, res["final"] or "0000-00-00", False)
+            R.LAST_SIGNALS[f"{i}|{TG.MARKET}"] = TG.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {TG.SOURCE: TG.page(res)}}, upsert=True)
+        L.set_signature(db, TG.SOURCE, sig)
+        log.info("top grade 20 of 2,500 rounds: %s to %s, %d trades", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("top grade 20 of 2,500 rounds")
+        return {f"{i}|NIFTY_R25": str(exc)[:200] for i in ids}
+
+
+def _run_r27(db) -> dict:
+    """Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying (top_grade_2750.py, 30 Dec 2026): the result of their own five-minute job taken over into the
+    ledger, once per result. The job works in a container of its own, so this is one small file and no waiting. All twenty are read before anything is
+    written, and a result that does not know a trade already sealed here, on a day it covers, is refused. Its own function, so a fault here stops no
+    other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("top_grade_2750")]
+    if not ids:
+        return {}
+    try:
+        import settings as _ST
+        import top_grade_2750 as TG
+        sig = TG.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, TG.SOURCE):
+            return {}
+        res, first = TG.read(_ST.DATA), datetime.fromtimestamp(_ST.R27_START_T, _ST.IST).date().isoformat()
+        docs = {i: TG.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True, "date": {"$in": res["days"]}}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, TG.MARKET, docs[i], first, res["final"] or "0000-00-00", False)
+            R.LAST_SIGNALS[f"{i}|{TG.MARKET}"] = TG.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {TG.SOURCE: TG.page(res)}}, upsert=True)
+        L.set_signature(db, TG.SOURCE, sig)
+        log.info("top grade 20 of 2,750 rounds: %s to %s, %d trades", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("top grade 20 of 2,750 rounds")
+        return {f"{i}|NIFTY_R27": str(exc)[:200] for i in ids}
+
+
+def _run_r28(db) -> dict:
+    """Top Grade 20 Strategies of 2,850 Rounds, NIFTY 50 Option Buying (top_grade_2850.py, 30 Dec 2026): the result of their own five-minute job taken over into the
+    ledger, once per result. The job works in a container of its own, so this is one small file and no waiting. All twenty are read before anything is
+    written, and a result that does not know a trade already sealed here, on a day it covers, is refused. Its own function, so a fault here stops no
+    other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("top_grade_2850")]
+    if not ids:
+        return {}
+    try:
+        import settings as _ST
+        import top_grade_2850 as TG
+        sig = TG.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, TG.SOURCE):
+            return {}
+        res, first = TG.read(_ST.DATA), datetime.fromtimestamp(_ST.R28_START_T, _ST.IST).date().isoformat()
+        docs = {i: TG.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True, "date": {"$in": res["days"]}}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, TG.MARKET, docs[i], first, res["final"] or "0000-00-00", False)
+            R.LAST_SIGNALS[f"{i}|{TG.MARKET}"] = TG.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {TG.SOURCE: TG.page(res)}}, upsert=True)
+        L.set_signature(db, TG.SOURCE, sig)
+        log.info("top grade 20 of 2,850 rounds: %s to %s, %d trades", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("top grade 20 of 2,850 rounds")
+        return {f"{i}|NIFTY_R28": str(exc)[:200] for i in ids}
+
+
 def _run_cupid(db, now: datetime) -> dict:
     """The five strategies on the Cupid share (cupid_share.py, 27 Dec 2026), worked out again from their start at every pass, from NSE's official days and the
     candles kept in the desk's own folder; written only when something changed. A result that does not know a trade already sealed here is refused. Its own
@@ -2401,9 +2540,9 @@ def _run_strongest(db) -> dict:
 
 
 def run_index_and_shares(db, now: datetime) -> dict:
-    """The index pass, and before it the news of the Stocks Intraday Top 10, of NIFTY Scalps Top 50 and of the Top Graded Strategies, the five Cupid
-    strategies and the 20 strongest shares: the pass itself is as it was."""
-    errors = {**_run_stocks_top(db), **_run_ns50(db), **_run_tgs(db), **_run_cupid(db, now), **_run_strongest(db)}
+    """The index pass, and before it the news of the Stocks Intraday Top 10, of NIFTY Scalps Top 50, of the Top Graded Strategies and of the Top
+    Grade 20 of 2,500, 2,750 and 2,850 rounds, the five Cupid strategies and the 20 strongest shares: the pass itself is as it was."""
+    errors = {**_run_stocks_top(db), **_run_ns50(db), **_run_r28(db), **_run_r27(db), **_run_r25(db), **_run_ns100(db), **_run_tgs(db), **_run_cupid(db, now), **_run_strongest(db)}
     info = run_index(db, now)
     return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
 

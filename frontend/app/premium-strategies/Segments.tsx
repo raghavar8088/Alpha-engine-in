@@ -33,7 +33,7 @@ import { BYT_START } from "./btcYoutubeStart";
 import { YV_START } from "./btcYoutube200Start";
 import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { BTF, BTF20, BTF_START, btfPlace } from "./btcFutures20Start";
-import { BT25, BT25_START } from "./btcFutures25Start";
+import { FUT_SETS, futSet, wentBy } from "./btcFuturesSets";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
 import { CUP, CUP_START } from "./cupidStart";
@@ -54,6 +54,10 @@ import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { TGS, TGS_START } from "./topGradedScalpsStart";
+import { NS100, NS100_START } from "./niftyScalps100Start";
+import { R25, R25_START } from "./topGrade2500Start";
+import { R27, R27_START } from "./topGrade2750Start";
+import { R28, R28_START } from "./topGrade2850Start";
 import { NS50, NS50B_START, NS50_START } from "./niftyScalps50Start";
 import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
@@ -115,14 +119,18 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, BT25, BTF, TBO, TPO, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, TBO, TPO, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R28);      // the Top Grade 20 Strategies of 2,850 Rounds just before the NIFTY Scalps of round 50, as their tabs
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R27);      // the Top Grade 20 Strategies of 2,750 Rounds just before the NIFTY Scalps of round 50, as their tabs
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R25);      // the Top Grade 20 Strategies of 2,500 Rounds just before the NIFTY Scalps of round 50, as their tabs
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, NS100);      // the NIFTY Scalps of round 100 just before those of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, TGS);      // the Top Graded Strategies just before the NIFTY Scalps of round 50, as their tabs
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
 const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping list · Version 2" : s === "youtube_delta_options" ? "Options on Delta (YouTube)" : s === "youtube_gold_100" ? "YouTube 100 Strategies" : s === "youtube_gold_50" ? "YouTube 50 Strategies" : s === "youtube_v2" ? "Version 2 · 100-channel Indian list" : s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
 
-/** The BTC Top Grades module's own boards (../btc-top-grades/page.tsx) and the two Top 20 BTC Futures ones: bitcoin is all they trade, with their own costs. */
+/** The BTC Top Grades module's own boards (../btc-top-grades/page.tsx) and the Top 20 BTC Futures ones: bitcoin is all they trade, with their own costs. */
 const BTG_NOTE = "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-minute candles. Costs as on Delta: 0.05% a market order and 0.02% a limit order, plus 18% GST; slippage 0.01%, at a stop 0.035%; funding every 8 hours.";
 /** The Stocks Intraday Top 10's own board: the same NSE candles, without the leverage the other intraday share accounts use. */
 const SIT_NOTE = "The 200 NSE shares with the highest turnover, as far as the app has live candles for them, on 5-minute candles, with Angel One's intraday charges and slippage. Every position closes by 15:10. No leverage: everything an account holds together is never worth more than its money.";
@@ -371,7 +379,8 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 }) {
   const status = summary.status as SegStatus;
   const def = SEG[seg];
-  const btg = !!locked && (study === BTG_NORMAL || study === BTG_TEN || study === BTF20 || study === BT25);
+  const futs = futSet(study);
+  const btg = !!locked && (study === BTG_NORMAL || study === BTG_TEN || study === BTF20 || !!futs);
   const segTot = status.segments?.[seg];
   const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
   const [openKey, setOpenKey] = useState<string | null>(initialOpen ?? null);
@@ -430,7 +439,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   })), [inStudy, risk.data]);
   const picked = inStudy.filter((r) => filter === "all" || (filter === "active" ? ACTIVE.includes(r.b.state) : !ACTIVE.includes(r.b.state)));
   // the Top 20 BTC Futures keep the order of the search's table, #1 to #20; every other board goes by rank
-  const shown = study === BTF20 || study === BT25 ? [...picked].sort((a, b) => btfPlace(a.id) - btfPlace(b.id)) : sortByRisk(picked, board, (r) => `${r.id}|${r.b.mkt}`);
+  const shown = study === BTF20 || futs ? [...picked].sort((a, b) => btfPlace(a.id) - btfPlace(b.id)) : sortByRisk(picked, board, (r) => `${r.id}|${r.b.mkt}`);
   const active = inStudy.filter((r) => ACTIVE.includes(r.b.state)).length;
   const btcStart = status.btc_start ? Date.parse(status.btc_start) / 1000 : null;
   const shStart = status.sh_start ? Date.parse(status.sh_start) / 1000 : null;
@@ -497,10 +506,10 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BTG_START) ? "Starts" : "Since"} {istTime(Date.parse(BTG_START) / 1000)} IST</span>
           <span>{`These ${study === BTG ? "twenty" : "ten"} accounts trade forward from ${istTime(Date.parse(BTG_START) / 1000)} IST on Delta Exchange's live BTCUSD candles, ₹10,00,000 each, results put back in; nothing before that is back-filled. ${study === BTG_NORMAL ? "They use only their own money, no leverage. " : `${study === BTG ? "Ten use only their own money; the same ten with -10X" : "They"} trade with up to ten times their money, and when an account's money is almost gone, everything is closed and it stops. `}A new trade shows here within about 10 minutes; the day columns count a trade on the day it was opened, as on every Premium table.`}</span>
         </div>
-      ) : study === BT25 ? (
+      ) : futs ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-warn">Not proven</span>
-          <span>{`These twenty accounts (BT25-01 to BT25-20) trade on paper from ${istTime(Date.parse(BT25_START) / 1000)} IST: ₹10,00,000 each, no leverage, results put back in, nothing back-filled. They were picked because they made the most on Delta's BTCUSD perpetual from 25 Dec 2024 to 24 Dec 2026, after costs, in a search of 2,500 rounds. In the first five days after that, ₹10,00,000 spread over all 20 lost 3.1%. The test is below the board.`}</span>
+          <span>{`These twenty accounts (${futs.ids}) trade on paper from ${istTime(Date.parse(futs.start) / 1000)} IST: ₹10,00,000 each, no leverage, results put back in, nothing back-filled. They were picked because they made the most on Delta's BTCUSD perpetual from 25 Dec 2024 to 24 Dec 2026, after costs, in a search of ${futs.rounds} rounds. In the first five days after that, ₹10,00,000 spread over all 20 ${wentBy(futs.after.all)}. The test is below the board.`}</span>
         </div>
       ) : study === BTF || study === BTF20 ? (
         <div className="ps-banner pd-wait" role="status">
@@ -619,6 +628,26 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TGS_START) ? "Starts" : "Since"} {istTime(Date.parse(TGS_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(TGS_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (three put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#top-graded-scalps">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “Top Graded Strategies: NIFTY Scalping Round 50”"}.</span>
         </div>
+      ) : study === NS100 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(NS100_START) ? "Starts" : "Since"} {istTime(Date.parse(NS100_START) / 1000)} IST</span>
+          <span>{`These 10 accounts trade forward from ${istTime(Date.parse(NS100_START) / 1000)} IST on the recorded NIFTY option chain, ₹1,00,000 each, one or two lots (65 each) a trade: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#nifty-scalps-100">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “NIFTY Scalps Round 100”"}.</span>
+        </div>
+      ) : study === R25 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(R25_START) ? "Starts" : "Since"} {istTime(Date.parse(R25_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(R25_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (three put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. 17 of them play the same rules as TGR-01 to TGR-17 of the Top Graded Strategies, so they make the same trades. They are not proven: `}{locked ? <>their backtest and their rules are <a href="#top-grade-2500">below the board</a></> : "their backtest and their rules are in the tab “Top Grade 20 Strategies of 2,500 Rounds: NIFTY 50 Option Buying”"}.</span>
+        </div>
+      ) : study === R27 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(R27_START) ? "Starts" : "Since"} {istTime(Date.parse(R27_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(R27_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (two put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. 19 of them play the same rules as in the Top Grade 20 of 2,500 rounds, so they make the same trades. They are not proven: `}{locked ? <>their backtest and their rules are <a href="#top-grade-2750">below the board</a></> : "their backtest and their rules are in the tab “Top Grade 20 Strategies of 2,750 Rounds: NIFTY 50 Option Buying”"}.</span>
+        </div>
+      ) : study === R28 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(R28_START) ? "Starts" : "Since"} {istTime(Date.parse(R28_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(R28_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (two put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. 19 of them play the same rules as in the Top Grade 20 of 2,750 rounds, so they make the same trades. They are not proven: `}{locked ? <>their backtest and their rules are <a href="#top-grade-2850">below the board</a></> : "their backtest and their rules are in the tab “Top Grade 20 Strategies of 2,850 Rounds: NIFTY 50 Option Buying”"}.</span>
+        </div>
       ) : study === NS50 ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NS50_START) ? "Starts" : "Since"} {istTime(Date.parse(NS50_START) / 1000)} IST</span>
@@ -716,7 +745,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         </div>
       )}
 
-      <GlassPanel title={locked ? `Strategies · ${studyLabel(study)}` : "Strategies"} note={study === BTF20 || study === BT25 ? "in the order of the search's table" : daysFirst ? "ranked" : "ranked · click a row for its trades"}>
+      <GlassPanel title={locked ? `Strategies · ${studyLabel(study)}` : "Strategies"} note={study === BTF20 || futs ? "in the order of the search's table" : daysFirst ? "ranked" : "ranked · click a row for its trades"}>
         <div className="ps-chips">
           {(["all", "active", "idle"] as const).map((k) => (
             <button key={k} className={`ps-chip${filter === k ? " on" : ""}`} onClick={() => setFilter(k)}>
@@ -769,7 +798,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ")}</div>
                         <DeltaLiveTag listings={deltaPicks?.get(key)} />
                         <DeltaSubDeskTags list={subTags?.book.get(key)} />
-                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== GOB && acct?.source !== BTF && acct?.source !== BT25 && (
+                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== GOB && acct?.source !== BTF && !futSet(acct?.source) && (
                           <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={ADD_TO[b.mkt]} pagePicks={pagePicks} />
                         )}
                         <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"

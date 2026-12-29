@@ -239,7 +239,10 @@ async def _bars(tab: Tab, symbol: str, tf: str, limit: int = BARS_LIMIT) -> list
     try:
         if tab.market == "xaut":
             from app.services import gold_delta_feed as g
-            return await g.load_bars(symbol, tf, limit, closed_only=True)
+            bars = await g.load_bars(symbol, tf, limit, closed_only=True)
+            if bars and not _gold_final(tf, _utc(bars[-1].ts).timestamp() + TF_MINUTES[tf] * 60):
+                bars = bars[:-1]
+            return bars
         from app.services.strategy_factory import sources as src
         loader = src.index_load_bars if tab.market == "nifty" else src.equity_load_bars
         return _closed(await loader(symbol, tf, limit), tf)
@@ -689,6 +692,9 @@ async def _series_bars(tab: Tab, symbol: str, tf: str, pc: dict, force: bool = F
         return pc[(symbol, tf)]
     k = (tab.key, symbol, tf)
     now = _now()
+    sec = TF_MINUTES.get(tf, 1) * 60
+    if tab.market == "xaut" and not _gold_final(tf, now.timestamp() // sec * sec):
+        return []                       # its last bar has not been read since it closed: next pass looks again
     if not force:
         if now < _due_at.get(k, _EPOCH):
             return []
@@ -1015,6 +1021,15 @@ _indexed = False
 _gold_read: dict[str, float] = {}
 
 
+def _gold_final(tf: str, closed: float) -> bool:
+    """Has the shared store been read since the `tf` bar that ended at `closed` (epoch seconds) did?
+    The clock closes a bar before _refresh_gold re-reads it; until then its newest stored part (for
+    45m the last 15m bar) holds only its first seconds. 1m is read every pass and keeps its timing."""
+    from app.services import gold_delta_feed as g
+    margin = 0 if tf == "1m" else g.FINAL_MARGIN_S
+    return _gold_read.get(g.DERIVED_FROM.get(tf, tf), 0.0) >= closed + margin
+
+
 async def _refresh_gold(tab: Tab) -> None:
     """The gold scheduler keeps only 1m, 1d and H1's own timeframes fresh, and only while that
     desk is active. This tab reads all eight, so it re-reads each native interval of the shared
@@ -1028,7 +1043,7 @@ async def _refresh_gold(tab: Tab) -> None:
     for symbol in await _universe(tab):
         out = await g.refresh_symbol(symbol, due)
         for tf, n in out.items():
-            if n >= 0:
+            if n > 0:                   # failed (-1) or empty: still due, asked again next pass
                 _gold_read[tf] = now
 
 

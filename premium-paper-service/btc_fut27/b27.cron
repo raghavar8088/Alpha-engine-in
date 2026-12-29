@@ -1,0 +1,2 @@
+# BTC Futures 2,750 rounds, accounts #1 to #20 on paper: every five minutes, day and night, some minutes after the candles close.
+2-59/5 * * * * /home/ubuntu/btc_fut27/b27.sh >> /home/ubuntu/btc_fut27/job.log 2>&1
