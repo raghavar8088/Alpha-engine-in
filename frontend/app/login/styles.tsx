@@ -5,7 +5,7 @@
 export default function Styles() {
   return (
     <style jsx global>{`
-      .si { min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px); display: grid; place-items: center; padding-bottom: 32px; }
+      .si { min-height: calc(100vh - 64px); min-height: calc(100dvh - 64px); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding-bottom: 32px; }
       .si-card { width: min(420px, 100%); padding: 32px; border: 1px solid var(--panel-border); border-radius: 20px; background: var(--panel); color: var(--text); box-shadow: var(--shadow-lg); }
       .si-card h1 { margin: 0; font-size: 24px; font-weight: 800; }
       .si-card h2 { margin: 0; font-size: 16px; font-weight: 800; }

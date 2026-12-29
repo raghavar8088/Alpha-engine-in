@@ -82,6 +82,8 @@ export default function SignInPage() {
     } catch {
       /* the form says so when it is used */
     }
+    // The mark lib/signInGuard.ts looks for. If the browser lost it but kept the sign-in, the two would send it in circles.
+    if (now.signed_in) document.cookie = "ta_in=1; Path=/; Max-Age=2592000; Secure; SameSite=Lax";
     const next = wanted();
     if (now.signed_in && next) location.replace(next);
     else setMe(now);
@@ -95,8 +97,10 @@ export default function SignInPage() {
     setError(null);
     setDone(null);
     const problem = await send(what, body);
-    if (problem) setError(problem);
-    else then();
+    if (problem) {
+      setError(problem);
+      if (what !== "login") void look(); // the sign-in may have ended meanwhile: then the form comes back
+    } else then();
     setBusy(false);
   }
 
@@ -123,7 +127,7 @@ export default function SignInPage() {
       <div className="si-card">
         <div className="si-brand">
           <span aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 17l6-6 4 4 8-8" />
               <path d="M15 6h6v6" />
             </svg>
