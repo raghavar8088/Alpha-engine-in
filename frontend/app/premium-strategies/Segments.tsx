@@ -54,6 +54,7 @@ import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { TGS, TGS_START } from "./topGradedScalpsStart";
+import { NS100, NS100_START } from "./niftyScalps100Start";
 import { NS50, NS50B_START, NS50_START } from "./niftyScalps50Start";
 import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
@@ -117,6 +118,7 @@ export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
 const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, TBO, TPO, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, NS100);      // the NIFTY Scalps of round 100 just before those of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, TGS);      // the Top Graded Strategies just before the NIFTY Scalps of round 50, as their tabs
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -619,6 +621,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TGS_START) ? "Starts" : "Since"} {istTime(Date.parse(TGS_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(TGS_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (three put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#top-graded-scalps">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “Top Graded Strategies: NIFTY Scalping Round 50”"}.</span>
+        </div>
+      ) : study === NS100 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(NS100_START) ? "Starts" : "Since"} {istTime(Date.parse(NS100_START) / 1000)} IST</span>
+          <span>{`These 10 accounts trade forward from ${istTime(Date.parse(NS100_START) / 1000)} IST on the recorded NIFTY option chain, ₹1,00,000 each, one or two lots (65 each) a trade: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#nifty-scalps-100">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “NIFTY Scalps Round 100”"}.</span>
         </div>
       ) : study === NS50 ? (
         <div className="ps-banner pd-wait" role="status">

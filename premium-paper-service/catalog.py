@@ -2849,6 +2849,22 @@ from top_graded_scalps_rows import ROWS as _TGS_ROWS  # noqa: E402
 for _no, _place, _name, _ret in _TGS_ROWS:
     ACCOUNTS.append(_a(_no, TGS, f"NIFTY option buying, {_name}", f"NIFTY 2,000-round search, #{_place} of its last round ({_ret} on the two years it was chosen on; not proven)",
                        ("NIFTY_TGS", "R2000")))
+# NIFTY Scalps, round 100 (30 Dec 2026, the owner, with a picture of the table of the ten: "now put this strategies for paper trading in the premium strategy
+# module"), nifty_scalps100.py: the ten best versions, one a strategy, of the 60 NIFTY scalps above after 100 rounds of the search that NS50-01 .. NS50-60
+# come from (about 3 crore versions, real 1-minute NIFTY option prices of January 2023 - December 2025, goal: a profit on every trading day). The best won
+# 735 of 739 days. On the years it had not seen all ten lost money in August 2020 - December 2022 and eight of the ten in 2026. One or two lots (65 each) a
+# trade, bought at the ask and sold at the bid of the recorded quotes, Rs 1 lakh an account as in the owner's table. Three play the same versions as accounts
+# of round 50 (NS50-01, NS50-05, NS50-06). Not proven: only the trades from their start on test them. A market key and a cycle group of their own: no pass of
+# the desk runs them, because a job of its own works them out (cycle._run_ns100 only takes its result over).
+NS100 = "nifty_scalps100"
+MONEY["NIFTY_S100"] = Money("nifty_scalps100", margin=1.0, lot=65, max_open=2)          # each trade states its own size
+LABEL["NIFTY_S100"] = "Nifty options (recorded quotes)"
+from nifty_scalps100_rows import ROWS as _NS100_ROWS  # noqa: E402
+
+for _no, _of, _name, _by, _same in _NS100_ROWS:
+    ACCOUNTS.append(_a(_no, NS100, f"NIFTY scalp, best version of {_of} after round 100: {_name}",
+                       f"100-round NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube)" + (f", the same version as {_same}" if _same else ""), ("NIFTY_S100", "R100")))
+    ACCOUNT_CAPITAL[_no] = 100_000.0
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

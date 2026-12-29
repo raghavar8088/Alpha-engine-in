@@ -1,0 +1,5 @@
+# NIFTY Scalps, round 100 (NS100-01 to NS100-10), paper only, since 30 Dec 2026: every five minutes of a session (09:20-16:05 IST), then in the evening and once in the
+# morning for a day that is not finished (NIFTY Scalps, round 100). Times are UTC. Every run ends at once when there is nothing to do.
+0-55/5 3-10 * * * /home/ubuntu/nifty_scalps100/ns100.sh >> /home/ubuntu/nifty_scalps100/cron.log 2>&1
+47 11,13 * * * /home/ubuntu/nifty_scalps100/ns100.sh final >> /home/ubuntu/nifty_scalps100/cron.log 2>&1
+47 1 * * * /home/ubuntu/nifty_scalps100/ns100.sh final >> /home/ubuntu/nifty_scalps100/cron.log 2>&1
