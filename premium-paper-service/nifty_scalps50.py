@@ -1,7 +1,8 @@
-"""NIFTY Scalps Top 50 on the paper desk (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code
-now only").
+"""NIFTY Scalps, round 50, on the paper desk (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code
+now only", and the same evening: "add this 60 strategies for paper trading in the premium strategy module"): NS50-01 .. NS50-50 from 29 Dec 2026, 09:15 IST,
+and the best versions of the other ten, NS50-51 .. NS50-60, from 30 Dec 2026, 09:15 IST.
 
-The 50 are the best versions of the 60 NIFTY scalps from YouTube (NSC-01 .. NSC-60, untouched) after a search of 50 rounds and about 1.5 crore versions on
+They are the best versions of the 60 NIFTY scalps from YouTube (NSC-01 .. NSC-60, untouched) after a search of 50 rounds and about 1.5 crore versions on
 real 1-minute NIFTY option prices of January 2023 - December 2025, whose goal was a profit on every trading day. No version reached it; the best won 735 of
 739 days. NOT proven: on the years the search had not seen, August 2020 - December 2022, all of them lost money. Only the trades from their start on test
 them. Never re-tune them on paper results.
@@ -17,7 +18,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from nifty_scalps50_rows import ROWS
+from nifty_scalps50_rows import ROWS, SECOND
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MARKET = "NIFTY_S50"                   # NIFTY options on the recorded quotes, in a cycle group of their own (catalog.MONEY): no pass of the desk runs them
@@ -25,6 +26,12 @@ SOURCE = "nifty_scalps50"
 IDS = tuple(r[0] for r in ROWS)
 FIELDS = ("_id", "acct", "sym", "side", "date", "entry_t", "exit_t", "exit_date", "entry", "stop", "target", "exit", "reason", "setup", "unit", "fixed_qty",
           "r_net", "r_gross", "cost_r", "open", "last", "margin_inr")
+
+
+def start_t(acct: str) -> int:
+    """When the account starts: the first fifty and the ten added later have a start of their own."""
+    import settings as ST
+    return ST.NS50B_START_T if acct in SECOND else ST.NS50_START_T
 
 
 def folder(data) -> Path:

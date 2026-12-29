@@ -1,5 +1,5 @@
 #!/bin/bash
-# NIFTY Scalps Top 50 on paper (NS50-01 .. NS50-50), from 29 Dec 2026 (live.py): one run, in a small container of its own with limits, so the desk and the
+# NIFTY Scalps, round 50, on paper (NS50-01 .. NS50-50 from 29 Dec 2026, NS50-51 .. NS50-60 from 30 Dec; live.py): one run, in a small container of its own with limits, so the desk and the
 # real-money desks never wait for it. It reads the app's recorded NIFTY option quotes and today's NIFTY candles and writes only its own folder, from which the
 # desk takes the trades over. It has no database address and no broker key. Started by cron (ns50.cron), never two at a time.   usage: ns50.sh [final]
 exec 9>/tmp/ns50.lock

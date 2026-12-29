@@ -2774,6 +2774,8 @@ for _no, _line, _words in _GOB_ROWS:
 # 2020 - December 2022, which the search had not seen, every one of them lost money. One or two lots (65 each) a trade, bought at the ask and sold at the
 # bid of the recorded quotes, Rs 10 lakh an account. Not proven: only the trades from their start on test them. A market key and a cycle group of their
 # own: no pass of the desk runs them, because a job of its own works them out (cycle._run_ns50 only takes its result over).
+# Since 30 Dec 2026 all 60 (the owner, 29 Dec: "add this 60 strategies for paper trading in the premium strategy module"): NS50-51 .. NS50-60 are the best
+# versions of the other ten, from their own start (settings.NS50B_START_T).
 NS50 = "nifty_scalps50"
 MONEY["NIFTY_S50"] = Money("nifty_scalps50", margin=1.0, lot=65, max_open=2)          # each trade states its own size
 LABEL["NIFTY_S50"] = "Nifty options (recorded quotes)"

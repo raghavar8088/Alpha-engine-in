@@ -1,5 +1,7 @@
 """Paper trading of the 50 best NIFTY option-buying scalps of the 50-round search (28 Dec 2026; the owner, 29 Dec 2026: "after completion, add the top 50 strategies for the paper trading and deploy the code
-now only"), accounts NS50-01 .. NS50-50, from Tuesday 29 Dec 2026, 09:15 IST. Paper only: it reads recorded prices and writes its own files; nothing here can reach a broker.
+now only"), accounts NS50-01 .. NS50-50, from Tuesday 29 Dec 2026, 09:15 IST. Since Wednesday 30 Dec 2026, 09:15 IST also NS50-51 .. NS50-60, the best versions of the other ten of the 60 strategies (the owner,
+29 Dec 2026: "add this 60 strategies for paper trading in the premium strategy module"); "from" in versions.json is their first day, and no earlier day is ever worked out for them.
+Paper only: it reads recorded prices and writes its own files; nothing here can reach a broker.
 
 The signals come from the search's own programs (sig1.py, sig2.py, fam.py, unchanged); the trades from walk.py, which gives the search's trades again on the search's candles. The prices are the app's recorded
 quotes: bought at the ask, sold at the bid, Angel One's charges by order. Every run works the session through from its first minute with prices that are never changed once seen (minutes/<day>.npz), so a trade
@@ -31,7 +33,7 @@ from walk import KIND, LOT, WHY, Session, charges, walk  # noqa: E402
 
 log = logging.getLogger("ns50"); IST = timezone(timedelta(hours=5, minutes=30)); MARKET = "NIFTY_S50"
 START = os.getenv("NS50_START", "2026-12-29"); LATE_S = int(os.getenv("NS50_LATE_S", "1200")); CLOSED_AT = "15:45"; KEEP = 6                             # finished days that result.json repeats
-DOC = json.loads((HERE / "versions.json").read_text(encoding="utf-8")); V = DOC["versions"]; BY_SID = {f["sid"]: f for f in fam.FAM}
+DOC = json.loads((HERE / "versions.json").read_text(encoding="utf-8")); V = DOC["versions"]; BY_SID = {f["sid"]: f for f in fam.FAM}; FIRST = ("armed", "Ready for its first session.")
 
 
 # ------------------------------------------------------------------------------------------------------ one version on one session
@@ -107,6 +109,7 @@ def work(tape, X, dates, day, closed, holidays, tapes, seen, late=LATE_S):
     if D is None or D.upto < 1: return None, None
     M = Market(D)
     for v in V:
+        if v.get("from", START) > day: res[v["id"]] = dict(docs=[], say=list(FIRST), error=None); continue
         try: r = play(v, M, D, seen, late); res[v["id"]] = dict(docs=documents(v, r, D), say=words(v, r, D), error=None)
         except Exception as exc:  # noqa: BLE001 - one broken strategy must not stop the others
             log.exception("%s", v["id"]); res[v["id"]] = dict(docs=None, say=["error", ""], error=f"{type(exc).__name__}: {exc}"[:200])
@@ -139,10 +142,18 @@ def publish(now, day, upto, res, closed):
     write(OUT / "result.json", dict(made=now.isoformat(), at=int(now.timestamp()), day=day, days=[d["day"] for d in old] + ([day] if day else []), clock=E.hm(upto + 1) if upto is not None else None, final=max([d["day"] for d in old] + ([day] if closed and day else []), default=None), fixed=DOC["fixed"], accounts=acc))
 
 
+def complete():
+    """accounts added after the last run take their place in result.json, without a trade; all others stay as they are there"""
+    try: r = json.loads((OUT / "result.json").read_text(encoding="utf-8")); new = [v["id"] for v in V if v["id"] not in r["accounts"]]
+    except (ValueError, KeyError): return                                   # not readable: the next publish writes it anew
+    if new: r["accounts"].update({i: dict(docs=[], say=list(FIRST), error=None) for i in new}); write(OUT / "result.json", r); log.info("new accounts: %s to %s", new[0], new[-1])
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stdout); t0 = time.time(); now = datetime.now(IST); today, hhmm = now.date().isoformat(), now.strftime("%H:%M"); (OUT / "days").mkdir(parents=True, exist_ok=True)
     if today < START or not (OUT / "result.json").exists(): publish(now, None, None, None, False)
     if today < START: return log.info("starts %s", START) or 0
+    complete()
     import feeds as F
     import ze_opt as O
     from research import II

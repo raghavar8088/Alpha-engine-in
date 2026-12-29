@@ -51,7 +51,7 @@ import { TBO, TBO_START } from "./top50Start";
 import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
-import { NS50, NS50_START } from "./niftyScalps50Start";
+import { NS50, NS50B_START, NS50_START } from "./niftyScalps50Start";
 import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
@@ -600,7 +600,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === NS50 ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NS50_START) ? "Starts" : "Since"} {istTime(Date.parse(NS50_START) / 1000)} IST</span>
-          <span>{`These 50 accounts trade forward from ${istTime(Date.parse(NS50_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, one or two lots (65 each) a trade: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#nifty-scalps-50">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “NIFTY Scalps Top 50”"}.</span>
+          <span>{`These 60 accounts trade forward from ${istTime(Date.parse(NS50_START) / 1000)} IST (NS50-51 to NS50-60 from ${istTime(Date.parse(NS50B_START) / 1000)} IST) on the recorded NIFTY option chain, ₹10,00,000 each, one or two lots (65 each) a trade: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#nifty-scalps-50">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “NIFTY Scalps Round 50”"}.</span>
         </div>
       ) : study === "nifty_scalps10" ? (
         <div className="ps-banner pd-wait" role="status">

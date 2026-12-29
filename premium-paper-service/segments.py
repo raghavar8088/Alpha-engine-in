@@ -319,9 +319,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "SIT", None):   # the Stocks Intraday Top 10: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.SIT_START_T, timezone.utc)
-    if acct is not None and acct.source == getattr(C, "NS50", None):   # NIFTY Scalps Top 50: their own start
-        import settings as _ST
-        return datetime.fromtimestamp(_ST.NS50_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "NS50", None):   # NIFTY Scalps, round 50: their own start (50 of them on 29 Dec, ten on 30 Dec 2026)
+        import nifty_scalps50
+        return datetime.fromtimestamp(nifty_scalps50.start_t(acct.id), timezone.utc)
     if acct is not None and acct.source == getattr(C, "CUP", None):   # the five Cupid strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.CUP_START_T, timezone.utc)

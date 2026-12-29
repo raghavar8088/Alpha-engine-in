@@ -1,6 +1,7 @@
-"""NIFTY Scalps Top 50 (catalog.NS50, nifty_scalps50.py) through the desk's own plumbing: the results its job wrote during several recorded sessions, one
+"""NIFTY Scalps, round 50 (catalog.NS50, nifty_scalps50.py) through the desk's own plumbing: the results its job wrote during several recorded sessions, one
 after the other, the way the desk meets them, into a throwaway in-memory database:
-    NS50_TEST_RESULTS=<folder with result_<day>_<hhmm>.json> PREMIUM_NS50_START=<their first session, 09:15 IST> python test_nifty_scalps50.py
+    NS50_TEST_RESULTS=<folder with result_<day>_<hhmm>.json> python test_nifty_scalps50.py
+The results cover two sessions or more: the ten accounts added later (nifty_scalps50_rows.SECOND) start on the second one, so they have no trade on the first.
 Needs mongomock. Paper only: nothing here touches the real ledger."""
 import copy
 import json
@@ -19,7 +20,8 @@ FILES = sorted(Path(SRC).glob("result_*.json"))
 RES = [json.loads(f.read_text(encoding="utf-8")) for f in FILES]
 DAY0 = min(d for r in RES for d in r["days"])
 TMP = Path(tempfile.mkdtemp(prefix="premium_ns50_"))
-os.environ.update(PREMIUM_DATA_DIR=str(TMP), PREMIUM_NS50_START=f"{DAY0}T03:45:00+00:00")
+DAY1 = min(d for r in RES for d in r["days"] if d > DAY0)
+os.environ.update(PREMIUM_DATA_DIR=str(TMP), PREMIUM_NS50_START=f"{DAY0}T03:45:00+00:00", PREMIUM_NS50B_START=f"{DAY1}T03:45:00+00:00")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
 if sys.platform == "win32":
@@ -46,11 +48,12 @@ def check(name, cond, detail=""):
 
 IDS, KEY = T.IDS, T.MARKET
 acc = [a for a in C.ACCOUNTS if a.source == C.NS50]
-check("fifty accounts on their own market key", tuple(a.id for a in acc) == IDS and len(IDS) == 50 and all([tuple(b) for b in a.books] == [(KEY, "R50")] for a in acc))
+check("sixty accounts on their own market key", tuple(a.id for a in acc) == IDS == tuple(f"NS50-{k:02d}" for k in range(1, 61)) and all([tuple(b) for b in a.books] == [(KEY, "R50")] for a in acc))
 check("ids unique across the desk", len(C.BY_ID) == len(C.ACCOUNTS), str(len(C.ACCOUNTS)))
 check("no other strategy has these ids", not any(i in getattr(R.YCS, "STRATEGIES", {}) for i in IDS))
 check("the sixty originals are untouched", sum(a.source == C.NSC and [tuple(b) for b in a.books] == [("NIFTY_OPT", "V0")] for a in C.ACCOUNTS) == 60)
-check("Rs 10 lakh each, from their own start", all(C.ACCOUNT_CAPITAL.get(a.id, S.CAPITAL) == 1_000_000 and SG._start_of(KEY, a).timestamp() == S.NS50_START_T for a in acc))
+check("one version of each of the sixty originals", len({r[1] for r in T.ROWS}) == 60 and {r[1] for r in T.ROWS} == {a.id for a in C.ACCOUNTS if a.source == C.NSC})
+check("Rs 10 lakh each, from their own start", all(C.ACCOUNT_CAPITAL.get(a.id, S.CAPITAL) == 1_000_000 and SG._start_of(KEY, a).timestamp() == (S.NS50B_START_T if a.id > "NS50-50" else S.NS50_START_T) for a in acc))
 check("in rupees, no borrowing, no 5x", C.MONEY[KEY].ccy == "INR" and C.MONEY[KEY].margin == 1.0 and not L._equity_intraday(KEY) and L._leverage(KEY) == 1.0)
 check("no pass of the desk runs them", {a.id for a, _mk, _v in C.books_in("nifty_scalps50")} == set(IDS)
       and not any(a.id in IDS for g in ("live", "index", "stocks", "global", "daily", "options") for a, _mk, _v in C.books_in(g)))
@@ -86,6 +89,8 @@ def nap(now, group="index", last=None):
 
 rows = nap(at(DAY0, "09:00"))
 check("before the start every row says when it starts", {r["state"] for r in rows.values()} == {"waiting"} and "09:15" in rows["NS50-01"]["reason"], rows["NS50-01"]["reason"])
+TEN = [i for i in IDS if i > "NS50-50"]
+check("the ten say their own first day", all(datetime.fromisoformat(DAY1).strftime("%d %b").lstrip("0") in rows[i]["reason"] for i in TEN) and len(TEN) == 10, rows["NS50-60"]["reason"])
 seen, moved, states, n, uneven = {}, [], {}, 0, 0.0
 for k, (f, res) in enumerate(zip(FILES, RES)):
     shutil.copy(f, HOME / "result.json")
@@ -124,6 +129,7 @@ for k, (f, res) in enumerate(zip(FILES, RES)):
             check(f"{f.name} {i} state", False, f"{r['state']} instead of {want}: {r['reason']}")
 print("results", len(FILES), "| rows looked at", n, "| trades", len(seen), "|", {k: v[:200] for k, v in states.items()})
 check("trades were made", len(seen) > 5)
+check("the first fifty have trades on both days, the ten only since their start", {d["date"] for d in seen.values() if d["acct"] in TEN} == {DAY1} and {d["date"] for d in seen.values() if d["acct"] not in TEN} >= {DAY0, DAY1})
 check("no recorded trade changes or disappears", not moved, str(moved[:3]))
 check("the account's money on the desk is the job's to the rupee", uneven < 1.0, f"{uneven:.4f}")
 check("the original's trade is still there", db.premium_trades.count_documents({"_id": "NSC-38|NIFTY_OPT|x|1|1"}) == 1)
@@ -180,12 +186,22 @@ bad["accounts"][i0]["docs"].append({**bad["accounts"][i0]["docs"][0], "_id": f"{
 err = CY._run_ns50(db)
 check("a trade from before the start is refused, nothing changes", "before the start" in str(err) and same())
 bad = copy.deepcopy(res)
+bad["accounts"]["NS50-60"]["docs"].append({**bad["accounts"][i0]["docs"][0], "_id": f"NS50-60|{KEY}|old|1|1", "acct": "NS50-60", "date": DAY0})
+(HOME / "result.json").write_text(json.dumps(bad))
+err = CY._run_ns50(db)
+check("a trade of one of the ten on the day before its start is refused, nothing changes", "before the start" in str(err) and same())
+bad = copy.deepcopy(res)
+[bad["accounts"].pop(i) for i in TEN]
+(HOME / "result.json").write_text(json.dumps(bad))
+err = CY._run_ns50(db)
+check("a result of the time with fifty accounts is refused, nothing changes", "missing" in str(err) and len(err) == 60 and same(), str(err)[:120])
+bad = copy.deepcopy(res)
 bad["accounts"][next(i for i in IDS if i != i0)]["docs"].append(dict(bad["accounts"][i0]["docs"][0]))
 (HOME / "result.json").write_text(json.dumps(bad))
 err = CY._run_ns50(db)
 check("a trade in the wrong account is refused, nothing changes", "another account" in str(err) and same())
 (HOME / "result.json").write_text("{")
-check("a broken file is an error, not a crash", len(CY._run_ns50(db)) == 50 and same())
+check("a broken file is an error, not a crash", len(CY._run_ns50(db)) == 60 and same())
 # ── a day that has left the job's file stays in the ledger ──
 bad = copy.deepcopy(res)
 if len(bad["days"]) > 1:
@@ -204,7 +220,7 @@ check("the index pass runs behind a broken result, with both errors told", len(r
 (HOME / "result.json").write_text(json.dumps(RES[-1]))
 info = CY.GROUPS["index"](db, at(day, "11:05"))
 check("and unchanged when there is nothing to tell", len(ran) == 2 and info == {"trades": 5, "errors": {"x": "y"}, "optchain_to": None} and same())
-for i in ("NS50-01", "NS50-50"):
+for i in ("NS50-01", "NS50-50", "NS50-60"):
     a = db.premium_accounts.find_one({"_id": i})
     print(i, {k: a.get(k) for k in ("equity", "realised", "unrealised", "closed", "open", "win_rate", "max_dd_pct", "margin_used", "exposure", "skipped", "over_limit")})
 won = [sum(65 * d["r_net"] * d["unit"] for d in seen.values() if d["acct"] == i and d["date"] == x) for i in IDS for x in sorted({d["date"] for d in seen.values()})]

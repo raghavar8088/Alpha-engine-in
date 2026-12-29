@@ -1,7 +1,8 @@
 "use client";
 
-// NIFTY Scalps Top 50 (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code now only"): the best
-// versions of 50 of the 60 NIFTY scalps after a search of 50 rounds for a profit on every trading day. Their paper accounts (source nifty_scalps50,
+// NIFTY Scalps Round 50 (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code now only", and in the
+// evening "add this 60 strategies for paper trading in the premium strategy module"): the best version of each of the 60 NIFTY scalps after a search of
+// 50 rounds for a profit on every trading day. Their paper accounts (source nifty_scalps50,
 // premium-paper-service/nifty_scalps50.py) show on the live board above this; here are their backtest, with the years the search never saw beside the
 // years it was made on, and their rules. Data: ./niftyScalps50Data.ts. Paper only: nothing here can place an order.
 import { useMemo, useState } from "react";
@@ -9,8 +10,9 @@ import GlassPanel from "../../components/GlassPanel";
 import { inr, istTime } from "./format";
 import { NSC_LIST } from "./niftyScalps10Data";
 import { NS50_AVG, NS50_DAYS, NS50_LIST, NS50_VERSIONS, type Ns50Row } from "./niftyScalps50Data";
-import { NS50_START } from "./niftyScalps50Start";
+import { NS50B_START, NS50_START } from "./niftyScalps50Start";
 
+const N = NS50_LIST.length;
 const IN = new Intl.NumberFormat("en-IN");
 const TAUGHT = new Map(NSC_LIST.map((r) => [r.id, r.played]));
 const tone = (x: number) => (x > 0 ? "up" : x < 0 ? "dn" : "");
@@ -64,18 +66,18 @@ export default function NiftyScalps50() {
   const best = NS50_LIST[0];
   return (
     <div className="n5" id="nifty-scalps-50">
-      <GlassPanel title="NIFTY Scalps Top 50 · backtest and rules" note="real 1-minute NIFTY option prices · buying only · one or two lots (65 each) · after charges">
+      <GlassPanel title="NIFTY Scalps Round 50 · backtest and rules" note="real 1-minute NIFTY option prices · buying only · one or two lots (65 each) · after charges">
         <p className="n5-intro">
-          {`The goal was a profit on every trading day. ${IN.format(NS50_VERSIONS)} versions of the 60 NIFTY scalps were tried in 50 rounds on 2023 to 2025, and none reached it: the best, ${best.id}, won ${best.s[0]} of ${NS50_DAYS.s} days. These are the best versions of 50 of the 60.`}
+          {`The goal was a profit on every trading day. ${IN.format(NS50_VERSIONS)} versions of the 60 NIFTY scalps were tried in 50 rounds on 2023 to 2025, and none reached it: the best by the search's own score, ${best.id}, won ${best.s[0]} of ${NS50_DAYS.s} days, and the most any version won was 736. This is the best version of each of the ${N}.`}
         </p>
         <p className="n5-warn">
-          <b>Not proven.</b> {`On the years the search had not seen they still won about ${Math.round(NS50_AVG.won[1])} of 100 days, but ${NS50_AVG.up[1] === 0 ? "all 50" : `${50 - NS50_AVG.up[1]} of 50`} lost money in 2020 to 2022 and ${50 - NS50_AVG.up[2]} of 50 in 2026. They sell at a small profit almost every day, and one bad day takes back weeks of it. The paper accounts show whether that goes on. They place no real orders.`}
+          <b>Not proven.</b> {`On the years the search had not seen they still won about ${Math.round(NS50_AVG.won[1])} of 100 days, but ${NS50_AVG.up[1] === 0 ? `all ${N}` : `${N - NS50_AVG.up[1]} of ${N}`} lost money in 2020 to 2022 and ${N - NS50_AVG.up[2]} of ${N} in 2026. They sell at a small profit almost every day, and one bad day takes back weeks of it. The paper accounts show whether that goes on. They place no real orders.`}
         </p>
         <div className="n5-scroll">
           <table className="n5-tbl n5-sum">
             <thead>
               <tr>
-                <th scope="col" className="l">Average of the 50<span data-sort-mark="" hidden /></th>
+                <th scope="col" className="l">Average of the {N}<span data-sort-mark="" hidden /></th>
                 <th scope="col">Days in profit<span data-sort-mark="" hidden /></th>
                 <th scope="col">Profit or loss<span data-sort-mark="" hidden /></th>
                 <th scope="col">Ended in profit<span data-sort-mark="" hidden /></th>
@@ -87,7 +89,7 @@ export default function NiftyScalps50() {
                   <th scope="row" className="l">{p.name}<span className="n5-sub">{p.note}</span></th>
                   <td><b>{NS50_AVG.won[i].toFixed(1)}%</b><span className="n5-sub">of {p.days} days</span></td>
                   <td className={tone(NS50_AVG.net[i])}><b>{inr(NS50_AVG.net[i])}</b><span className="n5-sub">{pc(NS50_AVG.net[i])}</span></td>
-                  <td>{NS50_AVG.up[i]} of 50</td>
+                  <td>{NS50_AVG.up[i]} of {N}</td>
                 </tr>
               ))}
             </tbody>
@@ -119,7 +121,7 @@ export default function NiftyScalps50() {
           </table>
         </div>
         <p className="n5-cap">
-          {`Backtest per cent are of ₹1,00,000 a strategy, nothing reinvested. The paper accounts hold ₹10,00,000 each, as the 60 originals do, and trade the same one or two lots from ${istTime(Date.parse(NS50_START) / 1000)} IST. In the backtest a buy pays half the usual bid/ask gap above the traded price; on paper it pays the recorded ask, and a sale gets the recorded bid. In order of the search's own score.`}
+          {`Backtest per cent are of ₹1,00,000 a strategy, nothing reinvested. The paper accounts hold ₹10,00,000 each, as the 60 originals do, and trade the same one or two lots from ${istTime(Date.parse(NS50_START) / 1000)} IST, NS50-51 to NS50-60 from ${istTime(Date.parse(NS50B_START) / 1000)} IST. In the backtest a buy pays half the usual bid/ask gap above the traded price; on paper it pays the recorded ask, and a sale gets the recorded bid. In order of the search's own score.`}
         </p>
       </GlassPanel>
       <style jsx global>{`

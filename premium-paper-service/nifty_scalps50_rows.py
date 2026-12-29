@@ -1,4 +1,4 @@
-"""The accounts of NIFTY Scalps Top 50: (account, the strategy whose version it is, that strategy's name, its YouTube channel). Made by a program from the fixed
+"""The accounts of NIFTY Scalps, round 50: (account, the strategy whose version it is, that strategy's name, its YouTube channel). Made by a program from the fixed
 list of versions (nifty_scalps50_job/versions.json), in the order of the search's own score after round 50. Never renumbered, never changed."""
 ROWS = (
     ('NS50-01', 'NSC-38', 'Central pivot range left behind, then each pivot line in turn, no trade on wide-range days', 'The Trading Mantra'),
@@ -51,4 +51,16 @@ ROWS = (
     ('NS50-48', 'NSC-50', 'Trending day: first 15 minutes broken, then pullbacks to the 8 EMA with the Supertrend', 'Dhan Kannada'),
     ('NS50-49', 'NSC-39', 'First 50 minutes: a break that runs into an old zone is faded with a 2-minute reversal', 'Scientific Optimo Flow'),
     ('NS50-50', 'NSC-16', "15-minute Supertrend side, 9/20 EMA and MACD cross on the option's own 1-minute chart", 'Trade With Sourabh'),
+    ('NS50-51', 'NSC-24', '20 EMA scalper signal confirmed by the Supertrend, no trade between its two lines', 'Telugu Trading Secret'),
+    ('NS50-52', 'NSC-51', 'An option that climbs from Rs 90 to Rs 100 is bought: stop 6, target 20 points, to 12:45', 'Pushkar Raj Thakur'),
+    ('NS50-53', 'NSC-04', 'One candle closes across VWAP and the 9 EMA, entry beyond its end', 'Kunal Sonkar'),
+    ('NS50-54', 'NSC-40', 'Supertrend turns on the 1-minute chart, the first fractal is ignored, the second is bought', 'adib noorani'),
+    ('NS50-55', 'NSC-45', 'Bollinger squeeze breakout with high option volume, bought on the retest of the band', 'Trading with Groww'),
+    ('NS50-56', 'NSC-36', "8 and 16 EMA cross on the option's own 1-minute chart, bought on the dip back to the averages", 'Amogha Trader'),
+    ('NS50-57', 'NSC-58', '5 EMA sell-on-rise: a candle floating above the line fails at once, puts trailed after 1:3', 'Dhan Tamil'),
+    ('NS50-58', 'NSC-17', "Option's own 1-minute chart: 9 and 20 EMA spreading, a red alert candle, then green", 'EQUITY STAR'),
+    ('NS50-59', 'NSC-47', '1-minute pin bar at a swing level, entry above its high, 1:3, done after the first win', 'Traders Paradise Live'),
+    ('NS50-60', 'NSC-01', '3-minute range of 3, 5 or 9 candles, entry when the breakout candle is taken out', 'Trading Edge by PhonePe Invest'),
 )
+# the ten that were added in the evening of 29 Dec 2026 and start one session later (settings.NS50B_START_T)
+SECOND = frozenset(r[0] for r in ROWS[50:])

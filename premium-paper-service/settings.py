@@ -276,6 +276,8 @@ STRONG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_STRONG_START", "2
 # NIFTY Scalps Top 50, the best versions of the NIFTY scalps after a search of 50 rounds (catalog.NS50; nifty_scalps50.py; the owner's ask of 29 Dec 2026):
 # flat until the next session opens (Tue 29 Dec, 09:15 IST), then forward on the recorded NIFTY option quotes; nothing before it is back-filled.
 NS50_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50_START", "2026-12-29T03:45:00+00:00")).timestamp())
+# ... and the other ten of the 60 (NS50-51 to NS50-60, the owner's ask of the evening of 29 Dec 2026): from the session after it (Wed 30 Dec, 09:15 IST).
+NS50B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50B_START", "2026-12-30T03:45:00+00:00")).timestamp())
 
 # The fifty gold option buyers on Delta (catalog.GOB; the package gold_options50; the owner's ask of 29 Dec 2026): flat until gold's next trading day opens
 # (Tue 29 Dec, 04:30 IST), then forward on Delta's recorded quotes; nothing before it is back-filled.

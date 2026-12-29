@@ -2200,7 +2200,7 @@ def _run_stocks_top(db) -> dict:
 
 def _run_ns50(db) -> dict:
     """NIFTY Scalps Top 50 (nifty_scalps50.py, 29 Dec 2026): the result of their own five-minute job taken over into the ledger, once per result. The job
-    works in a container of its own, so this is one small file and no waiting. All fifty are read before anything is written, and a result that does not
+    works in a container of its own, so this is one small file and no waiting. All of them are read before anything is written, and a result that does not
     know a trade already sealed here, on a day it covers, is refused. Its own function, so a fault here stops no other book."""
     ids = [a.id for a, _mk, _v in C.books_in("nifty_scalps50")]
     if not ids:
@@ -2211,16 +2211,16 @@ def _run_ns50(db) -> dict:
         sig = NS.signature(_ST.DATA)
         if sig is None or sig == L.signature(db, NS.SOURCE):
             return {}
-        res, first = NS.read(_ST.DATA), datetime.fromtimestamp(_ST.NS50_START_T, _ST.IST).date().isoformat()
+        res, first = NS.read(_ST.DATA), {i: datetime.fromtimestamp(NS.start_t(i), _ST.IST).date().isoformat() for i in ids}
         docs = {i: NS.documents(res, i) for i in ids}
         for i in ids:
             sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True, "date": {"$in": res["days"]}}, {"_id": 1})}
             if sealed - {d["_id"] for d in docs[i]}:
                 raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
-            if any(d["date"] < first for d in docs[i]):
+            if any(d["date"] < first[i] for d in docs[i]):
                 raise RuntimeError("a trade from before the start: nothing is changed")
         for i in ids:
-            L.persist(db, i, NS.MARKET, docs[i], first, res["final"] or "0000-00-00", False)
+            L.persist(db, i, NS.MARKET, docs[i], first[i], res["final"] or "0000-00-00", False)
             R.LAST_SIGNALS[f"{i}|{NS.MARKET}"] = NS.signal(res, i)
         L.update_accounts(db, ids)
         db.premium_meta.update_one({"_id": "status"}, {"$set": {NS.SOURCE: NS.page(res)}}, upsert=True)
