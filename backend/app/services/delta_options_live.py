@@ -44,6 +44,17 @@ qty > 0, as every real-money desk copies) into real orders, LEG BY LEG:
 - a copy closes when every leg is back to zero: its P&L = what its fills received less what they paid, times the
   contract value, less Delta's commissions (from Delta's own fills; settlements estimated by Delta's settlement fee).
 
+TWO SETTINGS OF 30 DEC 2026, both OFF unless the server's environment says otherwise (the owner's word first):
+- DELTA_OPT_LEGS_TOGETHER=1: the legs of one trade are sent at the same moment (those that buy still before those that
+  sell), and a new trade goes in WHOLE or not at all. Before anything is sent every leg must be tradable, with its
+  leverage, a quote and the account as the copies say, and the wallet's free money must cover the margin of all legs
+  together. A leg that does not fill is quoted and sent again at once, PAIR_ROUNDS times in all; when it still is not
+  in, or Delta refuses it, the legs that did fill are closed again at once (and on every pass until they are out). The
+  trade is tried again RETRY_S later, PAIR_TRIES times in all, then it stays out. A copy that was already open with a
+  leg missing when the setting came on is left as it is: never closed by this rule.
+- DELTA_OPT_LOOK_S=2 (seconds): between two passes the paper rows are looked at this often, and the next pass starts at
+  once when the paper desk has written something new, instead of after TICK_S.
+
 THE SWITCHES. Each desk: off (no new copy and no order that adds contracts; open copies still follow their paper
 exits to the close) or live; going live needs the
 words REAL MONEY (and the PIN when premium_live requires one). Each strategy: ON (default) or OFF, and its lots;
@@ -76,6 +87,11 @@ CONFIRM = "REAL MONEY"
 IST = timezone(timedelta(hours=5, minutes=30))
 LEVERAGE = int(os.getenv("DELTA_OPT_LEVERAGE", "10"))
 TICK_S = int(os.getenv("DELTA_OPT_TICK_S", "20"))
+LEGS_TOGETHER = os.getenv("DELTA_OPT_LEGS_TOGETHER", "0").strip() == "1"   # OFF: one leg after another, as always
+PAIR_ROUNDS = 3                 # ... ON: a leg that did not fill is quoted and sent this often in one pass
+PAIR_TRIES = 3                  # ... and a new trade that could not go in whole is tried this often, RETRY_S apart
+MARGIN_SPARE = 0.01             # ... the margin of all its legs, and this much more, must be free
+LOOK_S = float(os.getenv("DELTA_OPT_LOOK_S", "0") or 0)    # > 0: look at the paper rows this often between passes; 0: OFF
 LOTS_DEFAULT = 1
 LOTS_MAX = int(os.getenv("DELTA_OPT_LOTS_MAX", "100"))     # the page's stepper; margin is what really bounds a size
 SLIP_FRAC = float(os.getenv("DELTA_OPT_SLIP_FRAC", "0.03"))  # a limit this share past the best quote (at least a tick)
@@ -163,6 +179,8 @@ _LEV: dict[int, float] = {}                             # product id -> when 10x
 _NEXT_TRY: dict[str, float] = {}                        # copy id|leg -> no order before this (after a refusal)
 _CACHE: dict[str, tuple[float, object]] = {}            # wallet, spots
 _LAST: dict = {"cycle_at": 0.0, "error": None}
+_ON: dict[str, set] = {}                                # LOOK_S: desk -> the books its last pass copies
+_SEEN: dict[tuple, float] = {}                          # LOOK_S: the paper rows and legs the looks have seen -> when
 _CLIENT: Delta | None = None
 
 
@@ -537,6 +555,8 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
             x["want"] = 0
         else:
             x["want"] = int(pl.get("side") or 0) * int(pl.get("ratio") or 1) * int(c["lots"])
+    if LEGS_TOGETHER and not hold and reason is None:
+        _pair_wants(c, doc)
     # settled contracts: Delta settles a held leg itself; book it at its settlement value
     for x in c["legs"]:
         st_t = x.get("settle_t")
@@ -568,61 +588,63 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
     # orders: the legs that buy first
     todo = [] if hold else [x for x in c["legs"] if not x.get("settled") and int(x["want"]) != int(x["held"])]
     todo.sort(key=lambda x: 0 if int(x["want"]) - int(x["held"]) > 0 else 1)
-    for x in todo:
+
+    async def send_leg(x: dict) -> None:
+        """One leg's one order: every check, its quote, the order, what filled."""
         diff = int(x["want"]) - int(x["held"])
         w, h = int(x["want"]), int(x["held"])
         opening = w != 0 and (h == 0 or (w > 0) != (h > 0) or abs(w) > abs(h))
         k = f"{cid}|{x['i']}"
         if _NEXT_TRY.get(k, 0) > now:
             waiting[cid] = x.get("note") or "a refused order: tried again shortly"
-            continue
+            return
         if x.get("settle_t") is not None and now >= x["settle_t"] - (NO_OPEN_S if opening else 30):
             if opening:
                 x["want"] = int(x["held"])          # too near settlement to open; what is held settles on Delta
                 x["note"] = "too near its settlement to open"
-            continue
+            return
         try:
             spec = await _product(x["sym"])
         except DeltaError as exc:
             x["note"] = str(exc)[:200]
             waiting[cid] = x["note"]
-            continue
+            return
         if spec["status"] != "operational" or spec["state"] != "live":
             x["note"] = f"Delta has {x['sym']} {spec['status'] or spec['state'] or 'closed'}: no order now"
             waiting[cid] = x["note"]
-            continue
+            return
         held = await ps.held(spec["id"])
         if held is None:
             waiting[cid] = ps.pos_error or "Delta's positions could not be read"
-            continue
+            return
         if held != ps.expected.get(x["sym"], 0):
             x["note"] = (f"Delta holds {held:+d} {x['sym']}, the copies {ps.expected.get(x['sym'], 0):+d}: nothing is "
                          "sent on it until they match (the desk stays on)")
             waiting[cid] = x["note"]
-            continue
+            return
         if opening and not allow_open:
             x["note"] = "switched OFF: no new contracts; what is held follows its paper to the close"
             waiting[cid] = x["note"]
-            continue
+            return
         if opening:
             ok, why = await _leverage_ok(spec["id"])
             if not ok:
                 x["note"] = why
                 waiting[cid] = why
-                continue
+                return
         try:
             q = await _quote(x["sym"])
         except DeltaError as exc:
             x["note"] = f"no quote: {exc}"[:200]
             waiting[cid] = x["note"]
-            continue
+            return
         x["mark"], x["spot"], x["mark_at"] = (q["mark"] or x.get("mark")), (q["spot"] or x.get("spot")), now
         side = "buy" if diff > 0 else "sell"
         if side == "buy":
             if q["ask"] <= 0:
                 x["note"] = "no seller on Delta now"
                 waiting[cid] = x["note"]
-                continue
+                return
             limit = max(q["ask"] * (1 + SLIP_FRAC), q["ask"] + spec["tick"])
             if q["hi"] > 0:
                 limit = min(limit, q["hi"])
@@ -630,7 +652,7 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
             if q["bid"] <= 0:
                 x["note"] = "no buyer on Delta now"
                 waiting[cid] = x["note"]
-                continue
+                return
             limit = min(q["bid"] * (1 - SLIP_FRAC), q["bid"] - spec["tick"])
             if q["lo"] > 0:
                 limit = max(limit, q["lo"])
@@ -645,14 +667,14 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
             waiting[cid] = x["note"]
             c["last_error"] = x["note"]
             rep["errors"] += 1
-            continue
+            return
         rep["orders"] += 1
         ps.orders += 1
         f = int(r["filled"])
         if f <= 0:
             x["note"] = f"nothing filled at {limit:g} (immediate-or-cancel): tried again next pass"
             waiting[cid] = x["note"]
-            continue
+            return
         signed = f if side == "buy" else -f
         px = float(r["avg"] or limit)
         fee = float(r["fee"]) if r.get("fee") else fee_est(px, float(x.get("spot") or 0.0), cv, f)
@@ -666,6 +688,12 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
         c["filled"] = True
         c["opened_at"] = c.get("opened_at") or _now()
         c["last_error"] = None
+
+    if LEGS_TOGETHER:
+        await _together(ps, desk, c, todo, send_leg, waiting, rep, now, allow_open)
+    else:
+        for x in todo:
+            await send_leg(x)
     # marks of the legs held (read again at most every MARK_TTL_S)
     for x in c["legs"]:
         if int(x.get("held") or 0) and not x.get("settled") and now - float(x.get("mark_at") or 0) >= MARK_TTL_S:
@@ -692,6 +720,170 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
     return rep
 
 
+# ── LEGS_TOGETHER: a new trade goes in whole or not at all ────────────────────────────────────────────────────────────
+
+def _pair_wants(c: dict, doc: dict) -> None:
+    """A copy's `pair` is there from its first pass when it began with nothing held and two or more legs to open:
+    {tries, undo: being closed again, whole: every leg was in once, why}. Until it is whole, only the legs its paper
+    trade was opened with are wanted, and none at all while it is being closed again, after PAIR_TRIES, or once the
+    paper trade itself has lost one of them: it is never copied by halves."""
+    legs_p = _paper_legs(doc)
+    first = [x for x in c["legs"] if x["i"] < len(legs_p) and legs_p[x["i"]].get("entry_t") == doc.get("entry_t")]
+    pair = c.get("pair")
+    if pair is None:
+        if len(first) < 2 or c.get("filled") or not all(int(x["want"]) for x in first):
+            return
+        pair = c["pair"] = {"tries": 0, "undo": False, "whole": False, "why": None}
+    if pair["whole"]:
+        return
+    out = pair["undo"] or pair["tries"] >= PAIR_TRIES or not all(int(x["want"]) for x in first)
+    for x in c["legs"]:
+        if out or not any(x is y for y in first):
+            x["want"] = 0
+
+
+async def _pair_ready(ps: Pass, desk: OptDesk, legs: list[dict], allow_open: bool) -> str | None:
+    """Why these legs cannot all be opened now, or None. The orders make the same checks again; what one of them cannot
+    see is the other legs, and the margin of all of them together against the wallet's free money."""
+    if not allow_open:
+        return "switched OFF: no new contracts"
+    cv = CV.get(desk.und, 0.001)
+    await ps.held(0)                                     # the account, read once
+
+    async def one(x: dict) -> tuple[str | None, float]:
+        if x.get("settle_t") is not None and _now() >= x["settle_t"] - NO_OPEN_S:
+            return f"{x['sym']} is too near its settlement to open", 0.0
+        spec = await _product(x["sym"])
+        if spec["status"] != "operational" or spec["state"] != "live":
+            return f"Delta has {x['sym']} {spec['status'] or spec['state'] or 'closed'}: no order now", 0.0
+        held, exp = await ps.held(spec["id"]), ps.expected.get(x["sym"], 0)
+        if held is None:
+            return ps.pos_error or "Delta's positions could not be read", 0.0
+        if held != exp:
+            return (f"Delta holds {held:+d} {x['sym']}, the copies {exp:+d}: nothing is sent on it until they match "
+                    "(the desk stays on)"), 0.0
+        ok, why = await _leverage_ok(spec["id"])
+        if not ok:
+            return why, 0.0
+        q = await _quote(x["sym"])
+        n = int(x["want"]) - int(x["held"])
+        px = q["ask"] if n > 0 else q["bid"]
+        if px <= 0 or q["spot"] <= 0:
+            return f"no {'seller' if n > 0 else 'buyer'} of {x['sym']} on Delta now, or no spot price", 0.0
+        return None, abs(n) * cv * (px if n > 0 else q["spot"] / LEVERAGE) + fee_est(px, q["spot"], cv, n)
+
+    got = await asyncio.gather(*(one(x) for x in legs), _client().wallet(), return_exceptions=True)
+    for r in got:
+        if isinstance(r, BaseException):
+            return f"not every leg could be checked: {r}"[:240]
+    why = next((r[0] for r in got[:-1] if r[0]), None)
+    if why:
+        return why
+    need, free = sum(r[1] for r in got[:-1]) * (1 + MARGIN_SPARE), float(got[-1]["available"])
+    if need > free:
+        return f"not enough free margin for all {len(legs)} legs together: ${need:.2f} needed, ${free:.2f} free"
+    return None
+
+
+async def _together(ps: Pass, desk: OptDesk, c: dict, todo: list[dict], send_leg, waiting: dict, rep: dict, now: float,
+                    allow_open: bool) -> None:
+    """The orders of one pass of one copy, side by side: first the legs that buy, then those that sell. A trade that is
+    not in yet goes in whole, or what went in comes out again."""
+    cid, pair = c["_id"], c.get("pair")
+
+    def diff(x: dict) -> int:
+        return int(x["want"]) - int(x["held"])
+
+    async def volley(legs: list[dict]) -> None:
+        for n in range(PAIR_ROUNDS):                     # a refused leg waits RETRY_S: send_leg says so, once
+            left = [x for x in legs if diff(x) and (not n or _NEXT_TRY.get(f"{cid}|{x['i']}", 0) <= now)]
+            sent = rep["orders"]
+            if len(left) > 1 and len({x["sym"] for x in left}) == len(left):
+                await ps.held(0)                         # the account read once, before the orders go out side by side
+                for x, e in zip(left, await asyncio.gather(*(send_leg(x) for x in left), return_exceptions=True)):
+                    if isinstance(e, BaseException):     # one leg's fault never loses what the others filled; its own
+                        logger.error("[delta options %s] %s leg %s", desk.key, cid, x["i"], exc_info=e)
+                        x["note"] = waiting[cid] = f"its order failed here: {e}"[:240]
+                        _NEXT_TRY[f"{cid}|{x['i']}"] = now + RETRY_S     # order may have got through: not sent twice
+                        rep["errors"] += 1
+            else:
+                for x in left:
+                    await send_leg(x)
+            if rep["orders"] == sent:                    # nothing (more) to send, or nothing could be: the note says why
+                return
+
+    new = [x for x in todo if pair and not pair["whole"] and int(x["want"])]                 # a trade that is not in yet
+    rest = [x for x in todo if not any(x is y for y in new)]
+    if new:
+        why = pair["why"] if _NEXT_TRY.get(f"{cid}|pair", 0) > now else await _pair_ready(ps, desk, new, allow_open)
+        if why:
+            for x in new:
+                x["note"] = why
+            waiting[cid] = why
+            new = []
+    await volley([x for x in rest + new if diff(x) > 0])
+    in_ = not any(diff(x) > 0 for x in new)              # a leg to buy is not in: nothing is sold against it
+    await volley([x for x in rest + (new if in_ else []) if diff(x) < 0])
+    if new and not any(diff(x) for x in new):
+        pair["whole"] = True
+    elif new:
+        bad = next(x for x in new if diff(x))
+        pair.update(tries=pair["tries"] + 1, undo=True)
+        pair["why"] = (f"not in whole ({bad['sym']}: {bad.get('note') or 'not sent'}): what was in is closed again; "
+                       + ("tried again shortly" if pair["tries"] < PAIR_TRIES else "it stays out"))[:300]
+        _NEXT_TRY[f"{cid}|pair"] = now + RETRY_S
+        for x in new:
+            x["want"] = 0
+            _NEXT_TRY.pop(f"{cid}|{x['i']}", None)
+        await volley([x for x in new if diff(x) > 0])
+        await volley([x for x in new if diff(x) < 0])
+        waiting[cid] = pair["why"]
+        logger.warning("[delta options %s] %s %s", desk.key, cid, pair["why"])
+    if pair and not pair["whole"] and pair["tries"]:
+        pair["undo"] = any(int(x["held"]) for x in c["legs"])
+        waiting.setdefault(cid, pair["why"])
+
+
+# ── LOOK_S: the paper rows looked at between two passes ──────────────────────────────────────────────────────────────
+
+async def _news(db) -> bool:
+    """Has the paper desk written a position, a leg or an exit that no look has seen? A row that is missing for a moment
+    (the ledger writes the open ones anew every cycle) is no news."""
+    ids = [c["paper_id"] async for c in getattr(db, TRADES).find({"status": "open"}, {"paper_id": 1})]
+    books = sorted(set().union(*_ON.values())) if _ON else []
+    ors = ([{"book": {"$in": books}, "open": True, "qty": {"$gt": 0}}] if books else []) + (
+        [{"_id": {"$in": ids}}] if ids else [])
+    new, now = False, _now()
+    if ors:
+        async for t in db.premium_trades.find({"$or": ors}, {"open": 1, "legs.entry_t": 1, "legs.exit_t": 1}):
+            legs = [x for x in t.get("legs") or [] if isinstance(x, dict)]
+            k = (str(t["_id"]), bool(t.get("open")), tuple((x.get("entry_t"), x.get("exit_t")) for x in legs))
+            new = new or k not in _SEEN
+            _SEEN[k] = now
+    for k in [k for k, at in _SEEN.items() if now - at > 3600]:
+        del _SEEN[k]
+    return new
+
+
+async def _rest() -> None:
+    """Until the next pass: TICK_S. With LOOK_S, less as soon as the paper desk has written something new."""
+    if LOOK_S <= 0:
+        await asyncio.sleep(TICK_S)
+        return
+    left = float(TICK_S)
+    while left > 0:
+        await asyncio.sleep(min(LOOK_S, left))
+        left -= LOOK_S
+        try:
+            db = _db()
+            if db is not None and await _news(db):
+                return
+        except Exception:  # noqa: BLE001 - then the pass comes after TICK_S, as without the looks
+            logger.warning("[delta options] a look at the paper rows failed", exc_info=True)
+            await asyncio.sleep(max(0.0, left))
+            return
+
+
 async def _desk_pass(db, ps: Pass, desk: OptDesk, gate_on: bool) -> dict:
     st = await _state(db, desk.key)
     picks = _picks(desk, st)
@@ -700,9 +892,11 @@ async def _desk_pass(db, ps: Pass, desk: OptDesk, gate_on: bool) -> dict:
     copies = [c async for c in getattr(db, TRADES).find({"desk": desk.key, "status": "open"})]
     if not live and not copies:
         _WAITING[desk.key] = {}
+        _ON.pop(desk.key, None)
         return {"idle": True}
     paper_age = await _paper_age(db, picks)
     on_keys = {k for k, v in cfg.items() if v["on"]} if live and gate_on else set()
+    _ON[desk.key] = on_keys
     docs = await _paper_docs(db, picks, on_keys, [c["paper_id"] for c in copies])
     waiting: dict = {}
     rep = {"orders": 0, "errors": 0, "copied": 0, "closed": 0}
@@ -799,7 +993,8 @@ async def cycle() -> dict:
 
 
 async def loop() -> None:
-    """Every TICK_S seconds, around the clock (started by the premium routes' startup hook)."""
+    """Every TICK_S seconds (LOOK_S: sooner after news), around the clock (started by the premium routes' startup
+    hook)."""
     await asyncio.sleep(75)
     while True:
         try:
@@ -809,7 +1004,7 @@ async def loop() -> None:
                     logger.warning("[delta options %s] %s", k, v)
         except Exception:  # noqa: BLE001 - the loop outlives any bad pass
             logger.warning("[delta options] cycle failed", exc_info=True)
-        await asyncio.sleep(TICK_S)
+        await _rest()
 
 
 # ── the owner's controls ─────────────────────────────────────────────────────────────────────────────────────────────
