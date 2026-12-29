@@ -27,6 +27,8 @@
   POST /api/premium-paper/live/desk/{desk}/add-pick     {"key": "acct|mkt", "confirm": "REAL MONEY", "contracts"?}: a
        Premium paper book added to that desk from the page; real money from the desk's next pass
   POST /api/premium-paper/live/desk/{desk}/remove-pick  {"key"}: one the page added, taken off (none open there)
+  GET  /api/premium-paper/live/fast              the fast lane's door (fast_door): each desk's setting, counts, delays, last ones
+  POST /api/premium-paper/live/desk/{desk}/fast  {"value": "off" | "shadow" | "on", "confirm"?, "pin"?}: that desk's setting
   GET  /api/premium-paper/live/notes/{desk}      each strategy's own note, {"notes": {"acct|mkt": {"text", "at"}}}
   POST /api/premium-paper/live/notes/{desk}      {"key": "acct|mkt", "text"}: set one (at most NOTE_MAX characters; an empty
        text removes it). Notes are the owner's words only: kept apart from the desks' state, never read by the engine.
@@ -168,6 +170,14 @@ async def _start_premium_live() -> None:
         _live_tasks.add(asyncio.create_task(premium_live.watch()))
     except Exception:  # noqa: BLE001
         logger.exception("premium live desk not started")
+    # 30 Dec 2026: the fast lane's door. Every desk's setting is off until the owner changes it: then it only looks at the
+    # settings once a minute. A fault there never stops the desks above.
+    try:
+        import asyncio
+        from app.services import fast_door
+        _live_tasks.add(asyncio.create_task(fast_door.run()))
+    except Exception:  # noqa: BLE001
+        logger.exception("the fast lane's door is not started")
     # 13 Dec 2026: Delta Options Trading's two real-money option desks (their own loop; a fault there never stops the
     # futures desks above)
     try:
@@ -257,6 +267,23 @@ async def live_desk_pick(desk: str, payload: dict = Body(...), _user: dict = Dep
     r = await premium_live.set_pick(payload.get("key"), payload.get("contracts"), payload.get("on"), payload.get("pin"),
                                     payload.get("confirm"), desk=desk)
     return {**r, "status": await premium_live.status(desk)}
+
+
+@router.get("/live/fast")
+async def live_fast(_user: dict = Depends(get_current_user)):
+    """The fast lane's door (30 Dec 2026), read only: every desk's setting, what it did or would have done, how fast."""
+    from app.services import fast_door
+    return fast_door.DOOR.status()
+
+
+@router.post("/live/desk/{desk}/fast")
+async def live_desk_fast(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """One desk's fast setting: {"value": "off" | "shadow" | "on", "confirm"?, "pin"?}. "on" sends real orders: it needs the
+    words REAL MONEY (and the PIN where one is required) and is refused until it is released on the server."""
+    from app.services import fast_door
+    _desk_or_404(desk)
+    r = await fast_door.set_fast(desk, payload.get("value"), payload.get("pin"), payload.get("confirm"))
+    return {**r, "status": fast_door.DOOR.status()}
 
 
 @router.get("/live/page-picks")
