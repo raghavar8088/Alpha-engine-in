@@ -190,6 +190,8 @@ EXIT_LAST_HHMM = "15:18"                          # no exit order after this: An
 COPY_WINDOW_S = float(os.getenv("OPTION_LIVE_COPY_WINDOW_S", "1200"))
 MAX_DRIFT_R = 0.5
 MISSING_GRACE_S = 300.0
+EARLY_GRACE_S = 1500.0                            # the same for an entry bought at the touch (option_live_fast), before the
+#                                                   paper desk has written the trade: it takes one for up to 20 minutes
 ENTRY_WAIT_S = float(os.getenv("OPTION_LIVE_ENTRY_WAIT_S", "30"))
 EXIT_WAIT_S = float(os.getenv("OPTION_LIVE_EXIT_WAIT_S", "20"))
 CANCEL_RESEND_S = 15.0
@@ -896,7 +898,7 @@ def _exit_reason(p: dict, quotes: dict, closed: dict, seen: set | None, now_ist:
             since = _aware(p.get("paper_missing_since"))
             if since is None:
                 save["paper_missing_since"] = _now()
-            elif (_now() - since).total_seconds() >= MISSING_GRACE_S:
+            elif (_now() - since).total_seconds() >= (p.get("paper_grace_s") or MISSING_GRACE_S):
                 return "paper_gone", save
         elif p.get("paper_missing_since"):
             save["paper_missing_since"] = None
@@ -1011,7 +1013,16 @@ async def _claim(claim: str, paper: dict, pick: Pick, decision: str, extra: dict
     return res.upserted_id is not None
 
 
-async def _take_entries() -> dict:
+def early_claim(t: dict) -> str:
+    """The claim of a strategy's day by an entry bought at the touch (option_live_fast), whichever minute the paper desk
+    then gives the trade. Written only by such an entry."""
+    return f"early|{t['acct']}|{t['mkt']}|{t['date']}"
+
+
+async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> dict:
+    """New entries: the paper desk's open trades of the strategies that are on. `early` (option_live_fast) = trades seen
+    live, before the paper desk has written them: every check below is the same, but a refusal is not claimed, so the
+    paper desk's record is still looked at when it comes. `dry`: stop before the claim and the order, return the plan."""
     hhmm = _ist().strftime("%H:%M")
     if not SESSION[0] <= hhmm < ENTRY_CUTOFF_HHMM:
         return {"opened": 0, "notes": [f"No new entries outside {SESSION[0]}-{ENTRY_CUTOFF_HHMM} IST."]}
@@ -1021,12 +1032,13 @@ async def _take_entries() -> dict:
         return {"opened": 0, "notes": ["No strategy is switched on."]}
     since = int((_now() - timedelta(seconds=COPY_WINDOW_S + 4 * TICK_S)).timestamp())
     try:
-        papers = await _paper_entries(set(active), since)
+        papers = (await _paper_entries(set(active), since) if early is None
+                  else [t for t in early if f"{t['acct']}|{t['mkt']}" in active])
     except Exception as exc:  # noqa: BLE001 - nothing copied this tick; the next one reads again
         return {"opened": 0, "notes": [f"The paper desk could not be read: {str(exc)[:120]}"]}
     todo = []
     for t in papers:
-        if not await state_coll.find_one({"_id": f"copy|{t['id']}"}, {"_id": 1}):
+        if not await state_coll.find_one({"_id": {"$in": [f"copy|{t['id']}", early_claim(t)]}}, {"_id": 1}):
             todo.append(t)
     if not todo:
         return {"opened": 0, "notes": []}
@@ -1131,6 +1143,8 @@ async def _take_entries() -> dict:
                             f"Rs {free:,.0f} available")
         if margin <= free:
             committed += margin
+    if dry:
+        return {"opened": 0, "notes": notes, "plan": plan}
     # 5) claim, then order. When Angel refuses one leg of a sold group, the legs after it are not sent: one sold leg
     # without its pair is a different trade from the paper's.
     refused: set[tuple] = set()
@@ -1139,6 +1153,12 @@ async def _take_entries() -> dict:
         if not i["why"] and i.get("group") in refused:
             i["why"] = "not sent: Angel refused another leg of the same entry"
         label = f"{pick.acct} {'long' if t['side'] > 0 else 'short'} {t['sym']}"
+        if early is not None:
+            if i["why"]:
+                notes.append(f"Not bought at the touch: {label}: {i['why']}.")
+                continue
+            if not await _claim(early_claim(t), t, pick, "bought at the touch", {"paper_id": t["id"]}):
+                continue
         if i["why"] and not i["final"]:
             _waiting[t["id"]] = i["why"]
             notes.append(f"Waiting: {label}: {i['why']}.")
@@ -1166,6 +1186,7 @@ async def _take_entries() -> dict:
             "qty_open": 0, "entry": rec, "entry_quote": i["quote"], "money_check": i.get("money"),
             "status": "PENDING" if rec["state"] in ("placed", "unknown") else "VOID",
             "opened_on": today, "opened_at": now, "updated_at": now,
+            **({"fast": True, "paper_grace_s": EARLY_GRACE_S} if early is not None else {}),
         }
         if rec["state"] == "rejected":
             pos.update(void_reason=f"Angel refused the order: {rec['error']}", exit_reason="entry_not_filled",
@@ -1181,7 +1202,7 @@ async def _take_entries() -> dict:
                       "looking for it by its tag")
         opened += 1
         notes.append(f"REAL {i['leg']} {i['qty']} {c['tradingsymbol']} at limit {i['limit']} ({label}).")
-    return {"opened": opened, "notes": notes}
+    return {"opened": opened, "notes": notes, **({"plan": plan} if early is not None else {})}
 
 
 async def _close_stale() -> int:

@@ -4,6 +4,10 @@ Six Premium Strategies books copied into real NFO option orders on Angel One (ap
 Each strategy has its own On/Off switch and lots; all start OFF. Switching one ON needs the confirmation phrase, so
 a stray request can never start real trading. Close and close-all are exits: Main Control lets them through even
 while the module is OFF.
+
+Since 30 Dec 2026 a strategy also has `fast` (off | shadow | on) and `fast_exit` (app/services/option_live_fast.py),
+both off until they are set here; "on" and fast_exit need the same phrase. GET /fast shows them and what they recorded.
+That module is imported only where it is used: a fault in it can never take the switches or Close away.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -22,6 +26,8 @@ class StrategyRequest(BaseModel):
     on: bool | None = None
     lots: int | None = Field(default=None, ge=1, le=engine.MAX_LOTS)
     confirm: str | None = None                                   # "REAL MONEY" to switch a strategy ON
+    fast: str | None = Field(default=None, pattern="^(off|shadow|on)$")      # its entry at the touch
+    fast_exit: bool | None = None                                 # its unfilled exit orders priced again after 2 s
 
 
 class CloseAllRequest(BaseModel):
@@ -57,15 +63,29 @@ async def orders(limit: int = Query(100, ge=1, le=500), current_user: dict = Dep
 
 @router.post("/strategy")
 async def strategy(req: StrategyRequest, current_user: dict = Depends(get_current_user)):
-    if req.on is None and req.lots is None:
+    speed = req.fast is not None or req.fast_exit is not None
+    if req.on is None and req.lots is None and not speed:
         raise HTTPException(400, "Nothing to change: send on and/or lots.")
     if req.on is True and not _confirmed(req.confirm):
         raise HTTPException(400, f"Switching a strategy ON places real orders on Angel One: send confirm '{CONFIRM}'.")
+    if (req.fast == "on" or req.fast_exit is True) and not _confirmed(req.confirm):
+        raise HTTPException(400, f"This changes how real orders are sent to Angel One: send confirm '{CONFIRM}'.")
     try:
-        s = await engine.set_strategy(req.book, on=req.on, lots=req.lots)
+        s = {}
+        if speed:
+            from app.services import option_live_fast
+            s = await option_live_fast.set_fast(req.book, fast=req.fast, fast_exit=req.fast_exit)
+        if req.on is not None or req.lots is not None:
+            s = {**await engine.set_strategy(req.book, on=req.on, lots=req.lots), **s}
     except engine.OptionLiveError as exc:
         raise HTTPException(400, str(exc)) from exc
     return {"book": req.book, **s}
+
+
+@router.get("/fast")
+async def fast(days: int = Query(15, ge=1, le=120), current_user: dict = Depends(get_current_user)):
+    from app.services import option_live_fast
+    return await option_live_fast.view(days)
 
 
 @router.post("/positions/{position_id}/close")

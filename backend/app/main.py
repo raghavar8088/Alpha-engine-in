@@ -1238,6 +1238,11 @@ async def start_option_live() -> None:
         logger.info("Indian Market Option Live Trading loop started: %d strategies", len(_ol.PICKS))
     except Exception:  # noqa: BLE001 - a startup hook never stops the app
         logger.exception("Indian Market Option Live Trading loop did not start")
+    try:                # its entry at the touch and its fast exit (30 Dec 2026): asleep until a strategy's setting says so
+        from app.services import option_live_fast as _olf
+        _olf.start()
+    except Exception:  # noqa: BLE001
+        logger.exception("Indian Market Option Live Trading: the fast path did not start")
 
 
 # Indian Market Option Live Trading > Paper Trades (16 Dec 2026; /api/option-paper): PAPER MONEY ONLY - every strategy of
