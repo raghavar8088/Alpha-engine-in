@@ -1,12 +1,21 @@
 "use client";
 
-// Sign in (30 Dec 2026): one password opens the whole app. The server checks it and decides; this page only asks.
-// Opened without ?next= by somebody who is signed in, it is the place to change the password or to sign out.
+// Sign in (30 Dec 2026): one password opens the whole app, and a device that is not known answers two questions first. The
+// server checks and decides; this page only asks. Opened without ?next= by somebody who is signed in, it is the place to
+// see the logins, to change the password or to sign out.
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import Logins from "./Logins";
+import Questions from "./Questions";
 import Styles from "./styles";
 
-type Me = { signed_in: boolean; until: number | null };
+type Me = { signed_in: boolean; until: number | null; ask?: "questions" | "password" | "blocked" | "closed"; left?: number; salt?: string };
+type What = "questions" | "login" | "logout" | "change";
+
+const SHUT = {
+  blocked: ["This device is blocked", "There were five wrong answers from here."],
+  closed: ["No new devices at the moment", "There were too many wrong answers from unknown devices."],
+};
 
 /** The page asked for before the sign-in. Only a path of this app, never another website. */
 function wanted(): string | null {
@@ -22,7 +31,7 @@ function wanted(): string | null {
 }
 
 /** null when it worked, otherwise what to tell the person. */
-async function send(what: "login" | "logout" | "change", body: object): Promise<string | null> {
+async function send(what: What, body: object): Promise<string | null> {
   try {
     const res = await fetch(`/api/auth/${what}`, {
       method: "POST",
@@ -73,15 +82,17 @@ export default function SignInPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [answered, setAnswered] = useState(false);
 
   async function look() {
-    let now: Me = { signed_in: false, until: null };
+    let now: Me | null = null;
     try {
       const res = await fetch("/api/auth/me", { cache: "no-store" });
       if (res.ok) now = await res.json();
     } catch {
       /* the form says so when it is used */
     }
+    if (!now) return setMe((before) => before ?? { signed_in: false, until: null });
     // The mark lib/signInGuard.ts looks for. If the browser lost it but kept the sign-in, the two would send it in circles.
     if (now.signed_in) document.cookie = "ta_in=1; Path=/; Max-Age=2592000; Secure; SameSite=Lax";
     const next = wanted();
@@ -92,14 +103,14 @@ export default function SignInPage() {
     void look();
   }, []);
 
-  async function run(what: "login" | "logout" | "change", body: object, then: () => void) {
+  async function run(what: What, body: object, then: () => void) {
     setBusy(true);
     setError(null);
     setDone(null);
     const problem = await send(what, body);
     if (problem) {
       setError(problem);
-      if (what !== "login") void look(); // the sign-in may have ended meanwhile: then the form comes back
+      void look(); // what is asked next may be something else now: blocked, or the form again when the sign-in has ended
     } else then();
     setBusy(false);
   }
@@ -119,6 +130,19 @@ export default function SignInPage() {
     });
   }
 
+  function answer(proof: string) {
+    void run("questions", { proof }, () => {
+      setAnswered(true);
+      void look();
+    });
+  }
+
+  const ask = me && !me.signed_in ? me.ask ?? "password" : null;
+  const told = error ? (
+    <p className="si-error" role="alert">{error}</p>
+  ) : (
+    me?.left !== undefined && me.left < 5 && <p>{me.left === 1 ? "1 try" : `${me.left} tries`} left.</p>
+  );
   const out = (everywhere: boolean) => run("logout", { everywhere }, () => location.replace("/login"));
 
   return (
@@ -137,14 +161,24 @@ export default function SignInPage() {
 
         {me === null && <p className="si-wait" role="status">One moment…</p>}
 
-        {me && !me.signed_in && (
+        {(ask === "blocked" || ask === "closed") && (
+          <>
+            <h1>{SHUT[ask][0]}</h1>
+            <p>{SHUT[ask][1]}</p>
+            <p>The owner can open it again on a known device: “Password and sign out” in the menu, then “Let blocked devices try again”.</p>
+          </>
+        )}
+
+        {ask === "questions" && <Questions salt={me?.salt ?? ""} busy={busy} onAnswer={answer}>{told}</Questions>}
+
+        {ask === "password" && (
           <form onSubmit={signIn}>
-            <h1>Sign in</h1>
+            <h1>{answered ? "Now the password" : "Sign in"}</h1>
             <p>Type the app password. This device then stays signed in for 30 days.</p>
             {/* The browser's password manager needs a name to save the password under. */}
             <input className="si-hidden" type="text" name="username" autoComplete="username" value="TradingAI" readOnly tabIndex={-1} aria-hidden="true" />
             <PasswordField id="password" label="Password" value={password} onChange={setPassword} focus />
-            {error && <p className="si-error" role="alert">{error}</p>}
+            {told}
             <button className="si-go" type="submit" disabled={busy || !password}>
               {busy ? "Checking…" : "Open the app"}
             </button>
@@ -161,6 +195,7 @@ export default function SignInPage() {
               </p>
             )}
             <a className="si-go" href="/">Open the app</a>
+            <Logins onError={setError} />
             <form onSubmit={change} className="si-change">
               <h2>Change the password</h2>
               <input className="si-hidden" type="text" name="username" autoComplete="username" value="TradingAI" readOnly tabIndex={-1} aria-hidden="true" />
