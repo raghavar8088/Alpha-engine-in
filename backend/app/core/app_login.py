@@ -137,14 +137,17 @@ class AppLoginMiddleware:
         return bool(state) and (state.get("enabled") is False or self._until(scope, state) > 0)
 
     def _while_allowed(self, scope, send):
-        """A stream or websocket that is already open ends too when its sign-in ends."""
-        ended = False
+        """A stream or websocket that is already open ends too when its sign-in ends. An answer with a known length does
+        not: the server has done the work, and a cut answer would look like a failure."""
+        ended = whole = False
 
         async def out(message):
-            nonlocal ended
+            nonlocal ended, whole
             if ended:
                 return
-            if message["type"] in ("http.response.body", "websocket.send") and not self._may(scope):
+            if message["type"] == "http.response.start":
+                whole = any(k.lower() == b"content-length" for k, _ in message.get("headers") or [])
+            if not whole and message["type"] in ("http.response.body", "websocket.send") and not self._may(scope):
                 ended = True
                 if scope["type"] == "websocket":
                     return await send({"type": "websocket.close", "code": 4401})
