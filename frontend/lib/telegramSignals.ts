@@ -32,7 +32,7 @@ export interface Signal {
 }
 /** The paper trade of one signal, Rs 10 lakh: waiting, open, all targets hit, stop loss hit, closed at the time limit, not entered, no prices */
 export interface Paper {
-  s: "wait" | "open" | "tp" | "sl" | "end" | "none" | "na"; w?: "ran" | "stop" | "time" | "old" | "src" | "split";
+  s: "wait" | "open" | "tp" | "sl" | "end" | "none" | "na"; w?: "ran" | "stop" | "time" | "old" | "src" | "split" | "liq";
   ep?: number; et?: string; xp?: number; xt?: string | null;
   /** targets hit, of how many; profit or loss in percent, costs taken off */
   h?: number; n?: number; pl?: number;
@@ -91,7 +91,7 @@ export function statusOf(s: Signal): { text: string; tone: Tone; lines: string[]
     case "open": return h ? { text: `Target ${h} of ${n} hit, rest open`, tone: "good", lines } : { text: "Entered, open", tone: "live", lines };
     case "tp": return { text: n > 1 ? `All ${n} targets hit` : "Target hit", tone: "good", lines };
     case "sl": return { text: h ? `Target ${h} hit, then stop loss` : "Stop loss hit", tone: "bad", lines };
-    case "end": return { text: "Closed, time over", tone: "none", lines };
+    case "end": return x.w === "liq" ? { text: "All the money lost", tone: "bad", lines } : { text: "Closed, time over", tone: "none", lines };
     case "none": return { text: "Not entered", tone: "none", lines: [x.w === "ran" ? "The target came before the entry price" : x.w === "stop" ? "The price was already past the stop loss" : "The entry price did not come in time"] };
     default: return { text: "Not tracked", tone: "none", lines: [x.w === "old" ? "The prices of that expiry are gone" : x.w === "split" ? "Share split, not followed further" : "No price found for this name"] };
   }

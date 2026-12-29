@@ -17,7 +17,7 @@ const ALSO: Record<Board, string> = {
   crypto: "Prices are those of Binance futures. The brokers’ funding fee is not counted.",
 };
 /** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026) */
-const LATER: Record<Board, string> = { in: "−1.22%", opt: "−1.28%", gold: "−0.01%", crypto: "+0.02%" };
+const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40%", gold: "−0.01%", crypto: "+0.05%" };
 
 export default function Foot({ board }: { board: Board }) {
   return (
