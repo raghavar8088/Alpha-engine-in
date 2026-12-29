@@ -25,15 +25,16 @@ export default function Styles() {
       .si-card .si-error { margin-top: 12px; font-weight: 700; color: var(--loss); }
       .si-card .si-done { margin-top: 12px; font-weight: 700; color: var(--gain); }
       .si-go { display: grid; place-items: center; width: 100%; min-height: 50px; margin-top: 20px; border: 0; border-radius: 12px; background: var(--brand-solid); color: var(--on-brand); font-size: 16px; font-weight: 700; text-decoration: none; }
-      .si-go:hover { background: var(--brand-hover); }
+      .si-go:hover:not(:disabled) { background: color-mix(in srgb, var(--brand-solid) 88%, var(--on-brand)); }
       .si-go:disabled { opacity: 0.55; cursor: default; }
       .si-plain { min-height: 44px; margin-top: 16px; padding: 0 16px; border: 1px solid var(--panel-border-hover); border-radius: 12px; background: var(--panel); font-size: 14.5px; font-weight: 700; }
-      .si-plain:hover { background: var(--canvas-soft); }
+      .si-plain:hover:not(:disabled) { background: var(--canvas-soft); }
       .si-plain:disabled { opacity: 0.55; cursor: default; }
       .si-change { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--panel-border); }
       .si-out { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--panel-border); }
-      .si-out button { flex: 1 1 150px; }
+      .si-out button { flex: 1 1 auto; white-space: nowrap; }
       .si-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      @media (max-width: 900px) { .si { min-height: calc(100vh - 72px); min-height: calc(100dvh - 72px); } }
       @media (max-width: 520px) { .si-card { padding: 24px 20px; } }
     `}</style>
   );

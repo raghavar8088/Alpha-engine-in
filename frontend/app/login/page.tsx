@@ -11,7 +11,14 @@ type Me = { signed_in: boolean; until: number | null };
 /** The page asked for before the sign-in. Only a path of this app, never another website. */
 function wanted(): string | null {
   const next = new URLSearchParams(location.search).get("next");
-  return next && /^\/(?![/\\])/.test(next) && !next.startsWith("/login") ? next : null;
+  if (!next?.startsWith("/")) return null;
+  try {
+    // The browser's own reading decides: it drops a tab or a line break, so /<tab>/other.example is another website.
+    const to = new URL(next, location.origin);
+    return to.origin === location.origin && to.pathname !== "/login" ? to.href : null;
+  } catch {
+    return null;
+  }
 }
 
 /** null when it worked, otherwise what to tell the person. */
