@@ -22,6 +22,8 @@ MODES, the field `fast` of a strategy in option_live_settings:
            switch, lots, contract, price, drift, money. Asked for with the words REAL MONEY, like the strategy's switch.
 The field `fast_exit` (default False): an exit order that is not filled is cancelled and priced again after about
 2 seconds instead of 20 to 34, and the desk looks at once when the live index stands at a position's stop or target.
+Every new try goes 2% further under the bid (EXIT_PAD_STEP), so 15% is reached after about 12 seconds, not 3 minutes.
+With either field on, a fill is seen after about a second instead of ten.
 
 ONE SIGNAL IS BOUGHT ONCE. An entry at the touch carries the id the paper desk will give the trade, and before the order
 two claims are written: "copy|<id>", the one the copy itself uses, and "early|<book>|<day>" for the case that the paper
@@ -428,7 +430,7 @@ async def _fire(w: Watch, st, now: float, age: float) -> None:
     if mode == "on" and pos is None:
         state = "aside"
         why = why or " ".join(res.get("notes") or []) or "not bought"
-        w.finish(f"{why} Left to the paper desk's copy.")
+        w.finish(f"{why.rstrip('.')}. Left to the paper desk's copy.")
     else:
         state = "ordered" if mode == "on" else "shadow"
         w.finish("bought at the touch" if mode == "on" else "written down, nothing sent")
@@ -545,7 +547,8 @@ async def _paper(w: Watch, since_seen: float) -> None:
     t, pdb = w.trade, engine._paper_db()
     if pdb is None:
         return
-    rows = [r async for r in pdb.premium_trades.find({"acct": t["acct"], "date": w.day}) if r.get("mkt") == t["mkt"]]
+    q = {"acct": t["acct"], "entry_t": {"$gte": w.day0}}        # as the paper desk's index is made
+    rows = [r async for r in pdb.premium_trades.find(q) if r.get("mkt") == t["mkt"]]
     if not rows:
         return
     r = next((x for x in rows if x["_id"] == t["id"]), rows[0])
