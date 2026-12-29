@@ -78,6 +78,7 @@ WALLET_S, WALLET_EVERY_S = 30.0, 4.0
 PASS_S = 180.0                     # the desk's own passes manage what the door opens: none for this long, no entry
 TOGETHER, JOIN_S = 5, 0.25         # entries and exits that hold a product's lock together, and how long one may still join
 SETTLE_S = 15.0                    # after an order of the door the account check does not count that product
+JUST_S = 60.0                      # a signal the lane took this long ago on another desk of the account: a pass waits with it
 TWIN_S = 300                       # the same signal under another minute: at most this far apart ...
 TWIN_WAIT_S = 3600.0               # ... while the lane's trade is younger than this and has no row of its own
 GRACE_MAX_S = 3600.0
@@ -182,38 +183,56 @@ def parse(fields: dict, now: float) -> dict:
 # -- the lane's trades and their paper rows (premium_live's passes and page call these) ----------------------------------
 
 
-_LANE: dict[str, dict[str, dict]] = {}     # desk -> trade id -> its marks: every trade the lane opened there. Read once;
-#                                            only this process opens one, and it is in here before it is in the database
-
-
 def _book(t: dict) -> str:
     return f"{t.get('acct')}|{t.get('mkt')}"
 
 
-async def _lane(db) -> dict[str, dict]:
+class _Lane(dict):
+    """Every trade the lane opened on one desk, id -> its marks (key, side, entry_t, at, bar_t, alias, paper_at)."""
+
+    def __init__(self):
+        super().__init__()
+        self.alias: dict[str, str] = {}            # its paper row's own id -> the trade
+        self.bars: dict[tuple, str] = {}           # (strategy, signal candle) -> the trade
+        self.waits: set[str] = set()               # trades whose paper row has not been seen
+
+    def put(self, tid: str, f: dict) -> None:
+        self[tid] = f
+        if f.get("alias"):
+            self.alias[f["alias"]] = tid
+        if f.get("bar_t"):
+            self.bars[f["key"], int(f["bar_t"])] = tid
+        (self.waits.discard if f.get("paper_at") else self.waits.add)(tid)
+
+    def drop(self, tid: str) -> None:
+        f = self.pop(tid, None)
+        self.waits.discard(tid)
+        if f and f.get("bar_t") and self.bars.get((f["key"], int(f["bar_t"]))) == tid:
+            del self.bars[f["key"], int(f["bar_t"])]
+
+    def owner(self, p: dict) -> str | None:
+        """The trade a paper row with another id belongs to."""
+        if p["_id"] in self:
+            return None
+        return self.alias.get(p["_id"]) or (self.bars.get((_book(p), int(p["bar_t"]))) if p.get("bar_t") else None)
+
+
+_LANE: dict[str, _Lane] = {}     # desk -> its trades of the lane. Read once: only this process opens one, and it is in here
+#                                  before it is in the database
+
+
+async def _lane(db) -> _Lane:
     """The current desk's trades of the lane."""
     k = M._d().key
     if k not in _LANE:
-        got = {}
+        got = _Lane()
         async for t in M._tc(db).find({"fast.at": {"$gt": 0}}, {"fast": 1, "acct": 1, "mkt": 1, "side": 1,
                                                                 "paper_entry_t": 1}):
             f = t["fast"]
-            got[t["_id"]] = {"key": _book(t), "side": t.get("side"), "entry_t": float(t.get("paper_entry_t") or 0),
-                             **{x: f.get(x) for x in ("at", "bar_t", "alias", "paper_at")}}
+            got.put(t["_id"], {"key": _book(t), "side": t.get("side"), "entry_t": float(t.get("paper_entry_t") or 0),
+                               **{x: f.get(x) for x in ("at", "bar_t", "alias", "paper_at")}})
         _LANE.setdefault(k, got)
     return _LANE[k]
-
-
-def _index(lane: dict) -> tuple[dict, dict]:
-    return ({f["alias"]: i for i, f in lane.items() if f.get("alias")},
-            {(f["key"], int(f["bar_t"])): i for i, f in lane.items() if f.get("bar_t")})
-
-
-def _owner_of(p: dict, lane: dict, alias: dict, bars: dict) -> str | None:
-    """The lane's trade a paper row with another id belongs to."""
-    if p["_id"] in lane:
-        return None
-    return alias.get(p["_id"]) or (bars.get((_book(p), int(p["bar_t"]))) if p.get("bar_t") else None)
 
 
 def _near(f: dict, p: dict) -> bool:
@@ -233,18 +252,18 @@ async def rows(db, paper: dict) -> None:
     lane = await _lane(db)
     if not lane:
         return
-    alias, bars = _index(lane)
     was: dict[str, str] = {}
     for rid in list(paper):
-        tid = _owner_of(paper[rid], lane, alias, bars)
+        tid = lane.owner(paper[rid])
         if tid is not None:
             p = paper.pop(rid)
             if tid not in paper:
                 paper[tid] = {**p, "_id": tid}
                 was[tid] = rid
     now, waits = M._now(), M._WAITING.get(M._d().key) or {}
-    for tid, f in list(lane.items()):
-        if f.get("paper_at"):
+    for tid in list(lane.waits):
+        f = lane.get(tid)
+        if f is None:
             continue
         if tid not in paper and _alone(f, now):              # the same signal, written under another minute?
             twins = sorted((abs(p["entry_t"] - f["entry_t"]), i) for i, p in paper.items()
@@ -257,27 +276,32 @@ async def rows(db, paper: dict) -> None:
         p = paper.get(tid)
         if p is None:
             continue
-        f.update(paper_at=now, alias=was.get(tid))
+        lane.put(tid, {**f, "paper_at": now, "alias": was.get(tid)})
         await M._set_trade(db, tid, setup=p.get("setup"), **{
             "fast.paper_at": now, "fast.alias": was.get(tid),
             "fast.paper": {k: p.get(k) for k in ("entry_t", "entry", "stop", "target")}})
 
 
 def took(tid: str, p: dict) -> bool:
-    """Under the product's lock, right before a pass enters a paper row: has the lane taken this signal meanwhile?"""
-    lane = _LANE.get(M._d().key) or {}
-    if tid in lane or _owner_of(p, lane, *_index(lane)) is not None:
-        return True
-    now = M._now()
-    return tid not in (M._WAITING.get(M._d().key) or {}) and any(_alone(f, now) and _near(f, p) for f in lane.values())
+    """Under the product's lock, right before a pass enters a paper row: has the lane taken this signal meanwhile? On
+    another desk of the account too: the pass asked for that before it had the lock; the next one sees what came of it."""
+    now, me = M._now(), M._d().key
+    for d in M._peers():
+        f = (_LANE.get(d.key) or {}).get(tid)
+        if f is not None and (d.key == me or now - float(f["at"]) < JUST_S):
+            return True
+    lane = _LANE.get(me)
+    if not lane:
+        return False
+    return lane.owner(p) is not None or (tid not in (M._WAITING.get(me) or {}) and any(
+        _alone(lane[i], now) and _near(lane[i], p) for i in lane.waits))
 
 
 async def view(db, paper_rows: list) -> None:
     """The page's paper rows, each under the id of the lane's trade it belongs to."""
     lane = await _lane(db)
-    alias, bars = _index(lane)
     for p in paper_rows:
-        p["_id"] = _owner_of(p, lane, alias, bars) or p["_id"]
+        p["_id"] = lane.owner(p) or p["_id"]
 
 
 # -- the door ------------------------------------------------------------------------------------------------------------
@@ -286,7 +310,7 @@ async def view(db, paper_rows: list) -> None:
 class _Call:
     """What premium_live._enter asks of the door for one entry: may it go on to the order, and where do its marks go."""
 
-    def __init__(self, door: "Door", real: bool, marks: dict, lane: dict, acct: str):
+    def __init__(self, door: "Door", real: bool, marks: dict, lane: _Lane, acct: str):
         self.door, self.real, self.marks, self.lane, self.acct = door, real, marks, lane, acct
         self.base: dict = {}
         self.plan: dict | None = None
@@ -296,8 +320,8 @@ class _Call:
         self.base, self.plan = base, plan
         if self.real:
             base["fast"] = self.marks
-            self.lane[base["_id"]] = {"key": _book(base), "side": base["side"], "entry_t": float(base["paper_entry_t"]),
-                                      "alias": None, "paper_at": None, **{k: self.marks.get(k) for k in ("at", "bar_t")}}
+            self.lane.put(base["_id"], {"key": _book(base), "side": base["side"], "entry_t": float(base["paper_entry_t"]),
+                                        "alias": None, "paper_at": None, **{k: self.marks.get(k) for k in ("at", "bar_t")}})
             self.door.moved(base["product"])
         return self.real
 
@@ -484,6 +508,7 @@ class Door:
                         for i, fields in entries:
                             last = i
                             self.take(fields)
+                    self.redis["lane_beat"] = await r.get(STREAM + ":beat")      # when the lane last said that it lives
             except asyncio.CancelledError:
                 raise
             except Exception as exc:  # noqa: BLE001 - the 20 s copy does the work meanwhile
@@ -675,7 +700,7 @@ class Door:
                 if row.get("status") != "OPEN":
                     return "left: closed on the tab already", None, None
         lane = await _lane(db)
-        if (any(i in lane for i in ids) or (x["bar_t"] and (x["key"], int(x["bar_t"])) in _index(lane)[1])
+        if (any(i in lane for i in ids) or (x["bar_t"] and (x["key"], int(x["bar_t"])) in lane.bars)
                 or await M._tc(db).find_one({"_id": {"$in": ids}}, {"_id": 1}) or await M._deleted_decided(db, ids)):
             return "left: already decided here", None, None
         if pick.src != M.GOLD_SF:
@@ -732,8 +757,9 @@ class Door:
     @staticmethod
     async def forget(db, tid: str) -> None:
         """No order went out: unless its record was written, the signal is the copy's again."""
-        if await M._tc(db).find_one({"_id": tid}, {"_id": 1}) is None:
-            (_LANE.get(M._d().key) or {}).pop(tid, None)
+        lane = _LANE.get(M._d().key)
+        if lane is not None and await M._tc(db).find_one({"_id": tid}, {"_id": 1}) is None:
+            lane.drop(tid)
 
     async def after(self, call: _Call, x: dict, pick: M.Pick) -> float:
         """The order has been answered: the times and the patience with its paper row go on the trade."""
@@ -769,10 +795,9 @@ class Door:
     async def find(self, db, x: dict) -> dict | None:
         """The desk's trade an exit is for: by its id, by the row's own id, or a Factory one by strategy and candle."""
         lane = await _lane(db)
-        alias, bars = _index(lane)
-        ids = [x["id"], alias.get(x["id"])]
+        ids = [x["id"], lane.alias.get(x["id"])]
         if x["bar_t"]:
-            ids.append(bars.get((x["key"], int(x["bar_t"]))))
+            ids.append(lane.bars.get((x["key"], int(x["bar_t"]))))
         for i in dict.fromkeys(i for i in ids if i):
             t = await M._tc(db).find_one({"_id": i})
             if t is not None:
@@ -799,7 +824,7 @@ class Door:
     async def exit(self, desk: str, x: dict, got: float) -> str:
         db, real = self.db(), self.real(desk)
         t = await self.find(db, x)
-        if not self.closable(t, x):
+        if not self.closable(t, x) or (x["kind"] == "gone" and await db.premium_trades.find_one({"_id": x["id"]}, {"_id": 1})):
             self.n[f"{desk} {x['kind']} nothing open"] += 1
             return "left: nothing open"
         tid, sym = t["_id"], t["product"]

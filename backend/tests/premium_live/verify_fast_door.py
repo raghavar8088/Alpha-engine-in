@@ -43,6 +43,7 @@ from app.services import desk_switches, fast_door as FD  # noqa: E402
 BTC, GOLD, ETH = S.BTC, S.GOLD, V.SPECS["ETHUSD"]["id"]
 WORDS, KEY = "REAL MONEY", b"a-test-key-of-forty-characters-0123456789"
 PG = "premium_gold_desk"
+N_BOOKS = 210                                      # more steps than a pass over every desk with one signal takes
 MORE = int(os.getenv("FAST_DOOR_RACES", "1"))      # more random orders of arrival (F19), a run in the background
 FD.KEY_FILE = Path(tempfile.mkdtemp(prefix="fdoor_")) / "key"
 real_sleep = asyncio.sleep
@@ -628,6 +629,12 @@ async def main():
     check("a refused close is tried again by the desk's passes", r == ["closing: every pass tries again"] and st == "closing"
           and tr(db, m["id"])["status"] == "closed" and BTC not in fm.pos, (r, st))
 
+    m = msg("RU-06|BTCUSD")
+    n0 = len(fm.orders)
+    r = await asyncio.gather(*FD.DOOR.take(FD.pack(m, KEY)), *FD.DOOR.take(FD.pack(out_of(m), KEY)))
+    check("entry and exit read in the same moment: in, then out", r[0].startswith("live entry") and r[1] == "closed"
+          and len(fm.orders) == n0 + 2 and tr(db, m["id"])["status"] == "closed", r)
+
     async def race_exit(k: int):
         db, fm, *_ = world()
         await up(db, "crypto")
@@ -656,6 +663,11 @@ async def main():
     check("no paper row yet: closed; the paper has written it: it stays (the paper decides)", ra == ["closed"]
           and tr(db, a["id"])["close_reason"] == "the fast lane took its signal back" and rb == ["left: nothing open"]
           and tr(db, b["id"])["status"] == "open")
+    c = msg("DT-02|BTCUSD")
+    await send(c)
+    row(db, c)
+    check("its row is written, no pass has seen it yet: it stays too", await send(out_of(c, "gone")) == ["left: nothing open"]
+          and tr(db, c["id"])["status"] == "open")
     c = msg("TD-02|BTCUSD")
     row(db, c)
     await run_pass(db)
@@ -837,6 +849,30 @@ async def main():
     row(db, m)
     await run_pass(db)
     check("... and it does", tr(db, m["id"])["status"] == "open" and len(fm.orders) == 2)
+
+    async def race_books(k: int):
+        """The first book's strategy is off: the second book's pass takes the signal; at step k the owner switches the first
+        one on and the lane's message comes for it."""
+        db, fm, *_ = world(live=("premium_btc",))
+        await up(db, "crypto")
+        state(db)["pick_cfg"] = {"TH-01:BTCUSD": {"on": False}, "TH-01|BTCUSD": {"on": False}}
+        m = msg()
+        row(db, m)
+        V.advance(1)
+        m["made_at"] = V.CLOCK[0]
+
+        async def switch():
+            state(db)["pick_cfg"] = {}
+            return await send(m)
+        r, _rep = await asyncio.gather(later(k, switch), V.cyc(db))
+        await run_pass(db)
+        await run_pass(db)
+        a, b = tr(db, m["id"]), tr(db, m["id"], "premium_btc")
+        return len(fm.orders) == 1 and fm.pos[BTC]["size"] == 1 and (a is None) != (b is None), "first" if a else "second", r
+    got = [await race_books(k) for k in range(0, N_BOOKS, 1 if MORE > 1 else 3)]
+    ways = {w: sum(g[1] == w for g in got) for w in ("first", "second")}
+    check(f"two books of one account, the first one's strategy switched on in the middle of a pass, {len(got)} moments: one order",
+          all(g[0] for g in got) and min(ways.values()) >= 3, (ways, [g for g in got if not g[0]][:3]))
 
     section("F16. The same signal under a minute close by")
     db, fm, *_ = world()
@@ -1264,6 +1300,9 @@ async def readers():
                 return []
             return [(name, new)]
 
+        async def get(self, name):
+            return "1790000000" if name == FD.STREAM + ":beat" else None
+
         async def aclose(self):
             FakeRedis.closed += 1
 
@@ -1284,7 +1323,8 @@ async def readers():
         check("a new one is read once", await until(lambda: tr(db, m2["id"])) and await until(lambda: D.n["received"] == 3)
               and asked[-1][1] == f"{int(now * 1000)}-2", dict(D.n))
         await until(lambda: not D.tasks)
-        check("one order each", len(fm.orders) == 2 and D.redis["error"] is None and D.redis["ok_at"])
+        check("one order each; the status says when the lane last lived", len(fm.orders) == 2 and D.redis["error"] is None
+              and D.redis["ok_at"] and D.status()["stream"]["lane_beat"] == "1790000000", D.redis)
         check("the address is the app's own setting; every connection given up was closed", {u for u, _k in made} == {settings.redis_url}
               and FakeRedis.closed == len(made) - 1, (len(made), FakeRedis.closed))
     finally:
