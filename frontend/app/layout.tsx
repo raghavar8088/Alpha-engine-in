@@ -4,6 +4,8 @@ import SortableTables from "@/components/SortableTables";
 import LeaderboardTools from "@/components/leaderboard/LeaderboardTools";
 import ExportHost from "@/components/leaderboard/ExportPanel";
 import CommandPalette from "@/components/CommandPalette";
+import NotOnSignIn from "@/components/NotOnSignIn";
+import { SIGN_IN_GUARD } from "@/lib/signInGuard";
 import "./globals.css";
 
 export const metadata = {
@@ -24,16 +26,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){try{var t=localStorage.getItem('tradingai-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
           }}
         />
+        {/* Before any page code asks the server for data: a browser without a sign-in goes to the sign-in form. */}
+        <script dangerouslySetInnerHTML={{ __html: SIGN_IN_GUARD }} />
       </head>
       <body style={{ display: "flex" }}>
-        <SortableTables />
-        {/* Every strategy leaderboard's filter bar and Export button, and the one export panel they open (7 Dec 2026) */}
-        <LeaderboardTools />
-        <ExportHost />
-        {/* One instance for the whole app: ⌘K anywhere. Mounting it per page
-            would mean several listeners racing for the same shortcut. */}
-        <CommandPalette />
-        <Sidebar />
+        <NotOnSignIn>
+          <SortableTables />
+          {/* Every strategy leaderboard's filter bar and Export button, and the one export panel they open (7 Dec 2026) */}
+          <LeaderboardTools />
+          <ExportHost />
+          {/* One instance for the whole app: ⌘K anywhere. Mounting it per page
+              would mean several listeners racing for the same shortcut. */}
+          <CommandPalette />
+          <Sidebar />
+        </NotOnSignIn>
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
           {/* The page fills the space beside the sidebar. It used to stop at 1320px and centre itself, so on a
               wide screen or a zoomed-out browser it floated away from the sidebar with an empty band between
@@ -41,9 +47,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="app-main" style={{ flex: 1, minWidth: 0, padding: "32px 40px 0", width: "100%" }}>
             {children}
           </main>
-          <div className="app-footer-wrap" style={{ width: "100%", padding: "0 40px" }}>
-            <Footer />
-          </div>
+          <NotOnSignIn>
+            <div className="app-footer-wrap" style={{ width: "100%", padding: "0 40px" }}>
+              <Footer />
+            </div>
+          </NotOnSignIn>
         </div>
       </body>
     </html>

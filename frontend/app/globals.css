@@ -589,6 +589,15 @@ a:focus-visible {
 .sidebar .connect-cta:hover {
   filter: brightness(1.05);
 }
+.sidebar .account-link {
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--chrome-text);
+}
+.sidebar .account-link:hover {
+  color: var(--chrome-strong);
+}
 
 @media (max-width: 900px) {
   .menu-btn {

@@ -995,6 +995,8 @@ export default function Sidebar() {
           <Link href="/settings/broker" className="connect-cta">
             Connect Broker
           </Link>
+          {/* A full load, not a Link: that page asks the server whether this browser is signed in. */}
+          <a href="/login" className="account-link">Password and sign out</a>
         </div>
       </aside>
     </>

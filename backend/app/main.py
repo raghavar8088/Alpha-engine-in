@@ -1054,6 +1054,14 @@ async def require_shared_secret(request: Request, call_next):
             return JSONResponse({"detail": "Not authenticated"}, status_code=401)
     return await call_next(request)
 
+
+# App login (30 Dec 2026): calls from outside the server need a signed-in browser, the server's own jobs and containers
+# pass. Added last on purpose: whatever is added last runs first, so nothing is reached without it, not even the
+# response cache, the websocket routes or /docs. See app/core/app_login.py.
+from app.core.app_login import AppLoginMiddleware  # noqa: E402
+
+app.add_middleware(AppLoginMiddleware)
+
 app.include_router(market_data.router)
 app.include_router(broker.router)
 app.include_router(strategies.router)
