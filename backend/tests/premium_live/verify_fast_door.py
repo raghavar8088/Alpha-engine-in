@@ -57,12 +57,18 @@ def release(on: bool = True) -> None:
 
 class Slow(S.AcctDelta):
     wait = 0.0
+    busy = most = 0                                # requests under way, and the most there ever were at once
 
     async def request(self, method, path, body=None, signed=True):
-        await real_sleep(self.wait)
-        r = await super().request(method, path, body, signed)
-        await real_sleep(0)
-        return r
+        self.busy += 1
+        self.most = max(self.most, self.busy)
+        try:
+            await real_sleep(self.wait)
+            r = await super().request(method, path, body, signed)
+            await real_sleep(0)
+            return r
+        finally:
+            self.busy -= 1
 
     def changing(self) -> list:
         return [c for c in self.calls if c[0] != "GET"]
@@ -438,18 +444,18 @@ async def main():
 
     section("F5. The row and the signal in the same second, at every step of a pass: one order, one trade")
 
-    async def race(k: int, desk="crypto", m=None, setting="on"):
+    async def race(k: int, setting="on", apart=0):
         db, fm, *_ = world()
-        await up(db, desk, value=setting)
+        await up(db, "crypto", value=setting)
         m = msg()
-        row(db, m)
+        row(db, m if not apart else {**m, "entry_t": m["entry_t"] + apart, "id": m["id"].replace(str(m["entry_t"]), str(m["entry_t"] + apart))})
         V.advance(1)
         m["made_at"] = V.CLOCK[0]
-        (res, *_), _rep = await asyncio.gather(later(k, lambda: send(m)), V.cyc(db))
-        await run_pass(db)
-        await run_pass(db)
-        t = [t for t in trades(db) if t["_id"] == m["id"]]
-        ok = len(fm.orders) == 1 and len(t) == 1 and t[0]["status"] == "open" and fm.pos[BTC]["size"] == 1 and len(trades(db)) == 1 \
+        (res, *_), rep = await asyncio.gather(later(k, lambda: send(m)), V.cyc(db))
+        for _ in range(2):
+            await run_pass(db)
+        t = trades(db)
+        ok = len(fm.orders) == 1 and len(t) == 1 and t[0]["status"] == "open" and fm.pos[BTC]["size"] == 1 and "error" not in rep["crypto"] \
             and not state(db).get("mismatch") and sum(o["state"] == "pending" for o in fm.stops.values()) == 1
         return ok, res, "fast" in t[0], t[0]
     db, fm, *_ = world()
@@ -466,6 +472,12 @@ async def main():
           and all(g[2] == g[1].startswith("live entry") for g in got)
           and {g[1] for g in got if not g[2]} == {"left: already decided here"}, (lane, len(got) - lane, {g[1] for g in got if not g[2]}))
     check("the lane's trades have seen their row", all(g[3]["fast"].get("paper_at") for g in got if g[2]))
+    near = [await race(k, apart=60) for k in range(0, n + 12, 2)]
+    lane = sum(g[2] for g in near)
+    check(f"the same with the paper's row under the next minute, {len(near)} moments: one order, one record, the row found",
+          all(g[0] for g in near) and lane >= 5 and len(near) - lane >= 5 and all(g[3]["fast"].get("alias") for g in near if g[2])
+          and {g[1] for g in near if not g[2]} == {"left: the desk holds this strategy's trade of a minute close by"},
+          (lane, len(near) - lane, [(g[1], g[3]) for g in near if not g[0]][:2]))
     shadow = [await race(k, setting="shadow") for k in range(0, n + 12, 7)]
     check("the same in shadow: always the copy's one order", all(g[0] and not g[2] for g in shadow), {g[1] for g in shadow})
     print(f"        ({time.time() - t0:.1f} s)")
@@ -874,6 +886,27 @@ async def main():
     check(f"two books of one account, the first one's strategy switched on in the middle of a pass, {len(got)} moments: one order",
           all(g[0] for g in got) and min(ways.values()) >= 3, (ways, [g for g in got if not g[0]][:3]))
 
+    db, fm, *_ = world(live=("premium_btc",))
+    await up(db, "crypto")
+    state(db)["pick_cfg"] = {"TH-01|BTCUSD": {"on": False}}
+    m, real_owner, job = msg(), M._shared_owner, []
+    row(db, m)
+
+    async def asked(db_, pk, tid):
+        own = await real_owner(db_, pk, tid)
+        if M._d().key == "premium_btc" and not job:                            # the second book's pass has heard: nobody has it
+            state(db)["pick_cfg"] = {}
+            job.append(asyncio.create_task(send(m)))
+            await until(lambda: M._plock("BTCUSD").locked())                   # ... and the lane has the lock before it
+        return own
+    M._shared_owner = asked
+    rep = await V.cyc(db)
+    M._shared_owner = real_owner
+    r = await job[0]
+    await run_pass(db)
+    check("the worst case of that, step by step: the second book asked, then the lane took it on the first: one order", len(fm.orders) == 1
+          and r[0].startswith("live entry") and tr(db, m["id"], "premium_btc") is None and "error" not in rep["premium_btc"], (r, len(fm.orders)))
+
     section("F16. The same signal under a minute close by")
     db, fm, *_ = world()
     await up(db, "crypto")
@@ -922,9 +955,11 @@ async def main():
         rs = await asyncio.gather(*(send(msg(b)) for b in books))
         assert all(r[0].startswith("live entry") for r in rs), rs
         return time.monotonic() - t0
-    one = await burst("TH-01|BTCUSD")
-    four = await burst("TH-05|BTCUSD", "TD-02|BTCUSD", "DT-02|BTCUSD", "RU-06|BTCUSD")
-    check("four trades take about as long as one (one after the other: four times that)", four < 2.2 * one, (round(one, 3), round(four, 3)))
+    fm.most = 0
+    one, n1, fm.most = await burst("TH-01|BTCUSD"), fm.most, 0
+    four, n4 = await burst("TH-05|BTCUSD", "TD-02|BTCUSD", "DT-02|BTCUSD", "RU-06|BTCUSD"), fm.most
+    check("four trades of one second: their orders are under way together, not one after the other", n1 == 1 and n4 >= 3,
+          (n1, n4, f"{one:.3f} s for one, {four:.3f} s for four"))
     check("... each with its own order and stop, the account their sum", len(fm.orders) == 5 and fm.pos[BTC]["size"] == 5
           and all(leg(fm, t)["state"] == "pending" for t in trades(db)) and not M._plock("BTCUSD").locked())
     seen = []
@@ -1113,6 +1148,44 @@ async def main():
           all(g[0] for g in got), [g[1:] for g in got if not g[0]][:3])
     check("all three ways came up", min(ways.values()) >= 5, ways)
     print(f"        ({time.time() - t0:.1f} s)")
+
+    for desk in ("gold", PG):
+        db, fm, _fc, fg = world({PG: (M.DESKS["gold"].pick[("SF0181", "XAUTUSD")],)}, (PG,))
+        await up(db, desk)
+        if desk == PG:
+            state(db, "gold")["mode"] = "off"
+        f = fm if desk == "gold" else fg
+        m, real, looked, read, job = sf(), (FD.Door.tab_row, FD.rows, M._paper_sf), asyncio.Event(), asyncio.Event(), []
+
+        async def paper_sf(since, want):
+            if M._d().key == desk and not job:                                 # a pass is about to read the tab: the signal comes
+                job.append(asyncio.create_task(send(m)))
+                await asyncio.wait_for(looked.wait(), 5)
+            return await real[2](since, want)
+
+        async def tab_row(x):
+            got = await real[0](x)
+            if not looked.is_set():                                            # the door has looked: no row. Now the tab writes it
+                tab(m, "cccccccccccc")
+                looked.set()
+                await asyncio.wait_for(read.wait(), 5)                         # ... and the pass reads it, before the lane's trade is there
+            return got
+
+        async def rows(db_, paper):
+            await real[1](db_, paper)
+            if M._d().key == desk and "SF|cccccccccccc" in paper:
+                read.set()
+        FD.Door.tab_row, FD.rows, M._paper_sf = staticmethod(tab_row), rows, paper_sf
+        try:
+            rep = await V.cyc(db)
+            r = await job[0]
+        finally:
+            FD.Door.tab_row, FD.rows, M._paper_sf = staticmethod(real[0]), real[1], real[2]
+        ts = trades(db, desk)
+        check(f"the worst case, step by step, on {desk}: the door looked, the tab wrote, a pass read, the lane traded: one order",
+              r[0].startswith("live entry") and len(f.orders) == 1 and len(ts) == 1 and "error" not in rep[desk], (r, len(f.orders)))
+        await run_pass(db)
+        check("... and the next pass knows the row", len(f.orders) == 1 and trades(db, desk)[0]["fast"]["alias"] == "SF|cccccccccccc")
 
     section("F20. The sub-account's gold desk, its Factory strategies and its Premium books")
     db, fm, _fc, fg = world({PG: V._REAL_DESKS[PG].picks}, (PG,))
