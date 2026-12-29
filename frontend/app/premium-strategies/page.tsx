@@ -32,7 +32,7 @@ import { R40 } from "./topGrade4000Start";
 import { NS50 } from "./niftyScalps50Start";
 import { CUP } from "./cupidStart";
 import { STRONG } from "./strongest20Start";
-import { GOB } from "./goldOptionTop50Start";
+import { GOB, GOB20, GOB20_IDS, GOB20_NAME } from "./goldOptionTop50Start";
 import { HGG } from "./highGradeGoldData";
 import Channels20 from "./Channels20";
 import Intraday4 from "./Intraday4";
@@ -218,7 +218,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"yv" | `fut:${string}` | "btf" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
@@ -273,6 +273,8 @@ export default function PremiumStrategiesPage() {
     const gold = count("gold");
     // Gold Winners goes by its list of 30 (goldWinnersIds.ts): 8 of them are accounts of the gold futures study
     if (gold[GOLD_WINNERS]) gold[GOLD_WINNERS] = [...GOLD_WINNER_IDS].filter((id) => src[id]).length;
+    // the round-50 board shows the first twenty of the fifty gold option buyers again (goldOptionTop50Start.ts); the total above counts them once
+    if (gold[GOB]) gold[GOB20] = [...GOB20_IDS].filter((id) => src[id]).length;
     const crypto = count("crypto");
     // the Top 20 BTC Futures: the ten BTC Top Grades accounts without leverage and the ten accounts of its own
     crypto[BTF20] = Object.keys(src).filter((id) => onStudyBoard(BTF20, id, src[id])).length;
@@ -333,6 +335,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "gob20"} className={`ps-chip${goldView === "gob20" ? " on" : ""}`} onClick={() => setGoldView("gob20")}>
+            {GOB20_NAME} (new){goldBooks[GOB20] ? ` · ${goldBooks[GOB20]}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gob"} className={`ps-chip${goldView === "gob" ? " on" : ""}`} onClick={() => setGoldView("gob")}>
             Top 50 gold option buyers (new){goldBooks[GOB] ? ` · ${goldBooks[GOB]}` : ""}
@@ -672,6 +677,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="gold-g20" market="gold" summary={summary} error={error} lockStudy="gold_month_top20_10x" />
           <GoldTop20 />
+        </>
+      )}
+      {/* Top Graded Strategies: Gold Options Scalping, Round 50 (29 Dec 2026, the owner's ask and name): the twenty best of round 50. They are the
+          accounts GOB-01 to GOB-20 of the tab below, shown here as well: the live board, then their results in the study and the rules inside each. */}
+      {tab === "gold" && goldView === "gob20" && (
+        <>
+          <Segments key="gold-gob20" market="gold" summary={summary} error={error} lockStudy={GOB20} />
+          <GoldOptionTop50 summary={summary} top20 />
         </>
       )}
       {/* Top 50 gold option buyers (29 Dec 2026, the owner's ask): the first fifty accounts of the gold option study, buying Delta's XAUT options inside the

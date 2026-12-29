@@ -50,7 +50,7 @@ import { BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
 import { TBO, TBO_START } from "./top50Start";
-import { GOB, GOB_START } from "./goldOptionTop50Start";
+import { GOB, GOB20, GOB20_IDS, GOB20_NAME, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { TGS, TGS_START } from "./topGradedScalpsStart";
@@ -613,6 +613,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOB_START) ? "Starts" : "Since"} {istTime(Date.parse(GOB_START) / 1000)} IST</span>
           <span>{`These fifty accounts trade forward from ${istTime(Date.parse(GOB_START) / 1000)} IST on Delta Exchange India's real gold option quotes (XAUT), recorded every minute by the desk, ₹10,00,000 each, at most ₹50,000 a trade: they buy at the ask, sell at the bid and are out before gold's day ends. A trade shows here 3 to 8 minutes late. Nothing before the start is back-filled, and they are not proven. Their backtest and rules are below.`}</span>
+        </div>
+      ) : study === GOB20 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOB_START) ? "Starts" : "Since"} {istTime(Date.parse(GOB_START) / 1000)} IST</span>
+          <span><b>{GOB20_NAME}.</b>{` The ${GOB20_IDS.size} highest scores after round 50 of the gold option search, at most one from each of its 100 lines. They are the accounts GOB-01 to GOB-${GOB20_IDS.size} of the tab Top 50 gold option buyers, shown here as well and counted once. ₹10,00,000 each, at most ₹50,000 a trade, on Delta Exchange India's real gold option quotes (XAUT): they buy at the ask, sell at the bid and are out before gold's day ends. A trade shows here 3 to 8 minutes late. Not proven, paper only. Their backtest and rules are below.`}</span>
         </div>
       ) : study === TBO ? (
         <div className="ps-banner pd-wait" role="status">

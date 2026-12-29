@@ -1,4 +1,5 @@
 import { BTG, BTG_NORMAL, BTG_TEN } from "./btcTopGradesStart";
+import { GOB20, GOB20_IDS } from "./goldOptionTop50Start";
 import { BTF, BTF20 } from "./btcFutures20Start";
 
 // Gold Winners (25 Dec 2026, the owner: "create sub tab mention it as the Gold Winners, add these strategies for the paper trading"): the 30 gold
@@ -17,9 +18,10 @@ export const GOLD_WINNER_IDS = new Set([
   ...GOLD_WINNERS_SHARED,
 ]);
 /** Whether a strategy is on a study's board. BTC Top Grades has a board for each of its two sets; the Top 20 BTC Futures board has its ten without
- *  leverage and the ten accounts of its own. */
+ *  leverage and the ten accounts of its own; the twenty best gold option buyers of round 50 are the first twenty of the fifty again, by their list. */
 export const onStudyBoard = (study: string, id: string, source: string | undefined) =>
   (study === GOLD_WINNERS ? GOLD_WINNER_IDS.has(id)
+    : study === GOB20 ? GOB20_IDS.has(id)
     : study === BTG_NORMAL || study === BTG_TEN ? source === BTG && id.endsWith("-10X") === (study === BTG_TEN)
     : study === BTF20 ? source === BTF || (source === BTG && !id.endsWith("-10X"))
       : (source ?? "other") === study);

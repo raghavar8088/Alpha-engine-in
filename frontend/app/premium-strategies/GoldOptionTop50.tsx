@@ -3,14 +3,14 @@
 // Top 50 gold option buyers (29 Dec 2026, the owner's ask): the first fifty accounts of the study "every day in profit" with gold options on Delta.
 // Their paper accounts (source gold_option_top50, premium-paper-service/gold_options50) show on the live board above this; here are each one's results
 // in the study, on the years it was searched on and on prices it had not seen, and the rules inside it. Data: ./goldOptionTop50Data.ts. Paper only:
-// nothing here can place an order.
+// nothing here can place an order. `top20`: the same for the first twenty only, under the tab "Top Graded Strategies: Gold Options Scalping, Round 50".
 import { useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { inr, istTime, tone } from "./format";
 import type { Summary } from "./PaperDesk";
 import { GOB_ACCOUNTS, GOB_PARTS, type GobResult } from "./goldOptionTop50Data";
-import { GOB, GOB_START } from "./goldOptionTop50Start";
+import { GOB, GOB20_IDS, GOB_START } from "./goldOptionTop50Start";
 
 const CAPITAL = 1_000_000;
 const COLUMNS = ["Rule", "Signal", "Buys", "Only when", "Option", "Sells at the first of these"];
@@ -18,12 +18,17 @@ const START_IST = `${istTime(Date.parse(GOB_START) / 1000)} IST`;
 const pc = (x: number, d = 1) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d })}%`;
 const money = (x: number, capital: number, d = 1) => `${inr(x)} (${pc((x / capital) * 100, d)})`;
 type Period = 3 | 4 | 5;
-const sum = (k: Period, f: (r: GobResult) => number) => GOB_ACCOUNTS.reduce((n, a) => n + f(a[k]), 0);
+type Accounts = typeof GOB_ACCOUNTS;
+const TOP20 = GOB_ACCOUNTS.filter((a) => GOB20_IDS.has(a[0]));
+const sum = (all: Accounts, k: Period, f: (r: GobResult) => number) => all.reduce((n, a) => n + f(a[k]), 0);
 const PERIODS: [Period, string, string][] = [
   [3, "2023 and 2024", "picked on these years"], [4, "2025", "not seen by the search"], [5, "Delta's own prices", "24 Jul – 18 Dec 2026, not seen"],
 ];
 const lost = (k: Period) => GOB_ACCOUNTS.filter((a) => a[k][0] < 0).length;
-const both = GOB_ACCOUNTS.filter((a) => a[4][0] > 0 && a[5][0] > 0).map((a) => a[0]);
+const idsOf = (all: Accounts, ok: (a: Accounts[number]) => boolean) => all.filter(ok).map((a) => a[0]);
+const both = (all: Accounts) => idsOf(all, (a) => a[4][0] > 0 && a[5][0] > 0);
+/** "1 of the 20 made a profit (GOB-11)" */
+const made = (k: Period) => { const won = idsOf(TOP20, (a) => a[k][0] > 0); return `${won.length || "none"} of the ${TOP20.length} made a profit${won.length ? ` (${won.join(", ")})` : ""}`; };
 
 function Result({ r }: { r: GobResult }) {
   const [net, won, gone] = r;
@@ -35,25 +40,27 @@ function Result({ r }: { r: GobResult }) {
   );
 }
 
-export default function GoldOptionTop50({ summary }: { summary: Summary | null }) {
+export default function GoldOptionTop50({ summary, top20 }: { summary: Summary | null; top20?: boolean }) {
+  const all = top20 ? TOP20 : GOB_ACCOUNTS, few = top20 ? "twenty" : "fifty";
   const [n, setN] = useState(0);
   const rules = useRef<HTMLDivElement>(null);
   const live = useMemo(() => new Map((summary?.accounts ?? []).filter((a) => a.source === GOB).map((a) => [a.id, a])), [summary]);
-  const one = GOB_ACCOUNTS[n];
+  const one = all[n];
   const open = (i: number) => {
     setN(i);
     rules.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return (
     <div className="gob">
-      <GlassPanel title="Backtest of the fifty accounts" note="gold options on Delta · ₹10,00,000 each">
-        <p className="gob-p">{`These are the first fifty accounts of the search for gold option buying with a profit on every trading day (28 Dec 2026). Each runs up to five rules, pays at most ₹50,000 for a trade and sells before gold's day ends. Paper trading from ${START_IST}.`}</p>
+      <GlassPanel title={`Backtest of the ${few} accounts`} note="gold options on Delta · ₹10,00,000 each">
+        <p className="gob-p">{`${top20 ? "These are the 20 highest scores after round 50" : "These are the first fifty accounts"} of the search for gold option buying with a profit on every trading day (28 Dec 2026)${top20 ? ", at most one from each of its 100 lines" : ""}. Each runs up to five rules, pays at most ₹50,000 for a trade and sells before gold's day ends. Paper trading from ${START_IST}.`}</p>
         <ul className="gob-notes">
-          <li><b>Not proven.</b> {`They were picked as the best of 25 lakh versions on 2023 and 2024, so those returns are fitted to the past. ${lost(4)} of the fifty lost money in 2025 and ${lost(5)} at Delta's own prices of 2026. Only ${both.join(", ")} made money in both.`}</li>
-          <li><b>They win most days and still lose money.</b> They take small profits: in 2025 one lost day cost as much as nine won days. At the prices the desk recorded from 14 to 28 December they won 83% of their days, yet lost ₹11.8 lakh together, almost all of it on 23 December.</li>
+          {top20 && <li><b>{`The same accounts as ${TOP20[0][0]} to ${TOP20[TOP20.length - 1][0]}`}</b>{" in the tab Top 50 gold option buyers, shown here as well. Nothing is counted twice."}</li>}
+          <li><b>Not proven.</b> {top20 ? `The search saw 2023 and 2024, so the returns of those years are fitted to the past, and their option prices are calculated. In 2025, ${made(4)}. At Delta's real prices from 24 July to 18 December 2026, ${made(5)}. ${both(TOP20).length ? both(TOP20).join(", ") : "None"} made money in both.` : `They were picked as the best of 25 lakh versions on 2023 and 2024, so those returns are fitted to the past. ${lost(4)} of the fifty lost money in 2025 and ${lost(5)} at Delta's own prices of 2026. Only ${both(GOB_ACCOUNTS).join(", ")} made money in both.`}</li>
+          <li><b>They win most days and still lose money.</b> They take small profits: in 2025 one lost day cost as much as nine won days. At the prices the desk recorded from 14 to 28 December they won {top20 ? "86% of their days, yet lost ₹4.5 lakh together (2.3% of their money): 23 December alone cost ₹5.35 lakh (2.7%)." : "83% of their days, yet lost ₹11.8 lakh together, almost all of it on 23 December."}</li>
           <li>{"Delta has had gold options only since 24 July 2026. The option prices of 2023 to 2025 are worked out from gold's real prices."}</li>
           <li>{"The paper accounts buy at Delta's ask, sell at the bid and pay its fees with tax. The desk works them out every five minutes, so a trade shows here 3 to 8 minutes late."}</li>
-          <li>The fifty share many rules, so they often win and lose on the same days.</li>
+          <li>{`The ${few} share many rules, so they often win and lose on the same days.`}</li>
           <li>Paper only: these accounts place no real orders.</li>
         </ul>
         <ScrollBox className="ps-scroll">
@@ -68,7 +75,7 @@ export default function GoldOptionTop50({ summary }: { summary: Summary | null }
               </tr>
             </thead>
             <tbody>
-              {GOB_ACCOUNTS.map((a, i) => {
+              {all.map((a, i) => {
                 const acct = live.get(a[0]);
                 const pnl = acct ? acct.equity - acct.capital : 0;
                 return (
@@ -95,7 +102,7 @@ export default function GoldOptionTop50({ summary }: { summary: Summary | null }
                 <th scope="row">Average account</th>
                 <td />
                 {PERIODS.map(([k]) => (
-                  <Result key={k} r={[sum(k, (r) => r[0]) / GOB_ACCOUNTS.length, sum(k, (r) => r[1]), sum(k, (r) => r[2]), 0, 0, 0]} />
+                  <Result key={k} r={[sum(all, k, (r) => r[0]) / all.length, sum(all, k, (r) => r[1]), sum(all, k, (r) => r[2]), 0, 0, 0]} />
                 ))}
                 <td />
                 <td />
@@ -110,7 +117,7 @@ export default function GoldOptionTop50({ summary }: { summary: Summary | null }
           <label className="gob-pick">
             {"Account "}
             <select value={n} onChange={(e) => setN(Number(e.target.value))}>
-              {GOB_ACCOUNTS.map((a, i) => <option key={a[0]} value={i}>{a[0]}</option>)}
+              {all.map((a, i) => <option key={a[0]} value={i}>{a[0]}</option>)}
             </select>
           </label>
           <p className="gob-p"><b>{"The account's own limits: "}</b>{`${one[2]}. If several rules want to buy, the earlier signal goes first.`}</p>
