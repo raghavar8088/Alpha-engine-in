@@ -270,7 +270,8 @@ def _start_of(mk: str, acct=None) -> datetime:
         return datetime.fromtimestamp(_ST.GOLDFUT_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "HGG", None):   # the High Grade Gold accounts: their own start
         import settings as _ST
-        return datetime.fromtimestamp(_ST.HGG_MORE_START_T if acct.id in getattr(C, "HGG_MORE", ()) else _ST.HGG_START_T, timezone.utc)
+        return datetime.fromtimestamp(_ST.HGG_R2405_START_T if acct.id in getattr(C, "HGG_R2405", ()) else
+                                      _ST.HGG_MORE_START_T if acct.id in getattr(C, "HGG_MORE", ()) else _ST.HGG_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "GOLD20", None):  # the gold month's top 20 at 10x: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.GOLD20_START_T, timezone.utc)

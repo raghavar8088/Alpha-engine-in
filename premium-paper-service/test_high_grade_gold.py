@@ -1,6 +1,6 @@
 """The High Grade Gold accounts (catalog.HGG, high_grade_gold.py) through the desk's own plumbing, replaying recorded days a few minutes at a time, the way
 the desk meets them, into a throwaway in-memory database:
-    HGG_TEST_DATA=<a copy of the desk's data folder: min1/DELTA_XAUTUSD, funding> python test_high_grade_gold.py [--more: accounts 11 to 20]
+    HGG_TEST_DATA=<a copy of the desk's data folder: min1/DELTA_XAUTUSD, funding> python test_high_grade_gold.py [--more: accounts 11 to 20, --r2405: accounts 21 to 40]
 Needs mongomock. Paper only: nothing here touches the real ledger."""
 import importlib
 import json
@@ -23,7 +23,7 @@ START = os.getenv("HGG_TEST_START", "2026-12-20T23:00:00+00:00")
 TMP = Path(tempfile.mkdtemp(prefix="premium_hgg_"))
 for sub in ("min1/DELTA_XAUTUSD", "funding"):                         # its own copy: nothing is written into the desk's data
     shutil.copytree(Path(SRC) / sub, TMP / "data" / sub, ignore=shutil.ignore_patterns("*.tmp*"))
-os.environ.update(PREMIUM_DATA_DIR=str(TMP / "data"), PREMIUM_HGG_START=START, PREMIUM_HGG_MORE_START=START)
+os.environ.update(PREMIUM_DATA_DIR=str(TMP / "data"), PREMIUM_HGG_START=START, PREMIUM_HGG_MORE_START=START, PREMIUM_HGG_R2405_START=START)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 if sys.platform == "win32":
     sys.modules.setdefault("resource", types.SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _w: types.SimpleNamespace(ru_maxrss=0)))
@@ -39,7 +39,7 @@ import runner as R  # noqa: E402
 import segments as SG  # noqa: E402
 import settings as S  # noqa: E402
 
-NAME = "high_grade_gold_more" if "--more" in sys.argv else "high_grade_gold"
+NAME = "high_grade_gold_r2405" if "--r2405" in sys.argv else "high_grade_gold_more" if "--more" in sys.argv else "high_grade_gold"
 G = importlib.import_module(NAME)
 X = getattr(G, "E", G)                                               # accounts 11 to 20 run on a second copy of the first ten's engine
 ok = True
@@ -51,7 +51,7 @@ def check(name, cond, detail=""):
     ok = ok and bool(cond)
 
 
-acc = [a for a in C.ACCOUNTS if a.source == C.HGG and (a.id in C.HGG_MORE) == ("--more" in sys.argv)]
+acc = [a for a in C.ACCOUNTS if a.source == C.HGG and (a.id in C.HGG_MORE) == ("--more" in sys.argv) and (a.id in C.HGG_R2405) == ("--r2405" in sys.argv)]
 check("ten accounts on Delta's gold", tuple(a.id for a in acc) == G.IDS and all(a.books == (("XAUTUSD", "1x"),) for a in acc))
 check("ids unique across the desk", len(C.BY_ID) == len(C.ACCOUNTS), str(len(C.ACCOUNTS)))
 check("they start at HGG_START_T with Rs 10 lakh", all(SG._start_of("XAUTUSD", a).timestamp() == S.HGG_START_T and C.ACCOUNT_CAPITAL.get(a.id, S.CAPITAL) == 1_000_000 for a in acc))

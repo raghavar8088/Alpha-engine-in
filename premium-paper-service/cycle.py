@@ -1500,8 +1500,10 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     hgg = [b for b in books if b[0].source == getattr(C, "HGG", None)]
     if hgg:
         more = getattr(C, "HGG_MORE", ())             # accounts 11 to 20: a state of their own, so neither ten can stop the other
-        n_docs += _run_hgg(db, [b for b in hgg if b[0].id not in more], errors, touched)
+        r2405 = getattr(C, "HGG_R2405", ())           # accounts 21 to 40, the twenty of round 2,405: likewise
+        n_docs += _run_hgg(db, [b for b in hgg if b[0].id not in more and b[0].id not in r2405], errors, touched)
         n_docs += _run_hgg(db, [b for b in hgg if b[0].id in more], errors, touched, "high_grade_gold_more")
+        n_docs += _run_hgg(db, [b for b in hgg if b[0].id in r2405], errors, touched, "high_grade_gold_r2405")
     ttt = [b for b in books if b[0].source == getattr(C, "TTT", None)]
     if ttt:
         n_docs += _run_ttt(db, ttt, errors, touched)
@@ -1915,7 +1917,7 @@ def _run_hgg(db, books, errors: dict, touched: set, name: str = "high_grade_gold
     """The High Grade Gold accounts on Delta's XAUTUSD (high_grade_gold.py, 26 Dec 2026), flat until settings.HGG_START_T. All ten go on from one kept
     state (premium_meta "high_grade_gold"): the trades are written first and the state last, so a pass that breaks off is simply done again. A trade
     seen later than YC2_LATE_S is not taken. Its own function, so a fault here stops no other book. name: the module, its state and its folder;
-    "high_grade_gold_more" runs accounts 11 to 20 the same way (29 Dec 2026)."""
+    "high_grade_gold_more" runs accounts 11 to 20 the same way (29 Dec 2026), "high_grade_gold_r2405" accounts 21 to 40 (30 Dec 2026)."""
     import importlib
     import json
     if not books:
@@ -1925,7 +1927,7 @@ def _run_hgg(db, books, errors: dict, touched: set, name: str = "high_grade_gold
         import cci_versions as CV
         import settings as _ST
         HG = importlib.import_module(name)
-        start_t = _ST.HGG_START_T if name == "high_grade_gold" else _ST.HGG_MORE_START_T
+        start_t = {"high_grade_gold": _ST.HGG_START_T, "high_grade_gold_more": _ST.HGG_MORE_START_T, "high_grade_gold_r2405": _ST.HGG_R2405_START_T}[name]
         if t0 < start_t + 60:                         # flat until its start
             return 0
         kept = db.premium_meta.find_one({"_id": HG.STATE_ID})

@@ -55,7 +55,7 @@ const BtcYoutube = dynamic(() => import("./BtcYoutube"), { ssr: false, loading: 
 const TripleT = dynamic(() => import("./TripleT"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Triple T backtest…</p> });
 // Top 50 gold option buyers on Delta (29 Dec 2026, the owner's ask): fifty paper accounts, their results in the study and the rules inside each.
 const GoldOptionTop50 = dynamic(() => import("./GoldOptionTop50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the fifty…</p> });
-const HighGradeGold = dynamic(() => import("./HighGradeGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the twenty…</p> });
+const HighGradeGold = dynamic(() => import("./HighGradeGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the forty…</p> });
 const GoldWinners = dynamic(() => import("./GoldWinners"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the winners&apos; tables…</p> });
 const GoldFutures = dynamic(() => import("./GoldFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest tables at 10x…</p> });
 const GoldTuned10 = dynamic(() => import("./GoldTuned10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest at 10x…</p> });
