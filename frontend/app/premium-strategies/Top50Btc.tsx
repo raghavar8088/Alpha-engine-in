@@ -23,7 +23,7 @@ type Acc = {
 type File = { rules: Rule[]; accounts: Acc[] };
 type OwnDays = { won: number; lost: number; flat: number };
 
-const VERSION = "48050c6f";
+const VERSION = "3d527893";
 let asked: Promise<File> | null = null;
 const load = () => (asked ??= fetch(`/top50btc/top50.json?v=${VERSION}`)
   .then((r) => { if (!r.ok) throw new Error(`The tests' file could not be read (${r.status}).`); return r.json() as Promise<File>; })
@@ -115,7 +115,7 @@ export default function Top50Btc({ summary }: { summary: Summary | null }) {
             </tbody>
           </table>
         </ScrollBox>
-        <p className="ps-foot">Bought at the option&apos;s price plus the bid/ask gap of that time, with today&apos;s Delta fees and GST. No borrowed money: the full premium is paid. The version name says which of the ten first strategies it comes from (F), the round (R) and its parent&apos;s place (P).</p>
+        <p className="ps-foot">Bought at the option&apos;s price plus the bid/ask gap of that time, with today&apos;s Delta fees and GST. No borrowed money: the full premium is paid. The version name says which of the ten first strategies it comes from (F), the round (R) and its parent&apos;s place (P). Test results corrected on 29 Dec 2026: some old option prices had stood still in Delta&apos;s records, mostly from July 2023 to July 2024, and made 2024 look better than it was.</p>
       </GlassPanel>
       <div className="ps-chips" role="tablist" aria-label="Year of the monthly table">
         {YEARS.map((x) => (
