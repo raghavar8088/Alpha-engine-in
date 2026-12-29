@@ -32,6 +32,7 @@ import { R40 } from "./topGrade4000Start";
 import { NS50 } from "./niftyScalps50Start";
 import { CUP } from "./cupidStart";
 import { STRONG } from "./strongest20Start";
+import { GR70, GR70_NAME } from "./goldOptionR70Start";
 import { GOB, GOB20, GOB20_IDS, GOB20_NAME } from "./goldOptionTop50Start";
 import { HGG } from "./highGradeGoldData";
 import Channels20 from "./Channels20";
@@ -56,7 +57,7 @@ const BtcYoutube200 = dynamic(() => import("./BtcYoutube200"), { ssr: false, loa
 const BtcYoutube = dynamic(() => import("./BtcYoutube"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin strategies&apos; tables…</p> });
 const TripleT = dynamic(() => import("./TripleT"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Triple T backtest…</p> });
 // Top 50 gold option buyers on Delta (29 Dec 2026, the owner's ask): fifty paper accounts, their results in the study and the rules inside each.
-const GoldOptionTop50 = dynamic(() => import("./GoldOptionTop50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the fifty…</p> });
+const GoldOptionTop50 = dynamic(() => import("./GoldOptionTop50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest…</p> });
 const HighGradeGold = dynamic(() => import("./HighGradeGold"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the eighty…</p> });
 const GoldWinners = dynamic(() => import("./GoldWinners"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the winners&apos; tables…</p> });
 const GoldFutures = dynamic(() => import("./GoldFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest tables at 10x…</p> });
@@ -218,7 +219,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gr70" | "gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"yv" | `fut:${string}` | "btf" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
@@ -335,6 +336,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "gr70"} className={`ps-chip${goldView === "gr70" ? " on" : ""}`} onClick={() => setGoldView("gr70")}>
+            {GR70_NAME} (new){goldBooks[GR70] ? ` · ${goldBooks[GR70]}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gob20"} className={`ps-chip${goldView === "gob20" ? " on" : ""}`} onClick={() => setGoldView("gob20")}>
             {GOB20_NAME} (new){goldBooks[GOB20] ? ` · ${goldBooks[GOB20]}` : ""}
@@ -679,12 +683,20 @@ export default function PremiumStrategiesPage() {
           <GoldTop20 />
         </>
       )}
+      {/* Top Graded Strategies: Gold Options Scalping, Round 70 (30 Dec 2026, the owner's ask): the ten best after round 70 of the same search, ten accounts of
+          their own: the live board, then their results in the study and the rules inside each. */}
+      {tab === "gold" && goldView === "gr70" && (
+        <>
+          <Segments key="gold-gr70" market="gold" summary={summary} error={error} lockStudy={GR70} />
+          <GoldOptionTop50 summary={summary} board="r70" />
+        </>
+      )}
       {/* Top Graded Strategies: Gold Options Scalping, Round 50 (29 Dec 2026, the owner's ask and name): the twenty best of round 50. They are the
           accounts GOB-01 to GOB-20 of the tab below, shown here as well: the live board, then their results in the study and the rules inside each. */}
       {tab === "gold" && goldView === "gob20" && (
         <>
           <Segments key="gold-gob20" market="gold" summary={summary} error={error} lockStudy={GOB20} />
-          <GoldOptionTop50 summary={summary} top20 />
+          <GoldOptionTop50 summary={summary} board="r50" />
         </>
       )}
       {/* Top 50 gold option buyers (29 Dec 2026, the owner's ask): the first fifty accounts of the gold option study, buying Delta's XAUT options inside the

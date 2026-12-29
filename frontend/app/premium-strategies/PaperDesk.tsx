@@ -18,6 +18,7 @@ import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskTag";
+import { GR70, GR70_NAME } from "./goldOptionR70Start";
 import { GOB20, GOB20_NAME } from "./goldOptionTop50Start";
 
 export type MarketPnl = { market: string; trades: number; pnl: number };
@@ -68,6 +69,7 @@ SOURCE_LABEL.gold_winners_10x = "Gold Winners";
 SOURCE_LABEL.high_grade_gold = "High Grade Gold Strategies";
 SOURCE_LABEL.gold_option_top50 = "Top 50 gold option buyers (Delta)";      // GOB: goldOptionTop50Start.ts
 SOURCE_LABEL[GOB20] = GOB20_NAME;      // a board of GOB-01 to GOB-20, no accounts of its own
+SOURCE_LABEL[GR70] = GR70_NAME;
 SOURCE_LABEL.pr12_trend = "PR-12 with the daily trend (gold)";
 SOURCE_LABEL.j08_versions = "J08 best 10 versions";
 SOURCE_LABEL.nd186_versions = "ND-186 + 27 versions (NIFTY options)";

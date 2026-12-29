@@ -3,18 +3,20 @@
 // Top 50 gold option buyers (29 Dec 2026, the owner's ask): the first fifty accounts of the study "every day in profit" with gold options on Delta.
 // Their paper accounts (source gold_option_top50, premium-paper-service/gold_options50) show on the live board above this; here are each one's results
 // in the study, on the years it was searched on and on prices it had not seen, and the rules inside it. Data: ./goldOptionTop50Data.ts. Paper only:
-// nothing here can place an order. `top20`: the same for the first twenty only, under the tab "Top Graded Strategies: Gold Options Scalping, Round 50".
-import { useMemo, useRef, useState } from "react";
+// nothing here can place an order. board="r50": the first twenty of them again, under the tab "Top Graded Strategies: Gold Options Scalping, Round 50";
+// board="r70": the ten best after round 70 (30 Dec 2026), accounts of their own (source gold_option_r70, gold_options70), data ./goldOptionR70Data.ts.
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { inr, istTime, tone } from "./format";
 import type { Summary } from "./PaperDesk";
-import { GOB_ACCOUNTS, GOB_PARTS, type GobResult } from "./goldOptionTop50Data";
+import { GR70_ACCOUNTS, GR70_PARTS } from "./goldOptionR70Data";
+import { GR70, GR70_START } from "./goldOptionR70Start";
+import { GOB_ACCOUNTS, GOB_PARTS, type GobPart, type GobResult } from "./goldOptionTop50Data";
 import { GOB, GOB20_IDS, GOB_START } from "./goldOptionTop50Start";
 
 const CAPITAL = 1_000_000;
 const COLUMNS = ["Rule", "Signal", "Buys", "Only when", "Option", "Sells at the first of these"];
-const START_IST = `${istTime(Date.parse(GOB_START) / 1000)} IST`;
 const pc = (x: number, d = 1) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d })}%`;
 const money = (x: number, capital: number, d = 1) => `${inr(x)} (${pc((x / capital) * 100, d)})`;
 type Period = 3 | 4 | 5;
@@ -28,7 +30,33 @@ const lost = (k: Period) => GOB_ACCOUNTS.filter((a) => a[k][0] < 0).length;
 const idsOf = (all: Accounts, ok: (a: Accounts[number]) => boolean) => all.filter(ok).map((a) => a[0]);
 const both = (all: Accounts) => idsOf(all, (a) => a[4][0] > 0 && a[5][0] > 0);
 /** "1 of the 20 made a profit (GOB-11)" */
-const made = (k: Period) => { const won = idsOf(TOP20, (a) => a[k][0] > 0); return `${won.length || "none"} of the ${TOP20.length} made a profit${won.length ? ` (${won.join(", ")})` : ""}`; };
+const made = (all: Accounts, k: Period) => { const won = idsOf(all, (a) => a[k][0] > 0); return `${won.length || "none"} of the ${all.length} made a profit${won.length ? ` (${won.join(", ")})` : ""}`; };
+const fitted = (all: Accounts) => `The search saw 2023 and 2024, so the returns of those years are fitted to the past, and their option prices are calculated. In 2025, ${made(all, 4)}. At Delta's real prices from 24 July to 18 December 2026, ${made(all, 5)}. ${both(all).join(", ") || "None"} made money in both.`;
+
+/** lead: what these accounts are; first: notes before the others; proven, lose: what follows "Not proven." and "one lost day cost as much as". */
+type Board = { all: Accounts; parts: GobPart[]; source: string; start: string; few: string; lead: string; first?: ReactNode; proven: string; lose: string };
+const BOARDS: Record<"top50" | "r50" | "r70", Board> = {
+  top50: {
+    all: GOB_ACCOUNTS, parts: GOB_PARTS, source: GOB, start: GOB_START, few: "fifty",
+    lead: "These are the first fifty accounts of the search for gold option buying with a profit on every trading day (28 Dec 2026).",
+    proven: `They were picked as the best of 25 lakh versions on 2023 and 2024, so those returns are fitted to the past. ${lost(4)} of the fifty lost money in 2025 and ${lost(5)} at Delta's own prices of 2026. Only ${both(GOB_ACCOUNTS).join(", ")} made money in both.`,
+    lose: "nine won days. At the prices the desk recorded from 14 to 28 December they won 83% of their days, yet lost ₹11.8 lakh together, almost all of it on 23 December.",
+  },
+  r50: {
+    all: TOP20, parts: GOB_PARTS, source: GOB, start: GOB_START, few: "twenty",
+    lead: "These are the 20 highest scores after round 50 of the search for gold option buying with a profit on every trading day (28 Dec 2026), at most one from each of its 100 lines.",
+    first: <li><b>{`The same accounts as ${TOP20[0][0]} to ${TOP20[TOP20.length - 1][0]}`}</b>{" in the tab Top 50 gold option buyers, shown here as well. Nothing is counted twice."}</li>,
+    proven: fitted(TOP20),
+    lose: "nine won days. At the prices the desk recorded from 14 to 28 December they won 86% of their days, yet lost ₹4.5 lakh together (2.3% of their money): 23 December alone cost ₹5.35 lakh (2.7%).",
+  },
+  r70: {
+    all: GR70_ACCOUNTS, parts: GR70_PARTS, source: GR70, start: GR70_START, few: "ten",
+    lead: "These are the 10 highest scores after round 70 of the search for gold option buying with a profit on every trading day (30 Dec 2026), at most one from each of its 100 lines.",
+    first: <li><b>Twenty more rounds did not help.</b>{" In 2025, which the search had not seen, the middle account of these ten lost ₹1.81 lakh (18.1%); the middle one of round 50's ten lost ₹0.90 lakh (9.0%)."}</li>,
+    proven: fitted(GR70_ACCOUNTS),
+    lose: "eleven won days. At the prices the desk recorded from 14 to 28 December they won 86% of their days, yet lost ₹1.41 lakh together (1.4% of their money): 23 December alone cost ₹1.84 lakh (1.8%).",
+  },
+};
 
 function Result({ r }: { r: GobResult }) {
   const [net, won, gone] = r;
@@ -40,11 +68,11 @@ function Result({ r }: { r: GobResult }) {
   );
 }
 
-export default function GoldOptionTop50({ summary, top20 }: { summary: Summary | null; top20?: boolean }) {
-  const all = top20 ? TOP20 : GOB_ACCOUNTS, few = top20 ? "twenty" : "fifty";
+export default function GoldOptionTop50({ summary, board = "top50" }: { summary: Summary | null; board?: keyof typeof BOARDS }) {
+  const { all, parts, source, start, few, lead, first, proven, lose } = BOARDS[board];
   const [n, setN] = useState(0);
   const rules = useRef<HTMLDivElement>(null);
-  const live = useMemo(() => new Map((summary?.accounts ?? []).filter((a) => a.source === GOB).map((a) => [a.id, a])), [summary]);
+  const live = useMemo(() => new Map((summary?.accounts ?? []).filter((a) => a.source === source).map((a) => [a.id, a])), [summary, source]);
   const one = all[n];
   const open = (i: number) => {
     setN(i);
@@ -53,11 +81,11 @@ export default function GoldOptionTop50({ summary, top20 }: { summary: Summary |
   return (
     <div className="gob">
       <GlassPanel title={`Backtest of the ${few} accounts`} note="gold options on Delta · ₹10,00,000 each">
-        <p className="gob-p">{`${top20 ? "These are the 20 highest scores after round 50" : "These are the first fifty accounts"} of the search for gold option buying with a profit on every trading day (28 Dec 2026)${top20 ? ", at most one from each of its 100 lines" : ""}. Each runs up to five rules, pays at most ₹50,000 for a trade and sells before gold's day ends. Paper trading from ${START_IST}.`}</p>
+        <p className="gob-p">{`${lead} Each runs up to five rules, pays at most ₹50,000 for a trade and sells before gold's day ends. Paper trading from ${istTime(Date.parse(start) / 1000)} IST.`}</p>
         <ul className="gob-notes">
-          {top20 && <li><b>{`The same accounts as ${TOP20[0][0]} to ${TOP20[TOP20.length - 1][0]}`}</b>{" in the tab Top 50 gold option buyers, shown here as well. Nothing is counted twice."}</li>}
-          <li><b>Not proven.</b> {top20 ? `The search saw 2023 and 2024, so the returns of those years are fitted to the past, and their option prices are calculated. In 2025, ${made(4)}. At Delta's real prices from 24 July to 18 December 2026, ${made(5)}. ${both(TOP20).length ? both(TOP20).join(", ") : "None"} made money in both.` : `They were picked as the best of 25 lakh versions on 2023 and 2024, so those returns are fitted to the past. ${lost(4)} of the fifty lost money in 2025 and ${lost(5)} at Delta's own prices of 2026. Only ${both(GOB_ACCOUNTS).join(", ")} made money in both.`}</li>
-          <li><b>They win most days and still lose money.</b> They take small profits: in 2025 one lost day cost as much as nine won days. At the prices the desk recorded from 14 to 28 December they won {top20 ? "86% of their days, yet lost ₹4.5 lakh together (2.3% of their money): 23 December alone cost ₹5.35 lakh (2.7%)." : "83% of their days, yet lost ₹11.8 lakh together, almost all of it on 23 December."}</li>
+          <li><b>Not proven.</b>{` ${proven}`}</li>
+          {first}
+          <li><b>They win most days and still lose money.</b>{` They take small profits: in 2025 one lost day cost as much as ${lose}`}</li>
           <li>{"Delta has had gold options only since 24 July 2026. The option prices of 2023 to 2025 are worked out from gold's real prices."}</li>
           <li>{"The paper accounts buy at Delta's ask, sell at the bid and pay its fees with tax. The desk works them out every five minutes, so a trade shows here 3 to 8 minutes late."}</li>
           <li>{`The ${few} share many rules, so they often win and lose on the same days.`}</li>
@@ -133,8 +161,8 @@ export default function GoldOptionTop50({ summary, top20 }: { summary: Summary |
                 {one[6].map((p, i) => (
                   <tr key={`${n}-${i}`}>
                     <td>{i + 1}</td>
-                    <td className="gob-w"><b>{GOB_PARTS[p][0]}</b></td>
-                    {GOB_PARTS[p].slice(1).map((x, j) => <td key={j} className="gob-w">{x}</td>)}
+                    <td className="gob-w"><b>{parts[p][0]}</b></td>
+                    {parts[p].slice(1).map((x, j) => <td key={j} className="gob-w">{x}</td>)}
                   </tr>
                 ))}
               </tbody>
