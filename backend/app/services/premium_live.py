@@ -218,7 +218,7 @@ APP_STOP_PRODUCTS (XAUTUSD; bitcoin and ether unchanged):
   watched by this server (legs.stop_app), like every target there. A new trade's stop rests on Delta while there is room
   (and is watched when Delta refuses it for the 100 orders, never closed for that); each cycle the rotation puts the
   watched stops that come near onto Delta and takes far ones off (ROTATE_HYST, at most ROTATE_PER_CYCLE each way);
-- the watcher (watch(), beside loop()) keeps Delta's l1_orderbook stream and every WATCH_POLL_S looks at every open
+- the watcher (watch(), beside loop()) keeps Delta's ob_l1 stream (l1_orderbook until 30 Dec 2026) and every WATCH_POLL_S looks at every open
   trade: a watched target or stop reached - judged on the highest / lowest bid and ask since its last look, so a spike
   counts - or the price GAP_HOLD_S past a resting stop's limit (a stop-limit Delta would not fill) closes the trade at
   the market at once. When the stream is silent it reads the REST ticker; the desk passes check the same every pass;
@@ -516,8 +516,11 @@ SAFETY_BUFFER = 0.005          # the safety stop sits this share beyond the fart
 SAFETY_MOVE = 0.0025           # ... and is moved only when that level changes by more than this share (or the size or side)
 WATCH_POLL_S = 1.0             # the watcher checks every open trade's stop and target this often
 WATCH_TRADES_TTL_S = 2.0       # ... reading the open trades from the database at most this often
-STREAM_STALE_S = 4.0           # Delta's live quote stream silent this long: the watcher reads the REST ticker instead
-WS_URL = os.getenv("DELTA_WS_URL", "wss://socket.india.delta.exchange").strip()
+STREAM_STALE_S = 6.0           # Delta's live quote stream silent this long: the watcher reads the REST ticker instead (4 s until 30 Dec 2026)
+STREAM_DEAD_S = 15.0           # ... and connected but silent this long (Delta repeats an unchanged price every 5 s): connect again
+# 30 Dec 2026: Delta's public address and its ob_l1 channel (a best bid / ask every 100 ms). The old address refuses
+# l1_orderbook since Delta retired its public channels there, so the watcher had been reading the REST ticker.
+WS_URL = os.getenv("DELTA_WS_URL", "wss://public-socket.india.delta.exchange").strip()
 # Each strategy's own size (23 Nov 2026): the contracts a new trade takes in contract sizing, 1 (the default, the size
 # every trade had before) up to its product's cap here - about $700-1,000 of notional at late-November prices.
 LOTS_DEFAULT = 1
@@ -2828,7 +2831,7 @@ async def _target_quote(product: Product) -> dict | None:
 # -- hybrid stops and the watcher (28 Nov 2026) ---------------------------------------------------------------------
 # On APP_STOP_PRODUCTS (gold) only the STOP_SLOTS stops nearest the price rest on Delta (legs.stop_id); the rest are
 # this server's to watch (legs.stop_app), like every target there (legs.target_app). The watcher (watch()) reads Delta's
-# live best bid / ask (the l1_orderbook stream, about once a second; the REST ticker when the stream is silent) and
+# live best bid / ask (the ob_l1 stream, ten times a second; the REST ticker when the stream is silent) and
 # closes a trade at the market the moment its watched stop or target is reached, or when the price has jumped past a
 # resting stop's limit (a stop-limit Delta would not fill). Each cycle the rotation keeps the resting stops on the
 # trades nearest to being stopped, and one reduce-only stop on Delta covers the desks' whole net position beyond the
@@ -2924,9 +2927,28 @@ async def _app_exit(t: dict, product: Product) -> str | None:
     return _exit_due(t, q, extremes=False)
 
 
+def _l1(m, sym: str) -> tuple[float, float] | None:
+    """A stream message's best bid and ask for the product, or None when it is not one. A refused subscription raises:
+    Delta answers it with an error inside an ordinary message and then stays silent, so it must not pass unseen."""
+    if not isinstance(m, dict):
+        return None
+    if m.get("type") == "subscriptions":
+        bad = [str(c.get("error")) for c in m.get("channels") or [] if isinstance(c, dict) and c.get("error")]
+        if bad:
+            raise RuntimeError("Delta refused the subscription: " + "; ".join(bad)[:120])
+        return None
+    if m.get("type") != "ob_l1" or m.get("sy") != sym:
+        return None
+    try:
+        bid, ask = float(m["bp"]), float(m["ap"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    return (bid, ask) if 0 < bid <= ask else None
+
+
 async def _stream(sym: str) -> None:
-    """Delta's public best bid / ask stream for one product (l1_orderbook, about one message a second) into _LIVEQ.
-    Reconnects for ever, pausing longer each time; without the websockets package it stops (the REST ticker serves)."""
+    """Delta's public best bid / ask stream for one product (ob_l1, ten messages a second) into _LIVEQ. Reconnects for
+    ever, pausing longer each time; without the websockets package it stops (the REST ticker serves)."""
     try:
         import websockets
     except Exception:  # noqa: BLE001
@@ -2938,19 +2960,21 @@ async def _stream(sym: str) -> None:
             async with websockets.connect(WS_URL, open_timeout=15, ping_interval=20, ping_timeout=20, close_timeout=5,
                                           max_size=2 ** 20) as ws:
                 await ws.send(json.dumps({"type": "subscribe", "payload": {
-                    "channels": [{"name": "l1_orderbook", "symbols": [sym]}]}}))
+                    "channels": [{"name": "ob_l1", "symbols": [sym]}]}}))
                 _WATCH["stream"][sym] = {"connected_at": _now(), "error": None}
-                pause = 2.0
-                async for raw in ws:
+                while True:
+                    try:
+                        raw = await asyncio.wait_for(ws.recv(), timeout=STREAM_DEAD_S)
+                    except (asyncio.TimeoutError, TimeoutError):
+                        raise RuntimeError(f"connected, but no price for {STREAM_DEAD_S:.0f} s") from None
                     try:
                         m = json.loads(raw)
-                        if m.get("symbol") != sym or "best_bid" not in m:
-                            continue
-                        bid, ask = float(m["best_bid"]), float(m["best_ask"])
-                    except (TypeError, ValueError, KeyError, AttributeError):
+                    except (TypeError, ValueError):
                         continue
-                    if bid > 0 and ask >= bid:
-                        _quote_in(sym, bid, ask, "stream")
+                    q = _l1(m, sym)
+                    if q is not None:
+                        pause = 2.0
+                        _quote_in(sym, q[0], q[1], "stream")
         except asyncio.CancelledError:
             raise
         except Exception as exc:  # noqa: BLE001 - the stream must outlive any one failure; the REST ticker serves

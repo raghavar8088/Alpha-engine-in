@@ -3103,10 +3103,10 @@ async def main():
     M._quote_in(G, 3884.985, 3885.015, "stream")
     await M._watch_once()
     k2 = tick()
-    advance(5)
+    advance(M.STREAM_STALE_S + 1)
     await M._watch_once()
-    check("45i: no stream: the watcher reads the REST ticker; a live stream: it does not; the stream silent over 4 "
-          "seconds: the REST ticker again", k1 == k0 + 1 and src1 == "rest" and k2 == k1 and tick() == k2 + 1,
+    check("45i: no stream: the watcher reads the REST ticker; a live stream: it does not; the stream silent too long: "
+          "the REST ticker again", k1 == k0 + 1 and src1 == "rest" and k2 == k1 and tick() == k2 + 1,
           (k0, k1, k2, tick(), src1))
     # 45j: a stop cancelled on Delta by someone else
     t4 = trade(db4, x4)

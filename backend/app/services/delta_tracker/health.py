@@ -170,7 +170,7 @@ def checks(g: dict) -> list[dict]:
         out.append(_check("websocket", "connection", "Delta price stream (the desks' watcher)",
                           "degraded" if bad else "healthy", f"{len(streams) - len(bad)} of {len(streams)} connected",
                           ("down: " + "; ".join(f"{k}: {v}" for k, v in bad.items()) + " (the watcher reads the REST ticker)")
-                          if bad else "Delta's l1_orderbook stream, public; the tracker itself reads REST"))
+                          if bad else "Delta's ob_l1 stream, public; the tracker itself reads REST"))
     else:
         out.append(_check("websocket", "connection", "Delta price stream (the desks' watcher)", "unknown", "not started",
                           "the desks' watcher has not opened Delta's stream (no watched product, or not started)"))
