@@ -50,6 +50,7 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Option Paper Trades", href: "/option-paper-trading", hint: "option buying on ₹50,000 paper accounts, 1 lot" },
   { label: "Best Backtested Strategies", href: "/best-backtested", hint: "78 backtested option buyers on ₹50,000 paper accounts, 1 lot" },
   { label: "Top Grade NIFTY Options Strategies", href: "/top-grade-nifty", hint: "21 NIFTY option buyers on ₹10,00,000 paper accounts" },
+  { label: "Steady NIFTY Strategies", href: "/steady-nifty", hint: "five NIFTY option strategies, 1 lot, on ₹3,00,000 paper accounts" },
   { label: "Top 10 NIFTY Strategies", href: "/nifty-top10", hint: "ten NIFTY option buyers on ₹50,000 paper accounts, with backtests" },
   { label: "Premium stock trade calls", href: "/premium-stock-calls", hint: "NSE shares: buy range, targets, stop loss, on paper" },
   { label: "Telegram signals", href: "/telegram-signals", hint: "calls of Telegram channels: entry, target, stop loss" },

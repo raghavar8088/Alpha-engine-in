@@ -126,6 +126,8 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
         return 0.0, 0.0, "no risk unit"
     if d.get("fixed_qty"):                # the strategy chose its own size from this account's money (dw_scalps.trades_of)
         q = float(d["fixed_qty"])
+        if d.get("margin_inr") is not None:      # positions with sold options state what the whole position blocks (yt592)
+            return q, float(d["margin_inr"]), None
         return q, q * entry * cfg.margin, None
     free = max(cash - used_margin, 0.0)
     if cfg.fixed_inr:                     # accumulation: a fixed amount a buy, while the cash lasts

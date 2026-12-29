@@ -18,7 +18,7 @@ import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
-import { DAYS_NOTE, startOf, TGN_START, type StartStatus } from "./tradingDays";
+import { DAYS_NOTE, NST_START, startOf, TGN_START, type StartStatus } from "./tradingDays";
 import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE, TradedDays, TradedDayTds, timesShown } from "./tradedDays";
 import { DX_STARTS } from "./deltaOptionsStarts";
 import { HV_START } from "./histTop10Start";
@@ -112,7 +112,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TBO, TPO, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, TBO, TPO, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -616,6 +616,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TGN_START) ? "Starts" : "Since"} {istTime(Date.parse(TGN_START) / 1000)} IST</span>
           <span>{`These 21 strategies trade forward from ${istTime(Date.parse(TGN_START) / 1000)} IST on the recorded NIFTY option chain, with ₹10,00,000 each. TGN-01 to TGN-20 trade up to 20 lots; TGN-21 puts 5% of its account into a trade. They buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within a few minutes.`}</span>
+        </div>
+      ) : study === "nifty_steady" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(NST_START) ? "Starts" : "Since"} {istTime(Date.parse(NST_START) / 1000)} IST</span>
+          <span>{`These five strategies trade forward from ${istTime(Date.parse(NST_START) / 1000)} IST on the recorded NIFTY option chain, with ₹3,00,000 each and always one lot (65). They buy at the ask and sell at the bid recorded right after the signal. NST-01 and NST-02 sell options and buy others as protection: one line is the whole position, its entry price is what all its options brought in, its exit price what closing them cost. Nothing before that is back-filled. A new trade shows here within a few minutes.`}</span>
         </div>
       ) : study === "dw_scalps" ? (
         <div className="ps-banner pd-wait" role="status">

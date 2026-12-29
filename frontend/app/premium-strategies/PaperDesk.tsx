@@ -78,6 +78,7 @@ SOURCE_LABEL.nifty_scalps10 = "NIFTY scalps from YouTube";
 SOURCE_LABEL.nifty_scalps50 = "NIFTY Scalps Round 50";
 SOURCE_LABEL.yt200_videos = "NIFTY option buying, new videos";
 SOURCE_LABEL.nifty_top_grade = "Top Grade NIFTY options";
+SOURCE_LABEL.nifty_steady = "Steady NIFTY strategies";
 SOURCE_LABEL.nifty_top10 = "Top 10 NIFTY strategies (2,000-round search)";
 SOURCE_LABEL.gold_month_top20_10x = "Top 20 gold strategies of the month at 10x";
 SOURCE_LABEL.triple_t = "Triple T, held longer (BTC and ETH)";

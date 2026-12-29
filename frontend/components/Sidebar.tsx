@@ -222,6 +222,19 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Child of Indian Market Option Live Trading (2026-12-29, the owner's ask): Steady NIFTY Strategies - PAPER money, five option
+        // strategies of one lot with Rs 3,00,000 each, on the Premium Strategies page's own board. The paper square with a steady climb.
+        href: "/steady-nifty",
+        label: "Steady NIFTY Strategies",
+        child: true,
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" strokeDasharray="3 2.4" />
+            <path d="M7.5 15.5l3-2 3 .5 3-4.5" />
+          </>
+        ),
+      },
+      {
         // Child of Indian Market Option Live Trading (2026-12-26, the owner's ask): Top 10 NIFTY Strategies - PAPER money, the ten
         // highest-return strategies of the 2,000-round NIFTY option search, each on its own Rs 50,000 paper account, with their
         // backtest results. Its own address, so the real-money desk's switch never shows on it. The paper square with a "10".

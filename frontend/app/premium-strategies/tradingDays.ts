@@ -129,6 +129,8 @@ function trades(cal: Cal, iso: string): boolean {
 /** When one book (account x market) started trading, as the desk runs it; null when unknown. */
 /** settings.PREMIUM_TGN_START: Top Grade NIFTY Options Strategies (/top-grade-nifty). */
 export const TGN_START = "2026-12-28T03:45:00Z";
+/** settings.PREMIUM_NST_START: Steady NIFTY Strategies (/steady-nifty). */
+export const NST_START = "2026-12-30T03:45:00Z";
 
 export function startOf(source: string, id: string, market: string, status: StartStatus | undefined): string | null {
   if (source === "youtube_channels11") return YC_START;
@@ -173,6 +175,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === NS50) return ns50Start(id);
   if (source === "yt200_videos") return nnvStart(id);
   if (source === "nifty_top_grade") return TGN_START;
+  if (source === "nifty_steady") return NST_START;
   if (source === "nifty_top10") return "2026-12-28T03:45:00Z";      // settings.PREMIUM_R2K_START: the ten of the 2,000-round search
   if (source === "youtube_index_v2") return IV_STARTS.get(id) ?? null;
   if (source === "youtube_v2") return IV2_STARTS.get(id) ?? null;

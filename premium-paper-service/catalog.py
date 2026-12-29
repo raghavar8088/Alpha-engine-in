@@ -2664,6 +2664,23 @@ TBO = "btc_option_top50"
 for _sid, _name in _TBO_NAMES.items():
     ACCOUNTS.append(_a(_sid, TBO, _name, _TBO_CH, ("BTC_OPT", _TBO_V[_sid])))
     ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
+# Steady NIFTY Strategies (29 Dec 2026, the owner: "yes, put the other five on paper trading"), nifty_steady.py. Five same-day rules on NIFTY's nearest
+# weekly options, always one lot, Rs 3,00,000 each (what all six of the set need together; the sixth, "Lean: open interest", is TGN-21). Two sell
+# options, each with a bought option further out as its protection: one ledger line is the whole position. With one lot each of the five made money on
+# 3 Aug 2020 - 23 Dec 2024 and on 24 Dec 2024 - 24 Dec 2026, but they were searched on the second period and picked from a longer list after the first
+# had been opened. Not proven, so only the trades from their start on test them. Shown on the page "Steady NIFTY Strategies".
+NST = "nifty_steady"
+NST_STRATEGIES = (     # (id, name, does it sell options?)
+    ("NST-01", "Iron fly, expiry day: at 9:21 a call and a put are sold, each with a protection 400 points further out", True),
+    ("NST-02", "First-candle low, expiry day: an option near ₹150 is sold with a protection 500 points further out", True),
+    ("NST-03", "DD Nifty 3-min, one lot: Supertrend + RSI 70 + pivot + Bollinger, an option near ₹250 is bought", False),
+    ("NST-04", "First 5-min candle, one lot: a body over 0.08%, the at-the-money option is bought at 9:20", False),
+    ("NST-05", "Expiry-day ₹50 options, one lot: picked at 9:21 near ₹62, bought after a rise of 25%", False),
+)
+for _sid, _name, _sells in NST_STRATEGIES:
+    ACCOUNTS.append(_a(_sid, NST, _name, "NIFTY options, five steady rules, one lot a trade", ("NIFTY_OPTS" if _sells else "NIFTY_OPT", _sid.split("-", 1)[1])))
+    ACCOUNT_MONEY[_sid] = Money("index", risk_pct=0.0, margin=1.0, lot=65, max_open=1)     # always one lot; a sold position states the money it blocks
+    ACCOUNT_CAPITAL[_sid] = 300_000.0
 # High Grade Gold: the ten best accounts of round 1,480 of a search for gold swing trading (26 Dec 2026, the owner: "add these 10 strategies for the paper
 # trading in the Premium Strategies module, name this set of strategies as the High Grade Gold Strategies"), high_grade_gold.py. Each is one account that
 # 12 to 15 versions of chart rules and of this desk's earlier gold strategies share, one trade at a time, no leverage, results reinvested. Chosen on
