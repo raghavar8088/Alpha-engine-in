@@ -58,6 +58,7 @@ import { TBO, TBO_START } from "./top50Start";
 import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
+import { TGS, TGS_START } from "./topGradedScalpsStart";
 import { NS50, ns50Start } from "./niftyScalps50Start";
 import { nnvStart } from "./niftyNewVideosStart";
 import { IV_BOOKS, IV_SETS } from "./indexV2Data";
@@ -174,6 +175,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === GOB) return GOB_START;
   if (source === "nifty_videos") return NV_START;
   if (source === "nifty_scalps10") return NSC_START;
+  if (source === TGS) return TGS_START;
   if (source === NS50) return ns50Start(id);
   if (source === "yt200_videos") return nnvStart(id);
   if (source === "nifty_top_grade") return TGN_START;

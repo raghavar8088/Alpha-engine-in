@@ -2812,6 +2812,22 @@ from nifty_scalps50_rows import ROWS as _NS50_ROWS  # noqa: E402
 
 for _no, _of, _name, _by in _NS50_ROWS:
     ACCOUNTS.append(_a(_no, NS50, f"NIFTY scalp, best version of {_of}: {_name}", f"50-round NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube)", ("NIFTY_S50", "R50")))
+# Top Graded Strategies: NIFTY Scalping Round 50 (29 Dec 2026, the owner, with a picture of the table of the twenty: "add this strategies for the paper
+# trading in the premium strategies module", "mention it as the top graded strategies nifty scalping round 50"), top_graded_scalps.py: the twenty highest
+# returns of round 2,000 of the NIFTY option search that R2K-01 .. R2K-10 come from, in the order of the owner's table. Option buying on the nearest
+# weekly expiry, same-day trades, the whole account in every trade (TGR-08 and TGR-17: 75%, TGR-13: 50%), whole lots, profit reinvested, Rs 10 lakh an
+# account. The search kept the most profitable of 60 million versions on 24 Dec 2024 - 24 Dec 2026 (+180,410% to +328,061%); on the years it had not seen,
+# 3 Aug 2020 - 23 Dec 2024, 19 of the 20 lost 97.5% to 99.9%; TGR-16 made +141.8% and still lost in three of those five years. Not proven: only the trades
+# from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out
+# (cycle._run_tgs only takes its result over).
+TGS = "top_graded_scalps"
+MONEY["NIFTY_TGS"] = Money("top_graded_scalps", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_TGS"] = "Nifty options (recorded quotes)"
+from top_graded_scalps_rows import ROWS as _TGS_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret in _TGS_ROWS:
+    ACCOUNTS.append(_a(_no, TGS, f"NIFTY option buying, {_name}", f"NIFTY 2,000-round search, #{_place} of its last round ({_ret} on the two years it was chosen on; not proven)",
+                       ("NIFTY_TGS", "R2000")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

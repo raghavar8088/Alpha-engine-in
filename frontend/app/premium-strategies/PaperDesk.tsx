@@ -75,6 +75,7 @@ SOURCE_LABEL.btc_option_top_performers = "Top Performers BTC Options Backtesting
 SOURCE_LABEL.btc_option_top50 = "Top 50 BTC Options, 50 Rounds";      // TBO: top50Start.ts
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
 SOURCE_LABEL.nifty_scalps10 = "NIFTY scalps from YouTube";
+SOURCE_LABEL.top_graded_scalps = "Top Graded Strategies: NIFTY Scalping Round 50";      // TGS: topGradedScalpsStart.ts
 SOURCE_LABEL.nifty_scalps50 = "NIFTY Scalps Round 50";
 SOURCE_LABEL.yt200_videos = "NIFTY option buying, new videos";
 SOURCE_LABEL.nifty_top_grade = "Top Grade NIFTY options";

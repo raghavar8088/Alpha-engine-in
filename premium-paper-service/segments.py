@@ -59,6 +59,7 @@ SEGMENT["CUPID"], FEED_OF["CUPID"] = "in_equity_daily", "NSE"          # the fiv
 SEGMENT["NSE20"], FEED_OF["NSE20"] = "in_equity_daily", "NSED"         # the 20 strongest shares: one account, changed once a month
 SEGMENT["NSE5S"], FEED_OF["NSE5S"] = "in_equity", "NSE"          # the Stocks Intraday Top 10: shares inside the session, no leverage
 SEGMENT["NIFTY_S50"], FEED_OF["NIFTY_S50"] = "in_options", "NIFTY_OPT"          # NIFTY Scalps Top 50: the recorded option quotes
+SEGMENT["NIFTY_TGS"], FEED_OF["NIFTY_TGS"] = "in_options", "NIFTY_OPT"          # Top Graded Strategies, NIFTY Scalping Round 50: likewise
 # The Delta-options books (dx_desk): real BTC and XAUT option quotes, recorded every minute by dx_chain.py
 SEGMENT["BTC_OPT"] = "crypto"
 SEGMENT["XAUT_OPT"] = "gold"
@@ -328,6 +329,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "NS50", None):   # NIFTY Scalps, round 50: their own start (50 of them on 29 Dec, ten on 30 Dec 2026)
         import nifty_scalps50
         return datetime.fromtimestamp(nifty_scalps50.start_t(acct.id), timezone.utc)
+    if acct is not None and acct.source == getattr(C, "TGS", None):    # Top Graded Strategies, NIFTY Scalping Round 50: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.TGS_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "CUP", None):   # the five Cupid strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.CUP_START_T, timezone.utc)
@@ -432,6 +436,9 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
     if a.source == getattr(C, "NS50", None):      # NIFTY Scalps Top 50: their own job's word
         import nifty_scalps50
         return nifty_scalps50.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source == getattr(C, "TGS", None):       # Top Graded Strategies, NIFTY Scalping Round 50: their own job's word
+        import top_graded_scalps
+        return top_graded_scalps.state(sig, now, (fd or {}).get("state") == "live")
     if fd is None:
         return "no data", "No market data has reached the desk yet."
     if (a.source == getattr(C, "CCI", None) or a.id in getattr(C, "G56_ALL_WEEK", ())) and fd["state"] == "closed":   # weekends too: the feed's
