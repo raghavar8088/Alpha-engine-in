@@ -3,7 +3,8 @@ BTF_TEST_DATA = the folder with min1/DELTA_BTCUSD, funding and btc_youtube (only
 BTF_TEST_DAYS = how far back to begin; BTF_TEST_PASSES = how many passes; BTF_TEST_SEED = another set of passes.
 Many passes, some broken off before they are kept, must give the same trades and money as one long pass; what began while the job stood still is not
 taken; a sealed trade can never vanish; every account's money must be the money the desk's ledger works out from its trades; and the catalog must hold
-the accounts with their start. BTF_TEST_SET=25 checks the twenty accounts BT25-01 to BT25-20 (the package btc_fut25) in the same way, 27 those of btc_fut27."""
+the accounts with their start. BTF_TEST_SET=25 checks the twenty accounts BT25-01 to BT25-20 (the package btc_fut25) in the same way, 27, 30 and so on
+those of btc_fut27, btc_fut30."""
 import importlib, logging, os, random, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -119,7 +120,8 @@ with tempfile.TemporaryDirectory() as tmp:
         else:
             raise AssertionError(what)
 
-first, start = {"20": (C.BTF, settings.BTF_START_T), "25": (C.BT25, settings.BT25_START_T), "27": (C.BT27, settings.BT27_START_T)}[SET]
+first, start = {"20": (C.BTF, settings.BTF_START_T), "25": (C.BT25, settings.BT25_START_T), "27": (C.BT27, settings.BT27_START_T),
+                "30": (C.BT30, settings.BT30_START_T)}[SET]
 mine = [a for a in C.ACCOUNTS if a.source == first]
 assert SOURCE == first and [a.id for a in mine] == list(IDS) and len(IDS) == (10 if SET == "20" else 20) and all(NAMES[a.id] == a.name for a in mine)
 assert all(S._start_of("BTCUSD", a).timestamp() == start and C.ACCOUNT_MONEY[a.id].margin == 1.0 for a in mine)

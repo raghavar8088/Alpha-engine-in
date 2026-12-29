@@ -734,7 +734,7 @@ export default function PremiumStrategiesPage() {
           <TopPerformers summary={summary} />
         </>
       )}
-      {/* Top 20 BTC Futures, 2,500 and 2,750 rounds (29 and 30 Dec 2026, the owner's asks on the search's table): twenty new accounts each, in the table's
+      {/* Top 20 BTC Futures, 2,500 rounds and later sets (from 29 Dec 2026, the owner's asks on the search's table): twenty new accounts each, in the table's
           order: the live board, then the test of each one. */}
       {tab === "crypto" && FUT_SETS.filter((s) => cryptoView === `fut:${s.source}`).map((s) => (
         <Fragment key={s.source}>
