@@ -1,0 +1,2 @@
+# The ten gold option buyers of round 70 on paper: three minutes after every five-minute candle, day and night, 20 seconds behind the fifty's job.
+3-59/5 * * * * sleep 20; /home/ubuntu/gold_opt70/go70.sh >> /home/ubuntu/gold_opt70/job.log 2>&1
