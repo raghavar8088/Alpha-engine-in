@@ -2702,6 +2702,25 @@ for _n, (_lead, _in) in enumerate(_HGG_IN, 1):
     _sid = f"HGG-{_n:02d}"
     ACCOUNTS.append(_a(_sid, HGG, f"High Grade Gold {_n}, {_lead}: {_in}", f"Gold swing search, #{_n} of round 1,480", ("XAUTUSD", "1x")))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)     # each trade states its size
+# Places 11 to 20 of the same round (29 Dec 2026, the owner, on the table of its twenty best: "also add these 20 strategies for the paper trading in the
+# Premium Strategies module"; the first ten above were already here), high_grade_gold_more.py: a state and a start of their own. Not proven either: on 2024
+# five of them made money and five lost (-2.4% on average, gold +27.2%).
+_HGG_MORE_IN = (
+    ("Momentum", "13 versions of 10 strategies (2 Inside bar breakout, 2 MACD, 2 Previous-day wick zones, 7 others)"),
+    ("EMA 5/8/13 cross", "11 versions of 8 strategies (2 EMA 5/8/13 cross, 2 Bollinger squeeze break, 2 1-hour MACD cross, 5 others)"),
+    ("RSI dip", "11 versions of 8 strategies (2 New York 15-minute range, 2 New York 5-minute range, 2 Weekday and hour, 5 others)"),
+    ("Bollinger squeeze", "16 versions of 12 strategies (2 New York 5-minute range, 2 1-hour MACD cross, 2 Previous-day wick zones, 10 others)"),
+    ("London range", "12 versions of 10 strategies (2 Previous-day wick zones, 2 1-hour MACD cross, 8 others)"),
+    ("15-minute range", "13 versions of 11 strategies (2 Previous-day wick zones, 2 New York 5-minute range, 9 others)"),
+    ("Previous-day wick zones", "11 versions of 9 strategies (2 RSI dip, 2 New York 15-minute range, 7 others)"),
+    ("1-hour MACD cross", "10 versions of 9 strategies (2 Previous-day wick zones, 8 others)"),
+    ("5-minute CCI", "11 versions of 10 strategies (2 Bollinger squeeze break, 9 others)"),
+    ("Fractal breakout", "10 versions of 8 strategies (2 DI cross with ADX, 2 Previous-day wick zones, 6 others)"),
+)
+HGG_MORE = tuple(f"HGG-{_n}" for _n in range(11, 21))
+for _n, (_lead, _in) in enumerate(_HGG_MORE_IN, 11):
+    ACCOUNTS.append(_a(f"HGG-{_n}", HGG, f"High Grade Gold {_n}, {_lead}: {_in}", f"Gold swing search, #{_n} of round 1,480", ("XAUTUSD", "1x")))
+    ACCOUNT_MONEY[f"HGG-{_n}"] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)     # each trade states its size
 # Stocks Intraday Top 10 (27 Dec 2026, the owner: "1,350  34,198%  take this round top 10 strategies, deploy this top 10 strategies for the paper trading"),
 # stocks_top.py: the ten best accounts of round 1,350 of a search among share strategies that close inside the session. Each is one account of Rs 10 lakh
 # that 40 versions share in order of priority on the 200 most traded NSE shares. No leverage: all open positions together are never worth more than the

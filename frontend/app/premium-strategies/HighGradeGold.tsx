@@ -1,10 +1,10 @@
 "use client";
 
-// High Grade Gold Strategies (26 Dec 2026, the owner's ask): the table the ten accounts were picked from. Their paper trading shows on the live board
+// High Grade Gold Strategies (26 Dec 2026, the owner's ask; places 11 to 20 on 29 Dec): the table the twenty accounts were picked from. Their paper trading shows on the live board
 // above this. Data: ./highGradeGoldData.ts. Paper only: nothing here can place an order.
 import GlassPanel from "../../components/GlassPanel";
 import { istTime } from "./format";
-import { HGG_GOLD, HGG_ROWS, HGG_START } from "./highGradeGoldData";
+import { HGG_GOLD, HGG_MORE_START, HGG_ROWS, HGG_START } from "./highGradeGoldData";
 
 const tone = (x: number) => (x === 0 ? "" : x > 0 ? "up" : "dn");
 const pc = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -16,14 +16,14 @@ const MEAN = HGG_ROWS.reduce((n, r) => n + r[4], 0) / HGG_ROWS.length;
 export default function HighGradeGold() {
   return (
     <div className="hgg" id="high-grade-gold-table">
-      <GlassPanel title="Backtest of the ten strategies" note="No leverage">
+      <GlassPanel title="Backtest of the twenty strategies" note="No leverage">
         <p className="hgg-p">
-          {`Each strategy is one account of ₹10,00,000 that 12 to 15 versions of gold rules share. It holds one trade at a time, puts all its money in, and reinvests what it makes. Paper trading starts ${istTime(Date.parse(HGG_START) / 1000)} IST, when gold's market opens.`}
+          {`Each strategy is one account of ₹10,00,000 that 10 to 16 versions of gold rules share. It holds one trade at a time, puts all its money in, and reinvests what it makes. HGG-01 to HGG-10 trade on paper since ${istTime(Date.parse(HGG_START) / 1000)} IST, HGG-11 to HGG-20 from ${istTime(Date.parse(HGG_MORE_START) / 1000)} IST.`}
         </p>
         <ul className="hgg-notes">
-          <li><b>Not proven.</b> {`The search tried hundreds of thousands of versions on the same two years, so those returns are fitted to the past. On 2024, which it had not seen, ${LOST === HGG_ROWS.length ? "all ten" : LOST} lost money: ${pc(MEAN)} on average, while gold itself made ${pc(HGG_GOLD[1])}.`}</li>
+          <li><b>Not proven.</b> {`The search tried about 1.5 crore versions on the same two years, so those returns are fitted to the past. On 2024, which it had not seen, ${LOST} of the ${HGG_ROWS.length} lost money. The average was ${pc(MEAN)}, while gold itself made ${pc(HGG_GOLD[1])}.`}</li>
           <li>The backtest uses spot gold prices. The paper accounts trade gold on Delta Exchange (XAUTUSD) and also pay or receive its funding.</li>
-          <li>The ten share many versions, so they often win and lose together.</li>
+          <li>The twenty share many kinds of rules, so they often win and lose together.</li>
           <li>Paper only: these accounts place no real orders.</li>
         </ul>
         <div className="hgg-scroll">

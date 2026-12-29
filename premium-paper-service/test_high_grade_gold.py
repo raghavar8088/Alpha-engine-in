@@ -1,7 +1,8 @@
 """The High Grade Gold accounts (catalog.HGG, high_grade_gold.py) through the desk's own plumbing, replaying recorded days a few minutes at a time, the way
 the desk meets them, into a throwaway in-memory database:
-    HGG_TEST_DATA=<a copy of the desk's data folder: min1/DELTA_XAUTUSD, funding> python test_high_grade_gold.py
+    HGG_TEST_DATA=<a copy of the desk's data folder: min1/DELTA_XAUTUSD, funding> python test_high_grade_gold.py [--more: accounts 11 to 20]
 Needs mongomock. Paper only: nothing here touches the real ledger."""
+import importlib
 import json
 import os
 import random
@@ -22,7 +23,7 @@ START = os.getenv("HGG_TEST_START", "2026-12-20T23:00:00+00:00")
 TMP = Path(tempfile.mkdtemp(prefix="premium_hgg_"))
 for sub in ("min1/DELTA_XAUTUSD", "funding"):                         # its own copy: nothing is written into the desk's data
     shutil.copytree(Path(SRC) / sub, TMP / "data" / sub, ignore=shutil.ignore_patterns("*.tmp*"))
-os.environ.update(PREMIUM_DATA_DIR=str(TMP / "data"), PREMIUM_HGG_START=START)
+os.environ.update(PREMIUM_DATA_DIR=str(TMP / "data"), PREMIUM_HGG_START=START, PREMIUM_HGG_MORE_START=START)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 if sys.platform == "win32":
     sys.modules.setdefault("resource", types.SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _w: types.SimpleNamespace(ru_maxrss=0)))
@@ -33,12 +34,14 @@ import catalog as C  # noqa: E402
 import cci_versions as CV  # noqa: E402
 import cycle as CY  # noqa: E402
 import feeds as F  # noqa: E402
-import high_grade_gold as G  # noqa: E402
 import ledger as L  # noqa: E402
 import runner as R  # noqa: E402
 import segments as SG  # noqa: E402
 import settings as S  # noqa: E402
 
+NAME = "high_grade_gold_more" if "--more" in sys.argv else "high_grade_gold"
+G = importlib.import_module(NAME)
+X = getattr(G, "E", G)                                               # accounts 11 to 20 run on a second copy of the first ten's engine
 ok = True
 
 
@@ -48,7 +51,7 @@ def check(name, cond, detail=""):
     ok = ok and bool(cond)
 
 
-acc = [a for a in C.ACCOUNTS if a.source == C.HGG]
+acc = [a for a in C.ACCOUNTS if a.source == C.HGG and (a.id in C.HGG_MORE) == ("--more" in sys.argv)]
 check("ten accounts on Delta's gold", tuple(a.id for a in acc) == G.IDS and all(a.books == (("XAUTUSD", "1x"),) for a in acc))
 check("ids unique across the desk", len(C.BY_ID) == len(C.ACCOUNTS), str(len(C.ACCOUNTS)))
 check("they start at HGG_START_T with Rs 10 lakh", all(SG._start_of("XAUTUSD", a).timestamp() == S.HGG_START_T and C.ACCOUNT_CAPITAL.get(a.id, S.CAPITAL) == 1_000_000 for a in acc))
@@ -59,7 +62,7 @@ T = read(F.DELTA_STORES["XAUTUSD"], "2026-11", ("t",))[0].astype(np.int64)
 END = min(int(T[-1]) + 60, S.HGG_START_T + int(float(os.getenv("HGG_TEST_DAYS", "4")) * 86400))
 db, books = mongomock.MongoClient().db, [(a, "XAUTUSD", "1x", True) for a in acc]
 db.premium_meta.insert_one({"_id": "fx", "rates": {"2026-12-01": 94.0, "2026-12-22": 95.5}})
-G.yahoo_days = lambda s: (_ for _ in ()).throw(RuntimeError("no Yahoo in this test"))
+X.yahoo_days = lambda s: (_ for _ in ()).throw(RuntimeError("no Yahoo in this test"))
 took = []
 
 
@@ -77,13 +80,13 @@ def cycle(at, wait=60):
     CY.time = types.SimpleNamespace(time=lambda: now)
     errors, touched = {}, set()
     t0 = clock.time()
-    CY._run_hgg(db, books, errors, touched)
+    CY._run_hgg(db, books, errors, touched, NAME)
     took.append(clock.time() - t0)
     bson.encode({"s": R.LAST_SIGNALS})                                # the real database refuses numpy values; mongomock takes them
     [bson.encode(x) for x in db.premium_trades.find({})]
     if touched:
         L.update_accounts(db, sorted(touched))
-    errors.pop("high_grade_gold macro", None)
+    errors.pop(f"{NAME} macro", None)
     if errors:
         check("no errors in a pass", False, str(errors))
     return touched
@@ -120,18 +123,18 @@ F._read_cols = lambda name, first, cols: tuple(y[:int(np.searchsorted(read(name,
 p = G.Pass(F, TMP / "again", tuple(x[fund[0] < END] for x in fund), C.MONEY["XAUTUSD"].risk_pct, END + 60.0)
 G.advance(one, p.M, p.signals)
 check("one long pass makes the same trades and the same money", all(abs(one["a"][i]["C"] - state["a"][i]["C"]) < 1e-9 and one["a"][i]["n"] == state["a"][i]["n"] for i in G.IDS), str({i: one["a"][i]["n"] for i in G.IDS}))
-check("every account has its status", all(f"{i}|XAUTUSD" in R.LAST_SIGNALS for i in G.IDS), str(R.LAST_SIGNALS["HGG-01|XAUTUSD"]))
+check("every account has its status", all(f"{i}|XAUTUSD" in R.LAST_SIGNALS for i in G.IDS), str(R.LAST_SIGNALS[f"{G.IDS[0]}|XAUTUSD"]))
 before = {d["_id"]: d["r_net"] for d in db.premium_trades.find({})}
 db.premium_meta.delete_one({"_id": G.STATE_ID})
 errors, touched = {}, set()
-CY._run_hgg(db, books, errors, touched)
-check("without the kept state nothing is changed and the desk says so", "high_grade_gold" in errors and not touched and before == {d["_id"]: d["r_net"] for d in db.premium_trades.find({})}, str(errors))
+CY._run_hgg(db, books, errors, touched, NAME)
+check("without the kept state nothing is changed and the desk says so", NAME in errors and not touched and before == {d["_id"]: d["r_net"] for d in db.premium_trades.find({})}, str(errors))
 for i in G.IDS[:3]:
     print(i, {k: rows[i].get(k) for k in ("equity", "realised", "unrealised", "closed", "open", "win_rate", "max_dd_pct")})
 if "--yahoo" in sys.argv:                                             # the real daily numbers, read once
-    import importlib
-    G = importlib.reload(G)
-    print("Yahoo", {s: G.yahoo_days(s)[-2:] for s, _ in G.YAHOO})
+    import high_grade_gold as Y
+    Y = importlib.reload(Y)
+    print("Yahoo", {s: Y.yahoo_days(s)[-2:] for s, _ in Y.YAHOO})
 shutil.rmtree(TMP, ignore_errors=True)
 print("ALL OK" if ok else "SOMETHING FAILED")
 sys.exit(0 if ok else 1)

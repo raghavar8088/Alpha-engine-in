@@ -1,10 +1,14 @@
 // High Grade Gold Strategies (26 Dec 2026, the owner: "add these 10 strategies for the paper trading in the Premium Strategies module, name this set of
 // strategies as the High Grade Gold Strategies"): the ten best accounts of round 1,480 of a gold swing search. Desk source high_grade_gold
-// (premium-paper-service/high_grade_gold.py).
+// (premium-paper-service/high_grade_gold.py). HGG-11 to HGG-20 are places 11 to 20 of the same round (29 Dec 2026, the owner: "also add these 20 strategies
+// for the paper trading in the Premium Strategies module"; high_grade_gold_more.py).
 export const HGG = "high_grade_gold";
 /** When they start on the desk (premium-paper-service settings.HGG_START_T): the opening of gold's next session, Mon 28 Dec 04:30 IST. Keep the two in
  *  step; nothing before it is back-filled. */
 export const HGG_START = "2026-12-27T23:00:00Z";
+/** The same for HGG-11 to HGG-20 (settings.HGG_MORE_START_T). */
+export const HGG_MORE_START = "2026-12-29T16:30:00Z";
+export const hggStart = (id: string) => (Number(id.slice(4)) > 10 ? HGG_MORE_START : HGG_START);
 /** Holding gold with the same money, %: the two years they were picked on, then 2024. */
 export const HGG_GOLD = [39.0, 27.2] as const;
 /** [account, the strategy that leads it, what is inside, % made 26 Dec 2024 - 24 Dec 2026 (the search's own years), % made in 2024 (not seen by the
@@ -21,4 +25,14 @@ export const HGG_ROWS: HggRow[] = [
   ["HGG-08", "Structure scalp", "13 versions of 11 strategies (2 Structure scalp, 2 London breakout, 9 others)", 1244.7, -7.1, -18.8, 58, 149],
   ["HGG-09", "New York 5-minute range", "12 versions of 9 strategies (2 New York 5-minute range, 2 Bollinger squeeze break, 2 New York 15-minute range, 6 others)", 1324.9, -0.8, -10.3, 31, 86],
   ["HGG-10", "New York 15-minute range", "12 versions of 10 strategies (2 Weekday and hour, 2 New York 5-minute range, 8 others)", 1255.8, -13.0, -20.2, 55, 149],
+  ["HGG-11", "Momentum", "13 versions of 10 strategies (2 Inside bar breakout, 2 MACD, 2 Previous-day wick zones, 7 others)", 1274.7, -7.7, -15.1, 44, 152],
+  ["HGG-12", "EMA 5/8/13 cross", "11 versions of 8 strategies (2 EMA 5/8/13 cross, 2 Bollinger squeeze break, 2 1-hour MACD cross, 5 others)", 1248.5, 4.1, -8.7, 40, 141],
+  ["HGG-13", "RSI dip", "11 versions of 8 strategies (2 New York 15-minute range, 2 New York 5-minute range, 2 Weekday and hour, 5 others)", 1323.1, 0.4, -8.1, 48, 128],
+  ["HGG-14", "Bollinger squeeze", "16 versions of 12 strategies (2 New York 5-minute range, 2 1-hour MACD cross, 2 Previous-day wick zones, 10 others)", 1140.2, -1.1, -10.8, 30, 125],
+  ["HGG-15", "London range", "12 versions of 10 strategies (2 Previous-day wick zones, 2 1-hour MACD cross, 8 others)", 1149.5, -11.5, -14.8, 24, 94],
+  ["HGG-16", "15-minute range", "13 versions of 11 strategies (2 Previous-day wick zones, 2 New York 5-minute range, 9 others)", 1074.5, 10.4, -5.8, 33, 101],
+  ["HGG-17", "Previous-day wick zones", "11 versions of 9 strategies (2 RSI dip, 2 New York 15-minute range, 7 others)", 1040.9, -10.4, -17.9, 27, 105],
+  ["HGG-18", "1-hour MACD cross", "10 versions of 9 strategies (2 Previous-day wick zones, 8 others)", 945.7, 4.8, -10.0, 42, 124],
+  ["HGG-19", "5-minute CCI", "11 versions of 10 strategies (2 Bollinger squeeze break, 9 others)", 925.0, 5.6, -6.2, 33, 134],
+  ["HGG-20", "Fractal breakout", "10 versions of 8 strategies (2 DI cross with ADX, 2 Previous-day wick zones, 6 others)", 704.3, -18.8, -19.4, 31, 114],
 ];

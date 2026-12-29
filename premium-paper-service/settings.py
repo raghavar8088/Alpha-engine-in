@@ -280,6 +280,8 @@ from btc_top50.start import START_T as TBO_START_T  # noqa: E402
 # The High Grade Gold accounts (catalog.HGG; high_grade_gold.py; the owner's ask of 26 Dec 2026): flat until gold's next trading day opens
 # (Mon 28 Dec, 04:30 IST), then forward on Delta's XAUTUSD; nothing before it is back-filled.
 HGG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_START", "2026-12-27T23:00:00+00:00")).timestamp())
+# Accounts 11 to 20 of the same set (catalog.HGG_MORE; high_grade_gold_more.py; the owner's ask of 29 Dec 2026): flat until this minute, then likewise.
+HGG_MORE_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_MORE_START", "2026-12-29T16:30:00+00:00")).timestamp())
 # The Stocks Intraday Top 10, ten accounts of NSE shares inside the session, no leverage (catalog.SIT; stocks_top.py; the owner's ask of 27 Dec 2026):
 # flat until the next session opens (Mon 28 Dec, 09:15 IST), then forward on the app's live 5-minute candles; nothing before it is back-filled.
 SIT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_SIT_START", "2026-12-28T03:45:00+00:00")).timestamp())

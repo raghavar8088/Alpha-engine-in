@@ -40,7 +40,7 @@ import { CUP, CUP_START } from "./cupidStart";
 import { STRONG, STRONG_START } from "./strongest20Start";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
-import { HGG, HGG_START } from "./highGradeGoldData";
+import { HGG, HGG_MORE_START, HGG_START } from "./highGradeGoldData";
 import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
@@ -558,7 +558,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === HGG ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(HGG_START) ? "Starts" : "Since"} {istTime(Date.parse(HGG_START) / 1000)} IST</span>
-          <span>{`These ten accounts trade forward on Delta Exchange's live XAUTUSD candles from ${istTime(Date.parse(HGG_START) / 1000)} IST, when gold's market opens. No leverage: one trade at a time with all the account's money, after Delta's fees and funding. Nothing before that is back-filled. Their backtest is `}<a href="#high-grade-gold-table">below the board</a>.</span>
+          <span>{`These twenty accounts trade forward on Delta Exchange's live XAUTUSD candles: HGG-01 to HGG-10 since ${istTime(Date.parse(HGG_START) / 1000)} IST, HGG-11 to HGG-20 from ${istTime(Date.parse(HGG_MORE_START) / 1000)} IST. No leverage: one trade at a time with all the account's money, after Delta's fees and funding. Nothing before that is back-filled. Their backtest is `}<a href="#high-grade-gold-table">below the board</a>.</span>
         </div>
       ) : study === GOLD_WINNERS ? (
         <div className="ps-banner pd-wait" role="status">
