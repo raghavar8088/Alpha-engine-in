@@ -41,6 +41,16 @@ async def options_desk_mode(desk: str, payload: dict = Body(...), _user: dict = 
     return {**r, "status": await O.status(desk)}
 
 
+@router.post("/desk/{desk}/setting")
+async def options_desk_setting(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
+    """{"name": "legs_together", "value": "off" | "shadow" | "on"} or {"name": "look_s", "value": 0 (OFF) | seconds}.
+    A step up needs "confirm": "REAL MONEY" (and "pin"?), a step down neither. Counts from the desk's next pass."""
+    from app.services import delta_options_live as O
+    r = await O.set_setting(_desk(desk), str(payload.get("name") or ""), payload.get("value"), payload.get("confirm"),
+                            payload.get("pin"))
+    return {**r, "status": await O.status(desk)}
+
+
 @router.post("/desk/{desk}/pick")
 async def options_desk_pick(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
     """{"key": "acct|mkt", "contracts"? (lots), "on"?, "confirm"? (raising the lots or ON), "pin"?}."""

@@ -44,16 +44,24 @@ qty > 0, as every real-money desk copies) into real orders, LEG BY LEG:
 - a copy closes when every leg is back to zero: its P&L = what its fills received less what they paid, times the
   contract value, less Delta's commissions (from Delta's own fills; settlements estimated by Delta's settlement fee).
 
-TWO SETTINGS OF 30 DEC 2026, both OFF unless the server's environment says otherwise (the owner's word first):
-- DELTA_OPT_LEGS_TOGETHER=1: the legs of one trade are sent at the same moment (those that buy still before those that
-  sell), and a new trade goes in WHOLE or not at all. Before anything is sent every leg must be tradable, with its
-  leverage, a quote and the account as the copies say, and the wallet's free money must cover the margin of all legs
-  together. A leg that does not fill is quoted and sent again at once, PAIR_ROUNDS times in all; when it still is not
-  in, or Delta refuses it, the legs that did fill are closed again at once (and on every pass until they are out). The
-  trade is tried again RETRY_S later, PAIR_TRIES times in all, then it stays out. A copy that was already open with a
-  leg missing when the setting came on is left as it is: never closed by this rule.
-- DELTA_OPT_LOOK_S=2 (seconds): between two passes the paper rows are looked at this often, and the next pass starts at
-  once when the paper desk has written something new, instead of after TICK_S.
+TWO SETTINGS OF 30 DEC 2026, both OFF until the owner switches them on, desk by desk (set_setting: the words REAL MONEY,
+and the PIN when one is required; OFF needs neither). They are fields of the desk's state document, read with it once a
+pass: a change counts from the next pass, without a restart, and anything but a known value counts as OFF.
+- legs_together = on: the legs of one trade are sent at the same moment (those that buy still before those that sell),
+  and a new trade goes in WHOLE or not at all. Before anything is sent every leg must be tradable, with its leverage, a
+  quote and the account as the copies say, and the wallet's free money must cover the margin of all legs together. A
+  leg that does not fill is quoted and sent again at once, PAIR_ROUNDS times in all; when it still is not in, or Delta
+  refuses it, the legs that did fill are closed again at once (and on every pass until they are out). The trade is
+  tried again RETRY_S later, PAIR_TRIES times in all, then it stays out. A copy that was already open with a leg
+  missing when the setting came on is left as it is: never closed by this rule.
+  = shadow: the desk trades as with the setting OFF; what ON would have sent, the margin of all legs together and
+  whether the free money covered it are written on the copy (pair_shadow). It only reads.
+  = off (or shadow) again: nothing more is sent by the rule. A trade that is in stays in; one that only waited (nothing
+  of it was ever sent) goes in the old way, leg by leg; one that was sent and taken out again, or is still being taken
+  out, is closed to the last contract and stays out until its paper trade closes.
+- look_s = 2 (seconds; 0 = OFF): between two passes the paper rows of the desk are looked at this often, and the next
+  pass (of both desks, as every pass) starts at once when the paper desk has written something new, instead of after
+  TICK_S.
 
 THE SWITCHES. Each desk: off (no new copy and no order that adds contracts; open copies still follow their paper
 exits to the close) or live; going live needs the
@@ -87,11 +95,13 @@ CONFIRM = "REAL MONEY"
 IST = timezone(timedelta(hours=5, minutes=30))
 LEVERAGE = int(os.getenv("DELTA_OPT_LEVERAGE", "10"))
 TICK_S = int(os.getenv("DELTA_OPT_TICK_S", "20"))
-LEGS_TOGETHER = os.getenv("DELTA_OPT_LEGS_TOGETHER", "0").strip() == "1"   # OFF: one leg after another, as always
-PAIR_ROUNDS = 3                 # ... ON: a leg that did not fill is quoted and sent this often in one pass
+LEGS_TOGETHER = ("off", "shadow", "on")    # the desk's setting legs_together; every step up needs the words
+PAIR_ROUNDS = 3                 # ... on: a leg that did not fill is quoted and sent this often in one pass
 PAIR_TRIES = 3                  # ... and a new trade that could not go in whole is tried this often, RETRY_S apart
 MARGIN_SPARE = 0.01             # ... the margin of all its legs, and this much more, must be free
-LOOK_S = float(os.getenv("DELTA_OPT_LOOK_S", "0") or 0)    # > 0: look at the paper rows this often between passes; 0: OFF
+SHADOW_EVERY_S = 60             # ... shadow: a trade that could not have gone in is looked at again this often
+SHADOW_WAIT_S = 2.0             # ... and a look never holds up the desk's own orders longer than this
+LOOK_MIN_S = 1.0                # the desk's setting look_s: 0 = OFF, or from this to under TICK_S
 LOTS_DEFAULT = 1
 LOTS_MAX = int(os.getenv("DELTA_OPT_LOTS_MAX", "100"))     # the page's stepper; margin is what really bounds a size
 SLIP_FRAC = float(os.getenv("DELTA_OPT_SLIP_FRAC", "0.03"))  # a limit this share past the best quote (at least a tick)
@@ -179,8 +189,8 @@ _LEV: dict[int, float] = {}                             # product id -> when 10x
 _NEXT_TRY: dict[str, float] = {}                        # copy id|leg -> no order before this (after a refusal)
 _CACHE: dict[str, tuple[float, object]] = {}            # wallet, spots
 _LAST: dict = {"cycle_at": 0.0, "error": None}
-_ON: dict[str, set] = {}                                # LOOK_S: desk -> the books its last pass copies
-_SEEN: dict[tuple, float] = {}                          # LOOK_S: the paper rows and legs the looks have seen -> when
+_LOOK: dict[str, tuple[float, set]] = {}              # look_s: desk -> (seconds, the books it copies), at its last pass
+_SEEN: dict[tuple, float] = {}                          # look_s: the paper rows and legs the looks have seen -> when
 _CLIENT: Delta | None = None
 
 
@@ -307,14 +317,16 @@ async def _spot(und: str) -> float | None:
     return v
 
 
-async def _leverage_ok(pid: int) -> tuple[bool, str | None]:
-    """LEVERAGE confirmed on the contract (set when it differs, then read back)."""
+async def _leverage_ok(pid: int, change: bool = True) -> tuple[bool, str | None]:
+    """LEVERAGE confirmed on the contract (set when it differs, then read back). `change` False: only read."""
     at = _LEV.get(pid)
     if at and _now() - at < LEV_TTL_S:
         return True, None
     D = _client()
     try:
         lev = await D.leverage(pid)
+        if not change:
+            return True, None
         if int(round(lev)) != LEVERAGE:
             await D.set_leverage(pid, LEVERAGE)
             lev = await D.leverage(pid)
@@ -391,6 +403,13 @@ def _cfg(st: dict, key: str) -> dict:
     c = (st.get("pick_cfg") or {}).get(key) or {}
     lots = int(_num(c.get("lots"), LOTS_DEFAULT)) or LOTS_DEFAULT
     return {"lots": min(max(lots, 1), LOTS_MAX), "on": bool(c.get("on", True)), "at": c.get("at")}
+
+
+def _settings(st: dict) -> dict:
+    """The desk's two settings, from its state document. Missing, or anything but a known value: OFF."""
+    how, look = st.get("legs_together"), st.get("look_s")
+    good = isinstance(look, (int, float)) and not isinstance(look, bool) and LOOK_MIN_S <= look < TICK_S
+    return {"legs_together": how if how in LEGS_TOGETHER else "off", "look_s": float(look) if good else 0.0}
 
 
 # ── the paper side ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -514,11 +533,12 @@ def _capital(c: dict, cv: float, spot: float | None) -> float:
 
 
 async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_age: float, waiting: dict,
-                  allow_open: bool = True) -> dict:
+                  allow_open: bool = True, together: str = "off") -> dict:
     """Bring one copy's legs to what its paper position holds now; record fills, settlements and its close.
 
     `allow_open` False (the desk OFF, Main Control OFF, the strategy OFF, or closing on the owner's ask): no order that
-    adds contracts - only those that take them away - so a switch OFF never adds exposure, even a paper re-entry leg."""
+    adds contracts - only those that take them away - so a switch OFF never adds exposure, even a paper re-entry leg.
+    `together`: the desk's setting legs_together, as this pass read it."""
     now = _now()
     cid = c["_id"]
     rep = {"orders": 0, "errors": 0}
@@ -555,8 +575,10 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
             x["want"] = 0
         else:
             x["want"] = int(pl.get("side") or 0) * int(pl.get("ratio") or 1) * int(c["lots"])
-    if LEGS_TOGETHER and not hold and reason is None:
+    running = not hold and reason is None                     # its paper trade is there and open
+    if running and together == "on":
         _pair_wants(c, doc)
+    left_out = running and together != "on" and _pair_left(c)
     # settled contracts: Delta settles a held leg itself; book it at its settlement value
     for x in c["legs"]:
         st_t = x.get("settle_t")
@@ -689,11 +711,17 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
         c["opened_at"] = c.get("opened_at") or _now()
         c["last_error"] = None
 
-    if LEGS_TOGETHER:
+    if together == "on":
         await _together(ps, desk, c, todo, send_leg, waiting, rep, now, allow_open)
     else:
+        if together == "shadow" and running:
+            await _shadow(ps, desk, c, doc, now, allow_open)
         for x in todo:
             await send_leg(x)
+        if left_out:
+            c["pair"]["undo"] = any(int(x["held"]) for x in c["legs"])
+            waiting.setdefault(cid, "its legs did not go in together and were closed again; legs_together is not on "
+                                    "now, so it stays out until its paper trade closes")
     # marks of the legs held (read again at most every MARK_TTL_S)
     for x in c["legs"]:
         if int(x.get("held") or 0) and not x.get("settled") and now - float(x.get("mark_at") or 0) >= MARK_TTL_S:
@@ -720,16 +748,20 @@ async def _manage(db, ps: Pass, desk: OptDesk, c: dict, doc: dict | None, paper_
     return rep
 
 
-# ── LEGS_TOGETHER: a new trade goes in whole or not at all ────────────────────────────────────────────────────────────
+# ── legs_together: a new trade goes in whole or not at all ───────────────────────────────────────────────────────────
+
+def _first_legs(c: dict, doc: dict) -> list[dict]:
+    """The legs its paper trade was opened with (later ones are re-entries and adjustments)."""
+    legs_p = _paper_legs(doc)
+    return [x for x in c["legs"] if x["i"] < len(legs_p) and legs_p[x["i"]].get("entry_t") == doc.get("entry_t")]
+
 
 def _pair_wants(c: dict, doc: dict) -> None:
     """A copy's `pair` is there from its first pass when it began with nothing held and two or more legs to open:
     {tries, undo: being closed again, whole: every leg was in once, why}. Until it is whole, only the legs its paper
     trade was opened with are wanted, and none at all while it is being closed again, after PAIR_TRIES, or once the
     paper trade itself has lost one of them: it is never copied by halves."""
-    legs_p = _paper_legs(doc)
-    first = [x for x in c["legs"] if x["i"] < len(legs_p) and legs_p[x["i"]].get("entry_t") == doc.get("entry_t")]
-    pair = c.get("pair")
+    first, pair = _first_legs(c, doc), c.get("pair")
     if pair is None:
         if len(first) < 2 or c.get("filled") or not all(int(x["want"]) for x in first):
             return
@@ -742,9 +774,34 @@ def _pair_wants(c: dict, doc: dict) -> None:
             x["want"] = 0
 
 
-async def _pair_ready(ps: Pass, desk: OptDesk, legs: list[dict], allow_open: bool) -> str | None:
+def _pair_left(c: dict) -> bool:
+    """The setting is not ON (any more). A trade that is in whole is like any other. One that only waited, nothing of it
+    ever sent, goes in the old way from here on. One that was sent and taken out again, or is still being taken out:
+    wanted no more (True), so what is held of it is closed, and it stays out until its paper trade closes."""
+    pair = c.get("pair")
+    if not pair or pair["whole"]:
+        return False
+    if not pair["tries"]:
+        del c["pair"]
+        return False
+    for x in c["legs"]:
+        x["want"] = 0
+    return True
+
+
+def _takes(n: int, px: float, spot: float, cv: float) -> float:
+    """What n contracts take from the free money: a bought leg its price, a sold leg 1/LEVERAGE of the underlying's
+    value (its premium comes in and is held); and the fee."""
+    return abs(n) * cv * (px if n > 0 else spot / LEVERAGE) + fee_est(px, spot, cv, n)
+
+
+async def _pair_ready(ps: Pass, desk: OptDesk, legs: list[dict], allow_open: bool,
+                      seen: dict | None = None) -> str | None:
     """Why these legs cannot all be opened now, or None. The orders make the same checks again; what one of them cannot
-    see is the other legs, and the margin of all of them together against the wallet's free money."""
+    see is the other legs, and the margin of all of them together against the wallet's free money.
+
+    `seen` (the shadow's look): nothing is set at Delta, the legs count as if none of them were in, and what was found
+    is written into it: each leg's price and need, the free money, and what the legs that are in hold of it (own)."""
     if not allow_open:
         return "switched OFF: no new contracts"
     cv = CV.get(desk.und, 0.001)
@@ -762,27 +819,63 @@ async def _pair_ready(ps: Pass, desk: OptDesk, legs: list[dict], allow_open: boo
         if held != exp:
             return (f"Delta holds {held:+d} {x['sym']}, the copies {exp:+d}: nothing is sent on it until they match "
                     "(the desk stays on)"), 0.0
-        ok, why = await _leverage_ok(spec["id"])
+        ok, why = await _leverage_ok(spec["id"], change=seen is None)
         if not ok:
             return why, 0.0
         q = await _quote(x["sym"])
-        n = int(x["want"]) - int(x["held"])
+        n = int(x["want"]) - (int(x["held"]) if seen is None else 0)
         px = q["ask"] if n > 0 else q["bid"]
         if px <= 0 or q["spot"] <= 0:
             return f"no {'seller' if n > 0 else 'buyer'} of {x['sym']} on Delta now, or no spot price", 0.0
-        return None, abs(n) * cv * (px if n > 0 else q["spot"] / LEVERAGE) + fee_est(px, q["spot"], cv, n)
+        need = _takes(n, px, q["spot"], cv)
+        if seen is not None:
+            next(r for r in seen["legs"] if r["i"] == x["i"]).update(price=px, need=round(need, 4))
+            seen["own"] += _takes(int(x["held"]), px, q["spot"], cv)
+        return None, need
 
     got = await asyncio.gather(*(one(x) for x in legs), _client().wallet(), return_exceptions=True)
     for r in got:
         if isinstance(r, BaseException):
             return f"not every leg could be checked: {r}"[:240]
     why = next((r[0] for r in got[:-1] if r[0]), None)
+    need, free = sum(r[1] for r in got[:-1]) * (1 + MARGIN_SPARE), float(got[-1]["available"])
+    if seen is not None:
+        seen["free"] = round(free, 4)
+        free += seen["own"]
+        if not why:
+            seen["need"], seen["covered"] = round(need, 4), need <= free
     if why:
         return why
-    need, free = sum(r[1] for r in got[:-1]) * (1 + MARGIN_SPARE), float(got[-1]["available"])
     if need > free:
         return f"not enough free margin for all {len(legs)} legs together: ${need:.2f} needed, ${free:.2f} free"
     return None
+
+
+async def _shadow(ps: Pass, desk: OptDesk, c: dict, doc: dict, now: float, allow_open: bool) -> None:
+    """legs_together = shadow: what ON would have done with a new trade, just before the old way sends its legs. On the
+    copy: pair_shadow = {looks, over, first, last}, a look being {at, ok, why, legs, need, free, own, covered}. It looks
+    again every SHADOW_EVERY_S until it is ok, or until the paper trade has lost a leg. It sends nothing, sets nothing
+    and says nothing on the page's waiting list; what goes wrong in it is written down and goes no further."""
+    legs, rec = _first_legs(c, doc), c.get("pair_shadow")
+    there = len(legs) > 1 and all(int(x["want"]) for x in legs)
+    if rec and (rec["over"] or now - rec["last"]["at"] < SHADOW_EVERY_S):
+        return
+    if not rec and (not there or c.get("filled")):       # one leg only, or in already when the setting came on
+        return
+    seen = {"at": now, "ok": False, "why": None, "need": None, "free": None, "own": 0.0, "covered": None,
+            "legs": [{"i": x["i"], "sym": x["sym"], "side": "buy" if int(x["want"]) > 0 else "sell",
+                      "contracts": abs(int(x["want"])), "price": None, "need": None} for x in legs]}
+    try:
+        seen["why"] = "its paper trade has lost a leg: never copied by halves" if not there else await asyncio.wait_for(
+            _pair_ready(ps, desk, legs, allow_open, seen), SHADOW_WAIT_S)
+    except Exception as exc:  # noqa: BLE001 - a shadow never touches the trade
+        seen["why"] = f"the look failed: {type(exc).__name__} {exc}".strip()[:240]
+    seen["ok"], seen["own"] = seen["why"] is None, round(seen["own"], 4)
+    rec = c["pair_shadow"] = {"looks": (rec["looks"] if rec else 0) + 1, "over": seen["ok"] or not there,
+                              "first": rec["first"] if rec else seen, "last": seen}
+    if rec["looks"] == 1 or rec["over"]:
+        logger.warning("[delta options %s] shadow %s: %s", desk.key, c["_id"], seen["why"] or (
+            f"all {len(legs)} legs together, ${seen['need']:.2f} needed, ${seen['free'] + seen['own']:.2f} free"))
 
 
 async def _together(ps: Pass, desk: OptDesk, c: dict, todo: list[dict], send_leg, waiting: dict, rep: dict, now: float,
@@ -809,10 +902,10 @@ async def _together(ps: Pass, desk: OptDesk, c: dict, todo: list[dict], send_leg
             else:
                 for x in left:
                     await send_leg(x)
-            if rep["orders"] == sent:                    # nothing (more) to send, or nothing could be: the note says why
+            if rep["orders"] == sent:                    # nothing (more) to send, or nothing could be: see the note
                 return
 
-    new = [x for x in todo if pair and not pair["whole"] and int(x["want"])]                 # a trade that is not in yet
+    new = [x for x in todo if pair and not pair["whole"] and int(x["want"])]             # a trade that is not in yet
     rest = [x for x in todo if not any(x is y for y in new)]
     if new:
         why = pair["why"] if _NEXT_TRY.get(f"{cid}|pair", 0) > now else await _pair_ready(ps, desk, new, allow_open)
@@ -844,13 +937,16 @@ async def _together(ps: Pass, desk: OptDesk, c: dict, todo: list[dict], send_leg
         waiting.setdefault(cid, pair["why"])
 
 
-# ── LOOK_S: the paper rows looked at between two passes ──────────────────────────────────────────────────────────────
+# ── look_s: the paper rows looked at between two passes ──────────────────────────────────────────────────────────────
 
 async def _news(db) -> bool:
-    """Has the paper desk written a position, a leg or an exit that no look has seen? A row that is missing for a moment
-    (the ledger writes the open ones anew every cycle) is no news."""
-    ids = [c["paper_id"] async for c in getattr(db, TRADES).find({"status": "open"}, {"paper_id": 1})]
-    books = sorted(set().union(*_ON.values())) if _ON else []
+    """Has the paper desk written a position, a leg or an exit, for a desk with look_s, that no look has seen? A row
+    that is missing for a moment (the ledger writes the open ones anew every cycle) is no news."""
+    if not _LOOK:
+        return False
+    ids = [c["paper_id"] async for c in getattr(db, TRADES).find({"status": "open", "desk": {"$in": sorted(_LOOK)}},
+                                                                 {"paper_id": 1})]
+    books = sorted(set().union(*(b for _, b in _LOOK.values())))
     ors = ([{"book": {"$in": books}, "open": True, "qty": {"$gt": 0}}] if books else []) + (
         [{"_id": {"$in": ids}}] if ids else [])
     new, now = False, _now()
@@ -866,14 +962,15 @@ async def _news(db) -> bool:
 
 
 async def _rest() -> None:
-    """Until the next pass: TICK_S. With LOOK_S, less as soon as the paper desk has written something new."""
-    if LOOK_S <= 0:
+    """Until the next pass: TICK_S. With look_s, less as soon as the paper desk has written something new."""
+    look = min((s for s, _ in _LOOK.values()), default=0.0)
+    if look <= 0:
         await asyncio.sleep(TICK_S)
         return
     left = float(TICK_S)
     while left > 0:
-        await asyncio.sleep(min(LOOK_S, left))
-        left -= LOOK_S
+        await asyncio.sleep(min(look, left))
+        left -= look
         try:
             db = _db()
             if db is not None and await _news(db):
@@ -885,18 +982,20 @@ async def _rest() -> None:
 
 
 async def _desk_pass(db, ps: Pass, desk: OptDesk, gate_on: bool) -> dict:
+    _LOOK.pop(desk.key, None)                       # a state that cannot be read: no looks
     st = await _state(db, desk.key)
+    sets = _settings(st)
     picks = _picks(desk, st)
     cfg = {_key(p): _cfg(st, _key(p)) for p in picks}
     live = st.get("mode") == "live"
     copies = [c async for c in getattr(db, TRADES).find({"desk": desk.key, "status": "open"})]
     if not live and not copies:
         _WAITING[desk.key] = {}
-        _ON.pop(desk.key, None)
         return {"idle": True}
     paper_age = await _paper_age(db, picks)
     on_keys = {k for k, v in cfg.items() if v["on"]} if live and gate_on else set()
-    _ON[desk.key] = on_keys
+    if sets["look_s"]:
+        _LOOK[desk.key] = (sets["look_s"], on_keys)
     docs = await _paper_docs(db, picks, on_keys, [c["paper_id"] for c in copies])
     waiting: dict = {}
     rep = {"orders": 0, "errors": 0, "copied": 0, "closed": 0}
@@ -904,7 +1003,7 @@ async def _desk_pass(db, ps: Pass, desk: OptDesk, gate_on: bool) -> dict:
         try:
             pc = cfg.get(str(c.get("key") or ""))
             r = await _manage(db, ps, desk, c, docs.get(c["paper_id"]), paper_age, waiting,
-                              allow_open=bool(live and gate_on and pc and pc["on"]))
+                              allow_open=bool(live and gate_on and pc and pc["on"]), together=sets["legs_together"])
         except DeltaError as exc:
             r = {"orders": 0, "errors": 1}
             waiting[c["_id"]] = f"Delta: {exc}"[:240]
@@ -932,7 +1031,7 @@ async def _desk_pass(db, ps: Pass, desk: OptDesk, gate_on: bool) -> dict:
                     if not any(int(x.get("side") or 0) for x in _paper_legs(d) if x.get("exit_t") is None):
                         continue
                     try:
-                        r = await _manage(db, ps, desk, c, d, paper_age, waiting)
+                        r = await _manage(db, ps, desk, c, d, paper_age, waiting, together=sets["legs_together"])
                     except DeltaError as exc:
                         r = {"orders": 0, "errors": 1}
                         waiting[c["_id"]] = f"Delta: {exc}"[:240]
@@ -993,7 +1092,7 @@ async def cycle() -> dict:
 
 
 async def loop() -> None:
-    """Every TICK_S seconds (LOOK_S: sooner after news), around the clock (started by the premium routes' startup
+    """Every TICK_S seconds (look_s: sooner after news), around the clock (started by the premium routes' startup
     hook)."""
     await asyncio.sleep(75)
     while True:
@@ -1057,6 +1156,48 @@ async def set_mode(desk: str, mode: str, confirm=None, pin=None) -> dict:
             await _set_state(db, desk, mode=mode, since=_now(), errors_in_row=0)
             logger.warning("[delta options %s] mode %s -> %s (the owner)", desk, st.get("mode"), mode)
     return {"ok": True, "desk": desk, "mode": mode}
+
+
+async def set_setting(desk: str, name: str, value, confirm=None, pin=None) -> dict:
+    """legs_together off | shadow | on, or look_s 0 (OFF) | seconds, of one desk, from its next pass on. A step up (to
+    shadow, to on, to looks or to more of them) needs the words, and the PIN when one is required; a step down never."""
+    if desk not in DESKS:
+        return {"ok": False, "why": f"no options desk {desk!r}"}
+    v = str(value).strip().lower()
+    off = v in ("off", "false") or _num(v, 1.0) == 0
+    if name == "legs_together":
+        new = "off" if off else v
+        if new not in LEGS_TOGETHER:
+            return {"ok": False, "why": "legs_together is off, shadow or on"}
+    elif name == "look_s":
+        new = 0.0 if off else _num(v, -1.0)
+        if new and not LOOK_MIN_S <= new < TICK_S:
+            return {"ok": False, "why": f"look_s is 0 (OFF) or from {LOOK_MIN_S:g} to under {TICK_S} seconds"}
+    else:
+        return {"ok": False, "why": "the settings are legs_together and look_s"}
+    db = _db()
+    if db is None:
+        return {"ok": False, "why": "the paper desk's database is not configured on this server"}
+    async with _LOCKS[desk]:
+        st = await _state(db, desk)
+        sets = _settings(st)
+        cur = sets[name]
+        if name == "legs_together":
+            up = LEGS_TOGETHER.index(new) > LEGS_TOGETHER.index(cur)
+        else:
+            up = new > 0 and (cur == 0 or new < cur)
+        if up:
+            if not _words_ok(confirm):
+                return {"ok": False, "why": f"switching {name} on needs the words {CONFIRM}"}
+            why = _pin_why(pin)
+            if why:
+                return {"ok": False, "why": why}
+        if st.get(name, cur) != new:
+            log = [x for x in (st.get("settings_log") or []) if isinstance(x, dict)][-(PICK_LOG_N - 1):]
+            log.append({"name": name, "at": _now(), "from": cur, "to": new})
+            await _set_state(db, desk, **{name: new, "settings_log": log})
+            logger.warning("[delta options %s] %s %s -> %s (the owner)", desk, name, cur, new)
+    return {"ok": True, "desk": desk, "settings": {**sets, name: new}}
 
 
 async def set_pick(desk: str, key, lots=None, on=None, confirm=None, pin=None) -> dict:
@@ -1176,7 +1317,7 @@ async def close_copy(desk: str, copy_id: str, confirm=None) -> dict:
         doc = await db.premium_trades.find_one({"_id": c["paper_id"]})
         waiting: dict = {}
         await _manage(db, ps, DESKS[desk], c, doc, await _paper_age(db, _picks(DESKS[desk], st)), waiting,
-                      allow_open=False)
+                      allow_open=False, together=_settings(st)["legs_together"])
     return {"ok": True, "desk": desk, "id": copy_id, "status": c.get("status"),
             "waiting": waiting.get(c["_id"]), "pnl_usd": c.get("pnl_usd")}
 
@@ -1203,7 +1344,8 @@ def _copy_view(c: dict) -> dict:
             "opened_at": c.get("opened_at"), "closed_at": c.get("closed_at"), "close_reason": c.get("close_reason"),
             "pnl_usd": c.get("pnl_usd"), "unrealised_usd": c.get("unrealised_usd"), "fees_usd": c.get("fees_usd"),
             "capital_usd": c.get("capital_usd"), "filled": c.get("filled"), "paper": c.get("paper"),
-            "entry_late_s": c.get("entry_late_s"), "last_error": c.get("last_error"), "legs": legs}
+            "entry_late_s": c.get("entry_late_s"), "last_error": c.get("last_error"), "legs": legs,
+            **{k: c[k] for k in ("pair", "pair_shadow") if c.get(k)}}
 
 
 def _results(rows: list[dict]) -> dict:
@@ -1352,7 +1494,7 @@ async def status(desk: str) -> dict:
             "since": st.get("since"), "main_control_on": await _gate_on(), "keys": DR.configured(),
             "last_cycle_at": st.get("last_cycle_at"), "paper_age_s": st.get("paper_age_s"),
             "last_error": st.get("last_error"), "last_error_at": st.get("last_error_at"),
-            "errors_in_row": st.get("errors_in_row") or 0,
+            "errors_in_row": st.get("errors_in_row") or 0, "settings": _settings(st),
             "limits": {"leverage": LEVERAGE, "lots_default": LOTS_DEFAULT, "lots_max": LOTS_MAX, "tick_s": TICK_S,
                        "slip_frac": SLIP_FRAC, "no_open_s": NO_OPEN_S, "paper_stale_s": PAPER_STALE_S,
                        "paper_dead_s": PAPER_DEAD_S, "cv": cv},
