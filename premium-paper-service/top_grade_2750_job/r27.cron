@@ -1,0 +1,5 @@
+# Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying (R2750-01 to R2750-20), paper only, since 30 Dec 2026: every five minutes of a session (09:16-16:01 IST), then in the evening and once in the
+# morning for a day that is not finished (Top Grade 20 Strategies of 2,750 Rounds). Times are UTC. Every run ends at once when there is nothing to do.
+1-56/5 3-10 * * * /home/ubuntu/top_grade_2750/r27.sh >> /home/ubuntu/top_grade_2750/cron.log 2>&1
+44 11,13 * * * /home/ubuntu/top_grade_2750/r27.sh final >> /home/ubuntu/top_grade_2750/cron.log 2>&1
+44 1 * * * /home/ubuntu/top_grade_2750/r27.sh final >> /home/ubuntu/top_grade_2750/cron.log 2>&1

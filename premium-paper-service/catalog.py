@@ -2881,6 +2881,22 @@ from top_grade_2500_rows import ROWS as _R25_ROWS  # noqa: E402
 for _no, _place, _name, _ret, _same in _R25_ROWS:
     ACCOUNTS.append(_a(_no, R25, f"NIFTY option buying, {_name}", f"NIFTY option search, round 2,500, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
                        ("NIFTY_R25", "R2500")))
+# Top Grade 20 Strategies of 2,750 Rounds: NIFTY 50 Option Buying (the owner, 30 Dec 2026: "now put the 2,750 rounds top 20 strategies for paper trading in the premium strategy module"),
+# top_grade_2750.py: the twenty highest returns of round 2,750 of the NIFTY option search, in that order. Nineteen are the very same rules as in the top twenty of
+# round 2,500 above (sixteen of these also as in that of round 2,000) and make the same trades; R2750-01 is a new version. Option buying on the nearest weekly
+# expiry, same-day trades, the whole account in every trade (R2750-09 and R2750-19: 75%), whole lots, profit reinvested, Rs 10 lakh an account. The search kept the most
+# profitable of 82.5 million versions on 24 Dec 2024 - 24 Dec 2026 (+186,868% to +337,723%); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, 15 of the 16
+# tried there lost 97.5% to 99.9%; R2750-17 made +141.8% and still lost in three of those five years; the other four were never tried there. Not proven: only the trades
+# from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out
+# (cycle._run_r27 only takes its result over).
+R27 = "top_grade_2750"
+MONEY["NIFTY_R27"] = Money("top_grade_2750", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_R27"] = "Nifty options (recorded quotes)"
+from top_grade_2750_rows import ROWS as _R27_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret, _same in _R27_ROWS:
+    ACCOUNTS.append(_a(_no, R27, f"NIFTY option buying, {_name}", f"NIFTY option search, round 2,750, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
+                       ("NIFTY_R27", "R2750")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

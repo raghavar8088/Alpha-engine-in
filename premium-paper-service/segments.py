@@ -59,6 +59,7 @@ SEGMENT["CUPID"], FEED_OF["CUPID"] = "in_equity_daily", "NSE"          # the fiv
 SEGMENT["NSE20"], FEED_OF["NSE20"] = "in_equity_daily", "NSED"         # the 20 strongest shares: one account, changed once a month
 SEGMENT["NSE5S"], FEED_OF["NSE5S"] = "in_equity", "NSE"          # the Stocks Intraday Top 10: shares inside the session, no leverage
 SEGMENT["NIFTY_S50"], FEED_OF["NIFTY_S50"] = "in_options", "NIFTY_OPT"          # NIFTY Scalps Top 50: the recorded option quotes
+SEGMENT["NIFTY_R27"], FEED_OF["NIFTY_R27"] = "in_options", "NIFTY_OPT"          # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: likewise
 SEGMENT["NIFTY_R25"], FEED_OF["NIFTY_R25"] = "in_options", "NIFTY_OPT"          # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: likewise
 SEGMENT["NIFTY_S100"], FEED_OF["NIFTY_S100"] = "in_options", "NIFTY_OPT"        # NIFTY Scalps, round 100: likewise
 SEGMENT["NIFTY_TGS"], FEED_OF["NIFTY_TGS"] = "in_options", "NIFTY_OPT"          # Top Graded Strategies, NIFTY Scalping Round 50: likewise
@@ -346,6 +347,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "R25", None):    # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.R25_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "R27", None):    # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.R27_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "CUP", None):   # the five Cupid strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.CUP_START_T, timezone.utc)
@@ -450,6 +454,9 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
     if a.source == getattr(C, "NS50", None):      # NIFTY Scalps Top 50: their own job's word
         import nifty_scalps50
         return nifty_scalps50.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source == getattr(C, "R27", None):       # Top Grade 20 Strategies of 2,750 Rounds, NIFTY 50 Option Buying: their own job's word
+        import top_grade_2750
+        return top_grade_2750.state(sig, now, (fd or {}).get("state") == "live")
     if a.source == getattr(C, "R25", None):       # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: their own job's word
         import top_grade_2500
         return top_grade_2500.state(sig, now, (fd or {}).get("state") == "live")
