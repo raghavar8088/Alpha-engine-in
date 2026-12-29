@@ -655,8 +655,11 @@ class Door:
     async def decide(self, desk: str, x: dict, got: float, pick: M.Pick, real: bool, waited: float) -> tuple:
         """Under the product's lock: every question of a pass, then premium_live's own _enter. (result, call, quote)"""
         db, tid, sym = self.db(), x["id"], pick.product
+        ids = [tid]                                              # what this signal may be decided under
         if M._now() - x["made_at"] > QUEUE_S:
             return "left: its turn came too late", None, None
+        if real and not self.real(desk):
+            return "left: the fast lane was switched off meanwhile", None, None
         st = await M._state(db)
         why = self.closed(desk, st, pick)
         product = self.product(st, sym)
@@ -668,10 +671,12 @@ class Door:
             row = await self.tab_row(x)
             if row is not None:
                 tid = M.SF_ID + str(row["position_id"])      # the tab was first: its own id, the one a pass uses
+                ids.append(tid)
                 if row.get("status") != "OPEN":
                     return "left: closed on the tab already", None, None
         lane = await _lane(db)
-        if tid in lane or await M._tc(db).find_one({"_id": tid}, {"_id": 1}) or await M._deleted_decided(db, [tid]):
+        if (any(i in lane for i in ids) or (x["bar_t"] and (x["key"], int(x["bar_t"])) in _index(lane)[1])
+                or await M._tc(db).find_one({"_id": {"$in": ids}}, {"_id": 1}) or await M._deleted_decided(db, ids)):
             return "left: already decided here", None, None
         if pick.src != M.GOLD_SF:
             pre, e = "|".join(x["id"].split("|")[:3]), int(x["entry_t"])
@@ -683,7 +688,7 @@ class Door:
             own = await M._shared_owner(db, pick, tid)
             if own is not None:
                 return f"left: {M._book_name(own[0])} {own[1]} it", None, None
-            if await M._deleted_decided(db, [tid], peers=True):
+            if await M._deleted_decided(db, ids, peers=True):
                 return "left: already decided on another book", None, None
         q = self.quote(sym)
         if q is None:
@@ -814,8 +819,8 @@ class Door:
             t = await M._tc(db).find_one({"_id": tid})
             st = await M._state(db)
             product = self.product(st, sym)
-            if not self.closable(t, x) or product is None:
-                return await self.note(desk, x, got, "left: closed meanwhile", **more)
+            if not self.closable(t, x) or product is None or not self.real(desk):
+                return await self.note(desk, x, got, "left: closed or switched off meanwhile", **more)
             sent = M._now()
             await M._set_trade(db, tid, fast_exit={"kind": x["kind"], "reason": x["reason"], "made_at": x["made_at"],
                                                    "received_at": got, "waited_s": round(waited, 3), "sent_at": sent})
