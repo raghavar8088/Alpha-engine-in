@@ -254,6 +254,9 @@ BTG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BTG_START", "2026-12
 # The two hundred bitcoin strategies from YouTube and the ten versions of each (catalog.YV; the package btc200; the owner's ask of 27 Dec 2026): all
 # flat until one minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 from btc200.start import START_T as YV_START_T  # noqa: E402
+# The accounts #11 to #20 of the BTC futures search (catalog.BTF; the package btc_fut20; the owner's ask of 29 Dec 2026): flat until one minute, a few
+# minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled. Their own job runs them (btc_fut20/desk.py).
+from btc_fut20.start import START_T as BTF_START_T  # noqa: E402
 
 
 # The High Grade Strategies, ten accounts of NSE shares held for days (catalog.HG; high_grade.py; the owner's ask of 26 Dec 2026): flat until the next

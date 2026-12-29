@@ -91,6 +91,8 @@ SOURCE_LABEL.strongest_shares = "20 strongest shares";
 SOURCE_LABEL.btc_top_grades = "BTC Top Grades (BTC)";
 SOURCE_LABEL.btc_top_grades_1x = "BTC Top Grades, normal";
 SOURCE_LABEL.btc_top_grades_10x = "BTC Top Grades at 10x";
+SOURCE_LABEL.btc_futures_top20 = "Top 20 BTC Futures, #11 to #20";      // BTF: btcFutures20Start.ts
+SOURCE_LABEL.btc_futures_top20_all = "Top 20 BTC Futures, 2,000 rounds";      // BTF20: all twenty on one board
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 export function usePaperSummary() {

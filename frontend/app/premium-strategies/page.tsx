@@ -16,7 +16,8 @@ import LibraryCards, { PaperLine } from "./LibraryCards";
 import PaperDesk, { SOURCE_LABEL, usePaperSummary, type Account } from "./PaperDesk";
 import Sel15Nifty50 from "./Sel15Nifty50";
 import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
-import { GOLD_WINNERS, GOLD_WINNER_IDS } from "./goldWinnersIds";
+import { GOLD_WINNERS, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
+import { BTF20 } from "./btcFutures20Start";
 import { HG } from "./highGradeStart";
 import { SIT } from "./stocksTopStart";
 import { NS50 } from "./niftyScalps50Start";
@@ -61,6 +62,7 @@ const J08Versions = dynamic(() => import("./J08Versions"), { ssr: false, loading
 const Nd186 = dynamic(() => import("./Nd186"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading ND-186&apos;s backtest…</p> });
 const BtcOptBest6 = dynamic(() => import("./BtcOptBest6"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin option buyers&apos; backtest…</p> });
 const TopPerformers = dynamic(() => import("./TopPerformers"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the top performers&apos; backtest…</p> });
+const Top20BtcFutures = dynamic(() => import("./Top20BtcFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the test of the 20 accounts…</p> });
 const Top50Btc = dynamic(() => import("./Top50Btc"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the tests of the 50 accounts…</p> });
 const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 12 Bitcoin option buyers&apos; backtest…</p> });
 const NiftyVideos = dynamic(() => import("./NiftyVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the NIFTY option videos&apos; backtest…</p> });
@@ -202,7 +204,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"yv" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"yv" | "btf" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -246,7 +248,10 @@ export default function PremiumStrategiesPage() {
     const gold = count("gold");
     // Gold Winners goes by its list of 30 (goldWinnersIds.ts): 8 of them are accounts of the gold futures study
     if (gold[GOLD_WINNERS]) gold[GOLD_WINNERS] = [...GOLD_WINNER_IDS].filter((id) => src[id]).length;
-    return { gold, crypto: count("crypto") };
+    const crypto = count("crypto");
+    // the Top 20 BTC Futures: the ten BTC Top Grades accounts without leverage and the ten accounts of its own
+    crypto[BTF20] = Object.keys(src).filter((id) => onStudyBoard(BTF20, id, src[id])).length;
+    return { gold, crypto };
   }, [summary]);
   const goldBooks = segBooks.gold;
   const cryptoBooks = segBooks.crypto;
@@ -361,6 +366,9 @@ export default function PremiumStrategiesPage() {
           </button>
           <button role="tab" aria-selected={cryptoView === "yv"} className={`ps-chip${cryptoView === "yv" ? " on" : ""}`} onClick={() => setCryptoView("yv")}>
             Bitcoin from YouTube: 200 + 2,000 versions (new)
+          </button>
+          <button role="tab" aria-selected={cryptoView === "btf"} className={`ps-chip${cryptoView === "btf" ? " on" : ""}`} onClick={() => setCryptoView("btf")}>
+            Top 20 BTC Futures, 2,000 rounds (new){cryptoBooks[BTF20] ? ` · ${cryptoBooks[BTF20]}` : ""}
           </button>
           <button role="tab" aria-selected={cryptoView === "tbo"} className={`ps-chip${cryptoView === "tbo" ? " on" : ""}`} onClick={() => setCryptoView("tbo")}>
             Top 50 BTC Options, 50 Rounds (new){cryptoBooks.btc_option_top50 ? ` · ${cryptoBooks.btc_option_top50}` : ""}
@@ -643,6 +651,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-tpo" market="crypto" summary={summary} error={error} lockStudy="btc_option_top_performers" />
           <TopPerformers summary={summary} />
+        </>
+      )}
+      {/* Top 20 BTC Futures, 2,000 rounds (29 Dec 2026, the owner's ask on the search's table): its twenty best accounts in the table's order, the ten of
+          BTC Top Grades without leverage and ten new ones: the live board for their accounts, then the test of each one. */}
+      {tab === "crypto" && cryptoView === "btf" && (
+        <>
+          <Segments key="crypto-btf" market="crypto" summary={summary} error={error} lockStudy={BTF20} deltaLive />
+          <Top20BtcFutures summary={summary} />
         </>
       )}
       {/* Top 50 BTC Options, 50 Rounds (29 Dec 2026, the owner's ask): the fifty best accounts after 50 rounds of optimising Bitcoin option buyers: the

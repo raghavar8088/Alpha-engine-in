@@ -1,0 +1,2 @@
+# BTC Futures Top 20, accounts #11 to #20 on paper: every five minutes, day and night, a minute after the candles close.
+1-59/5 * * * * /home/ubuntu/btc_fut20/btf.sh >> /home/ubuntu/btc_fut20/job.log 2>&1

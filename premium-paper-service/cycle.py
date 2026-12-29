@@ -1443,7 +1443,8 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
                                          getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None),
-                                         getattr(C, "BTG", None), getattr(C, "YV", None))]      # YV: their own job, btc200/desk.py
+                                         getattr(C, "BTG", None), getattr(C, "YV", None),
+                                         getattr(C, "BTF", None))]      # YV and BTF: their own jobs, btc200/desk.py and btc_fut20/desk.py
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))

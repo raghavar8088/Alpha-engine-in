@@ -278,3 +278,16 @@ paper since Monday 28 December 2026. This folder is the paper trading of both se
 - `desk.py` is one pass over all of them. It has a job of its own: `yv.sh`, started by `yv.cron` every five minutes in a small container with limits. The desk's own pass leaves these accounts out.
 - A version's trades are in `premium_trades` with `hide` and with their size as `paper_qty` (`qty` 0), so no real-money desk can copy one. Its results stand in its strategy's account, field `versions`.
 - Health: `premium_meta.status.groups.btc200`.
+
+## Top 20 of the BTC futures search, places 11 to 20 (`btc_fut20/`, from 29 December 2026)
+
+Ten paper accounts of Rs 10,00,000 each at 1x on Delta's BTCUSD (BTF-11 to BTF-20), all from one minute (`btc_fut20/start.py`); nothing before it is back-filled.
+Places 1 to 10 of the same table are BTG-01 to BTG-10 (`btc_top_grades.py`).
+
+- `study/` is the search's own rule code, unchanged; `rows.json` the versions inside each account; `book.py` how an account takes and sizes its trades; `seed.npz` the
+  minutes the rules need from before the start. Chosen on 25 Dec 2024 to 24 Dec 2026, not proven, never re-tuned.
+- `desk.py` is one pass over all ten: it plays them again from their start on the minutes the desk stored. Minutes older than 20 are written down once and never change
+  again, so a decision cannot change later. It has a job of its own: `btf.sh`, started by `btf.cron` every five minutes in a small container with limits. The desk's own pass
+  leaves these accounts out.
+- A trade that began while the job stood still for more than 20 minutes is not taken. The job refuses to write when its own record is gone or a finished trade would vanish.
+- Health: `premium_meta.status.groups.btc_fut20`. Checks: `python test_btc_fut20.py` (needs numba and mongomock, and the stored minutes in `BTF_TEST_DATA`).
