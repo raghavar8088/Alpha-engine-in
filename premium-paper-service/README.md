@@ -306,3 +306,8 @@ Twenty paper accounts of Rs 10,00,000 each at 1x on Delta's BTCUSD (BT25-01 to B
 Twenty more paper accounts, BT27-01 to BT27-20, made in the same way as those of `btc_fut25/`: the code of `btc_fut20/` with their own accounts, start, job (`b27.sh`, `b27.cron`) and
 status (`premium_meta.status.groups.btc_fut27`). The search keeps its full list of twenty every ten rounds; this is the last one before round 2,757, which the owner named, and its
 first account has the same trades and result as the first of that round. Not proven, never re-tuned. Checks: `BTF_TEST_SET=27 python test_btc_fut20.py`.
+
+## Top 20 of the BTC futures search after round 3,000 (`btc_fut30/`, from 30 December 2026)
+
+Twenty more paper accounts, BT30-01 to BT30-20, made in the same way: the code of `btc_fut20/` with their own accounts, start, job (`b30.sh`, `b30.cron`) and status
+(`premium_meta.status.groups.btc_fut30`). Not proven, never re-tuned. Checks: `BTF_TEST_SET=30 python test_btc_fut20.py`.
