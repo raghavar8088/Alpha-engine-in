@@ -77,6 +77,7 @@ SOURCE_LABEL.btc_option_top50 = "Top 50 BTC Options, 50 Rounds";      // TBO: to
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
 SOURCE_LABEL.nifty_scalps10 = "NIFTY scalps from YouTube";
 SOURCE_LABEL.top_graded_scalps = "Top Graded Strategies: NIFTY Scalping Round 50";      // TGS: topGradedScalpsStart.ts
+SOURCE_LABEL.nifty_scalps270 = "NIFTY Scalps Round 270";      // NS270: niftyScalps270Start.ts
 SOURCE_LABEL.nifty_scalps100 = "NIFTY Scalps Round 100";      // NS100: niftyScalps100Start.ts
 SOURCE_LABEL.top_grade_2500 = "Top Grade 20 Strategies of 2,500 Rounds: NIFTY 50 Option Buying";      // R25: topGrade2500Start.ts
 SOURCE_LABEL.top_grade_2750 = "Top Grade 20 Strategies of 2,750 Rounds: NIFTY 50 Option Buying";      // R27: topGrade2750Start.ts
@@ -252,8 +253,8 @@ function AccountDetail({ a }: { a: Account }) {
             <table className="ps-table">
               <thead><tr><th>Instrument</th><th>Market</th><th>Side</th><th>Qty</th><th>Entered</th><th>Entry</th><th>Stop</th><th>Target</th><th>Last</th><th title="What the position is worth, in rupees">Value</th><th title="The account's money it blocks">Margin</th><th>P&amp;L</th></tr></thead>
               <tbody>
-                {detail.positions.map((p) => (
-                  <tr key={`${p.sym}-${p.entry_t}`}>
+                {detail.positions.map((p, i) => (
+                  <tr key={`${p.sym}-${p.entry_t}-${i}`}>
                     <td className="ps-name">{p.sym}</td><td>{p.mkt}</td><td>{p.side > 0 ? "Long" : "Short"}</td><td>{p.qty}</td><td>{istTime(p.entry_t)}</td>
                     <td>{price(p.entry)}</td><td>{price(p.stop)}</td><td>{price(p.target)}</td><td>{price(p.last)}</td>
                     <td>{p.value == null ? "—" : rupees(p.value)}</td><td>{p.margin == null ? "—" : rupees(p.margin)}</td>

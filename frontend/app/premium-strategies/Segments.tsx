@@ -54,6 +54,7 @@ import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { TGS, TGS_START } from "./topGradedScalpsStart";
+import { NS270, NS270_START } from "./niftyScalps270Start";
 import { NS100, NS100_START } from "./niftyScalps100Start";
 import { R25, R25_START } from "./topGrade2500Start";
 import { R27, R27_START } from "./topGrade2750Start";
@@ -127,6 +128,7 @@ STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R28);      // the Top Grade 20 
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R27);      // the Top Grade 20 Strategies of 2,750 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R25);      // the Top Grade 20 Strategies of 2,500 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, NS100);      // the NIFTY Scalps of round 100 just before those of round 50, as their tabs
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS100), 0, NS270);      // and those of round 270 before them
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, TGS);      // the Top Graded Strategies just before the NIFTY Scalps of round 50, as their tabs
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
@@ -330,8 +332,8 @@ function TradeTable({ rows, open }: { rows: SegTrade[]; open?: boolean }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((t) => (
-            <tr key={`${t.acct}-${t.mkt}-${t.sym}-${t.entry_t}-${t.side}`}>
+          {rows.map((t, i) => (
+            <tr key={`${t.acct}-${t.mkt}-${t.sym}-${t.entry_t}-${t.side}-${i}`}>
               <td className="ps-name">{t.acct}</td><td>{t.sym === t.mkt ? t.market : t.sym}</td><td>{t.side > 0 ? "Long" : "Short"}</td><td>{t.qty}</td>
               <td>{istTime(t.entry_t)}</td><td>{price(t.entry)}</td>
               {open ? <><td>{price(t.stop)}</td><td>{price(t.target)}</td><td>{price(t.last)}</td></>
@@ -629,6 +631,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(TGS_START) ? "Starts" : "Since"} {istTime(Date.parse(TGS_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(TGS_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (three put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on years the search never saw, and their rules, are <a href="#top-graded-scalps">below the board</a></> : "their results on years the search never saw, and their rules, are in the tab “Top Graded Strategies: NIFTY Scalping Round 50”"}.</span>
+        </div>
+      ) : study === NS270 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(NS270_START) ? "Starts" : "Since"} {istTime(Date.parse(NS270_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(NS270_START) / 1000)} IST on the recorded NIFTY option chain, ₹1,00,000 each, 50 or 75% of it in a trade: they buy at the ask and sell at the bid recorded right after the signal, and stop for the day at +10% or at their loss limit. Nothing before that is back-filled. A new trade shows here within about 10 minutes. They are not proven: `}{locked ? <>their results on days the search never used to choose, and their rules, are <a href="#nifty-scalps-270">below the board</a></> : "their results on days the search never used to choose, and their rules, are in the tab “NIFTY Scalps Round 270”"}.</span>
         </div>
       ) : study === NS100 ? (
         <div className="ps-banner pd-wait" role="status">

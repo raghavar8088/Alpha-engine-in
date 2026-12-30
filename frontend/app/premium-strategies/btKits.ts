@@ -50,5 +50,6 @@ UNTESTED.add("top_grade_3000");      // R30: topGrade3000Start.ts
 UNTESTED.add("top_grade_2850");      // R28: topGrade2850Start.ts
 UNTESTED.add("top_grade_2750");      // R27: topGrade2750Start.ts
 UNTESTED.add("top_grade_2500");      // R25: topGrade2500Start.ts
+UNTESTED.add("nifty_scalps270");      // NS270: niftyScalps270Start.ts
 UNTESTED.add("nifty_scalps100");      // NS100: niftyScalps100Start.ts
 UNTESTED.add("top_graded_scalps");      // TGS: topGradedScalpsStart.ts

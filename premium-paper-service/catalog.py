@@ -3055,6 +3055,21 @@ from top_grade_3000_rows import ROWS as _R30_ROWS  # noqa: E402
 for _no, _place, _name, _ret, _same in _R30_ROWS:
     ACCOUNTS.append(_a(_no, R30, f"NIFTY option buying, {_name}", f"NIFTY option search, round 3,000, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
                        ("NIFTY_R30", "R3000")))
+# NIFTY Scalps, round 270 (30 Dec 2026, the owner: "add these top 20 strategies of round 270 to paper trading in the premium strategies module"),
+# nifty_scalps270.py: the best versions of twenty of the 60 NIFTY scalps above after round 270 of the search with the goal of +10% on every trading day (real
+# 1-minute NIFTY option prices, 18 Dec 2024 - 17 Dec 2026). Rs 1 lakh an account; a trade uses 50 or 75% of the money (up to 27 lots, no borrowed money); the day
+# stops at +10% and at a loss of 3 to 5%. On the 329 days they were chosen by the best made +1.6% a day; on the 164 days kept apart ALL TWENTY LOST. Not proven:
+# only the trades from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them
+# out (cycle._run_ns270 only takes its result over).
+NS270 = "nifty_scalps270"
+MONEY["NIFTY_S270"] = Money("nifty_scalps270", margin=1.0, lot=65, max_open=2)          # each trade states its own size
+LABEL["NIFTY_S270"] = "Nifty options (recorded quotes)"
+from nifty_scalps270_rows import ROWS as _NS270_ROWS  # noqa: E402
+
+for _no, _of, _name, _by, _share, _loss in _NS270_ROWS:
+    ACCOUNTS.append(_a(_no, NS270, f"NIFTY scalp, +10% a day, best version of {_of} after round 270: {_name}",
+                       f"+10% a day NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube), {_share}% of the money a trade", ("NIFTY_S270", "R270")))
+    ACCOUNT_CAPITAL[_no] = 100_000.0
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

@@ -22,6 +22,7 @@ import { FUT_SETS } from "./btcFuturesSets";
 import { HG } from "./highGradeStart";
 import { SIT } from "./stocksTopStart";
 import { TGS } from "./topGradedScalpsStart";
+import { NS270 } from "./niftyScalps270Start";
 import { NS100 } from "./niftyScalps100Start";
 import { R25 } from "./topGrade2500Start";
 import { R27 } from "./topGrade2750Start";
@@ -81,6 +82,7 @@ const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading
 const NnvVersions = dynamic(() => import("./NnvVersions"), { ssr: false, loading: () => <p className="ps-foot">Loading the optimised versions…</p> });
 const NiftyNewVideos = dynamic(() => import("./NiftyNewVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the new videos…</p> });
 const TopGradedScalps = dynamic(() => import("./TopGradedScalps"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest and the rules of the 20…</p> });
+const NiftyScalps270 = dynamic(() => import("./NiftyScalps270"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest and the rules of the twenty…</p> });
 const NiftyScalps100 = dynamic(() => import("./NiftyScalps100"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest and the rules of the ten…</p> });
 const TopGrade2500 = dynamic(() => import("./TopGrade2500"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest and the rules of the 20…</p> });
 const TopGrade2750 = dynamic(() => import("./TopGrade2750"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest and the rules of the 20…</p> });
@@ -221,7 +223,7 @@ export default function PremiumStrategiesPage() {
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "nnv" | "nsc" | "tgs" | "ns100" | "r25" | "r27" | "r28" | "r30" | "ns50" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<"hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "nnv" | "nsc" | "tgs" | "ns270" | "ns100" | "r25" | "r27" | "r28" | "r30" | "ns50" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -241,6 +243,7 @@ export default function PremiumStrategiesPage() {
   const dwCount = (summary?.accounts ?? []).filter((a) => a.source === "dw_scalps").length;
   const nvCount = (summary?.accounts ?? []).filter((a) => a.source === "nifty_videos").length;
   const tgsCount = (summary?.accounts ?? []).filter((a) => a.source === TGS).length;
+  const ns270Count = (summary?.accounts ?? []).filter((a) => a.source === NS270).length;
   const ns100Count = (summary?.accounts ?? []).filter((a) => a.source === NS100).length;
   const r25Count = (summary?.accounts ?? []).filter((a) => a.source === R25).length;
   const r27Count = (summary?.accounts ?? []).filter((a) => a.source === R27).length;
@@ -461,6 +464,9 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={indianView === "tgs"} className={`ps-chip${indianView === "tgs" ? " on" : ""}`} onClick={() => setIndianView("tgs")}>
             Top Graded Strategies: NIFTY Scalping Round 50 (new){tgsCount ? ` · ${tgsCount}` : ""}
           </button>
+          <button role="tab" aria-selected={indianView === "ns270"} className={`ps-chip${indianView === "ns270" ? " on" : ""}`} onClick={() => setIndianView("ns270")}>
+            NIFTY Scalps Round 270 (new){ns270Count ? ` · ${ns270Count}` : ""}
+          </button>
           <button role="tab" aria-selected={indianView === "ns100"} className={`ps-chip${indianView === "ns100" ? " on" : ""}`} onClick={() => setIndianView("ns100")}>
             NIFTY Scalps Round 100 (new){ns100Count ? ` · ${ns100Count}` : ""}
           </button>
@@ -551,6 +557,15 @@ export default function PremiumStrategiesPage() {
           <Segments key="indian-tgs" market="indian" summary={summary} error={error} lockStudy={TGS}
             focus={{ seg: "in_options", study: TGS, at: 0 }} />
           <TopGradedScalps />
+        </>
+      )}
+      {/* NIFTY Scalps Round 270 (30 Dec 2026, the owner's ask): the 20 best versions, one a strategy, of the 60 NIFTY scalps after round 270 of the search for +10% on
+          every trading day, Rs 1 lakh each: the live board for their accounts, then their backtest on the days they were chosen on and on the days kept apart, and their rules. */}
+      {tab === "indian" && indianView === "ns270" && (
+        <>
+          <Segments key="indian-ns270" market="indian" summary={summary} error={error} lockStudy={NS270}
+            focus={{ seg: "in_options", study: NS270, at: 0 }} />
+          <NiftyScalps270 />
         </>
       )}
       {/* NIFTY Scalps Round 100 (30 Dec 2026, the owner's ask with a picture of the table): the ten best versions of the 60 NIFTY scalps after 100 rounds of the
