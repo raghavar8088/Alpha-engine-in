@@ -5,7 +5,8 @@
 // in the study, on the years it was searched on and on prices it had not seen, and the rules inside it. Data: ./goldOptionTop50Data.ts. Paper only:
 // nothing here can place an order. board="r50": the first twenty of them again, under the tab "Top Graded Strategies: Gold Options Scalping, Round 50";
 // board="r70": the ten best after round 70 (30 Dec 2026), accounts of their own (source gold_option_r70, gold_options70), data ./goldOptionR70Data.ts;
-// board="r246": the twenty best after round 246 (30 Dec 2026, source gold_option_r246, gold_options246), data ./goldOptionR246Data.ts, searched on 2025-26.
+// board="r246": the twenty best after round 246 (30 Dec 2026, source gold_option_r246, gold_options246), data ./goldOptionR246Data.ts, searched on 2025-26;
+// board="r266": the twenty best after round 266 of the same search (31 Dec 2026, source gold_option_r266, gold_options266), data ./goldOptionR266Data.ts.
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
@@ -13,6 +14,8 @@ import { inr, istTime, tone } from "./format";
 import type { Summary } from "./PaperDesk";
 import { GR246_ACCOUNTS, GR246_PARTS } from "./goldOptionR246Data";
 import { GR246, GR246_START } from "./goldOptionR246Start";
+import { GR266_ACCOUNTS, GR266_PARTS } from "./goldOptionR266Data";
+import { GR266, GR266_START } from "./goldOptionR266Start";
 import { GR70_ACCOUNTS, GR70_PARTS } from "./goldOptionR70Data";
 import { GR70, GR70_START } from "./goldOptionR70Start";
 import { GOB_ACCOUNTS, GOB_PARTS, type GobPart, type GobResult } from "./goldOptionTop50Data";
@@ -43,7 +46,7 @@ type Board = {
   all: Accounts; parts: GobPart[]; source: string; start: string; few: string; lead: string; first?: ReactNode; proven: string; lose?: string; days?: ReactNode;
   periods?: Columns; side?: [Period, string];
 };
-const BOARDS: Record<"top50" | "r50" | "r70" | "r246", Board> = {
+const BOARDS: Record<"top50" | "r50" | "r70" | "r246" | "r266", Board> = {
   top50: {
     all: GOB_ACCOUNTS, parts: GOB_PARTS, source: GOB, start: GOB_START, few: "fifty",
     lead: "These are the first fifty accounts of the search for gold option buying with a profit on every trading day (28 Dec 2026).",
@@ -71,6 +74,15 @@ const BOARDS: Record<"top50" | "r50" | "r70" | "r246", Board> = {
     lead: "These are the 20 highest scores after round 246 of the gold option search (30 Dec 2026), at most one from each of its 100 lines. Rounds 227 to 246 looked for big winning days and small losing days, with 10% of the account on every trading day as the goal.",
     proven: "The search saw 2025 and 2026, so the returns of those years are fitted to the past. Even there the average day brought 1.2% to 1.7% of the account, not 10%. In 2023 and 2024, which rounds 227 to 246 did not use, all 20 made a profit, but nearly all of it in 2024; in 2023 only 10 of the 20 did. That is no clean test either: these strategies descend from rounds 1 to 70, which were picked on those two years.",
     days: <li><b>Deep falls are possible.</b>{" In 2025 and 2026 the accounts won 65% of their days, and a won day brought twice what a lost day cost. In 2023 and 2024 they won only 44% of their days, and at the worst moment they were 16% to 75% below their highest point."}</li>,
+  },
+  r266: {
+    all: GR266_ACCOUNTS, parts: GR266_PARTS, source: GR266, start: GR266_START, few: "twenty",
+    periods: [[4, "2025", "picked on these years"], [5, "2026 to 24 Dec", "picked on these years"], [3, "2023 and 2024", "not used by rounds 227 to 266"]],
+    side: [3, "2023 and 2024"],
+    lead: "These are the 20 highest scores after round 266 of the gold option search (30 Dec 2026), at most one from each of its 100 lines. Rounds 227 to 266 looked for big winning days and small losing days, with 10% of the account on every trading day as the goal.",
+    first: <li><b>Close relatives of round 246.</b>{" All 20 are new versions, but 11 of them come from the same lines as accounts of round 246, so the two boards will often win and lose on the same days."}</li>,
+    proven: "The search saw 2025 and 2026, so the returns of those years are fitted to the past. Even there the average day brought 1.4% to 1.7% of the account, not 10%. In 2023 and 2024, which rounds 227 to 266 did not use, all 20 made a profit, but nine tenths of it in 2024; in 2023 only 14 of the 20 did. That is no clean test either: these strategies descend from rounds 1 to 70, which were picked on those two years.",
+    days: <li><b>Deep falls are possible.</b>{" In 2025 and 2026 the accounts won 65% of their days, and a won day brought twice what a lost day cost. In 2023 and 2024 they won only 43% of their days, and at the worst moment they were 14% to 57% below their highest point."}</li>,
   },
 };
 

@@ -58,6 +58,7 @@ import { TPO, TPO_START } from "./topPerformersStart";
 import { TBO, TBO_START } from "./top50Start";
 import { BO117, BO117_START } from "./round117Start";
 import { GR246, GR246_START } from "./goldOptionR246Start";
+import { GR266, GR266_START } from "./goldOptionR266Start";
 import { GR70, GR70_START } from "./goldOptionR70Start";
 import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
@@ -127,7 +128,7 @@ export function calendarOf(market: string): Cal | null {
 const ALL_WEEK = new Set(["sf0451_versions"]);
 type DayBook = { start: string | null; market: string; source?: string; id?: string };
 // the gold option buyers keep gold's own week (no weekend), although Delta's gold options trade every day
-const calOf = (b: DayBook): Cal | null => b.source === GOB || b.source === GR70 || b.source === GR246 ? "weekdays" : ((b.source && ALL_WEEK.has(b.source)) || (b.source === "gold56_versions" && g56AllWeek(b.id ?? ""))
+const calOf = (b: DayBook): Cal | null => b.source === GOB || b.source === GR70 || b.source === GR246 || b.source === GR266 ? "weekdays" : ((b.source && ALL_WEEK.has(b.source)) || (b.source === "gold56_versions" && g56AllWeek(b.id ?? ""))
   || (b.source === "gold_month_top20_10x" && gold20AllWeek(b.id ?? ""))
   || ((b.source === "gold_tuned_versions" || b.source === "gold_tuned_10x") && gtAllWeek(b.id ?? "")) ? "crypto" : calendarOf(b.market));
 
@@ -190,6 +191,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === GOB) return GOB_START;
   if (source === GR70) return GR70_START;
   if (source === GR246) return GR246_START;
+  if (source === GR266) return GR266_START;
   if (source === "nifty_videos") return NV_START;
   if (source === "nifty_scalps10") return NSC_START;
   if (source === TGS) return TGS_START;
