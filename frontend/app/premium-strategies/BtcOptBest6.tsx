@@ -3,12 +3,14 @@
 // The six Bitcoin option-buying versions (24 Dec 2026, the owner, on their backtest table: "add these strategies to the paper trading in the
 // Premium Strategies module"). Their paper accounts (source btc_option_versions, premium-paper-service/btc_opt_versions.py) show on the
 // live board above this; here are the same trades worked out for Rs 50,000 at 10x (./btcOpt10x.ts), their rules and their backtest
-// (./btcOptBest6Data.ts). Paper only: nothing here can place an order.
+// (./btcOptBest6Data.ts). Since 25 Dec each has a second account of that size (ids ending in -10X), and the two years month by month, as
+// the owner sent them, close the panel (./btcOptBest6Months.ts). Paper only: nothing here can place an order.
 import { useEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { tenX, type BovTrade, type TenX } from "./btcOpt10x";
 import { BOV_LIST, BOV_TRIED, type BovRow, type Period } from "./btcOptBest6Data";
-import { BOV_START } from "./btcOptBest6Start";
+import { BOV_END, BOV_IDS, BOV_MONTHS } from "./btcOptBest6Months";
+import { BOV10_START, BOV_START } from "./btcOptBest6Start";
 import { loadTrades } from "./dailyStrip";
 import { istTime, rupees } from "./format";
 import type { Account, Summary } from "./PaperDesk";
@@ -17,6 +19,7 @@ const tone = (x: number) => (Math.round(x) === 0 ? "" : x > 0 ? "up" : "dn");
 const money = (x: number) => (Math.round(x) === 0 ? "₹0" : `${x > 0 ? "+" : "−"}${rupees(Math.abs(x))}`);
 const pc = (x: number, d = 1) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(d)}%`;
 const START_IST = istTime(Date.parse(BOV_START) / 1000);
+const START10_IST = istTime(Date.parse(BOV10_START) / 1000);
 
 /** Profit, then its % of the account and the trades behind it. */
 function Test({ p }: { p: Period }) {
@@ -122,11 +125,68 @@ export function BtcOptTable({ list, source, summary }: { list: BovRow[]; source:
         .bo-tbl td.up { color: var(--gain); }
         .bo-tbl td.dn { color: var(--loss); }
         .bo-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+        .bo-h { font-size: 13.5px; font-weight: 700; margin: 18px 0 6px; }
+        .bo-tbl.bo-months { min-width: 760px; }
+        .bo-tbl tfoot th, .bo-tbl tfoot td { font-weight: 700; border-top: 1px solid var(--panel-border); }
         @media (max-width: 640px) {
           .bo .panel-head { flex-wrap: wrap; row-gap: 2px; }
           .bo .panel-note { white-space: normal; }
         }
       `}</style>
+    </>
+  );
+}
+
+const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
+
+/** A month's profit as a share of the money behind it. */
+function Share({ x, on }: { x: number; on: number }) {
+  return <td className={tone(x)} data-sort={x}><b>{pc((100 * x) / on)}</b><span className="bo-sub">{money(x)}</span></td>;
+}
+
+/** The two years month by month, Rs 50,000 each at 10x. */
+function Months() {
+  const all = BOV_IDS.map((_, i) => sum(BOV_MONTHS.map((r) => r.v[i])));
+  return (
+    <>
+      <h3 className="bo-h">Two years, month by month: ₹50,000 each at 10x</h3>
+      <ul className="bo-notes">
+        <li>{`Every trade counts at full size, whatever was left in the account. With only ₹50,000 each and nothing added, S306-V058 and S303-V493 would have lost all of it (they end at ${rupees(BOV_END[0])} and ${rupees(BOV_END[2])}).`}</li>
+        <li>The profit comes from few days: without the 10 best of 731 buying days, the six together lost ₹10,675.</li>
+      </ul>
+      <div className="bo-scroll">
+        <table className="bo-tbl bo-months">
+          <thead>
+            <tr>
+              <th scope="col" className="l">Month</th>
+              {BOV_IDS.map((id) => <th key={id} scope="col">{id}</th>)}
+              <th scope="col">All six, of ₹3,00,000</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BOV_MONTHS.map((r, i) => (
+              <tr key={r.m}>
+                <th scope="row" className="l" data-sort={i}>{r.m}</th>
+                {r.v.map((x, j) => <Share key={BOV_IDS[j]} x={x} on={50_000} />)}
+                <Share x={sum(r.v)} on={300_000} />
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" className="l">Two years</th>
+              {all.map((x, j) => <Share key={BOV_IDS[j]} x={x} on={50_000} />)}
+              <Share x={sum(all)} on={300_000} />
+            </tr>
+            <tr>
+              <th scope="row" className="l">Months with a profit</th>
+              {BOV_IDS.map((id, j) => <td key={id}>{`${BOV_MONTHS.filter((r) => r.v[j] > 0).length} of ${BOV_MONTHS.length}`}</td>)}
+              <td>{`${BOV_MONTHS.filter((r) => sum(r.v) > 0).length} of ${BOV_MONTHS.length}`}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p className="bo-cap">Delta&apos;s one-minute BTC option prices, 20 Dec 2024 – 21 Dec 2026, after fees and an estimated bid/ask gap. A trade counts in the month it was sold.</p>
     </>
   );
 }
@@ -139,7 +199,7 @@ export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
           {`Each one watches Bitcoin's price on Delta. A signal up buys a call, a signal down buys a put, one trade at a time, at the real ask; it sells at the real bid. Paper trading from ${START_IST} IST.`}
         </p>
         <p className="bo-intro">
-          Each account starts with ₹10,00,000, like the others on this page, and puts 1% of it in a trade. The ₹50,000 column shows the same trades at 10x: each one controls ₹5,00,000 of Bitcoin.
+          {`Each has two accounts on the board above. The first starts with ₹10,00,000 and puts 1% of it in a trade; the ₹50,000 column below shows its trades at 10x. The second (name ending in -10X, from ${START10_IST} IST) really has ₹50,000: each trade controls ₹5,00,000 of Bitcoin, its price is paid in full, and nothing is reinvested.`}
         </p>
         <ul className="bo-notes">
           <li>{`Not proven. These six were picked out of ${BOV_TRIED} versions for these same past figures, so the figures flatter them. In the luck test, chance alone gave a best version this good 92 times in 100.`}</li>
@@ -149,6 +209,7 @@ export default function BtcOptBest6({ summary }: { summary: Summary | null }) {
           <li>Paper only: these accounts place no real orders.</li>
         </ul>
         <BtcOptTable list={BOV_LIST} source="btc_option_versions" summary={summary} />
+        <Months />
       </GlassPanel>
     </div>
   );

@@ -46,7 +46,7 @@ import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
 import { ND186_START } from "./nd186Start";
 import { DW_START } from "./dailyWinStart";
-import { BOV_START } from "./btcOptBest6Start";
+import { BOV10_START, BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
 import { TBO, TBO_START } from "./top50Start";
@@ -57,6 +57,8 @@ import { GR266, GR266_NAME, GR266_START } from "./goldOptionR266Start";
 import { GR70, GR70_NAME, GR70_START } from "./goldOptionR70Start";
 import { GOB, GOB20, GOB20_IDS, GOB20_NAME, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
+import { Y592_START } from "./videos592Start";
+import { TRL_START } from "./tradeRoomSellStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { TGS, TGS_START } from "./topGradedScalpsStart";
 import { NS_ROUNDS, nsRound, type NsRound } from "./nsRounds";
@@ -130,6 +132,8 @@ export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
 const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
+STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, "trade_room_hourly_sell");      // TRL-10 before the Bitcoin strategies from YouTube
+STUDY_ORDER.splice(STUDY_ORDER.indexOf("yt200_videos"), 0, "yt592_videos");      // the 592 NIFTY videos before the 200
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R41);      // the Top Grade 20 Strategies of 4,161 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R40);      // the Top Grade 20 Strategies of 4,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R30);      // the Top Grade 20 Strategies of 3,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
@@ -609,7 +613,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "btc_option_versions" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BOV_START) ? "Starts" : "Since"} {istTime(Date.parse(BOV_START) / 1000)} IST</span>
-          <span>{`These six Bitcoin option buyers trade forward from ${istTime(Date.parse(BOV_START) / 1000)} IST on Delta Exchange India's real BTC option quotes, recorded every minute by the desk: they buy at the ask and sell at the bid of the minute after the signal. Nothing before that is back-filled. A new trade shows here within about 5 minutes. Their backtest is below.`}</span>
+          <span>{`These six Bitcoin option buyers trade forward from ${istTime(Date.parse(BOV_START) / 1000)} IST with ₹10,00,000 each, and from ${istTime(Date.parse(BOV10_START) / 1000)} IST with ₹50,000 each at 10x (names ending in -10X). They trade on Delta Exchange India's real BTC option quotes, recorded every minute by the desk: they buy at the ask and sell at the bid of the minute after the signal. Nothing before those times is back-filled. A new trade shows here within about 5 minutes. Their backtest is below.`}</span>
         </div>
       ) : study === "btc_option_web" ? (
         <div className="ps-banner pd-wait" role="status">
@@ -717,6 +721,16 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(NSC_START) ? "Starts" : "Since"} {istTime(Date.parse(NSC_START) / 1000)} IST</span>
           <span>{`These accounts trade forward from ${istTime(Date.parse(NSC_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a trade, or two where half is sold early: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
+        </div>
+      ) : study === "yt592_videos" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(Y592_START) ? "Starts" : "Since"} {istTime(Date.parse(Y592_START) / 1000)} IST</span>
+          <span>{`These accounts trade forward from ${istTime(Date.parse(Y592_START) / 1000)} IST on the recorded NIFTY option chain, one lot (65) a leg: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within 5 to 15 minutes. Their rules are below.`}</span>
+        </div>
+      ) : study === "trade_room_hourly_sell" ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(TRL_START) ? "Starts" : "Since"} {istTime(Date.parse(TRL_START) / 1000)} IST</span>
+          <span>{`TRL-10 trades forward from ${istTime(Date.parse(TRL_START) / 1000)} IST on Delta Exchange's live BTCUSD candles, after Delta's charges and funding; nothing before that is back-filled. It only sells, about three times a month: when the hourly candle that closes at 7:30, 8:30 or 9:30 pm IST (an hour earlier in US summer time) turns down in a falling market. Its stop costs 1% of the account, its target is three times that, and it closes by 3:21 am IST. Backtest from January 2023 to 24 December 2026: 137 trades, 39% won, +18.0%, at worst 19.7% down. Not proven: luck does as well 15 times in 100.`}</span>
         </div>
       ) : study === "nifty_videos" ? (
         <div className="ps-banner pd-wait" role="status">

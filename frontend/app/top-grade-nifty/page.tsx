@@ -11,6 +11,7 @@ import PageHeader from "../../components/PageHeader";
 import { usePaperSummary } from "../premium-strategies/PaperDesk";
 import PsBoardStyles from "../premium-strategies/PsBoardStyles";
 import Segments, { PremiumBoardLayout } from "../premium-strategies/Segments";
+import Note from "./Note";
 
 const Backtest = dynamic(() => import("./Backtest"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest…</p> });
 
@@ -25,16 +26,7 @@ export default function TopGradeNiftyPage() {
           subtitle="21 NIFTY option-buying strategies, each paper trading its own ₹10,00,000 account. Buy and sell on the same day."
         />
         <PsBoardStyles />
-        <div className="ps-banner" role="note">
-          <span className="ps-pill ps-pill-warn">Paper only</span>
-          <span>
-            <b>Not proven: do not use real money on these.</b>{" "}
-            TGN-01 to TGN-20 made 43% to 56% a month in the backtest of the last 2 years, the same years they were chosen on. On older years they had never
-            seen (August 2020 to December 2024), the first ten (TGN-01 to TGN-10) all lost money. The second ten (TGN-11 to TGN-20)
-            are not tested on those years. The open-interest rule (TGN-21) made money in every year from 2020 to 2026 in the backtest, but its
-            profit has become smaller.
-          </span>
-        </div>
+        <Note />
         <Segments market="indian" summary={summary} error={error} lockStudy="nifty_top_grade" focus={{ seg: "in_options", study: "nifty_top_grade", at: 0 }} />
         <Backtest />
       </div>

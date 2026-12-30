@@ -216,8 +216,8 @@ export function GbStyles() {
         .gb-state.bad { background: var(--loss-dim); color: var(--loss); border-color: transparent; }
         @media (max-width: 720px) {
           /* a panel's note goes under its title instead of running off the screen */
-          .ps-page.gb .panel-head { flex-wrap: wrap; gap: 4px 12px; }
-          .ps-page.gb .panel-note { white-space: normal; }
+          .ps-page.gb .panel-head, .ps-page .gb .panel-head { flex-wrap: wrap; gap: 4px 12px; }
+          .ps-page.gb .panel-note, .ps-page .gb .panel-note { white-space: normal; }
           .gb .gb-many { max-height: 176px; overflow-y: auto; }
           .gb-tbl .gb-stick { min-width: 74px; max-width: 74px; }
           .gb-tbl .gb-stick .gb-nm { display: none; }

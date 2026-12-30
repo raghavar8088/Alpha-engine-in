@@ -4,9 +4,11 @@
 // Premium paper desk's own live boards (../premium-strategies/Segments.tsx) for this session's gold accounts, each with the write-up Premium
 // Strategies shows under it, and for the 400 versions their backtest beside what paper has done so far. The same accounts as on Premium
 // Strategies -> Gold: read only, paper money, and the boards' real-money controls (deltaLive) are left off.
+// 30 Dec 2026, the owner: "add all the paper trading strategies here to the Premium Strategies module also, do not remove from here": the same boards are that
+// module's tab Gold > Gold BACKTESTING (`Boards`, which takes the accounts the page has already read).
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { inr, istTime, tone } from "../premium-strategies/format";
 import { usePaperSummary, type Account, type Summary } from "../premium-strategies/PaperDesk";
@@ -153,8 +155,13 @@ function Compare({ summary, index }: { summary: Summary; index: GbIndex }) {
   );
 }
 
-export default function PaperBoards({ index, start = "gold_tuned_versions" }: { index: GbIndex | null; start?: PaperStudy }) {
+export default function PaperBoards({ index, start }: { index: GbIndex | null; start?: PaperStudy }) {
   const { summary, error } = usePaperSummary();
+  return <Boards index={index} start={start} summary={summary} error={error} home={<>the same accounts as on <Link href="/premium-strategies" prefetch={false}>Premium Strategies › Gold</Link></>} />;
+}
+
+/** The four boards; `home`: where else these accounts are shown. */
+export function Boards({ index, start = "gold_tuned_versions", summary, error, home }: { index: GbIndex | null; start?: PaperStudy; summary: Summary | null; error: string | null; home: ReactNode }) {
   const [study, setStudy] = useState<PaperStudy>(start);
   const counts = useMemo(() => {
     const src = new Map((summary?.accounts ?? []).map((a) => [a.id, a.source] as const));
@@ -174,8 +181,7 @@ export default function PaperBoards({ index, start = "gold_tuned_versions" }: { 
       </div>
       <p className="gb-p">
         <b>{`${counts[study] ? `${count(counts[study])} accounts` : "Accounts"}, paper money, Rs 10 lakh each.`}</b>{" "}
-        {`They have traded forward on Delta's live gold price ${board.since()}. They are the same accounts as on `}
-        <Link href="/premium-strategies" prefetch={false}>Premium Strategies › Gold</Link>.
+        {`They have traded forward on Delta's live gold price ${board.since()}. They are `}{home}.
       </p>
       {/* keyed: a board keeps nothing of the one before it */}
       <Segments key={study} market="gold" summary={summary} error={error} lockStudy={study} />

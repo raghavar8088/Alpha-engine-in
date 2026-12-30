@@ -101,6 +101,7 @@ const NiftyScalps50 = dynamic(() => import("./NiftyScalps50"), { ssr: false, loa
 const NiftyScalps10 = dynamic(() => import("./NiftyScalps10"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the scalps…</p> });
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
+import ModuleTab, { ModuleChips } from "./ModuleTabs";
 import IndexV2 from "./IndexV2";
 import IndiaV2 from "./IndiaV2";
 
@@ -225,14 +226,14 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gr266" | "gr246" | "gr70" | "gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<`mod:${string}` | "gr266" | "gr246" | "gr70" | "gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"yv" | `fut:${string}` | "btf" | "b123" | "b117" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<`mod:${string}` | "yv" | `fut:${string}` | "btf" | "b123" | "b117" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
-  const [indianView, setIndianView] = useState<"hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "nnv" | "nsc" | "tgs" | NsView | "ns100" | "r25" | "r27" | "r28" | "r30" | "r40" | "r41" | "ns50" | "accounts">("accounts");
+  const [indianView, setIndianView] = useState<`mod:${string}` | "hg" | "sit" | "iv2" | "india2" | "j8v" | "nd186" | "dw" | "nv" | "nnv" | "nsc" | "tgs" | NsView | "ns100" | "r25" | "r27" | "r28" | "r30" | "r40" | "r41" | "ns50" | "accounts">("accounts");
   const tabsRef = useRef<HTMLDivElement>(null);
   const openSeg = (f: Omit<SegFocus, "at">) => {
     setFocus({ ...f, at: Date.now() });
@@ -343,6 +344,7 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
           </button>
+          <ModuleChips market="gold" view={goldView} open={setGoldView} summary={summary} />
           <button role="tab" aria-selected={goldView === "gr266"} className={`ps-chip${goldView === "gr266" ? " on" : ""}`} onClick={() => setGoldView("gr266")}>
             {GR266_NAME} (new){goldBooks[GR266] ? ` · ${goldBooks[GR266]}` : ""}
           </button>
@@ -410,6 +412,7 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={cryptoView === "accounts"} className={`ps-chip${cryptoView === "accounts" ? " on" : ""}`} onClick={() => setCryptoView("accounts")}>
             All crypto paper accounts{cryptoBooks.all ? ` · ${cryptoBooks.all}` : ""}
           </button>
+          <ModuleChips market="crypto" view={cryptoView} open={setCryptoView} summary={summary} />
           <button role="tab" aria-selected={cryptoView === "yv"} className={`ps-chip${cryptoView === "yv" ? " on" : ""}`} onClick={() => setCryptoView("yv")}>
             Bitcoin from YouTube: 200 + 2,000 versions (new)
           </button>
@@ -467,6 +470,7 @@ export default function PremiumStrategiesPage() {
           <button role="tab" aria-selected={indianView === "accounts"} className={`ps-chip${indianView === "accounts" ? " on" : ""}`} onClick={() => setIndianView("accounts")}>
             All Indian paper accounts
           </button>
+          <ModuleChips market="indian" view={indianView} open={setIndianView} summary={summary} />
           <button role="tab" aria-selected={indianView === "hg"} className={`ps-chip${indianView === "hg" ? " on" : ""}`} onClick={() => setIndianView("hg")}>
             High Grade Strategies (new){hgCount ? ` · ${hgCount}` : ""}
           </button>
@@ -533,6 +537,10 @@ export default function PremiumStrategiesPage() {
             NIFTY option buying, new videos (new){nnvCount ? ` · ${nnvCount}` : ""}
           </button>
         </div>
+      )}
+      {/* The modules whose paper accounts are on this page too (30 Dec 2026, the owner's ask): ModuleTabs.tsx. */}
+      {(tab === "indian" || tab === "crypto" || tab === "gold") && (
+        <ModuleTab market={tab} view={tab === "indian" ? indianView : tab === "crypto" ? cryptoView : goldView} summary={summary} error={error} />
       )}
       {/* High Grade Strategies (27 Dec 2026, the owner's ask): the ten best shared accounts of the NSE share search, Rs 10 lakh each, held for days: the
           live board for their accounts (equity daily), then the next session's orders, the shares they hold, their backtest and their rules. */}
