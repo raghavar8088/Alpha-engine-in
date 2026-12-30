@@ -1,0 +1,5 @@
+# NIFTY Scalps, rounds after 270 (NS290-01 to NS290-20 and the rounds that join them), paper only, since 31 Dec 2026: every five minutes of a session (09:20-16:05 IST), then in the evening and once in the
+# morning for a day that is not finished (NIFTY Scalps, rounds after 270). Times are UTC. It waits 40 seconds, when the jobs of its minute are done. Every run ends at once when there is nothing to do.
+2-57/5 3-10 * * * sleep 40; /home/ubuntu/nifty_scalps_rounds/nsr.sh >> /home/ubuntu/nifty_scalps_rounds/cron.log 2>&1
+51 11,13 * * * /home/ubuntu/nifty_scalps_rounds/nsr.sh final >> /home/ubuntu/nifty_scalps_rounds/cron.log 2>&1
+51 1 * * * /home/ubuntu/nifty_scalps_rounds/nsr.sh final >> /home/ubuntu/nifty_scalps_rounds/cron.log 2>&1

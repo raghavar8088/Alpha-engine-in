@@ -67,6 +67,7 @@ SEGMENT["NIFTY_R27"], FEED_OF["NIFTY_R27"] = "in_options", "NIFTY_OPT"          
 SEGMENT["NIFTY_R25"], FEED_OF["NIFTY_R25"] = "in_options", "NIFTY_OPT"          # Top Grade 20 Strategies of 2,500 Rounds, NIFTY 50 Option Buying: likewise
 SEGMENT["NIFTY_S100"], FEED_OF["NIFTY_S100"] = "in_options", "NIFTY_OPT"        # NIFTY Scalps, round 100: likewise
 SEGMENT["NIFTY_S270"], FEED_OF["NIFTY_S270"] = "in_options", "NIFTY_OPT"        # NIFTY Scalps, round 270: likewise
+SEGMENT["NIFTY_SR"], FEED_OF["NIFTY_SR"] = "in_options", "NIFTY_OPT"            # NIFTY Scalps, the rounds after 270: likewise
 SEGMENT["NIFTY_TGS"], FEED_OF["NIFTY_TGS"] = "in_options", "NIFTY_OPT"          # Top Graded Strategies, NIFTY Scalping Round 50: likewise
 # The Delta-options books (dx_desk): real BTC and XAUT option quotes, recorded every minute by dx_chain.py
 SEGMENT["BTC_OPT"] = "crypto"
@@ -398,6 +399,8 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "R41", None):    # Top Grade 20 Strategies of 4,161 Rounds, NIFTY 50 Option Buying: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.R41_START_T, timezone.utc)
+    if acct is not None and acct.source in getattr(C, "NSR_START", {}):  # NIFTY Scalps, the rounds after 270: each round its own start
+        return datetime.fromtimestamp(C.NSR_START[acct.source], timezone.utc)
     if acct is not None and acct.source == getattr(C, "CUP", None):   # the five Cupid strategies: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.CUP_START_T, timezone.utc)
@@ -526,6 +529,9 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
     if a.source == getattr(C, "NS270", None):     # NIFTY Scalps, round 270: their own job's word
         import nifty_scalps270
         return nifty_scalps270.state(sig, now, (fd or {}).get("state") == "live")
+    if a.source in getattr(C, "NSR_START", {}):   # NIFTY Scalps, the rounds after 270: their own job's word
+        import nifty_scalps_rounds
+        return nifty_scalps_rounds.state(sig, now, (fd or {}).get("state") == "live")
     if a.source == getattr(C, "TGS", None):       # Top Graded Strategies, NIFTY Scalping Round 50: their own job's word
         import top_graded_scalps
         return top_graded_scalps.state(sig, now, (fd or {}).get("state") == "live")

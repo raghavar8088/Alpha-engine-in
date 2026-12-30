@@ -64,7 +64,7 @@ import { GOB, GOB_START } from "./goldOptionTop50Start";
 import { NV_START } from "./niftyVideosStart";
 import { NSC_START } from "./niftyScalps10Start";
 import { TGS, TGS_START } from "./topGradedScalpsStart";
-import { NS270, NS270_START } from "./niftyScalps270Start";
+import { nsRound } from "./nsRounds";
 import { NS100, NS100_START } from "./niftyScalps100Start";
 import { R25, R25_START } from "./topGrade2500Start";
 import { R27, R27_START } from "./topGrade2750Start";
@@ -195,7 +195,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "nifty_videos") return NV_START;
   if (source === "nifty_scalps10") return NSC_START;
   if (source === TGS) return TGS_START;
-  if (source === NS270) return NS270_START;
+  if (nsRound(source)) return nsRound(source)!.start;
   if (source === NS100) return NS100_START;
   if (source === R25) return R25_START;
   if (source === R27) return R27_START;

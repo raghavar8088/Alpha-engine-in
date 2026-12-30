@@ -3187,6 +3187,21 @@ from top_grade_4161_rows import ROWS as _R41_ROWS  # noqa: E402
 for _no, _place, _name, _ret, _same in _R41_ROWS:
     ACCOUNTS.append(_a(_no, R41, f"NIFTY option buying, {_name}", f"NIFTY option search, round 4,161, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
                        ("NIFTY_R41", "R4161")))
+# NIFTY Scalps, the rounds after 270 (31 Dec 2026, the owner: "add these top 20 strategies of round 290 to paper trading in the premium strategies module"),
+# nifty_scalps_rounds.py: the best versions of twenty of the 60 NIFTY scalps above after a later round of the search for +10% a day, Rs 1 lakh an account, 50 to
+# 100% of the money in a trade (up to 27 lots, no borrowed money), the day stops at +10% and at the version's own loss limit. Not proven: on the 164 days kept
+# apart all twenty of round 290 lost. A round is one list in nifty_scalps_rounds_rows.py with its own start and its own source, and all rounds share one market
+# key and one cycle group: no pass of the desk runs them, because one job of their own works them out (cycle._run_nsr only takes its result over).
+from nifty_scalps_rounds import MARKET as _NSR_MARKET, NAME as NSR, SETS as _NSR_SETS, START as NSR_START  # noqa: E402
+
+MONEY[_NSR_MARKET] = Money(NSR, margin=1.0, lot=65, max_open=2)          # each trade states its own size
+LABEL[_NSR_MARKET] = "Nifty options (recorded quotes)"
+for _round, _when, _rows in _NSR_SETS:
+    for _no, _of, _name, _by, _share, _loss, _same in _rows:
+        ACCOUNTS.append(_a(_no, f"nifty_scalps{_round}", f"NIFTY scalp, +10% a day, best version of {_of} after round {_round}: {_name}",
+                           f"+10% a day NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube), {_share}% of the money a trade" + (f", the same version as {_same}" if _same else ""),
+                           (_NSR_MARKET, f"R{_round}")))
+        ACCOUNT_CAPITAL[_no] = 100_000.0
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

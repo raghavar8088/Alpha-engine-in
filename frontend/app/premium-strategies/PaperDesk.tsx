@@ -22,6 +22,7 @@ import { GR246, GR246_NAME } from "./goldOptionR246Start";
 import { GR266, GR266_NAME } from "./goldOptionR266Start";
 import { GR70, GR70_NAME } from "./goldOptionR70Start";
 import { GOB20, GOB20_NAME } from "./goldOptionTop50Start";
+import { NS_ROUNDS } from "./nsRounds";
 
 export type MarketPnl = { market: string; trades: number; pnl: number };
 export type Account = {
@@ -86,7 +87,7 @@ SOURCE_LABEL.btc_option_r117 = "Top 20 BTC Options, Round 117";       // BO117: 
 SOURCE_LABEL.nifty_videos = "NIFTY option videos";
 SOURCE_LABEL.nifty_scalps10 = "NIFTY scalps from YouTube";
 SOURCE_LABEL.top_graded_scalps = "Top Graded Strategies: NIFTY Scalping Round 50";      // TGS: topGradedScalpsStart.ts
-SOURCE_LABEL.nifty_scalps270 = "NIFTY Scalps Round 270";      // NS270: niftyScalps270Start.ts
+for (const r of NS_ROUNDS) SOURCE_LABEL[r.source] = `NIFTY Scalps Round ${r.round}`;      // nsRounds.ts
 SOURCE_LABEL.nifty_scalps100 = "NIFTY Scalps Round 100";      // NS100: niftyScalps100Start.ts
 SOURCE_LABEL.top_grade_2500 = "Top Grade 20 Strategies of 2,500 Rounds: NIFTY 50 Option Buying";      // R25: topGrade2500Start.ts
 SOURCE_LABEL.top_grade_2750 = "Top Grade 20 Strategies of 2,750 Rounds: NIFTY 50 Option Buying";      // R27: topGrade2750Start.ts
