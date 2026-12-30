@@ -1,6 +1,6 @@
 "use client";
 
-// High Grade Gold Strategies (26 Dec 2026, the owner's ask; places 11 to 20 on 29 Dec, the twenties of the rounds 2,405 and 2,550 on 30 Dec): the tables the accounts were picked from, one a round. Their paper trading shows on the live board
+// High Grade Gold Strategies (26 Dec 2026, the owner's ask; places 11 to 20 on 29 Dec, the twenties of the rounds 2,405, 2,550 and 3,450 on 30 Dec): the tables the accounts were picked from, one a round. Their paper trading shows on the live board
 // above this. Data: ./highGradeGoldData.ts. Paper only: nothing here can place an order.
 import GlassPanel from "../../components/GlassPanel";
 import { istTime } from "./format";
