@@ -58,6 +58,7 @@ const PAGES: { label: string; href: string; hint: string }[] = [
   { label: "Chart", href: "/chart", hint: "candles and drawings" },
   { label: "Portfolio", href: "/portfolio", hint: "holdings and P&L" },
   { label: "Main Control", href: "/main-control", hint: "switch any module on or off" },
+  { label: "Security", href: "/security", hint: "devices, visits, logins, password, sign out" },
 ];
 
 const inr = (v: number | null | undefined) =>

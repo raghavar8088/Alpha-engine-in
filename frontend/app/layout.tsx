@@ -4,6 +4,7 @@ import SortableTables from "@/components/SortableTables";
 import LeaderboardTools from "@/components/leaderboard/LeaderboardTools";
 import ExportHost from "@/components/leaderboard/ExportPanel";
 import CommandPalette from "@/components/CommandPalette";
+import DeviceFacts from "@/components/DeviceFacts";
 import NotOnSignIn from "@/components/NotOnSignIn";
 import { SIGN_IN_GUARD } from "@/lib/signInGuard";
 import "./globals.css";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: SIGN_IN_GUARD }} />
       </head>
       <body style={{ display: "flex" }}>
+        <DeviceFacts />
         <NotOnSignIn>
           <SortableTables />
           {/* Every strategy leaderboard's filter bar and Export button, and the one export panel they open (7 Dec 2026) */}

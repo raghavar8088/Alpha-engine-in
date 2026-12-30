@@ -11,6 +11,10 @@ and sends only that, so the answers never reach this server. The password comes 
 the device until an own one makes a new code. Without a code nobody gets as far as an answer, so nothing depends on a
 caller's address, which can be changed or made up for every try.
 
+Who uses the app is kept too: one row for each visit of a signed-in device, with its browser, address, city, time, the
+pages it opened, the parts of the app it read and whatever it sent (.app_login_visits.json). The owner's own devices see
+the list on /login. A sign-in that turns up in another browser, in another country or without the website is marked there.
+
 Neither the password nor the answers are stored. A private file beside this container's other private files holds the
 password's scrypt hash, a hash of the fingerprint and the keys that sign the cookies; it is not part of the repository.
 No file, or one that cannot be read: outside calls are refused, and the server's own calls still pass. A change to the
@@ -28,8 +32,11 @@ import re
 import secrets
 import socket
 import time
-from collections import deque
+from collections import Counter, deque
+from functools import lru_cache
+from itertools import chain
 from pathlib import Path
+from urllib.parse import unquote
 
 logger = logging.getLogger("app_login")
 
@@ -45,6 +52,13 @@ STEP_S = 600
 MIN_LENGTH = 10
 TRIES = 5  # wrong answers of one device in one step
 LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # of a code, none that looks like another; eight are too many to guess in ten minutes
+VISITS = 500  # rows on the disk
+PAUSE_S = 15 * 60  # a pause this long ends a visit
+SAVE_S = 30  # a visit that goes on is written this often
+# Amazon's networks in Mumbai (ip-ranges.json, 30 Dec 2026), where the website's functions run. A caller from elsewhere only says that it is the website.
+WEBSITE = [ipaddress.ip_network(net) for net in (
+    "3.6.0.0/15", "3.108.0.0/14", "13.126.0.0/15", "13.162.0.0/16", "13.200.0.0/13", "13.232.0.0/14", "15.206.0.0/15", "15.252.0.0/16",
+    "16.4.0.0/16", "35.154.0.0/16", "43.204.0.0/15", "52.66.0.0/16", "56.244.0.0/16", "65.0.0.0/14")]
 WAITING = 20  # password checks in the queue; more are told to come back, so a flood never fills the memory
 SCRYPT = {"n": 2**14, "r": 8, "p": 1, "dklen": 32}
 SHUT = {
@@ -73,6 +87,26 @@ def new_questions(birth: str, pan: str) -> dict:
     """The part that belongs to the two questions. Made on the owner's computer, never on the server."""
     salt = secrets.token_hex(16)
     return {"questions": {"salt": salt, "hash": hashlib.sha256(bytes.fromhex(fingerprint(birth, pan, salt))).hexdigest()}}
+
+
+@lru_cache(1000)
+def from_website(address: str) -> bool:
+    try:
+        return any(ipaddress.ip_address(address) in net for net in WEBSITE)
+    except ValueError:
+        return False
+
+
+def browser_kind(text: str) -> tuple[str, str]:
+    """The browser and its system without versions. A phone that asks for the desktop site says Linux instead of Android,
+    so the two count as one."""
+    name = next((n for n in ("Edg/", "OPR/", "SamsungBrowser/", "Firefox/", "Chrome/", "Safari/") if n in text), text[:20])
+    return name, next((n for n in ("Windows", "iPhone", "iPad", "Mac OS") if n in text), "Linux")
+
+
+def short(text: str) -> str:
+    """A name for a sign-in or a key that opens nothing."""
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 def make_state(password: str, enabled: bool = True) -> dict:
@@ -105,6 +139,7 @@ class AppLoginMiddleware:
         self.file = Path(file) if file else FILE
         self.log_file = self.file.with_name(".app_login_log.jsonl")
         self.tries_file = self.file.with_name(".app_login_tries.json")
+        self.visits_file = self.file.with_name(".app_login_visits.json")
         self.own = _own_networks()
         self._state: dict | None = None
         self._stamp = None
@@ -112,6 +147,10 @@ class AppLoginMiddleware:
         self._tries: dict[str, dict] = {}
         self._tries_stamp = None
         self._noted: deque = deque(maxlen=20)
+        self._visits: list[dict] | None = None  # oldest first; read from the disk once
+        self._running: dict[tuple, dict] = {}  # sign-in, browser and device: the row of the visit that goes on
+        self._visits_saved = 0.0
+        self._visits_failed = False
         self._code = ("", 0.0)  # for one new device, and when it ends (unix time); a restart ends it too
         self._busy = asyncio.Semaphore(1)  # one at a time: the desks run on the same processors
         self._waiting = 0
@@ -140,7 +179,7 @@ class AppLoginMiddleware:
         part = file.with_name(file.name + ".new")
         fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f)
+            f.write(json.dumps(data))  # in one go: many times faster than json.dump
         os.replace(part, file)
 
     def _save(self, state: dict) -> None:
@@ -240,10 +279,10 @@ class AppLoginMiddleware:
         """A stream or websocket that is already open ends too when its sign-in ends. An answer with a known length does
         not: the server has done the work, and a cut answer would look like a failure."""
         ended = whole = False
-        mark = self._mark(scope, self.state())
+        mark, noted = self._mark(scope, self.state()), time.monotonic()
 
         async def out(message):
-            nonlocal ended, whole
+            nonlocal ended, whole, noted
             if ended:
                 return
             if message["type"] == "http.response.start":
@@ -255,20 +294,33 @@ class AppLoginMiddleware:
                 if scope["type"] == "websocket":
                     return await send({"type": "websocket.close", "code": 4401})
                 return await send({"type": "http.response.body", "body": b""})
+            if not whole and time.monotonic() - noted > 60:  # a stream that stays open is a visit that goes on
+                noted = time.monotonic()
+                self._seen(scope)
             await send(message)
 
         return out
+
+    def _past_the_website(self, scope) -> bool:
+        """With "website_only" in the private file nobody from the internet reaches the server past the website, not even to sign in."""
+        return bool((self.state() or {}).get("website_only")) and not self._is_own(scope) and not from_website((scope.get("client") or ("", 0))[0])
 
     # ── the layer ──
     async def __call__(self, scope, receive, send):
         if scope["type"] not in ("http", "websocket"):
             return await self.app(scope, receive, send)
+        if self._past_the_website(scope):
+            if scope["type"] == "websocket":
+                await receive()
+                return await send({"type": "websocket.close", "code": 4401, "reason": "use the website"})
+            return await self._answer(send, 404, {"detail": "Not Found"})
         path = scope.get("path") or ""
         if scope["type"] == "http" and path.startswith("/api/auth/"):
             return await self._auth(scope, receive, send, path[len("/api/auth/") :])
         if self._is_own(scope):
             return await self.app(scope, receive, send)
         if self._may(scope):
+            self._seen(scope)
             return await self.app(scope, receive, self._while_allowed(scope, send))
         if scope["type"] == "websocket":
             await receive()
@@ -293,8 +345,9 @@ class AppLoginMiddleware:
     def _set(self, name: str, body: str, key: str, keep: int) -> tuple[bytes, bytes]:
         return self._cookie(name, f"{body}.{hmac.new(key.encode(), body.encode(), hashlib.sha256).hexdigest()}", keep)
 
-    def _new_session(self, state: dict, device: str) -> list:
-        body = f"{int(time.time()) + KEEP_S}.{secrets.token_hex(12)}"
+    def _new_session(self, scope, state: dict) -> list:
+        body, device = f"{int(time.time()) + KEEP_S}.{secrets.token_hex(12)}", self._device(scope, state)
+        self._seen(scope, body)
         cookies = [self._set(COOKIE, body, state["key"], KEEP_S), self._cookie(FLAG, "1", KEEP_S, hidden=False), self._cookie(STEP, "", 0)]
         return cookies + ([self._set(DEVICE, f"device.{device}", state["device_key"], DEVICE_S)] if device else [])
 
@@ -352,6 +405,7 @@ class AppLoginMiddleware:
         method, state = scope["method"], self.state()
         if method == "GET" and what == "me":
             until, page = self._until(scope, state), {}
+            self._seen(scope)
             if state and not until:
                 _, ask, _, left = self._ask(scope, state)
                 page = {"ask": ask, "left": left, **({"salt": state["questions"]["salt"]} if ask == "questions" else {})}
@@ -359,8 +413,9 @@ class AppLoginMiddleware:
         if method == "GET" and what == "log":
             if not self._until(scope, state):
                 return await self._sign_in_first(send)
+            self._seen(scope)
             return await self._answer(send, 200, self._list(scope, state), self._mark(scope, state))
-        if what not in ("invite", "code", "questions", "login", "logout", "change") or method != "POST":
+        if what not in ("invite", "code", "questions", "login", "logout", "change", "device") or method != "POST":
             return await self._answer(send, 404, {"detail": "Not Found"})
         # A form on another website cannot send this type without asking first, so it cannot sign anybody out or in.
         if not self._header(scope, b"content-type").startswith("application/json"):
@@ -378,7 +433,13 @@ class AppLoginMiddleware:
         if not inside and (what in ("change", "invite") or (what == "logout" and body.get("everywhere"))):
             return await self._sign_in_first(send)
 
+        if what == "device":
+            if not self._may(scope):
+                return await self._sign_in_first(send)
+            self._seen(scope, says=body)
+            return await self._answer(send, 200, {"ok": True})
         if what == "logout":
+            self._seen(scope, out=True)
             if body.get("everywhere"):
                 self._save({**state, "key": secrets.token_hex(32)})
                 self._log("signed out everywhere", scope)
@@ -465,7 +526,7 @@ class AppLoginMiddleware:
             state = {**state, **fresh}
             self._save(state)
         self._log("password changed" if fresh else "signed in", scope)
-        return await self._answer(send, 200, {"ok": True}, self._new_session(state, self._device(scope, state)))
+        return await self._answer(send, 200, {"ok": True}, self._new_session(scope, state))
 
     @staticmethod
     async def _json(receive) -> dict | None:
@@ -485,6 +546,134 @@ class AppLoginMiddleware:
         except (ValueError, RecursionError):
             return None
         return data if isinstance(data, dict) else None
+
+    # ── who is using the app ──
+    def _rows(self) -> list[dict]:
+        if self._visits is None:
+            self._visits = []
+            kinds = {"id": str, "key": str, "device": str, "with": str, "until": int, "first": int, "last": int, "calls": int, "says": dict,
+                     **dict.fromkeys(("spots", "pages", "read", "sent", "odd"), list)}
+
+            def sound(row) -> bool:  # one odd row would break the page that shows them all
+                if not isinstance(row, dict) or not all(isinstance(row.get(k), kind) for k, kind in kinds.items()):
+                    return False
+                spots = chain(*(spot if isinstance(spot, list) and len(spot) == 4 else [None] for spot in row["spots"]))
+                return all(isinstance(text, str) for text in (*spots, *row["pages"], *row["read"], *row["sent"], *row["odd"], *row["says"].values()))
+
+            try:
+                self._visits = [row for row in json.loads(self.visits_file.read_text(encoding="utf-8")) if sound(row)][-VISITS:]
+            except FileNotFoundError:
+                pass
+            except (OSError, ValueError, TypeError, RecursionError) as e:
+                logger.warning("app login: the visits could not be read, a new list starts: %s", e)
+                try:
+                    os.replace(self.visits_file, self.visits_file.with_name(self.visits_file.name + ".broken"))
+                except OSError:
+                    pass
+        return self._visits
+
+    def _seen(self, scope, session: str = "", says: dict | None = None, out: bool = False) -> None:
+        """Notes that a signed-in device is here and what it asks for. Whatever goes wrong in it, the call itself goes on."""
+        try:
+            state = self.state()
+            session = session or self._session(scope, state)
+            if not session:
+                return
+            now, key = int(time.time()), (session, self._header(scope, b"user-agent")[:200], self._device(scope, state))
+            row = self._running.get(key)
+            if not row or now - row["last"] > PAUSE_S or ("out" in row and not out):
+                if self._is_own(scope):  # a job or a test on this machine is nobody's visit
+                    return
+                row = self._begin(scope, state, key, now)
+            row["last"], row["calls"] = now, row["calls"] + 1
+            (peer, named), website = self._named(scope), self._header(scope, b"x-vercel-id")
+            website, spot = website and from_website(peer), [peer, "", "", ""]
+            if website:  # it says where the caller is; a browser sends these cookies nowhere else
+                spot = [text[:45] for text in (named, unquote(self._header(scope, b"x-vercel-ip-city")[:120]), self._header(scope, b"x-vercel-ip-country"), self._header(scope, b"x-vercel-ip-as-number"))]
+            if spot not in row["spots"]:
+                home = next((old[2] for other in self._rows() if other["id"] == row["id"] for old in other["spots"] if old[2]), "")
+                why = [] if website else ["direct"]
+                if spot[2] and home and spot[2] != home:
+                    why.append("country")
+                row["odd"] = sorted({*row["odd"], *why})
+                row["spots"] = [*row["spots"][:1], *row["spots"][1:][-6:], spot]  # the first one stays: it says where home is
+            page = re.match(r"https?://[^/?#]{1,100}(/[\w./-]{0,60})(?:[?#]|$)", self._header(scope, b"referer")[:300], re.ASCII)
+            if page and page[1] not in row["pages"] and len(row["pages"]) < 15:
+                row["pages"].append(page[1])
+            method, path = scope.get("method") or "GET", (scope.get("path") or "")[:200]
+            if not path.startswith("/api/auth/"):
+                part = re.sub(r"[^\w.-]", "", path.removeprefix("/api").strip("/").split("/")[0], flags=re.ASCII)[:40]
+                if part and part not in row["read"] and len(row["read"]) < 30:
+                    row["read"].append(part)
+                sent = re.sub(r"[^\w /.:-]", "", f"{method} {path}", flags=re.ASCII)[:120]
+                if method not in ("GET", "HEAD", "OPTIONS") and sent not in row["sent"]:  # of very many the first and the last ones stay
+                    row["sent"] = [*row["sent"][:15], *row["sent"][15:][-14:], sent]
+            if says:
+                row["says"] = {k: re.sub(r"[^\w .,()+-]", "", str(says.get(k) or "")[:200], flags=re.ASCII)[:40] for k in ("model", "system", "platform", "screen", "touch")}
+            if out:
+                for other in self._rows():
+                    if other["id"] == row["id"]:
+                        other["out"] = now
+            if row["calls"] == 1 or says or out or time.monotonic() - self._visits_saved > SAVE_S:
+                self._visits_saved = time.monotonic()
+                self._write(self.visits_file, self._rows())
+        except Exception as e:
+            if not self._visits_failed:
+                logger.warning("app login: a visit was not noted (said once): %r", e)
+            self._visits_failed = True
+
+    def _begin(self, scope, state: dict, key: tuple, now: int) -> dict:
+        """The row of a visit: the one from before a restart, or a new one."""
+        session, browser, device = key
+        rows, mine = self._rows(), short(session)
+        before = [row for row in rows if row["id"] == mine]
+        same = next((row for row in reversed(before) if row["with"] == browser and row["device"] == device), None)
+        if len(self._running) > 200:
+            self._running.clear()
+        if same and now - same["last"] <= PAUSE_S and "out" not in same:
+            row = same
+        elif sum(row["first"] > now - 3600 for row in before) >= 10:  # one sign-in with a new browser name for every call
+            row = before[-1]
+            row["odd"] = sorted({*row["odd"], "browser", *(["signed out"] if row.pop("out", None) else [])})
+        else:
+            odd, names = [], {browser, *(row["with"] for row in before if row["last"] > now - 3600)}
+            if before and (browser_kind(before[0]["with"]) != browser_kind(browser) or len(names) > 3):
+                odd.append("browser")
+            if not device and any(row["device"] for row in before):
+                odd.append("device")
+            if any("out" in row for row in before):
+                odd.append("signed out")
+            row = {"id": mine, "key": short(state["key"]), "until": int(session.split(".")[0]), "device": device, "with": browser,
+                   "peer": self._named(scope)[0], "tls": self._header(scope, b"x-vercel-ja4-digest")[:40], "spots": [], "pages": [],
+                   "read": [], "sent": [], "says": {}, "odd": odd, "first": now, "last": now, "calls": 0}
+            rows.append(row)
+            while len(rows) > VISITS:  # the sign-in with the most rows gives one up, so that none can push out the others
+                most = Counter(old["id"] for old in rows).most_common(1)[0][0]
+                theirs = [i for i, old in enumerate(rows) if old["id"] == most and old is not row]
+                gone = rows.pop(min(theirs[1:] or theirs, key=lambda i: rows[i]["last"]))  # its first row stays: it says which browser signed in
+                self._running = {k: old for k, old in self._running.items() if old is not gone}
+        self._running[key] = row
+        return row
+
+    def _using(self, scope, state: dict) -> dict:
+        """The devices that are signed in now, this one first, and the last visits, newest first."""
+        def which(row: dict) -> tuple:  # a copy of a sign-in in another browser is a device of its own
+            return row["id"], row["device"], browser_kind(row["with"])
+
+        rows, names, key = self._rows(), state.get("devices") or {}, short(state["key"])
+        here = which({"id": short(self._session(scope, state)), "device": self._device(scope, state), "with": self._header(scope, b"user-agent")[:200]})
+
+        def told(row: dict) -> dict:
+            return {**{k: row[k] for k in ("with", "spots", "pages", "read", "sent", "says", "odd", "first", "last", "calls")}, "name": names.get(row["device"], ""), "here": which(row) == here}
+
+        newest = {which(row): row for row in sorted(rows, key=lambda row: row["last"])}.values()
+        inside = [row for row in newest if row["key"] == key and row["until"] > time.time() and not row.get("out")]
+        shown = sorted(reversed(rows), key=lambda row: -row["last"])[:80]
+        return {
+            "devices": [{**told(row), "since": row["until"] - KEEP_S} for row in sorted(inside, key=lambda row: (which(row) != here, -row["last"]))],
+            "visits": [told(row) for row in shown],
+            "kept_since": None if not rows else shown[-1]["last"] if len(rows) > len(shown) else min(row["first"] for row in rows),
+        }
 
     # ── the list ──
     def _log(self, what: str, scope) -> None:
@@ -532,11 +721,17 @@ class AppLoginMiddleware:
         return rows
 
     def _list(self, scope, state: dict) -> dict:
-        """For a signed-in device: the last sign-ins and tries, and what is blocked."""
+        """For the owner's own devices: who uses the app, the last sign-ins and tries. Any other signed-in device learns that it is none of them."""
+        using, own = {}, bool(self._device(scope, state))
+        try:
+            using = self._using(scope, state) if own else {}
+        except Exception as e:  # the page can still show the rest
+            logger.warning("app login: no list of visits: %r", e)
         return {
-            "rows": self._last(15, 25),
+            **using,
+            "rows": self._last(15, 25) if own else [],
             "blocked": sum(max(t.get("questions", 0), t.get("password", 0)) >= TRIES for t in self.tries().values()),
             "closed": not state.get("questions"),
             "codes": True,  # tells the page that this server knows /api/auth/invite
-            "own_device": bool(self._device(scope, state)),
+            "own_device": own,
         }

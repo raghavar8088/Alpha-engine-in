@@ -1,49 +1,32 @@
 "use client";
 
-// Who signed in and who tried (30 Dec 2026), from the server's own list. Only a signed-in device can read it. One of the
-// owner's own devices can also make the code that lets a new device in.
+// Who signed in and who tried (30 Dec 2026), from the server's own list, and the code that lets a new device in. Both are
+// for the owner's own devices only.
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { browser, moment, type Device, type Visit } from "./words";
 
 type Row = { at: string; what: string; device?: string; from: string; with: string };
-type List = { rows: Row[]; blocked: number; closed: boolean; codes?: boolean; own_device: boolean };
+export type List = {
+  rows: Row[];
+  blocked: number;
+  closed: boolean;
+  codes?: boolean;
+  own_device: boolean;
+  devices?: Device[];
+  visits?: Visit[];
+  kept_since?: number | null;
+};
 
 const CODE_LASTS = 10 * 60 * 1000;
 
 /** "2026-12-30 00:54:24", India time, as "30 Dec, 12:54 AM". */
-function when(at: string): string {
-  const time = new Date(`${at.replace(" ", "T")}+05:30`);
-  return time
-    .toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })
-    .replace(/[ap]m$/i, (half) => half.toUpperCase());
-}
+const when = (at: string) => moment(Date.parse(`${at.replace(" ", "T")}+05:30`) / 1000);
 
-/** What a browser says about itself, in a few words. */
-function browser(text: string): string {
-  if (!text.startsWith("Mozilla/") || text.includes("Headless")) return "A program, not a browser";
-  const name = ["Edg", "OPR", "SamsungBrowser", "Firefox", "Chrome", "Safari"].find((n) => text.includes(`${n}/`)) ?? "Browser";
-  const system = ["Android", "iPhone", "iPad", "Windows", "Mac OS", "Linux"].find((n) => text.includes(n));
-  const plain = { Edg: "Edge", OPR: "Opera", SamsungBrowser: "Samsung browser" }[name] ?? name;
-  return system ? `${plain} on ${system}` : plain;
-}
-
-export default function Logins() {
-  const [list, setList] = useState<List | null>(null);
+export default function Logins({ list, reload }: { list: List; reload: () => Promise<void> }) {
   const [code, setCode] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
-
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch("/api/auth/log", { cache: "no-store" });
-      if (res.ok) setList(await res.json());
-    } catch {
-      /* the rest of the page works without the list */
-    }
-  }, []);
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   useEffect(() => {
     if (!code) return;
@@ -57,17 +40,16 @@ export default function Logins() {
     const answer = res?.ok ? await res.json().catch(() => null) : null;
     setCode(answer?.code ?? null);
     setFailed(!answer?.code);
-    await load();
+    await reload();
     setBusy(false);
   }
 
-  if (!list) return null;
   return (
-    <section className="si-logins">
+    <section className="si-card">
       <h2>Logins and tries</h2>
       {list.closed && <p>No new device can sign in now. Your own devices are not affected.</p>}
       {list.blocked > 0 && <p>Blocked devices: <b>{list.blocked}</b>. A new code lets them try again.</p>}
-      <ul tabIndex={0} aria-label="Logins and tries, newest first">
+      <ul className="sec-list" tabIndex={0} aria-label="Logins and tries, newest first">
         {list.rows.map((row, i) => (
           <li key={i}>
             <b data-kind={/wrong|blocked|closed|refused/.test(row.what) ? "bad" : row.what === "signed in" ? "good" : undefined}>
@@ -79,14 +61,14 @@ export default function Logins() {
         ))}
       </ul>
       {code && (
-        <div className="si-code" role="status">
+        <div className="sec-code" role="status">
           <p>Type this code on the new device within 10 minutes. It works once.</p>
           <output>{code}</output>
           <p>Never tell it to anybody.</p>
         </div>
       )}
       {failed && <p className="si-error" role="alert">That did not work. Try again in a minute.</p>}
-      {list.own_device && list.codes && !code && (
+      {list.codes && !code && (
         <button className="si-plain" type="button" disabled={busy} onClick={invite}>Sign in a new device</button>
       )}
     </section>

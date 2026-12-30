@@ -113,7 +113,8 @@ async def main():
     def header_modules(path):
         return [k for k in pages_for(path) if not (REGISTRY[k].shared and REGISTRY[k].group == "System")]
     not_modules = {"/crypto-application": "links out to the separate crypto app; nothing runs here",
-                   "/main-control": "the switchboard itself", "/settings/broker": "settings"}
+                   "/main-control": "the switchboard itself", "/settings/broker": "settings",
+                   "/security": "logins and the password; nothing to switch"}
     sidebar = ROOT.parent / "frontend" / "components" / "Sidebar.tsx"
     if sidebar.exists():
         hrefs = re.findall(r'href:\s*"(/[^"]*)"', sidebar.read_text(encoding="utf-8"))

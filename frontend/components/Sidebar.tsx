@@ -864,6 +864,17 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Who uses the app, the code for a new device, the password, signing out (owner, 30 Dec 2026).
+        href: "/security",
+        label: "Security",
+        icon: (
+          <>
+            <path d="M12 3l7 3v5c0 4.6-2.9 8.3-7 10-4.1-1.7-7-5.4-7-10V6z" />
+            <path d="M9 12l2.2 2.2L15.2 10" />
+          </>
+        ),
+      },
+      {
         href: "/settings/broker",
         label: "Broker Settings",
         icon: (
@@ -995,8 +1006,7 @@ export default function Sidebar() {
           <Link href="/settings/broker" className="connect-cta">
             Connect Broker
           </Link>
-          {/* A full load, not a Link: that page asks the server whether this browser is signed in. */}
-          <a href="/login" className="account-link">Password and sign out</a>
+          <Link href="/security" className="account-link">Password and sign out</Link>
         </div>
       </aside>
     </>

@@ -1,6 +1,7 @@
 """The app login layer: who passes, who is refused, the code for a new device, the two questions, the password, the block.
 Run: python backend/tests/app_login/verify_app_login.py [part ...] (needs starlette and httpx, no network; without a part: all of them)."""
 import asyncio, hashlib, hmac, importlib.util, json, os, re, socket, sys, tempfile, time
+from collections import Counter
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ async def ws(websocket): await websocket.accept(); await websocket.send_text("he
 _name = socket.gethostbyname
 socket.gethostbyname = lambda h: "172.20.0.8"  # the address of the app's container on the server
 OWN = al._own_networks(); socket.gethostbyname = _name
-tmp = Path(tempfile.mkdtemp()); f = tmp / ".app_login.json"; tf = tmp / ".app_login_tries.json"; lf = tmp / ".app_login_log.jsonl"
+tmp = Path(tempfile.mkdtemp()); f = tmp / ".app_login.json"; tf = tmp / ".app_login_tries.json"; lf = tmp / ".app_login_log.jsonl"; vf = tmp / ".app_login_visits.json"
 def app_for(file=f):
     a = Starlette(routes=[Route("/api/x", ok, methods=["GET", "POST"]), Route("/docs", ok), Route("/health", ok), Route("/api/stream", stream), WebSocketRoute("/ws/market-data", ws)])
     a.add_middleware(BaseHTTPMiddleware, dispatch=lambda r, n: n(r))
@@ -50,7 +51,7 @@ K, D, now = STATE["key"], STATE["device_key"], int(time.time())
 def put(state): f.write_text(json.dumps(state)); layer._looked = 0
 def fresh_start(**more):
     global layer
-    for x in (tf, lf): x.unlink(missing_ok=True)
+    for x in (tf, lf, vf): x.unlink(missing_ok=True)
     layer = app_for(); put({**STATE, **more})
 def post(c, what, **body): return c.post(f"/api/auth/{what}", json=body)
 def proof(c, value=None): return post(c, "questions", proof=value or RIGHT)
@@ -180,8 +181,8 @@ def own_devices():
     """the owner's phone and laptop"""
     fresh_start(); p = known("30.0.0.2"); check("only the password", ask(p) == "password" and post(p, "login", password=PW).status_code == 200 and p.get("/api/x").status_code == 200)
     check("the list needs a sign-in", client(layer, "30.0.0.9").get("/api/auth/log").status_code == 401 and known("30.0.0.9").get("/api/auth/log").status_code == 401)
-    j = p.get("/api/auth/log").json(); check("the list: newest first, which device", j["rows"][0]["device"] == "Phone (Firefox)" and j["rows"][0]["what"] == "signed in" and {k: v for k, v in j.items() if k != "rows"} == {"blocked": 0, "closed": False, "codes": True, "own_device": True}, j)
-    guest = enter("50.0.0.1"); check("another signed-in device sees the list, but makes no code", guest.get("/api/auth/log").json()["own_device"] is False and post(guest, "invite").status_code == 403)
+    j = p.get("/api/auth/log").json(); check("the list: newest first, which device", j["rows"][0]["device"] == "Phone (Firefox)" and j["rows"][0]["what"] == "signed in" and {k: v for k, v in j.items() if k not in ("rows", "devices", "visits", "kept_since")} == {"blocked": 0, "closed": False, "codes": True, "own_device": True}, j)
+    guest = enter("50.0.0.1"); check("another signed-in device sees no list and makes no code", guest.get("/api/auth/log").json()["own_device"] is False and post(guest, "invite").status_code == 403)
     p = known("60.0.0.1"); r = [post(p, "login", password="no") for _ in range(5)]
     check("five wrong passwords, then the questions, no code", [x.json()["ask"] for x in r] == ["password"] * 4 + ["questions"] and [x.json()["left"] for x in r] == [4, 3, 2, 1, 5] and post(p, "login", password=PW).status_code == 403, [x.text for x in r])
     check("the questions, then the password again", proof(p).status_code == 200 and post(p, "login", password=PW).status_code == 200 and layer.tries() == {})
@@ -201,6 +202,101 @@ def own_devices():
     put({**STATE, "devices": {"laptop-1": "Laptop (Chrome)"}}); check("a device taken off the list is a new one", ask(known("60.0.0.1")) == "code" and ask(lap) is None)
     for i in range(40): layer._log("wrong password", {"headers": [], "client": ("1.1.1.1", 1)})
     j = lap.get("/api/auth/log").json()["rows"]; check("many wrong tries never hide the sign-ins", len(j) <= 40 and sum(x["what"] == "signed in" for x in j) >= 3 and sum(x["what"] == "wrong password" for x in j) == 25)
+
+
+FOX, DROID = "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0", "Mozilla/5.0 (Android 16; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0"
+WIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+def web(c, **more):  # as the website hands a call on
+    c.headers.update({"x-vercel-id": "bom1::a", "x-real-ip": "203.0.113.2", "x-vercel-ip-city": "New%20Delhi", "x-vercel-ip-country": "IN", "x-vercel-ip-as-number": "55836", "user-agent": FOX, "referer": "https://app.test/premium-strategies?private=1", **{k.replace("_", "-"): v for k, v in more.items()}}); return c
+def listed(c): return c.get("/api/auth/log").json()
+def copied(c, *leave, **more): return web(client(layer, "3.109.9.9", cookies={k: v for k, v in c.cookies.items() if k not in leave}), **more)  # somebody else with a copy of its cookies
+
+
+def visits():
+    """who uses the app: one row for each visit"""
+    fresh_start(); web(client(layer, "3.108.1.1")).get("/api/x"); known("3.108.1.1").get("/api/x"); check("a refused call is no visit", layer._rows() == [] and not vf.exists())
+    p = web(known("3.108.1.1")); post(p, "login", password=PW); j = listed(p); d = j["devices"][0]
+    check("signing in begins a visit: device, browser, address, place, page", len(j["devices"]) == len(j["visits"]) == 1 and d["name"] == "Phone (Firefox)" and d["here"] and d["with"] == FOX and d["spots"] == [["203.0.113.2", "New Delhi", "IN", "55836"]] and d["pages"] == ["/premium-strategies"] and d["odd"] == d["read"] == d["sent"] == [] and d["calls"] == 2, d)
+    check("since when it is signed in", abs(d["since"] - time.time()) < 5 and abs(d["first"] - time.time()) < 5 and abs(j["kept_since"] - time.time()) < 5)
+    for page in ("https://app.test/delta-live#x", "https://app.test/delta-live", "https://app.test/<script>", "https://app.test/" + "a" * 200, "no address", ""): p.get("/api/x", headers={"referer": page})
+    p.get("/api/x", headers={"x-real-ip": "198.51.100.1", "x-vercel-ip-city": "S%C3%A3o%20Paulo"}); d = listed(p)["devices"][0]
+    check("the same visit goes on: more pages, another address, every call counted", d["pages"] == ["/premium-strategies", "/delta-live"] and [x[1] for x in d["spots"]] == ["New Delhi", "S\u00e3o Paulo"] and d["calls"] == 10 and len(listed(p)["visits"]) == 1, d)
+    [p.post("/api/x", json={}) for _ in range(2)]; d = listed(p)["devices"][0]; check("what it read and what it sent, each once", d["read"] == ["x"] and d["sent"] == ["POST /api/x"], d)
+    layer._rows()[0]["last"] -= al.PAUSE_S + 5; p.get("/api/x"); check("after a pause a new visit begins", len(listed(p)["visits"]) == 2 and len(listed(p)["devices"]) == 1 and len(json.loads(vf.read_text())) == 2)
+    again = app_for(); q = web(client(again, "3.108.1.1", cookies=dict(p.cookies.items()))); before = json.loads(vf.read_text())[-1]["calls"]; j = listed(q); check("a restart does not cut a visit in two", len(j["visits"]) == 2 and j["visits"][0]["calls"] == before + 1, j)
+    g = web(answered("3.110.0.1"), user_agent=WIN); post(g, "login", password=PW); j = listed(p); check("another device: no name, its own browser, both are signed in", [(x["name"], x["here"], x["odd"]) for x in j["devices"]] == [("Phone (Firefox)", True, []), ("", False, [])] and j["devices"][1]["with"] == WIN, j["devices"])
+    j = listed(g); check("a device that is not the owner's own is not told where the others are", not {"devices", "visits", "kept_since"} & set(j) and j["own_device"] is False and j["rows"] == [], j)
+    seen_by = lambda c: (c.get("/api/x").status_code, layer._rows()[-1]["odd"])
+    def again_later(): [row.update(last=row["last"] - al.PAUSE_S - 5) for row in layer._rows()]
+    fresh_start(); p = web(known("3.108.1.1")); post(p, "login", password=PW)
+    check("the phone's own switch between mobile and desktop site is nothing special", seen_by(copied(p, user_agent=DROID)) == (200, []))
+    j = listed(copied(p, user_agent=WIN)); check("a copy of a sign-in in another browser is a device of its own, marked", [(x["with"], x["odd"], x["here"]) for x in j["devices"]] == [(WIN, ["browser"], True), (DROID, [], False)], j["devices"])
+    check("the same sign-in in another browser is marked", seen_by(copied(p, user_agent=WIN)) == (200, ["browser"]) and seen_by(copied(p, user_agent="curl/8")) == (200, ["browser"]))
+    fresh_start(); p = web(known("3.108.1.1")); post(p, "login", password=PW)
+    check("without the device's own cookie: marked", seen_by(copied(p, al.DEVICE)) == (200, ["device"]))
+    bare = client(layer, "38.1.1.1", cookies=dict(p.cookies.items())); bare.headers["user-agent"] = FOX + " "; check("past the website: marked, with the address nobody can make up", seen_by(bare) == (200, ["direct"]) and layer._rows()[-1]["peer"] == "38.1.1.1", layer._rows()[-1])
+    fake = web(client(layer, "38.1.1.5", cookies=dict(p.cookies.items())), user_agent=DROID); check("a caller from elsewhere that only says it is the website: marked, with its real address", seen_by(fake) == (200, ["direct"]) and layer._rows()[-1]["spots"] == [["38.1.1.5", "", "", ""]], layer._rows()[-1])
+    def from_there(ip, land): copied(p, x_real_ip=ip, x_vercel_ip_country=land).get("/api/x"); return next(x["odd"] for x in layer._rows() if any(y[0] == ip for y in x["spots"]))
+    check("from another country: marked, an unknown one is not", from_there("5.5.5.5", "") == [] and from_there("38.1.1.2", "DE") == ["country"])
+    again_later(); check("the next visit from there is marked too", from_there("38.1.1.3", "DE") == ["country"]); again_later(); check("one from home is not", from_there("203.0.113.9", "IN") == [])
+    text = vf.read_text(); check("no cookie and no key in the file", all(x not in text for x in (p.cookies[al.COOKIE], p.cookies[al.COOKIE].split(".")[1], p.cookies[al.DEVICE], K, D, PW)) and (os.name == "nt" or oct(vf.stat().st_mode)[-3:] == "600"))
+    old = copied(p); post(p, "logout"); post(p, "login", password=PW); j = listed(p); check("signed out: not among the devices any more, its visits stay", len(j["devices"]) == 1 and j["devices"][0]["odd"] == [] and len(j["visits"]) >= 6, j["devices"])
+    j = (old.get("/api/x"), listed(old))[1]; check("a sign-in that is used after its sign-out shows up again, marked", len(j["devices"]) == 2 and j["devices"][0]["here"] and "signed out" in j["devices"][0]["odd"], j["devices"])
+    post(p, "logout", everywhere=True); post(p, "login", password=PW); check("signed out everywhere: only the new sign-in is left", [x["here"] for x in listed(p)["devices"]] == [True] and old.get("/api/x").status_code == 401)
+    post(p, "change", password=PW, new="a new pass 123"); check("after a new password too", [x["here"] for x in listed(p)["devices"]] == [True])
+    fresh_start(); p = web(known("3.108.1.1")); post(p, "login", password=PW); both = client(layer, "38.1.1.9", cookies=dict(p.cookies.items())); both.headers.update({"user-agent": FOX, "x-real-ip": "203.0.113.2", "x-vercel-ip-city": "New%20Delhi", "x-vercel-ip-country": "IN"}); both.get("/api/x"); d = listed(p)["visits"]
+    check("a perfect copy straight to the server, during a visit: marked, with its real address, a made-up place does not count", len(d) == 1 and d[0]["odd"] == ["direct"] and d[0]["spots"] == [["203.0.113.2", "New Delhi", "IN", "55836"], ["38.1.1.9", "", "", ""]], d)
+    both.headers["x-vercel-id"] = "bom1::a"; both.get("/api/x"); d = listed(p)["visits"]; check("the same with the website's sign made up: its real address stays", len(d) == 1 and d[0]["odd"] == ["direct"] and len(d[0]["spots"]) == 2, d)
+    for i in range(12): copied(p, x_real_ip=f"7.7.7.{i}", x_vercel_ip_country="DE").get("/api/x")
+    d = listed(p)["visits"][0]["spots"]; check("many addresses: the first one and the last ones stay", len(d) == 8 and d[0][0] == "203.0.113.2" and d[-1][0] == "7.7.7.11", d)
+
+
+def visits_junk():
+    """visits: what a device says about itself, floods, broken files, the server's own calls"""
+    fresh_start(); p = web(known("3.108.1.1")); check("what a device says needs a sign-in", post(p, "device", touch=5).status_code == 401 and layer._rows() == [])
+    post(p, "login", password=PW); r = post(p, "device", touch=5, screen="412x915", platform="Linux armv81", model="<b>SM-S918B</b>", system={"a": 1}, other="x"); d = listed(p)["devices"][0]
+    check("it is kept, without odd signs", r.status_code == 200 and d["says"] == {"model": "bSM-S918Bb", "system": "a 1", "platform": "Linux armv81", "screen": "412x915", "touch": "5"}, d["says"])
+    layer._rows()[0]["last"] -= al.PAUSE_S + 5; p.get("/api/x"); check("the next visit has to say it again: a copied sign-in never looks like the phone", [x["says"] == {} for x in listed(p)["visits"]] == [True, False] and len(layer._rows()) == 2)
+    for ref in ("http://[", "https://", "https://a", "//x/y", "https://a/b c", "https://a/\u00e9", "javascript:1"): p.get("/api/x", headers={"referer": ref.encode()})
+    check("a broken referer does no harm", not layer._visits_failed and listed(p)["visits"][0]["pages"] == ["/premium-strategies"], listed(p)["visits"][0]["pages"])
+    check("odd words about it do no harm", all(post(p, "device", **{k: v}).status_code == 200 for k in ("touch", "model") for v in (None, True, [1], {"a": {}}, "x" * 3000, "\u00e9")) and max(len(x) for x in layer._rows()[-1]["says"].values()) <= 40)
+    junk = {b"referer": b"/" * 1_000_000, b"x-vercel-ip-city": b"%ff\xff" * 100_000, b"x-real-ip": b"9" * 1_000_000, b"user-agent": b"\xff" * 1_000_000}; ck = "; ".join(f"{k}={v}" for k, v in p.cookies.items()).encode()
+    sc = {"type": "http", "headers": [*junk.items(), (b"cookie", ck)], "client": ("9.9.9.9", 1)}; t0 = time.perf_counter(); layer._seen(sc); t0 = time.perf_counter() - t0; row = layer._rows()[-1]
+    check("a megabyte of junk in each header is cut short", t0 < 0.1 and row["peer"] == "9.9.9.9" and len(json.dumps(row)) < 2500 and not layer._visits_failed, (t0, len(json.dumps(row))))
+    fresh_start(); p = web(known("3.108.1.1")); post(p, "login", password=PW); g = web(enter("3.110.0.1")); n0 = len(layer._rows()); t0 = time.perf_counter()
+    r = {copied(g, user_agent=f"x{i}").get("/api/x").status_code for i in range(80)}; rows = layer._rows(); check("a new browser name for every call: ten rows in an hour, then the last one is marked", r == {200} and len(rows) - n0 <= 10 and rows[-1]["calls"] > 60 and "browser" in rows[-1]["odd"], (len(rows), n0))
+    r = [(copied(p, user_agent=f"{FOX} {i}").get("/api/x"), layer._rows()[-1]["odd"])[1] for i in range(5)]; check("the phone's own browser name with another number each time: marked from the third on", r == [[], [], *[["browser"]] * 3], r)
+    one = dict(rows[0]); layer._visits = [{**one, "id": "a"}, *({**one, "id": "b", "last": one["last"] - 9999 + i} for i in range(al.VISITS - 1))]; layer._running = {}; web(enter("3.110.0.2")); left = Counter(x["id"] for x in layer._rows())
+    check("a full list: the sign-in with the most rows gives them up, its first one stays, the new visit too", sum(left.values()) == al.VISITS and left["a"] == 1 and len(left) == 3 and left[layer._rows()[-1]["id"]] == 1 and [x["last"] - one["last"] + 9999 for x in layer._rows() if x["id"] == "b"][:3] == [0, 2, 3], left)
+    fresh_start(); p = web(known("3.108.1.1")); post(p, "login", password=PW); wrote = []; write = al.AppLoginMiddleware._write
+    al.AppLoginMiddleware._write = staticmethod(lambda file, data: (wrote.append(file.name), write(file, data))[1]); [p.get("/api/x") for _ in range(40)]; check("forty calls: at most one is written", len(wrote) <= 1, wrote)
+    layer._visits_saved -= al.SAVE_S + 1; p.get("/api/x"); check("half a minute later the next one is", wrote[-1:] == [vf.name] and json.loads(vf.read_text())[-1]["calls"] == layer._rows()[-1]["calls"])
+    def full(file, data): raise OSError("no space left")
+    al.AppLoginMiddleware._write = staticmethod(full); layer._visits_saved -= al.SAVE_S + 1; r = p.get("/api/x").status_code; al.AppLoginMiddleware._write = staticmethod(write); check("a full disk does not stop a call", r == 200 and layer._visits_failed)
+    for name, text in (("a broken file", "{broken"), ("a file with something else", '{"a": 1}'), ("rows that are no visits", '[1, {"id": "x"}, null]'), ("a row without a place", json.dumps([{**json.loads(vf.read_text())[0], "spots": [1, [2]]}])), *((f"a row with odd {k}", json.dumps([{**json.loads(vf.read_text())[0], k: v}])) for k, v in (("spots", [["a", "b", "c", 5]]), ("pages", [5]), ("sent", [None]), ("says", {"touch": 5}), ("read", None))), ("a deep file", "[" * 100_000), ("an empty file", "")):
+        vf.write_text(text); again = app_for(); q = web(client(again, "3.108.1.1", cookies=dict(p.cookies.items()))); r = q.get("/api/x"); check(f"{name}: the call passes, a new list starts", r.status_code == 200 and len(listed(q)["visits"]) == 1 and not again._visits_failed, r.text)
+    check("a broken file is kept beside it", vf.with_name(vf.name + ".broken").exists())
+    layer._using = lambda *a: 1 / 0; j = listed(p); del layer._using; check("if the visits fail, the rest of the list is still there", "visits" not in j and j["own_device"] is True and len(j["rows"]) > 0, j)
+    fresh_start(); own = web(client(layer, "172.20.0.9", cookies=dict(p.cookies.items()))); own.get("/api/x"); own.get("/api/auth/me"); check("the server's own calls are nobody's visit", listed(own)["visits"] == [] and not vf.exists())
+    with web(client(layer, "3.108.1.1")).websocket_connect("/ws/market-data", headers={"cookie": f"{al.COOKIE}={p.cookies[al.COOKIE]}"}) as w: w.receive_text()
+    check("a websocket is one", len(layer._rows()) == 1); put({**STATE, "enabled": False}); off = web(client(layer, "3.108.1.7")); check("switched off: strangers leave no visit", off.get("/api/x").status_code == 200 and len(layer._rows()) == 1)
+    r = post(off, "device", touch=1); check("switched off: saying what it is needs no sign-in, so no page asks for one", r.status_code == 200 and "x-login" not in r.headers and len(layer._rows()) == 1); put(STATE)
+    sc = {"type": "http", "client": ("3.108.1.1", 1), "headers": [(k.encode(), v.encode()) for k, v in web(client(layer, "1.1.1.1")).headers.items()] + [(b"cookie", ck)]}; layer._seen(sc); t = time.perf_counter()
+    for _ in range(20000): layer._seen(sc)
+    t = time.perf_counter() - t; row = layer._rows()[-1]; [layer._seen({**sc, "method": "POST", "path": f"/api/thing/{i}<b>"}) for i in range(40)]; layer._seen({**sc, "method": "POST", "path": "/api/auth/change"}); check("of very many things sent the first and the last ones stay", len(row["sent"]) == 30 and row["sent"][0] == "POST /api/thing/0b" and row["sent"][-1] == "POST /api/thing/39b" and row["read"] == ["thing"], row["sent"])
+    c0, real, gone, out = row["calls"], time.monotonic, [0.0], []
+    async def long():
+        async def send(m): out.append(m)
+        say = layer._while_allowed({**sc, "method": "GET", "path": "/api/stream"}, send); await say({"type": "http.response.start", "status": 200, "headers": []})
+        for wait in (10, 10, 45, 10, 55): gone[0] += wait; await say({"type": "http.response.body", "body": b"x", "more_body": True})
+    time.monotonic = lambda: real() + gone[0]
+    try: asyncio.run(long())
+    finally: time.monotonic = real
+    check("a stream that stays open is noted once a minute", row["calls"] - c0 == 2 and len(out) == 6 and all(m.get("body", b"x") == b"x" for m in out), (row["calls"] - c0, len(out)))
+    check("an iPhone is no Mac", al.browser_kind("Mozilla/5.0 (iPhone; CPU iPhone OS 19_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.2 Mobile/15E148 Safari/604.1") == ("Safari/", "iPhone"))
+    fresh_start(); p = web(known("3.108.1.1")); post(p, "login", password=PW); one = layer._rows()[0]; t0 = one["first"]; layer._visits = [*({**one, "id": f"o{i}", "first": t0 - 9000 + i * 50 - 30, "last": t0 - 9000 + i * 50} for i in range(100)), one]
+    j = listed(p); check("more visits than the page shows: it says since when the list is complete", len(j["visits"]) == 80 and j["kept_since"] == j["visits"][-1]["last"] == t0 - 9000 + 21 * 50, (len(j["visits"]), j["kept_since"] - t0))
+    print(f"time to note one call: {t / 20000 * 1e6:.0f} microseconds")
 
 
 def marks():
@@ -268,7 +364,23 @@ def at_once():
     print(f"time of one check: {(time.perf_counter() - t) / 20000 * 1e6:.0f} microseconds")
 
 
-parts = [basics, new_device, cookies, limits, own_devices, marks, change, broken, at_once]
+def fence():
+    """nobody past the website, when the private file says so"""
+    paths = ("/api/x", "/health", "/docs", "/api/auth/me", "/api/auth/log", "/api/nothing"); fresh_start(); far = client(layer, "38.1.1.1"); check("off, as it is without the word in the file: the sign-in decides", [far.get(p).status_code for p in paths] == [401, 401, 401, 200, 401, 401])
+    p = web(known("3.108.1.1")); post(p, "login", password=PW); past = web(client(layer, "38.1.1.1", cookies=dict(p.cookies.items()))); check("off: a sign-in works straight too", past.get("/api/x").status_code == 200)
+    put({**STATE, "website_only": True}); check("on: a caller past the website finds nothing, also with a sign-in", [c.get(x).status_code for c in (far, past) for x in paths] == [404] * 12 and [post(c, x, password=PW, code="AAAA-BBBB", proof=RIGHT).status_code for c in (far, past, known("38.1.1.1")) for x in ("login", "code", "questions", "invite", "logout", "device")] == [404] * 18, [far.get(x).status_code for x in paths])
+    check("on: it gets no cookie and leaves no line", all("set-cookie" not in past.get(x).headers for x in paths) and "38.1.1.1" not in lf.read_text() and all(row["peer"] != "38.1.1.1" for row in layer._rows()[1:]))
+    try:
+        with past.websocket_connect("/ws/market-data"): check("on: no websocket", False)
+    except Exception as e: check("on: no websocket", getattr(e, "code", None) == 4401, repr(e))
+    check("on: through the website everything goes on", p.get("/api/x").status_code == 200 and web(client(layer, "52.66.1.1")).get("/api/auth/me").json()["ask"] == "code" and web(client(layer, "52.66.1.1")).get("/api/x").status_code == 401)
+    q = web(known("65.1.2.3")); check("on: signing in through the website", post(q, "login", password=PW).status_code == 200 and q.get("/api/x").status_code == 200)
+    check("on: the server's own calls pass", [client(layer, ip).get("/api/x").status_code for ip in ("127.0.0.1", "172.20.0.1", "172.20.0.9")] == [200] * 3)
+    check("on: no address or a strange one is no website", [client(layer, ip).get("/api/auth/me").status_code for ip in (None, "x", "::ffff:3.108.1.1", "3.112.0.1")] == [404] * 4)
+    put({**STATE, "website_only": True, "enabled": False}); check("on, but the login switched off: only the website", (web(client(layer, "3.108.1.1")).get("/api/x").status_code, client(layer, "38.1.1.1").get("/api/x").status_code) == (200, 404)); put(STATE)
+
+
+parts = [basics, new_device, cookies, limits, own_devices, visits, visits_junk, marks, change, broken, at_once, fence]
 for part in parts:
     if len(sys.argv) < 2 or part.__name__ in sys.argv[1:]: print(f"-- {part.__name__}: {part.__doc__}"); part()
 print(n, "checks passed")

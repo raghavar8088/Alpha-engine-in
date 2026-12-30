@@ -1,21 +1,20 @@
 "use client";
 
 // Sign in (30 Dec 2026): one password opens the whole app. A device that is not known first needs a code from one of the
-// owner's own devices and answers two questions. The server checks and decides; this page only asks. Opened without ?next=
-// by somebody who is signed in, it is the place to see the logins, to let in a new device, to change the password or to
-// sign out.
+// owner's own devices and answers two questions. The server checks and decides; this page only asks. The logins, the
+// password and signing out are inside the app: app/security.
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import PasswordField from "@/components/PasswordField";
+import { send, type What } from "@/lib/signIn";
 import Code from "./Code";
-import Logins from "./Logins";
 import Questions from "./Questions";
 import Styles from "./styles";
 
 type Me = { signed_in: boolean; until: number | null; ask?: "code" | "questions" | "password" | "blocked" | "closed"; left?: number; salt?: string };
-type What = "code" | "questions" | "login" | "logout" | "change";
 
 const SHUT = {
-  blocked: ["This device is blocked", "There were five wrong answers from here. A new code from one of your own devices opens it again: “Password and sign out” in the menu, then “Sign in a new device”."],
+  blocked: ["This device is blocked", "There were five wrong answers from here. A new code from one of your own devices opens it again: “Security” in the menu, then “Sign in a new device”."],
   closed: ["No new devices at the moment", "Only the owner’s own devices can sign in now."],
 };
 
@@ -32,58 +31,11 @@ function wanted(): string | null {
   }
 }
 
-/** null when it worked, otherwise what to tell the person. */
-async function send(what: What, body: object): Promise<string | null> {
-  try {
-    const res = await fetch(`/api/auth/${what}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (res.ok) return null;
-    const answer = await res.json().catch(() => null);
-    return typeof answer?.detail === "string" ? answer.detail : "The server did not answer. Try again in a minute.";
-  } catch {
-    return "No connection to the server. Check your internet and try again.";
-  }
-}
-
-function PasswordField(props: { id: string; label: string; value: string; onChange: (v: string) => void; fresh?: boolean; focus?: boolean }) {
-  const [shown, setShown] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (props.focus) input.current?.focus();
-  }, [props.focus]);
-  return (
-    <div className="si-field">
-      <label htmlFor={props.id}>{props.label}</label>
-      <div className="si-input">
-        <input
-          ref={input}
-          id={props.id}
-          type={shown ? "text" : "password"}
-          autoComplete={props.fresh ? "new-password" : "current-password"}
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          value={props.value}
-          onChange={(e) => props.onChange(e.target.value)}
-        />
-        <button type="button" onClick={() => setShown(!shown)} aria-pressed={shown} aria-label={`${shown ? "Hide" : "Show"} ${props.label.toLowerCase()}`}>
-          {shown ? "Hide" : "Show"}
-        </button>
-      </div>
-    </div>
-  );
-}
-
 export default function SignInPage() {
   const [me, setMe] = useState<Me | null>(null);
   const [password, setPassword] = useState("");
-  const [fresh, setFresh] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
 
   async function look() {
@@ -108,7 +60,6 @@ export default function SignInPage() {
   async function run(what: What, body: object, then: () => void) {
     setBusy(true);
     setError(null);
-    setDone(null);
     const problem = await send(what, body);
     if (problem) {
       setError(problem);
@@ -120,16 +71,6 @@ export default function SignInPage() {
   function signIn(e: FormEvent) {
     e.preventDefault();
     if (password) void run("login", { password }, () => location.replace(wanted() ?? "/"));
-  }
-
-  function change(e: FormEvent) {
-    e.preventDefault();
-    void run("change", { password, new: fresh }, () => {
-      setPassword("");
-      setFresh("");
-      setDone("The password is changed. Every other device has to sign in again.");
-      void look();
-    });
   }
 
   function answer(proof: string) {
@@ -145,7 +86,6 @@ export default function SignInPage() {
   ) : (
     me?.left !== undefined && me.left < 5 && <p>{me.left === 1 ? "1 try" : `${me.left} tries`} left.</p>
   );
-  const out = (everywhere: boolean) => run("logout", { everywhere }, () => location.replace("/login"));
 
   return (
     <div className="si">
@@ -192,27 +132,7 @@ export default function SignInPage() {
         {me?.signed_in && (
           <>
             <h1>You are signed in</h1>
-            {me.until && (
-              <p>
-                On this device until{" "}
-                {new Date(me.until * 1000).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}.
-              </p>
-            )}
             <a className="si-go" href="/">Open the app</a>
-            <Logins />
-            <form onSubmit={change} className="si-change">
-              <h2>Change the password</h2>
-              <input className="si-hidden" type="text" name="username" autoComplete="username" value="TradingAI" readOnly tabIndex={-1} aria-hidden="true" />
-              <PasswordField id="current" label="Password now" value={password} onChange={setPassword} />
-              <PasswordField id="fresh" label="New password, 10 characters or more" value={fresh} onChange={setFresh} fresh />
-              {error && <p className="si-error" role="alert">{error}</p>}
-              {done && <p className="si-done" role="status">{done}</p>}
-              <button className="si-plain" type="submit" disabled={busy || !password || fresh.length < 10}>Change it</button>
-            </form>
-            <div className="si-out">
-              <button className="si-plain" type="button" disabled={busy} onClick={() => out(false)}>Sign out here</button>
-              <button className="si-plain" type="button" disabled={busy} onClick={() => out(true)}>Sign out on all devices</button>
-            </div>
           </>
         )}
       </div>
