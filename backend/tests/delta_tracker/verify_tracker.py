@@ -1066,7 +1066,9 @@ async def s13_deleted_strategy():
     now_ = await every_tab(day)                       # at once: no cache emptied here, no minute waited
     bad = {k: v for k, v in now_.items() if "status" in v and "body" in v}
     check("every tab still answers", not bad, bad)
-    left = {i: [k for k, v in now_.items() if i in json.dumps(v)] for i in ids["A"]}
+    # a number id as a whole number only: a clock time's fraction (".150630") holds an id such as 5063 now and then
+    whole = lambda i: re.compile(rf"(?<![\d.]){i}(?!\d|\.\d)" if i.isdigit() else re.escape(i))
+    left = {i: [k for k, v in now_.items() if whole(str(i)).search(json.dumps(v))] for i in ids["A"]}
     check("no trade, order or fill of it on any tab, at once", not any(left.values()), {i: v for i, v in left.items() if v})
 
     def named(x, found, path=""):                     # every object that names the gold desk and the strategy
