@@ -268,6 +268,8 @@ from btc_fut30.start import START_T as BT30_START_T  # noqa: E402
 from btc_fut305.start import START_T as BT305_START_T  # noqa: E402
 # The twenty best accounts of that search after round 4,000 (catalog.BT40; the package btc_fut40; the owner's ask of 30 Dec 2026): the same way again.
 from btc_fut40.start import START_T as BT40_START_T  # noqa: E402
+# The twenty best accounts of that search after round 4,250 (catalog.BT425; the package btc_fut425; the owner's ask of 30 Dec 2026): the same way again.
+from btc_fut425.start import START_T as BT425_START_T  # noqa: E402
 
 
 # The High Grade Strategies, ten accounts of NSE shares held for days (catalog.HG; high_grade.py; the owner's ask of 26 Dec 2026): flat until the next

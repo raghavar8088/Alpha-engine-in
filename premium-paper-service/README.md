@@ -322,3 +322,8 @@ account has the same number of trades and the same result as the first of round 
 
 Twenty more paper accounts, BT40-01 to BT40-20, made in the same way: the code of `btc_fut20/` with their own accounts, start, job (`b40.sh`, `b40.cron`) and status
 (`premium_meta.status.groups.btc_fut40`). Not proven, never re-tuned. Checks: `BTF_TEST_SET=40 python test_btc_fut20.py`.
+
+## Top 20 of the BTC futures search after round 4,250 (`btc_fut425/`, from 31 December 2026)
+
+Twenty more paper accounts, BT425-01 to BT425-20, made in the same way: the code of `btc_fut20/` with their own accounts, start, job (`b425.sh`, `b425.cron`) and status
+(`premium_meta.status.groups.btc_fut425`). The search keeps its full list of 20 every 10 rounds. This is the last list before round 4,254, where #1 had the same number of trades and the same result. Not proven, never re-tuned. Checks: `BTF_TEST_SET=425 python test_btc_fut20.py`.

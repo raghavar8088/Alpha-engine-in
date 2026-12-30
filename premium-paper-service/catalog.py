@@ -2975,6 +2975,15 @@ from btc_fut40.names import CHANNEL as _BT40_CH, NAMES as _BT40_NAMES, VARIANT a
 for _sid, _name in _BT40_NAMES.items():
     ACCOUNTS.append(_a(_sid, BT40, _name, _BT40_CH[_sid], ("BTCUSD", _BT40_V)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
+# BTC Futures, 4,250 rounds (30 Dec 2026, the owner: "add these top 20 strategies of round 4254 to paper trading in the premium strategies module and push the page live"), the package
+# btc_fut425: twenty accounts that 26 to 36 versions of 31 chart rules share, no leverage, results reinvested. Chosen on 25 December 2024 - 24 December 2026 and not
+# proven, so only the trades from their start on test them. A job of their own runs them every five minutes, btc_fut425/desk.py, started by b425.sh.
+BT425 = "btc_futures_r4250"
+from btc_fut425.names import CHANNEL as _BT425_CH, NAMES as _BT425_NAMES, VARIANT as _BT425_V  # noqa: E402
+
+for _sid, _name in _BT425_NAMES.items():
+    ACCOUNTS.append(_a(_sid, BT425, _name, _BT425_CH[_sid], ("BTCUSD", _BT425_V)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
 # NIFTY 50 option-buying SCALPS from new YouTube videos: ten, then 50 more (27 Dec 2026, the owner: "i want 10 nifty 50 option buying scalping strategies, extract from the
 # YouTube videos, then add it to the Premium Strategies module", "backtesting is not required"), the package nscalp. One lot (65) a trade on the recorded
 # NIFTY option quotes, Rs 10 lakh an account. No backtest was made, so nothing is known about them yet: only the trades from their start on test them.

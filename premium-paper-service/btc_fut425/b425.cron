@@ -1,0 +1,2 @@
+# BTC Futures 4,250 rounds, accounts #1 to #20 on paper: every five minutes, day and night, some minutes after the candles close.
+0-59/5 * * * * sleep 20; /home/ubuntu/btc_fut425/b425.sh >> /home/ubuntu/btc_fut425/job.log 2>&1
