@@ -40,7 +40,7 @@ import { CUP, CUP_START } from "./cupidStart";
 import { STRONG, STRONG_START } from "./strongest20Start";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
-import { HGG, HGG_MORE_START, HGG_R2405_START, HGG_START } from "./highGradeGoldData";
+import { HGG, HGG_ROUNDS, HGG_START } from "./highGradeGoldData";
 import { GOLD_WINNERS, GOLD_WINNERS_SHARED, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { PR12T_START } from "./pr12TrendStart";
 import { J8V_START } from "./j08VersionsStart";
@@ -558,7 +558,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === HGG ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(HGG_START) ? "Starts" : "Since"} {istTime(Date.parse(HGG_START) / 1000)} IST</span>
-          <span>{`These forty accounts trade forward on Delta Exchange's live XAUTUSD candles. HGG-01 to HGG-20 are the twenty best after round 1,480 of the search (the first ten since ${istTime(Date.parse(HGG_START) / 1000)} IST, the other ten since ${istTime(Date.parse(HGG_MORE_START) / 1000)} IST); HGG-21 to HGG-40 are the twenty best after round 2,405, from ${istTime(Date.parse(HGG_R2405_START) / 1000)} IST. No leverage: one trade at a time with all the account's money, after Delta's fees and funding. Nothing before that is back-filled. Their backtest is `}<a href="#high-grade-gold-table">below the board</a>.</span>
+          <span>{`These ${HGG_ROUNDS.reduce((n, r) => n + r.rows.length, 0)} accounts trade forward on Delta Exchange's live XAUTUSD candles. They are the twenty best strategies of a gold search after ${HGG_ROUNDS.map((r) => `round ${r.round} (${r.rows[0][0]} to ${r.rows[r.rows.length - 1][0]})`).join(", ")}. Each round's accounts start at their own time, written in the tables below the board. No leverage: one trade at a time with all the account's money, after Delta's fees and funding. Nothing before an account's start is back-filled. Their backtest is `}<a href="#high-grade-gold-table">below the board</a>.</span>
         </div>
       ) : study === GOLD_WINNERS ? (
         <div className="ps-banner pd-wait" role="status">
