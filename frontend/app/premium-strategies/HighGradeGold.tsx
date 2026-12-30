@@ -87,13 +87,15 @@ export default function HighGradeGold() {
         ))}
       </GlassPanel>
       <style jsx global>{`
-        .hgg-p { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 8px; }
-        .hgg-notes { margin: 0 0 12px; padding: 0 0 0 16px; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+        .hgg-p { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0; padding: 12px 20px 8px; }
+        .hgg-notes { margin: 0; padding: 0 20px 6px 36px; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
         .hgg-notes b { color: var(--text); }
-        .hgg-h { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+        .hgg-h { margin: 0; padding: 14px 20px 0; font-size: 13px; font-weight: 700; color: var(--text); }
+        .hgg-h + .hgg-p { padding-top: 2px; }
         .hgg-scroll { overflow-x: auto; }
         .hgg-tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
         .hgg-tbl th, .hgg-tbl td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; font-weight: 400; }
+        .hgg-tbl th:first-child, .hgg-tbl td:first-child { padding-left: 20px; }
         .hgg-tbl tbody th, .hgg-tbl tfoot th { font-weight: 700; }
         .hgg-tbl .l { text-align: left; }
         .hgg-tbl td.w { white-space: normal; min-width: 300px; color: var(--text-muted); font-size: 11.5px; }
