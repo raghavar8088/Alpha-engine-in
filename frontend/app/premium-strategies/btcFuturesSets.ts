@@ -10,6 +10,8 @@ import { FUT30, FUT30_AFTER, FUT30_BTC, FUT30_TRIED } from "./btcFutures30Data";
 import { BT30, BT30_START } from "./btcFutures30Start";
 import { FUT305, FUT305_AFTER, FUT305_BTC, FUT305_TRIED } from "./btcFutures305Data";
 import { BT305, BT305_START } from "./btcFutures305Start";
+import { FUT40, FUT40_AFTER, FUT40_BTC, FUT40_TRIED } from "./btcFutures40Data";
+import { BT40, BT40_START } from "./btcFutures40Start";
 
 export type FutSet = {
   source: string; start: string; rounds: string; ids: string; rows: Fut20Row[]; tried: number;
@@ -18,6 +20,7 @@ export type FutSet = {
   note?: string;
 };
 export const FUT_SETS: FutSet[] = [
+  { source: BT40, start: BT40_START, rounds: "4,000", ids: "BT40-01 to BT40-20", rows: FUT40, tried: FUT40_TRIED, coin: FUT40_BTC, after: FUT40_AFTER },
   { source: BT305, start: BT305_START, rounds: "3,050", ids: "BT305-01 to BT305-20", rows: FUT305, tried: FUT305_TRIED, coin: FUT305_BTC, after: FUT305_AFTER,
     note: "The search keeps its full list of 20 every 10 rounds. This is the last list before round 3,052, where #1 had the same number of trades and the same result." },
   { source: BT30, start: BT30_START, rounds: "3,000", ids: "BT30-01 to BT30-20", rows: FUT30, tried: FUT30_TRIED, coin: FUT30_BTC, after: FUT30_AFTER },

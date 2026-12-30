@@ -317,3 +317,8 @@ Twenty more paper accounts, BT30-01 to BT30-20, made in the same way: the code o
 Twenty more paper accounts, BT305-01 to BT305-20, made in the same way: the code of `btc_fut20/` with their own accounts, start, job (`b305.sh`, `b305.cron`) and status
 (`premium_meta.status.groups.btc_fut305`). The owner named round 3,052; the search keeps its full list of twenty every ten rounds, and this is the last one before it (its first
 account has the same number of trades and the same result as the first of round 3,052). Not proven, never re-tuned. Checks: `BTF_TEST_SET=305 python test_btc_fut20.py`.
+
+## Top 20 of the BTC futures search after round 4,000 (`btc_fut40/`, from 30 December 2026)
+
+Twenty more paper accounts, BT40-01 to BT40-20, made in the same way: the code of `btc_fut20/` with their own accounts, start, job (`b40.sh`, `b40.cron`) and status
+(`premium_meta.status.groups.btc_fut40`). Not proven, never re-tuned. Checks: `BTF_TEST_SET=40 python test_btc_fut20.py`.

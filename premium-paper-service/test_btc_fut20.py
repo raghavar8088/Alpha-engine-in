@@ -122,7 +122,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 first, start = {"20": (C.BTF, settings.BTF_START_T), "25": (C.BT25, settings.BT25_START_T), "27": (C.BT27, settings.BT27_START_T),
                 "30": (C.BT30, settings.BT30_START_T),
-                "305": (C.BT305, settings.BT305_START_T)}[SET]
+                "305": (C.BT305, settings.BT305_START_T),
+                "40": (C.BT40, settings.BT40_START_T)}[SET]
 mine = [a for a in C.ACCOUNTS if a.source == first]
 assert SOURCE == first and [a.id for a in mine] == list(IDS) and len(IDS) == (10 if SET == "20" else 20) and all(NAMES[a.id] == a.name for a in mine)
 assert all(S._start_of("BTCUSD", a).timestamp() == start and C.ACCOUNT_MONEY[a.id].margin == 1.0 for a in mine)
