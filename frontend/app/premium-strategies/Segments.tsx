@@ -51,6 +51,7 @@ import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
 import { TBO, TBO_START } from "./top50Start";
 import { BO117, BO117_START } from "./round117Start";
+import { BO123, BO123_START } from "./round123Start";
 import { GR246, GR246_NAME, GR246_START } from "./goldOptionR246Start";
 import { GR266, GR266_NAME, GR266_START } from "./goldOptionR266Start";
 import { GR70, GR70_NAME, GR70_START } from "./goldOptionR70Start";
@@ -127,7 +128,7 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R41);      // the Top Grade 20 Strategies of 4,161 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R40);      // the Top Grade 20 Strategies of 4,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
@@ -640,6 +641,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(GOB_START) ? "Starts" : "Since"} {istTime(Date.parse(GOB_START) / 1000)} IST</span>
           <span><b>{GOB20_NAME}.</b>{` The ${GOB20_IDS.size} highest scores after round 50 of the gold option search, at most one from each of its 100 lines. They are the accounts GOB-01 to GOB-${GOB20_IDS.size} of the tab Top 50 gold option buyers, shown here as well and counted once. ₹10,00,000 each, at most ₹50,000 a trade, on Delta Exchange India's real gold option quotes (XAUT): they buy at the ask, sell at the bid and are out before gold's day ends. A trade shows here 3 to 8 minutes late. Not proven, paper only. Their backtest and rules are below.`}</span>
         </div>
+      ) : study === BO123 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(BO123_START) ? "Starts" : "Since"} {istTime(Date.parse(BO123_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(BO123_START) / 1000)} IST on Delta Exchange India's real BTC option quotes, recorded every minute by the desk, ₹10,00,000 each, results put back in. Each is a team of 24 option-buying rules; most stop for the day at +7.5% or +10%. A trade shows here within about 5 minutes. Nothing before the start is back-filled, and they are not proven. Their backtest and rules are below.`}</span>
+        </div>
       ) : study === BO117 ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(BO117_START) ? "Starts" : "Since"} {istTime(Date.parse(BO117_START) / 1000)} IST</span>
@@ -852,7 +858,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ")}</div>
                         <DeltaLiveTag listings={deltaPicks?.get(key)} />
                         <DeltaSubDeskTags list={subTags?.book.get(key)} />
-                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
+                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== BO123 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
                           <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={ADD_TO[b.mkt]} pagePicks={pagePicks} />
                         )}
                         <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"

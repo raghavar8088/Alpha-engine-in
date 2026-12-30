@@ -2674,6 +2674,16 @@ BO117 = "btc_option_r117"
 for _sid, _name in _B117_NAMES.items():
     ACCOUNTS.append(_a(_sid, BO117, _name, _B117_CH, ("BTC_OPT", _B117_V[_sid])))
     ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
+# Top 20 BTC Options, Round 123 (31 Dec 2026, the owner: "add these top 20 strategies of round 123 to paper trading in the premium strategies module"),
+# the package btc_r123: the 20 highest scores after round 123 of a search among Bitcoin option buyers on Delta's 1-minute option prices of 29 December
+# 2024 - 21 June 2026 (6,155,000 versions tried), whose last rounds look for bigger winning days and smaller losing days. Each is one account that 24 rules
+# share; most stop for the day at +7.5% or +10%. Most are developments of the accounts of round 117, and nothing is proven: only the trades from their start on
+# count. A job of their own runs them every five minutes, btc_r123/desk.py, started by r123.sh.
+from btc_r123.names import CHANNEL as _B123_CH, NAMES as _B123_NAMES, VERSIONS as _B123_V  # noqa: E402
+BO123 = "btc_option_r123"
+for _sid, _name in _B123_NAMES.items():
+    ACCOUNTS.append(_a(_sid, BO123, _name, _B123_CH, ("BTC_OPT", _B123_V[_sid])))
+    ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts; one is 0.001 BTC, paid in full
 # Steady NIFTY Strategies (29 Dec 2026, the owner: "yes, put the other five on paper trading"), nifty_steady.py. Five same-day rules on NIFTY's nearest
 # weekly options, always one lot, Rs 3,00,000 each (what all six of the set need together; the sixth, "Lean: open interest", is TGN-21). Two sell
 # options, each with a bought option further out as its protection: one ledger line is the whole position. With one lot each of the five made money on

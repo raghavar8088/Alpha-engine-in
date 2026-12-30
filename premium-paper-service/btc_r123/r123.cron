@@ -1,0 +1,2 @@
+# Top 20 BTC Options, Round 123, on paper: every five minutes, day and night.
+0-59/5 * * * * sleep 45; /home/ubuntu/btc_r123/r123.sh >> /home/ubuntu/btc_r123/job.log 2>&1

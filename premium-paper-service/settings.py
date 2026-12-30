@@ -284,6 +284,9 @@ from btc_top50.start import START_T as TBO_START_T  # noqa: E402
 # The Top 20 BTC Options, Round 117 accounts (catalog.BO117; the package btc_r117; the owner's ask of 30 Dec 2026): flat until one minute, a few minutes
 # after their deploy, then forward on Delta's recorded quotes; nothing before it is back-filled. Their own job runs them (btc_r117/desk.py).
 from btc_r117.start import START_T as BO117_START_T  # noqa: E402
+# The Top 20 BTC Options, Round 123 accounts (catalog.BO123; the package btc_r123; the owner's ask of 31 Dec 2026): flat until one minute, a few minutes
+# after their deploy, then forward on Delta's recorded quotes; nothing before it is back-filled. Their own job runs them (btc_r123/desk.py).
+from btc_r123.start import START_T as BO123_START_T  # noqa: E402
 # The High Grade Gold accounts (catalog.HGG; high_grade_gold.py; the owner's ask of 26 Dec 2026): flat until gold's next trading day opens
 # (Mon 28 Dec, 04:30 IST), then forward on Delta's XAUTUSD; nothing before it is back-filled.
 HGG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_START", "2026-12-27T23:00:00+00:00")).timestamp())

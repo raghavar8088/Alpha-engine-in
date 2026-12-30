@@ -76,6 +76,7 @@ const Nd186 = dynamic(() => import("./Nd186"), { ssr: false, loading: () => <p s
 const BtcOptBest6 = dynamic(() => import("./BtcOptBest6"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Bitcoin option buyers&apos; backtest…</p> });
 const TopPerformers = dynamic(() => import("./TopPerformers"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the top performers&apos; backtest…</p> });
 const Top20BtcFutures = dynamic(() => import("./Top20BtcFutures"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the test of the 20 accounts…</p> });
+const Top20Btc123 = dynamic(() => import("./Top20Btc123"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the 20 accounts…</p> });
 const Top20Btc117 = dynamic(() => import("./Top20Btc117"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest of the 20 accounts…</p> });
 const Top50Btc = dynamic(() => import("./Top50Btc"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the tests of the 50 accounts…</p> });
 const BtcOptMore = dynamic(() => import("./BtcOptMore"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 12 Bitcoin option buyers&apos; backtest…</p> });
@@ -227,7 +228,7 @@ export default function PremiumStrategiesPage() {
   const [goldView, setGoldView] = useState<"gr266" | "gr246" | "gr70" | "gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
-  const [cryptoView, setCryptoView] = useState<"yv" | `fut:${string}` | "btf" | "b117" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
+  const [cryptoView, setCryptoView] = useState<"yv" | `fut:${string}` | "btf" | "b123" | "b117" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
   // The Indian Market tab opens on All Indian paper accounts (the main leaderboard, as the Gold tab does); Version 2
   // (the 100-channel index option-buying list, 1 Dec 2026) is its other view - the same accounts also show in Index
   // Option Buying -> Version 2.
@@ -419,6 +420,9 @@ export default function PremiumStrategiesPage() {
           ))}
           <button role="tab" aria-selected={cryptoView === "btf"} className={`ps-chip${cryptoView === "btf" ? " on" : ""}`} onClick={() => setCryptoView("btf")}>
             Top 20 BTC Futures, 2,000 rounds (new){cryptoBooks[BTF20] ? ` · ${cryptoBooks[BTF20]}` : ""}
+          </button>
+          <button role="tab" aria-selected={cryptoView === "b123"} className={`ps-chip${cryptoView === "b123" ? " on" : ""}`} onClick={() => setCryptoView("b123")}>
+            Top 20 BTC Options, Round 123 (new){cryptoBooks.btc_option_r123 ? ` · ${cryptoBooks.btc_option_r123}` : ""}
           </button>
           <button role="tab" aria-selected={cryptoView === "b117"} className={`ps-chip${cryptoView === "b117" ? " on" : ""}`} onClick={() => setCryptoView("b117")}>
             Top 20 BTC Options, Round 117 (new){cryptoBooks.btc_option_r117 ? ` · ${cryptoBooks.btc_option_r117}` : ""}
@@ -866,6 +870,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="crypto-btf" market="crypto" summary={summary} error={error} lockStudy={BTF20} deltaLive />
           <Top20BtcFutures summary={summary} />
+        </>
+      )}
+      {/* Top 20 BTC Options, Round 123 (31 Dec 2026, the owner's ask): the twenty highest scores after round 123 of optimising Bitcoin option buyers for bigger
+          winning days and smaller losing days: the live board for their accounts (paper only), then their backtest, month by month, and their rules. */}
+      {tab === "crypto" && cryptoView === "b123" && (
+        <>
+          <Segments key="crypto-b123" market="crypto" summary={summary} error={error} lockStudy="btc_option_r123" />
+          <Top20Btc123 summary={summary} />
         </>
       )}
       {/* Top 20 BTC Options, Round 117 (30 Dec 2026, the owner's ask): the twenty highest scores after round 117 of optimising Bitcoin option buyers for bigger
