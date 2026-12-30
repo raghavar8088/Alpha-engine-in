@@ -38,6 +38,9 @@ export default function Styles() {
       .si-logins li b[data-kind="good"] { color: var(--gain); }
       .si-logins li time { color: var(--text-muted); white-space: nowrap; }
       .si-logins li span { flex-basis: 100%; font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
+      .si-code { margin-top: 16px; padding: 14px 16px 16px; border: 1px solid var(--panel-border-hover); border-radius: 12px; background: var(--canvas-soft); }
+      .si-code p:first-child { margin-top: 0; }
+      .si-code output { display: block; margin-top: 10px; font-size: 32px; font-weight: 800; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
       .si-change { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--panel-border); }
       .si-out { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--panel-border); }
       .si-out button { flex: 1 1 auto; white-space: nowrap; }

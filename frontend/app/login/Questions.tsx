@@ -1,6 +1,6 @@
 "use client";
 
-// A device that is not known answers two questions before the password (30 Dec 2026). The answers stay in this browser: it
+// A device that is not known answers two questions after the code (30 Dec 2026). The answers stay in this browser: it
 // makes one slow fingerprint of both, the same sum as fingerprint() in backend/app/core/app_login.py, and sends only that.
 
 import { FormEvent, useEffect, useRef, useState } from "react";
@@ -51,8 +51,8 @@ export default function Questions(props: { salt: string; busy: boolean; onAnswer
 
   return (
     <form onSubmit={answer} autoComplete="off">
-      <h1>This device is new</h1>
-      <p>Answer two questions first, then type the app password.</p>
+      <h1>Two questions</h1>
+      <p>Answer both, then type the app password.</p>
       <div className="si-field">
         <label htmlFor="birth">Date of birth</label>
         <div className="si-input">
