@@ -32,6 +32,7 @@ import { R40 } from "./topGrade4000Start";
 import { NS50 } from "./niftyScalps50Start";
 import { CUP } from "./cupidStart";
 import { STRONG } from "./strongest20Start";
+import { GR246, GR246_NAME } from "./goldOptionR246Start";
 import { GR70, GR70_NAME } from "./goldOptionR70Start";
 import { GOB, GOB20, GOB20_IDS, GOB20_NAME } from "./goldOptionTop50Start";
 import { HGG } from "./highGradeGoldData";
@@ -219,7 +220,7 @@ export default function PremiumStrategiesPage() {
   // The Gold tab opens on All gold paper accounts (1 Dec 2026, the owner's ask): the main leaderboard, with every gold
   // strategy on it - the 100-channel list (Version 2) and the channels 21-40 strategies (v2) among them; their own
   // tabs are the other two views.
-  const [goldView, setGoldView] = useState<"gr70" | "gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
+  const [goldView, setGoldView] = useState<"gr246" | "gr70" | "gob20" | "gob" | "hgg" | "gw" | "g20" | "gf10" | "gt10" | "gt" | "g56" | "cci" | "p12" | "gsc" | "dxo" | "yg100" | "yg50" | "gv2" | "v2" | "accounts">("accounts");
   // The Crypto tab opens on All crypto paper accounts; its other view is the YouTube option strategies on Delta's BTC
   // options (10 Dec 2026, the owner's ask: crypto option strategies under the Crypto tab, gold ones under Gold).
   const [cryptoView, setCryptoView] = useState<"yv" | `fut:${string}` | "btf" | "tbo" | "tpo" | "byt" | "ttt" | "dxo" | "hv" | "bx5" | "th4" | "th4v" | "bov" | "bow" | "accounts">("accounts");
@@ -336,6 +337,9 @@ export default function PremiumStrategiesPage() {
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>
             All gold paper accounts{goldBooks.all ? ` · ${goldBooks.all}` : ""}
+          </button>
+          <button role="tab" aria-selected={goldView === "gr246"} className={`ps-chip${goldView === "gr246" ? " on" : ""}`} onClick={() => setGoldView("gr246")}>
+            {GR246_NAME} (new){goldBooks[GR246] ? ` · ${goldBooks[GR246]}` : ""}
           </button>
           <button role="tab" aria-selected={goldView === "gr70"} className={`ps-chip${goldView === "gr70" ? " on" : ""}`} onClick={() => setGoldView("gr70")}>
             {GR70_NAME} (new){goldBooks[GR70] ? ` · ${goldBooks[GR70]}` : ""}
@@ -681,6 +685,14 @@ export default function PremiumStrategiesPage() {
         <>
           <Segments key="gold-g20" market="gold" summary={summary} error={error} lockStudy="gold_month_top20_10x" />
           <GoldTop20 />
+        </>
+      )}
+      {/* Top Graded Strategies: Gold Options Scalping, Round 246 (30 Dec 2026, the owner's ask): the twenty best after round 246 of the same search, whose rounds
+          227 to 246 looked for big winning and small losing days. The live board, then their results in the study and the rules inside each. */}
+      {tab === "gold" && goldView === "gr246" && (
+        <>
+          <Segments key="gold-gr246" market="gold" summary={summary} error={error} lockStudy={GR246} />
+          <GoldOptionTop50 summary={summary} board="r246" />
         </>
       )}
       {/* Top Graded Strategies: Gold Options Scalping, Round 70 (30 Dec 2026, the owner's ask): the ten best after round 70 of the same search, ten accounts of
