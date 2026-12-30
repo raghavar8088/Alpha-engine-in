@@ -64,6 +64,7 @@ import { R27, R27_START } from "./topGrade2750Start";
 import { R28, R28_START } from "./topGrade2850Start";
 import { R30, R30_START } from "./topGrade3000Start";
 import { R40, R40_START } from "./topGrade4000Start";
+import { R41, R41_START } from "./topGrade4161Start";
 import { NS50, NS50B_START, NS50_START } from "./niftyScalps50Start";
 import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
@@ -127,6 +128,7 @@ export const PremiumBoardLayout = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
 const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO117, TBO, TPO, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
+STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R41);      // the Top Grade 20 Strategies of 4,161 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R40);      // the Top Grade 20 Strategies of 4,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R30);      // the Top Grade 20 Strategies of 3,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R28);      // the Top Grade 20 Strategies of 2,850 Rounds just before the NIFTY Scalps of round 50, as their tabs
@@ -691,6 +693,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(R40_START) ? "Starts" : "Since"} {istTime(Date.parse(R40_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(R40_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (two put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. 18 of them play the same rules as in the Top Grade 20 of 3,000 rounds, so they make the same trades. They are not proven: `}{locked ? <>their backtest and their rules are <a href="#top-grade-4000">below the board</a></> : "their backtest and their rules are in the tab “Top Grade 20 Strategies of 4,000 Rounds: NIFTY 50 Option Buying”"}.</span>
+        </div>
+      ) : study === R41 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(R41_START) ? "Starts" : "Since"} {istTime(Date.parse(R41_START) / 1000)} IST</span>
+          <span>{`These 20 accounts trade forward from ${istTime(Date.parse(R41_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (two put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. 19 of them play the same rules as in the Top Grade 20 of 4,000 rounds, so they make the same trades. They are not proven: `}{locked ? <>their backtest and their rules are <a href="#top-grade-4161">below the board</a></> : "their backtest and their rules are in the tab “Top Grade 20 Strategies of 4,161 Rounds: NIFTY 50 Option Buying”"}.</span>
         </div>
       ) : study === NS50 ? (
         <div className="ps-banner pd-wait" role="status">

@@ -94,13 +94,15 @@ export default function TopGrade3000() {
       </GlassPanel>
       <style jsx global>{`
         .r30 { display: grid; grid-template-columns: minmax(0, 1fr); }
-        .r30-intro, .r30-warn { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 10px; max-width: 980px; }
+        .r30-intro, .r30-warn { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 20px 10px; max-width: 980px; }
+        .r30 .panel-head + .r30-intro { margin-top: 14px; }
         .r30-warn { padding: 10px 12px; border-left: 3px solid var(--loss); background: var(--loss-dim); border-radius: 8px; color: var(--text); }
         .r30-nb { white-space: nowrap; }
         .r30-scroll { overflow-x: auto; margin-top: 14px; }
         .r30-tbl { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 12px; line-height: 1.45; font-variant-numeric: tabular-nums; }
         .r30-tbl th, .r30-tbl td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--panel-border); vertical-align: top; white-space: nowrap; }
         .r30-tbl .l { text-align: left; }
+        .r30-tbl th:first-child { padding-left: 20px; }
         .r30-tbl thead th { font-size: 11px; color: var(--text-muted); font-weight: 700; vertical-align: bottom; white-space: normal; }
         .r30-tbl tbody th { font-weight: 600; }
         .r30-tbl .r30-name { white-space: normal; min-width: 200px; max-width: 280px; }
@@ -118,7 +120,8 @@ export default function TopGrade3000() {
         .r30-rule dd { margin: 0; color: var(--text-muted); }
         .r30-rule ul { margin: 0; padding-left: 15px; }
         .r30-tbl [hidden] { display: none; }
-        .r30-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 10px 0 0; max-width: 980px; }
+        .r30-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 10px 20px 0; max-width: 980px; }
+        .r30-cap + .r30-cap { margin-bottom: 16px; }
         @media (max-width: 640px) {
           .r30 .panel-head { flex-wrap: wrap; row-gap: 2px; }
           .r30 .panel-note { white-space: normal; }

@@ -94,13 +94,15 @@ export default function TopGrade2850() {
       </GlassPanel>
       <style jsx global>{`
         .r28 { display: grid; grid-template-columns: minmax(0, 1fr); }
-        .r28-intro, .r28-warn { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 10px; max-width: 980px; }
+        .r28-intro, .r28-warn { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 20px 10px; max-width: 980px; }
+        .r28 .panel-head + .r28-intro { margin-top: 14px; }
         .r28-warn { padding: 10px 12px; border-left: 3px solid var(--loss); background: var(--loss-dim); border-radius: 8px; color: var(--text); }
         .r28-nb { white-space: nowrap; }
         .r28-scroll { overflow-x: auto; margin-top: 14px; }
         .r28-tbl { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 12px; line-height: 1.45; font-variant-numeric: tabular-nums; }
         .r28-tbl th, .r28-tbl td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--panel-border); vertical-align: top; white-space: nowrap; }
         .r28-tbl .l { text-align: left; }
+        .r28-tbl th:first-child { padding-left: 20px; }
         .r28-tbl thead th { font-size: 11px; color: var(--text-muted); font-weight: 700; vertical-align: bottom; white-space: normal; }
         .r28-tbl tbody th { font-weight: 600; }
         .r28-tbl .r28-name { white-space: normal; min-width: 200px; max-width: 280px; }
@@ -118,7 +120,8 @@ export default function TopGrade2850() {
         .r28-rule dd { margin: 0; color: var(--text-muted); }
         .r28-rule ul { margin: 0; padding-left: 15px; }
         .r28-tbl [hidden] { display: none; }
-        .r28-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 10px 0 0; max-width: 980px; }
+        .r28-cap { font-size: 11.5px; line-height: 1.5; color: var(--text-muted); margin: 10px 20px 0; max-width: 980px; }
+        .r28-cap + .r28-cap { margin-bottom: 16px; }
         @media (max-width: 640px) {
           .r28 .panel-head { flex-wrap: wrap; row-gap: 2px; }
           .r28 .panel-note { white-space: normal; }

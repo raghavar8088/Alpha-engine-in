@@ -3162,6 +3162,22 @@ from top_grade_4000_rows import ROWS as _R40_ROWS  # noqa: E402
 for _no, _place, _name, _ret, _same in _R40_ROWS:
     ACCOUNTS.append(_a(_no, R40, f"NIFTY option buying, {_name}", f"NIFTY option search, round 4,000, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
                        ("NIFTY_R40", "R4000")))
+# Top Grade 20 Strategies of 4,161 Rounds: NIFTY 50 Option Buying (the owner, 30 Dec 2026: "add these top 20 strategies of round 4,161 to paper trading in the premium strategies module and push the page live"),
+# top_grade_4161.py: the twenty highest returns of round 4,161 of the NIFTY option search, in that order. Nineteen are the very same rules as in the top twenty of
+# round 4,000 above (fifteen of these also as in that of round 2,000) and make the same trades; R4161-01 is a new version, with other exits. Option buying on the nearest
+# weekly expiry, same-day trades, the whole account in every trade (R4161-10 and R4161-20: 75%), whole lots, profit reinvested, Rs 10 lakh an account. The search kept
+# the most profitable of 125 million versions on 24 Dec 2024 - 24 Dec 2026 (+188,210% to +359,461%); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, 14 of the
+# 15 tried there lost 97.5% to 99.9%; R4161-18 made +141.8% and still lost in three of those five years; the other five were never tried there. Not proven: only the
+# trades from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out
+# (cycle._run_r41 only takes its result over).
+R41 = "top_grade_4161"
+MONEY["NIFTY_R41"] = Money("top_grade_4161", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_R41"] = "Nifty options (recorded quotes)"
+from top_grade_4161_rows import ROWS as _R41_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret, _same in _R41_ROWS:
+    ACCOUNTS.append(_a(_no, R41, f"NIFTY option buying, {_name}", f"NIFTY option search, round 4,161, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
+                       ("NIFTY_R41", "R4161")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
