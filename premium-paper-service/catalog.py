@@ -3070,6 +3070,22 @@ for _no, _of, _name, _by, _share, _loss in _NS270_ROWS:
     ACCOUNTS.append(_a(_no, NS270, f"NIFTY scalp, +10% a day, best version of {_of} after round 270: {_name}",
                        f"+10% a day NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube), {_share}% of the money a trade", ("NIFTY_S270", "R270")))
     ACCOUNT_CAPITAL[_no] = 100_000.0
+# Top Grade 20 Strategies of 4,000 Rounds: NIFTY 50 Option Buying (the owner, 30 Dec 2026: "add these top 20 strategies of round 4000 to paper trading in the premium strategies module and push the page live"),
+# top_grade_4000.py: the twenty highest returns of round 4,000 of the NIFTY option search, in that order. Eighteen are the very same rules as in the top twenty of
+# round 3,000 above (fifteen of these also as in that of round 2,000) and make the same trades; R4000-01 and R4000-12 are new versions. Option buying on the nearest
+# weekly expiry, same-day trades, the whole account in every trade (R4000-10 and R4000-20: 75%), whole lots, profit reinvested, Rs 10 lakh an account. The search kept
+# the most profitable of 120 million versions on 24 Dec 2024 - 24 Dec 2026 (+188,210% to +357,194%); on the years it had not seen, 3 Aug 2020 - 23 Dec 2024, 14 of the
+# 15 tried there lost 97.5% to 99.9%; R4000-18 made +141.8% and still lost in three of those five years; the other five were never tried there. Not proven: only the
+# trades from their start on test them. A market key and a cycle group of their own: no pass of the desk runs them, because a job of its own works them out
+# (cycle._run_r40 only takes its result over).
+R40 = "top_grade_4000"
+MONEY["NIFTY_R40"] = Money("top_grade_4000", risk_pct=0.0, margin=1.0, lot=65, max_open=1)          # each trade states its own lots
+LABEL["NIFTY_R40"] = "Nifty options (recorded quotes)"
+from top_grade_4000_rows import ROWS as _R40_ROWS  # noqa: E402
+
+for _no, _place, _name, _ret, _same in _R40_ROWS:
+    ACCOUNTS.append(_a(_no, R40, f"NIFTY option buying, {_name}", f"NIFTY option search, round 4,000, #{_place} ({_ret} on the two years it was chosen on; not proven" + (f"; the same rule as {_same})" if _same else ")"),
+                       ("NIFTY_R40", "R4000")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 
