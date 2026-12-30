@@ -2820,6 +2820,36 @@ HGG_R3450 = tuple(f"HGG-{_n}" for _n in range(61, 81))
 for _n, (_lead, _in) in enumerate(_HGG_R3450_IN, 61):
     ACCOUNTS.append(_a(f"HGG-{_n}", HGG, f"High Grade Gold {_n}, {_lead}: {_in}", f"Gold swing search, #{_n - 60} of round 3,450", ("XAUTUSD", "1x")))
     ACCOUNT_MONEY[f"HGG-{_n}"] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)        # each trade states its size
+# The twenty best accounts of round 3,550 of the same search (31 Dec 2026, the owner: "add these top 20 strategies of round 3550 to paper trading in the premium
+# strategies module"), high_grade_gold_r3550.py: HGG-81 is place 1 and HGG-100 place 20, with a state and a start of their own. HGG-82, HGG-91 and HGG-97 are the very
+# same accounts as HGG-62, HGG-71 and HGG-77. Chosen on 26 December 2024 - 24 December 2026 (+924% to +2,252% there) and not proven: 15 of the 20 lost money on 2024.
+_HGG_R3550_IN = (
+    ("Ichimoku cloud", "17 versions of 13 strategies (2 Previous-day wick zones, 2 London breakout, 2 Liquidity sweep, 11 others)", ""),
+    ("Breakout", "16 versions of 13 strategies (2 Breakout of the last candles, 2 London breakout, 2 Weekday and hour, 10 others)", "HGG-62"),
+    ("London breakout", "15 versions of 12 strategies (2 London breakout, 2 Structure scalp, 2 MACD, 9 others)", ""),
+    ("DI cross with ADX", "16 versions of 11 strategies (2 Weekday and hour, 2 Structure scalp, 2 Bollinger squeeze break, 10 others)", ""),
+    ("Liquidity sweep", "13 versions of 10 strategies (2 Liquidity sweep, 2 London breakout, 2 MACD, 7 others)", ""),
+    ("RSI dip", "13 versions of 11 strategies (2 Weekday and hour, 2 New York 15-minute range, 9 others)", ""),
+    ("New York 15-minute range", "15 versions of 11 strategies (2 Weekday and hour, 2 5-minute CCI, 2 Bollinger squeeze break, 9 others)", ""),
+    ("Structure scalp", "14 versions of 12 strategies (2 Structure scalp, 2 London breakout, 10 others)", ""),
+    ("Ichimoku 15-minute", "14 versions of 11 strategies (2 Previous-day wick zones, 2 Inside bar breakout, 2 MACD, 8 others)", ""),
+    ("Momentum", "15 versions of 11 strategies (2 Previous-day wick zones, 2 Inside bar breakout, 2 London breakout, 9 others)", ""),
+    ("MACD", "15 versions of 11 strategies (2 MACD, 2 Ichimoku five-check, 2 Inside bar breakout, 9 others)", "HGG-71"),
+    ("New York 5-minute range", "12 versions of 9 strategies (2 New York 5-minute range, 2 Bollinger squeeze break, 2 New York 15-minute range, 6 others)", ""),
+    ("Previous-day wick zones", "13 versions of 11 strategies (2 Previous-day wick zones, 2 1-hour MACD cross, 9 others)", ""),
+    ("Bollinger squeeze", "17 versions of 12 strategies (2 Bollinger squeeze break, 2 MACD, 2 Previous-day wick zones, 11 others)", ""),
+    ("London range", "13 versions of 11 strategies (2 Previous-day wick zones, 2 1-hour MACD cross, 9 others)", ""),
+    ("1-hour MACD cross", "12 versions of 10 strategies (2 RSI dip, 2 Previous-day wick zones, 8 others)", ""),
+    ("EMA 5/8/13 cross", "11 versions of 8 strategies (2 EMA 5/8/13 cross, 2 Bollinger squeeze break, 2 1-hour MACD cross, 5 others)", "HGG-77"),
+    ("15-minute range", "15 versions of 12 strategies (2 New York 5-minute range, 2 1-hour MACD cross, 2 Previous-day wick zones, 9 others)", ""),
+    ("5-minute CCI", "15 versions of 12 strategies (2 Previous-day wick zones, 2 Bollinger squeeze break, 2 EMA 5/8/13 cross, 9 others)", ""),
+    ("Fractal breakout", "11 versions of 9 strategies (2 DI cross with ADX, 2 Previous-day wick zones, 7 others)", ""),
+)
+HGG_R3550 = tuple(f"HGG-{_n}" for _n in range(81, 101))
+for _n, (_lead, _in, _same) in enumerate(_HGG_R3550_IN, 81):
+    ACCOUNTS.append(_a(f"HGG-{_n}", HGG, f"High Grade Gold {_n}, {_lead}: {_in}",
+                       f"Gold swing search, #{_n - 80} of round 3,550" + (f", the same account as {_same}" if _same else ""), ("XAUTUSD", "1x")))
+    ACCOUNT_MONEY[f"HGG-{_n}"] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)         # each trade states its size
 # Stocks Intraday Top 10 (27 Dec 2026, the owner: "1,350  34,198%  take this round top 10 strategies, deploy this top 10 strategies for the paper trading"),
 # stocks_top.py: the ten best accounts of round 1,350 of a search among share strategies that close inside the session. Each is one account of Rs 10 lakh
 # that 40 versions share in order of priority on the 200 most traded NSE shares. No leverage: all open positions together are never worth more than the

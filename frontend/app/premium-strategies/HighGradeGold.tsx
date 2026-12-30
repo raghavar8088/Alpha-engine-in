@@ -1,6 +1,6 @@
 "use client";
 
-// High Grade Gold Strategies (26 Dec 2026, the owner's ask; places 11 to 20 on 29 Dec, the twenties of the rounds 2,405, 2,550 and 3,450 on 30 Dec): the tables the accounts were picked from, one a round. Their paper trading shows on the live board
+// High Grade Gold Strategies (26 Dec 2026, the owner's ask; places 11 to 20 on 29 Dec, the twenties of the rounds 2,405, 2,550 and 3,450 on 30 Dec, that of 3,550 on 31 Dec): the tables the accounts were picked from, one a round. Their paper trading shows on the live board
 // above this. Data: ./highGradeGoldData.ts. Paper only: nothing here can place an order.
 import GlassPanel from "../../components/GlassPanel";
 import { istTime } from "./format";
@@ -75,7 +75,7 @@ export default function HighGradeGold() {
         <ul className="hgg-notes">
           <li><b>Not proven.</b> {`The search tried about ${listed(HGG_ROUNDS.map((r) => `${r.crore} crore versions up to round ${r.round}`))}, all on the same two years, so those returns are fitted to the past. On 2024, which it had not seen, ${listed(HGG_ROUNDS.map((r) => `${lost(r.rows)} of the ${r.rows.length} of round ${r.round} lost money (${pc(mean(r.rows))} on average)`))}, while gold itself made ${pc(HGG_GOLD[1])}.`}</li>
           <li>The backtest uses spot gold prices. The paper accounts trade gold on Delta Exchange (XAUTUSD) and also pay or receive its funding.</li>
-          <li>The later rounds are changed versions of the earlier ones, so the accounts often win and lose together. HGG-41, HGG-42 and HGG-55 are the very same accounts as HGG-21, HGG-22 and HGG-35.</li>
+          <li>The later rounds are changed versions of the earlier ones, so the accounts often win and lose together. HGG-41, HGG-42 and HGG-55 are the very same accounts as HGG-21, HGG-22 and HGG-35; HGG-82, HGG-91 and HGG-97 are the very same as HGG-62, HGG-71 and HGG-77.</li>
           <li>Paper only: these accounts place no real orders.</li>
         </ul>
         {HGG_ROUNDS.map(({ round, rows }) => (

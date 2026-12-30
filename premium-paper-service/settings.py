@@ -293,6 +293,8 @@ HGG_R2405_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_R2405_STAR
 HGG_R2550_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_R2550_START", "2026-12-30T04:00:00+00:00")).timestamp())
 # Accounts 61 to 80 of the same set: the twenty best of round 3,450 (catalog.HGG_R3450; high_grade_gold_r3450.py; the owner's ask of 30 Dec 2026), likewise.
 HGG_R3450_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_R3450_START", "2026-12-30T18:00:00+00:00")).timestamp())
+# Accounts 81 to 100 of the same set: the twenty best of round 3,550 (catalog.HGG_R3550; high_grade_gold_r3550.py; the owner's ask of 30 Dec 2026), likewise.
+HGG_R3550_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_R3550_START", "2026-12-30T19:30:00+00:00")).timestamp())
 # The Stocks Intraday Top 10, ten accounts of NSE shares inside the session, no leverage (catalog.SIT; stocks_top.py; the owner's ask of 27 Dec 2026):
 # flat until the next session opens (Mon 28 Dec, 09:15 IST), then forward on the app's live 5-minute candles; nothing before it is back-filled.
 SIT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_SIT_START", "2026-12-28T03:45:00+00:00")).timestamp())

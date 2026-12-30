@@ -272,7 +272,8 @@ def _start_of(mk: str, acct=None) -> datetime:
         return datetime.fromtimestamp(_ST.GOLDFUT_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "HGG", None):   # the High Grade Gold accounts: their own start
         import settings as _ST
-        return datetime.fromtimestamp(_ST.HGG_R3450_START_T if acct.id in getattr(C, "HGG_R3450", ()) else
+        return datetime.fromtimestamp(_ST.HGG_R3550_START_T if acct.id in getattr(C, "HGG_R3550", ()) else
+                                      _ST.HGG_R3450_START_T if acct.id in getattr(C, "HGG_R3450", ()) else
                                       _ST.HGG_R2550_START_T if acct.id in getattr(C, "HGG_R2550", ()) else
                                       _ST.HGG_R2405_START_T if acct.id in getattr(C, "HGG_R2405", ()) else
                                       _ST.HGG_MORE_START_T if acct.id in getattr(C, "HGG_MORE", ()) else _ST.HGG_START_T, timezone.utc)

@@ -5,7 +5,8 @@
 // (30 Dec 2026, the owner: "now put the 2405 rounds top 20 strategies for paper trading in the premium strategy module"; high_grade_gold_r2405.py).
 // HGG-41 to HGG-60 are the twenty best of round 2,550 (30 Dec 2026, the owner: "put this round top 20 strategies to paper trading in the premium strategies
 // module"; high_grade_gold_r2550.py); three of them are the same accounts as earlier ones. HGG-61 to HGG-80 are the twenty best of round 3,450 (30 Dec 2026, the
-// owner: "add these top 20 strategies of round 3,450 to paper trading in the premium strategies module"; high_grade_gold_r3450.py).
+// owner: "add these top 20 strategies of round 3,450 to paper trading in the premium strategies module"; high_grade_gold_r3450.py). HGG-81 to HGG-100 are the twenty
+// best of round 3,550 (the same ask for that round, the same night; high_grade_gold_r3550.py); three of them are the same accounts as earlier ones.
 export const HGG = "high_grade_gold";
 /** When they start on the desk (premium-paper-service settings.HGG_START_T): the opening of gold's next session, Mon 28 Dec 04:30 IST. Keep the two in
  *  step; nothing before it is back-filled. */
@@ -18,8 +19,10 @@ export const HGG_R2405_START = "2026-12-29T20:30:00Z";
 export const HGG_R2550_START = "2026-12-30T04:00:00Z";
 /** The same for HGG-61 to HGG-80 (settings.HGG_R3450_START_T). */
 export const HGG_R3450_START = "2026-12-30T18:00:00Z";
+/** The same for HGG-81 to HGG-100 (settings.HGG_R3550_START_T). */
+export const HGG_R3550_START = "2026-12-30T19:30:00Z";
 /** [the account number it holds after, the start]: the last ones first. */
-const HGG_STARTS: [number, string][] = [[60, HGG_R3450_START], [40, HGG_R2550_START], [20, HGG_R2405_START], [10, HGG_MORE_START]];
+const HGG_STARTS: [number, string][] = [[80, HGG_R3550_START], [60, HGG_R3450_START], [40, HGG_R2550_START], [20, HGG_R2405_START], [10, HGG_MORE_START]];
 export const hggStart = (id: string) => HGG_STARTS.find(([after]) => Number(id.slice(4)) > after)?.[1] ?? HGG_START;
 /** Holding gold with the same money, %: the two years they were picked on, then 2024. */
 export const HGG_GOLD = [39.0, 27.2] as const;
@@ -117,10 +120,34 @@ export const HGG_ROWS_3450: HggRow[] = [
   ["HGG-79", "5-minute CCI", "15 versions of 12 strategies (2 Previous-day wick zones, 2 Bollinger squeeze break, 2 EMA 5/8/13 cross, 9 others)", 1065.7, 7.0, -7.4, 40, 140],
   ["HGG-80", "Fractal breakout", "11 versions of 9 strategies (2 Previous-day wick zones, 2 DI cross with ADX, 7 others)", 903.9, -19.8, -21.3, 28, 108],
 ];
+/** The same columns for the twenty best of round 3,550, HGG-81 to HGG-100. */
+export const HGG_ROWS_3550: HggRow[] = [
+  ["HGG-81", "Ichimoku cloud", "17 versions of 13 strategies (2 Previous-day wick zones, 2 London breakout, 2 Liquidity sweep, 11 others)", 2251.8, -8.8, -13.6, 62, 189],
+  ["HGG-82", "Breakout", "The same account as HGG-62: 16 versions of 13 strategies (2 Breakout of the last candles, 2 London breakout, 2 Weekday and hour, 10 others)", 1897.8, -15.4, -17.2, 42, 146],
+  ["HGG-83", "London breakout", "15 versions of 12 strategies (2 London breakout, 2 Structure scalp, 2 MACD, 9 others)", 1838.2, -8.7, -14.4, 56, 170],
+  ["HGG-84", "DI cross with ADX", "16 versions of 11 strategies (2 Weekday and hour, 2 Structure scalp, 2 Bollinger squeeze break, 10 others)", 1697.9, -0.7, -12.3, 72, 186],
+  ["HGG-85", "Liquidity sweep", "13 versions of 10 strategies (2 Liquidity sweep, 2 London breakout, 2 MACD, 7 others)", 1766.8, -10.6, -15.6, 55, 180],
+  ["HGG-86", "RSI dip", "13 versions of 11 strategies (2 Weekday and hour, 2 New York 15-minute range, 9 others)", 1737.9, -1.9, -10.9, 59, 155],
+  ["HGG-87", "New York 15-minute range", "15 versions of 11 strategies (2 Weekday and hour, 2 5-minute CCI, 2 Bollinger squeeze break, 9 others)", 1547.7, -3.4, -9.6, 66, 155],
+  ["HGG-88", "Structure scalp", "14 versions of 12 strategies (2 Structure scalp, 2 London breakout, 10 others)", 1661.7, -4.2, -18.2, 59, 147],
+  ["HGG-89", "Ichimoku 15-minute", "14 versions of 11 strategies (2 Previous-day wick zones, 2 Inside bar breakout, 2 MACD, 8 others)", 1778.5, -15.8, -17.6, 40, 150],
+  ["HGG-90", "Momentum", "15 versions of 11 strategies (2 Previous-day wick zones, 2 Inside bar breakout, 2 London breakout, 9 others)", 1549.3, -12.2, -17.9, 41, 153],
+  ["HGG-91", "MACD", "The same account as HGG-71: 15 versions of 11 strategies (2 MACD, 2 Ichimoku five-check, 2 Inside bar breakout, 9 others)", 1504.9, -9.2, -11.6, 51, 178],
+  ["HGG-92", "New York 5-minute range", "12 versions of 9 strategies (2 New York 5-minute range, 2 Bollinger squeeze break, 2 New York 15-minute range, 6 others)", 1489.0, 0.9, -12.1, 33, 91],
+  ["HGG-93", "Previous-day wick zones", "13 versions of 11 strategies (2 Previous-day wick zones, 2 1-hour MACD cross, 9 others)", 1417.2, -4.6, -14.0, 28, 100],
+  ["HGG-94", "Bollinger squeeze", "17 versions of 12 strategies (2 Bollinger squeeze break, 2 MACD, 2 Previous-day wick zones, 11 others)", 1411.3, -0.5, -11.7, 30, 121],
+  ["HGG-95", "London range", "13 versions of 11 strategies (2 Previous-day wick zones, 2 1-hour MACD cross, 9 others)", 1299.7, -10.1, -15.0, 26, 96],
+  ["HGG-96", "1-hour MACD cross", "12 versions of 10 strategies (2 RSI dip, 2 Previous-day wick zones, 8 others)", 1282.5, 4.9, -8.1, 51, 136],
+  ["HGG-97", "EMA 5/8/13 cross", "The same account as HGG-77: 11 versions of 8 strategies (2 EMA 5/8/13 cross, 2 Bollinger squeeze break, 2 1-hour MACD cross, 5 others)", 1233.8, 1.1, -10.0, 39, 146],
+  ["HGG-98", "15-minute range", "15 versions of 12 strategies (2 New York 5-minute range, 2 1-hour MACD cross, 2 Previous-day wick zones, 9 others)", 1117.1, 4.4, -7.3, 32, 103],
+  ["HGG-99", "5-minute CCI", "15 versions of 12 strategies (2 Previous-day wick zones, 2 Bollinger squeeze break, 2 EMA 5/8/13 cross, 9 others)", 1066.7, 4.1, -7.5, 38, 140],
+  ["HGG-100", "Fractal breakout", "11 versions of 9 strategies (2 DI cross with ADX, 2 Previous-day wick zones, 7 others)", 924.2, -19.8, -21.3, 28, 108],
+];
 /** The rounds whose twenty best trade here, with the versions tried up to then (crore). */
 export const HGG_ROUNDS: { round: string; crore: number; rows: HggRow[] }[] = [
   { round: "1,480", crore: 1.5, rows: HGG_ROWS },
   { round: "2,405", crore: 2.4, rows: HGG_ROWS_2405 },
   { round: "2,550", crore: 2.6, rows: HGG_ROWS_2550 },
   { round: "3,450", crore: 3.5, rows: HGG_ROWS_3450 },
+  { round: "3,550", crore: 3.6, rows: HGG_ROWS_3550 },
 ];
