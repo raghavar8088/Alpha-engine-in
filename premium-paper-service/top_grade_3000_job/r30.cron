@@ -1,0 +1,5 @@
+# Top Grade 20 Strategies of 3,000 Rounds, NIFTY 50 Option Buying (R3000-01 to R3000-20), paper only, since 30 Dec 2026: every five minutes of a session (09:19-16:04 IST), then in the evening and once in the
+# morning for a day that is not finished (Top Grade 20 Strategies of 3,000 Rounds). Times are UTC. Every run ends at once when there is nothing to do.
+4-59/5 3-10 * * * /home/ubuntu/top_grade_3000/r30.sh >> /home/ubuntu/top_grade_3000/cron.log 2>&1
+48 11,13 * * * /home/ubuntu/top_grade_3000/r30.sh final >> /home/ubuntu/top_grade_3000/cron.log 2>&1
+48 1 * * * /home/ubuntu/top_grade_3000/r30.sh final >> /home/ubuntu/top_grade_3000/cron.log 2>&1
