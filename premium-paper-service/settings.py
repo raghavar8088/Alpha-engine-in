@@ -340,6 +340,8 @@ from gold_options50.start import START_T as GOB_START_T  # noqa: E402
 # The ten gold option buyers of round 70 (catalog.GR70; the package gold_options70; the owner's ask of 30 Dec 2026): flat until one minute, a few minutes
 # after the deploy, then likewise.
 from gold_options70.start import START_T as GR70_START_T  # noqa: E402
+# The twenty gold option buyers of round 246 (catalog.GR246; the package gold_options246; the owner's ask of 30 Dec 2026): likewise.
+from gold_options246.start import START_T as GR246_START_T  # noqa: E402
 
 MONGO_URL = os.getenv("FACTORY_MONGO_URL", "").strip()
 MONGO_DB = os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")

@@ -139,7 +139,8 @@ def run(db, now: datetime) -> dict:
     start_t = _start_t()
     now_ts = time.time()
     books = [(a, mk) for a, mk, _v in C.books_in("options") if a.source not in (getattr(C, "BOV", None), getattr(C, "BOW", None), getattr(C, "TPO", None), getattr(C, "TBO", None),
-                                                                                      getattr(C, "GOB", None), getattr(C, "GR70", None))]      # GOB, GR70: their own jobs, gold_options50/desk.py
+                                                                                      getattr(C, "GOB", None), getattr(C, "GR70", None),
+                                                                                      getattr(C, "GR246", None))]      # GOB, GR70, GR246: their own jobs, gold_options50/desk.py
     # the Bitcoin option buyers have their own steps (btc_opt_versions.py, btc_opt_web.py)
     errors: dict = {}
     info: dict = {"trades": 0, "books": len(books), "errors": errors, "optchain": {}}

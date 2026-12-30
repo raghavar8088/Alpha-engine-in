@@ -2962,6 +2962,15 @@ from gold_options70.names import ROWS as _GR70_ROWS  # noqa: E402
 
 for _no, _line, _words in _GR70_ROWS:
     ACCOUNTS.append(_a(_no, GR70, f"Gold option buyer, round 70 no. {int(_no[5:])}: {_words}", f"Gold option study, round 70 of 30 Dec 2026, {_line}", ("XAUT_OPT", "V0")))
+# Twenty more (30 Dec 2026, the owner: "add these top 20 strategies of round 246 to paper trading in the premium strategies module"), the package
+# gold_options246: the 20 highest scores after round 246 of the same search, whose rounds 227 to 246 looked for big winning and small losing days (10% a day)
+# on 2025 and 2026. The same limits: at most Rs 50,000 a trade, Rs 10 lakh an account. None is proven: what they made in 2025 and 2026 is fitted to the past.
+# Never re-tune them. The fifty's program runs them in a job of their own, gold_options246/go246.sh, every five minutes.
+GR246 = "gold_option_r246"
+from gold_options246.names import ROWS as _GR246_ROWS  # noqa: E402
+
+for _no, _line, _words in _GR246_ROWS:
+    ACCOUNTS.append(_a(_no, GR246, f"Gold option buyer, round 246 no. {int(_no[6:])}: {_words}", f"Gold option study, round 246 of 30 Dec 2026, {_line}", ("XAUT_OPT", "V0")))
 # NIFTY Scalps Top 50 (29 Dec 2026, the owner: "after completion, add the top 50 strategies for the paper trading and deploy the code now only"),
 # nifty_scalps50.py: the best version of each of the 50 best among the 60 NIFTY scalps above, after a search of 50 rounds and about 1.5 crore versions on
 # real 1-minute NIFTY option prices of January 2023 - December 2025. Its goal was a profit on every trading day: the best won 735 of 739 days. On August
