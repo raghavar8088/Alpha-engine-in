@@ -1,14 +1,15 @@
-"""App login: one password for the whole app, and two questions first on a device that is not known.
+"""App login: one password for the whole app. A device that is not known needs a code and two answers first.
 
 Calls from the server itself (its own jobs and the containers beside this one) pass as before. Every other call needs the
 signed cookie that POST /api/auth/login sets after the right password. This is plain ASGI and the outermost layer, so it
 also covers the websocket routes, /docs and the response cache, and it never buffers a stream.
 
-The owner's own devices carry a second signed cookie and are asked for the password only. Every other device answers two
-questions first (POST /api/auth/questions). The browser turns both answers into one slow fingerprint and sends only that,
-so the answers never reach this server. Five wrong answers in a step block the caller. Too many wrong answers from all
-unknown devices together close the door for new ones, because one person can come from many addresses. Both hold until a
-known device lets new ones try again (POST /api/auth/open).
+The owner's own devices carry a second signed cookie and are asked for the password only. Every other device starts with a
+code (POST /api/auth/code) that only an own device can show (POST /api/auth/invite): good for ten minutes and for one
+device. Then it answers two questions (POST /api/auth/questions). The browser turns both answers into one slow fingerprint
+and sends only that, so the answers never reach this server. The password comes last. Five wrong answers in a step block
+the device until an own one makes a new code. Without a code nobody gets as far as an answer, so nothing depends on a
+caller's address, which can be changed or made up for every try.
 
 Neither the password nor the answers are stored. A private file beside this container's other private files holds the
 password's scrypt hash, a hash of the fingerprint and the keys that sign the cookies; it is not part of the repository.
@@ -36,13 +37,14 @@ FILE = Path(os.environ.get("APP_LOGIN_FILE") or Path(__file__).resolve().parents
 COOKIE = "ta_session"  # signed, HttpOnly
 FLAG = "ta_in"  # readable by the page: only says "try the app first, not the sign-in form"
 DEVICE = "ta_device"  # signed, HttpOnly: one of the owner's devices
-STEP = "ta_step"  # signed, HttpOnly: the two questions are answered, the password may follow
+STEP = "ta_step"  # signed, HttpOnly: what a new device has passed so far
 KEEP_S = 30 * 24 * 3600
 DEVICE_S = 400 * 24 * 3600  # the longest a browser keeps a cookie
+INSIDE = ("signed in", "password changed", "signed out everywhere", "made a code for a new device", "right code for a new device")
 STEP_S = 600
 MIN_LENGTH = 10
-TRIES = 5  # wrong answers of one caller in one step
-ALL_TRIES = {"questions": 100, "password": 25}  # the same for all unknown devices together
+TRIES = 5  # wrong answers of one device in one step
+LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # of a code, none that looks like another; eight are too many to guess in ten minutes
 WAITING = 20  # password checks in the queue; more are told to come back, so a flood never fills the memory
 SCRYPT = {"n": 2**14, "r": 8, "p": 1, "dklen": 32}
 SHUT = {
@@ -110,6 +112,7 @@ class AppLoginMiddleware:
         self._tries: dict[str, dict] = {}
         self._tries_stamp = None
         self._noted: deque = deque(maxlen=20)
+        self._code = ("", 0.0)  # for one new device, and when it ends (unix time); a restart ends it too
         self._busy = asyncio.Semaphore(1)  # one at a time: the desks run on the same processors
         self._waiting = 0
 
@@ -145,7 +148,7 @@ class AppLoginMiddleware:
         self._looked = 0.0
 
     def tries(self) -> dict:
-        """Wrong answers so far, by caller. On the disk, so that a restart frees nobody; deleting the file frees everybody."""
+        """Wrong answers so far, by device. On the disk, so that a restart frees nobody; deleting the file frees everybody."""
         try:
             stat = self.tries_file.stat()
             stamp = (stat.st_mtime_ns, stat.st_size)
@@ -214,33 +217,20 @@ class AppLoginMiddleware:
                 return device
         return ""
 
-    def _answered(self, scope, state: dict) -> bool:
-        """Whether this caller has answered the two questions in the last ten minutes."""
+    def _passed(self, scope, state: dict) -> tuple[str, str]:
+        """The last step a new device has passed in the last ten minutes, "code" or "answers", and the number it got then."""
         for body in self._signed(scope, STEP, state["device_key"]):
-            kind, _, rest = body.partition(".")
-            until = rest.split(".")[0]
-            if kind == "step" and until.isdigit() and int(until) > time.time():
-                return True
-        return False
+            kind, until, number = (body.split(".") + ["", ""])[:3]
+            if kind in ("code", "answers") and until.isdigit() and int(until) > time.time():
+                return kind, number
+        return "", ""
 
     def _named(self, scope) -> tuple[str, str]:
         """The connecting address, which nobody can make up, and the one the website names behind it, which somebody
-        calling the server directly can. For counting and for the list only, never for letting anybody in."""
+        calling the server directly can. For the list only."""
         peer = (scope.get("client") or ("?", 0))[0]
         named = self._header(scope, b"x-real-ip") or self._header(scope, b"x-forwarded-for").split(",", 1)[0]
         return peer, named.strip() or peer
-
-    def _address(self, scope) -> str:
-        """The caller's internet address. Of a version 6 address the front half: one connection owns all of the rest."""
-        peer, named = self._named(scope)
-        for text in (named, peer):
-            try:
-                ip = ipaddress.ip_address(text)
-            except ValueError:
-                continue
-            ip = getattr(ip, "ipv4_mapped", None) or ip
-            return str(ip) if ip.version == 4 else f"{ipaddress.IPv6Address(int(ip) >> 64 << 64)}/64"
-        return "?"
 
     def _may(self, scope) -> bool:
         state = self.state()
@@ -325,26 +315,20 @@ class AppLoginMiddleware:
     # ── the sign-in ──
     def _ask(self, scope, state: dict) -> tuple[str, str, str, int]:
         """Who is calling, what this caller has to answer now, the name a wrong answer counts under, how many are left."""
-        tries, devices, device = self.tries(), state.get("devices") or {}, self._device(scope, state)
-        who = device or self._address(scope)
-        mine = tries.get(who) or {}
+        device, (passed, number) = self._device(scope, state), self._passed(scope, state)
+        who = device or f"new {number}"
+        mine = self.tries().get(who) or {}
         if device and mine.get("own", 0) < TRIES:
             return who, "password", "own", TRIES - mine.get("own", 0)
-        # From here on a known device that got the password wrong five times is treated like any other.
+        if not device and (not passed or number in (state.get("devices") or {})):
+            return "", "code", "", TRIES
+        # From here on: a new device that had the right code, or a known one that got the password wrong five times.
         if max(mine.get("questions", 0), mine.get("password", 0)) >= TRIES:
             return who, "blocked", "", 0
-        if not state.get("questions") or (not device and self._closed(tries, devices)):
+        if not state.get("questions"):
             return who, "closed", "", 0
-        step = "password" if self._answered(scope, state) else "questions"
+        step = "password" if passed == "answers" else "questions"
         return who, step, step, TRIES - mine.get(step, 0)
-
-    @staticmethod
-    def _strangers(tries: dict, devices: dict) -> dict:
-        """The wrong answers of all unknown devices together, by step."""
-        return {step: sum(t.get(step, 0) for who, t in tries.items() if who not in devices) for step in ALL_TRIES}
-
-    def _closed(self, tries: dict, devices: dict) -> bool:
-        return any(n >= ALL_TRIES[step] for step, n in self._strangers(tries, devices).items())
 
     def _count(self, who: str, kind: str) -> None:
         mine = self.tries().setdefault(who, {})
@@ -356,7 +340,7 @@ class AppLoginMiddleware:
         self._log(what, scope)
         _, ask, _, left = self._ask(scope, state)
         if ask in SHUT:
-            self._log("blocked" if ask == "blocked" else "closed for new devices", scope)
+            self._log(ask, scope)
             return await self._answer(send, 403, {"detail": f"That was wrong. {SHUT[ask]}", "ask": ask, "left": 0})
         if what == "wrong password" and ask == "questions":
             text = "Wrong password, five times. Now this device has to answer the two questions first."
@@ -376,7 +360,7 @@ class AppLoginMiddleware:
             if not self._until(scope, state):
                 return await self._sign_in_first(send)
             return await self._answer(send, 200, self._list(scope, state), self._mark(scope, state))
-        if what not in ("questions", "login", "logout", "change", "open") or method != "POST":
+        if what not in ("invite", "code", "questions", "login", "logout", "change") or method != "POST":
             return await self._answer(send, 404, {"detail": "Not Found"})
         # A form on another website cannot send this type without asking first, so it cannot sign anybody out or in.
         if not self._header(scope, b"content-type").startswith("application/json"):
@@ -391,7 +375,7 @@ class AppLoginMiddleware:
         if state is None:
             return await self._answer(send, 503, {"detail": "The sign-in is not set up on the server."})
         inside = self._until(scope, state)
-        if not inside and (what in ("change", "open") or (what == "logout" and body.get("everywhere"))):
+        if not inside and (what in ("change", "invite") or (what == "logout" and body.get("everywhere"))):
             return await self._sign_in_first(send)
 
         if what == "logout":
@@ -400,13 +384,15 @@ class AppLoginMiddleware:
                 self._log("signed out everywhere", scope)
             ended = [self._cookie(COOKIE, "", 0), self._cookie(FLAG, "", 0, hidden=False), self._cookie(STEP, "", 0)]
             return await self._answer(send, 200, {"ok": True}, ended)
-        if what == "open":
+        if what == "invite":
             if not self._device(scope, state):
                 return await self._answer(send, 403, {"detail": "This is possible only on one of your own devices."})
-            self._tries = {}
+            self._tries = {}  # whoever is blocked may try again, with this code
             self._keep_tries()
-            self._log("new devices may try again", scope)
-            return await self._answer(send, 200, {"ok": True})
+            code = "".join(secrets.choice(LETTERS) for _ in range(8))
+            self._code = (code, time.time() + STEP_S)
+            self._log("made a code for a new device", scope)
+            return await self._answer(send, 200, {"ok": True, "code": f"{code[:4]}-{code[4:]}"})
 
         who, ask, kind, left = self._ask(scope, state)
         if what == "change":  # by device or sign-in: the address could be made up anew for every guess
@@ -417,9 +403,22 @@ class AppLoginMiddleware:
         elif ask in SHUT:
             self._note(f"tried again, {ask}", scope)
             return await self._answer(send, 403, {"detail": SHUT[ask], "ask": ask, "left": 0})
+        elif what == "code" and ask == "code":
+            given = re.sub("[^A-Z0-9]", "", str(body.get("code")).upper())
+            code, until = self._code
+            if not code or time.time() > until or not hmac.compare_digest(given, code):
+                self._note("wrong code for a new device", scope)
+                return await self._answer(send, 401, {"detail": "That code is wrong or too old. Your own device can make a new one.", "ask": ask, "left": left})
+            self._code = ("", 0.0)
+            self._log("right code for a new device", scope)
+            step = self._set(STEP, f"code.{int(time.time()) + STEP_S}.{secrets.token_hex(8)}", state["device_key"], STEP_S)
+            return await self._answer(send, 200, {"ok": True, "ask": "questions", "left": TRIES}, [step])
+        elif ask == "code":
+            self._note("no code for a new device, refused", scope)
+            return await self._answer(send, 403, {"detail": "First the code from one of your own devices.", "ask": ask, "left": left})
+        elif what == "code" or (what == "questions" and ask == "password"):
+            return await self._answer(send, 200, {"ok": True, "ask": ask, "left": left})
         elif what == "questions":
-            if ask == "password":
-                return await self._answer(send, 200, {"ok": True, "ask": ask, "left": left})
             given = body.get("proof")
             if not isinstance(given, str) or not re.fullmatch("[0-9a-f]{64}", given):
                 return await self._answer(send, 400, {"detail": "Type the date of birth and the PAN number."})
@@ -427,7 +426,8 @@ class AppLoginMiddleware:
                 self._count(who, kind)
                 return await self._wrong(scope, state, send, "wrong date of birth or PAN number")
             self._log("date of birth and PAN number right", scope)
-            step = self._set(STEP, f"step.{int(time.time()) + STEP_S}.{secrets.token_hex(8)}", state["device_key"], STEP_S)
+            number = self._passed(scope, state)[1] or who  # of an own device its id, which takes nobody else any further
+            step = self._set(STEP, f"answers.{int(time.time()) + STEP_S}.{number}", state["device_key"], STEP_S)
             left = TRIES - (self.tries().get(who) or {}).get("password", 0)
             return await self._answer(send, 200, {"ok": True, "ask": "password", "left": left}, [step])
         elif ask == "questions":
@@ -494,8 +494,11 @@ class AppLoginMiddleware:
                 "from": " ".join(self._named(scope))[:100], "with": self._header(scope, b"user-agent")[:140]}
         logger.warning("app login: %s", json.dumps(line))
         try:
-            if self.log_file.exists() and self.log_file.stat().st_size > 400_000:
+            if self.log_file.exists() and self.log_file.stat().st_size > 400_000:  # a new file starts with the last sign-ins and tries of the full one
+                fresh = self.log_file.with_name(self.log_file.name + ".new")
+                fresh.write_text("".join(json.dumps(row) + "\n" for row in reversed(self._last(200, 50))), encoding="utf-8")
                 os.replace(self.log_file, self.log_file.with_name(self.log_file.name + ".old"))
+                os.replace(fresh, self.log_file)
             with open(self.log_file, "a", encoding="utf-8") as f:
                 f.write(json.dumps(line) + "\n")
         except OSError:
@@ -508,29 +511,32 @@ class AppLoginMiddleware:
             self._noted.append(now)
             self._log(what, scope)
 
-    def _list(self, scope, state: dict) -> dict:
-        """For a signed-in device: the last sign-ins and the last tries, newest first, and what is blocked."""
+    def _last(self, inside: int, others: int) -> list:
+        """The last sign-ins and the last tries, newest first. Each kind has its own places, so that a stranger's tries never push out a sign-in."""
         try:
             lines = self.log_file.read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
-            lines = []
-        rows, room = [], {True: 15, False: 25}  # sign-ins have their own places, so that a stranger's tries never hide them
+            return []
+        rows, room = [], {True: inside, False: others}
         for line in reversed(lines):
             try:
                 row = json.loads(line)
-                inside = row["what"] in ("signed in", "password changed", "signed out everywhere", "new devices may try again")
+                kind = row["what"] in INSIDE
             except (ValueError, KeyError, TypeError):
                 continue
-            if room[inside]:
-                room[inside] -= 1
+            if room[kind]:
+                room[kind] -= 1
                 rows.append(row)
             if not any(room.values()):
                 break
-        tries, devices = self.tries(), state.get("devices") or {}
+        return rows
+
+    def _list(self, scope, state: dict) -> dict:
+        """For a signed-in device: the last sign-ins and tries, and what is blocked."""
         return {
-            "rows": rows,
-            "blocked": sum(max(t.get("questions", 0), t.get("password", 0)) >= TRIES for t in tries.values()),
-            "wrong": sum(self._strangers(tries, devices).values()),
-            "closed": self._closed(tries, devices),
+            "rows": self._last(15, 25),
+            "blocked": sum(max(t.get("questions", 0), t.get("password", 0)) >= TRIES for t in self.tries().values()),
+            "closed": not state.get("questions"),
+            "codes": True,  # tells the page that this server knows /api/auth/invite
             "own_device": bool(self._device(scope, state)),
         }
