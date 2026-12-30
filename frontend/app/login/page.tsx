@@ -1,20 +1,22 @@
 "use client";
 
-// Sign in (30 Dec 2026): one password opens the whole app, and a device that is not known answers two questions first. The
-// server checks and decides; this page only asks. Opened without ?next= by somebody who is signed in, it is the place to
-// see the logins, to change the password or to sign out.
+// Sign in (30 Dec 2026): one password opens the whole app. A device that is not known first needs a code from one of the
+// owner's own devices and answers two questions. The server checks and decides; this page only asks. Opened without ?next=
+// by somebody who is signed in, it is the place to see the logins, to let in a new device, to change the password or to
+// sign out.
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import Code from "./Code";
 import Logins from "./Logins";
 import Questions from "./Questions";
 import Styles from "./styles";
 
-type Me = { signed_in: boolean; until: number | null; ask?: "questions" | "password" | "blocked" | "closed"; left?: number; salt?: string };
-type What = "questions" | "login" | "logout" | "change";
+type Me = { signed_in: boolean; until: number | null; ask?: "code" | "questions" | "password" | "blocked" | "closed"; left?: number; salt?: string };
+type What = "code" | "questions" | "login" | "logout" | "change";
 
 const SHUT = {
-  blocked: ["This device is blocked", "There were five wrong answers from here."],
-  closed: ["No new devices at the moment", "There were too many wrong answers from unknown devices."],
+  blocked: ["This device is blocked", "There were five wrong answers from here. A new code from one of your own devices opens it again: “Password and sign out” in the menu, then “Sign in a new device”."],
+  closed: ["No new devices at the moment", "Only the owner’s own devices can sign in now."],
 };
 
 /** The page asked for before the sign-in. Only a path of this app, never another website. */
@@ -165,9 +167,11 @@ export default function SignInPage() {
           <>
             <h1>{SHUT[ask][0]}</h1>
             <p>{SHUT[ask][1]}</p>
-            <p>The owner can open it again on a known device: “Password and sign out” in the menu, then “Let blocked devices try again”.</p>
+            {ask === "blocked" && <button className="si-plain" type="button" onClick={() => look()}>Try again</button>}
           </>
         )}
+
+        {ask === "code" && <Code busy={busy} onAnswer={(code) => void run("code", { code }, () => void look())}>{told}</Code>}
 
         {ask === "questions" && <Questions salt={me?.salt ?? ""} busy={busy} onAnswer={answer}>{told}</Questions>}
 
@@ -195,7 +199,7 @@ export default function SignInPage() {
               </p>
             )}
             <a className="si-go" href="/">Open the app</a>
-            <Logins onError={setError} />
+            <Logins />
             <form onSubmit={change} className="si-change">
               <h2>Change the password</h2>
               <input className="si-hidden" type="text" name="username" autoComplete="username" value="TradingAI" readOnly tabIndex={-1} aria-hidden="true" />
