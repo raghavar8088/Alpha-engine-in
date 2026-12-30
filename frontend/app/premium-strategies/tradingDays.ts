@@ -56,6 +56,7 @@ import { BOV_START } from "./btcOptBest6Start";
 import { BOW_START } from "./btcOptMoreStart";
 import { TPO, TPO_START } from "./topPerformersStart";
 import { TBO, TBO_START } from "./top50Start";
+import { BO117, BO117_START } from "./round117Start";
 import { GR246, GR246_START } from "./goldOptionR246Start";
 import { GR70, GR70_START } from "./goldOptionR70Start";
 import { GOB, GOB_START } from "./goldOptionTop50Start";
@@ -184,6 +185,7 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === "btc_option_web") return BOW_START;
   if (source === TPO) return TPO_START;
   if (source === TBO) return TBO_START;
+  if (source === BO117) return BO117_START;
   if (source === GOB) return GOB_START;
   if (source === GR70) return GR70_START;
   if (source === GR246) return GR246_START;
