@@ -12,12 +12,12 @@ const WAIT: Record<Board, string> = {
 const COST: Record<Board, string> = { in: "0.25% for shares, 0.10% intraday, 0.05% for an index", opt: "1% of the money", gold: "0.06%", crypto: "0.12%" };
 const ALSO: Record<Board, string> = {
   in: "Calls on futures follow the future’s own price. After a share split the trade is no longer followed.",
-  opt: "Where the post names no expiry, the next one is taken. For options on shares that expired in November there are no prices any more.",
+  opt: "Where the post names no expiry, the next one is taken. An option that had expired before its channel was added has no prices any more: that call shows no result.",
   gold: "The gold price can differ from your broker’s by a dollar or two. MCX calls are shown but not followed.",
   crypto: "Prices are those of Binance futures. The brokers’ funding fee is not counted.",
 };
-/** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026; the 100 crypto and 100 gold channels added later: 1 Jan 2027) */
-const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40%", gold: "−0.01% (−0.04% for the 100 channels added on 1 January 2027)", crypto: "+0.05% (−0.23% for the 100 channels added on 1 January 2027)" };
+/** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026; the 100 crypto, 100 gold and 100 option channels added later: 1 Jan 2027) */
+const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40% (−0.84% for the 100 channels added on 1 January 2027)", gold: "−0.01% (−0.04% for the 100 channels added on 1 January 2027)", crypto: "+0.05% (−0.23% for the 100 channels added on 1 January 2027)" };
 
 export default function Foot({ board }: { board: Board }) {
   return (
