@@ -181,6 +181,29 @@ export async function packAhead(tab: PackTab): Promise<void> {
   keep(tab, buf);
 }
 
+/** The Crypto tab's trades at one lot and 10x (1 Jan 2027, premium-paper-service/fast_board/one_lot.py), in dollars: every strategy's figures (o_t996),
+ *  and its trades (o_t997), read when one is opened. Old files are refused, as the boards' own. */
+async function lotFile<T>(name: string): Promise<T & { at: number }> {
+  const r = await fetch(fileUrl(name), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status === 404 ? "the one-lot figures have not been written yet" : `could not read the one-lot figures (${r.status})`);
+  const raw = await unzip(await r.arrayBuffer());
+  if (raw.v !== 1 || minutes(raw) > STALE_MIN) throw new Error("the one-lot figures are more than 15 minutes old");
+  return raw;
+}
+export type LotFile = { at: number; fx: number; lev: number; keys: string[]; dates: string[]; rows: unknown[][]; show: string[]; open: unknown[][]; closed: unknown[][] };
+export const loadLots = () => lotFile<LotFile>("o_t996");
+type LotTrades = { at: number; show: string[]; books: Record<string, [unknown[][], unknown[][]]> };
+let lotTrades: Promise<LotTrades> | null = null, lotRead = 0;
+export function loadLotTrades(): Promise<LotTrades> {
+  if (!lotTrades || Date.now() - lotRead > 120_000) {
+    lotRead = Date.now();
+    const p = lotFile<LotTrades>("o_t997");
+    lotTrades = p;
+    p.catch(() => { if (lotTrades === p) lotTrades = null; });
+  }
+  return lotTrades;
+}
+
 /** One evening job's part of the desk's status (a few hundred KB at most), for the page that shows only that; the desk's whole answer (6 MB) when
  *  there is no such file or the job that writes it has stopped. */
 export async function deskPart(name: keyof typeof PART) {

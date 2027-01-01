@@ -88,7 +88,7 @@ export type BookRow = {
   mkt: string; market: string; segment: string; feed: string; state: string; reason: string; trades: number; closed: number;
   wins: number; pnl: number; open: number; unrealised: number; skipped: number; open_since: number | null;
 };
-type SegTrade = {
+export type SegTrade = {
   acct: string; mkt: string; market: string; sym: string; side: number; setup: string; entry_t: number; exit_t: number | null;
   entry: number | null; exit: number | null; last: number | null; stop: number | null; target: number | null; qty: number;
   pnl: number; reason: string; sealed?: boolean;
@@ -139,7 +139,7 @@ export const PremiumBoardLayout = createContext(false);
  *  its study tabs' included; the same boards in another module are as before. */
 export const OptionLiveAdd = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", R1000, R1900, NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+export const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", R1000, R1900, NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, "trade_room_hourly_sell");      // TRL-10 before the Bitcoin strategies from YouTube
 STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, ...PAPER_SETS.filter((s) => s.market === "crypto").map((s) => s.source));      // paperSets.ts
@@ -156,7 +156,7 @@ STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS100), 0, ...NS_ROUNDS.map((r) => r.sour
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, TGS);      // the Top Graded Strategies just before the NIFTY Scalps of round 50, as their tabs
 // The gold studies carry their own tabs' names (1 Dec 2026), so the All gold paper accounts board reads like those tabs. A
 // study this page has no name for yet reads in words ("youtube_v2" -> "YouTube v2"), never as a raw key.
-const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping list · Version 2" : s === "youtube_delta_options" ? "Options on Delta (YouTube)" : s === "youtube_gold_100" ? "YouTube 100 Strategies" : s === "youtube_gold_50" ? "YouTube 50 Strategies" : s === "youtube_v2" ? "Version 2 · 100-channel Indian list" : s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
+export const studyLabel = (s: string) => (s === "youtube_gold_scalp" ? "Gold scalping list · Version 2" : s === "youtube_delta_options" ? "Options on Delta (YouTube)" : s === "youtube_gold_100" ? "YouTube 100 Strategies" : s === "youtube_gold_50" ? "YouTube 50 Strategies" : s === "youtube_v2" ? "Version 2 · 100-channel Indian list" : s === "youtube_gold_v2" ? "Version 2 · 100-channel gold list" : s === "youtube_index_v2" ? "Version 2 · 100-channel index option-buying list" : s === "youtube_gold" ? "Gold strategies v2 · 20 channels (21-40)" : s === "youtube_traderoom" ? "The Trade Room (new)" : s === "youtube_shortlist" ? "Channel shortlist (new)" : s === "youtube_channels20" ? "20 channels" : SOURCE_LABEL[s] ?? s.replace(/^youtube_/, "YouTube ").replace(/_/g, " "));
 
 /** The BTC Top Grades module's own boards (../btc-top-grades/page.tsx) and the Top 20 BTC Futures ones: bitcoin is all they trade, with their own costs. */
 const BTG_NOTE = "Bitcoin from Delta Exchange India: the BTCUSD perpetual's 1-minute candles. Costs as on Delta: 0.05% a market order and 0.02% a limit order, plus 18% GST; slippage 0.01%, at a stop 0.035%; funding every 8 hours.";
@@ -244,9 +244,9 @@ const REASON: Record<string, string> = { stop: "Stop", stop_gap: "Stop (gap)", b
   "time exit": "Time exit", expiry: "Expiry", "trailing stop": "Trailing stop", "3x roll": "Roll",
   "moving-average order changed": "MA order changed", "sold calls expired": "Short calls expired" };
 const STALE_DESK_MIN = 15;
-const ACTIVE = ["live", "running", "in trade"];
+export const ACTIVE = ["live", "running", "in trade"];
 
-function Pill({ state }: { state: string }) {
+export function Pill({ state }: { state: string }) {
   const s = STATE[state] ?? { label: state, cls: "idle" };
   return <span className={`sg-pill ${s.cls}`}>{s.label}</span>;
 }
@@ -346,7 +346,7 @@ function BookTrades({ acct, mkt, positions }: { acct: string; mkt: string; posit
 
 const BY_ID = new Intl.Collator("en", { numeric: true });
 
-function TradeTable({ rows, open }: { rows: SegTrade[]; open?: boolean }) {
+export function TradeTable({ rows, open, money = inr }: { rows: SegTrade[]; open?: boolean; money?: (n: number) => string }) {
   const draw = useDrawnRows(rows.length, open ? "open" : "closed");      // the first ones, the rest as you scroll (lbRows.ts)
   return (<>
     <div className="ps-scroll">
@@ -365,7 +365,7 @@ function TradeTable({ rows, open }: { rows: SegTrade[]; open?: boolean }) {
               <td>{istTime(t.entry_t)}</td><td>{price(t.entry)}</td>
               {open ? <><td>{price(t.stop)}</td><td>{price(t.target)}</td><td>{price(t.last)}</td></>
                 : <><td>{price(t.exit)}</td><td>{istTime(t.exit_t)}</td><td>{`${REASON[t.reason] ?? t.reason}${t.sealed ? "" : " (provisional)"}`}</td></>}
-              <td className={tone(t.pnl)}>{inr(t.pnl ?? 0)}</td>
+              <td className={tone(t.pnl)}>{money(t.pnl ?? 0)}</td>
             </tr>
           ))}
         </tbody>

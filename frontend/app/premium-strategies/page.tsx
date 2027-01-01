@@ -97,6 +97,7 @@ import ModuleTab, { ModuleChips } from "./ModuleTabs";
 
 // a tab's own code and lists come when it is opened (30 Dec 2026): the first tab used to wait for all of them
 const Wait = () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading…</p>;
+const OneLot = dynamic(() => import("./OneLot"), { ssr: false, loading: Wait });
 const Channels20 = dynamic(() => import("./Channels20"), { ssr: false, loading: Wait });
 const Intraday4 = dynamic(() => import("./Intraday4"), { ssr: false, loading: Wait });
 const Shortlist = dynamic(() => import("./Shortlist"), { ssr: false, loading: Wait });
@@ -112,11 +113,12 @@ const IndiaV2 = dynamic(() => import("./IndiaV2"), { ssr: false, loading: Wait }
 const Sel15Nifty50 = dynamic(() => import("./Sel15Nifty50"), { ssr: false, loading: Wait });
 const PaperLine = dynamic(() => import("./LibraryCards").then((m) => m.PaperLine), { ssr: false });
 
-type Tab = "indian" | "strongest" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
+type Tab = "indian" | "strongest" | "crypto" | "crypto1lot" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
   { id: "indian", label: "Indian Market" },
   { id: "strongest", label: "20 strongest shares (new)" },
   { id: "crypto", label: "Crypto" },
+  { id: "crypto1lot", label: "Crypto 1Lot 10X" },
   { id: "gold", label: "Gold" },
   { id: "global", label: "Forex & US" },
   { id: "live", label: "Real money · Delta gold" },
@@ -253,7 +255,7 @@ export default function PremiumStrategiesPage() {
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
   // a market tab reads its one ready-made file; the 100-channel Indian list spans every market, so it reads all four, as the other tabs do
-  const fileTab: BoardTab = tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
+  const fileTab: BoardTab = tab === "crypto1lot" ? "crypto" : tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
   const { summary, error, keptAt } = usePaperSummary(fileTab, true);
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const hgCount = (summary?.accounts ?? []).filter((a) => a.source === HG).length;
@@ -1046,6 +1048,9 @@ export default function PremiumStrategiesPage() {
             backtest: { count: "264 strategies, last 2 years", view: <Cupid264 /> },
           }] : undefined} />
       )}
+
+      {/* The Crypto tab's own paper trades at one lot and 10x (1 Jan 2027, the owner's ask): the same trades, no more and no fewer; the Crypto tab stays as it is. */}
+      {tab === "crypto1lot" && <OneLot summary={summary} error={error} />}
 
       {/* The study tabs (2 Dec 2026, the owner's ask): each opens on the live trading board of its own strategies, one chip
           per market it trades in, its write-up folded below (StudyBoards). */}

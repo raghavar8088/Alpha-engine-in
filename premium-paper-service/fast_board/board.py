@@ -1,6 +1,7 @@
 """Writes the ready-made files of the Premium Strategies page (pack.py), one a market tab, into the folder the app already serves the
 studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026). Two parts of the desk's
 status that pages of their own show go into files of their own: o_t994 the stock trade calls, o_t995 the all-time-high shares (1 Jan 2027).
+o_t996 and o_t997 are the Crypto tab's trades again at one lot and 10x (one_lot.py, 1 Jan 2027).
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
@@ -15,11 +16,13 @@ import os
 import sys
 import time
 
+import one_lot
 import pack
 
 NAME = {"indian": "o_t990", "crypto": "o_t991", "gold": "o_t992", "global": "o_t993"}
 PART = {"stock_calls": "o_t994", "ath_stocks": "o_t995"}          # pack.OTHER_MODULES: the pages read only this (boardPack.ts deskPart)
 MEMORY = "fast_board_memory.json.gz"                 # not a name the app hands out
+LOT_FILE, LOT_TRADES, LOT_MEMORY = "o_t996", "o_t997", "one_lot_memory.json.gz"
 TRIES, PAUSE = 9, 5
 FIELDS = {"_id": 0, "acct": 1, "mkt": 1, "date": 1, "pnl": 1, "open": 1, "skip": 1, "sealed": 1}
 
@@ -105,13 +108,29 @@ def write(path, data):
     os.replace(tmp, path)                             # a reader gets the old file or the new one, never half of one
 
 
+def recall(path):
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError, EOFError):
+        return {}
+
+
+def write_one_lot(db, out, status, full, at):
+    """Last, and on its own: whatever goes wrong here, the tabs' files are written already."""
+    try:
+        read = lambda ids: db.premium_trades.find({"acct": {"$in": ids}, "mkt": {"$in": list(one_lot.LOT)}}, {"_id": 0, **one_lot.FIELDS}).batch_size(5000)      # noqa: E731
+        data, trades, keep = one_lot.one_lot(status, read, {} if full else recall(os.path.join(out, LOT_MEMORY)), at)
+        for name, x, level in ((f"{LOT_TRADES}.bin", trades, 4), (f"{LOT_FILE}.bin", data, 6), (LOT_MEMORY, keep, 1)):
+            write(os.path.join(out, name), gzip.compress(json.dumps(x, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=text).encode("utf-8"), level))
+        return f"one lot {len(data['rows'])} books, not matching yet {len(data['off'])}"
+    except Exception as e:      # noqa: BLE001
+        return f"one lot NOT written: {type(e).__name__}: {e}"
+
+
 def run(db, out, full=False, now=time.time, wait=time.sleep):
     t0 = now()
-    try:
-        with gzip.open(os.path.join(out, MEMORY), "rt", encoding="utf-8") as f:
-            memory = json.load(f)
-    except (OSError, ValueError, EOFError):
-        memory = {}
+    memory = recall(os.path.join(out, MEMORY))
     accounts, status, days, read, off = collect(db, memory, wait, full)
     if not accounts or not status.get("books"):
         raise SystemExit("the desk's records are empty: the last files stay as they are")
@@ -129,7 +148,8 @@ def run(db, out, full=False, now=time.time, wait=time.sleep):
         put(key, name, {"v": 1, "at": int(now()), "part": status.get(key)})
     keep = {"opt": sorted(status.get("as_option") or []), "off": off, "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
     write(os.path.join(out, MEMORY), gzip.compress(json.dumps(keep, separators=(",", ":"), default=text).encode("utf-8"), 1))
-    return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {len(off)}, KB {size}, {now() - t0:.1f} s"
+    lots = write_one_lot(db, out, status, full, now())
+    return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {len(off)}, KB {size}, {lots}, {now() - t0:.1f} s"
 
 
 if __name__ == "__main__":

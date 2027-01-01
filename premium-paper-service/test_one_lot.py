@@ -1,0 +1,116 @@
+"""The Crypto tab's trades at one lot and 10x (fast_board/one_lot.py): the figures of a trade, the margin held, and what a run reads again."""
+import gzip
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fast_board"))
+import board  # noqa: E402
+import one_lot  # noqa: E402
+
+FEE = 0.00059
+
+
+def fut(entry, exit_, t0, t1, side=1, mkt="BTCUSD", acct="A", **k):
+    """A record as the desk writes it: its result per coin is the price's move less the fee on both sides."""
+    move = side * (exit_ - entry)
+    net = move - FEE * (entry + exit_)
+    return {"acct": acct, "mkt": mkt, "sym": mkt, "side": side, "date": "2026-12-01", "entry_t": t0, "exit_t": t1, "entry": entry, "exit": exit_, "unit": 100.0,
+            "r_net": net / 100, "r_gross": move / 100, "open": t1 is None, "sealed": True, "rate": 93.5, "reason": "x", "qty": 7, "pnl": 123.0, **k}
+
+
+def test_one_trade_is_one_lot_whatever_its_size_was():
+    f = one_lot.figures([fut(50000.0, 51000.0, 0, 100)])
+    assert f["gross"] == pytest.approx(1.0) and f["cost"] == pytest.approx(0.05959) and f["net"] == pytest.approx(0.94041)
+    assert f["held"] == f["used"] == pytest.approx(5.0)            # 0.001 BTC = $50, a tenth of it
+    assert one_lot.figures([fut(2000.0, 2100.0, 0, 100, mkt="ETHUSD")])["held"] == pytest.approx(2.0)      # 0.01 ETH = $20
+
+
+def test_margin_adds_up_only_while_positions_are_held_together():
+    after = [fut(50000.0, 50000.0, 0, 100), fut(40000.0, 40000.0, 100, 200)]
+    assert one_lot.figures(after)["held"] == pytest.approx(5.0) and one_lot.figures(after)["used"] == pytest.approx(9.0)
+    together = [fut(50000.0, 50000.0, 0, 101), fut(40000.0, 40000.0, 100, None)]
+    assert one_lot.figures(together)["held"] == pytest.approx(9.0)
+    assert one_lot.figures([fut(50000.0, 50000.0, 5, 5), fut(40000.0, 40000.0, 50, 60)])["held"] == pytest.approx(5.0)      # in and out within one candle
+
+
+def test_fall_follows_the_order_the_trades_closed():
+    up, down = fut(50000.0, 52000.0, 0, 300), fut(50000.0, 49000.0, 10, 200)
+    assert one_lot.figures([up, down])["fall"] == pytest.approx(-one_lot.net_of(down))      # the loss closed first, below the start
+    later = {**down, "exit_t": 400}
+    assert one_lot.figures([up, later])["fall"] == pytest.approx(-one_lot.net_of(down))
+    assert one_lot.figures([up])["fall"] == 0
+
+
+def test_a_trade_closed_in_parts_takes_the_records_result():
+    t = fut(50000.0, 50000.0, 0, 10)
+    t.update(r_gross=5.0, r_net=4.4)                                # half of it was sold 1,000 higher; the last part left at the entry
+    f = one_lot.figures([t])
+    assert f["gross"] == pytest.approx(0.5) and f["cost"] == pytest.approx(0.06) and f["net"] == pytest.approx(0.44)
+
+
+def test_an_option_blocks_what_its_record_says():
+    o = {**fut(400.0, 600.0, 0, 10, mkt="BTC_OPT"), "unit": 0.4, "r_net": 0.45, "r_gross": 0.5, "margin_unit": 0.4}
+    f = one_lot.figures([o])
+    assert (f["net"], f["gross"], f["held"]) == (pytest.approx(0.18), pytest.approx(0.2), pytest.approx(0.4))
+
+
+class Cursor(list):
+    def batch_size(self, _n):
+        return self
+
+
+class Desk:
+    def __init__(self, rows):
+        self.rows, self.asked = rows, []
+        self.premium_trades = self
+
+    def find(self, q, _f):
+        self.asked.append(q["acct"]["$in"])
+        return Cursor(t for t in self.rows if t["acct"] in q["acct"]["$in"] and t["mkt"] in q["mkt"]["$in"])
+
+
+def book(closed, open_=0, pnl=1.0, seg="crypto", mkt="BTCUSD"):
+    return {"mkt": mkt, "segment": seg, "closed": closed, "open": open_, "pnl": pnl, "unrealised": 0.0}
+
+
+def read(path):
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_a_run_has_every_crypto_trade_once_and_reads_only_what_changed(tmp_path):
+    desk = Desk([fut(50000.0, 51000.0, 0, 100), fut(50000.0, 51000.0, 5, 6, skip="account empty"), fut(50000.0, 49000.0, 0, 9, acct="B"),
+                 fut(4000.0, 4100.0, 0, 9, acct="B", mkt="XAUUSD"), fut(50000.0, 50500.0, 300, None, acct="C")])
+    status = {"books": {"A": [book(1)], "B": [book(1), book(1, seg="gold", mkt="XAUUSD")], "C": [book(0, 1)], "D": [book(0)]}}
+    out = str(tmp_path)
+    assert "4 books, not matching yet 0" in board.write_one_lot(desk, out, status, False, 1000)
+    f = read(tmp_path / "o_t996.bin")
+    row = {r[0]: dict(zip(f["keys"], r[1:])) for r in f["rows"]}
+    assert set(row) == {"A|BTCUSD", "B|BTCUSD", "C|BTCUSD", "D|BTCUSD"} and [row[k]["closed"] for k in sorted(row)] == [1, 1, 0, 0]
+    assert f["fx"] == 93.5 and len(f["open"]) == 1 and len(f["closed"]) == 2 and row["C|BTCUSD"]["openNet"] > 0
+    assert [len(x) for x in read(tmp_path / "o_t997.bin")["books"]["A|BTCUSD"]] == [0, 1]
+    board.write_one_lot(desk, out, status, False, 1100)
+    assert desk.asked[-1] == ["C"]                                  # it holds a position: its open result moves
+    assert read(tmp_path / "o_t996.bin")["rows"] == f["rows"]
+    board.write_one_lot(desk, out, status, True, 1200)
+    assert desk.asked[-1] == ["A", "B", "C", "D"]
+
+
+def test_trades_written_before_the_board_wait_for_it(tmp_path):
+    desk = Desk([fut(50000.0, 51000.0, 0, 100)])
+    status = {"books": {"A": [book(1)]}}
+    board.write_one_lot(desk, str(tmp_path), status, False, 1000)
+    desk.rows.append(fut(50000.0, 52000.0, 200, 300))
+    status["books"]["A"] = [book(1, pnl=1.01)]                      # read again, but the board does not count the second trade yet
+    assert "not matching yet 1" in board.write_one_lot(desk, str(tmp_path), status, False, 1100)
+    assert read(tmp_path / "o_t996.bin")["rows"][0][1] == 1
+    status["books"]["A"] = [book(2, pnl=3.0)]
+    assert "not matching yet 0" in board.write_one_lot(desk, str(tmp_path), status, False, 1200)
+    assert read(tmp_path / "o_t996.bin")["rows"][0][1] == 2
+
+
+def test_a_fault_here_never_stops_the_tabs_files(tmp_path):
+    assert board.write_one_lot(None, str(tmp_path), {"books": {"A": [book(1)]}}, False, 1).startswith("one lot NOT written")

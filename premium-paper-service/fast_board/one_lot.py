@@ -1,0 +1,134 @@
+"""The Crypto tab's own paper trades again, each at ONE LOT and 10x leverage (1 Jan 2027, the owner's ask: the tab "Crypto 1Lot 10X").
+
+No trade is added, left out or timed anew: every record the Crypto tab counts is here once, with its own entry, exit and costs. Only its
+size changes: one Delta lot (0.001 BTC, 0.01 ETH; an option position, one lot of it) instead of the lots its account's sizing rule gave.
+Pure: `figures` gets one book's records and returns dollars, `one_lot` the files o_t996 (every
+strategy's figures) and o_t997 (its trades, read when a strategy is opened); board.py writes them beside the tabs' files.
+
+    net         r_net x unit x lot: what the record made after all its costs, for one lot (r_net x unit is its result per coin)
+    gross       its exit against its entry, one lot, before fees; cost = gross - net (Delta's fees with GST, funding where it is counted)
+    margin      a future: a tenth of the position's value at the entry (10x). An option: the money the record itself says one lot blocks -
+                the whole price for a bought one, which an exchange gives no leverage on
+    held        the most margin at one moment: positions held together add up, a closed one gives its margin back first
+    fall        the deepest fall of the running total of closed trades, in the order they closed
+"""
+SEG = "crypto"
+LOT = {"BTCUSD": 0.001, "BTC_SPOT": 0.001, "ETHUSD": 0.01, "BTC_OPT": 1.0}      # what one lot is, in the record's own units
+LEVERAGE = 10
+FIELDS = {"acct": 1, "mkt": 1, "sym": 1, "side": 1, "date": 1, "entry_t": 1, "exit_t": 1, "entry": 1, "exit": 1, "last": 1, "stop": 1, "target": 1,
+          "unit": 1, "r_net": 1, "r_gross": 1, "margin_unit": 1, "reason": 1, "open": 1, "skip": 1, "sealed": 1, "rate": 1}
+NEWEST = 40
+
+
+def net_of(t):
+    return (t.get("r_net") or 0.0) * (t.get("unit") or 0.0) * LOT[t["mkt"]]
+
+
+def gross_of(t):
+    own = (t.get("r_gross") or 0.0) * (t.get("unit") or 0.0)
+    if t["mkt"] == "BTC_OPT":      # several legs can be in it: the record's own result before costs
+        return own
+    move = t["side"] * (t["exit"] - t["entry"])
+    # the two differ by the slippage that is in the prices (up to 5.2 in 10,000 of the entry); by more when the trade was closed in parts:
+    # its exit is then the last part's price, and only the record has the whole result
+    return (move if -1.5e-4 < (own - move) / t["entry"] < 5.5e-4 else own) * LOT[t["mkt"]]
+
+
+def margin_of(t):
+    if t["mkt"] == "BTC_OPT":
+        return float(t.get("margin_unit") or 0.0)
+    return t["entry"] * LOT[t["mkt"]] / LEVERAGE
+
+
+def most_held(trades):
+    at = []
+    for t in trades:
+        m, start = margin_of(t), t["entry_t"]
+        at.append((start, 1, m))
+        if not t.get("open"):
+            at.append((max(t.get("exit_t") or start, start + 1), 0, -m))
+    held = most = 0.0
+    for _, _, m in sorted(at):
+        held += m
+        most = max(most, held)
+    return most
+
+
+def figures(trades):
+    """One book's figures in dollars; `trades`: its records without the skipped signals."""
+    done = sorted((t for t in trades if not t.get("open")), key=lambda t: (t.get("exit_t") or 0, t["entry_t"]))
+    on = [t for t in trades if t.get("open")]
+    net = run = top = fall = 0.0
+    wins = 0
+    days = {}
+    for t in done:
+        p = net_of(t)
+        net += p
+        run += p
+        top = max(top, run)
+        fall = max(fall, top - run)
+        wins += p > 0
+        d = days.setdefault(t["date"], [0.0, 0, 0, 0])
+        d[0] += p
+        d[1] += 1
+        d[2] += p > 0
+        d[3] |= t.get("sealed") is False
+    open_net, gross = sum(map(net_of, on)), sum(map(gross_of, trades))      # before fees, the fees and the margins: open positions too, as the board's P&L
+    return {"closed": len(done), "wins": wins, "net": net, "gross": gross, "cost": gross - net - open_net, "open": len(on), "openNet": open_net,
+            "held": most_held(trades), "used": sum(map(margin_of, trades)), "fall": fall, "days": days}
+
+
+KEYS = ("closed", "wins", "net", "gross", "cost", "open", "openNet", "held", "used", "fall")
+SHOW = ("date", "sym", "side", "entry_t", "exit_t", "entry", "exit", "last", "stop", "target", "reason", "sealed")
+
+
+def num(x):
+    return round(x, 6) if isinstance(x, float) else x
+
+
+def line(t):
+    return [num(t.get(k)) for k in SHOW] + [num(net_of(t))]
+
+
+def one_lot(status, read, memory, at=0):
+    """(the figures' file, the trades' file, what the next run keeps). `read(ids)`: the records of those accounts. An account is read again when its book says another
+    number of trades than the last run saw, holds a position (its open result moves) or has a trade that is not final; the desk writes
+    its trades before its figures, so a book whose records do not match the board yet keeps what the last run made of it."""
+    books = {(i, b["mkt"]): b for i, bs in (status.get("books") or {}).items() for b in bs if b.get("segment") == SEG and b["mkt"] in LOT}
+    old = {tuple(k.split("|", 1)): v for k, v in (memory.get("books") or {}).items()}
+
+    def sign(b):
+        return [b.get("closed"), b.get("open"), round((b.get("pnl") or 0) - (b.get("unrealised") or 0), 2)]
+
+    todo = {k for k, b in books.items() if k not in old or old[k]["sign"] != sign(b) or b.get("open") or any(d[3] for d in old[k]["days"].values())}
+    got = {}
+    for t in read(sorted({i for i, _ in todo})) if todo else ():
+        k = (t["acct"], t["mkt"])
+        if k in todo and not t.get("skip"):
+            got.setdefault(k, []).append(t)
+    keep, off = {}, []
+    for k, b in books.items():
+        if k not in todo:
+            keep[k] = old[k]
+            continue
+        ts = got.get(k, [])
+        f = figures(ts)
+        if f["closed"] != b.get("closed") or f["open"] != b.get("open"):
+            off.append("|".join(k))
+            if k in old:
+                keep[k] = old[k]
+                continue
+        keep[k] = {"sign": sign(b), "f": [num(f[x]) for x in KEYS], "days": {d: [num(v[0]), v[1], v[2], v[3]] for d, v in f["days"].items()},
+                   "on": [line(t) for t in ts if t.get("open")],
+                   "done": [line(t) for t in sorted((t for t in ts if not t.get("open")), key=lambda t: -(t.get("exit_t") or 0))],
+                   "fx": max(((t["entry_t"], t["rate"]) for t in ts if t.get("rate")), default=None)}
+    fx = max((tuple(v["fx"]) for v in keep.values() if v.get("fx")), default=(0, None))[1]
+    dates = sorted({d for v in keep.values() for d in v["days"]})
+    place = {d: n for n, d in enumerate(dates)}
+    exit_at = SHOW.index("exit_t") + 1
+    out = {"v": 1, "at": int(at), "fx": fx, "lev": LEVERAGE, "keys": KEYS, "dates": dates, "off": off,
+           "rows": [["|".join(k), *v["f"], [x for d, p in sorted(v["days"].items()) for x in (place[d], *p)]] for k, v in keep.items()],
+           "show": ["key", *SHOW, "net"], "open": [["|".join(k), *x] for k, v in keep.items() for x in v["on"]],
+           "closed": sorted((["|".join(k), *x] for k, v in keep.items() for x in v["done"][:NEWEST]), key=lambda x: -(x[exit_at] or 0))[:400]}
+    trades = {"v": 1, "at": int(at), "show": [*SHOW, "net"], "books": {"|".join(k): [v["on"], v["done"]] for k, v in keep.items()}}
+    return out, trades, {"books": {"|".join(k): v for k, v in keep.items()}}

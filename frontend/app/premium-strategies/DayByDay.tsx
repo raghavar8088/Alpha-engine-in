@@ -44,6 +44,7 @@ export type DbdTarget = { id: string; name: string; capital: number; mkt?: strin
   // `unit` what Qty counts ("oz"). Absent: as before.
   own?: { load: () => Promise<DbdTrade[]>; source?: string; usd?: boolean; basis?: string;
     trade?: string; note?: string; tip?: string; unit?: string;
+    money?: (n: number, signed?: boolean) => string;      // its rupees with paise where they are small (1 Jan 2027, the one-lot tab)
     h12?: boolean;                       // its trade times in 12 hours (28 Dec 2026, the Telegram signals page)
     until?: string };                    // the record's last day, when it ended before today (a backtest)
   // the same module: its buttons beside Close, its own sections after the tiles (`extra`) and after the trade history
@@ -97,8 +98,9 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   const usd = (!!real && !angel) || !!own?.usd;
   const ownBasis = !real && own?.basis ? own.basis : null;
   const bt = !real && own?.trade ? own.trade : null;      // a backtest: "backtest trade"
-  const money = usd ? (n: number) => dollars(n) : inr;
-  const bal = usd ? (n: number) => dollars(n, false) : rupees;
+  const ownMoney = own?.money;
+  const money = ownMoney ? (n: number) => ownMoney(n, true) : usd ? (n: number) => dollars(n) : inr;
+  const bal = ownMoney ? (n: number) => ownMoney(n, false) : usd ? (n: number) => dollars(n, false) : rupees;
   const zero = usd ? "$0" : "₹0";
   const clock = own?.h12 ? istTime12 : istTime;
 
@@ -155,8 +157,8 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
   }, [trades, r, cap, target.id, target.mkt, markets]);
   const kind = useMemo<EqKind | undefined>(() => {
     if (real && !angel) return undefined;    // a Delta strategy: the panel's own real-money dollars and words
-    const m = (v: number, signed?: boolean) => (usd ? dollars(v, !!signed) : signed ? inr(v) : rupees(v));
-    const b$ = (b: number) => (usd ? dollars(b, false) : rupees(b));
+    const m = (v: number, signed?: boolean) => (ownMoney ? ownMoney(v, !!signed) : usd ? dollars(v, !!signed) : signed ? inr(v) : rupees(v));
+    const b$ = (b: number) => (ownMoney ? ownMoney(b, false) : usd ? dollars(b, false) : rupees(b));
     if (angel) {
       return { money: m, unit: "INR", trade: "real trade", after: "after Angel One's charges", day: "IST day", lead: "Real money",
         returnTip: (b) => (b ? `Net P&L ÷ ${b$(b)}, ${angel.lead}.` : "No capital basis to take a return on.") };
@@ -166,7 +168,7 @@ export default function DayByDay({ target, onClose }: { target: DbdTarget; onClo
         : own?.tip ? own.tip
         : ownBasis ? `Net P&L ÷ the capital basis (${b$(b)}), ${ownBasis}, with no compounding.`
           : `Net P&L ÷ the daily capital (${b$(b)}), with no compounding.`) };
-  }, [real, angel, usd, ownBasis, bt, own?.tip]);
+  }, [real, angel, usd, ownBasis, bt, own?.tip, ownMoney]);
   // "on Nifty" only where the panel is one market of the account (a Premium market tab), not where `market` is context
   const oneMarket = target.mkt ? ` on ${target.market ?? target.mkt}` : "";
   const eqWhose = real ? "this strategy's closed real trades"
