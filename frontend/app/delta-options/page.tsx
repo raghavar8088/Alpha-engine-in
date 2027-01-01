@@ -7,7 +7,7 @@
 // option orders: 1 lot = the paper's own contracts a leg (one contract is 0.001 BTC or XAUT), each strategy's lots set
 // here, leverage 10x on every contract. Each desk starts OFF; its switch (and each strategy's) is the owner's.
 // Backend: app/services/delta_options_live.py, /api/premium-paper/live/options.
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
@@ -17,6 +17,7 @@ import { dollars } from "../premium-strategies/format";
 import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
 import type { DbdTrade } from "../premium-strategies/dailyPnl";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
+import { PremiumAllButton, PremiumButton, PremiumFeed, PremiumUnder, usePremiumView } from "../delta-live/PremiumUnder";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { REAL_DELTA } from "../../components/leaderboard/lbRegistry";
 
@@ -178,6 +179,8 @@ export default function DeltaOptionsTradingPage() {
   // a strategy's View all details (its every real trade on this desk, read when opened)
   const [dbd, setDbd] = useState<DbdTarget | null>(null);
   const closeDbd = useCallback(() => setDbd(null), []);
+  // each strategy's paper row of the Premium Strategies page under its real-money row (1 Jan 2027, the owner's ask)
+  const prem = usePremiumView();
 
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
@@ -456,6 +459,8 @@ export default function DeltaOptionsTradingPage() {
           ) : null}
 
           <h3 className="dox-h">Strategies</h3>
+          {s.picks.length ? <PremiumAllButton view={prem} /> : null}
+          <PremiumFeed view={prem} rows={s.picks.map((p) => ({ acct: p.acct, mkt: p.mkt, id: p.key }))} />
           <div className="dox-card dox-scroll">
             <table className="dox-table dox-strats">
               <thead>
@@ -482,7 +487,8 @@ export default function DeltaOptionsTradingPage() {
                   const r = p.results;
                   const pb = busy === `pick:${p.key}`;
                   return (
-                    <tr key={p.key} className={p.cfg.on ? "" : "dox-row-dim"}>
+                    <Fragment key={p.key}>
+                    <tr data-fold={p.key} className={p.cfg.on ? "" : "dox-row-dim"}>
                       <td className="l dox-strat">
                         <RowPickMark pick={{ board: `delta-options|${desk}`, id: p.key, code: p.acct, name: p.name, market: DESK_INFO[desk].product, capital: r.capital_usd || null, usd: true, words: REAL_DELTA,
                           days: r.by_day, stamp: `${r.trades}|${r.open}`,
@@ -496,6 +502,7 @@ export default function DeltaOptionsTradingPage() {
                             View all details
                           </button>
                         ) : null}
+                        <PremiumButton view={prem} id={p.key} />
                       </td>
                       <td className="l">
                         <button type="button" className={`dox-mini${p.cfg.on ? " on" : ""}`} disabled={busy !== null}
@@ -531,6 +538,8 @@ export default function DeltaOptionsTradingPage() {
                         )) : <span className="dox-dim">none</span>}
                       </td>
                     </tr>
+                    {prem.on(p.key) ? <PremiumUnder under={p.key} acct={p.acct} mkt={p.mkt} /> : null}
+                    </Fragment>
                   );
                 })}
               </tbody>
