@@ -22,6 +22,7 @@ import {
   runSFBacktest,
   runSFCycle,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 25000;
 const TIMEFRAMES = ["1m", "5m", "15m", "30m", "45m", "1h", "4h", "1d"];
@@ -270,8 +271,8 @@ export default function StrategyFactoryPage() {
                     <th>Avg R</th><th>CAGR</th><th>Max DD</th><th>OOS net</th><th>Grade</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {sortByRank(rows, ranks, (r) => r.strategy_id).slice(0, 250).map((r) => (
+                <LongBody rows={sortByRank(rows, ranks, (r) => r.strategy_id).slice(0, 250)}>
+                  {(r) => (
                     <Fragment key={r.strategy_id}>
                       <tr className={`row g${r.grade}`} onClick={() => openDetail(r.strategy_id)}>
                         {ranks && <RankTd board={ranks} id={r.strategy_id} />}
@@ -296,8 +297,8 @@ export default function StrategyFactoryPage() {
                         </tr>
                       )}
                     </Fragment>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -342,8 +343,8 @@ export default function StrategyFactoryPage() {
                     <th>Risk</th><th>Unrealised</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {positions.map((p) => (
+                <LongBody rows={positions}>
+                  {(p) => (
                     <tr key={p.position_id}>
                       <td className="l dim">{p.strategy_name}</td>
                       <td className="l sym">{p.symbol}</td>
@@ -357,8 +358,8 @@ export default function StrategyFactoryPage() {
                       <td className="dim">{inr(p.risk_amount)}</td>
                       <td className={p.unrealized_pnl >= 0 ? "gain" : "loss"}>{signed(p.unrealized_pnl)}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -371,8 +372,8 @@ export default function StrategyFactoryPage() {
                     <th>Side</th><th>Gross</th><th>Costs</th><th>Net</th><th>R</th><th>Why</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {trades.slice(0, 40).map((t) => (
+                <LongBody rows={trades.slice(0, 40)}>
+                  {(t) => (
                     <tr key={t.trade_id}>
                       <td className="l dim">{new Date(t.closed_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}</td>
                       <td className="l dim">{t.strategy_name}</td>
@@ -384,8 +385,8 @@ export default function StrategyFactoryPage() {
                       <td className={t.r_realised >= 0 ? "gain" : "loss"}>{num(t.r_realised)}</td>
                       <td><span className="cat">{t.exit_reason}</span></td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}

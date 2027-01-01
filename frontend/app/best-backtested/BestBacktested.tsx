@@ -28,6 +28,7 @@ import { fetchBbClosed, fetchBbSummary, type BbBook, type BbPosition, type BbSum
 import { BEST_BT, type BtBook } from "../../lib/bestBtData";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import type { RowPick } from "../../components/leaderboard/lbRegistry";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
@@ -216,8 +217,8 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
               <th className="r">Total</th><th className="r">Per month</th>
             </tr>
           </thead>
-          <tbody>
-            {books.map((b) => (
+          <LongBody rows={books}>
+            {(b) => (
               <tr key={b.id}>
                 <td className="bb-nm"><b>{b.name}</b></td>
                 {b.bt.mon.map((v, i) => (
@@ -228,8 +229,8 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
                 <td className={`r ${tone(b.bt.net)}`} title={`${sinr0(b.bt.net)} at ${lotsOf(b.g)}`}><b>{spct(b.bt.pct, 1)}</b></td>
                 <td className={`r ${tone(b.bt.pm)}`}>{spct(b.bt.pm, 2)}</td>
               </tr>
-            ))}
-          </tbody>
+            )}
+          </LongBody>
         </table>
       </div>
       {anyUnseen && (
@@ -242,8 +243,8 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
                 <th className="r">Total</th><th className="r">Trades</th>
               </tr>
             </thead>
-            <tbody>
-              {books.map((b) => (
+            <LongBody rows={books}>
+              {(b) => (
                 <tr key={b.id}>
                   <td className="bb-nm"><b>{b.name}</b></td>
                   {b.unseen ? (
@@ -258,8 +259,8 @@ const MonthTable = memo(function MonthTable({ g }: { g: string }) {
                     </>
                   ) : <td colSpan={u.months.length + 2} className="bb-dim">no option prices for these months in the test</td>}
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       )}
@@ -336,8 +337,8 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready }:
               <th title="Days in profit as a share of the days with a closed trade"><NoSort />Win/Loss %</th>
             </tr>
           </thead>
-          <tbody>
-            {rows.map(({ b, x }) => {
+          <LongBody rows={rows}>
+            {({ b, x }) => {
               const ds = x?.by_day ?? [];
               const dc = dayCounts(ds);
               const fl = flags(b);
@@ -394,8 +395,8 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready }:
                   <td className="bb-dayc">{ds.length ? <WinLossBar days={ds} /> : "—"}</td>
                 </tr>
               );
-            })}
-          </tbody>
+            }}
+          </LongBody>
         </table>
       </div>
       <button type="button" className="bb-toggle" onClick={onToggle}>
@@ -611,8 +612,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                       <th className="r"><NoSort />Now</th><th className="r"><NoSort />{"P&L now"}</th><th><NoSort />Source</th><th><NoSort />Since</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {s.open_positions.map((p) => (
+                  <LongBody rows={s.open_positions}>
+                    {(p) => (
                       <tr key={p.id}>
                         <td><b>{names.get(p.book) ?? p.book}</b></td>
                         <td className="mono">{p.tradingsymbol}{p.contract_changed ? <div className="bb-dim">{"the version's own option"}</div> : null}</td>
@@ -623,8 +624,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                         <td className="bb-dim">{`${p.src_sym ?? p.src_key ?? "—"}${p.src_closed ? " (closed; this book holds on by its own rule)" : ""}`}</td>
                         <td>{dayTime(p.opened_at)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -636,8 +637,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                 <table className="bb-t">
                   <thead><tr><th><NoSort />Time</th><th><NoSort />Book</th><th><NoSort />Source trade</th><th><NoSort />Contract</th>
                     <th className="r"><NoSort />Price</th><th><NoSort />What happened</th></tr></thead>
-                  <tbody>
-                    {decisions.map((x, i) => (
+                  <LongBody rows={decisions}>
+                    {(x, i) => (
                       <tr key={`${x.at}-${x.book}-${i}`}>
                         <td>{hm(x.at)}</td>
                         <td><b>{x.name ?? names.get(x.book) ?? x.book}</b></td>
@@ -646,8 +647,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                         <td className="r">{px(x.price)}</td>
                         <td className={x.decision === "taken" ? "g" : ""}>{x.decision === "taken" ? "Paper trade taken" : x.decision}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -665,8 +666,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                       <th className="r"><NoSort />Charges</th><th className="r"><NoSort />Gross</th><th><NoSort />Why it closed</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {closed.map((p) => (
+                  <LongBody rows={closed}>
+                    {(p) => (
                       <tr key={p.id}>
                         <td>{dayTime(p.closed_at)}</td>
                         <td><b>{names.get(p.book) ?? p.book}</b></td>
@@ -679,8 +680,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                         <td className={`r ${tone(p.gross_pnl)}`}>{sinr(p.gross_pnl)}</td>
                         <td>{whyClosed(p.exit_reason)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}

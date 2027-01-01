@@ -18,6 +18,7 @@ import {
   fetchFactoryDeskPositions,
   fetchFactoryDeskSummary,
 } from "../lib/factoryDesks";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 const TFS = ["1m", "5m", "15m", "30m", "45m", "1h", "4h", "1d"];
@@ -192,8 +193,8 @@ export default function FactoryDeskView({ desk, dayColumns = false, subDesks = f
                   )}
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(shown, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => {
+              <LongBody rows={sortByRank(shown, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id))}>
+                {(r) => {
                   const ret = r.trades || r.open_positions
                     ? totalReturnPct(r.net_pnl, r.unrealized_pnl, summary?.per_strategy_capital) : null;
                   const avg = perDayTraded(ret, r.days_traded);
@@ -228,8 +229,8 @@ export default function FactoryDeskView({ desk, dayColumns = false, subDesks = f
                     )}
                   </tr>
                   );
-                })}
-              </tbody>
+                }}
+              </LongBody>
             </table>
           </div>
         )}
@@ -264,8 +265,8 @@ export default function FactoryDeskView({ desk, dayColumns = false, subDesks = f
                   <th>{posTab === "OPEN" ? "Opened" : "Closed"}</th>
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => {
+              <LongBody rows={positions}>
+                {(p) => {
                   const legs = p.legs ?? [];
                   const now = posTab === "OPEN" ? (p.mark_legs ?? null) : (p.exit_legs ?? null);
                   return (
@@ -290,8 +291,8 @@ export default function FactoryDeskView({ desk, dayColumns = false, subDesks = f
                       </td>
                     </tr>
                   );
-                })}
-              </tbody>
+                }}
+              </LongBody>
             </table>
           </div>
         )}

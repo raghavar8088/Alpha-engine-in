@@ -33,6 +33,9 @@ import {
   type SelectionBrief,
   type SelectionModel,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
+import AsOfNote from "../../components/AsOfNote";
+import { useLastFirst } from "../../lib/lastAnswer";
 
 const PROVEN = ["expected_move", "in_play", "volatility", "gappers", "opening_drive", "results_today"];
 const CONTEXT = ["day_change", "relative_strength", "oi_buildup", "delivery", "near_extremes", "preopen"];
@@ -96,8 +99,8 @@ function ListTable({ list, fresh }: { list: ScannerList; fresh?: Set<string> }) 
             <th>Why</th>
           </tr>
         </thead>
-        <tbody>
-          {list.rows.map((r, i) => (
+        <LongBody rows={list.rows}>
+          {(r, i) => (
             <tr key={`${r.symbol}-${i}`} className={fresh?.has(`${r.symbol}:${r.side}`) ? "fresh" : ""}>
               <td className="muted">{i + 1}</td>
               <td className="sym">
@@ -109,8 +112,8 @@ function ListTable({ list, fresh }: { list: ScannerList; fresh?: Set<string> }) 
               <td className={`r ${(r.chg_pct ?? 0) >= 0 ? "gain" : "loss"}`}>{signed(r.chg_pct, 2, "%")}</td>
               <td className="why">{r.reasons.join(" · ")}</td>
             </tr>
-          ))}
-        </tbody>
+          )}
+        </LongBody>
       </table>
     </div>
   );
@@ -159,13 +162,15 @@ export default function TodaysPlaybook() {
     }
   }, []);
 
+  const [get, asOf] = useLastFirst();      // today's last answers at once, with their time, until the new ones are here
   const loadBoard = useCallback(async () => {
-    const b = view ? await fetchSelectionSnapshot(view.date, view.time) : await fetchSelectionBoard();
-    setBoard(b);
-    if (!view) {
+    const got: { board?: ScannerBoard } = {};      // stays empty when another board was picked meanwhile
+    await get("board", `playbook|${view ? `${view.date} ${view.time}` : "live"}`, () => (view ? fetchSelectionSnapshot(view.date, view.time) : fetchSelectionBoard()),
+      (x) => { got.board = x; setBoard(x); }, { today: !view });
+    if (!view && got.board) {
       // New opening-range breaks since the last read: highlight, and notify if asked.
       const now = new Set(
-        (b.scanners.or_break?.rows ?? []).filter((r) => r.side).map((r) => `${r.symbol}:${r.side}`),
+        (got.board.scanners.or_break?.rows ?? []).filter((r) => r.side).map((r) => `${r.symbol}:${r.side}`),
       );
       if (seenBreaks.current) {
         const added = [...now].filter((k) => !seenBreaks.current!.has(k));
@@ -180,21 +185,18 @@ export default function TodaysPlaybook() {
       }
       seenBreaks.current = now;
     }
-  }, [view]);
+  }, [view, get]);
 
   // Everything except the board (which follows the live/snapshot pick on its own).
   const loadRest = useCallback(async () => {
-    const [br, md, ed, sn] = await Promise.all([
-      fetchSelectionBrief(),
-      fetchSelectionModel().catch(() => null),
-      fetchEdgeReport().catch(() => ({})),
-      fetchSelectionSnapshots().catch(() => null),
+    // each part shows when it is here, not when the slowest is
+    await Promise.all([
+      get("brief", "playbook|brief", fetchSelectionBrief, setBrief, { today: true }),
+      fetchSelectionModel().then(setModel).catch(() => setModel(null)),
+      fetchEdgeReport().then((ed) => setEdge(ed && "date" in ed ? (ed as EdgeReport) : null)).catch(() => setEdge(null)),
+      fetchSelectionSnapshots().then((sn) => setSnapDays(sn.days)).catch(() => {}),
     ]);
-    setBrief(br);
-    setModel(md);
-    setEdge(ed && "date" in ed ? (ed as EdgeReport) : null);
-    if (sn) setSnapDays(sn.days);
-  }, []);
+  }, [get]);
 
   const loadAll = useCallback(async () => {
     setBusy(true);
@@ -301,6 +303,7 @@ export default function TodaysPlaybook() {
         }
       />
       {err && <ErrorBanner message={`Couldn't load the playbook: ${err}`} />}
+      <AsOfNote at={asOf} failed={!!err} />
 
       <div className="truth">
         <strong>What this page can and cannot tell you.</strong> Which stocks will move a lot today is predictable
@@ -513,8 +516,8 @@ export default function TodaysPlaybook() {
               <tr><th>Pre-registered strategy</th><th>Status</th><th className="r">Trades</th>
                 <th className="r">Forward ₹/trade</th><th className="r">Expected ₹/trade</th><th className="r">z vs expected</th></tr>
             </thead>
-            <tbody>
-              {edge.selection.incubation.map((s) => (
+            <LongBody rows={edge.selection.incubation}>
+              {(s) => (
                 <tr key={s.strategy_id}>
                   <td>{s.strategy_id === "iv2_orb_sel30" ? "Selected ORB 30-min" : s.strategy_id === "iv2_orb_sel15" ? "Selected ORB 15-min" : s.strategy_id}</td>
                   <td>{s.status}</td>
@@ -523,8 +526,8 @@ export default function TodaysPlaybook() {
                   <td className="r">{num(s.expected_mean)}</td>
                   <td className="r">{s.z_vs_expected?.toFixed(2) ?? "–"}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         ) : (
           <div className="empty">

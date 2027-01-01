@@ -20,6 +20,7 @@ import Skeleton from "./Skeleton";
 import {
   fetchAthGate, setAthGateMode, refreshAthNse, AthGateReport, AthGateRow,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const TONE: Record<string, string> = {
   pass: "ok", warn: "warn", fail: "bad", unknown: "unk",
@@ -173,8 +174,8 @@ export default function AthGate() {
                 <th className="l">Symbol</th><th>Score</th><th className="l">Verdict</th>
                 <th>Entry</th><th>P&amp;L</th><th></th>
               </tr></thead>
-              <tbody>
-                {rows.map((r) => (
+              <LongBody rows={rows}>
+                {(r) => (
                   <Fragment key={r.symbol}>
                     <tr className={r.passed ? "" : "failing"}>
                       <td className="l sym">
@@ -213,8 +214,8 @@ export default function AthGate() {
                       </tr>
                     )}
                   </Fragment>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

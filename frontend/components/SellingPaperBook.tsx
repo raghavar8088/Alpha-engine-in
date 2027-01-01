@@ -13,6 +13,7 @@ import {
   fetchSellingBookPositions,
   fetchSellingBookSummary,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -141,8 +142,8 @@ export default function SellingPaperBook({ book }: { book: string }) {
                 <th title="expiry-day churn / identical position / money">Declined</th>
               </tr>
             </thead>
-            <tbody>
-              {sortByRank(board, ranks, (r) => r.pick).filter((r) => sd.pass(r.pick)).map((r) => (
+            <LongBody rows={sortByRank(board, ranks, (r) => r.pick).filter((r) => sd.pass(r.pick))}>
+              {(r) => (
                 <tr key={r.pick}>
                   {ranks && <RankTd board={ranks} id={r.pick} />}
                   <td style={{ textAlign: "left" }}>
@@ -169,8 +170,8 @@ export default function SellingPaperBook({ book }: { book: string }) {
                       : "—"}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -218,8 +219,8 @@ export default function SellingPaperBook({ book }: { book: string }) {
                   )}
                 </tr>
               </thead>
-              <tbody>
-                {rows.map((p) => (
+              <LongBody rows={rows}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.pick}</td>
                     <td>
@@ -252,8 +253,8 @@ export default function SellingPaperBook({ book }: { book: string }) {
                       </>
                     )}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

@@ -6,6 +6,8 @@ import GlassPanel from "../../components/GlassPanel";
 import PageHeader from "../../components/PageHeader";
 import ErrorBanner from "../../components/ErrorBanner";
 import { StrategyInfo, fetchStrategies } from "../../lib/api";
+import AsOfNote from "../../components/AsOfNote";
+import { useLastFirst } from "../../lib/lastAnswer";
 
 const CATEGORY_LABELS: Record<string, string> = {
   trend: "Trend Following",
@@ -24,12 +26,12 @@ export default function StrategiesPage() {
   const [strategies, setStrategies] = useState<StrategyInfo[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [get, asOf] = useLastFirst();
 
   useEffect(() => {
-    fetchStrategies()
-      .then(setStrategies)
+    get("list", "strategies", fetchStrategies, setStrategies)
       .catch(() => setError("Backend unreachable - is it running on port 8000?"));
-  }, []);
+  }, [get]);
 
   const categories = [...new Set(strategies.map((s) => s.category))];
   const passed = strategies.filter((s) => s.validation?.passed).length;
@@ -51,6 +53,7 @@ export default function StrategiesPage() {
         }
       />
       {error && <ErrorBanner message={error} />}
+      <AsOfNote at={asOf} failed={!!error} />
 
       {categories.map((cat) => (
         <section key={cat}>
@@ -213,6 +216,8 @@ export default function StrategiesPage() {
           grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
           gap: 14px;
         }
+        /* 847 cards: the browser lays out the ones near the screen */
+        .card-wrap { content-visibility: auto; contain-intrinsic-size: auto 190px; }
         .card-wrap :global(.panel) {
           height: 100%;
         }

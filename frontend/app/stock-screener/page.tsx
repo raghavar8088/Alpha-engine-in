@@ -41,6 +41,7 @@ import {
   runScreenerPaperCycle,
   ScreenerVolumeBoard, ScreenerPaperSummary, ScreenerPaperPositions,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 type Tab = "momentum" | "sectors" | "volume" | "patterns" | "setups" | "paper" | "chartink" | "analysis" | "athsweep" | "sources";
 const TABS: { key: Tab; label: string }[] = [
@@ -378,8 +379,8 @@ export default function StockScreenerPage() {
                       <th>Score</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {rows.map((r) => (
+                  <LongBody rows={rows}>
+                    {(r) => (
                       <tr key={r.symbol} onClick={() => openDetail(r.symbol)} className="clickable"
                         title={r.why_summary}>
                         <td className="dim">{r.rank}</td>
@@ -413,8 +414,8 @@ export default function StockScreenerPage() {
                         </td>
                         <td><b>{r.score === null ? "—" : r.score.toFixed(0)}</b></td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -507,8 +508,8 @@ export default function StockScreenerPage() {
                       <th className="l">Leader</th><th className="l">Laggard</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {sectors.sectors.map((s) => (
+                  <LongBody rows={sectors.sectors}>
+                    {(s) => (
                       <tr key={s.sector} className="clickable"
                         onClick={() => openSector(s.sector)}>
                         <td className="l"><b className="seclink">{s.sector}</b>{s.thin && <span className="thin"> thin</span>}</td>
@@ -549,8 +550,8 @@ export default function StockScreenerPage() {
                           <span className="loss">{pct(s.laggards?.[sectorHorizon]?.return_pct, 1)}</span>
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -606,8 +607,8 @@ Click for the full reason stack`,
                     <th title="Share of the sector's turnover">Weight</th>
                     <th title="Return × weight — its share of the sector's move">Contribution</th>
                     <th>Vol ×</th></tr></thead>
-                  <tbody>
-                    {sectorDetail.contributions.map((c) => (
+                  <LongBody rows={sectorDetail.contributions}>
+                    {(c) => (
                       <tr key={c.symbol} className="clickable" onClick={() => openDetail(c.symbol)}>
                         <td className="l"><b>{c.symbol}</b><div className="sub">{c.name}</div></td>
                         <td>{num(c.ltp)}</td>
@@ -616,8 +617,8 @@ Click for the full reason stack`,
                         <td className={cls(c.contribution_pp)}><b>{c.contribution_pp.toFixed(2)} pp</b></td>
                         <td>{c.volume_x === null ? "—" : `${c.volume_x.toFixed(1)}×`}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
               <div className="note small">{sectorDetail.note}</div>
@@ -692,8 +693,8 @@ Click for the full reason stack`,
                     <th>Entry</th><th>Trigger</th><th>Stop</th><th>Target</th>
                     <th>R:R</th><th>Conf</th><th className="l">Rationale</th>
                   </tr></thead>
-                  <tbody>
-                    {patterns.rows.map((p, i) => (
+                  <LongBody rows={patterns.rows}>
+                    {(p, i) => (
                       <tr key={`${p.symbol}-${p.template}-${p.timeframe}-${i}`} className="clickable"
                         onClick={() => openDetail(p.symbol)}>
                         <td className="l"><b>{p.symbol}</b></td>
@@ -710,8 +711,8 @@ Click for the full reason stack`,
                         <td className="dim">{(p.confidence * 100).toFixed(0)}%</td>
                         <td className="l sub wide">{p.rationale}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -755,8 +756,8 @@ Click for the full reason stack`,
                     <th title="Reward:risk after real Angel One charges on both legs">Net R:R</th>
                     <th>Product</th><th className="l">Why</th><th className="l">Pattern</th>
                   </tr></thead>
-                  <tbody>
-                    {setups.rows.map((s) => (
+                  <LongBody rows={setups.rows}>
+                    {(s) => (
                       <tr key={s.symbol} className={s.plan.worth_taking ? "clickable" : "clickable faded"}
                         onClick={() => openDetail(s.symbol)}
                         title={s.plan.blocked_reason || s.plan.basis}>
@@ -784,8 +785,8 @@ Click for the full reason stack`,
                             : s.plan.confirming_patterns.map((p) => `${p.pattern} (${p.state})`).join(", ")}
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -857,8 +858,8 @@ Click for the full reason stack`,
                     <th title="Where the next level is, and how that level was derived">Next target</th>
                     <th className="l">Why the volume is there</th>
                   </tr></thead>
-                  <tbody>
-                    {volume.rows.map((v) => {
+                  <LongBody rows={volume.rows}>
+                    {(v) => {
                       const sty = VOLUME_STATE_STYLE[v.state] ?? VOLUME_STATE_STYLE.unknown;
                       return (
                         <tr key={v.symbol} className="clickable" onClick={() => openDetail(v.symbol)}>
@@ -907,8 +908,8 @@ Click for the full reason stack`,
                           </td>
                         </tr>
                       );
-                    })}
-                  </tbody>
+                    }}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -963,8 +964,8 @@ Click for the full reason stack`,
                       <th title="Average multiple of the risk taken">Avg R</th>
                       <th>Costs paid</th><th>Net P&amp;L</th><th>ROI</th><DayHeads sd={familyDays} /><th>Schedule</th>
                     </tr></thead>
-                    <tbody>
-                      {sortByRank(paper.families, familyRanks, (f) => f.family).filter((f) => familyDays.pass(f.family)).map((f) => (
+                    <LongBody rows={sortByRank(paper.families, familyRanks, (f) => f.family).filter((f) => familyDays.pass(f.family))}>
+                      {(f) => (
                         <tr key={f.family}
                           className={paperFamily === f.family ? "clickable sel" : "clickable"}
                           onClick={() => setPaperFamily(paperFamily === f.family ? "" : f.family)}>
@@ -986,8 +987,8 @@ Click for the full reason stack`,
                           <DayTds sd={familyDays} id={f.family} capital={f.capital} />
                           <td className="dim">{f.product}</td>
                         </tr>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table>
                 </div>
                 <div className="note small">{paper.note}</div>
@@ -1035,8 +1036,8 @@ Click for the full reason stack`,
                       : <><th>Exit</th><th>Reason</th><th>Net P&amp;L</th><th>R</th></>}
                     <th className="l">Signal that opened it</th>
                   </tr></thead>
-                  <tbody>
-                    {paperPos.rows.map((r) => (
+                  <LongBody rows={paperPos.rows}>
+                    {(r) => (
                       <tr key={r.position_id} className="clickable" onClick={() => openDetail(r.symbol)}>
                         <td className="l"><b>{r.symbol}</b><div className="sub">{r.sector}</div></td>
                         <td className="dim">{familyLabel(cfg, r.family)}</td>
@@ -1067,8 +1068,8 @@ Click for the full reason stack`,
                         )}
                         <td className="l sub wide">{r.pattern || r.signal_reason || "—"}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -1174,8 +1175,8 @@ Click for the full reason stack`,
                     <table>
                       <thead><tr><th className="l">Pattern</th><th>TF</th><th>State</th><th>Entry</th>
                         <th>Trigger</th><th>Stop</th><th>Target</th><th>R:R</th></tr></thead>
-                      <tbody>
-                        {detail.patterns.map((p, i) => (
+                      <LongBody rows={detail.patterns}>
+                        {(p, i) => (
                           <tr key={i}>
                             <td className="l">{p.pattern}</td>
                             <td className="dim">{p.timeframe_label}</td>
@@ -1186,8 +1187,8 @@ Click for the full reason stack`,
                             <td className="gain">{num(p.target)}</td>
                             <td>{p.reward_risk === null ? "—" : `${p.reward_risk}×`}</td>
                           </tr>
-                        ))}
-                      </tbody>
+                        )}
+                      </LongBody>
                     </table>
                   </div>
                 )}

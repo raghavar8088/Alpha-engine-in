@@ -54,6 +54,7 @@ import {
   fetchPatternBookPositions,
   fetchPatternBookTrades,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 // The live books are TABS rather than a dropdown because they are separate
 // accounts, not a filter: switching replaces every number on the page.
@@ -131,8 +132,8 @@ function DailyRoiPanel({ rows, capital }: { rows: DailyRoi[]; capital: number })
         <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th style={{ textAlign: "left" }}>Date</th><th>Trades</th><th>Win %</th><th>Gross P&amp;L</th><th>Angel fees</th><th>Net P&amp;L</th><th>ROI</th></tr></thead>
-            <tbody>
-              {rows.map((d) => (
+            <LongBody rows={rows}>
+              {(d) => (
                 <tr key={d.date}>
                   <td style={{ textAlign: "left" }}>{d.date}</td>
                   <td>{d.trades}</td>
@@ -142,8 +143,8 @@ function DailyRoiPanel({ rows, capital }: { rows: DailyRoi[]; capital: number })
                   <td className={d.realized_pnl >= 0 ? "gain" : "loss"}>{d.realized_pnl >= 0 ? "+" : ""}₹{inr(d.realized_pnl)}</td>
                   <td className={d.roi_pct >= 0 ? "gain" : "loss"}>{roiPct(d.roi_pct)}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       )}
@@ -781,8 +782,8 @@ export default function IntradayStocksPage() {
                   <th>Opened</th>
                 </tr>
               </thead>
-              <tbody>
-                {status.open_positions_detail.map((p: IntradayPosition) => (
+              <LongBody rows={status.open_positions_detail}>
+                {(p: IntradayPosition) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.display_name || p.symbol}</td>
                     <td style={{ textAlign: "left", fontSize: 11 }} title={p.fill_basis || p.rationale}>{p.strategy_name}</td>
@@ -802,8 +803,8 @@ export default function IntradayStocksPage() {
                       {p.opened_at ? new Date(p.opened_at).toLocaleString() : "-"}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -856,8 +857,8 @@ export default function IntradayStocksPage() {
                   <th>Verdict</th>
                 </tr>
               </thead>
-              <tbody>
-                {scores.filter((s) => tourDays.pass(s.strategy_id)).map((s) => {
+              <LongBody rows={scores.filter((s) => tourDays.pass(s.strategy_id))}>
+                {(s) => {
                   const bar = s.t_threshold ?? status?.gate?.t_threshold ?? 1.96;
                   const clears = (s.t_stat ?? -99) >= bar;
                   const ret = returnOn(s.net_pnl, s.allocated_capital == null ? null : s.allocated_capital - s.net_pnl);
@@ -897,8 +898,8 @@ export default function IntradayStocksPage() {
                     </td>
                   </tr>
                   );
-                })}
-              </tbody>
+                }}
+              </LongBody>
             </table>
           </div>
           </>
@@ -930,8 +931,8 @@ export default function IntradayStocksPage() {
                   <th>Closed</th>
                 </tr>
               </thead>
-              <tbody>
-                {trades.map((t, i) => (
+              <LongBody rows={trades}>
+                {(t, i) => (
                   <tr key={`${t.trade_id}-${i}`}>
                     <td style={{ textAlign: "left" }}>{t.symbol}</td>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{t.strategy_name}</td>
@@ -951,8 +952,8 @@ export default function IntradayStocksPage() {
                       {t.closed_at ? new Date(t.closed_at).toLocaleString() : "-"}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -1048,8 +1049,8 @@ export default function IntradayStocksPage() {
         <div className="table-scroll">
           <table className="data-table">
             <thead><tr>{patRanks && <RankTh />}<th style={{ textAlign: "left" }}>Template</th><th>TF</th><th>Family</th><th>Style</th><th>Trades</th><th>Win %</th><th>Fees</th><th>Net P&amp;L</th><th title="Net P&L as a share of the strategy's own capital">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th><DayHeads sd={patDays} /></tr></thead>
-            <tbody>
-              {sortByRank(patBoard, patRanks, (r) => r.strategy_id).filter((r) => patDays.pass(r.strategy_id)).slice(0, 200).map((r) => (
+            <LongBody rows={sortByRank(patBoard, patRanks, (r) => r.strategy_id).filter((r) => patDays.pass(r.strategy_id)).slice(0, 200)}>
+              {(r) => (
                 <tr key={r.strategy_id}>
                   {patRanks && <RankTd board={patRanks} id={r.strategy_id} />}
                   <td style={{ textAlign: "left" }}>
@@ -1070,8 +1071,8 @@ export default function IntradayStocksPage() {
                   </>); })()}
                   <DayTds sd={patDays} id={r.strategy_id} capital={patSummary?.per_strategy_capital} />
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -1083,8 +1084,8 @@ export default function IntradayStocksPage() {
           <div className="table-scroll">
             <table className="data-table">
               <thead><tr><th style={{ textAlign: "left" }}>Template</th><th>TF</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>LTP</th><th>Target</th><th>Stop</th><th>Unrealised</th></tr></thead>
-              <tbody>
-                {patOpen.map((p) => (
+              <LongBody rows={patOpen}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{p.template}</td>
                     <td><span className="badge">{p.timeframe}</span></td>
@@ -1097,8 +1098,8 @@ export default function IntradayStocksPage() {
                     <td>₹{inr2(p.stoploss)}</td>
                     <td className={(p.unrealized_pnl ?? 0) >= 0 ? "gain" : "loss"}>{(p.unrealized_pnl ?? 0) >= 0 ? "+" : ""}₹{inr(p.unrealized_pnl)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -1221,8 +1222,8 @@ export default function IntradayStocksPage() {
               <DayHeads sd={pbDays} />
               <th title="Signals this book could not take: slots full / stock already held / share price above the per-position cap / no cash">Skipped</th>
             </tr></thead>
-            <tbody>
-              {sortByRank(active, pbRanks, (r) => r.strategy_id).filter((r) => pbDays.pass(r.strategy_id)).map((r) => (
+            <LongBody rows={sortByRank(active, pbRanks, (r) => r.strategy_id).filter((r) => pbDays.pass(r.strategy_id))}>
+              {(r) => (
                 <tr key={r.strategy_id}>
                   {pbRanks && <RankTd board={pbRanks} id={r.strategy_id} />}
                   {pbSummary?.roster && (
@@ -1251,8 +1252,8 @@ export default function IntradayStocksPage() {
                     {r.skipped_total ? r.skipped_total : "—"}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
         )}
@@ -1270,8 +1271,8 @@ export default function IntradayStocksPage() {
               <th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Family</th>
               <th>Slice</th><th>Trades</th><th>Win %</th><th>Fees</th><th>Net P&amp;L</th><th title="Net P&L as a share of the strategy's own slice">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th>
             </tr></thead>
-            <tbody>
-              {pbBoard.map((r) => (
+            <LongBody rows={pbBoard}>
+              {(r) => (
                 <tr key={r.strategy_id}>
                   <td style={{ textAlign: "left", fontSize: 11 }}>{r.template}</td>
                   <td><span className="badge">{r.timeframe}</span></td>
@@ -1286,8 +1287,8 @@ export default function IntradayStocksPage() {
                     <td>{days ?? "—"}</td><td className={toneOf(avg)}>{signedPct(avg, 3)}</td>
                   </>); })()}
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
         <div className="feed-note">
@@ -1312,8 +1313,8 @@ export default function IntradayStocksPage() {
                 <th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Symbol</th><th>Side</th>
                 <th>Qty</th><th>Entry</th><th>LTP</th><th>Target</th><th>Stop</th><th title="What the position is worth (entry × qty)">Value</th><th title="The account's money it blocks: a fifth of its value on an intraday copy at 5×, its full value on a swing copy">Margin</th><th>Unrealised</th>
               </tr></thead>
-              <tbody>
-                {pbOpen.map((p) => (
+              <LongBody rows={pbOpen}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{p.template}</td>
                     <td><span className="badge">{p.timeframe}</span></td>
@@ -1328,8 +1329,8 @@ export default function IntradayStocksPage() {
                     <td title={`${p.leverage ?? 1}×`}>₹{inr2(p.capital_deployed)}{(p.leverage ?? 1) > 1 ? ` · ${p.leverage}×` : ""}</td>
                     <td className={(p.unrealized_pnl ?? 0) >= 0 ? "gain" : "loss"}>{(p.unrealized_pnl ?? 0) >= 0 ? "+" : ""}₹{inr2(p.unrealized_pnl)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -1375,8 +1376,8 @@ export default function IntradayStocksPage() {
                 <th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Symbol</th><th>Side</th>
                 <th>Qty</th><th>Entry</th><th>Exit</th><th>Gross</th><th>Fees</th><th>Net</th><th>Why</th><th>Closed</th>
               </tr></thead>
-              <tbody>
-                {pbTrades.map((t) => (
+              <LongBody rows={pbTrades}>
+                {(t) => (
                   <tr key={t.trade_id}>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{t.template}</td>
                     <td><span className="badge">{t.timeframe}</span></td>
@@ -1391,8 +1392,8 @@ export default function IntradayStocksPage() {
                     <td><span className="badge">{t.exit_reason ?? "—"}</span></td>
                     <td style={{ fontSize: 11 }}>{new Date(t.closed_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -1499,8 +1500,8 @@ export default function IntradayStocksPage() {
                   ? <><th title="Net P&L as a share of this book's capital">Share of book</th><th title="Net P&L as a share of one slot's capital in this book, the most a trade invests">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th><DayHeads sd={liveDays} /><th title="Signals this book could not take: slots full / stock already held / share price above the per-position cap / no cash / loss breaker">Skipped</th></>
                   : <><th>Account</th><th title="Net P&L as a share of the capital this strategy invests">Return %</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Return % divided by its trading days">Avg % / trading day</th></>}
               </tr></thead>
-              <tbody>
-                {sortByRank(liveScores, liveRanks, (s) => s.strategy_id).filter((s) => liveDays.pass(s.strategy_id)).map((s) => (
+              <LongBody rows={sortByRank(liveScores, liveRanks, (s) => s.strategy_id).filter((s) => liveDays.pass(s.strategy_id))}>
+                {(s) => (
                   <tr key={s.strategy_id}>
                     {liveRanks && <RankTd board={liveRanks} id={s.strategy_id} />}
                     {liveSummary?.roster && !liveSummary?.twin && (
@@ -1537,8 +1538,8 @@ export default function IntradayStocksPage() {
                       </>
                     )}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -1583,8 +1584,8 @@ export default function IntradayStocksPage() {
           <div className="table-scroll">
             <table className="data-table">
               <thead><tr><th style={{ textAlign: "left" }}>Symbol</th><th style={{ textAlign: "left" }}>Strategy</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Reason</th><th>P&amp;L</th><th>Closed</th></tr></thead>
-              <tbody>
-                {liveTrades.map((t, i) => (
+              <LongBody rows={liveTrades}>
+                {(t, i) => (
                   <tr key={`${t.trade_id}-${i}`}>
                     <td style={{ textAlign: "left" }}>{t.symbol}</td>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{t.strategy_name}</td>
@@ -1596,8 +1597,8 @@ export default function IntradayStocksPage() {
                     <td className={t.realized_pnl >= 0 ? "gain" : "loss"}>{t.realized_pnl >= 0 ? "+" : ""}₹{inr(t.realized_pnl)}</td>
                     <td style={{ fontSize: 10.5 }}>{t.closed_at ? new Date(t.closed_at).toLocaleString() : "-"}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

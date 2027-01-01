@@ -6,14 +6,16 @@
 // `lev` picks which of the two the day columns, the curve, the P&L and the rank read. Nothing here is live and nothing can place an order.
 //
 // A row's days are in hand, so its Daily performance cell registers them itself (setRowDays) and always says "ready": the shared filter bar
-// (LeaderboardTools: search, date range, winning streak, column filters) works at once on all 501 rows, while the boxes, the calendar and the
-// curve are drawn only as a row nears the view. The first rows are drawn at once and the rest right after, so a long board opens quickly. The cell
+// (LeaderboardTools: search, date range, winning streak, column filters) works on all 501 rows, while the boxes, the calendar and the
+// curve are drawn only as a row nears the view. The first rows are drawn at once and the rest as they are needed (LongBody), so a long board opens quickly. The cell
 // names no export source, because the export server cannot read these rows: the bar shows no Export button here and the board has its own "Download CSV".
-import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { BACKTEST, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
+import LongBody from "../../components/leaderboard/LongBody";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { whenDrawn } from "../../components/leaderboard/lbRows";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk } from "../premium-strategies/RiskRank";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "../premium-strategies/dailyStrip";
@@ -131,10 +133,10 @@ const BoardRow = memo(function BoardRow({ x, lev, board, onOpen }: { x: Rec; lev
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={row.id} data-lb-name={`${row.id} ${row.name}`} data-lb-cap={String(CAPITAL)} data-lb-mkt="Delta XAUTUSD">
         <RowPickMark pick={pick} />
         <span ref={ref}>
-          {!seen ? <span className="dst-count">…</span> : days.length ? <DayStrip days={days} max={12} capital={CAPITAL} /> : <span className="dst-count">no closed trade</span>}
+          {!seen ? <span className="dst-count">…</span> : days.length ? <DayStrip days={days} max={12} capital={CAPITAL} near /> : <span className="dst-count">no closed trade</span>}
         </span>
       </td>
-      <MonthEquityTds id={x.key} label={`${row.id} ${row.name}`} days={days} capital={CAPITAL} money={inr} />
+      <MonthEquityTds id={x.key} label={`${row.id} ${row.name}`} days={days} capital={CAPITAL} money={inr} near={seen} />
       <td className="dst-num ps-pos">{c.n ? c.up : "—"}</td>
       <td className="dst-num ps-neg">{c.n ? c.down : "—"}</td>
       <td>{c.n ? <WinLossBar days={days} /> : "—"}</td>
@@ -236,8 +238,8 @@ function Latest({ recs, lev }: { recs: Rec[]; lev: 1 | 10 }) {
         <div className="ps-scroll">
           <table className="ps-table">
             <thead><tr><th>Strategy</th><th>Side</th><th>Qty (oz)</th><th>Entered (IST)</th><th>Entry</th><th>Exit</th><th>Left (IST)</th><th>Net P&amp;L</th><th>Why</th></tr></thead>
-            <tbody>
-              {list.map(({ x, i }) => {
+            <LongBody rows={list}>
+              {({ x, i }) => {
                 const t = x.row.trades[i], r = runOf(x, lev);
                 return (
                   <tr key={`${x.key}-${i}`}>
@@ -246,8 +248,8 @@ function Latest({ recs, lev }: { recs: Rec[]; lev: 1 | 10 }) {
                     <td className={tone(r.pnl[i])}>{inr(r.pnl[i])}</td><td>{t.reason}</td>
                   </tr>
                 );
-              })}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </div>
       )}
@@ -259,14 +261,11 @@ function Latest({ recs, lev }: { recs: Rec[]; lev: 1 | 10 }) {
 // ── the board ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 type Pick = "all" | "up" | "down" | "beat" | "steady";
-const FIRST = 40;                       // rows drawn at once; the rest follow without holding the page up
 const PICKS: [Pick, string][] = [["all", "All"], ["up", "In profit"], ["down", "In loss"], ["beat", "Beat the original"], ["steady", "Up in 6 or 7 months"]];
 
 export default function GbBoard({ rows, lev, setLev, what, title, rules, order = "rank" }: GbBoardProps) {
   const [pick, setPick] = useState<Pick>("all");
   const [openKey, setOpenKey] = useState<string | null>(null);
-  const [full, setFull] = useState(rows.length <= FIRST);
-  useEffect(() => { if (!full) startTransition(() => setFull(true)); }, [full]);
   const table = useRef<HTMLTableElement>(null);
   const recs = useMemo(() => recsOf(rows), [rows]);
   // each account's rank among the rows of this board, worked out once
@@ -320,7 +319,7 @@ export default function GbBoard({ rows, lev, setLev, what, title, rules, order =
   /** The rows as the table shows them now: its filters, its order, every column. */
   const download = () => {
     const trs = Array.from(table.current?.tBodies[0]?.rows ?? []).filter((tr) => !tr.hasAttribute("data-lbf-hide"));
-    const list = full ? trs.map((tr) => byKey.get(tr.dataset.gbKey ?? "")).filter((x): x is Rec => !!x) : shown;
+    const list = trs.map((tr) => byKey.get(tr.dataset.gbKey ?? "")).filter((x): x is Rec => !!x);
     const at = `at ${lev}x`;
     saveCsv(`gold_backtest_${lev}x_${list.length}_rows.csv`, ["Rank", "Tier", "Score (of 100)", "Strategy", "Name", "What it changes", "Market", "First trade", "Last trade closed",
       "Still open on 18 Dec, left out", "Trades", `Win days ${at}`, `Loss days ${at}`, `Win days (% of days with a trade) ${at}`, `Win rate (% of trades) ${at}`, `P&L (Rs) ${at}`, "Capital (Rs)",
@@ -376,7 +375,7 @@ export default function GbBoard({ rows, lev, setLev, what, title, rules, order =
           {PICKS.filter(([k]) => k !== "beat" || canBeat).map(([k, label]) => (
             <button key={k} type="button" className={`ps-chip${on === k ? " on" : ""}`} aria-pressed={on === k} onClick={() => setPick(k)}>{`${label} · ${lakhs(counts[k])}`}</button>
           ))}
-          <button type="button" className="ps-chip gbb-csv" title="Every column of the rows shown below, in their order" onClick={download}>Download CSV</button>
+          <button type="button" className="ps-chip gbb-csv" title="Every column of the rows shown below, in their order" onClick={() => { if (table.current) whenDrawn(table.current, download); }}>Download CSV</button>
         </div>
         <RiskRankNote board={board} loaded={n} total={n} failed={0} scope={n === 1 ? "on its own" : `against the other ${words(2)} on this board, at ${lev}x`} ids={ids}
           foot={(
@@ -390,7 +389,7 @@ export default function GbBoard({ rows, lev, setLev, what, title, rules, order =
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table" ref={table}>
               <Head lev={lev} />
-              <tbody>{(full ? shown : shown.slice(0, FIRST)).map((x) => <BoardRow key={x.key} x={x} lev={lev} board={board} onOpen={open} />)}</tbody>
+              <LongBody rows={shown} of={`${on}|${order}`}>{(x) => <BoardRow key={x.key} x={x} lev={lev} board={board} onOpen={open} />}</LongBody>
             </table>
           </ScrollBox>
           <p className="ps-foot"><DayLegend /></p>

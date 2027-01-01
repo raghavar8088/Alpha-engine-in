@@ -3,10 +3,12 @@
 // Backtested Results of the Cupid tab (27 Dec 2026, the owner: "show these in the cupid tab"): the 264 Equity intraday and Equity daily paper strategies, each run on the Cupid share alone
 // for two years. The board has what every board here has (filters, tick boxes, day boxes, calendars, curves, View all details). Its days are the change of the whole account, shares still
 // held included, because the best of these strategies bought once and kept the share. The file is static (cupid264Data.ts); nothing here is live.
-import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
+import LongBody from "../../components/leaderboard/LongBody";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { whenDrawn } from "../../components/leaderboard/lbRows";
 import { BACKTEST, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
 import { useWidth } from "./CupidShare";
 import { START, clockAt, endedBy, loadCx, tickTrades, type CxFile, type CxRow, type Kind } from "./cupid264Data";
@@ -16,7 +18,6 @@ import { EquitySpark } from "./EquitySpark";
 import { MONTHS, inr, rupees, tone } from "./format";
 import { useRowSeen } from "./rowSeen";
 
-const FIRST = 40;                                                // rows drawn at once; the rest follow without holding the page up
 const IN = (x: number, d = 0) => x.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 /** "+2,215.9%". */
 const pc = (x: number, d = 1) => { const r = +x.toFixed(d); return `${r > 0 ? "+" : r < 0 ? "−" : ""}${IN(Math.abs(r), d)}%`; };
@@ -215,7 +216,7 @@ const Row = memo(function Row({ r, onOpen }: { r: CxRow; onOpen: (id: string) =>
       <td data-sort={n ? (100 * r.wins) / n : ""}>{n ? `${((100 * r.wins) / n).toFixed(1)}%` : "—"}</td>
       <td className="cx-left" data-sort={n ? r.pnl : ""}>{n ? <EquitySpark id={r.id} label={label} days={r.days} capital={START} money={inr} /> : NO}</td>
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={r.id} data-lb-name={label} data-lb-cap={String(START)} data-lb-mkt="Cupid">
-        <span ref={ref}>{!n ? NO : seen ? <DayStrip days={r.days} max={12} /> : <span className="dst-count">…</span>}</span>
+        <span ref={ref}>{!n ? NO : seen ? <DayStrip days={r.days} max={12} near /> : <span className="dst-count">…</span>}</span>
       </td>
       <td className="cx-left cx-cal" data-sort={n ? monthCellKey(r.days) ?? "" : ""}>{n ? <DayMonthCell days={r.days} money={brief} /> : NO}</td>
       <td className="dst-num ps-pos">{n ? c.up : "—"}</td>
@@ -312,7 +313,6 @@ export default function Cupid264() {
   const [f, setF] = useState<CxFile | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [kind, setKind] = useState<"all" | Kind>("all");
-  const [full, setFull] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const table = useRef<HTMLTableElement>(null);
   useEffect(() => {
@@ -320,7 +320,6 @@ export default function Cupid264() {
     loadCx().then((x) => { if (live) setF(x); }).catch((e) => { if (live) setErr(e instanceof Error ? e.message : "Could not read the backtest file."); });
     return () => { live = false; };
   }, []);
-  useEffect(() => { if (f && !full) startTransition(() => setFull(true)); }, [f, full]);
   const rows = useMemo(() => (f?.rows ?? []).filter((r) => kind === "all" || r.kind === kind), [f, kind]);
   const open = useCallback((id: string) => setOpenId(id), []);
   const close = useCallback(() => setOpenId(null), []);
@@ -336,7 +335,7 @@ export default function Cupid264() {
   const download = () => {
     const by = new Map(f.rows.map((r) => [r.id, r]));
     const ids = Array.from(table.current?.tBodies[0]?.rows ?? []).filter((tr) => !tr.hasAttribute("data-lbf-hide")).map((tr) => tr.dataset.cx ?? "");
-    const list = full ? ids.map((id) => by.get(id)).filter((r): r is CxRow => !!r) : rows;
+    const list = ids.map((id) => by.get(id)).filter((r): r is CxRow => !!r);
     saveCsv(`cupid_backtest_${list.length}_strategies.csv`, [["Rank", "Strategy", "Rule", "Source", "Type", "P&L (Rs)", "Total return (%)", "Year 1 (%)", "Year 2 (%)", "Worst fall (%)", "Trades", "Win rate (% of trades)", "Short sales",
       "Kept overnight", "P&L with double costs (Rs)", "Seen before", "Notes"], ...list.map((r) => { const v = (x: number, p = 1) => (r.trades ? +x.toFixed(p) : null); return [r.rank, r.id, r.name, r.channel, TYPE[r.kind], v(r.pnl, 0),
       v(r.ret), v(r.y1), v(r.y2), v(r.fall), r.trades, v((100 * r.wins) / (r.trades || 1)), r.shorts, r.nights, r.twice == null ? null : r.twice - START, r.seen ? "yes" : "no", r.notes.join(" ")]; })]);
@@ -363,7 +362,7 @@ export default function Cupid264() {
           {([["all", "All"], ...KINDS.map((x) => [x.k, x.name])] as ["all" | Kind, string][]).map(([k, t]) => (
             <button key={k} type="button" className={`ps-chip${kind === k ? " on" : ""}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{`${t} · ${k === "all" ? f.rows.length : f.rows.filter((r) => r.kind === k).length}`}</button>
           ))}
-          <button type="button" className="ps-chip cx-csv" title="Every figure of the rows shown below, in their order" onClick={download}>Download CSV</button>
+          <button type="button" className="ps-chip cx-csv" title="Every figure of the rows shown below, in their order" onClick={() => { if (table.current) whenDrawn(table.current, download); }}>Download CSV</button>
         </div>
         <ScrollBox className="ps-scroll cx-tall">
           <table className="ps-table sg-table cx-board" ref={table}>
@@ -375,7 +374,7 @@ export default function Cupid264() {
               <th title="The change of its account on each day of a month; ‹ › for the other months">Monthly performance</th><th title="Days on which its account went up">Win days</th><th title="Days on which its account went down">Loss days</th>
               <th title="Days up as a share of the days on which its account changed">Win/Loss %</th>
             </tr></thead>
-            <tbody>{(full ? rows : rows.slice(0, FIRST)).map((r) => <Row key={r.id} r={r} onOpen={open} />)}</tbody>
+            <LongBody rows={rows} of={kind}>{(r) => <Row key={r.id} r={r} onOpen={open} />}</LongBody>
           </table>
         </ScrollBox>
         <p className="ps-foot"><DayLegend /></p>

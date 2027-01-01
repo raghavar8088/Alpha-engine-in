@@ -8,6 +8,7 @@ import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { BACKTEST, PAPER, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
+import LongBody from "../../components/leaderboard/LongBody";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
@@ -113,7 +114,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
   const pick = useMemo<RowPick>(() => ({ board: `premium-nnv-versions|${orig ? "originals" : test ? "backtest" : "paper28"}`, id: r.key, code: r.id, name: r.what, market: MARKET, capital: CAPITAL, words: test ? BACKTEST : PAPER,
     days: r.days, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, test, orig, load]);
   const c = dayCounts(r.days), k = c.n, ret = (100 * r.pnl) / CAPITAL, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0, of = WITH[r.of];
-  const strip = r.days.length ? <DayStrip days={r.days} max={boxes(r.days)} capital={CAPITAL} /> : <span className="dst-count">no trade</span>;
+  const strip = r.days.length ? <DayStrip days={r.days} max={boxes(r.days)} capital={CAPITAL} near /> : <span className="dst-count">no trade</span>;
   const days = (more: boolean) => (<>
     {more ? (
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={r.key} data-lb-name={`${r.id} ${r.what}`} data-lb-cap={String(CAPITAL)} data-lb-mkt={MARKET}>
@@ -121,7 +122,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
         <span ref={ref}>{seen ? strip : <span className="dst-count">…</span>}</span>
       </td>
     ) : <td className="dst-td">{seen ? strip : <span className="dst-count">…</span>}</td>}
-    {more && <MonthEquityTds id={r.key} label={`${r.id} ${r.what}`} days={r.days} capital={CAPITAL} money={inr} />}
+    {more && <MonthEquityTds id={r.key} label={`${r.id} ${r.what}`} days={r.days} capital={CAPITAL} money={inr} near={seen} />}
     <td className="dst-num ps-pos">{c.n ? c.up : "—"}</td>
     <td className="dst-num ps-neg">{c.n ? c.down : "—"}</td>
     <td>{c.n ? <WinLossBar days={r.days} /> : "—"}</td>
@@ -370,7 +371,7 @@ function Board({ mode }: { mode: Mode }) {
                 {m.split && <><th title={`Net P&L from ${from} to ${seenTo}: the months the changes were chosen on, so it always looks good`}>Months it was chosen on</th><th className="nvv-new" title={`Net P&L from ${newFrom} to ${to}: months the choice had not seen`}>Unseen months</th></>}
                 <th title="The money each account starts with">Capital</th><th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th>
                 <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th>{heads(false)}</tr></thead>
-              <tbody>{cut.map((r) => <Row key={r.key} r={r} m={m} test={test} orig={orig} onOpen={open} />)}</tbody>
+              <LongBody rows={cut}>{(r) => <Row key={r.key} r={r} m={m} test={test} orig={orig} onOpen={open} />}</LongBody>
             </table>
           </ScrollBox>
           {pager}

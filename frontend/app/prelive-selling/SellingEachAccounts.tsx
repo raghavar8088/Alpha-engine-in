@@ -10,6 +10,7 @@ import ErrorBanner from "../../components/ErrorBanner";
 import { apiFetch } from "../../lib/api";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { closedAndOpen, toTrade } from "../../components/leaderboard/positionTrades";
+import LongBody from "../../components/leaderboard/LongBody";
 
 export type SellingEachKey = "sf10" | "desk10";
 
@@ -169,8 +170,8 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                 <th>Not copied</th>
               </tr>
             </thead>
-            <tbody>
-              {rows.map((r) => (
+            <LongBody rows={rows}>
+              {(r) => (
                 <tr key={r.strategy_id}>
                   <td className="rank-cell" title={`#${r.picked_rank} when picked: score ${r.picked_score.toFixed(1)}, ${r.picked_trades} trades`}>
                     {r.picked_rank}<span className="dim"> · {r.picked_score.toFixed(1)}</span>
@@ -194,8 +195,8 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                     {r.skipped_total || "—"}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -228,8 +229,8 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                   <th>Parent opened</th>
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.name}</td>
                     <td style={{ textAlign: "left" }} className="dim">{p.structure}</td>
@@ -237,8 +238,8 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                     <td style={{ textAlign: "left", whiteSpace: "normal", minWidth: 280 }}>{p.skip_note ?? SKIP_LABEL[p.skip_reason ?? ""] ?? p.skip_reason}</td>
                     <td className="dim">{when(p.opened_at)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         ) : (
@@ -259,8 +260,8 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                   {posTab === "CLOSED" && <th>Closed</th>}
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.name}</td>
                     <td style={{ textAlign: "left" }} className="dim">{p.structure}</td>
@@ -276,8 +277,8 @@ export default function SellingEachAccounts({ account }: { account: SellingEachK
                     <td className="dim">{when(p.opened_at)}</td>
                     {posTab === "CLOSED" && <td className="dim" title={p.exit_reason ?? ""}>{when(p.closed_at)}</td>}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

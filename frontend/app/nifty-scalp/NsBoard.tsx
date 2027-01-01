@@ -12,7 +12,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } f
 import { createPortal } from "react-dom";
 import DayByDay, { type DbdTarget } from "../premium-strategies/DayByDay";
 import type { DbdTrade } from "../premium-strategies/dailyPnl";
-import { DayStrip, WinLossBar, dayCounts, type StripDay } from "../premium-strategies/dailyStrip";
+import { DayStrip, WinLossBar, dayCounts, useRowDays, type StripDay } from "../premium-strategies/dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../premium-strategies/EquitySpark";
 import { inr, pct, rupees, tone } from "../premium-strategies/format";
 import PsBoardStyles from "../premium-strategies/PsBoardStyles";
@@ -22,6 +22,7 @@ import { dailyFigures, sessionDates } from "../premium-strategies/tradingDays";
 import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "../premium-strategies/tradedDays";
 import { DayDetailsButton, exportSource, type StrategyDays } from "../../components/StrategyDays";
 import { lbAttrs } from "../../components/leaderboard/lbRegistry";
+import LongBody from "../../components/leaderboard/LongBody";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch, type StrategyRankBoard } from "../../lib/api";
 import type { Top10Position, Top10Summary } from "../../lib/top10Books";
@@ -265,14 +266,15 @@ function DayTdsOf({ r, more, first }: { r: NsRow; more: boolean; first: boolean 
   const days = r.days;
   const c = dayCounts(days ?? []);
   const lb = first && r.sd ? lbAttrs(r.id, exportSource(r.sd), { capital: r.capital }) : {};
+  const [cell, near] = useRowDays(days, r.capital || undefined);
   return (<>
-    <td data-sdy="1" className="sdy-td" {...(first ? { "data-lb-days": days ? "ready" : "loading" } : {})} {...lb}>
-      {days == null ? <span className="dst-count">…</span>
-        : days.length ? <DayStrip days={days} max={12} capital={r.capital || undefined} money={inr} />
-          : <span className="dst-count">no closed trade yet</span>}
+    <td ref={cell} data-sdy="1" className="sdy-td" data-sort={days ? days.length : ""} {...(first ? { "data-lb-days": days ? "ready" : "loading" } : {})} {...lb}>
+      {days?.length === 0 ? <span className="dst-count">no closed trade yet</span>
+        : days && near ? <DayStrip days={days} max={12} capital={r.capital || undefined} money={inr} near />
+          : <span className="dst-count">…</span>}
     </td>
     {more && <MonthEquityTds id={r.id} label={`${r.tag} ${r.name}`} days={days} capital={r.capital || undefined} money={inr}
-      state={days ? "ready" : "loading"} cellProps={SDY} />}
+      state={days ? "ready" : "loading"} near={near} cellProps={SDY} />}
     <td data-sdy="1" className="dst-num sdy-up">{c.n ? c.up : "—"}</td>
     <td data-sdy="1" className="dst-num sdy-down">{c.n ? c.down : "—"}</td>
     <td data-sdy="1" className="sdy-wl">{c.n ? <WinLossBar days={days ?? []} /> : "—"}</td>
@@ -391,8 +393,8 @@ export default function NsBoard({ rows, ready, loaded, total, failed = 0, desk, 
                 {dayHeads(false)}{heads("end")}<th>Open</th>
               </tr>
             </thead>
-            <tbody>
-              {shown.map((r) => {
+            <LongBody rows={shown} of={filter}>
+              {(r) => {
                 const s = states.get(r.id) ?? { st: "closed" as St, why: "" };
                 const net = r.realised + r.unrealised;
                 // the days on which it closed a trade, one for each of its boxes (28 Dec 2026); null while they are read
@@ -444,8 +446,8 @@ export default function NsBoard({ rows, ready, loaded, total, failed = 0, desk, 
                     <td>{r.open || "—"}</td>
                   </tr>
                 );
-              })}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </ScrollBox>
       </>)}

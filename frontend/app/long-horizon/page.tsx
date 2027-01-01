@@ -21,6 +21,7 @@ import {
   fetchLongHorizonTrades,
   runLongHorizonSweep,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -203,8 +204,8 @@ export default function LongHorizonPage() {
                   <th>Verdict</th>
                 </tr>
               </thead>
-              <tbody>
-                {sweep.results.map((r) => (
+              <LongBody rows={sweep.results}>
+                {(r) => (
                   <tr key={r.strategy_id}>
                     <td style={{ textAlign: "left" }}>{r.name}</td>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{r.family}</td>
@@ -224,8 +225,8 @@ export default function LongHorizonPage() {
                       )}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -248,8 +249,8 @@ export default function LongHorizonPage() {
                   <th>Opened</th>
                 </tr>
               </thead>
-              <tbody>
-                {status.open_positions_detail.map((p, i) => (
+              <LongBody rows={status.open_positions_detail}>
+                {(p, i) => (
                   <tr key={`${p.symbol}-${p.strategy_id}-${i}`}>
                     <td style={{ textAlign: "left" }}>{p.symbol}</td>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{p.strategy_name}</td>
@@ -263,8 +264,8 @@ export default function LongHorizonPage() {
                       {p.opened_at ? new Date(p.opened_at).toLocaleDateString() : "-"}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -294,8 +295,8 @@ export default function LongHorizonPage() {
                   <th>Allocated</th>
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(scores, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id)).map((s) => (
+              <LongBody rows={sortByRank(scores, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id))}>
+                {(s) => (
                   <tr key={s.strategy_id}>
                     {ranks && <RankTd board={ranks} id={s.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
@@ -315,8 +316,8 @@ export default function LongHorizonPage() {
                     <DayTds sd={sd} id={s.strategy_id} capital={s.allocated_capital - s.net_pnl} />
                     <td>₹{inr(s.allocated_capital)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -339,8 +340,8 @@ export default function LongHorizonPage() {
                   <th>Closed</th>
                 </tr>
               </thead>
-              <tbody>
-                {trades.map((t, i) => (
+              <LongBody rows={trades}>
+                {(t, i) => (
                   <tr key={`${t.trade_id}-${i}`}>
                     <td style={{ textAlign: "left" }}>{t.symbol}</td>
                     <td style={{ textAlign: "left", fontSize: 11 }}>{t.strategy_name}</td>
@@ -354,8 +355,8 @@ export default function LongHorizonPage() {
                       {t.closed_at ? new Date(t.closed_at).toLocaleString() : "-"}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

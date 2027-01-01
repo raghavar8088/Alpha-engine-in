@@ -19,6 +19,7 @@ import { G56_START } from "../premium-strategies/gold56Start";
 import { GT10_START, GT_START } from "../premium-strategies/goldTunedStart";
 import { count, FileState, istFull, MoneyTd, nameOf, NameTds, NameThs, pc, shortName, useGbFile, useRows } from "./GbShell";
 import { CAPITAL, FIRST_DAY, LAST_DAY, type BtRow, type GbFile, type GbIndex } from "./gbData";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const Loading = ({ what }: { what: string }) => <p className="ps-foot">{`Loading ${what}…`}</p>;
 const GoldTuned10 = dynamic(() => import("../premium-strategies/GoldTuned10"), { ssr: false, loading: () => <Loading what="the backtest at 10x" /> });
@@ -116,8 +117,8 @@ function Compare({ summary, index }: { summary: Summary; index: GbIndex }) {
                 <th scope="col" className="l">Paper account</th>
               </tr>
             </thead>
-            <tbody>
-              {shown.map((x) => {
+            <LongBody rows={shown}>
+              {(x) => {
                 const run = x.row.at(1);
                 const pnl = x.book ? x.book.pnl + x.book.unrealised : null;
                 const days = x.since ? Math.max(0, (now - x.since) / 86_400_000) : null;
@@ -142,8 +143,8 @@ function Compare({ summary, index }: { summary: Summary; index: GbIndex }) {
                     <td className="l">{x.acct ? x.id : <span className="gb-dim">none</span>}</td>
                   </tr>
                 );
-              })}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </div>
         {!shown.length && <p className="ps-foot">{traded ? "No paper trade yet." : "Nothing to show."}</p>}

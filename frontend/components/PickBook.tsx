@@ -24,6 +24,7 @@ import {
 } from "../lib/prelivePickBooks";
 import { RowPickMark } from "./leaderboard/RowPick";
 import { once, toTrade } from "./leaderboard/positionTrades";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -212,8 +213,8 @@ export default function PickBook({ book, refreshKey = 0 }: { book: PickBookKey; 
                 <th title="Signals this account could not take, by reason">Skipped</th>
               </tr>
             </thead>
-            <tbody>
-              {shown.map((r) => (
+            <LongBody rows={shown}>
+              {(r) => (
                 <tr key={r.key}>
                   <td className="rank-cell" title={r.picked_from
                     ? `#${r.picked_rank} in this list. Picked from ${r.picked_from}`
@@ -245,8 +246,8 @@ export default function PickBook({ book, refreshKey = 0 }: { book: PickBookKey; 
                     {r.skipped_total || "—"}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
         )}
@@ -286,8 +287,8 @@ export default function PickBook({ book, refreshKey = 0 }: { book: PickBookKey; 
                   {posTab === "CLOSED" && <th>Closed</th>}
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.strategy_name}</td>
                     <td style={{ textAlign: "left" }} className="dim">{p.label || p.symbol}</td>
@@ -303,8 +304,8 @@ export default function PickBook({ book, refreshKey = 0 }: { book: PickBookKey; 
                     <td className="dim">{when(p.opened_at)}</td>
                     {posTab === "CLOSED" && <td className="dim" title={p.exit_reason ?? ""}>{when(p.closed_at)}</td>}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

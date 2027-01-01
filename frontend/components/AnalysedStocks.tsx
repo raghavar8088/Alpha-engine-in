@@ -26,6 +26,7 @@ import {
   fetchAthRegister, expandAthRegister,
   AthUniverseSnapshot, AthUniverseRowFull, AthRegisterCoverage, AthExpandStatus,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const PILLAR_LABEL: Record<string, string> = {
   trend: "Trend", momentum: "Momentum", volume: "Volume & delivery",
@@ -380,12 +381,12 @@ export default function AnalysedStocks() {
                     <Th k="r6m" sort={sort} setSort={setSort} numeric>6m</Th>
                     <th className="l">Why</th><th></th>
                   </tr></thead>
-                  <tbody>
-                    {rows.map((r) => (
+                  <LongBody rows={rows}>
+                    {(r) => (
                       <Row key={r.symbol} r={r} open={open === r.symbol}
                         toggle={() => setOpen(open === r.symbol ? null : r.symbol)} />
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}

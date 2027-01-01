@@ -47,6 +47,7 @@ import {
   runCommodityLab,
   setCommodityKillSwitch,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 // top2L / top10L: the Top-10 paper books (2026-10-27) - the record's ten best by Rank, on whole lots.
 // top5 / top5_10 / top10_15 / top15_20: the rank-band paper accounts (2026-11-12) - five strategies each, Rs 10 lakh a strategy.
@@ -239,8 +240,8 @@ export default function CommodityPage() {
               <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th className="l">Contract</th><th className="l">Pattern</th><th>TF</th><th>Side</th><th>Entry</th><th>LTP</th><th>Target</th><th>Stop</th><th>Bars</th><th>Unrealised</th></tr></thead>
-                  <tbody>
-                    {positions.map((p) => (
+                  <LongBody rows={positions}>
+                    {(p) => (
                       <tr key={p.position_id}>
                         <td className="l sym">{p.symbol}<span className="dim"> {p.display_name?.split("-")[1] ?? ""}</span></td>
                         <td className="l dim">{p.pattern}</td>
@@ -253,8 +254,8 @@ export default function CommodityPage() {
                         <td className="dim">{p.bars_held}/{p.max_hold_bars}</td>
                         <td className={tone(p.unrealized_pnl)}>{signed(p.unrealized_pnl)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -265,8 +266,8 @@ export default function CommodityPage() {
               <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th className="l">Contract</th><th className="l">Pattern</th><th>TF</th><th>Side</th><th>Entry</th><th>Exit</th><th>Gross</th><th>Costs</th><th>Net</th><th>Why</th><th>Closed</th></tr></thead>
-                  <tbody>
-                    {trades.map((t) => (
+                  <LongBody rows={trades}>
+                    {(t) => (
                       <tr key={t.trade_id}>
                         <td className="l sym">{t.symbol}</td>
                         <td className="l dim">{t.pattern}</td>
@@ -280,8 +281,8 @@ export default function CommodityPage() {
                         <td><span className="cat">{t.exit_reason}</span></td>
                         <td className="dim">{new Date(t.closed_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -358,8 +359,8 @@ function RecordTable({ rows, label, extra, retired }: { rows: CmdRecordRow[]; la
             {extra && <><th>All trades</th><th>All · net</th></>}
           </tr>
         </thead>
-        <tbody>
-          {rows.map((r) => {
+        <LongBody rows={rows}>
+          {(r) => {
             const k = String(r.key);
             const a = allBy.get(k);
             return (
@@ -376,8 +377,8 @@ function RecordTable({ rows, label, extra, retired }: { rows: CmdRecordRow[]; la
                 {extra && <><td className="dim">{a ? a.trades.toLocaleString("en-IN") : "-"}</td><td className={`${tone(a?.net_bp)}`}>{bp(a?.net_bp)}</td></>}
               </tr>
             );
-          })}
-        </tbody>
+          }}
+        </LongBody>
       </table>
       <style jsx>{`
         .ret { margin-left: 8px; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--loss-dim); color: var(--loss); text-transform: uppercase; }
@@ -447,8 +448,8 @@ function StrategyRecords({ rows, capital }: { rows: CmdRecords["strategies"]; ca
       <div className="table-scroll">
         <table className="data-table">
           <thead><tr>{ranks && <RankTh />}<th className="l">Strategy</th><th>TF</th><th>Trades</th><th>Net / trade</th><th>95% range</th><th>t</th><th>Before costs</th><th>Direction</th><th>Net ₹</th><DayHeads sd={sd} /></tr></thead>
-          <tbody>
-            {shown.filter((r) => sd.pass(r.strategy_id)).slice(0, 150).map((r) => (
+          <LongBody rows={shown.filter((r) => sd.pass(r.strategy_id)).slice(0, 150)}>
+            {(r) => (
               <Fragment key={r.strategy_id}>
                 <tr className={r.retired ? "retired" : ""}>
                   {ranks && <RankTd board={ranks} id={r.strategy_id} />}
@@ -466,8 +467,8 @@ function StrategyRecords({ rows, capital }: { rows: CmdRecords["strategies"]; ca
                   <DayTds sd={sd} id={r.strategy_id} capital={capital} />
                 </tr>
               </Fragment>
-            ))}
-          </tbody>
+            )}
+          </LongBody>
         </table>
       </div>
       <style jsx>{`
@@ -554,10 +555,10 @@ function MarketTab({ market, coverage }: { market: CmdMarket; coverage: Commodit
           <div className="table-scroll">
             <table className="data-table">
               <thead><tr><th className="l">Symbol</th>{coverage.native_timeframes.map((t) => <th key={t}>{t}</th>)}<th>Latest bar (IST)</th></tr></thead>
-              <tbody>{coverage.symbols.map((s) => (
+              <LongBody rows={coverage.symbols}>{(s) => (
                 <tr key={s}><td className="l sym">{s}</td>{coverage.native_timeframes.map((t) => <td key={t}>{coverage.bars[s]?.[t] ?? 0}</td>)}
                   <td className="dim">{coverage.latest_bar_ist[s] ? new Date(coverage.latest_bar_ist[s] as string).toLocaleString("en-IN") : "-"}</td></tr>
-              ))}</tbody>
+              )}</LongBody>
             </table>
           </div>
         </GlassPanel>

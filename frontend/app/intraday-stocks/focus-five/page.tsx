@@ -6,6 +6,7 @@ import PageHeader from "../../../components/PageHeader";
 import { fetchFocusSnapshot, type FocusSnapshot } from "../../../lib/intradayFocus";
 import { RankNote, RankTd, RankTh, rankDays, sortByRank, useStrategyRanks } from "../../../components/StrategyRank";
 import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "../../../components/StrategyDays";
+import LongBody from "../../../components/leaderboard/LongBody";
 
 const rupees = (value: number) => new Intl.NumberFormat("en-IN", {
   style: "currency", currency: "INR", maximumFractionDigits: 2,
@@ -107,7 +108,7 @@ export default function FocusFivePage() {
         <div className="table-scroll"><table>
           <caption>Strategy performance since {data.started_at ? `${stamp(data.started_at)} IST` : "engine startup (not started)"}. Each return is on ₹10 lakh.</caption>
           <thead><tr>{ranks && <RankTh />}<th>Strategy / timeframe</th><th>Allocation</th><th>Equity</th><th>Available cash</th><th>Net return</th><th title="Sessions on which it closed at least one trade">Trading days</th><th title="Net return divided by its trading days">Avg % / trading day</th><DayHeads sd={sd} /><th>Closed trades</th><th>Win rate</th><th>Open</th></tr></thead>
-          <tbody>{sortByRank(data.strategies, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id)).map(s => <tr key={s.strategy_id}>
+          <LongBody rows={sortByRank(data.strategies, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id))}>{s => <tr key={s.strategy_id}>
             {ranks && <RankTd board={ranks} id={s.strategy_id} />}
             <td><strong>{s.name}</strong><small>{s.timeframe === "1h" ? "1 hour" : "45 minutes"} · Paper / unvalidated</small>
               <DayDetailsButton sd={sd} id={s.strategy_id} name={`${s.name} · ${s.timeframe}`} market="Five-Strategy Desk"
@@ -119,7 +120,7 @@ export default function FocusFivePage() {
             </>); })()}
             <DayTds sd={sd} id={s.strategy_id} capital={s.initial_capital} />
             <td>{s.trades}</td><td>{s.trades ? `${(s.win_rate * 100).toFixed(1)}%` : "—"}</td><td>{s.open_positions} / {data.slots_per_strategy}</td>
-          </tr>)}</tbody>
+          </tr>}</LongBody>
         </table></div>
       </section>
 
@@ -142,22 +143,22 @@ export default function FocusFivePage() {
         {view === "open" && (positions.length ? <div className="table-scroll"><table>
           <caption>Open paper positions. Return is estimated net liquidation P&amp;L divided by position entry value.</caption>
           <thead><tr><th>Stock / strategy</th><th>Side</th><th>Shares</th><th>Entry</th><th>Last price</th><th>Stop</th><th>Target</th><th>Net return</th></tr></thead>
-          <tbody>{positions.map(p => <tr key={p.position_id}><td><strong>{p.symbol}</strong><small>{p.strategy_name}</small></td><td>{p.side === "BUY" ? "LONG" : "SHORT"}</td>
+          <LongBody rows={positions}>{p => <tr key={p.position_id}><td><strong>{p.symbol}</strong><small>{p.strategy_name}</small></td><td>{p.side === "BUY" ? "LONG" : "SHORT"}</td>
             <td>{p.qty}</td><td>{rupees(p.entry_price)}</td><td>{rupees(p.ltp)}<small>{p.price_status}</small></td><td>{rupees(p.stoploss)}</td><td>{rupees(p.target)}</td>
-            <td className={tone(p.return_pct)}>{percent(p.return_pct)}<small>{rupees(p.unrealized_pnl)}</small></td></tr>)}</tbody>
+            <td className={tone(p.return_pct)}>{percent(p.return_pct)}<small>{rupees(p.unrealized_pnl)}</small></td></tr>}</LongBody>
         </table></div> : <div className="empty">No open positions in this view. The engine waits for a qualifying closed-bar signal and fresh real-market quotes.</div>)}
         {view === "closed" && (trades.length ? <div className="table-scroll"><table>
           <caption>Most recent 100 closed paper trades across the desk, filtered by strategy. Trade return is on the position’s entry value.</caption>
           <thead><tr><th>Stock / strategy</th><th>Side</th><th>Shares</th><th>Entry → exit</th><th>Charges</th><th>Net return</th><th>Exit reason</th><th>Closed (IST)</th></tr></thead>
-          <tbody>{trades.map(t => <tr key={t.position_id}><td><strong>{t.symbol}</strong><small>{t.strategy_name}</small></td><td>{t.side === "BUY" ? "LONG" : "SHORT"}</td><td>{t.qty}</td>
+          <LongBody rows={trades}>{t => <tr key={t.position_id}><td><strong>{t.symbol}</strong><small>{t.strategy_name}</small></td><td>{t.side === "BUY" ? "LONG" : "SHORT"}</td><td>{t.qty}</td>
             <td>{rupees(t.entry_price)} → {rupees(t.exit_price)}</td><td>{rupees(t.fees)}</td><td className={tone(t.return_pct)}>{percent(t.return_pct)}<small>{rupees(t.realized_pnl)}</small></td>
-            <td>{t.exit_reason.replaceAll("_", " ")}</td><td>{stamp(t.closed_at)}</td></tr>)}</tbody>
+            <td>{t.exit_reason.replaceAll("_", " ")}</td><td>{stamp(t.closed_at)}</td></tr>}</LongBody>
         </table></div> : <div className="empty">No closed trades in this view. Past tournament results are intentionally excluded from these new accounts.</div>)}
         {view === "daily" && (data.daily.length ? <div className="table-scroll"><table>
           <caption>Latest 90 recorded days, all five strategies. Daily realized return is on ₹50 lakh starting desk capital.</caption>
           <thead><tr><th>Date (IST)</th><th>Trades</th><th>Gross P&amp;L</th><th>Charges</th><th>Net P&amp;L</th><th>Daily return</th></tr></thead>
-          <tbody>{data.daily.map(d => <tr key={d.date}><td>{d.date}</td><td>{d.trades}</td><td>{rupees(d.gross_pnl)}</td><td>{rupees(d.fees)}</td>
-            <td className={tone(d.realized_pnl)}>{rupees(d.realized_pnl)}</td><td className={tone(d.return_pct)}>{percent(d.return_pct)}</td></tr>)}</tbody>
+          <LongBody rows={data.daily}>{d => <tr key={d.date}><td>{d.date}</td><td>{d.trades}</td><td>{rupees(d.gross_pnl)}</td><td>{rupees(d.fees)}</td>
+            <td className={tone(d.realized_pnl)}>{rupees(d.realized_pnl)}</td><td className={tone(d.return_pct)}>{percent(d.return_pct)}</td></tr>}</LongBody>
         </table></div> : <div className="empty">Daily returns appear after the first position closes.</div>)}
       </section>
       <footer>{data.cost_note} Snapshot: {stamp(data.updated_at)} IST. Refreshes every 30 seconds while this page is visible.</footer>

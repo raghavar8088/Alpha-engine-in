@@ -17,6 +17,7 @@ import {
   type IIStrategy,
 } from "../../lib/indexIntradayApi";
 import { INDEXES, INDEX_LABEL, StatusTag, bp, dash, frac, num, paramText, tone } from "./ui";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const SORTS: [string, string][] = [
   ["sv_sharpe", "Sharpe, 2016–23"],
@@ -182,8 +183,14 @@ export default function StrategyDashboard({
                 <th className="l" />
               </tr>
             </thead>
-            <tbody>
-              {finalists.map((s) => {
+            <LongBody rows={finalists} after={!finalists.length && (
+                <tr>
+                  <td className="l empty" colSpan={11}>
+                    {families.length ? "No variant survived validation." : "Loading…"}
+                  </td>
+                </tr>
+              )}>
+              {(s) => {
                 const t = s.stage3;
                 return (
                   <tr key={s.id} className="click" onClick={() => show(s.id)}>
@@ -219,15 +226,8 @@ export default function StrategyDashboard({
                     </td>
                   </tr>
                 );
-              })}
-              {!finalists.length && (
-                <tr>
-                  <td className="l empty" colSpan={11}>
-                    {families.length ? "No variant survived validation." : "Loading…"}
-                  </td>
-                </tr>
-              )}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </div>
         <p className="foot">
@@ -255,8 +255,8 @@ export default function StrategyDashboard({
                 <th className="l">Where it stopped</th>
               </tr>
             </thead>
-            <tbody>
-              {families.map((f) => (
+            <LongBody rows={families}>
+              {(f) => (
                 <tr key={f.family}>
                   <td className="l strong">{f.label}</td>
                   <td>{f.variants}</td>
@@ -274,8 +274,8 @@ export default function StrategyDashboard({
                   </td>
                   <td className="l muted wrap">{f.best?.failed ?? dash}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -348,8 +348,14 @@ export default function StrategyDashboard({
                 <th className="l" />
               </tr>
             </thead>
-            <tbody>
-              {rows.map((s) => {
+            <LongBody rows={rows} after={!rows.length && (
+                <tr>
+                  <td className="l empty" colSpan={11}>
+                    No variant matches.
+                  </td>
+                </tr>
+              )}>
+              {(s) => {
                 const on = deps.find((d) => d.sid === s.id);
                 return (
                   <tr key={s.id} className="click" onClick={() => show(s.id)}>
@@ -386,15 +392,8 @@ export default function StrategyDashboard({
                     </td>
                   </tr>
                 );
-              })}
-              {!rows.length && (
-                <tr>
-                  <td className="l empty" colSpan={11}>
-                    No variant matches.
-                  </td>
-                </tr>
-              )}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </div>
         {rows.length < matched && (

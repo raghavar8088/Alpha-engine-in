@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Any, RATING_CLASS, STAGE_SHORT, day, fetchEvents, fmt, inr, pct, signClass, stageClass } from "../../lib/bullRun";
 import { Bars } from "./charts";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const RATING_ORDER = ["Exceptional", "Excellent", "Very Strong", "Strong", "Good", "Moderate", "Average", "Weak"];
 
@@ -19,15 +20,15 @@ function TopList({ title, rows, valueLabel, go }: { title: string; rows: Any[]; 
       {rows?.length ? (
         <table className="brs-mini">
           <thead><tr><th>Stock</th><th>Stage</th><th>{valueLabel}</th><th>Overall</th><th>Price</th></tr></thead>
-          <tbody>
-            {rows.map((r: Any) => (
+          <LongBody rows={rows}>
+            {(r: Any) => (
               <tr key={r.symbol}>
                 <td><Link href={`/bull-run-stocks/${encodeURIComponent(r.symbol)}`}><b>{r.symbol}</b></Link> <span className="faint">{(r.name ?? "").slice(0, 24)}</span></td>
                 <td><span className={`badge ${stageClass(r.stage)}`}>{STAGE_SHORT[r.stage] ?? "—"}</span></td>
                 <td>{fmt(r.value, 0)}</td><td>{fmt(r.overall, 0)}</td><td>{inr(r.close)}</td>
               </tr>
-            ))}
-          </tbody>
+            )}
+          </LongBody>
         </table>
       ) : <p className="note">None right now.</p>}
       <button className="linkish" onClick={() => go("qualified")}>Open the full leaderboard →</button>
@@ -153,13 +154,13 @@ export default function Dashboard({ s, go, backtest }: { s: Any; go: (tab: strin
           <div className="brs-scroll">
             <table className="brs-mini">
               <thead><tr><th>Day</th><th>Stock</th><th>Change</th><th>Detail</th><th>Overall</th><th>Price</th></tr></thead>
-              <tbody>{events.slice(0, 200).map((e, i) => (
+              <LongBody rows={events.slice(0, 200)}>{(e, i) => (
                 <tr key={`${e.sym}-${e.kind}-${i}`}>
                   <td>{day(e.day)}</td>
                   <td><Link href={`/bull-run-stocks/${encodeURIComponent(e.sym)}`}><b>{e.sym}</b></Link></td>
                   <td>{e.label}</td><td className="faint">{e.detail ?? ""}</td><td>{fmt(e.overall, 0)}</td><td>{inr(e.close)}</td>
                 </tr>
-              ))}</tbody>
+              )}</LongBody>
             </table>
           </div>
         )}

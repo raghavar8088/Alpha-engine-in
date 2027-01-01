@@ -19,6 +19,7 @@ import {
   Top10Summary,
   fetchPickedAccounts,
 } from "../../lib/top10Books";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -300,8 +301,8 @@ export default function PickedAccounts({ group, initial }: { group: PickedGroup;
                   <th>₹10 lakh account</th>
                 </tr>
               </thead>
-              <tbody>
-                {pairs.map((p) => {
+              <LongBody rows={pairs}>
+                {(p) => {
                   const s = p.small ?? p.large;
                   const names = s?.pick_names ?? [];
                   return (
@@ -323,8 +324,8 @@ export default function PickedAccounts({ group, initial }: { group: PickedGroup;
                       <td><AccountCell s={p.large} on={sel === p.large?.book} onPick={pick} /></td>
                     </tr>
                   );
-                })}
-              </tbody>
+                }}
+              </LongBody>
             </table>
           </div>
         )}

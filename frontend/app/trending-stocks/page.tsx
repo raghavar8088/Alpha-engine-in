@@ -33,6 +33,7 @@ import {
   runTSValidation,
   setTSBasket,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 25000;
 const TIMEFRAMES = ["1m", "5m", "15m", "30m", "45m", "1h", "4h", "1d"];
@@ -385,8 +386,8 @@ export default function TrendingStocksPage() {
                       <th>Open</th><th className="l">Status</th><th className="l" />
                     </tr>
                   </thead>
-                  <tbody>
-                    {basket.map((b) => (
+                  <LongBody rows={basket}>
+                    {(b) => (
                       <Fragment key={b.symbol}>
                         <tr className="row" onClick={() => openResearch(b.symbol)}>
                           <td className="l sym">{b.symbol}<div className="small dim">{b.name}</div></td>
@@ -425,8 +426,8 @@ export default function TrendingStocksPage() {
                           </tr>
                         )}
                       </Fragment>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -619,8 +620,8 @@ export default function TrendingStocksPage() {
                       <th>Grade</th><th className="l">Status</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {sortByRank(rows, ranks, (r) => r.strategy_id).slice(0, 250).map((r) => (
+                  <LongBody rows={sortByRank(rows, ranks, (r) => r.strategy_id).slice(0, 250)}>
+                    {(r) => (
                       <Fragment key={r.strategy_id}>
                         <tr className={`row g${r.grade ?? "x"}`} onClick={() => openDetail(r.strategy_id)}>
                           {ranks && <RankTd board={ranks} id={r.strategy_id} />}
@@ -654,8 +655,8 @@ export default function TrendingStocksPage() {
                           </tr>
                         )}
                       </Fragment>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -819,8 +820,8 @@ function PositionTable({ rows, expanded, setExpanded, live }: {
             <th>{live ? "Unrealised" : "Realised"}</th><th>Pillars</th>
           </tr>
         </thead>
-        <tbody>
-          {rows.map((p) => {
+        <LongBody rows={rows} of={live ? "open" : "closed"}>
+          {(p) => {
             const pnl = live ? p.unrealized_pnl : p.realized_pnl;
             return (
               <Fragment key={p.position_id}>
@@ -846,8 +847,8 @@ function PositionTable({ rows, expanded, setExpanded, live }: {
                 )}
               </Fragment>
             );
-          })}
-        </tbody>
+          }}
+        </LongBody>
       </table>
       <style jsx>{`
         .table-scroll { overflow-x: auto; }

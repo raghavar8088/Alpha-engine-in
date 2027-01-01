@@ -6,6 +6,9 @@ import GlassPanel from "../../components/GlassPanel";
 import ErrorBanner from "../../components/ErrorBanner";
 import {
   refreshing, BullishStockRow, BullishStocksScreen, fetchBullishStocks } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
+import AsOfNote from "../../components/AsOfNote";
+import { useLastFirst } from "../../lib/lastAnswer";
 
 const INDICES = [
   { key: "nifty50", label: "Nifty 50" },
@@ -132,18 +135,19 @@ export default function BullishStocksPage() {
   const [filter, setFilter] = useState("");
   const [fnoOnly, setFnoOnly] = useState(false);
   const [sort, setSort] = useState<SortState>(null);
+  const [get, asOf] = useLastFirst();      // this read takes 500 live quotes: some ten seconds
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      setData(await fetchBullishStocks(index, !bullishOnly));
+      await get("screen", `bullish|${index}|${bullishOnly}`, () => fetchBullishStocks(index, !bullishOnly), setData);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to run the bullish screen");
     } finally {
       setLoading(false);
     }
-  }, [index, bullishOnly]);
+  }, [index, bullishOnly, get]);
 
   const [isRefreshing, setIsRefreshing] = useState(false);
   const handleRefresh = useCallback(async () => {
@@ -196,6 +200,7 @@ export default function BullishStocksPage() {
         subtitle="Stocks in a sustained uptrend — making higher highs and higher lows, pressed against their all-time high, and holding above the 9 EMA for a month or more, with the 50/200 DMA stack, RSI, MACD, volume and relative strength confirming, and revenue growth, margins, debt, ROE and institutional holding checked underneath. Plan on every row: enter at the live price, 10% stop, 10% first target, and trail the stop 10% below the running high."
       />
 
+      <AsOfNote at={asOf} failed={!!error} />
       <div className="controls">
         <div className="index-tabs">
           {INDICES.map((ix) => (
@@ -291,8 +296,8 @@ export default function BullishStocksPage() {
                   })}
                 </tr>
               </thead>
-              <tbody>
-                {rows.map((r) => (
+              <LongBody rows={rows}>
+                {(r) => (
                   <tr key={r.symbol} className={`${r.fno_enabled ? "fno" : ""}${r.qualified ? " qualified" : ""}`}>
                     <td style={{ textAlign: "left" }}>
                       <div className="stock-cell">
@@ -354,8 +359,8 @@ export default function BullishStocksPage() {
                     <td className="plan gain">₹{inr(r.target)}</td>
                     <td className="plan">₹{inr(r.trail_stop)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

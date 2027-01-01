@@ -34,6 +34,7 @@ import {
 } from "../../lib/nseRatings";
 import TvExport from "./TvExport";
 import { TvItem } from "./tradingview";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const GREY = "#8a8a99";
 const PAGE_SIZES = [25, 50, 100, 200];
@@ -1109,8 +1110,16 @@ export default function NseRatingsTab() {
                 ))}
               </tr>
             </thead>
-            <tbody>
-              {rows.map((r) => (
+            <LongBody rows={rows} after={!rows.length && !loading && (
+                <tr>
+                  <td colSpan={visible.length} className="nsr-empty">
+                    {counts.listed === 0 || !summary
+                      ? "The table is being built: the refresher reads NSE's company list, results meetings and prices, then fills rows from the ratings already stored."
+                      : "No stock matches these filters."}
+                  </td>
+                </tr>
+              )}>
+              {(r) => (
                 <tr key={r.symbol} tabIndex={0}
                   className={r.ovr_status === "insufficient" ? "nsr-row-ins" : ""}
                   onClick={() => setOpenSym(r.symbol)}
@@ -1123,17 +1132,8 @@ export default function NseRatingsTab() {
                   aria-label={`Open the analysis of ${r.name || r.symbol}`}>
                   {visible.map((c) => cell(r, c))}
                 </tr>
-              ))}
-              {!rows.length && !loading && (
-                <tr>
-                  <td colSpan={visible.length} className="nsr-empty">
-                    {counts.listed === 0 || !summary
-                      ? "The table is being built: the refresher reads NSE's company list, results meetings and prices, then fills rows from the ratings already stored."
-                      : "No stock matches these filters."}
-                  </td>
-                </tr>
               )}
-            </tbody>
+            </LongBody>
           </table>
         </div>
 

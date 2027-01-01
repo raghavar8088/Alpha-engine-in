@@ -21,6 +21,7 @@ import CallView from "./CallView";
 import Results from "./Results";
 import { ActionChip, HorizonChip, Icon, Mark, Move, NoSort, Seg, Track } from "./parts";
 import Styles from "./styles";
+import LongBody from "../../components/leaderboard/LongBody";
 
 type View = "open" | "part" | "closed" | "results";
 type Sub = "done" | "sales" | "void";
@@ -170,7 +171,7 @@ function List({ view, sub, rows, sales, quotes, link }: { view: View; sub: Sub; 
     return (
       <table className="psc-t">
         <thead><tr><th>Share</th><th>Target</th><th>Kind</th><th className="r">Above the buying price</th><th className="r">Sold at</th><th className="r">Part sold</th><th className="r">Sold on</th><th className="r">Whole call</th></tr></thead>
-        <tbody>{sales.map((s) => <tr key={`${s.c.id}${s.n}`}>{who(s.c)}<td className="n">Target {s.n}</td><td className="n">{HORIZONS[s.c.h].name}</td><td className="r psc-up"><b>{sp(s.gain)}</b></td><td className="r">{rs(s.price)}</td><td className="r">{pc(s.part)}</td><td className="r" data-sort={s.day}>{day(s.day)}</td><td className={`r ${cls(s.c.res)}`}>{s.c.st === "done" ? sp(s.c.res) : "still open"}</td></tr>)}</tbody>
+        <LongBody rows={sales}>{(s) => <tr key={`${s.c.id}${s.n}`}>{who(s.c)}<td className="n">Target {s.n}</td><td className="n">{HORIZONS[s.c.h].name}</td><td className="r psc-up"><b>{sp(s.gain)}</b></td><td className="r">{rs(s.price)}</td><td className="r">{pc(s.part)}</td><td className="r" data-sort={s.day}>{day(s.day)}</td><td className={`r ${cls(s.c.res)}`}>{s.c.st === "done" ? sp(s.c.res) : "still open"}</td></tr>}</LongBody>
       </table>
     );
   }
@@ -178,26 +179,26 @@ function List({ view, sub, rows, sales, quotes, link }: { view: View; sub: Sub; 
     return sub === "void" ? (
       <table className="psc-t">
         <thead><tr><th>Share</th><th>Kind</th><th className="r">Buy range</th><th>Made on</th><th>Why it was not bought</th></tr></thead>
-        <tbody>{rows.map((c) => <tr key={c.id}>{who(c)}<td className="n">{HORIZONS[c.h].name}</td><td className="r">{rs(c.lo)} to {rs(c.hi)}</td><td className="n" data-sort={c.made}>{day(c.made)}</td><td>{c.end?.[2] === "opened below the stop loss" ? "It opened below the stop loss" : "Not in the buy range within 3 trading days"}</td></tr>)}</tbody>
+        <LongBody rows={rows}>{(c) => <tr key={c.id}>{who(c)}<td className="n">{HORIZONS[c.h].name}</td><td className="r">{rs(c.lo)} to {rs(c.hi)}</td><td className="n" data-sort={c.made}>{day(c.made)}</td><td>{c.end?.[2] === "opened below the stop loss" ? "It opened below the stop loss" : "Not in the buy range within 3 trading days"}</td></tr>}</LongBody>
       </table>
     ) : (
       <table className="psc-t">
         <thead><tr><th>Share</th><th className="r">Result</th><th className="r">Rupees</th><th>End</th><th>Kind</th><th className="r">Bought</th><th className="r">Last sale</th><th className="r">Held</th></tr></thead>
-        <tbody>{rows.map((c) => <tr key={c.id}>{who(c)}<td className={`r ${cls(c.res)}`}><b>{sp(c.res)}</b></td><td className={`r ${cls(c.res)}`}>{srs((c.res ?? 0) * STAKE)}</td><td className="n"><ActionChip c={c} /></td><td className="n">{HORIZONS[c.h].name}</td>
-          <td className="r" data-sort={c.buy?.[0]}>{rs(c.buy?.[2])}<small>{day(c.buy?.[0] ?? "")}</small></td><td className="r" data-sort={c.end?.[0]}>{rs(c.end?.[1])}<small>{day(c.end?.[0] ?? "")}</small></td><td className="r" data-sort={heldDays(c)}>{heldDays(c)} days</td></tr>)}</tbody>
+        <LongBody rows={rows}>{(c) => <tr key={c.id}>{who(c)}<td className={`r ${cls(c.res)}`}><b>{sp(c.res)}</b></td><td className={`r ${cls(c.res)}`}>{srs((c.res ?? 0) * STAKE)}</td><td className="n"><ActionChip c={c} /></td><td className="n">{HORIZONS[c.h].name}</td>
+          <td className="r" data-sort={c.buy?.[0]}>{rs(c.buy?.[2])}<small>{day(c.buy?.[0] ?? "")}</small></td><td className="r" data-sort={c.end?.[0]}>{rs(c.end?.[1])}<small>{day(c.end?.[0] ?? "")}</small></td><td className="r" data-sort={heldDays(c)}>{heldDays(c)} days</td></tr>}</LongBody>
       </table>
     );
   }
   return (
     <table className="psc-t">
       <thead><tr><th>Share</th><th className="r">Result so far</th><th className="r">Rupees</th><th>Now</th><th>Kind</th><th className="r">Price</th>{view === "part" && <><th className="r">Part profit booked</th><th className="r">Shares held</th></>}<th className="r">Next target</th><th className="r">Stop loss</th><th className="r">Buy range</th><th className="r">Made on</th></tr></thead>
-      <tbody>{rows.map((c) => {
+      <LongBody rows={rows}>{(c) => {
         const p = priceOf(c, quotes), r = resultOf(c, p?.price), next = c.t[c.hit ?? 0], b = bookedOf(c), way = next / (c.st === "wait" ? c.hi : p?.price ?? c.hi) - 1;
         return (
           <tr key={c.id}>{who(c)}<td className={`r ${cls(r)}`} data-sort={r ?? ""}>{r == null ? <span className="psc-dim">not bought yet</span> : <b>{sp(r)}</b>}</td><td className={`r ${cls(r)}`}>{r == null ? "—" : srs(r * STAKE)}</td><td className="n"><ActionChip c={c} /></td><td className="n">{HORIZONS[c.h].name}</td><td className="r" data-sort={p?.price}>{rs(p?.price)}<small><Move pct={p?.pct ?? null} /></small></td>
             {view === "part" && <><td className={`r ${cls(b)}`}>{sp(b)}</td><td className="r">{pc(c.left ?? 0)}</td></>}<td className="r" data-sort={way}>{rs(next)}<small>{sp(way)}</small></td><td className="r">{rs(c.sl)}</td><td className="r" data-sort={c.lo}>{rs(c.lo)} to {rs(c.hi)}</td><td className="r" data-sort={c.made}>{day(c.made)}</td></tr>
         );
-      })}</tbody>
+      }}</LongBody>
     </table>
   );
 }

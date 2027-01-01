@@ -10,6 +10,7 @@ import { Icon, Mark, Move, NoSort, Seg, Track } from "./parts";
 import { Levels, LineChart, PlanChip, Ratings, SignalChip } from "./athParts";
 import { Layout, save } from "./AthStocks";
 import type { Address, Go, Link } from "./AllTimeHigh";
+import LongBody from "../../components/leaderboard/LongBody";
 
 type Row = { s: Signal; c: Call };
 const newest = (x: Row, y: Row) => y.s.made.localeCompare(x.s.made) || PLAN_KEYS.indexOf(x.s.k) - PLAN_KEYS.indexOf(y.s.k) || x.s.id.localeCompare(y.s.id);
@@ -79,7 +80,7 @@ function Table({ rows, view, quotes, link }: { rows: Row[]; view: Address["view"
   return (
     <table className="psc-t ath-t">
       <thead><tr><th>Share</th><th>Signal</th>{view !== "void" && <th className="r">Result</th>}<th className="r">Price</th><th className="r">Entry</th><th className="r">Stop loss</th><th className="r">Target 1</th><th className="r">Target 2</th><th className="r">Target 3</th><th className="r">Ratings</th></tr></thead>
-      <tbody>{rows.map(({ s, c }) => {
+      <LongBody rows={rows}>{({ s, c }) => {
         const p = priceOf(c, quotes), r = resultOf(c, p?.price), at = entry(s);
         return (
           <tr key={s.id}>
@@ -92,7 +93,7 @@ function Table({ rows, view, quotes, link }: { rows: Row[]; view: Address["view"
             <td className="r" title="Stock, fundamental, momentum rating" data-sort={s.rate?.[0] ?? ""}>{s.rate ? s.rate.map((x) => (x == null ? "—" : num(x, 1))).join(" · ") : "—"}</td>
           </tr>
         );
-      })}</tbody>
+      }}</LongBody>
     </table>
   );
 }

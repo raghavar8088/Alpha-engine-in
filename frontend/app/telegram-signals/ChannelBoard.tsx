@@ -21,6 +21,7 @@ import { DownloadIcon } from "../../components/leaderboard/ExportPanel";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { CAPITAL, at as when, statusOf, type Board, type Channel, type Signal } from "../../lib/telegramSignals";
+import LongBody from "../../components/leaderboard/LongBody";
 
 /** the market as the table names it; tradingDays.ts finds its calendar by the first word (NSE days, weekdays, every day) */
 const MARKET: Record<Board, string> = { in: "NSE shares", opt: "NSE and BSE options", gold: "Gold and silver", crypto: "Bitcoin and other coins" };
@@ -128,8 +129,8 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
               <th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th><th>Open</th>
             </tr>
           </thead>
-          <tbody>
-            {shown.map((r) => {
+          <LongBody rows={shown}>
+            {(r) => {
               const { c } = r, net = r.realised + r.openPnl, any = r.closed + r.open > 0, n = dayCounts(r.days), f = dailyFigures(net, any ? r.capital : null, n.n), win = r.closed ? `${((100 * r.wins) / r.closed).toFixed(1)}%` : "—";
               return (
                 <tr key={c.u} className="pd-row sg-still">
@@ -159,8 +160,8 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
                   <td>{r.open || "—"}</td>
                 </tr>
               );
-            })}
-          </tbody>
+            }}
+          </LongBody>
         </table>
       </ScrollBox>
       {target && typeof document !== "undefined" && createPortal(<DayByDay target={target} onClose={close} />, document.body)}

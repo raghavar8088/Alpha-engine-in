@@ -21,7 +21,7 @@ function watch(el: Element, cb: () => void): () => void {
         io?.unobserve(e.target);
         cbs?.forEach((f) => f());
       }
-    }, { rootMargin: "800px 0px" });
+    }, { rootMargin: "800px 0px", scrollMargin: "800px 0px" } as IntersectionObserverInit); // scrollMargin: inside a table that scrolls in its own box
   }
   let cbs = waiting.get(el);
   if (!cbs) { cbs = new Set(); waiting.set(el, cbs); io.observe(el); }
@@ -34,13 +34,13 @@ function watch(el: Element, cb: () => void): () => void {
   };
 }
 
-/** [a ref for the cell's own element, whether its row has come near the view yet]. */
-export function useRowSeen<T extends HTMLElement>(): [RefObject<T | null>, boolean] {
+/** [a ref for the cell's own element, whether its row has come near the view yet]; `now`: it need not wait for that. */
+export function useRowSeen<T extends HTMLElement>(now = false): [RefObject<T | null>, boolean] {
   const ref = useRef<T | null>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    if (seen || !ref.current) return;
+    if (now || seen || !ref.current) return;
     return watch(ref.current.closest("tr") ?? ref.current, () => setSeen(true));
-  }, [seen]);
-  return [ref, seen];
+  }, [now, seen]);
+  return [ref, now || seen];
 }

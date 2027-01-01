@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import PageHeader from "../../components/PageHeader";
 import ErrorBanner from "../../components/ErrorBanner";
@@ -142,11 +142,15 @@ export default function OptionsPage() {
   const [labError, setLabError] = useState<string | null>(null);
   const [labFilter, setLabFilter] = useState<"all" | "qualified">("qualified");
 
+  // the two sweeps (3 MB) are read when their tab is first opened (1 Jan 2027), not with the option chain
+  const read = useRef({ lab: false, selling: false });
   useEffect(() => {
+    if (tab !== "lab" || read.current.lab) return;
+    read.current.lab = true;
     fetchQualifiedStrategies()
-      .then((d) => { if (d.sweep_id) setSweep(d); })
-      .catch(() => {});
-  }, []);
+      .then((d) => { if (d.sweep_id) setSweep((x) => x ?? d); })
+      .catch(() => { read.current.lab = false; });
+  }, [tab]);
 
   const runSweep = useCallback(async () => {
     setLabRunning(true);
@@ -181,10 +185,12 @@ export default function OptionsPage() {
     `${r.strategy_id}-${(r as { symbol?: string | null }).symbol ?? ""}-${r.timeframe}`;
 
   useEffect(() => {
+    if (tab !== "selling" || read.current.selling) return;
+    read.current.selling = true;
     fetchQualifiedSellingStrategies()
-      .then((d) => { if (d.sweep_id) setSellSweep(d); })
-      .catch(() => {});
-  }, []);
+      .then((d) => { if (d.sweep_id) setSellSweep((x) => x ?? d); })
+      .catch(() => { read.current.selling = false; });
+  }, [tab]);
 
   const runSellingSweep = useCallback(async () => {
     setSellRunning(true);

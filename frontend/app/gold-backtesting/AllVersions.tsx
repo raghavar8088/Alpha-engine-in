@@ -12,6 +12,7 @@ import { tone } from "../premium-strategies/format";
 import GbDetails from "./GbDetails";
 import { count, FileState, nameOf, pc, shortName, useGbFile } from "./GbShell";
 import { CAPITAL, loadStudyFile, openRow, STUDY_IDS, type BtRow, type GbAll, type GbAllRow, type GbIndex, type StudyId } from "./gbData";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const PAGE = 100;
 const MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec (1–18)"];
@@ -204,8 +205,8 @@ export default function AllVersions({ index, lev }: { index: GbIndex; lev: 1 | 1
                 <th scope="col">Details<span data-sort-mark="" hidden /></th>
               </tr>
             </thead>
-            <tbody>
-              {shown.map((r, i) => {
+            <LongBody rows={shown}>
+              {(r, i) => {
                 const key = `${r[0]}|${r[1]}|${r[2]}`;
                 return (
                   <tr key={key} className={r[2] === "original" ? "gb-orig" : undefined}>
@@ -218,8 +219,8 @@ export default function AllVersions({ index, lev }: { index: GbIndex; lev: 1 | 1
                     </td>
                   </tr>
                 );
-              })}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </div>
         {pager}

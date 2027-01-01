@@ -16,6 +16,9 @@ import {
   searchStocksRange,
   setStockRange,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
+import AsOfNote from "../../components/AsOfNote";
+import { useLastFirst } from "../../lib/lastAnswer";
 
 const INDICES = [
   { key: "nifty50", label: "Nifty 50" },
@@ -130,17 +133,18 @@ export default function StocksRangePage() {
   const [dialogFor, setDialogFor] = useState<string | null | undefined>(undefined); // undefined=closed, null=new, string=prefill
   const [sort, setSort] = useState<SortState>(null);
 
+  const [get, asOf] = useLastFirst();
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      setData(await fetchStocksRangeUniverse(index));
+      await get("universe", `stocks-range|${index}`, () => fetchStocksRangeUniverse(index), setData);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load the stock universe");
     } finally {
       setLoading(false);
     }
-  }, [index]);
+  }, [index, get]);
 
   const [isRefreshing, setIsRefreshing] = useState(false);
   const handleRefresh = useCallback(async () => {
@@ -284,6 +288,7 @@ export default function StocksRangePage() {
       </div>
 
       {error && <ErrorBanner message={error} />}
+      <AsOfNote at={asOf} failed={!!error} />
       {notice && <div className="notice">{notice}</div>}
 
       <div className="stat-row">
@@ -358,8 +363,8 @@ export default function StocksRangePage() {
                   })}
                 </tr>
               </thead>
-              <tbody>
-                {rows.map((r) => (
+              <LongBody rows={rows}>
+                {(r) => (
                   <tr key={r.symbol} className={r.in_buy_zone ? "in-zone" : ""}>
                     <td style={{ textAlign: "left" }}>
                       <div className="stock-cell">
@@ -394,8 +399,8 @@ export default function StocksRangePage() {
                       )}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

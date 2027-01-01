@@ -24,6 +24,7 @@ import {
   fetchSellingDeskStatus,
   fetchSellingDeskTrades,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 15000;
 
@@ -289,8 +290,8 @@ export default function PreLiveSellingPage() {
                   <th>Opened</th>
                 </tr>
               </thead>
-              <tbody>
-                {status.open_structures_detail.map((p) => (
+              <LongBody rows={status.open_structures_detail}>
+                {(p) => (
                   <tr key={p.key}>
                     <td style={{ textAlign: "left" }}>{p.strategy_id}</td>
                     <td style={{ textAlign: "left" }}>
@@ -313,8 +314,8 @@ export default function PreLiveSellingPage() {
                       {p.entry_ts ? new Date(p.entry_ts).toLocaleString() : "-"}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -340,8 +341,8 @@ export default function PreLiveSellingPage() {
                   <DayHeads sd={sd} />
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(scores, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id)).map((s) => (
+              <LongBody rows={sortByRank(scores, ranks, (s) => s.strategy_id).filter((s) => sd.pass(s.strategy_id))}>
+                {(s) => (
                   <tr key={s.strategy_id}>
                     {ranks && <RankTd board={ranks} id={s.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
@@ -364,8 +365,8 @@ export default function PreLiveSellingPage() {
                     <td>₹{inr(s.allocated_capital)}</td>
                     <DayTds sd={sd} id={s.strategy_id} capital={ownCapital(s)} />
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -390,8 +391,8 @@ export default function PreLiveSellingPage() {
                   <th>Breaker</th>
                 </tr>
               </thead>
-              <tbody>
-                {days.map((d) => (
+              <LongBody rows={days}>
+                {(d) => (
                   <tr key={d.session}>
                     <td>{d.session}</td>
                     <td className={d.realized_pnl >= 0 ? "gain" : "loss"}>₹{inr(d.realized_pnl)}</td>
@@ -410,8 +411,8 @@ export default function PreLiveSellingPage() {
                       {d.breaker_tripped ? <span className="badge loss">TRIPPED</span> : "—"}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -437,8 +438,8 @@ export default function PreLiveSellingPage() {
                   <th>P&amp;L</th>
                 </tr>
               </thead>
-              <tbody>
-                {trades.map((t, i) => (
+              <LongBody rows={trades}>
+                {(t, i) => (
                   <tr key={`${t.key}-${t.exit_ts}-${i}`}>
                     <td style={{ textAlign: "left" }}>{t.strategy_id}</td>
                     <td style={{ textAlign: "left" }}>
@@ -465,8 +466,8 @@ export default function PreLiveSellingPage() {
                       {t.pnl >= 0 ? "+" : ""}₹{inr(t.pnl)}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

@@ -17,6 +17,7 @@ import {
   fetchLivePaperPositions,
   fetchLivePaperSummary,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 20000;
 
@@ -164,8 +165,8 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
                 <DayHeads sd={sd} />
               </tr>
             </thead>
-            <tbody>
-              {sortByRank(board, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
+            <LongBody rows={sortByRank(board, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id))}>
+              {(r) => (
                 <tr key={r.strategy_id}>
                   {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                   <td>{r.rank}</td>
@@ -184,8 +185,8 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
                   <td className={r.net_pnl >= 0 ? "gain" : "loss"}>{signed(r.net_pnl)}</td>
                   <DayTds sd={sd} id={r.strategy_id} />
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -212,8 +213,8 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
                 <thead>
                   <tr><th>Session</th><th>Trades</th><th>Won</th><th>Win %</th><th>Net P&amp;L</th></tr>
                 </thead>
-                <tbody>
-                  {daily.map((d) => (
+                <LongBody rows={daily}>
+                  {(d) => (
                     <tr key={d.session}>
                       <td className="sym">{d.session}</td>
                       <td>{d.trades}</td>
@@ -221,8 +222,8 @@ export default function LivePaperBuying({ book = "50k" }: { book?: LivePaperBook
                       <td>{(d.win_rate * 100).toFixed(0)}%</td>
                       <td className={d.net_pnl >= 0 ? "gain" : "loss"}>{signed(d.net_pnl)}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -278,8 +279,8 @@ function PosTable({ rows, live }: { rows: LivePaperPosition[]; live: boolean }) 
             <th style={{ textAlign: "left" }}>Strategy</th>
           </tr>
         </thead>
-        <tbody>
-          {rows.map((p) => (
+        <LongBody rows={rows}>
+          {(p) => (
             <tr key={p.position_id}>
               <td className="sym">
                 {p.strike} {p.option_type}
@@ -301,8 +302,8 @@ function PosTable({ rows, live }: { rows: LivePaperPosition[]; live: boolean }) 
                 {p.strategy_name.replace(/^ANTI /, "ANTI ")}
               </td>
             </tr>
-          ))}
-        </tbody>
+          )}
+        </LongBody>
       </table>
       <style jsx>{`
         .table-scroll { overflow-x: auto; max-height: 440px; overflow-y: auto; }

@@ -22,6 +22,7 @@ import {
   fetchMomentumTrades,
   runMomentumCycle,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 15000;
 
@@ -304,8 +305,8 @@ export default function MomentumPage() {
                   <th>Verdict</th>
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
+              <LongBody rows={sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id))}>
+                {(r) => (
                   <Fragment key={r.strategy_id}>
                     <tr
                       className={`row ${r.verdict.toLowerCase()}`}
@@ -347,8 +348,8 @@ export default function MomentumPage() {
                       </tr>
                     )}
                   </Fragment>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -374,8 +375,8 @@ export default function MomentumPage() {
                   <th>Price from</th>
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td className="l sym">{p.symbol}</td>
                     <td className="l dim">{p.strategy_name}</td>
@@ -391,8 +392,8 @@ export default function MomentumPage() {
                     <td className={p.pnl_pct >= 0 ? "gain" : "loss"}>{num(p.pnl_pct, 2)}%</td>
                     <td><span className="cat">{p.ltp_source}</span></td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -418,8 +419,8 @@ export default function MomentumPage() {
                   <th>Closed</th>
                 </tr>
               </thead>
-              <tbody>
-                {trades.map((t) => (
+              <LongBody rows={trades}>
+                {(t) => (
                   <tr key={t.trade_id}>
                     <td className="l sym">{t.symbol}</td>
                     <td className="l dim">{t.strategy_name}</td>
@@ -432,8 +433,8 @@ export default function MomentumPage() {
                     <td><span className="cat">{t.exit_reason}</span></td>
                     <td className="dim">{new Date(t.closed_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

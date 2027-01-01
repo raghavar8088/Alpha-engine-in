@@ -9,6 +9,7 @@ import ErrorBanner from "./ErrorBanner";
 import { apiFetch } from "../lib/api";
 import { RowPickMark } from "./leaderboard/RowPick";
 import { closedAndOpen, toTrade } from "./leaderboard/positionTrades";
+import LongBody from "./leaderboard/LongBody";
 
 export type RankBandKey = "top5" | "top5_10" | "top10_15" | "top15_20";
 export const RANK_BANDS: { key: RankBandKey; label: string }[] = [
@@ -151,8 +152,8 @@ export default function RankBandBook({ book }: { book: RankBandKey }) {
                 <th title="Signals this strategy's account could not take, by reason">Skipped</th>
               </tr>
             </thead>
-            <tbody>
-              {rows.map((r) => (
+            <LongBody rows={rows}>
+              {(r) => (
                 <tr key={r.key}>
                   <td className="rank-cell" title={`#${r.picked_rank} when picked${r.picked_score != null ? `: score ${r.picked_score.toFixed(1)}` : ""}, ${r.picked_trades} trades`
                     + (r.picked_bp != null ? `, ${r.picked_bp >= 0 ? "+" : ""}${r.picked_bp.toFixed(1)} bp a trade` : "")
@@ -177,8 +178,8 @@ export default function RankBandBook({ book }: { book: RankBandKey }) {
                     {r.skipped_total || "—"}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -215,8 +216,8 @@ export default function RankBandBook({ book }: { book: RankBandKey }) {
                   {posTab === "CLOSED" && <th>Closed</th>}
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.strategy_name}</td>
                     <td style={{ textAlign: "left" }} className="dim">{p.label || p.symbol}</td>
@@ -232,8 +233,8 @@ export default function RankBandBook({ book }: { book: RankBandKey }) {
                     <td className="dim">{when(p.opened_at)}</td>
                     {posTab === "CLOSED" && <td className="dim" title={p.exit_reason ?? ""}>{when(p.closed_at)}</td>}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

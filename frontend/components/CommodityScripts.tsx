@@ -24,6 +24,7 @@ import {
 import { Th, Select, SearchBox, FilterBar, cmp, SortState } from "./TableControls";
 import { RankNote, RankTd, useStrategyRanks } from "./StrategyRank";
 import { DayDetailsButton, DayFilterBar, DayHeads, DayTds, useStrategyDays } from "./StrategyDays";
+import LongBody from "./leaderboard/LongBody";
 
 type SortKey = "rank" | "name" | "family" | "tf" | "trades" | "win" | "pf" | "expectancy"
   | "dd" | "tstat" | "costs" | "net" | "verdict";
@@ -132,8 +133,8 @@ export default function CommodityScripts() {
                 <th>Ready</th><th>Rejected</th><th>Pending</th>
                 <th>Profitable</th><th>Open</th><th>Net P&amp;L</th>
               </tr></thead>
-              <tbody>
-                {ov.rows.map((r) => (
+              <LongBody rows={ov.rows}>
+                {(r) => (
                   <tr key={r.symbol} className={r.symbol === symbol ? "on" : ""}
                     onClick={() => setSymbol(r.symbol)}>
                     <td className="l sym">{r.symbol}</td>
@@ -146,8 +147,8 @@ export default function CommodityScripts() {
                     <td className="dim">{r.open_positions}</td>
                     <td className={r.net_pnl >= 0 ? "gain" : "loss"}><b>{signed(r.net_pnl)}</b></td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -213,8 +214,8 @@ export default function CommodityScripts() {
                 <DayHeads sd={sd} />
                 <Th k="verdict" sort={sort} setSort={setSort} align="l" numeric>Verdict</Th>
               </tr></thead>
-              <tbody>
-                {rows.filter((r) => sd.pass(r.strategy_id)).map((r) => (
+              <LongBody rows={rows.filter((r) => sd.pass(r.strategy_id))}>
+                {(r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td className="l nm">{r.name}
@@ -236,8 +237,8 @@ export default function CommodityScripts() {
                         title={r.verdict_reasons?.join("  ")}>{r.verdict}</span>
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

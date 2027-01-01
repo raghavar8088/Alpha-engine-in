@@ -23,6 +23,7 @@ import {
   fetchZeroHeroSummary,
   fetchZeroHeroTrades,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 // top2L / top10L: the Top-10 paper books (2026-10-27) - the ten best by Rank, copied into one account.
@@ -194,8 +195,8 @@ export default function ZeroHeroPage() {
                   <DayHeads sd={sd} />
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
+              <LongBody rows={sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id))}>
+                {(r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }} className="sname">
@@ -220,8 +221,8 @@ export default function ZeroHeroPage() {
                     <td>{inr(r.capital)}</td>
                     <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         </GlassPanel>
@@ -254,8 +255,8 @@ export default function ZeroHeroPage() {
                     <th style={{ textAlign: "left" }}>Strategy</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {(tab === "open" ? open : closed).map((p) => (
+                <LongBody rows={(tab === "open" ? open : closed)} of={tab}>
+                  {(p) => (
                     <tr key={p.position_id}>
                       <td><span className="badge">{p.index}</span></td>
                       <td className="sym">{p.strike}&nbsp;{p.option_type}</td>
@@ -278,8 +279,8 @@ export default function ZeroHeroPage() {
                       )}
                       <td style={{ textAlign: "left" }} className="dim">{p.strategy_name}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -303,8 +304,8 @@ export default function ZeroHeroPage() {
                     <th>Net P&amp;L</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {daily.map((d) => (
+                <LongBody rows={daily}>
+                  {(d) => (
                     <tr key={d.session}>
                       <td className="sym">{d.session}</td>
                       <td>{d.trades}</td>
@@ -313,8 +314,8 @@ export default function ZeroHeroPage() {
                       <td className="gain">{signed(d.best_trade)}</td>
                       <td className={d.net_pnl >= 0 ? "gain" : "loss"}>{signed(d.net_pnl)}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -384,8 +385,8 @@ export default function ZeroHeroPage() {
                     <th style={{ textAlign: "left" }}>Reason / strategy</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {signals.map((s) => (
+                <LongBody rows={signals}>
+                  {(s) => (
                     <tr key={s.signal_id}>
                       <td className="dim">{(s.ts || "").replace("T", " ").slice(0, 16)}</td>
                       <td><span className="badge">{s.index}</span></td>
@@ -400,8 +401,8 @@ export default function ZeroHeroPage() {
                         {s.reason ? s.reason : s.strategy_name}
                       </td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}

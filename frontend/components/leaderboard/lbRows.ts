@@ -36,11 +36,13 @@ function showFirst(t: HTMLTableElement, n: number): number {
   return left;
 }
 
-/** How many of `total` rows to draw; `of`: which list it is (another one starts with its first rows again).
+/** How many of `total` rows to draw; `of`: which list it is (another one starts with its first rows again); `whole`: a list of
+ *  up to that many is drawn whole, and what was drawn stays when it grows past that.
  *  `table` goes on the table; `end` on a line under it, shown while `more`; `showAll` displays every row. */
-export function useDrawnRows(total: number, of: string) {
+export function useDrawnRows(total: number, of: string, whole = 0) {
   const [at, setAt] = useState<{ of: string; n: number; all: boolean }>({ of, n: FIRST, all: false });
-  const cur = at.of === of ? at : { of, n: FIRST, all: false };
+  let cur = at.of === of ? at : { of, n: FIRST, all: false };
+  if (total <= whole && cur.n < total) cur = { ...cur, n: total };
   if (cur !== at) setAt(cur);
   const all = cur.all, drawn = cur.n, n = all ? total : Math.min(total, drawn);
   const el = useRef<HTMLTableElement | null>(null), line = useRef<HTMLElement | null>(null), seen = useRef<IntersectionObserver | null>(null);
@@ -90,7 +92,9 @@ export function useDrawnRows(total: number, of: string) {
     line.current = p;
     if (!p) return;
     if (typeof IntersectionObserver === "undefined") { showAll(); return; }
-    seen.current = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more(); }, { rootMargin: "1600px 0px" });
+    // scrollMargin: the same inside a table that scrolls in a box of its own
+    seen.current = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more(); },
+      { rootMargin: "1600px 0px", scrollMargin: "1600px 0px" } as IntersectionObserverInit);
     seen.current.observe(p);
   // a new observer after each step, for the same reason
   // eslint-disable-next-line react-hooks/exhaustive-deps

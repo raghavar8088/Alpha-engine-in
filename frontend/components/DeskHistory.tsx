@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import GlassPanel from "./GlassPanel";
 import LineChart from "./charts/LineChart";
 import { fetchDeskHistory, type DeskHistory as History } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 /**
  * Since-inception history for any desk: when it started, how long it has run, the equity
@@ -111,8 +112,8 @@ export default function DeskHistory({
                   <th>ROI (capital)</th><th>ROI (deployed)</th>
                 </tr>
               </thead>
-              <tbody>
-                {h.daily.map((d) => (
+              <LongBody rows={h.daily}>
+                {(d) => (
                   <tr key={d.date}>
                     <td style={{ textAlign: "left" }}>{d.date}</td>
                     <td>{d.trades}</td>
@@ -123,8 +124,8 @@ export default function DeskHistory({
                     <td className={cls(d.roi_pct)}>{pc(d.roi_pct)}</td>
                     <td className={cls(d.deployed_roi_pct)}>{pc(d.deployed_roi_pct, 2)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

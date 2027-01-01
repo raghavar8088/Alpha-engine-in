@@ -20,6 +20,7 @@ import Skeleton from "./Skeleton";
 import { copySymbols } from "../lib/copySymbols";
 import { Th, Select, SearchBox, FilterBar, cmp, SortState } from "./TableControls";
 import { analyseStocks, AnalysisResult, AnalysisRow } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const BIAS_TONE: Record<string, string> = {
   Bullish: "ok", Neutral: "mid", Bearish: "bad",
@@ -208,13 +209,13 @@ export default function StockAnalysis() {
                   <Th k="r6m" sort={sort} setSort={setSort} numeric>6m</Th>
                   <th className="l">Why</th><th></th>
                 </tr></thead>
-                <tbody>
-                  {rows.map((r) => (
+                <LongBody rows={rows}>
+                  {(r) => (
                     <RowView key={r.symbol} r={r}
                       open={open === r.symbol}
                       toggle={() => setOpen(open === r.symbol ? null : r.symbol)} />
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}

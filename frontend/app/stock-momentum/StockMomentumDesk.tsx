@@ -15,6 +15,7 @@ import StatusPill from "../../components/StatusPill";
 import EmptyState from "../../components/EmptyState";
 import ErrorBanner from "../../components/ErrorBanner";
 import { apiFetch, fetchScreenerConfig } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 type Candidate = { symbol: string; sector: string; side: number; rank: number; score: number; change: number;
   market: number; relative: number; vwap: number; volume: number; turnover?: number; gap?: number };
@@ -83,8 +84,8 @@ function Candidates({ title, side, board, today }: { title: string; side: number
               <tr><th>#</th><th className="l">Stock</th><th>Strength</th><th>Open move</th><th>vs Nifty</th>
                 <th>vs sector</th><th>vs VWAP</th><th>Volume</th><th>Turnover</th></tr>
             </thead>
-            <tbody>
-              {rows.map((c) => (
+            <LongBody rows={rows}>
+              {(c) => (
                 <tr key={c.symbol}>
                   <td>{c.rank}</td>
                   <td className="l"><b>{c.symbol}</b><div className="smt-sub">{c.sector}</div></td>
@@ -96,8 +97,8 @@ function Candidates({ title, side, board, today }: { title: string; side: number
                   <td>{`${num(c.volume, 1)}×`}</td>
                   <td>{c.turnover ? `₹${num(c.turnover / 1e7, 1)} cr` : "—"}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </Scroll>
       ) : (
@@ -327,16 +328,16 @@ export default function StockMomentumDesk() {
                 <table className="smt-table">
                   <thead><tr><th className="l">Stock</th><th className="l">Rule</th><th className="l">Side</th><th>Qty</th><th>Entry</th>
                     <th>Stop</th><th>Target</th><th>At risk</th><th>Opened</th></tr></thead>
-                  <tbody>
-                    {open.map((p) => (
+                  <LongBody rows={open}>
+                    {(p) => (
                       <tr key={p.id ?? `${p.symbol}${p.rule}`}>
                         <td className="l"><b>{p.symbol}</b></td><td className="l">{ruleName(p.rule)}</td>
                         <td className="l"><span className={`smt-side ${p.side === 1 ? "long" : "short"}`}>{sideText(p.side)}</span></td>
                         <td>{p.qty}</td><td>{num(p.entry)}</td><td>{num(p.stop)}</td><td>{num(p.target)}</td>
                         <td>{inr(Math.abs(p.entry - p.stop) * p.qty)}</td><td>{istTime(p.opened)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </Scroll>
             ) : (
@@ -352,8 +353,8 @@ export default function StockMomentumDesk() {
                 <table className="smt-table">
                   <thead><tr><th className="l">Day</th><th className="l">Stock</th><th className="l">Rule</th><th className="l">Side</th>
                     <th>Qty</th><th>Entry</th><th>Exit</th><th className="l">Closed by</th><th>Net</th></tr></thead>
-                  <tbody>
-                    {closed.map((p, i) => (
+                  <LongBody rows={closed}>
+                    {(p, i) => (
                       <tr key={`${p.id ?? p.symbol}-${i}`}>
                         <td className="l">{`${dayText(p.closed)} ${istTime(p.closed)}`}</td><td className="l"><b>{p.symbol}</b></td>
                         <td className="l">{ruleName(p.rule)}</td>
@@ -362,8 +363,8 @@ export default function StockMomentumDesk() {
                         <td className="l">{p.why ? WHY[p.why] ?? p.why : "—"}{p.basis && p.basis !== "quote" ? <div className="smt-sub">{p.basis}</div> : null}</td>
                         <td className={`smt-num ${tone(p.net)}`}>{inr(p.net, true)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </Scroll>
             </section>
@@ -440,7 +441,7 @@ export default function StockMomentumDesk() {
               <Scroll>
                 <table className="smt-table">
                   <thead><tr><th className="l">Stock</th><th className="l">Reason</th></tr></thead>
-                  <tbody>{excluded.map(([s, why]) => <tr key={s}><td className="l"><b>{s}</b></td><td className="l">{why}</td></tr>)}</tbody>
+                  <LongBody rows={excluded}>{([s, why]) => <tr key={s}><td className="l"><b>{s}</b></td><td className="l">{why}</td></tr>}</LongBody>
                 </table>
               </Scroll>
             </details>
@@ -454,7 +455,7 @@ export default function StockMomentumDesk() {
                 <Scroll>
                   <table className="smt-table">
                     <thead><tr><th className="l">Stock</th><th className="l">Rule</th><th className="l">Why it was not entered</th></tr></thead>
-                    <tbody>{desk.rejected.map((r, i) => <tr key={i}><td className="l"><b>{r[0]}</b></td><td className="l">{ruleName(r[1])}</td><td className="l">{(r[2] ?? "").replace(/_/g, " ")}</td></tr>)}</tbody>
+                    <LongBody rows={desk.rejected}>{(r, i) => <tr key={i}><td className="l"><b>{r[0]}</b></td><td className="l">{ruleName(r[1])}</td><td className="l">{(r[2] ?? "").replace(/_/g, " ")}</td></tr>}</LongBody>
                   </table>
                 </Scroll>
               ) : null}

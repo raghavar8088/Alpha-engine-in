@@ -9,6 +9,7 @@ import { cls, day, num, rs, sp, weekday } from "../../lib/stockCalls";
 import { Icon, Mark, Move, Seg } from "./parts";
 import { HighsADay, Rating, Ratings, Spark } from "./athParts";
 import type { Address, Go, Link } from "./AllTimeHigh";
+import LongBody from "../../components/leaderboard/LongBody";
 
 export const pct = (v: number | null | undefined, dp = 0) => (v == null ? <span className="psc-dim">—</span> : <span className={cls(v)}>{sp(v / 100, dp)}</span>);
 export const crore = (v: number | null | undefined, dp = 0) => (v == null ? "—" : `₹${num(v, dp)} crore`);
@@ -132,7 +133,7 @@ function Table({ rows, a, link }: { rows: Share[]; a: Ath; link: Link }) {
   return (
     <table className="psc-t ath-t">
       <thead><tr><th>Share</th><th className="r">Price</th><th className="r">All-time high</th><th>Stock rating</th><th>Fundamental</th><th>Momentum</th><th className="r">1 month</th><th className="r">Market value</th><th>One year</th></tr></thead>
-      <tbody>{rows.map((s) => (
+      <LongBody rows={rows}>{(s) => (
         <tr key={s.sym}>
           <td className="psc-td-who" data-sort={s.sym}><a {...link({ share: s.sym })}><Mark sym={s.sym} /><span><b>{s.sym}</b><small title={s.name}>{s.name}</small><Notes s={s} /></span></a>{s.sig && <a className="psc-act psc-act-buy ath-has" {...link({ sub: "signals", sig: s.sig, share: "" })}><Icon tone="buy" />Signal</a>}</td>
           <td className="r" data-sort={s.price}>{rs(s.price)}<small><Move pct={dayMove(s)} /></small></td>
@@ -141,7 +142,7 @@ function Table({ rows, a, link }: { rows: Share[]; a: Ath; link: Link }) {
           <td className="r" data-sort={s.ret[1] ?? ""}>{pct(s.ret[1], 1)}</td>
           <td className="r" data-sort={s.cap ?? ""}>{crore(s.cap)}{s.vol != null && <small title={`Shares worth ${crore(s.value, s.value < 10 ? 1 : 0)} were traded`}>trading {num(s.vol, 1)} × usual</small>}</td>
           <td data-sort={s.ret[4] ?? ""}><Spark s={s} list={a.list} w={104} />{s.ret[4] != null && <small className="ath-1y">{pct(s.ret[4])}</small>}</td>
-        </tr>))}</tbody>
+        </tr>)}</LongBody>
     </table>
   );
 }

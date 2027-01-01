@@ -14,6 +14,7 @@ import {
   fetchStockBookPositions,
   fetchStockBookSummary,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -152,8 +153,8 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
                   <th>Declined</th>
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(shown, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
+              <LongBody rows={sortByRank(shown, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id))}>
+                {(r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
@@ -170,8 +171,8 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
                     <DayTds sd={sd} id={r.strategy_id} />
                     <td className={r.declined ? "loss" : "dim"}>{r.declined || "—"}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -219,8 +220,8 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
                   )}
                 </tr>
               </thead>
-              <tbody>
-                {rows.map((p) => (
+              <LongBody rows={rows}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>
                       {p.is_anti && <span className="anti">ANTI</span>}
@@ -247,8 +248,8 @@ export default function StockBookView({ book }: { book: StockBookKey }) {
                       </>
                     )}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

@@ -27,6 +27,7 @@ import {
   type NiftyScalpSignal,
   type DailyRoi,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 type Tab = "leaderboard" | "timeframes" | "open" | "closed" | "signals" | "daily" | "paper" | "top2L" | "top10L"
@@ -287,8 +288,8 @@ export default function NiftyScalpPage() {
             <div className="table-scroll">
               <table className="data-table">
                 <thead><tr><th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Option</th><th>Dir</th><th>Lots</th><th>Entry</th><th>{tab === "open" ? "LTP" : "Exit"}</th><th>Target</th><th>Stop</th><th>{tab === "open" ? "Unrealised" : "Net P&L"}</th>{tab === "closed" && <th>Fees</th>}{tab === "closed" && <th>Why</th>}</tr></thead>
-                <tbody>
-                  {(tab === "open" ? open : closed).map((p) => (
+                <LongBody rows={(tab === "open" ? open : closed)} of={tab}>
+                  {(p) => (
                     <tr key={p.position_id}>
                       <td style={{ textAlign: "left", fontSize: 11 }}>{p.template}</td>
                       <td><span className="badge">{p.timeframe}</span></td>
@@ -305,8 +306,8 @@ export default function NiftyScalpPage() {
                       {tab === "closed" && <td className="loss">−₹{inr(p.fees)}</td>}
                       {tab === "closed" && <td style={{ fontSize: 11 }}>{p.exit_reason}</td>}
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -319,8 +320,8 @@ export default function NiftyScalpPage() {
             <div className="table-scroll">
               <table className="data-table">
                 <thead><tr><th style={{ textAlign: "left" }}>When</th><th style={{ textAlign: "left" }}>Strategy</th><th>TF</th><th>Direction</th><th>NIFTY</th><th>Option</th><th>Premium</th></tr></thead>
-                <tbody>
-                  {signals.map((g, i) => (
+                <LongBody rows={signals}>
+                  {(g, i) => (
                     <tr key={i}>
                       <td style={{ textAlign: "left", fontSize: 11 }}>{new Date(g.ts).toLocaleString("en-IN")}</td>
                       <td style={{ textAlign: "left", fontSize: 11 }}>{g.strategy_name}</td>
@@ -330,8 +331,8 @@ export default function NiftyScalpPage() {
                       <td style={{ fontSize: 11 }}>{g.option ?? "—"}</td>
                       <td>{g.premium ? `₹${inr2(g.premium)}` : "—"}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -344,8 +345,8 @@ export default function NiftyScalpPage() {
             <div className="table-scroll">
               <table className="data-table">
                 <thead><tr><th style={{ textAlign: "left" }}>Date</th><th>Trades</th><th>Win %</th><th>Gross P&amp;L</th><th>Angel fees</th><th>Net P&amp;L</th><th>ROI</th></tr></thead>
-                <tbody>
-                  {daily.map((d) => (
+                <LongBody rows={daily}>
+                  {(d) => (
                     <tr key={d.date}>
                       <td style={{ textAlign: "left" }}>{d.date}</td>
                       <td>{d.trades}</td>
@@ -355,8 +356,8 @@ export default function NiftyScalpPage() {
                       <td className={cls(d.realized_pnl)}>{d.realized_pnl >= 0 ? "+" : ""}₹{inr(d.realized_pnl)}</td>
                       <td className={cls(d.roi_pct)}>{roiPct(d.roi_pct)}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}

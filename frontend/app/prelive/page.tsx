@@ -51,6 +51,7 @@ import {
   fetchVolDesk,
   killRealMoney,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 // Version 2 (1 Dec 2026): the owner's 100-channel index option-buying list - its coded strategies, each paper trading
 // its own Rs 10 lakh account on the Premium paper desk (source youtube_index_v2), the same records Premium Strategies
@@ -305,16 +306,16 @@ export default function PreLivePage() {
               <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th>Strategy</th><th>TF</th><th>Leg</th><th>Strike</th><th>Qty</th><th>Entry ₹</th><th>Mark ₹</th><th>Unrealized</th></tr></thead>
-                  <tbody>
-                    {status.open_positions.map((p) => (
+                  <LongBody rows={status.open_positions}>
+                    {(p) => (
                       <tr key={p.key}>
                         <td className="l">{p.strategy_id}</td><td>{p.timeframe}</td>
                         <td className={p.option_type === "CE" ? "gain" : "loss"}>{p.option_type}</td>
                         <td>{p.strike}</td><td>{p.qty}</td><td>{p.entry_premium}</td><td>{p.mark}</td>
                         <td className={tone(p.unrealized)}>{signed(p.unrealized)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             </GlassPanel>
@@ -328,8 +329,8 @@ export default function PreLivePage() {
               <table className="data-table">
                 <thead><tr>{ranks && <RankTh />}<th className="l">Strategy</th><th>TF</th><th>Trades</th><th>Paper net</th><th>Per trade</th><th>t</th>
                   <th>Direction hit</th><th>Real / trade</th><DayHeads sd={sd} /><th className="l">Days to expiry traded</th></tr></thead>
-                <tbody>
-                  {sortByRank((records?.strategies ?? []).filter((s) => s.trades > 0), ranks, (s) => s.key).filter((s) => sd.pass(s.key)).map((s) => (
+                <LongBody rows={sortByRank((records?.strategies ?? []).filter((s) => s.trades > 0), ranks, (s) => s.key).filter((s) => sd.pass(s.key))}>
+                  {(s) => (
                     <tr key={s.key}>
                       {ranks && <RankTd board={ranks} id={s.key} />}
                       <td className="l">
@@ -346,8 +347,8 @@ export default function PreLivePage() {
                       <DayTds sd={sd} id={s.key} capital={ownCapital} />
                       <td className="l small">{Object.entries(s.dte_mix ?? {}).map(([k, v]) => `${k}:${v}`).join(" · ")}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           </GlassPanel>
@@ -357,8 +358,8 @@ export default function PreLivePage() {
               <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th>Session</th><th>Trades</th><th>Paper net</th><th>Real est.</th><th>Cumulative paper</th><th>Cumulative real</th></tr></thead>
-                  <tbody>
-                    {[...days].reverse().map((d) => (
+                  <LongBody rows={[...days].reverse()}>
+                    {(d) => (
                       <tr key={d.session}>
                         <td>{d.session}{d.daily_doc === false ? " *" : ""}</td><td>{d.trades}</td>
                         <td className={tone(d.net_pnl)}>{signed(d.net_pnl)}</td>
@@ -366,8 +367,8 @@ export default function PreLivePage() {
                         <td className={tone(d.cumulative_pnl)}>{signed(d.cumulative_pnl)}</td>
                         <td className={tone(d.cumulative_real)}>{signed(d.cumulative_real)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
               <div className="note">* the daemon had not written a daily record for this session; it was rebuilt from the trades.</div>
@@ -377,8 +378,8 @@ export default function PreLivePage() {
               <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th>Exit</th><th className="l">Strategy</th><th>Leg</th><th>Expiry</th><th>Entry → exit (LTP)</th><th>Paper</th><th>Real</th></tr></thead>
-                  <tbody>
-                    {trades.map((t) => (
+                  <LongBody rows={trades}>
+                    {(t) => (
                       <tr key={t.id}>
                         <td className="small">{new Date(t.exit_ts).toLocaleString()}</td>
                         <td className="l">{t.strategy_id}@{t.timeframe}</td>
@@ -388,8 +389,8 @@ export default function PreLivePage() {
                         <td className={tone(t.pnl)}>{signed(t.pnl)}</td>
                         <td className={tone(t.real_pnl)}>{t.real_pnl !== undefined ? signed(t.real_pnl) : "–"}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             </GlassPanel>
@@ -429,19 +430,19 @@ export default function PreLivePage() {
                   <div className="table-scroll">
                     <table className="data-table">
                       <thead><tr><th>Date</th><th>Prediction</th><th>Flagged</th><th>Next-week expiry</th></tr></thead>
-                      <tbody>{vol.decisions.map((d) => (
+                      <LongBody rows={vol.decisions}>{(d) => (
                         <tr key={d.date}><td>{d.date}</td><td>{d.prediction}</td><td className={d.flagged ? "gain" : ""}>{d.flagged ? "yes" : "no"}</td><td>{d.next_week_expiry ?? "–"}</td></tr>
-                      ))}</tbody>
+                      )}</LongBody>
                     </table>
                   </div>
                   {vol.trades.length > 0 && (
                     <div className="table-scroll">
                       <table className="data-table">
                         <thead><tr><th>Closed</th><th>Hyp.</th><th>Expiry</th><th>Paper</th><th>Real</th><th>Basis</th></tr></thead>
-                        <tbody>{vol.trades.map((t, i) => (
+                        <LongBody rows={vol.trades}>{(t, i) => (
                           <tr key={i}><td className="small">{new Date(t.closed_at).toLocaleString()}</td><td>{t.hypothesis}</td><td>{t.expiry}</td>
                             <td className={tone(t.paper_pnl)}>{signed(t.paper_pnl)}</td><td className={tone(t.real_pnl)}>{signed(t.real_pnl)}</td><td>{t.real_basis}</td></tr>
-                        ))}</tbody>
+                        )}</LongBody>
                       </table>
                     </div>
                   )}
@@ -470,7 +471,7 @@ export default function PreLivePage() {
                 <div className="table-scroll tall">
                   <table className="data-table">
                     <thead><tr><th className="l">Strategy</th><th>Trades (early / late)</th><th>Direction t (early / late)</th><th>Net / trade (early / late)</th><th>Deflated Sharpe</th><th>Gate</th></tr></thead>
-                    <tbody>{lab.rows.map((r) => (
+                    <LongBody rows={lab.rows}>{(r) => (
                       <tr key={r.key}>
                         <td className="l">{r.key}</td><td>{r.explore.trades} / {r.holdout.trades}</td>
                         <td>{r.explore.direction_t ?? "–"} / {r.holdout.direction_t ?? "–"}</td>
@@ -478,7 +479,7 @@ export default function PreLivePage() {
                         <td>{r.dsr ?? "–"}</td>
                         <td className="small">{r.passed ? "PASS" : Object.entries(r.gate).filter(([, v]) => !v).map(([k]) => k.replace(/_/g, " ")).join(", ")}</td>
                       </tr>
-                    ))}</tbody>
+                    )}</LongBody>
                   </table>
                 </div>
               </>

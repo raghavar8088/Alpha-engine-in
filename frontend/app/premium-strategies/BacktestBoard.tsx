@@ -15,7 +15,9 @@ import { memo, startTransition, useCallback, useEffect, useLayoutEffect, useMemo
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { BACKTEST, PAPER, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
+import LongBody from "../../components/leaderboard/LongBody";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
+import { whenDrawn } from "../../components/leaderboard/lbRows";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import { RiskRankNote, RiskRankTd, RiskRankTh } from "./RiskRank";
@@ -30,7 +32,6 @@ import { useRowSeen } from "./rowSeen";
 import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "./tradedDays";
 import { OI, OI_FROM, PAPER_FROM, daysTraded, loadPaper, loadPaperRecent, loadPaperTrades, loadTopRecent, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
 
-const FIRST = 40;                                       // rows drawn at once; the rest follow without holding the page up
 const IN = new Intl.NumberFormat("en-IN");
 const long = (iso: string) => (iso ? `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}` : "");
 const INDEX = new Set(["NIFTY", "BANKNIFTY", "NIFTY_D"]);
@@ -234,10 +235,10 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
     {more ? (
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={r.key} data-lb-name={`${r.id} ${r.name}`} data-lb-cap={String(r.capital)} data-lb-mkt={r.market}>
         <RowPickMark pick={pick} />
-        <span ref={ref}>{!seen || !r.ready ? <span className="dst-count">…</span> : r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} /> : <span className="dst-count">no trade</span>}</span>
+        <span ref={ref}>{!seen || !r.ready ? <span className="dst-count">…</span> : r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} near /> : <span className="dst-count">no trade</span>}</span>
       </td>
-    ) : <td className="dst-td">{seen && r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} /> : <span className="dst-count">{r.days.length || !r.ready ? "…" : "no trade"}</span>}</td>}
-    {more && <MonthEquityTds id={r.key} label={`${r.id} ${r.name}`} days={r.days} capital={r.capital} money={inr} />}
+    ) : <td className="dst-td">{seen && r.days.length ? <DayStrip days={r.days} max={12} capital={r.capital} near /> : <span className="dst-count">{r.days.length || !r.ready ? "…" : "no trade"}</span>}</td>}
+    {more && <MonthEquityTds id={r.key} label={`${r.id} ${r.name}`} days={r.days} capital={r.capital} money={inr} near={seen} />}
     <td className="dst-num ps-pos">{c.n ? c.up : "—"}</td>
     <td className="dst-num ps-neg">{c.n ? c.down : "—"}</td>
     <td>{c.n ? <WinLossBar days={r.days} /> : "—"}</td>
@@ -370,11 +371,9 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
   const [page, setPage] = useState(0);
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [risk, setRisk] = useState<{ key: string; row: RiskRow } | null>(null);
-  const [full, setFull] = useState(false);
   const [, setGot] = useState(0);
   const table = useRef<HTMLTableElement>(null);
   const done = useRef(new Map<number, Rec>());                       // versions whose days have come
-  useEffect(() => { if (m && !full) startTransition(() => setFull(true)); }, [m, full]);
   const share = useMemo(() => (m ? part(m, top) : null), [m, top]);
   const recs = useMemo<Rec[]>(() => share?.rows ?? [], [share]);
   const board = share?.board ?? null;
@@ -480,7 +479,7 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
   /** The rows as the table shows them now (its filters, its order); of the versions, every one the filters above leave. */
   const download = () => {
     const trs = Array.from(table.current?.tBodies[0]?.rows ?? []).filter((tr) => !tr.hasAttribute("data-lbf-hide"));
-    const rows = vers ? list : full ? trs.map((tr) => byKey.get(tr.dataset.btKey ?? "")).filter((r): r is Rec => !!r) : list;
+    const rows = vers ? list : trs.map((tr) => byKey.get(tr.dataset.btKey ?? "")).filter((r): r is Rec => !!r);
     const months = vers && test ? [] : [...new Set(m.days.map((d) => d.slice(0, 7)))];
     saveCsv(`${top ? "top_grade_" : hasTop(kit) ? "" : `${kit.tab.replace("in_", "")}_`}${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
       ...(vers && test ? [] : ["Win days", "Loss days", "Win days (% of days with a trade)"]), "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]),
@@ -571,7 +570,7 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
             <button key={k} className={`ps-chip${pick === k ? " on" : ""}`} aria-pressed={pick === k} onClick={() => go(setPick)(k)}>{`${t} · ${IN.format(n[k])}`}</button>
           ))}
           {vers && <button type="button" className={`ps-chip${best ? " on" : ""}`} aria-pressed={best} title="Of the ten versions of a strategy, only the one with the best rank" onClick={() => go(setBest)(!best)}>Best version of each</button>}
-          <button type="button" className="ps-chip bt-csv" title={vers ? "Every version the filters leave, not only the rows on this page" : "Every column of the rows shown below, in their order, with each month"} onClick={download}>Download CSV</button>
+          <button type="button" className="ps-chip bt-csv" title={vers ? "Every version the filters leave, not only the rows on this page" : "Every column of the rows shown below, in their order, with each month"} onClick={() => { if (vers || !table.current) download(); else whenDrawn(table.current, download); }}>Download CSV</button>
         </div>
         {vers && (
           <div className="ps-chips">
@@ -593,7 +592,7 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
                 <th title="The money each account starts with">Capital</th>
                 <th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th>
                 <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th>{heads(false)}</tr></thead>
-              <tbody>{(full ? shown : shown.slice(0, FIRST)).map((r) => <Row key={r.key} r={r} board={board} study={label(r.source)} from={r.what ? r.id.split("-OPT")[0] : ""} load={m.load} onOpen={open} />)}</tbody>
+              <LongBody rows={shown} of={`${study}|${pick}|${by}|${best}|${at}`}>{(r) => <Row key={r.key} r={r} board={board} study={label(r.source)} from={r.what ? r.id.split("-OPT")[0] : ""} load={m.load} onOpen={open} />}</LongBody>
             </table>
           </ScrollBox>
           {pager}

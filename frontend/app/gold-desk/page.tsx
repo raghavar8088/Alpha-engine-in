@@ -46,6 +46,7 @@ import {
   runGoldCycle,
   toggleGoldDesk,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 20000;
 const VENUE_ORDER: GoldVenueKey[] = ["delta", "mcx"];
@@ -636,8 +637,14 @@ export default function GoldDeskPage() {
                 <th className="l">Record</th>
               </tr>
             </thead>
-            <tbody>
-              {sortByRank(strats, ranks, rankId).filter((s) => sd.pass(rankId(s))).map((s) => {
+            <LongBody rows={sortByRank(strats, ranks, rankId).filter((s) => sd.pass(rankId(s)))} after={!strats.length && (
+                <tr>
+                  <td className="l empty" colSpan={20 + (sd.ready ? 4 : 0)}>
+                    No strategy is enabled on this venue, and none has a record here.
+                  </td>
+                </tr>
+              )}>
+              {(s) => {
                 // Trading days (2026-11-18). A server not yet updated sends no days_traded / started_at / capital:
                 // H1's start is its pre-registration and a record-mode strategy's capital its sleeve of the book.
                 const x = s as GoldStrategyDays;
@@ -684,15 +691,8 @@ export default function GoldDeskPage() {
                   </td>
                 </tr>
                 );
-              })}
-              {!strats.length && (
-                <tr>
-                  <td className="l empty" colSpan={20 + (sd.ready ? 4 : 0)}>
-                    No strategy is enabled on this venue, and none has a record here.
-                  </td>
-                </tr>
-              )}
-            </tbody>
+              }}
+            </LongBody>
           </table>
         </div>
         <ul className="notes" style={{ margin: "10px 14px 8px" }}>
@@ -722,8 +722,15 @@ export default function GoldDeskPage() {
                 <th>Hold until</th>
               </tr>
             </thead>
-            <tbody>
-              {open.map((p) => (
+            <LongBody rows={open} after={!open.length && (
+                <tr>
+                  <td className="l empty" colSpan={12}>
+                    Nothing open. Every position is opened by a signal on a closed bar and closed by its own target, stop or
+                    hold limit — never by hand.
+                  </td>
+                </tr>
+              )}>
+              {(p) => (
                 <tr key={p.position_id}>
                   <td className="l strong">
                     {p.strategy_name}
@@ -750,16 +757,8 @@ export default function GoldDeskPage() {
                   <td className={`strong ${tone(p.unrealized_pnl)}`}>{money(p.unrealized_pnl, ccy)}</td>
                   <td className="muted">{p.hold_until ? when(p.hold_until) : `${p.bars_held}/${p.max_hold_bars} bars`}</td>
                 </tr>
-              ))}
-              {!open.length && (
-                <tr>
-                  <td className="l empty" colSpan={12}>
-                    Nothing open. Every position is opened by a signal on a closed bar and closed by its own target, stop or
-                    hold limit — never by hand.
-                  </td>
-                </tr>
               )}
-            </tbody>
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -781,8 +780,14 @@ export default function GoldDeskPage() {
                 <th>Closed</th>
               </tr>
             </thead>
-            <tbody>
-              {closed.map((p) => (
+            <LongBody rows={closed} after={!closed.length && (
+                <tr>
+                  <td className="l empty" colSpan={10}>
+                    No closed trades in this book yet.
+                  </td>
+                </tr>
+              )}>
+              {(p) => (
                 <tr key={p.position_id}>
                   <td className="l strong">
                     {p.strategy_name}
@@ -809,15 +814,8 @@ export default function GoldDeskPage() {
                   <td className={tone(p.net_bp)}>{bpx(p.net_bp)}</td>
                   <td className="muted">{when(p.closed_at)}</td>
                 </tr>
-              ))}
-              {!closed.length && (
-                <tr>
-                  <td className="l empty" colSpan={10}>
-                    No closed trades in this book yet.
-                  </td>
-                </tr>
               )}
-            </tbody>
+            </LongBody>
           </table>
         </div>
       </GlassPanel>

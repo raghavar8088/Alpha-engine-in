@@ -19,6 +19,7 @@ import {
 import { RowPickMark } from "./leaderboard/RowPick";
 import { once, toTrade } from "./leaderboard/positionTrades";
 import type { DbdTrade } from "../app/premium-strategies/dailyPnl";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 const SIZES = [500000, 1000000, 2000000, 5000000, 10000000];
@@ -196,8 +197,8 @@ export default function AutoSellingDesk({
                     <th style={{ textAlign: "left" }}>Last closed</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {shown.map((r) => {
+                <LongBody rows={shown}>
+                  {(r) => {
                     const o = r.open;
                     const lc = r.last_closed;
                     const skip = !o && r.last_entry?.outcome && !r.last_entry.outcome.startsWith("opened") ? r.last_entry.outcome : null;
@@ -249,8 +250,8 @@ export default function AutoSellingDesk({
                         </td>
                       </tr>
                     );
-                  })}
-                </tbody>
+                  }}
+                </LongBody>
               </table>
             </div>
           )
@@ -276,8 +277,8 @@ export default function AutoSellingDesk({
                   <th>Net P&amp;L</th>
                 </tr>
               </thead>
-              <tbody>
-                {trades.map((t) => (
+              <LongBody rows={trades}>
+                {(t) => (
                   <tr key={t.id}>
                     <td style={{ textAlign: "left" }}>{t.strategy}</td>
                     <td>{sizeLabel(t.size)}</td>
@@ -298,8 +299,8 @@ export default function AutoSellingDesk({
                     <td className="loss">{t.fees ? inr(-t.fees, 2) : "—"}</td>
                     <td className={tone(t.realized_pnl)}>{signed(t.realized_pnl)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

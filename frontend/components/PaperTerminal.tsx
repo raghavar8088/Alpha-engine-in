@@ -30,6 +30,7 @@ import {
   PTConfig, PTDashboard, PTContract, PTOrder, PTPosition, PTTrade, PTHolding,
   PTLedgerEntry, PTMargin, PTChain, PTClosedBook,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 type Book = "positions" | "orders" | "closed" | "trades" | "holdings" | "funds";
 
@@ -272,8 +273,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                     </div>
                     <table className="chain">
                       <thead><tr><th>CE</th><th>Strike</th><th>PE</th></tr></thead>
-                      <tbody>
-                        {chain.strikes.map((row) => {
+                      <LongBody rows={chain.strikes}>
+                        {(row) => {
                           const isAtm = chain.atm_strike === row.strike;
                           return (
                             <tr key={row.strike} className={isAtm ? "atmrow" : ""}>
@@ -296,8 +297,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                               </td>
                             </tr>
                           );
-                        })}
-                      </tbody>
+                        }}
+                      </LongBody>
                     </table>
                   </div>
                 )}
@@ -466,8 +467,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                     <th title="Unrealised P&L minus the MTF cost of getting out">After funding</th>
                     <th></th>
                   </tr></thead>
-                  <tbody>
-                    {positions.map((p) => (
+                  <LongBody rows={positions}>
+                    {(p) => (
                       <tr key={p.position_id}>
                         <td className="l"><b>{p.symbol}</b>
                           <div className="sub">{p.side}{p.strike ? ` · ${p.strike}${p.option_type} ${p.expiry}` : ""}</div></td>
@@ -493,8 +494,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                           await exitPTPosition(p.position_id); await refreshing(load);
                         }}>Exit</button></td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table></div>
               )
             )}
@@ -507,8 +508,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                     <th>Price</th><th>Trigger</th><th>Product</th><th>Status</th>
                     <th className="l">Message</th><th></th>
                   </tr></thead>
-                  <tbody>
-                    {orders.map((o) => (
+                  <LongBody rows={orders}>
+                    {(o) => (
                       <tr key={o.order_id}>
                         <td className="l"><b>{o.symbol}</b>
                           <div className="sub">{new Date(o.placed_at).toLocaleTimeString()}</div></td>
@@ -528,8 +529,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                           )}
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table></div>
               )
             )}
@@ -561,8 +562,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                         <th title="Pledge in + unpledge out">Pledge</th>
                         <th>Total charges</th><th>Net P&amp;L</th><th>Held</th><th>When</th>
                       </tr></thead>
-                      <tbody>
-                        {closed.rows.map((t) => {
+                      <LongBody rows={closed.rows}>
+                        {(t) => {
                           const b = t.charge_breakdown;
                           const m = b?.mtf ?? null;
                           const statutory = b ? b.total_charges - (m?.total ?? 0) : 0;
@@ -586,8 +587,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                               <td className="dim">{new Date(t.traded_at).toLocaleDateString()}</td>
                             </tr>
                           );
-                        })}
-                      </tbody>
+                        }}
+                      </LongBody>
                     </table>
                   </div>
                   <div className="note">{closed.note}</div>
@@ -602,8 +603,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                     <th className="l">Instrument</th><th>Side</th><th>Qty</th><th>Price</th>
                     <th>Value</th><th>Realised</th><th>Charges</th><th>Product</th><th>Time</th>
                   </tr></thead>
-                  <tbody>
-                    {trades.map((t) => (
+                  <LongBody rows={trades}>
+                    {(t) => (
                       <tr key={t.trade_id}>
                         <td className="l"><b>{t.symbol}</b></td>
                         <td className={t.transaction_type === "BUY" ? "gain" : "loss"}>{t.transaction_type}</td>
@@ -615,8 +616,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                         <td className="dim">{t.product}</td>
                         <td className="dim">{new Date(t.traded_at).toLocaleTimeString()}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table></div>
               )
             )}
@@ -631,8 +632,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                     <th className="l">Stock</th><th>Qty</th><th>Avg</th><th>LTP</th>
                     <th>Invested</th><th>Value</th><th>P&amp;L</th><th>%</th><th>Since</th>
                   </tr></thead>
-                  <tbody>
-                    {holdings.map((h) => (
+                  <LongBody rows={holdings}>
+                    {(h) => (
                       <tr key={h.token}>
                         <td className="l"><b>{h.symbol}</b></td>
                         <td>{h.quantity}</td>
@@ -644,8 +645,8 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                         <td className={cls(h.pnl_pct)}>{pct(h.pnl_pct)}</td>
                         <td className="dim">{h.settled_on}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table></div>
               )
             )}
@@ -667,16 +668,16 @@ export default function PaperTerminal({ segment }: { segment: "EQUITY" | "FNO" }
                 {ledger.length === 0 ? <EmptyState title="No entries" /> : (
                   <div className="tw"><table>
                     <thead><tr><th className="l">Kind</th><th className="l">Note</th><th>Amount</th><th>When</th></tr></thead>
-                    <tbody>
-                      {ledger.map((e) => (
+                    <LongBody rows={ledger}>
+                      {(e) => (
                         <tr key={e.entry_id}>
                           <td className="l dim">{e.kind}</td>
                           <td className="l sub wide">{e.note}</td>
                           <td className={cls(e.amount)}>{inr(e.amount)}</td>
                           <td className="dim">{new Date(e.ts).toLocaleString()}</td>
                         </tr>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table></div>
                 )}
                 {cfg?.mtf && !isFno && (

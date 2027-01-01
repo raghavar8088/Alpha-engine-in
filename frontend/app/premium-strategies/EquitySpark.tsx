@@ -11,7 +11,7 @@
 import { memo, useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { curvePoints } from "../delta-live/EquityCurve";
-import { DayMonthCell, monthCellKey, type StripDay } from "./dailyStrip";
+import { DayMonthCell, monthCellHeight, monthCellKey, type StripDay } from "./dailyStrip";
 import { MONTHS, pct } from "./format";
 import { useRowSeen } from "./rowSeen";
 
@@ -175,7 +175,8 @@ export function MonthEquityTds({ id, label, days, capital, money, start, state =
   const empty = <span className="dst-count">{state === "loading" ? "…" : "—"}</span>;
   return (<>
     <td {...cellProps} className="mec-mon" data-sort={has ? (monthCellKey(days!, capital)?.toFixed(4) ?? "") : ""}>
-      {has && near ? <DayMonthCell days={days!} capital={capital} money={money} /> : has ? <span className="dst-count">…</span> : empty}
+      {has && near ? <DayMonthCell days={days!} capital={capital} money={money} />
+        : has ? <span className="dst-count" style={{ display: "inline-block", minHeight: monthCellHeight(days!) }}>…</span> : empty}
     </td>
     <td {...cellProps} className="mec-eq" data-sort={has ? days!.reduce((a, d) => a + d.pnl, 0).toFixed(4) : ""}>
       {has && near ? <EquitySpark id={id} label={label} days={days!} start={start} capital={capital} money={money} /> : has ? <span className="dst-count">…</span> : empty}

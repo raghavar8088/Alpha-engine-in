@@ -5,10 +5,13 @@
 // The module's own paper trading is untouched: the gate only reads its positions. This view shows the AI-approved
 // positions, a strategy leaderboard, the AI book against the module day by day, and every AI decision.
 import Link from "next/link";
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import PageHeader from "./PageHeader";
 import GlassPanel from "./GlassPanel";
 import { apiFetch } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
+import AsOfNote from "./AsOfNote";
+import { useLastFirst } from "../lib/lastAnswer";
 
 export type AIModule = "intraday" | "commodity" | "gold" | "premium";
 const MOD: Record<AIModule, { label: string; href: string }> = {
@@ -109,30 +112,38 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
   const [missing, setMissing] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  // Each part shows when its own answer is here (1 Jan 2027): the strategies' record takes seconds, the positions do not. The last
+  // visit's answers show at once, with their time. Every list is read once; after that only the one whose tab is open, as the
+  // record is 1.7 MB and the server works it out from every trade.
+  const [get, asOf] = useLastFirst();
+  const had = useRef(new Set<View>());
   const load = useCallback(async () => {
     setBusy(true);
+    const ask = <T,>(what: string, more: string, show: (x: T) => void) => {
+      const path = `/api/ai-gate/${what}?module=${module}${more}`;
+      return get(what, path, () => apiFetch(path) as Promise<T>, show);
+    };
     try {
-      const s: Summary = await apiFetch(`/api/ai-gate/summary?module=${module}`);
-      setSum(s);
-      setMissing(false);
-      if (s.enabled) {
-        const [p, lb, dd, dec] = await Promise.all([
-          apiFetch(`/api/ai-gate/positions?module=${module}&limit=500`),
-          apiFetch(`/api/ai-gate/leaderboard?module=${module}`),
-          apiFetch(`/api/ai-gate/daily?module=${module}`),
-          apiFetch(`/api/ai-gate/decisions?module=${module}&limit=300${decFilter ? `&decision=${decFilter}` : ""}`),
+      let rest: Promise<unknown> | null = null;
+      const due = (v: View, read: () => Promise<void>) => (view === v || !had.current.has(v) ? read().then(() => { had.current.add(v); }) : null);
+      const all = () => {
+        const p = Promise.all([
+          ask<{ positions?: Pos[] }>("positions", "&limit=500", (x) => setPositions(x.positions ?? [])),
+          due("leaderboard", () => ask<{ rows?: LbRow[] }>("leaderboard", "", (x) => setBoard(x.rows ?? []))),
+          due("daily", () => ask<{ rows?: DayRow[] }>("daily", "", (x) => setDays(x.rows ?? []))),
+          due("decisions", () => ask<{ decisions?: Decision[] }>("decisions", `&limit=300${decFilter ? `&decision=${decFilter}` : ""}`, (x) => setDecisions(x.decisions ?? []))),
         ]);
-        setPositions(p.positions ?? []);
-        setBoard(lb.rows ?? []);
-        setDays(dd.rows ?? []);
-        setDecisions(dec.decisions ?? []);
-      }
+        p.catch(() => {});      // told below, once the summary is here
+        return p;
+      };
+      await ask<Summary>("summary", "", (s) => { setSum(s); setMissing(false); if (s.enabled) rest ??= all(); });
+      await rest;
     } catch {
       setMissing(true);
     } finally {
       setBusy(false);
     }
-  }, [module, decFilter]);
+  }, [module, decFilter, view, get]);
 
   useEffect(() => {
     load();
@@ -173,6 +184,7 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
         actions={<span className={`av-pill ${state.cls}`}>{state.label}</span>}
       />
 
+      <AsOfNote at={asOf} failed={missing} />
       <div className="av-note" role="note">
         {`${m.label}'s paper trading continues exactly as before: the AI gate only reads the module's positions after they open, and never blocks, delays or changes them. Paper only.`}
       </div>
@@ -235,8 +247,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                         <th className="av-l">Module position</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      {(view === "open" ? open : closed).map((p) => (
+                    <LongBody rows={(view === "open" ? open : closed)} of={view}>
+                      {(p) => (
                         <tr key={p.ai_position_id} className={p.status === "VOID" ? "av-void" : ""}>
                           <td className="av-l av-id">{p.ai_position_id}</td>
                           <td>{ist(p.approved_at)}</td>
@@ -262,8 +274,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                           <td className="av-l av-why">{p.main_risk ?? ""}</td>
                           <td className="av-l av-id">{p.parent_id}</td>
                         </tr>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table>
                 </div>
               )}
@@ -286,8 +298,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                         <th>Module avg</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      {board.map((r) => (
+                    <LongBody rows={board}>
+                      {(r) => (
                         <tr key={r.strategy_id}>
                           <td>{r.rank}</td>
                           <td className="av-l">{r.strategy_name}</td>
@@ -306,8 +318,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                           <td className={tone(r.module_trades ? r.module_net : null)}>{r.module_trades ? money(r.module_net, r.currency) : "—"}</td>
                           <td className={tone(r.module_avg)}>{money(r.module_avg, r.currency)}</td>
                         </tr>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table>
                 </div>
               )}
@@ -325,8 +337,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                       <tr><th className="av-l">Day</th><th>AI closed</th><th>AI win %</th><th>AI net P&amp;L</th>
                         <th>Module closed</th><th>Module win %</th><th>Module net P&amp;L</th></tr>
                     </thead>
-                    <tbody>
-                      {days.map((d) => (
+                    <LongBody rows={days}>
+                      {(d) => (
                         <tr key={`${d.day}|${d.currency}`}>
                           <td className="av-l">{dayLabel(d.day)}{days.some((x) => x.currency !== d.currency) ? ` · ${d.currency}` : ""}</td>
                           <td>{d.ai_trades}</td>
@@ -336,8 +348,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                           <td>{pctv(d.module_win_rate)}</td>
                           <td className={tone(d.module_net)}>{money(d.module_net, d.currency)}</td>
                         </tr>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table>
                 </div>
               )}
@@ -361,8 +373,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                         <th>Decision</th><th>P(profit)</th><th>Confidence</th><th className="av-l">Reasons</th><th className="av-l">Main risk</th>
                         <th className="av-l">AI position ID</th><th>Answer time</th></tr>
                     </thead>
-                    <tbody>
-                      {decisions.map((d) => (
+                    <LongBody rows={decisions}>
+                      {(d) => (
                         <Fragment key={d._id}>
                           <tr>
                             <td>{ist(d.seen_at)}</td>
@@ -379,8 +391,8 @@ export default function AIApprovedView({ module }: { module: AIModule }) {
                             <td>{d.latency_ms == null ? "—" : `${(d.latency_ms / 1000).toFixed(1)}s`}</td>
                           </tr>
                         </Fragment>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table>
                 </div>
               )}

@@ -8,6 +8,7 @@ import { FormEvent, useEffect, useState } from "react";
 import PasswordField from "@/components/PasswordField";
 import { send, type What } from "@/lib/signIn";
 import { forgetPacks } from "../premium-strategies/boardPack";
+import { forgetAnswers } from "../../lib/lastAnswer";
 import Code from "./Code";
 import Questions from "./Questions";
 import Styles from "./styles";
@@ -47,7 +48,7 @@ export default function SignInPage() {
     } catch {
       /* the form says so when it is used */
     }
-    if (!now?.signed_in) forgetPacks();      // the last boards kept on this device go with the sign-in
+    if (!now?.signed_in) { forgetPacks(); forgetAnswers(); }      // the last boards and answers kept on this device go with the sign-in
     if (!now) return setMe((before) => before ?? { signed_in: false, until: null });
     // The mark lib/signInGuard.ts looks for. If the browser lost it but kept the sign-in, the two would send it in circles.
     if (now.signed_in) document.cookie = "ta_in=1; Path=/; Max-Age=2592000; Secure; SameSite=Lax";

@@ -502,7 +502,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
                     {/* every market of the account together: a day on which it closed trades on two of them counts once */}
                     <TradedDayTds id={a.id} mkt={null} closed={a.closed} net={pnl} capital={a.capital} />
                     <DayCells id={a.id} stamp={a.updated_at} mkt={null} capital={a.capital || 1000000} pick={{ board: "premium|accounts", name: a.name, market: a.markets.join(", "), net: a.realised, trades: a.closed }}
-                      extra={(ds, st) => <MonthEquityTds id={a.id} label={`${a.id} ${a.name ?? ""}`} days={ds} state={st}
+                      extra={(ds, st, near) => <MonthEquityTds id={a.id} label={`${a.id} ${a.name ?? ""}`} days={ds} state={st} near={near}
                         capital={a.capital || 1000000} money={inr} />} />
                     <td className={tone(a.today_pnl)}>{a.today_pnl ? inr(a.today_pnl) : "—"}</td>
                     <td>{a.closed + a.open}</td>

@@ -27,6 +27,7 @@ import {
   type IISFStrategy,
 } from "../../lib/indexIntradayApi";
 import { INDEXES, INDEX_LABEL, Side, StatusTag, bp, dash, frac, hhmm, inr, num, px, tone, when } from "./ui";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const FAMILIES: [string, string][] = [
   ["", "All"],
@@ -366,8 +367,14 @@ export default function FactoryLibrary({ onBacktest }: { onBacktest: (sid: strin
                   <th>Paper</th>
                 </tr>
               </thead>
-              <tbody>
-                {rows.map((s) => (
+              <LongBody rows={rows} after={!rows.length && (
+                  <tr>
+                    <td className="l empty" colSpan={13}>
+                      No strategy matches.
+                    </td>
+                  </tr>
+                )}>
+                {(s) => (
                   <tr key={s.id} className="click" onClick={() => show(s.id)}>
                     <td className="l">
                       <div className="strong">{s.hypothesis_name}</div>
@@ -391,15 +398,8 @@ export default function FactoryLibrary({ onBacktest }: { onBacktest: (sid: strin
                     <td>{num(s.dsr, 2)}</td>
                     <td>{s.deployed ? <span className="chip run">{s.deployed}</span> : <span className="faint">—</span>}</td>
                   </tr>
-                ))}
-                {!rows.length && (
-                  <tr>
-                    <td className="l empty" colSpan={13}>
-                      No strategy matches.
-                    </td>
-                  </tr>
                 )}
-              </tbody>
+              </LongBody>
             </table>
           </div>
           {rows.length < matched && (
@@ -428,8 +428,8 @@ export default function FactoryLibrary({ onBacktest }: { onBacktest: (sid: strin
                   ))}
                 </tr>
               </thead>
-              <tbody>
-                {hyps.map((h) => (
+              <LongBody rows={hyps}>
+                {(h) => (
                   <tr key={h.key}>
                     <td className="l">
                       <div className="strong">{h.name}</div>
@@ -460,8 +460,8 @@ export default function FactoryLibrary({ onBacktest }: { onBacktest: (sid: strin
                       );
                     })}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
           <p className="foot">
@@ -553,8 +553,8 @@ function Positions({
                 <th />
               </tr>
             </thead>
-            <tbody>
-              {act.deployments.map((d) => (
+            <LongBody rows={act.deployments}>
+              {(d) => (
                 <tr key={d.sid}>
                   <td className="l">
                     <button className="linkish" onClick={() => onOpen(d.sid)}>
@@ -577,8 +577,8 @@ function Positions({
                     </button>
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         )}
       </GlassPanel>
@@ -602,8 +602,8 @@ function Positions({
                   <th className="l">Setup</th>
                 </tr>
               </thead>
-              <tbody>
-                {act.open_positions.map((p, k) => (
+              <LongBody rows={act.open_positions}>
+                {(p, k) => (
                   <tr key={k}>
                     <td className="l">
                       <button className="linkish" onClick={() => onOpen(p.sid)}>
@@ -624,8 +624,8 @@ function Positions({
                     <td className={tone(p.unrealized)}>{inr(p.unrealized)}</td>
                     <td className="l wrap">{p.signal ? `${p.signal.pattern} — ${p.signal.detail}` : dash}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -649,8 +649,8 @@ function Positions({
                   <th>Net %</th>
                 </tr>
               </thead>
-              <tbody>
-                {act.trades.map((t, k) => (
+              <LongBody rows={act.trades}>
+                {(t, k) => (
                   <tr key={k}>
                     <td className="l">
                       <button className="linkish" onClick={() => onOpen(t.sid)}>
@@ -671,8 +671,8 @@ function Positions({
                     <td className={tone(t.net)}>{inr(t.net)}</td>
                     <td className={tone(t.net_bp)}>{bp(t.net_bp)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

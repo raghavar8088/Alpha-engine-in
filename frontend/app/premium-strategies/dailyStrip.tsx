@@ -11,7 +11,7 @@
 // rebuild that day for every market, so it is not used here.) One market of an account: its trades on that market.
 // A row loads only once it is on screen, at most MAX_PARALLEL reads at a time, and once per account update (`stamp` =
 // the account's updated_at), shared with the details panel and the rank through one cache.
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
 import { NEED_DAYS, lbAttrs, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
@@ -191,12 +191,14 @@ function DayTipCard({ tip, days, capital, money }: { tip: Tip | null; days: Stri
  *  outlined, and hovering a box shows its full date, its trading-day number, net P&L, return on `capital` and trades.
  *  `max` keeps the latest that many (the leaderboard column) behind a "+N more days" control that shows the rest;
  *  the panel shows every day. Display only: the days, their order and their colours are the records as handed in.
- *  `money` formats the P&L (rupees unless given: the Delta desks pass dollars). */
-export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]; max?: number; capital?: number;
-  money?: (n: number) => string }) {
+ *  `money` formats the P&L (rupees unless given: the Delta desks pass dollars).
+ *  In a leaderboard the boxes are drawn when their row comes near the screen (1 Jan 2027), in a place of their own height until
+ *  then; `near`: the table knows that it is. The filter bar has the days either way. */
+export function DayStrip({ days, max, capital, money = inr, near }: { days: StripDay[]; max?: number; capital?: number;
+  money?: (n: number) => string; near?: boolean }) {
   const [all, setAll] = useState(false);
   const { tip, show, hide } = useDayTip();
-  const root = useRef<HTMLSpanElement>(null);
+  const [root, drawn] = useRowSeen<HTMLSpanElement>(!max || !!near);
   useLayoutEffect(() => { setRowDays(root.current, { days, capital }); });
   const cut = max && !all && days.length > max ? days.length - max : 0;
   const n = days.length;
@@ -211,7 +213,9 @@ export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]
   const word = (k: number) => `${k} more day${k === 1 ? "" : "s"}`;
   return (
     <span ref={root} className={`dst ${max ? "dst-row" : "dst-wrap"}`}>
-      <span className="dst-months">
+      {!drawn ? (
+        <span className="dst-count" style={{ minHeight: groups.reduce((h, g) => h + 22 + 24 * Math.ceil(g.items.length / 6), cut ? 15 : -6) }}>…</span>
+      ) : <span className="dst-months">
         {groups.map((g) => (
           <span key={g.ym} className="dst-month">
             <span className="dst-mlabel">{monthLabel(g.ym)}</span>
@@ -226,8 +230,8 @@ export function DayStrip({ days, max, capital, money = inr }: { days: StripDay[]
             </span>
           </span>
         ))}
-      </span>
-      {max && n > max && (
+      </span>}
+      {drawn && max && n > max && (
         <button type="button" className="dst-more"
           title={all ? `Show only the latest ${max} days` : `${word(cut)} before ${day(days[cut].date)}: show every day`}
           onClick={(e) => { e.stopPropagation(); setAll(!all); hide(); }}>
@@ -487,6 +491,13 @@ export function monthCellKey(days: StripDay[], capital?: number): number | null 
   return list.length ? monthSum(days, list[list.length - 1], capital) : null;
 }
 
+/** How tall that cell is: a row that is not drawn yet keeps its place. */
+export function monthCellHeight(days: StripDay[]): number {
+  const last = days[days.length - 1].date, y = +last.slice(0, 4), m = +last.slice(5, 7);
+  const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  return 33 + 32 * Math.ceil((lead + +last.slice(8, 10)) / 7);
+}
+
 /** A strategy's Monthly performance cell (13 Dec 2026, the owner's ask on the Delta Exchange Live Trading module's
  *  strategies tables): the trading calendar above, one month at a time and small enough for a table row - the latest
  *  month with a closed trade first, ‹ › for the others, the month's total beside its name. The same days, shades, text,
@@ -656,6 +667,14 @@ export function Consistency({ days, title }: { days: StripDay[]; title?: string 
   );
 }
 
+/** For a table row whose days are in hand (1 Jan 2027): [a ref for its Daily performance cell, whether the row has come near the
+ *  screen]. The filter bar has the days at once, by the cell; the boxes, the calendar and the curve are worth drawing when it is near. */
+export function useRowDays(days: StripDay[] | null, capital?: number): [RefObject<HTMLTableCellElement | null>, boolean] {
+  const [cell, near] = useRowSeen<HTMLTableCellElement>();
+  useLayoutEffect(() => { if (days) setRowDays(cell.current, { days, capital }); }, [cell, days, capital]);
+  return [cell, near];
+}
+
 // One look-out for the rows of a long board whose days are known: their boxes and curves are drawn when they come near the screen
 const farRows = new WeakMap<Element, Set<() => void>>();
 let lookout: IntersectionObserver | null = null;
@@ -723,11 +742,11 @@ export function DayCells({ id, stamp, mkt, capital, max = 12, extra, pick }: { i
     seen: () => { const ts = lastRead.get(id); return ts ? (mkt ? ts.filter((t) => t.mkt === mkt) : ts) : null; } } : null),
   [board, name, market, net, trades, id, mkt, capital, stamp, days, err]);
   return (<>
-    <td ref={cell} className="dst-td" data-lb-days={days ? "ready" : err ? "error" : "loading"}
+    <td ref={cell} className="dst-td" data-lb-days={days ? "ready" : err ? "error" : "loading"} data-sort={days ? days.length : ""}
       {...lbAttrs(mkt ? `${id}|${mkt}` : id, { kind: "premium" }, { capital })}>
       {row ? <RowPickMark pick={row} /> : null}
       <span ref={ref}>
-        {days && near ? (days.length ? <DayStrip days={days} max={max} capital={capital} /> : <span className="dst-count">no closed trade yet</span>)
+        {days && near ? (days.length ? <DayStrip days={days} max={max} capital={capital} near /> : <span className="dst-count">no closed trade yet</span>)
           : <span className="dst-count">{err ? "could not read" : "…"}</span>}
       </span>
     </td>

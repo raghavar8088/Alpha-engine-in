@@ -289,6 +289,7 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
   const ctl = useV2Controls("v2");
   const [mod, setMod] = useState<string>("all");
   const [batch, setBatch] = useState<string>("all");
+  const [about, setAbout] = useState(false);      // what is under "About Version 2" is drawn once it is opened
   const { b2, failed: b2Failed } = useBatch2();
   const { b3, failed: b3Failed } = useBatch3();
   const all = useMemo<AnyV2[]>(() => [...IV2, ...(b2?.IV2B ?? []), ...(b3?.IV2G ?? [])], [b2, b3]);
@@ -323,8 +324,9 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
           : "Master switch: off stops new entries in every strategy of this list; open trades keep their exits."}</span>
       </div>
       <Segments market={module === "gold-desk" ? "gold" : "indian"} summary={summary} error={error ?? null} lockStudy="youtube_v2" />
-      <details className="iv2-about">
+      <details className="iv2-about" onToggle={(e) => { if (e.currentTarget.open) setAbout(true); }}>
         <summary>{`About Version 2: the channels and videos read, each strategy's rules with their video times, the checks and the per-strategy switches (${mine.length} coded, ${notCoded.length} without an account)`}</summary>
+        {about && <>
       <GlassPanel title={module ? `Version 2 — ${MODULES.find((x) => x.id === module)?.label ?? module} strategies from the 100-channel lists` : "Version 2 — the owner's 100-channel Indian lists"}
         note={`${mine.length} coded · paper trading · ₹10 lakh each`}>
         <p className="iv2-intro">
@@ -501,6 +503,7 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
           ))}
         </details>
       )}
+        </>}
       </details>
       <style jsx global>{`
         .iv2-bar { margin-bottom: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--panel); }

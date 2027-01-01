@@ -11,6 +11,7 @@ import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskT
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { toTrade } from "../../components/leaderboard/positionTrades";
 import type { DbdTrade } from "../premium-strategies/dailyPnl";
+import LongBody from "../../components/leaderboard/LongBody";
 
 type PickInfo = { rank: number; strategy_id: string; name: string; timeframe: string; family: string; score: number;
   trades: number; win_rate: number; profit_factor: number | null; net_usd: number; t: number | null; bp: number | null };
@@ -242,8 +243,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
               <th title={DAY_COL_TITLES.avg}>Avg / day</th>
             </tr>
           </thead>
-          <tbody>
-            {shown.map((a) => {
+          <LongBody rows={shown}>
+            {(a) => {
               const avg = perDayTraded(a.roi_pct, a.days_traded);
               return (
                 <tr key={a.id} className={acct === a.id ? "sel" : ""} onClick={() => onAcct(acct === a.id ? null : a.id)}
@@ -267,8 +268,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                   <td className={toneOf(avg)}>{pctCell(avg)}</td>
                 </tr>
               );
-            })}
-          </tbody>
+            }}
+          </LongBody>
         </table>
       </div>
 
@@ -296,8 +297,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                 <th>Ties up</th><th>Open P&amp;L</th>
               </tr>
             </thead>
-            <tbody>
-              {open.map((r) => (
+            <LongBody rows={open}>
+              {(r) => (
                 <tr key={r.position_id}>
                   <td className="l">#{r.rank} {r.strategy_name}</td>
                   <td>{r.side === "BUY" ? "Long" : "Short"}</td>
@@ -308,8 +309,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                   <td>{inr(r.capital_deployed)}</td>
                   <td className={toneOf(r.unrealized_pnl)}>{inr(r.unrealized_pnl, true)}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       ) : (
@@ -326,8 +327,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                 <th>Entry</th><th>Exit</th><th>Why</th><th>Gross</th><th>Costs</th><th>Net</th>
               </tr>
             </thead>
-            <tbody>
-              {closed.map((r) => (
+            <LongBody rows={closed}>
+              {(r) => (
                 <tr key={r.position_id}>
                   <td className="l">#{r.rank} {r.strategy_name}</td>
                   <td>{r.side === "BUY" ? "Long" : "Short"}</td>
@@ -341,8 +342,8 @@ export function SfView({ ov, set, acct, onSet, onAcct, open, closed, busy, note,
                   <td>{inr(r.fees)}</td>
                   <td className={`strong ${toneOf(r.realized_pnl)}`}>{inr(r.realized_pnl, true)}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       ) : (

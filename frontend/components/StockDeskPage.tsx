@@ -19,6 +19,7 @@ import {
   fetchStockDeskPositions,
   fetchStockDeskSummary,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -196,8 +197,8 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
                   <th>Account</th>
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id)).map((r) => (
+              <LongBody rows={sortByRank(rows, ranks, (r) => r.strategy_id).filter((r) => sd.pass(r.strategy_id))}>
+                {(r) => (
                   <tr key={r.strategy_id}>
                     {ranks && <RankTd board={ranks} id={r.strategy_id} />}
                     <td style={{ textAlign: "left" }}>
@@ -216,8 +217,8 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
                     <DayTds sd={sd} id={r.strategy_id} capital={summary?.per_strategy_capital} />
                     <td>{inr(r.allocated_capital)}</td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -242,8 +243,8 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
                   <th style={{ textAlign: "left" }}>Strategy</th>
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }} className="sym">{p.symbol}</td>
                     <td style={{ textAlign: "left" }}>{p.structure}</td>
@@ -258,8 +259,8 @@ export default function StockDeskPage({ side }: { side: "buying" | "selling" }) 
                       {p.strategy_name}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

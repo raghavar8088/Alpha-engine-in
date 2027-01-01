@@ -25,6 +25,7 @@ import {
   type SwingDay,
   type SwingSearchResult,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 type Tab = "watchlist" | "open" | "closed" | "daily";
@@ -297,8 +298,8 @@ export default function SwingTradingPage() {
                   <th style={{ textAlign: "left" }}>Symbol</th><th>Type</th><th>Your price</th>
                   <th>LTP</th><th>Away</th><th>Fills up to</th><th>Stop</th><th>Target</th><th>Edit</th>
                 </tr></thead>
-                <tbody>
-                  {waiting.map((w) => {
+                <LongBody rows={waiting}>
+                  {(w) => {
                     const away = w.ltp ? ((w.buy_price / w.ltp - 1) * 100) : null;
                     return (
                       <tr key={w.watch_id}>
@@ -326,8 +327,8 @@ export default function SwingTradingPage() {
                         </td>
                       </tr>
                     );
-                  })}
-                </tbody>
+                  }}
+                </LongBody>
               </table>
             </div>
           )}
@@ -355,8 +356,8 @@ export default function SwingTradingPage() {
                   {tab === "closed" && <th>Fees</th>}{tab === "closed" && <th>Why</th>}
                   {tab === "open" && <th>Edit</th>}
                 </tr></thead>
-                <tbody>
-                  {(tab === "open" ? open : closed).map((p) => (
+                <LongBody rows={(tab === "open" ? open : closed)} of={tab}>
+                  {(p) => (
                     <tr key={p.position_id} className={p.drifted ? "drifted" : ""}>
                       <td style={{ textAlign: "left" }}>
                         <strong>{p.symbol}</strong>
@@ -388,8 +389,8 @@ export default function SwingTradingPage() {
                         </td>
                       )}
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}
@@ -406,8 +407,8 @@ export default function SwingTradingPage() {
                   <th>Gross</th><th>Fees</th><th>Net P&amp;L</th>
                   <th>ROI (total capital)</th><th>ROI (deployed)</th>
                 </tr></thead>
-                <tbody>
-                  {daily.map((d) => (
+                <LongBody rows={daily}>
+                  {(d) => (
                     <tr key={d.date}>
                       <td style={{ textAlign: "left" }}>{d.date}</td>
                       <td>{d.trades}</td>
@@ -418,8 +419,8 @@ export default function SwingTradingPage() {
                       <td className={cls(d.roi_pct)}>{pct(d.roi_pct, 2)}</td>
                       <td className={cls(d.deployed_roi_pct)}>{pct(d.deployed_roi_pct, 2)}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           )}

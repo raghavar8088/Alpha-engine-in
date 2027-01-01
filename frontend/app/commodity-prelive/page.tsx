@@ -29,6 +29,7 @@ import {
   setCommodityPreliveEngine,
   setCommodityPreliveScript,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 20000;
 const TIMEFRAMES = ["1m", "5m", "15m", "30m", "45m", "1h", "4h", "1d"];
@@ -552,8 +553,8 @@ export default function CommodityPrelivePage() {
                   <th>Verdict</th>
                 </tr>
               </thead>
-              <tbody>
-                {sortByRank(board.rows, ranks, rankId).filter((r) => sd.pass(rankId(r))).map((r) => {
+              <LongBody rows={sortByRank(board.rows, ranks, rankId).filter((r) => sd.pass(rankId(r)))}>
+                {(r) => {
                   const key = `${r.symbol}:${r.strategy_id}`;
                   return (
                     <Fragment key={key}>
@@ -609,8 +610,8 @@ export default function CommodityPrelivePage() {
                       )}
                     </Fragment>
                   );
-                })}
-              </tbody>
+                }}
+              </LongBody>
             </table>
             <div className="legend">{board.note}</div>
           </div>
@@ -663,8 +664,8 @@ export default function CommodityPrelivePage() {
                   <th>on margin</th>
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td className="l sym">{p.symbol}</td>
                     <td className="l dim">{p.strategy_name}</td>
@@ -686,8 +687,8 @@ export default function CommodityPrelivePage() {
                       {num(p.return_on_margin_pct, 1)}%
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}
@@ -716,8 +717,8 @@ export default function CommodityPrelivePage() {
                   <th>Closed</th>
                 </tr>
               </thead>
-              <tbody>
-                {trades.map((t) => (
+              <LongBody rows={trades}>
+                {(t) => (
                   <tr key={t.trade_id}>
                     <td className="l sym">{t.symbol}</td>
                     <td className="l dim">{t.strategy_name}</td>
@@ -739,8 +740,8 @@ export default function CommodityPrelivePage() {
                       {new Date(t.closed_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

@@ -23,6 +23,7 @@ import {
   runNatGasCycle,
   toggleNatGasBook,
 } from "../../lib/api";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const REFRESH_MS = 20000;
 
@@ -164,8 +165,8 @@ export default function NatGasBook() {
                 <th>Costs</th><th>Realised</th><th>Unrealised</th><DayHeads sd={sd} /><th>Verdict</th>
               </tr>
             </thead>
-            <tbody>
-              {sortByRank(strats, ranks, rankId).filter((s) => sd.pass(rankId(s))).map((s) => (
+            <LongBody rows={sortByRank(strats, ranks, rankId).filter((s) => sd.pass(rankId(s)))} after={!strats.length && <tr><td colSpan={(ranks ? 14 : 13) + (sd.ready ? 4 : 0)} className="empty">Loading roster…</td></tr>}>
+              {(s) => (
                 <tr key={`${s.template}:${s.timeframe}`}>
                   {ranks && <RankTd board={ranks} id={rankId(s)} />}
                   <td className="l"><b>{s.name}</b>{s.open_positions > 0 && <span className="dot" title="position open" />}
@@ -184,9 +185,8 @@ export default function NatGasBook() {
                   <DayTds sd={sd} id={rankId(s)} />
                   <td><span className={`verdict ${s.verdict.toLowerCase()}`} title={s.verdict_reasons.join(" · ")}>{s.verdict}</span></td>
                 </tr>
-              ))}
-              {!strats.length && <tr><td colSpan={(ranks ? 14 : 13) + (sd.ready ? 4 : 0)} className="empty">Loading roster…</td></tr>}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
         <p className="note">
@@ -205,8 +205,8 @@ export default function NatGasBook() {
                 <th>Target</th><th>Stop</th><th>Margin</th><th>Unrealised</th><th>On margin</th>
               </tr>
             </thead>
-            <tbody>
-              {open.map((p) => (
+            <LongBody rows={open} after={!open.length && <tr><td colSpan={10} className="empty">No open positions — the book is flat.</td></tr>}>
+              {(p) => (
                 <tr key={p.position_id}>
                   <td className="l"><b>{p.strategy_name}</b></td>
                   <td className={p.side === "BUY" ? "gain" : "loss"}>{p.side}</td>
@@ -219,9 +219,8 @@ export default function NatGasBook() {
                   <td className={tone(p.unrealized_pnl)}>{money(p.unrealized_pnl)}</td>
                   <td className={tone(p.return_on_margin_pct)}>{pc(p.return_on_margin_pct)}</td>
                 </tr>
-              ))}
-              {!open.length && <tr><td colSpan={10} className="empty">No open positions — the book is flat.</td></tr>}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -235,8 +234,8 @@ export default function NatGasBook() {
                 <th>Exit</th><th>Reason</th><th>Costs</th><th>Net P&amp;L</th><th>On margin</th>
               </tr>
             </thead>
-            <tbody>
-              {closed.map((p) => (
+            <LongBody rows={closed} after={!closed.length && <tr><td colSpan={9} className="empty">No closed trades yet.</td></tr>}>
+              {(p) => (
                 <tr key={p.position_id}>
                   <td className="l">{p.closed_at ? new Date(p.closed_at).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" }) : "—"}</td>
                   <td className="l">{p.strategy_name}</td>
@@ -248,9 +247,8 @@ export default function NatGasBook() {
                   <td className={tone(p.realized_pnl)}>{money(p.realized_pnl)}</td>
                   <td className={tone(p.return_on_margin_pct)}>{pc(p.return_on_margin_pct)}</td>
                 </tr>
-              ))}
-              {!closed.length && <tr><td colSpan={9} className="empty">No closed trades yet.</td></tr>}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>

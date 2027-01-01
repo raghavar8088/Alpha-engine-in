@@ -25,6 +25,7 @@ import {
   type PaperSummary,
 } from "../../lib/optionPaper";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
+import LongBody from "../../components/leaderboard/LongBody";
 
 const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
@@ -201,8 +202,8 @@ export default function OptionPaperTradesPage() {
                     <th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {s.strategies.map((x) => {
+                <LongBody rows={s.strategies}>
+                  {(x) => {
                     const ds = x.by_day;
                     const dc = dayCounts(ds);
                     return (
@@ -239,8 +240,8 @@ export default function OptionPaperTradesPage() {
                         <td className="op-dayc">{ds.length ? <WinLossBar days={ds} /> : "—"}</td>
                       </tr>
                     );
-                  })}
-                </tbody>
+                  }}
+                </LongBody>
               </table>
             </div>
             <p className="op-foot">
@@ -264,8 +265,8 @@ export default function OptionPaperTradesPage() {
                       <th className="r">P&amp;L now</th><th>Signal levels</th><th>Since</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {s.open_positions.map((p) => {
+                  <LongBody rows={s.open_positions}>
+                    {(p) => {
                       const idx = p.mkt === "NIFTY" || p.mkt === "BANKNIFTY";
                       return (
                         <tr key={p.id}>
@@ -282,8 +283,8 @@ export default function OptionPaperTradesPage() {
                           <td>{dayTime(p.opened_at)}</td>
                         </tr>
                       );
-                    })}
-                  </tbody>
+                    }}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -294,8 +295,8 @@ export default function OptionPaperTradesPage() {
               <div className="op-scroll">
                 <table className="op-t">
                   <thead><tr><th>Time</th><th>Strategy</th><th>Signal</th><th>Contract</th><th className="r">Price</th><th>What happened</th></tr></thead>
-                  <tbody>
-                    {decisions.map((x, i) => (
+                  <LongBody rows={decisions}>
+                    {(x, i) => (
                       <tr key={`${x.at}-${i}`}>
                         <td>{hm(x.at)}</td>
                         <td><b>{x.acct}</b></td>
@@ -304,8 +305,8 @@ export default function OptionPaperTradesPage() {
                         <td className="r">{px(x.price)}</td>
                         <td className={x.decision === "taken" ? "g" : ""}>{x.decision === "taken" ? "Paper trade taken" : x.decision}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}
@@ -322,8 +323,8 @@ export default function OptionPaperTradesPage() {
                       <th className="r">Exit</th><th className="r">Net P&amp;L</th><th className="r">Charges</th><th className="r">Gross</th><th>Why it closed</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {closed.map((p) => (
+                  <LongBody rows={closed}>
+                    {(p) => (
                       <tr key={p.id}>
                         <td>{dayTime(p.closed_at)}</td>
                         <td><b>{p.acct}</b></td>
@@ -336,8 +337,8 @@ export default function OptionPaperTradesPage() {
                         <td className={`r ${tone(p.gross_pnl)}`}>{sinr(p.gross_pnl)}</td>
                         <td>{whyClosed(p.exit_reason)}</td>
                       </tr>
-                    ))}
-                  </tbody>
+                    )}
+                  </LongBody>
                 </table>
               </div>
             )}

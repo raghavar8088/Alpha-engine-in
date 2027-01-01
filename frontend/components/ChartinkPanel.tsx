@@ -24,6 +24,7 @@ import { copySymbols } from "../lib/copySymbols";
 import {
   fetchScreenerChartinkNamed, ChartinkResult, ScreenerConfig,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 type Cfg = ScreenerConfig["chartink"] | undefined;
 
@@ -223,8 +224,8 @@ export default function ChartinkPanel({ cfg }: { cfg: Cfg }) {
                         <Th k="volume" sort={sort} set={setSort}>Volume</Th>
                       </tr>
                     </thead>
-                    <tbody>
-                      {rows.map((r) => (
+                    <LongBody rows={rows}>
+                      {(r) => (
                         <tr key={r.symbol}>
                           <td className="l sym">{r.symbol}</td>
                           <td className="l nm">{r.name}</td>
@@ -236,8 +237,8 @@ export default function ChartinkPanel({ cfg }: { cfg: Cfg }) {
                           </td>
                           <td>{vol(r.volume)}</td>
                         </tr>
-                      ))}
-                    </tbody>
+                      )}
+                    </LongBody>
                   </table>
                 </div>
               )}

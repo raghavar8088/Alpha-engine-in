@@ -15,6 +15,7 @@ import { DAY_COL_TITLES, dayCell, istDaysSince, pctCell, perDayTraded, toneOf } 
 import { RowPickMark } from "../../components/leaderboard/RowPick";
 import type { RowPick } from "../../components/leaderboard/lbRegistry";
 import { goldTrades } from "./GoldSfBooksPanel";
+import LongBody from "../../components/leaderboard/LongBody";
 
 type Pick = { n: number; key: string; template: string; timeframe: string; name: string; score: number; trades: number;
   bp: number; net_usd: number; t: number };
@@ -479,8 +480,8 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
                 <th>Ties up</th><th>Open P&amp;L</th>
               </tr>
             </thead>
-            <tbody>
-              {open.map((r) => (
+            <LongBody rows={open}>
+              {(r) => (
                 <tr key={r.position_id}>
                   <td className="l">{SHORT(r.strategy_name)}</td>
                   <td>{r.side === "BUY" ? "Long" : "Short"}</td>
@@ -491,8 +492,8 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
                   <td>{inr(r.capital_deployed)}</td>
                   <td className={tone(r.unrealized_pnl)}>{inr(r.unrealized_pnl, true)}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       ) : (
@@ -509,8 +510,8 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
                 <th>Entry</th><th>Exit</th><th>Why</th><th>Gross</th><th>Costs</th><th>Net</th>
               </tr>
             </thead>
-            <tbody>
-              {closed.map((r) => (
+            <LongBody rows={closed}>
+              {(r) => (
                 <tr key={r.position_id}>
                   <td className="l">{SHORT(r.strategy_name)}</td>
                   <td>{r.side === "BUY" ? "Long" : "Short"}</td>
@@ -524,8 +525,8 @@ export function Top5View({ ov, view = "top5", sel, onSel, open, closed, busy, no
                   <td>{inr(r.fees)}</td>
                   <td className={`strong ${tone(r.realized_pnl)}`}>{inr(r.realized_pnl, true)}</td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       ) : (

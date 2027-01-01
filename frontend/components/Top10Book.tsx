@@ -18,6 +18,7 @@ import {
   fetchTop10Positions,
   fetchTop10Summary,
 } from "../lib/top10Books";
+import LongBody from "./leaderboard/LongBody";
 
 const REFRESH_MS = 30000;
 
@@ -217,8 +218,8 @@ export default function Top10Book({ desk, book, premiumLayout = false }: { desk:
                 <th title="Signals this book could not take, by reason">Skipped</th>
               </tr>
             </thead>
-            <tbody>
-              {sortByRank(board, ranks, (r) => r.key).filter((r) => sd.pass(r.key)).map((r) => (
+            <LongBody rows={sortByRank(board, ranks, (r) => r.key).filter((r) => sd.pass(r.key))}>
+              {(r) => (
                 <tr key={r.key}>
                   {ranks && <RankTd board={ranks} id={r.key} />}
                   <td className="srank-cell" data-score={r.picked_score == null ? "" : r.picked_score.toFixed(1)}
@@ -244,8 +245,8 @@ export default function Top10Book({ desk, book, premiumLayout = false }: { desk:
                     {r.skipped_total || "—"}
                   </td>
                 </tr>
-              ))}
-            </tbody>
+              )}
+            </LongBody>
           </table>
         </div>
       </GlassPanel>
@@ -283,8 +284,8 @@ export default function Top10Book({ desk, book, premiumLayout = false }: { desk:
                   {posTab === "CLOSED" && <th>Closed</th>}
                 </tr>
               </thead>
-              <tbody>
-                {positions.map((p) => (
+              <LongBody rows={positions}>
+                {(p) => (
                   <tr key={p.position_id}>
                     <td style={{ textAlign: "left" }}>{p.strategy_name}</td>
                     <td style={{ textAlign: "left" }} className="dim">{p.label || p.symbol}</td>
@@ -300,8 +301,8 @@ export default function Top10Book({ desk, book, premiumLayout = false }: { desk:
                     <td className="dim">{when(p.opened_at)}</td>
                     {posTab === "CLOSED" && <td className="dim" title={p.exit_reason ?? ""}>{when(p.closed_at)}</td>}
                   </tr>
-                ))}
-              </tbody>
+                )}
+              </LongBody>
             </table>
           </div>
         )}

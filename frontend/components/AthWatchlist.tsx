@@ -21,6 +21,7 @@ import {
   mapAthSymbols, fetchAthWatchlist, saveAthWatchlist, enterAllAthWatchlist,
   AthMappedSymbol, AthWatchlist as AthWatchlistDoc,
 } from "../lib/api";
+import LongBody from "./leaderboard/LongBody";
 
 type Row = AthMappedSymbol & { selected: boolean };
 
@@ -177,8 +178,8 @@ export default function AthWatchlist({ onSaved }: { onSaved?: () => void }) {
                   <th>Market cap</th><th>All-time high</th><th>Status</th>
                   <th className="l">Why</th><th></th>
                 </tr></thead>
-                <tbody>
-                  {rows.map((r) => (
+                <LongBody rows={rows}>
+                  {(r) => (
                     <tr key={r.symbol} className={r.selected ? "on" : "off"}>
                       <td className="c">
                         <input type="checkbox" checked={r.selected}
@@ -204,8 +205,8 @@ export default function AthWatchlist({ onSaved }: { onSaved?: () => void }) {
                           title="Remove from the list">✕</button>
                       </td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
           </>
@@ -308,15 +309,15 @@ export default function AthWatchlist({ onSaved }: { onSaved?: () => void }) {
             </div>
             <div className="tw">
               <table>
-                <tbody>
-                  {outcome.map((x) => (
+                <LongBody rows={outcome}>
+                  {(x) => (
                     <tr key={x.symbol}>
                       <td className="osym">{x.symbol}</td>
                       <td className="ostatus">{(x.status ?? "").replace(/_/g, " ")}</td>
                       <td className="owhy">{x.why}</td>
                     </tr>
-                  ))}
-                </tbody>
+                  )}
+                </LongBody>
               </table>
             </div>
             <div className="ofoot">

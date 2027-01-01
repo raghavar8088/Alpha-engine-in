@@ -15,12 +15,12 @@
 // in its header row, <DayTds sd={sd} id={id} /> in each row, <DayDetailsButton sd={sd} id={id} ... /> under the strategy's
 // name, <DayFilterBar sd={sd} ids={ids} /> above the table, and keeps only the rows `sd.pass(id)` lets through. Until the
 // route answers, nothing shows and every row passes: the table is as it was.
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../lib/api";
 import DayByDay from "../app/premium-strategies/DayByDay";
 import type { DbdTrade } from "../app/premium-strategies/dailyPnl";
-import { DayStrip, WinLossBar, dayCounts, type StripDay } from "../app/premium-strategies/dailyStrip";
+import { DayStrip, WinLossBar, dayCounts, useRowDays, type StripDay } from "../app/premium-strategies/dailyStrip";
 import { dollars, inr } from "../app/premium-strategies/format";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "../app/premium-strategies/EquitySpark";
 import type { RankParams } from "./StrategyRank";
@@ -140,8 +140,9 @@ const STRIP_TITLE = "One box per day this strategy closed a trade: the number is
  *  take that class from another cell of their row: the page's own rules (padding, borders, header case, hover) then apply
  *  to them exactly as to its other cells. `ref` goes on the first of them; a page styled globally has no such class
  *  and nothing changes. Since 13 Dec 2026 there are six: Monthly performance and Equity curve follow Daily performance. */
-function usePageCellScope<T extends HTMLTableCellElement>() {
-  const ref = useRef<T>(null);
+function usePageCellScope<T extends HTMLTableCellElement>(given?: RefObject<T | null>) {
+  const own = useRef<T>(null);
+  const ref = given ?? own;
   useLayoutEffect(() => {
     const first = ref.current;
     const row = first?.parentElement;
@@ -174,17 +175,24 @@ export function DayHeads({ sd }: { sd: StrategyDays }) {
 
 /** A row's cells. `capital`: the return basis of a box's daily return (the page's own; else its largest position); the
  *  Monthly performance calendar takes the same. */
-export function DayTds({ sd, id, capital }: { sd: StrategyDays; id: string; capital?: number | null }) {
-  const ref = usePageCellScope<HTMLTableCellElement>();
-  if (!sd.ready) return null;
+export function DayTds(p: { sd: StrategyDays; id: string; capital?: number | null }) {
+  return p.sd.ready ? <ReadyDayTds {...p} /> : null;
+}
+
+/** Its boxes, calendar and curve are drawn when the row comes near the screen (1 Jan 2027: of 832 rows, some 820 were
+ *  drawn for nobody); a sort, the filters and the export have its days at once. */
+function ReadyDayTds({ sd, id, capital }: { sd: StrategyDays; id: string; capital?: number | null }) {
   const days = sd.days(id);
   const c = dayCounts(days);
   const cap = capital || sd.row(id)?.capital || undefined;
+  const [cell, near] = useRowDays(days, cap);
+  usePageCellScope(cell);
   return (<>
-    <td ref={ref} data-sdy="1" className="sdy-td" data-lb-days="ready" {...lbAttrs(id, exportSource(sd), { capital: capital || undefined })}>
-      {days.length ? <DayStrip days={days} max={12} capital={cap} money={sd.money} /> : <span className="dst-count">no closed trade yet</span>}
+    <td ref={cell} data-sdy="1" className="sdy-td" data-lb-days="ready" data-sort={days.length} {...lbAttrs(id, exportSource(sd), { capital: capital || undefined })}>
+      {!days.length ? <span className="dst-count">no closed trade yet</span>
+        : near ? <DayStrip days={days} max={12} capital={cap} money={sd.money} near /> : <span className="dst-count">…</span>}
     </td>
-    <MonthEquityTds id={id} label={id} days={days} capital={cap} money={sd.money} cellProps={SDY} />
+    <MonthEquityTds id={id} label={id} days={days} capital={cap} money={sd.money} near={near} cellProps={SDY} />
     <td data-sdy="1" className="dst-num sdy-up">{c.n ? c.up : "—"}</td>
     <td data-sdy="1" className="dst-num sdy-down">{c.n ? c.down : "—"}</td>
     <td data-sdy="1" className="sdy-wl">{c.n ? <WinLossBar days={days} /> : "—"}</td>
