@@ -79,16 +79,20 @@ import { paperSet } from "./paperSets";
 import { nnvStart } from "./niftyNewVideosStart";
 import { IV2_STARTS } from "./indiaV2Starts";
 
-// NSE closures on weekdays, 2026 - a copy of shared/tradingai_shared/nse_calendar.py NSE_HOLIDAYS, the list every
+// NSE closures on weekdays, 2026 and 2027 - a copy of shared/tradingai_shared/nse_calendar.py NSE_HOLIDAYS, the list every
 // backend service reads. Add the next year's circular there and here.
 const NSE_HOLIDAYS = new Set([
   "2026-01-15", "2026-01-26", "2026-03-03", "2026-03-26", "2026-03-31", "2026-04-03", "2026-04-14", "2026-05-01",
   "2026-05-28", "2026-06-26", "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25",
+  "2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14", "2027-04-15", "2027-04-19", "2027-05-17",
+  "2027-06-16", "2027-10-29",
 ]);
-// NYSE / Nasdaq full-day closures, 2026 (an early close is still a trading day).
+// NYSE / Nasdaq full-day closures, 2026 and 2027 (an early close is still a trading day).
 const US_HOLIDAYS = new Set([
   "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
   "2026-11-26", "2026-12-25",
+  "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06",
+  "2027-11-25", "2027-12-24",
 ]);
 const YC_START = "2026-11-09T10:00:00Z";      // settings.PREMIUM_YC_START: the 11 YouTube channels
 const GV_START = "2026-12-01T04:00:00Z";      // settings.PREMIUM_YCG2_START: Gold Version 2 (the 100-channel list)

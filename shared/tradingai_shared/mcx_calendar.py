@@ -17,7 +17,11 @@ usual because the international markets it tracks are open. A few close both, an
 1 January closes only the evening. So "holiday" is per session, not per day.
 
 The 2026 list below is MCX's circular as republished by three brokers (5paisa, Kotak Neo,
-Jainam), checked 2026-10-03; all three agree session by session. It must be extended each
+Jainam), checked 2026-10-03; all three agree session by session. The 2027 list is circular
+MCX/TRD/719/2026 of 22 December 2026 as republished by Angel One, ICICI Direct and Geojit,
+checked 2027-01-01, all three the same session by session; its dates are NSE's own ten
+weekdays plus the evening of 1 January. 29 October 2027 is closed for both sessions; the
+Muhurat session of that day is not treated as one. The list must be extended each
 December — `LIST_COVERS_THROUGH` says until when it is right, and `describe()` reports it.
 
 Overrides without a deploy (comma-separated ISO dates):
@@ -56,8 +60,19 @@ MCX_HOLIDAYS: dict[str, tuple[str, bool, bool]] = {
     "2026-11-10": ("Diwali Balipratipada", True, False),
     "2026-11-24": ("Guru Nanak Jayanti", True, False),
     "2026-12-25": ("Christmas", True, True),
+    "2027-01-01": ("New Year Day", False, True),
+    "2027-01-26": ("Republic Day", True, True),
+    "2027-03-10": ("Id-Ul-Fitr (Ramadan Eid)", True, False),
+    "2027-03-22": ("Holi", True, False),
+    "2027-03-26": ("Good Friday", True, True),
+    "2027-04-14": ("Dr. Baba Saheb Ambedkar Jayanti", True, False),
+    "2027-04-15": ("Shri Ram Navami", True, False),
+    "2027-04-19": ("Shri Mahavir Jayanti", True, False),
+    "2027-05-17": ("Bakri Id", True, False),
+    "2027-06-16": ("Muharram", True, False),
+    "2027-10-29": ("Diwali Laxmi Pujan (Muhurat trading only)", True, True),
 }
-LIST_COVERS_THROUGH = date(2026, 12, 31)
+LIST_COVERS_THROUGH = date(2027, 12, 31)
 
 
 def _dates(env: str) -> set[str]:
@@ -134,6 +149,16 @@ def session_at(now: datetime | None = None) -> str | None:
 
 def is_open(now: datetime | None = None) -> bool:
     return session_at(now) is not None
+
+
+def entry_calendar_known(now: datetime | None = None) -> bool:
+    """New exposure needs a covered calendar; historical labels remain unchanged.
+
+    Unknown dates must not stop monitoring/reconciliation of existing positions.
+    Extend the authoritative holiday data before extending these bounds.
+    """
+    day = as_date(now)
+    return date(2026, 1, 1) <= day <= LIST_COVERS_THROUGH
 
 
 def is_trading_day(d: date | datetime | None = None) -> bool:

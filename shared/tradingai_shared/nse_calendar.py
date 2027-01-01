@@ -8,6 +8,9 @@ the list itself, shared so the prelive daemons and anything else use the same da
 
 Weekday closures only (a weekend is already closed). Sources: the NSE circular for 2026 plus
 the January civic-election closure; cross-checked against two broker copies on 2026-10-02.
+2027: NSE/CMTR/78111 (capital market) and NSE/FAOP/78112 (futures and options), both of
+22 December 2026, the same ten weekdays. 29 October 2027 is a closure here although an hour
+of Muhurat trading is held that evening: no desk was built for it.
 Overrides without a deploy (comma-separated ISO dates):
   NSE_EXTRA_HOLIDAYS    closures announced at short notice
   NSE_NOT_HOLIDAYS      a listed closure that was withdrawn
@@ -39,8 +42,18 @@ NSE_HOLIDAYS: dict[str, str] = {
     "2026-11-10": "Diwali Balipratipada",
     "2026-11-24": "Prakash Gurpurb Sri Guru Nanak Dev",
     "2026-12-25": "Christmas",
+    "2027-01-26": "Republic Day",
+    "2027-03-10": "Id-Ul-Fitr (Ramadan Eid)",
+    "2027-03-22": "Holi",
+    "2027-03-26": "Good Friday",
+    "2027-04-14": "Dr. Baba Saheb Ambedkar Jayanti",
+    "2027-04-15": "Shri Ram Navami",
+    "2027-04-19": "Shri Mahavir Jayanti",
+    "2027-05-17": "Bakri Id",
+    "2027-06-16": "Muharram",
+    "2027-10-29": "Diwali Laxmi Pujan (Muhurat trading only)",
 }
-LIST_COVERS_THROUGH = date(2026, 12, 31)
+LIST_COVERS_THROUGH = date(2027, 12, 31)
 
 
 def _dates(env: str) -> set[str]:
