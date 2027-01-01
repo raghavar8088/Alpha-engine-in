@@ -91,6 +91,14 @@ async def _live_quotes(symbols: list[str]) -> dict[str, dict]:
     return out
 
 
+async def prices_now(symbols: list[str], index: str = DEFAULT_INDEX) -> dict[str, float]:
+    """The price of this moment for a few shares of an index, without the whole snapshot. A share without a quote is left out."""
+    known = [d["symbol"] async for d in stock_universe_collection.find(
+        {"indices": index, "symbol": {"$in": symbols}}, {"_id": 0, "symbol": 1})]
+    quotes = await _live_quotes(known) if known else {}
+    return {s: round(float(q["ltp"]), 2) for s, q in quotes.items() if q.get("ltp")}
+
+
 async def universe_snapshot(index: str = DEFAULT_INDEX, fresh: bool = False) -> dict:
     """Compute every per-symbol measurement once, for all four horizons.
 

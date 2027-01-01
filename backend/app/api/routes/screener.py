@@ -2,6 +2,7 @@
 
   GET  /api/screener/summary          breadth header + market status + coverage
   GET  /api/screener/momentum         the ranked board for one horizon
+  GET  /api/screener/prices           the price of this moment for up to 100 named Nifty 500 shares
   GET  /api/screener/momentum/{sym}   one stock: all horizons, reasons, trade plans
   GET  /api/screener/sectors          sector rotation across all four horizons
   GET  /api/screener/sectors/{name}   drill-down: constituents + what drives the move
@@ -102,6 +103,17 @@ async def momentum_board(
         )
     except M.ScreenerError as exc:
         raise _guard(exc)
+
+
+@router.get("/prices")
+async def prices_now(
+    symbols: str = Query(..., max_length=2000, description="NSE symbols with a comma between them, at most 100"),
+    fresh: bool = Query(False),
+    _current_user: dict = Depends(get_current_user),
+):
+    wanted = sorted({s.strip().upper() for s in symbols.split(",") if s.strip()})[:100]
+    # two minutes is how often the page asks; 20 seconds lets several open pages share one request to the broker
+    return {"prices": await _cached(f"scr:px:{','.join(wanted)}", lambda: M.prices_now(wanted), ttl=20, fresh=fresh)}
 
 
 @router.get("/momentum/{symbol}")

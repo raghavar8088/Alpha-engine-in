@@ -3,7 +3,7 @@
 // Three sources:
 //   1. /stock-calls/2026.json           every call of 1 January to 24 December 2026, worked out afterwards with the same rules (a fixed file)
 //   2. the paper desk's status          its part stock_calls (boardPack.ts deskPart): what the server's evening job adds since then (new calls, and how the open ones went on)
-//   3. /api/screener/momentum           prices of the Nifty 500 shares during the day; for every other share the last closing price is shown
+//   3. /api/screener/prices             prices of the Nifty 500 shares with a running call during the day; for every other share the last closing price is shown
 // Candles: /stock-calls/2026-candles.json for finished calls of 2026 (read only when a call is opened), status.stock_calls.k for the others.
 
 import { deskPart } from "../app/premium-strategies/boardPack";
@@ -73,7 +73,14 @@ export async function loadLive(): Promise<Live | null> {
   return s?.data?.gz ? { ...(await unzip<Live>(s.data)), checked: s.checked, problem: s.problem } : null;
 }
 /** Prices during the day. Only the Nifty 500 is there; without an answer the page simply shows the last closing prices. */
-export async function loadQuotes(): Promise<Map<string, number>> {
+export async function loadQuotes(symbols: string[]): Promise<Map<string, number>> {
+  if (!symbols.length) return new Map();
+  try {
+    const d = await apiFetch(`/api/screener/prices?symbols=${encodeURIComponent([...new Set(symbols)].sort().join(","))}`);
+    return new Map(Object.entries((d?.prices ?? {}) as Record<string, number>).filter(([, p]) => p > 0));
+  } catch (e) {
+    if (!(e instanceof Error) || e.message !== "Not Found") throw e;       // a server without that address: the whole Nifty 500
+  }
   const d = await apiFetch("/api/screener/momentum?limit=600&min_turnover=0");
   const out = new Map<string, number>();
   if (!d?.quotes_live) return out;

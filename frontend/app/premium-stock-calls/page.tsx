@@ -254,6 +254,7 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
   const [now, setNow] = useState(0);                                       // the clock of the browser; 0 while the page is made ahead of time
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const held = useRef<string[]>([]);                                       // the shares with a running call: only they need a price of today
   const here = useRef<Address>(START), scroll = useRef<number | null>(null), alive = useRef(true), next = useRef(LIVE_FROM), list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -264,8 +265,9 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
   }, []);
 
   const load = useCallback(async () => {
+    let f: Fixed | null = null;
     try {
-      const f = await loadFixed();
+      f = await loadFixed();
       if (alive.current) setFixed(f);
     } catch (e) {
       if (alive.current) setError(e instanceof Error ? e.message : String(e));
@@ -273,17 +275,17 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
     try {
       const l = await loadLive();
       if (l) next.current = l.next;
+      if (f) held.current = merge(f, l).filter(running).map((c) => c.sym);
       if (alive.current) { setLive(l); setError(null); }
     } catch (e) { if (alive.current) { setLive((x) => x ?? null); setError(e instanceof Error ? e.message : String(e)); } }
   }, []);
-  const prices = useCallback(async (asked?: Promise<Map<string, number> | null> | null) => {
+  const prices = useCallback(async () => {
     if (!begun(next.current, Date.now())) return;                          // evenings, weekends: the closing prices are the newest there are
-    try { const q = await (asked ?? loadQuotes()); if (alive.current && q?.size) setMap(q); } catch { /* the last closing prices stay */ }
+    try { const q = await loadQuotes(held.current); if (alive.current && q.size) setMap(q); } catch { /* the last closing prices stay */ }
   }, []);
   useEffect(() => {
     alive.current = true;
-    const asked = marketOpen(Date.now()) ? loadQuotes().catch(() => null) : null;      // 500 live quotes: not after the calls, beside them
-    load().then(() => prices(asked));
+    load().then(prices);
     setNow(Date.now());
     const a = setInterval(() => { if (!document.hidden) load(); }, 10 * 60_000), b = setInterval(() => { setNow(Date.now()); if (!document.hidden && marketOpen(Date.now())) prices(); }, 2 * 60_000);
     return () => { alive.current = false; clearInterval(a); clearInterval(b); };
