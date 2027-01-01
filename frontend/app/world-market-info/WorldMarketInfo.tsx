@@ -36,8 +36,8 @@ function readKey(): string {
   }
 }
 
-export default function WorldMarketInfo() {
-  const [tab, setTab] = useState<Tab>("overview");
+/** The module's write key: in this tab's memory, or for this browser session if asked. */
+export function useWriteKey(): [string, (k: string, remember: boolean) => void] {
   const [key, setKeyState] = useState<string>("");
   useEffect(() => setKeyState(readKey()), []);         // after mount: the server render never sees the key
   const setKey = useCallback((k: string, remember: boolean) => {
@@ -49,6 +49,12 @@ export default function WorldMarketInfo() {
       /* storage blocked: the key stays in this tab's memory only */
     }
   }, []);
+  return [key, setKey];
+}
+
+export default function WorldMarketInfo() {
+  const [tab, setTab] = useState<Tab>("overview");
+  const [key, setKey] = useWriteKey();
   const [nonce, setNonce] = useState(0);
   return (
     <div className="wmi">
@@ -411,7 +417,7 @@ function Technique({ id, onClose }: { id: string; onClose: () => void }) {
 }
 
 // ================================================================================================== styles
-function Styles() {
+export function Styles() {
   return (
     <style jsx global>{`
       .wmi { display: flex; flex-direction: column; gap: 14px; min-width: 0; }

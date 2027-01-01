@@ -19,6 +19,7 @@ const BestBacktested = dynamic(() => import("../best-backtested/BestBacktested")
 const TopGradeBacktest = dynamic(() => import("../top-grade-nifty/Backtest"), { ssr: false, loading: () => <Loading what="the backtest" /> });
 const SteadyBacktest = dynamic(() => import("../steady-nifty/Backtest"), { ssr: false, loading: () => <Loading what="the backtest" /> });
 const T10Backtest = dynamic(() => import("../nifty-top10/NiftyTop10").then((m) => m.T10Backtest), { ssr: false, loading: () => <Loading what="the backtest" /> });
+const BtcLab = dynamic(() => import("../world-market-info/InPremium"), { ssr: false, loading: () => <Loading what="the BTC Strategy Lab" /> });
 const Videos592 = dynamic(() => import("./Videos592"), { ssr: false, loading: () => <Loading what="the rules of the 592 videos" /> });
 const PaperSet = dynamic(() => import("./PaperSet"), { ssr: false, loading: () => <Loading what="the rules and the backtest" /> });
 
@@ -48,6 +49,9 @@ export const MODULES: Module[] = [
     view: (d) => <BtcTopGrades {...d} inside /> },
   { id: "trl", market: "crypto", label: "TRL-10, hourly Bitcoin sell from The Trade Room", sources: ["trade_room_hourly_sell"],
     view: (d) => <Segments key="trl" market="crypto" summary={d.summary} error={d.error} lockStudy="trade_room_hourly_sell" /> },
+  // in the lab's own records on the server, not on the paper desk: its number is written here
+  { id: "lab", market: "crypto", label: "BTC Strategy Lab", sources: [], n: 49, home: { href: "/world-market-info", name: "World Market Info, tab BTC Strategy Lab & Paper Trading" },
+    view: () => <BtcLab /> },
   { id: "gbt", market: "gold", label: "Gold BACKTESTING · Top 20 Strategies", sources: ["gold_tuned_versions", "gold_tuned_10x", "gold56_versions", "sf0451_versions"],
     home: { href: "/gold-backtesting", name: "Gold BACKTESTING" }, view: (d) => <GoldBacktesting {...d} /> },
 ];
