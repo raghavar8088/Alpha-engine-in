@@ -44,6 +44,8 @@ const hm = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleTimeString("en-IN", { timeZone: IST, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : "—";
 const dayTime = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString("en-IN", { timeZone: IST, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : "—";
+const dayName = (d: string) =>
+  new Date(`${d}T12:00:00+05:30`).toLocaleDateString("en-IN", { timeZone: IST, day: "numeric", month: "short", year: "numeric" });
 const secs = (iso: string | null | undefined): number | null => {
   const t = iso ? Date.parse(iso) : NaN;
   return Number.isNaN(t) ? null : t / 1000;
@@ -145,7 +147,7 @@ export default function OptionPaperTradesPage() {
         crumb="Indian Market Option Live Trading › Paper Trades"
         title="Paper Trades"
         subtitle={"PAPER MONEY. Every option-buying strategy of Indian Market Option Live Trading, on its own ₹50,000 paper account, 1 lot a trade, always on: "
-          + "each takes the same trades by the live desk's rules, at Angel's live prices and with Angel's charges, but no order is ever sent. "
+          + "each takes the same trades as the live desk's signals, with Angel's charges, but no order is ever sent. "
           + "It has its own records and never changes the live desk."}
       />
 
@@ -248,8 +250,13 @@ export default function OptionPaperTradesPage() {
               {`Each account starts at ${inr(d.start_cash)} and trades ${d.lots} lot every time, from the same signals as the live desk: an index `
                 + `strategy's long buys the at-the-money call and its short the put${d.skip_expiry_day ? ", next week's on an expiry day" : ""}; `
                 + "the two scalping strategies buy the option that desk buys and sell it when that desk sells. Every strategy here only buys options. "
-                + `A signal is taken within ${d.copy_window_min} minutes unless the price has run more than half its stop distance (it waits) or is `
-                + "already at its stop or target (it is skipped). Bought at the best offer, sold at the best bid, Angel's charges included. "
+                + (d.signal_price_from
+                  ? `From ${dayName(d.signal_price_from)}, an index strategy's trade carries the option price recorded in the minute of its signal, when it `
+                    + "buys and when it sells, so the minutes until the signal reaches this page cost it nothing. It is the same trade as in Premium "
+                    + "Strategies, at 1 lot; a close shown from the live price is set to that trade's own exit within minutes. Earlier trades stay as they were. "
+                    + "The two scalping strategies buy at the live offer and sell at the live bid, seconds after their signal. Angel's charges included. "
+                  : `A signal is taken within ${d.copy_window_min} minutes unless the price has run more than half its stop distance (it waits) or is `
+                    + "already at its stop or target (it is skipped). Bought at the best offer, sold at the best bid, Angel's charges included. ")
                 + `A trade closes at the signal's stop or target, when the signal closes, or at ${d.square_off}. `
                 + "Account now = ₹50,000 + closed P&L + P&L of open trades; Return % is on the ₹50,000."}
             </p>

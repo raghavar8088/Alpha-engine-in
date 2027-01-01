@@ -207,9 +207,24 @@ def coverage() -> dict:
             "bytes": sum(os.path.getsize(os.path.join(DATA_DIR, f)) for f in files)}
 
 
+def _start_seconds() -> None:
+    """The same contracts every second, in files of their own (option_second_recorder.py). Whatever happens there, the minute
+    recorder below goes on."""
+    try:
+        from app.services import option_second_recorder as seconds
+        status["every_second"] = seconds.status            # shown with this recorder's own state
+        _tasks.append(asyncio.create_task(seconds.loop()))
+    except Exception:  # noqa: BLE001
+        logger.exception("the once-a-second option recorder did not start")
+
+
+_tasks: list = []                     # kept, or the running task could be thrown away
+
+
 async def recorder_loop() -> None:
     logger.info("option-chain recorder: NIFTY, %d expiries, ATM +-%d strikes, every minute -> %s",
                 EXPIRIES, STRIKES_EACH_SIDE, DATA_DIR)
+    _start_seconds()
     last_minute = None
     while True:
         try:

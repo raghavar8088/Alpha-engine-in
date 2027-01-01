@@ -94,6 +94,8 @@ export interface PaperSummary {
     in_session: boolean;
     last_tick: string | null;
     last_notes: string[];
+    /** the first day whose index trades carry the option price of their signal's own minute; null or missing: none do */
+    signal_price_from?: string | null;
   };
   totals: {
     start: number; equity: number; net_pnl: number; unrealized: number; today_net: number; trades: number; wins: number;

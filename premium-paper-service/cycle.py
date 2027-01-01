@@ -122,14 +122,21 @@ def _yc_start(a) -> tuple[int, date]:
     return (YC2_START_T, YC2_START_DATE) if a.source == C.YC2 else (YC_START_T, YC_START_DATE)
 
 
+# EUR/USD, GBP/USD and the Nasdaq (1 Jan 2027, the owner's fix list): Yahoo gives these futures at least ten minutes late and is asked every
+# nine minutes at most, so their newest minute is 25 to 41 minutes old and the group's twenty minutes left out 149 of 410 entries in two weeks.
+# A trade is priced at its own minute whenever it is seen, so for these three an entry counts for an hour.
+LATE_MARKET_S = {"EURUSD": 3600, "GBPUSD": 3600, "NAS100": 3600}
+
+
 def _fresh_only(db, a, market: str, docs: list[dict]) -> list[dict]:
     """The 20-channel books enter only on fresh bars: a trade this desk has not recorded before is taken only if its entry
-    bar is recent (settings.YC2_LATE_S for the market's group). After a stale or missing feed, or while the desk was down,
+    bar is recent (settings.YC2_LATE_S for the market's group, LATE_MARKET_S for the markets that come late). After a stale or
+    missing feed, or while the desk was down,
     bars that arrive late are used for indicators and exits, but never for new entries."""
     if a.source not in (C.YC2, getattr(C, "YC3", None), getattr(C, "YC4", None), getattr(C, "YC5", None), getattr(C, "YCG2", None), getattr(C, "YC6", None), getattr(C, "YG50", None), getattr(C, "YG100", None), getattr(C, "YGS", None)) or not docs:
         return docs
     known = {d["_id"] for d in db.premium_trades.find({"book": f"{a.id}|{market}"}, {"_id": 1})}
-    late = time.time() - YC2_LATE_S.get(C.MONEY[market].group, 1200)
+    late = time.time() - LATE_MARKET_S.get(market, YC2_LATE_S.get(C.MONEY[market].group, 1200))
     return [d for d in docs if d["_id"] in known or d["entry_t"] >= late]
 
 

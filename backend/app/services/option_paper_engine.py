@@ -18,7 +18,11 @@ THE SAME RULES AS THE LIVE DESK, read from its module and never changed there:
   * the exits: Nifty (or the option) at the paper trade's stop or target on Angel's live prices, the paper trade
     closing, and the 15:12 square-off; a scalping book only when its desk sells, or at the square-off (_exit_reason).
 
-PAPER FILLS on Angel's live quotes: bought at the best offer, sold to close at the best bid (the last price when that
+THE PRICE OF THE SIGNAL'S OWN MINUTE since 4 Jan 2027 (the owner, 1 Jan: no delay may change a paper trade's profit or loss).
+An index strategy's trade reaches the Premium desk's records 3 to 12 minutes after its signal; it is held here in the option, at
+the price and at the time the desk stored for the signal's minute, and ends at the desk's own exit: option_paper_desk.py.
+
+PAPER FILLS of the other trades on Angel's live quotes: bought at the best offer, sold to close at the best bid (the last price when that
 side is empty), Angel's option charges on every close. A buy needs its premium in the account (Rs 50,000 + closed P&L -
 the premium of its open trades); when the account cannot pay, the entry is skipped and says so.
 
@@ -34,11 +38,13 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 
 from pymongo.errors import DuplicateKeyError
 
 from app.core.db import db
+from app.services import option_paper_desk as DESK      # an index trade at the price of its signal's minute
 from app.services import option_live_engine as LE      # read only: its strategies, its rules, its quote and contract calls
 
 logger = logging.getLogger("option_paper")
@@ -96,7 +102,7 @@ async def account_cash(book: str) -> float:
     async for p in positions_coll.find({"book": book}, {"status": 1, "entry_price": 1, "qty": 1, "realized_pnl": 1}):
         if p.get("status") == "CLOSED":
             cash += float(p.get("realized_pnl") or 0.0)
-        else:
+        elif p.get("status") != DESK.REMOVED:
             cash -= float(p.get("entry_price") or 0.0) * int(p.get("qty") or 0)
     return round(cash, 2)
 
@@ -129,6 +135,11 @@ async def _open_positions() -> list[dict]:
     return [p async for p in positions_coll.find({"status": "OPEN"})]
 
 
+def _desk_priced(p: dict) -> bool:
+    pick = PICKS_BY_BOOK.get(p.get("book"))
+    return pick is not None and DESK.covers(pick, p.get("opened_on") or "")
+
+
 async def _close(p: dict, px: float, reason: str, q: dict | None = None, estimated: bool = False) -> None:
     now = LE._now()
     fin = LE._charges(p["leg"], float(p["entry_price"]), float(px), int(p["qty"]))
@@ -136,6 +147,7 @@ async def _close(p: dict, px: float, reason: str, q: dict | None = None, estimat
         "status": "CLOSED", "exit_price": round(float(px), 2), "exit_reason": reason, "exit_estimated": bool(estimated),
         "exit_quote": {k: (q or {}).get(k) for k in ("ltp", "bid", "ask")} if q else None,
         "closed_at": now, "closed_on": LE._ist().date().isoformat(), "updated_at": now, "unrealized_pnl": 0.0,
+        "provisional": _desk_priced(p),                   # until the desk has written its own exit (option_paper_desk.py)
         "gross_pnl": fin["gross_pnl"], "fees": fin["fees"], "realized_pnl": fin["realized_pnl"]}})
     logger.info("[option_paper] %s closed %s at %.2f (%s): net %.2f", p["acct"], p["contract"]["tradingsymbol"],
                 float(px), reason, fin["realized_pnl"])
@@ -166,6 +178,8 @@ async def _candidates(now_ist: datetime) -> list[dict]:
         pick = PICKS_BY_BOOK.get(f"{t['acct']}|{t['mkt']}")
         if pick is None:
             continue
+        if DESK.covers(pick, now_ist.date().isoformat()) and DESK.waiting(t["id"], LE._now().timestamp()):
+            continue                                                  # the desk is about to write its option price
         i = {"t": t, "pick": pick, "contract": None, "why": None}
         if pick.kind == "contract":                                   # an index book's short is not a sale: it buys the put
             parsed = LE.parse_paper_symbol(t["sym"])
@@ -288,9 +302,12 @@ async def _mark(opn: list[dict], quotes: dict) -> None:
         u = unrealised(p, q)
         if u is None:
             continue
+        late = None
+        if p.get("desk") and p.get("own") is None and (late := fill_price("BUY", q)) is not None:
+            late = {"own": {"entry_price": late, "opened_at": now}}       # what buying only now would have cost
         await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {
             "ltp": float(q.get("ltp") or p.get("ltp") or 0.0), "unrealized_pnl": u,
-            "index_ltp": LE._index_ltp(quotes, p["underlying"]), "updated_at": now}})
+            "index_ltp": LE._index_ltp(quotes, p["underlying"]), "updated_at": now, **(late or {})}})
 
 
 async def tick() -> dict:
@@ -298,13 +315,18 @@ async def tick() -> dict:
     now_ist = LE._ist()
     today = now_ist.date().isoformat()
     out: dict = {"stale": await _close_stale(today)}
-    opn = await _open_positions()
     notes: list[str] = []
+    try:
+        notes += await DESK.sync(sys.modules[__name__], now_ist)
+    except Exception as exc:  # noqa: BLE001 - what is open is still marked and exited below, on live prices
+        logger.warning("[option_paper] the desk's prices could not be read: %s", str(exc)[:160])
+    opn = await _open_positions()
     try:
         todo = await _candidates(now_ist)
     except Exception as exc:  # noqa: BLE001 - no new entry this pass; open positions are still marked and exited below
         logger.warning("[option_paper] paper desks unreadable for entries: %s", str(exc)[:160])
-        todo, notes = [], [f"The paper desks could not be read this pass: {str(exc)[:120]}."]
+        todo = []
+        notes.append(f"The paper desks could not be read this pass: {str(exc)[:120]}.")
     tokens = {p["contract"]["token"] for p in opn} | {i["contract"]["token"] for i in todo if i["contract"]}
     unders = {p["underlying"] for p in opn if p.get("basis") == "index"} | {i["pick"].underlying for i in todo
                                                                            if i["pick"].kind == "index"}
@@ -332,8 +354,15 @@ async def loop() -> None:
     from app.services import market_calendar
     await asyncio.sleep(START_DELAY_S)
     logger.info("[option_paper] loop started: %d paper accounts of Rs %.0f, ticks every %.0f s", len(PICKS), START_CASH, TICK_S)
+    wide = None
     while True:
         try:
+            if DESK.ENABLED and (wide is None or LE._mono() - wide >= DESK.WIDE_S):     # day and night: the desk works its day out
+                wide = LE._mono()                                                       # again after the close
+                try:
+                    await DESK.sync(sys.modules[__name__], LE._ist(), wide=True)
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("[option_paper] the desk's last days could not be read: %s", str(exc)[:160])
             now = LE._ist()
             if market_calendar.is_trading_day(now) and LE.SESSION[0] <= now.strftime("%H:%M") <= LE.SESSION[1]:
                 await tick()
@@ -366,12 +395,12 @@ def _row(p: dict) -> dict:
         "gross_pnl": p.get("gross_pnl"), "fees": p.get("fees"), "realized_pnl": p.get("realized_pnl"),
         "exit_reason": p.get("exit_reason"), "exit_estimated": p.get("exit_estimated"), "paper": p.get("paper"),
         "opened_at": _iso(p.get("opened_at")), "closed_at": _iso(p.get("closed_at")), "opened_on": p.get("opened_on"),
-        "closed_on": p.get("closed_on"),
+        "closed_on": p.get("closed_on"), "desk_price": bool(p.get("desk")), "provisional": bool(p.get("provisional")),
     }
 
 
 async def positions(status: str | None = None, book: str | None = None, limit: int = 200) -> list[dict]:
-    q: dict = {}
+    q: dict = {"status": {"$ne": DESK.REMOVED}}
     if status in ("OPEN", "CLOSED"):
         q["status"] = status
     if book:
@@ -387,7 +416,7 @@ async def summary() -> dict:
                             for p in PICKS}
     async for p in positions_coll.find({}):
         a = acc.get(p.get("book"))
-        if a is None:
+        if a is None or p.get("status") == DESK.REMOVED:
             continue
         if p.get("status") == "CLOSED":
             net = float(p.get("realized_pnl") or 0.0)
@@ -446,7 +475,8 @@ async def summary() -> dict:
                  "session": list(LE.SESSION), "entry_cutoff": LE.ENTRY_CUTOFF_HHMM, "square_off": LE.SQUARE_OFF_HHMM,
                  "copy_window_min": int(LE.COPY_WINDOW_S // 60), "skip_expiry_day": LE.SKIP_EXPIRY_DAY,
                  "in_session": bool(market_calendar.is_trading_day(now) and LE.SESSION[0] <= now.strftime("%H:%M") <= LE.SESSION[1]),
-                 "last_tick": _iso(_last["at"]), "last_notes": _last["notes"]},
+                 "last_tick": _iso(_last["at"]), "last_notes": _last["notes"],
+                 "signal_price_from": DESK.FROM_DAY if DESK.ENABLED else None, "desk_sync": _iso(DESK.last["at"])},
         "totals": tot, "strategies": strategies, "decisions": decisions,
         "open_positions": await positions("OPEN", limit=500),
     }
