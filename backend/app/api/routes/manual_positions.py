@@ -23,6 +23,7 @@ from pydantic import BaseModel
 
 from app.api.deps import get_current_user
 from app.api.routes.broker import _get_dhan_client
+from app.services.behind import Behind
 from app.core.db import manual_orders_collection, manual_positions_collection
 from app.services.manual_positions import (
     OrderError,
@@ -43,6 +44,7 @@ router = APIRouter(prefix="/api/manual-positions", tags=["manual-positions"])
 
 REFRESH_THROTTLE_SECONDS = 20
 _last_refresh = 0.0
+_marks = Behind("manual_positions")      # the prices of the open positions, read behind a `ready=1` answer
 
 
 class PlaceManualOrderRequest(BaseModel):
@@ -177,10 +179,18 @@ async def list_positions(
     account_id: str = Query(...),
     status: str | None = Query(None, description="OPEN | CLOSED"),
     limit: int = Query(200, ge=1, le=500),
+    ready: bool = Query(False, description="answer at once with the last prices and read the new ones behind it"),
     current_user: dict = Depends(get_current_user),
 ):
     global _last_refresh
-    if time.monotonic() - _last_refresh > REFRESH_THROTTLE_SECONDS:
+    if ready and not _marks.running and time.monotonic() - _last_refresh > REFRESH_THROTTLE_SECONDS:
+        _last_refresh = time.monotonic()
+
+        async def read_marks() -> None:
+            await sync_positions(await _dhan(current_user))
+
+        _marks.start(read_marks)
+    elif not ready and time.monotonic() - _last_refresh > REFRESH_THROTTLE_SECONDS:
         _last_refresh = time.monotonic()
         try:
             dhan = await _dhan(current_user)
@@ -188,6 +198,7 @@ async def list_positions(
         except HTTPException:
             pass  # no broker connected yet — serve whatever's stored, honestly stale
 
+    refreshing = _marks.running     # before the read: a refresh that ends during it is asked for once more
     query: dict = {"account_id": account_id}
     if status:
         query["status"] = status.upper()
@@ -197,7 +208,11 @@ async def list_positions(
         acct_summary = await summary(account_id)
     except OrderError as exc:
         raise HTTPException(status_code=404, detail=exc.detail)
-    return {"positions": positions, "summary": acct_summary}
+    if not ready:
+        return {"positions": positions, "summary": acct_summary}
+    marks_at = _marks.done_at.isoformat() if _marks.done_at else max(
+        (p["updated_at"] for p in positions if p.get("status") == "OPEN" and p.get("updated_at")), default=None)
+    return {"positions": positions, "summary": acct_summary, "refreshing": refreshing, "marks_at": marks_at}
 
 
 @router.post("/positions/{position_id}/exit")

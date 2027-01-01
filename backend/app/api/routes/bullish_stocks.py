@@ -12,7 +12,7 @@ which is how you inspect near-misses. `?force=true` bypasses the 5-minute cache.
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.api.deps import get_current_user
-from app.services.bullish_stocks import BullishError, screen
+from app.services.bullish_stocks import BullishError, screen, screen_ready
 from app.services.stock_fundamentals import refresh_fundamentals
 from app.services.stock_highs import backfill_all_time_highs
 from app.services.stocks_range import INDEX_LABELS
@@ -30,9 +30,12 @@ async def screen_index(
     index: str = Query("nifty500"),
     all: bool = Query(False, description="include non-qualifying stocks with their score"),
     force: bool = Query(False, description="bypass the screen cache"),
+    ready: bool = Query(False, description="answer at once with the last screen and read the new one behind it"),
     _current_user: dict = Depends(get_current_user),
 ):
     try:
+        if ready and not force:
+            return await screen_ready(index, qualified_only=not all)
         return await screen(index, qualified_only=not all, force=force)
     except BullishError as exc:
         raise HTTPException(status_code=422, detail=exc.detail)

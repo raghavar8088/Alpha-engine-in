@@ -33,6 +33,7 @@ from app.core.db import (
     instruments_collection,
     stock_universe_collection,
 )
+from app.services.behind import Behind
 from app.services.angel_client import AngelAPIError, angel_client
 from app.services.stock_fundamentals import grade as grade_fundamentals
 from app.services.stock_fundamentals import load_fundamentals
@@ -287,6 +288,22 @@ async def _benchmark_return() -> tuple[float | None, str]:
     ]
     r = _pct_return(closes, RS_LOOKBACK)
     return (r, BENCHMARK_SYMBOL) if r is not None else (None, "universe median")
+
+
+READY_MAX_AGE_SECONDS = 24 * 3600
+_behind: dict[str, Behind] = {}
+
+
+async def screen_ready(index: str, qualified_only: bool = True) -> dict:
+    """The last screen at once, marked `refreshing`, while a new one is read behind it (500 live quotes: some ten seconds). Its time is
+    `computed_at`. With none of the last day, or a new one already there, it is `screen` itself."""
+    key = f"{index}:{qualified_only}"
+    hit = _cache.get(key)
+    now = time.monotonic()
+    if not hit or hit[0] > now or now - hit[0] > READY_MAX_AGE_SECONDS:
+        return await screen(index, qualified_only=qualified_only)
+    _behind.setdefault(key, Behind(f"bullish {key}")).start(lambda: screen(index, qualified_only=qualified_only))
+    return {**hit[1], "refreshing": True}
 
 
 async def screen(index: str, qualified_only: bool = True, force: bool = False) -> dict:
