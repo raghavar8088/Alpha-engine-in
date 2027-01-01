@@ -3,9 +3,10 @@ studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
-desk shows for it. One that does not was read while the desk was writing (its longest pass in a session writes for 35 seconds, the trades
-first): it is read again every PAUSE seconds until it does, TRIES times at most. What then still does not add up is really so: the page says
-it under Data accuracy, as before, and the next runs do not wait for it again.
+desk shows for it. One that does not was read while the desk was writing: a pass writes its trades first and its figures at its end, up to
+four minutes later. Until then the account keeps the days that belong to the figures it still shows (from the last run). With no such days
+it is read again every PAUSE seconds, TRIES times at most. What then still does not add up is really so: the page says it under Data
+accuracy, as before, and the next runs do not wait for it again.
 """
 import gzip
 import json
@@ -30,11 +31,11 @@ def stamp(a):
     return [a.get("closed"), round(a.get("realised") or 0, 4)]
 
 
-def off_books(status, days):
-    """The accounts with a book whose closed trades do not add up to the profit shown for it."""
+def off_books(status, days, ids=None):
+    """The accounts (of `ids`) with a book whose closed trades do not add up to the profit shown for it."""
     out = set()
     for i, bs in (status.get("books") or {}).items():
-        for b in bs:
+        for b in bs if ids is None or i in ids else ():
             got = sum(d[0] for d in days.get(i, {}).get(b["mkt"], {}).values())
             if abs(got - ((b.get("pnl") or 0) - (b.get("unrealised") or 0))) > 1:
                 out.add(i)
@@ -58,7 +59,15 @@ def read_days(db, ids, as_option, everything):
     return {i: pack.days_of(ts, as_option) for i, ts in by.items()}
 
 
-def collect(db, memory, wait=time.sleep):
+def keep_days(status, days, old, seen, off):
+    """Gives the accounts of `off` whose figures are still those of the last run their days of then. Returns the others."""
+    back = {i: old[i][1] for i in off if i in old and old[i][0] == seen.get(i)}
+    bad = off_books(status, back, back)
+    days.update({i: d for i, d in back.items() if i not in bad})
+    return {i for i in off if i not in back or i in bad}
+
+
+def collect(db, memory, wait=time.sleep, full=False):
     """(accounts, status, {account: days}, how many accounts were read, {the accounts that do not add up: their stamp})"""
     accounts, status = read_desk(db)
     opt = set(status.get("as_option") or [])
@@ -66,7 +75,7 @@ def collect(db, memory, wait=time.sleep):
     days, todo = {}, set()
     for a in accounts:
         was = old.get(a["id"])
-        if was and was[0] == stamp(a) and a["id"] not in known and not any(d[6] for m in was[1].values() for d in m.values()):
+        if not full and was and was[0] == stamp(a) and a["id"] not in known and not any(d[6] for m in was[1].values() for d in m.values()):
             days[a["id"]] = was[1]
         else:
             todo.add(a["id"])
@@ -74,7 +83,7 @@ def collect(db, memory, wait=time.sleep):
     if todo:
         days.update(read_days(db, todo, opt, len(todo) > len(accounts) / 2))
     seen = {a["id"]: stamp(a) for a in accounts}
-    off = off_books(status, days)
+    off = keep_days(status, days, old, seen, off_books(status, days))
     for _ in range(TRIES):
         if all(known.get(i) == seen.get(i) for i in off):
             break
@@ -83,7 +92,7 @@ def collect(db, memory, wait=time.sleep):
         again = off | {a["id"] for a in accounts if a["id"] not in days or seen.get(a["id"]) != stamp(a)}
         days.update(read_days(db, again, opt, False))
         seen = {a["id"]: stamp(a) for a in accounts}
-        off = off_books(status, days)
+        off = keep_days(status, days, old, seen, off_books(status, days))
     return accounts, status, days, read, {i: seen.get(i) for i in sorted(off)}
 
 
@@ -96,14 +105,12 @@ def write(path, data):
 
 def run(db, out, full=False, now=time.time, wait=time.sleep):
     t0 = now()
-    memory = {}
-    if not full:
-        try:
-            with gzip.open(os.path.join(out, MEMORY), "rt", encoding="utf-8") as f:
-                memory = json.load(f)
-        except (OSError, ValueError, EOFError):
-            memory = {}
-    accounts, status, days, read, off = collect(db, memory, wait)
+    try:
+        with gzip.open(os.path.join(out, MEMORY), "rt", encoding="utf-8") as f:
+            memory = json.load(f)
+    except (OSError, ValueError, EOFError):
+        memory = {}
+    accounts, status, days, read, off = collect(db, memory, wait, full)
     if not accounts or not status.get("books"):
         raise SystemExit("the desk's records are empty: the last files stay as they are")
     size = {}

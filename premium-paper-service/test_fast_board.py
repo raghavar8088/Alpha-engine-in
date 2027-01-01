@@ -169,6 +169,27 @@ def test_a_long_pass_of_the_desk_is_waited_for(tmp_path):
     assert sum(x[1] for x in days(p, "B", "BTC")) == 350 == next(b[k] for b in p["books"] if b[0] == "B" and b[p["bookK"].index("mkt") + 1] == "BTC")
 
 
+def test_days_stay_with_the_figures_they_belong_to(tmp_path):
+    """A pass of four minutes: its trades are there at once, the figures at its end. Until then the days of the figures shown, without waiting."""
+    d = Desk()
+    d.trades.append({"acct": "B", "mkt": "BTC", "date": "2026-12-29", "pnl": 10.0, "open": False, "sealed": False})
+    d.accounts[1]["closed"] += 1
+    d.accounts[1]["realised"] += 10.0
+    d.status["books"]["B"][0]["pnl"] += 10.0
+    waits = []
+    assert "do not add up 0" in go(d, tmp_path, wait=waits.append)
+    was = days(read(tmp_path, "o_t991"), "B", "BTC")
+    d.trades.append({"acct": "B", "mkt": "BTC", "date": "2026-12-29", "pnl": 300.0, "open": False, "sealed": False})
+    for full in (False, True, False):
+        assert "do not add up 0" in go(d, tmp_path, wait=waits.append, full=full) and waits == []
+        assert days(read(tmp_path, "o_t991"), "B", "BTC") == was
+    d.accounts[1]["closed"] += 1
+    d.accounts[1]["realised"] += 300.0
+    d.status["books"]["B"][0]["pnl"] += 300.0
+    assert "do not add up 0" in go(d, tmp_path, wait=waits.append) and waits == []
+    assert days(read(tmp_path, "o_t991"), "B", "BTC")[-1][:3] == ("2026-12-29", 310, 2)
+
+
 def test_empty_records_leave_the_last_files(tmp_path):
     d = Desk()
     go(d, tmp_path)
