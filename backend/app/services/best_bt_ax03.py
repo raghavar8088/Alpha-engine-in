@@ -1,5 +1,5 @@
-"""AX-03's versions and the ten range breakouts on Best Backtested Strategies (PAPER MONEY ONLY): their rules, on NIFTY's
-closed 1-minute candles.
+"""AX-03's versions, the ten range breakouts and the swapped 9:15-9:30 one on Best Backtested Strategies (PAPER MONEY ONLY):
+their rules, on NIFTY's closed 1-minute candles.
 
 The owner, 22 Dec 2026: "yes, add the top 15 as paper trades only" - the 15 versions of AX-03 (the break of NIFTY's
 9:30-10:00 range, AbhishekXTrades) that made the most on 23 Nov - 21 Dec 2026, out of 500 tested. They were picked after
@@ -11,6 +11,12 @@ with its own target, stop and day rule: the ten picks of a test of 3.78 crore st
 money in 2022-2026, so none of them is proven either. Their rules are AX-03's and two more: a stop that moves, and
 yesterday's direction.
 
+The owner, 24 Dec 2026: "do this opposite, SL is TP and TP is SL ... create more optimised strategies", then "yes" to one
+paper book of the 9:15-9:30 range - SWAPPED: the stop is the near level (half the range's height from the entry) and the far
+one, the old stop, is no longer a target: the trade runs until 15:12. It is the most profitable of 51,840 such versions of
+this range on 3 Aug 2020 - 19 Jun 2026; in the six months after that it made money, without its five best days it lost. Not
+proven. Two more rules: a stop measured from the entry, and no target.
+
 Pure rules: no database, no broker and no clock here. best_bt_engine.py hands over today's closed candles and the day's
 facts, and trades what comes back. Minute by minute the rules are the backtest's own:
   range   the high and low of the minutes [win) ; a half-empty range is not traded
@@ -18,7 +24,7 @@ facts, and trades what comes back. Minute by minute the rules are the backtest's
           opening gap's direction), the size of the gap, India VIX, the weekday, the days to the option's expiry
   entry   the first minute that touches the high (call) or the low (put); or the first N-minute candle, counted from the
           range's end, that closes outside it. One trade a day. The option is bought when that minute has closed
-  exits   from the next minute on: NIFTY at the stop (checked first) or at the target; or the option's own price; or the
+  exits   from the next minute on: NIFTY at the stop (checked first) or at the target, if any; or the option's own price; or the
           time limit; or the square-off time. A stop that moves stands, in each minute, where the minutes before it put it
 """
 
@@ -27,8 +33,9 @@ from __future__ import annotations
 BASE: dict = {
     "win": (570, 600),          # the range's minutes of the day, start included, end not: 9:30-10:00
     "kind": ("touch",),         # ("touch",) or ("confirm", N): a closed N-minute candle outside the range
-    "tgt": ("pts", 25.0),       # ("pts", points) | ("w", x the range) | ("r", x the stop distance) | ("prem", % on the option)
-    "stop": ("edge",),          # ("edge",) the range's other side | ("frac", part of the range back into it) | ("prem", %)
+    "tgt": ("pts", 25.0),       # ("pts", points) | ("w", x the range) | ("r", x the stop distance) | ("prem", % on the option) | None
+    "stop": ("edge",),          # ("edge",) the range's other side | ("frac", part of the range back into it) | ("prem", %) |
+                                # ("w", x the range) that far from the entry
     "prot": None,               # the stop moves once NIFTY was x risks in profit (1 risk = the first stop's distance):
                                 # ("be", x) to the entry | ("trail", x, y) to y risks behind NIFTY's best level since the entry
     "until": 870,               # no new trade from 14:30
@@ -83,6 +90,12 @@ RANGES: tuple[tuple[str, str, dict], ...] = (
     ("rb-1050-1140", "Range 10:50-11:40", {"win": (650, 700), "tgt": ("r", 1.0), "hold": 120, "gap": ("min", 0.3), "strike": 2}),
     ("rb-1010-1125", "Range 10:10-11:25", {"win": (610, 685), "tgt": ("r", 3.0), "prot": ("trail", 1.0, 1.0), "width": ("max", 0.25),
                                           "strike": 2}),
+)
+
+# the 9:15-9:30 range with the stop and the target in each other's place (24 Dec 2026)
+SWAPPED: tuple[tuple[str, str, dict], ...] = (
+    ("sw-0915-0930", "Range 9:15-9:30", {"win": (555, 570), "kind": ("confirm", 5), "tgt": None, "stop": ("w", 0.5), "prot": ("be", 1.0),
+                                         "trend": "gapdir", "strike": 2}),
 )
 
 
@@ -195,11 +208,11 @@ def signal(c: dict, bars: dict[int, tuple], f: dict) -> dict:
     em, side, px = hit
     t = c["stop"]
     edge = S if side > 0 else R
-    stop = ((R - t[1] * W) if side > 0 else (S + t[1] * W)) if t[0] == "frac" else edge
+    stop = ((R - t[1] * W) if side > 0 else (S + t[1] * W)) if t[0] == "frac" else px - side * t[1] * W if t[0] == "w" else edge
     if side * (px - stop) <= 0:
         return {"kind": SKIP, "why": "NIFTY was already beyond the stop"}
     risk, g = abs(px - stop), c["tgt"]
-    tgt = None if g[0] == "prem" else px + side * {"pts": g[1], "w": g[1] * W, "r": g[1] * risk}[g[0]]
+    tgt = None if not g or g[0] == "prem" else px + side * {"pts": g[1], "w": g[1] * W, "r": g[1] * risk}[g[0]]
     return {"kind": SIGNAL, "side": side, "em": em, "px": round(px, 2), "R": R, "S": S, "spot": bars[em][3],
             "stop": None if t[0] == "prem" else round(stop, 4), "tgt": None if tgt is None else round(tgt, 4)}
 
@@ -207,7 +220,7 @@ def signal(c: dict, bars: dict[int, tuple], f: dict) -> dict:
 def trade_plan(c: dict, s: dict) -> dict:
     """What an open position carries: its levels and limits (saved with it, so a restart changes nothing)."""
     ax = {"em": s["em"], "seen": s["em"], "px": s["px"], "stop": s["stop"], "tgt": s["tgt"], "off": c["off"], "hold": c["hold"],
-          "ptgt": c["tgt"][1] if c["tgt"][0] == "prem" else None, "pstop": c["stop"][1] if c["stop"][0] == "prem" else None,
+          "ptgt": c["tgt"][1] if c["tgt"] and c["tgt"][0] == "prem" else None, "pstop": c["stop"][1] if c["stop"][0] == "prem" else None,
           "R": s["R"], "S": s["S"]}
     if c["prot"]:                                           # for a stop that moves: NIFTY's best level since the entry
         ax.update(prot=list(c["prot"]), best=s["px"])

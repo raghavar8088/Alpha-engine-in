@@ -34,12 +34,18 @@ Each book trades the way its backtest priced it (frontend/lib/bestBtData.ts hold
   RB      (native too, added 24 Dec 2026: the owner's "yes add these 10 as paper trading books") the break of ten other
           morning ranges, each with its own target, stop and day rule, two strikes in the money: the ten picks of a test of
           3.78 crore strategies on 3 Aug 2020 - 23 Dec 2026. The same rules file and the same step as AX-03's versions.
+  SW      (native too, added 25 Dec 2026: the owner's "yes" to one book) table M: the 9:15-9:30 range with the stop and the
+          target in each other's place, optimised. The same rules file and step again; it decides from 9:35 on.
   TP      (native too, added 24 Dec 2026: the owner's "yes do it" to five books that buy for the first 10 points) table L:
           the big candle, two versions of it, a Supertrend flip and the strong first candle, at the money, 2 LOTS a trade:
           one lot sold at +10, the other run. Rules, exits and their own faster loop: best_bt_ten.py.
-NIFTY's closed minutes for AX-03 and RB come from the app's own price stream (angel_stream, in memory), and from Angel's candle
+  videos  (native too, added 22 Dec 2026: the owner's "add these strategies also") the 12 option-buying strategies of ten of
+          the owner's YouTube videos. Their rules (best_bt_videos.py) run on NIFTY's and the options' closed 1-minute candles and one
+          snapshot of the option chain a minute, as their backtest did. A resting stop order is filled at its level, as an
+          exchange would fill it; every other fill is at the live offer or bid. Video 109 holds overnight and sells at 9:25.
+NIFTY's closed minutes for AX-03, RB and SW come from the app's own price stream (angel_stream, in memory), and from Angel's candle
 API for any minute the stream was not connected for: that API refuses most calls on a busy day, and a break seen five
-minutes late is not taken.
+minutes late is not taken. Yesterday's close comes from the app's own stored candles, else from Angel.
 The filters' day facts are measured as the backtests did: yesterday's close and its 09:15-15:14 range from Angel's
 1-minute NIFTY / Bank Nifty candles, today's open from the index quote, India VIX at the decision.
 
@@ -74,6 +80,7 @@ from app.core.db import db, nifty_scalp_positions_collection
 from app.services import best_bt_ax03 as AX
 from app.services import best_bt_desk as DESK
 from app.services import best_bt_ten as TEN
+from app.services import best_bt_videos as YT
 from app.services import option_live_engine as LE      # read only: its contract lookup, quotes, symbols, charges, clock
 from app.services.angel_client import angel_client
 
@@ -226,6 +233,8 @@ BOOKS: tuple[Book, ...] = (
     *(Book(i, name, "I", "native", "native", spec, strategy="AX-03") for i, name, spec in AX.VERSIONS),
     *(Book(i, name, "K", "native", "native", spec, strategy="RB") for i, name, spec in AX.RANGES),
     *(Book(i, name, "L", "native", "native", spec, strategy=TEN.KEY) for i, name, spec in TEN.BOOKS),
+    *(Book(i, name, "M", "native", "native", spec, strategy="SW") for i, name, spec in AX.SWAPPED),
+    *(Book(i, name, "J", "native", "native", spec, strategy="YT") for i, name, _rule, spec in YT.BOOKS),
 )
 BOOKS_BY_ID: dict[str, Book] = {b.id: b for b in BOOKS}
 BOOKS_BY_SRC: dict[str, list[Book]] = {}
@@ -235,8 +244,9 @@ PREMIUM_KEYS = sorted({b.src_key for b in BOOKS if b.source == "premium"})
 SCALP_SIDS = sorted({b.sid for b in BOOKS if b.source == "scalp"})
 FACTORY_KEYS = sorted({(b.sid, b.tf) for b in BOOKS if b.source == "factory"})
 AX_BOOKS = tuple(b for b in BOOKS if b.strategy == "AX-03")
-WAVES = {"AX-03": "wave|ax03", "RB": "wave|rb10"}          # books added later start on their own day: strategy -> its record in best_bt_meta
+WAVES = {"AX-03": "wave|ax03", "RB": "wave|rb10", "SW": "wave|sw1"}          # books added later start on their own day: strategy -> its record in best_bt_meta
 MINUTE_BOOKS = tuple(b for b in BOOKS if b.strategy in WAVES)      # those that run best_bt_ax03.py's rules on NIFTY's minutes
+YT_BOOKS = tuple(b for b in BOOKS if b.strategy == "YT")
 GROUPS = {
     "A": "NIFTY scalp 1-hour versions",
     "B": "727 originals: the best on real option prices",
@@ -248,6 +258,8 @@ GROUPS = {
     "I": "AX-03: the 15 best of 500 versions last month",
     "K": "Range breakouts: ten optimised morning ranges",
     "L": "First 10 points: the big candle and the four best versions, 2 lots",
+    "M": "9:15-9:30 range breakout, stop and target swapped",
+    "J": "YouTube videos: 12 option-buying strategies",
 }
 
 _last: dict = {"at": None, "notes": []}
@@ -257,9 +269,10 @@ _FACTS_TRY: dict[tuple[str, str], float] = {}
 _N5: dict = {"at": None, "series": None, "tried": None}   # the 5-minute NIFTY series (fetched again once a bar)
 _NATIVE: dict = {"last_bar": None, "day": None, "busy": None}   # PNT-01 V14: the last bar read, the side it is busy on
 _START: dict = {"t": None}                 # the epoch second the desk first ran: its books start then (never earlier)
-_N1: dict = {"day": None, "bars": {}, "tried": None}      # today's closed 1-minute NIFTY candles (tables I and K)
+_N1: dict = {"day": None, "bars": {}, "tried": None}      # today's closed 1-minute NIFTY candles (tables I, K and M)
 _AXF: dict = {"day": None, "closes": None, "closes_on": [], "closes_try": None, "vix": {}, "vix_try": {}, "started": None,
-              "known": None}
+              "known": None, "pc": None}
+_YT: dict = {"day": None}                 # the video strategies' day: their View and what it is made from (yt_step)
 
 
 # ── small helpers ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -313,15 +326,20 @@ def _blend(p: dict, px: float) -> float:
     """The average sale price when a part of the position was sold before the rest at `px` (table L's first lot)."""
     part = p.get("part")
     if not part:
-        return float(px)
+        return _with_half(p, px)
     k, qty = int(part["qty"]), int(p["qty"])
     return (float(part["price"]) * k + float(px) * (qty - k)) / qty
+
+
+def _with_half(p: dict, px: float) -> float:
+    """Video 04 books half at 1:1: one lot cannot be split, so its exit is the average of the two halves' prices."""
+    return round((float(p["part_price"]) + float(px)) / 2, 2) if p.get("part_price") else float(px)
 
 
 def _intraday(book: Book, sp: dict, style: str | None) -> bool:
     """A position this book must never hold overnight: its own exits end the day."""
     if book.family == "native":
-        return True
+        return not book.spec.get("overnight")        # video 109 is bought to be sold the next morning
     if book.family == "vrun":
         return any(k in sp for k in ("hold", "maxhold", "texit"))
     if book.family == "scalp":
@@ -330,6 +348,17 @@ def _intraday(book: Book, sp: dict, style: str | None) -> bool:
 
 
 # ── the day's facts (the filters' inputs) ─────────────────────────────────────────────────────────────────────────
+
+
+def _last15(bars: list) -> tuple[float, float]:
+    """The high and low of a session's last 15-minute candle (15:15; 15:00 when the closing auction froze the index)."""
+    x: list = []
+    for a in (915, 900):
+        x = [b for b in bars if a <= b[0].hour * 60 + b[0].minute < a + 15]
+        if len(x) >= 10 and max(b[1] for b in x) > min(b[2] for b in x):
+            break
+    x = x or bars[-15:]
+    return max(b[1] for b in x), min(b[2] for b in x)
 
 
 async def _prev_session(under: str, today: str) -> dict | None:
@@ -353,7 +382,7 @@ async def _prev_session(under: str, today: str) -> dict | None:
     pc = closes[-1][3]
     hi, lo = max(b[1] for b in session), min(b[2] for b in session)
     return {"prev_day": prev, "pc": pc, "rng": (hi - lo) / pc, "prev_high": max(b[1] for b in bars),
-            "prev_low": min(b[2] for b in bars)}
+            "prev_low": min(b[2] for b in bars), "last15": _last15(bars)}
 
 
 async def day_facts(under: str, today: str, quotes: dict) -> dict | None:
@@ -692,7 +721,7 @@ async def contract_for(book: Book, v: dict, quotes: dict, today: str) -> tuple[t
 def _exit_mode(book: Book, changed: bool) -> str:
     sp = book.spec
     if book.family == "native":
-        return TEN.MODE if book.strategy == TEN.KEY else "ax03" if book.strategy in WAVES else "native"
+        return TEN.MODE if book.strategy == TEN.KEY else "yt" if book.strategy == "YT" else "ax03" if book.strategy in WAVES else "native"
     if book.family == "vrun":
         if "hold" in sp:
             return "own"                  # the strategy's exit is ignored: hold to 15:14 with a premium stop
@@ -747,7 +776,9 @@ async def _open_positions() -> list[dict]:
 
 async def _close(p: dict, px: float, reason: str, q: dict | None = None, estimated: bool = False) -> dict:
     now = LE._now()
-    fin = LE._charges("BUY", float(p["entry_price"]), _blend(p, px), int(p["qty"]))
+    if p.get("part_price"):                                  # video 04's two halves: the exit is their average
+        px = _with_half({"part_price": p["part_price"]}, px)
+    fin = LE._charges("BUY", float(p["entry_price"]), float(px) if p.get("part_price") else _blend(p, px), int(p["qty"]))
     if p.get("part"):                                        # a second sale order: Angel's Rs 20 and its GST
         fin.update(fees=round(fin["fees"] + PART_ORDER_FEE, 2), realized_pnl=round(fin["realized_pnl"] - PART_ORDER_FEE, 2))
     await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {
@@ -872,6 +903,13 @@ def own_exit(p: dict, q: dict | None, quotes: dict, now_ist: datetime) -> tuple[
         return None, save
     if mode == "ax03":                     # NIFTY's stop / target and the option's own: ax_step, on each closed minute
         return p.get("exit_due") or AX.clock_exit(p.get("ax") or {"em": 0}, now_ist.hour * 60 + now_ist.minute), save
+    if mode == "yt":                       # the rules decide on each closed minute (yt_step); the clock is the safety net
+        y, m = p.get("yt") or {}, now_ist.hour * 60 + now_ist.minute - 555
+        if p.get("exit_due"):
+            return str(p["exit_due"]), save
+        if (p.get("opened_on") or "") < now_ist.date().isoformat():
+            return ("next_morning" if m >= 12 else None), save
+        return ("time_exit" if m >= int(y.get("end", YT.END + 2)) else None), save
     if mode == "native":
         if p.get("flip_pending"):
             return "supertrend_flip", save
@@ -918,7 +956,7 @@ def exit_reason(p: dict, quotes: dict, closed: dict, seen: set | None, now_ist: 
     if exp == today:
         if mode == "source" and p.get("basis") == "index" and not src_closed and hhmm >= ROLL_AT:
             return "roll", save
-        if hhmm >= EXPIRY_OUT:
+        if hhmm >= EXPIRY_OUT and mode != "yt":      # video 19 buys today's expiry at 3 pm and has its own clock
             return "expiry", save
     return None, save
 
@@ -1144,6 +1182,10 @@ async def tick() -> dict:
     await _mark(opn, quotes)
     closed_n, more = await _manage(opn, quotes, now_ist, today)
     notes += [m for m in more if m]
+    try:                                   # first: the steps below may wait for Angel's candles, these books' minutes are in memory
+        notes += await ax_step(now_ist, today, quotes)
+    except Exception as exc:  # noqa: BLE001 - the books of tables I, K and M try again next pass
+        logger.warning("[best_bt] the step of tables I, K and M failed: %s", str(exc)[:160])
     opn = [p for p in await _open_positions()]
     held = len(opn)
     if views and quotes:
@@ -1162,9 +1204,13 @@ async def tick() -> dict:
     except Exception as exc:  # noqa: BLE001 - the native book waits for the next bar
         logger.warning("[best_bt] PNT-01 V14 step failed: %s", str(exc)[:160])
     try:
-        notes += await ax_step(now_ist, today, quotes)
-    except Exception as exc:  # noqa: BLE001 - AX-03's versions and the ten ranges try again next pass
-        logger.warning("[best_bt] the step of tables I and K failed: %s", str(exc)[:160])
+        await ax_early(now_ist, today, quotes)
+    except Exception as exc:  # noqa: BLE001 - asked again on a later pass
+        logger.warning("[best_bt] the early facts of tables I and K failed: %s", str(exc)[:160])
+    try:                                   # last: it may wait for Angel's candles, and no other book waits behind it
+        notes += await yt_step(now_ist, today, quotes)
+    except Exception as exc:  # noqa: BLE001 - the video strategies try again next pass
+        logger.warning("[best_bt] video step failed: %s", str(exc)[:160] or type(exc).__name__)
     _last.update(at=LE._now(), notes=notes[-15:])
     return {"closed": closed_n, "notes": notes}
 
@@ -1487,10 +1533,11 @@ async def native_step(now_ist: datetime, today: str, quotes: dict) -> list[str]:
     return notes
 
 
-# ── AX-03's versions (22 Dec 2026) and the ten ranges (24 Dec): best_bt_ax03.py's rules on NIFTY's closed 1-minute candles ──
+# ── AX-03's versions (22 Dec 2026), the ten ranges (24 Dec) and the swapped one (25 Dec): best_bt_ax03.py's rules on NIFTY's
+#    closed 1-minute candles ──
 
-AX_FACTS = 560                         # the earlier sessions' closes are asked for from 09:20 (every two minutes until they come)
-AX_FIRST = 600                         # no version's range ends before 10:00
+AX_FACTS, AX_FACTS_END = 560, 600      # the earlier sessions' closes are asked for from 09:20 (every two minutes until they come)
+AX_FIRST = 570                         # no book's range ends before 09:30
 AX_LAST = 930
 AX_LATE = 5                            # a signal the desk sees this many minutes late or more is not taken
 AX_CANDLE_WAIT_S = 12.0                # the shared candle queue never holds the other books' pass longer than this
@@ -1589,6 +1636,20 @@ async def _ax_vix(end: int, now_ist: datetime, today: str, quotes: dict) -> floa
     return _AXF["vix"].get(end)
 
 
+def _stored_close(now_ist: datetime, today: str) -> float | None:
+    """Yesterday's last NIFTY price from the app's own 5-minute candles (the 15:25 one): in memory, no request. Table M decides at
+    09:35, when Angel refuses most candle calls."""
+    if _AXF["pc"] is None:
+        from app.services import market_calendar
+        try:
+            prev = market_calendar.previous_trading_day(date.fromisoformat(today)).isoformat()
+            got = TEN._stored(now_ist).get((prev, 925))
+            _AXF["pc"] = got[3] if got and got[3] > 0 else None
+        except Exception as exc:  # noqa: BLE001 - Angel's candles serve
+            logger.warning("[best_bt] stored candles unreadable: %s", str(exc)[:120] or type(exc).__name__)
+    return _AXF["pc"]
+
+
 async def _ax_facts(c: dict, now_ist: datetime, today: str, quotes: dict) -> dict:
     """The facts a version's gates read; None where one is not in yet (its version waits)."""
     f: dict = {"weekday": now_ist.weekday(), "tte": None, "pc": None, "ppc": None, "sma20": None, "vix": None}
@@ -1597,13 +1658,17 @@ async def _ax_facts(c: dict, now_ist: datetime, today: str, quotes: dict) -> dic
     f["tte"] = int(np.busday_count(today, exp)) if exp else 99
     try:
         if "pc" in need:
-            day = await day_facts("NIFTY", today, quotes)
-            f["pc"] = day["pc"] if day else None
+            f["pc"] = _stored_close(now_ist, today)
+            if f["pc"] is None:
+                day = await day_facts("NIFTY", today, quotes)
+                f["pc"] = day["pc"] if day else None
         if "sma20" in need:
             closes = await _ax_closes(today)
             f["sma20"] = sum(closes[-20:]) / 20 if closes else None
         if "ppc" in need and f["pc"] is not None and (closes := await _ax_closes(today)):
-            before = [x for d, x in zip(_AXF["closes_on"], closes) if d < day["prev_day"]]
+            from app.services import market_calendar
+            prev = market_calendar.previous_trading_day(date.fromisoformat(today)).isoformat()
+            before = [x for d, x in zip(_AXF["closes_on"], closes) if d < prev]
             f["ppc"] = before[-1] if before else None
         if "vix" in need:
             f["vix"] = await _ax_vix(c["win"][1], now_ist, today, quotes)
@@ -1655,18 +1720,22 @@ async def _ax_exits(opn: list[dict], bars: dict, quotes: dict, minute: int) -> l
     return notes
 
 
+async def ax_early(now_ist: datetime, today: str, quotes: dict) -> None:
+    """From 09:20 to 10:00, last in a pass: the facts the ranges after 10:00 need. Angel refuses many calls then, and one can wait long."""
+    if AX_FACTS <= now_ist.hour * 60 + now_ist.minute < AX_FACTS_END:
+        await day_facts("NIFTY", today, quotes)              # the other tables' filters and the page read them too
+        await _ax_facts(AX.rules({"trend": "prevday"}), now_ist, today, quotes)
+
+
 async def ax_step(now_ist: datetime, today: str, quotes: dict) -> list[str]:
-    """AX-03's versions and the ten ranges: the open ones' exits, then each book whose range is over and that has not decided
-    today."""
+    """Tables I, K and M: the open ones' exits, then each book whose range is over and that has not decided today."""
     m = now_ist.hour * 60 + now_ist.minute
     if _AXF["day"] != today:
-        _AXF.update(day=today, closes=None, closes_on=[], closes_try=None, vix={}, vix_try={})
+        _AXF.update(day=today, closes=None, closes_on=[], closes_try=None, vix={}, vix_try={}, pc=None)
     if m < 555 or m >= AX_LAST:
         return []
     await _ax_started()
     if m < AX_FIRST:
-        if m >= AX_FACTS:                                    # the earlier closes: asked for early, for Angel refuses many calls
-            await _ax_facts(AX.rules({"trend": "prevday"}), now_ist, today, quotes)
         return []
     if _AXF["known"] != today:                               # what these books decided today before a restart
         ids = [f"bb|{b.id}|native:{b.id}|{today}" for b in MINUTE_BOOKS]
@@ -1734,6 +1803,400 @@ async def ax_step(now_ist: datetime, today: str, quotes: dict) -> list[str]:
     return notes
 
 
+# ── the YouTube strategies (22 Dec 2026): best_bt_videos.py's rules on the day so far ──────────────────────────────────
+
+YT_WIDE = 10                           # strikes on each side of the money in the chain's snapshot
+YT_FETCH = 4                           # option candles asked for in one pass, at most (the candle queue is shared)
+YT_LATE = 5                            # a market entry seen this many minutes late or more is not taken; a level fill, 7
+YT_BUSY_END = 31                       # to 9:46 the options in play are read every minute, later every five or when near a level
+
+
+def _yt_new(today: str) -> dict:
+    return {"day": today, "V": YT.View(today), "con": {}, "exp": None, "snap": -1, "at": {}, "facts": False, "facts_try": None,
+            "loaded": False, "oi": {}, "started": _YT.get("started"), "said": set(), "hl": {}}
+
+
+async def _yt_started() -> None:
+    if _YT.get("started") is None:
+        got = await meta_coll.find_one({"_id": "wave|yt"})
+        if not got:
+            try:
+                await meta_coll.insert_one({"_id": "wave|yt", "started_at": LE._now(), "books": len(YT_BOOKS)})
+            except DuplicateKeyError:
+                pass
+        _YT["started"] = True
+
+
+async def _yt_contract(near: bool, s: int, k: int) -> dict | None:
+    """The option's record with its Angel token (None = not on file), read once a day."""
+    key = (near, s, int(k))
+    if key not in _YT["con"]:
+        exp = _YT["exp"][0 if near else 1] if _YT["exp"] else None
+        c, _why = await LE.find_contract("NIFTY", exp, float(k), "CE" if s > 0 else "PE") if exp else (None, "no expiry")
+        _YT["con"][key] = c
+    return _YT["con"][key]
+
+
+async def _yt_load(today: str) -> None:
+    """Today's two expiries, and what this day had already settled before a restart."""
+    V = _YT["V"]
+    ahead = [e for e in await LE._expiries("NIFTY") if e >= today]
+    if len(ahead) < 2:
+        return
+    from app.services import market_calendar
+    _YT["exp"] = ahead[:2]
+    V.isexp, V.before = ahead[0] == today, ahead[0] == market_calendar.next_trading_day(date.fromisoformat(today)).isoformat()
+    got = await meta_coll.find_one({"_id": f"yt|{today}"}) or {}
+    if got.get("picks"):
+        V.picks = {"r": got["picks"]["r"], 1: got["picks"]["C"], -1: got["picks"]["P"]}
+    if got.get("marks") is not None:
+        V.marks = {s: (int(got["marks"][n][0]), float(got["marks"][n][1])) for s, n in ((1, "C"), (-1, "P")) if got["marks"].get(n)}
+    for e, row in (got.get("oi") or {}).items():
+        for k, two in row.items():
+            for s, v in zip((1, -1), two):
+                V.oi.setdefault((s, int(k)), YT.blank())[int(e)] = float(v)
+    _YT["oi"] = dict(got.get("oi") or {})
+    async for d in state_coll.find({"day": today, "src_key": "YT"}, {"_id": 1}):
+        _decided.add(str(d["_id"])[3:])
+    _YT["loaded"] = True
+
+
+async def _yt_facts(today: str, quotes: dict) -> None:
+    """Once a day: yesterday's high, low and last 15-minute candle, and video 106's 30-minute trend."""
+    V = _YT["V"]
+    if _YT["facts"] or (_YT["facts_try"] is not None and LE._mono() - _YT["facts_try"] < 60):
+        return
+    _YT["facts_try"] = LE._mono()
+    await day_facts("NIFTY", today, quotes)
+    f = _FACTS.get((today, "NIFTY"))
+    if f:
+        V.PH, V.PL, V.last15 = f["prev_high"], f["prev_low"], tuple(f["last15"])
+    if V.trend30 is None:
+        d0, d1 = ((date.fromisoformat(today) - timedelta(days=n)).isoformat() for n in (60, 1))
+        rows = await asyncio.wait_for(angel_client.candles("NSE", INDEX_TOKEN["NIFTY"], "30", f"{d0} 09:15", f"{d1} 15:30"),
+                                      AX_CANDLE_WAIT_S)
+        got = []
+        for r in rows or []:
+            t = datetime.fromisoformat(str(r[0])).astimezone(LE.IST)
+            if t.date().isoformat() < today and 555 <= t.hour * 60 + t.minute < 915:      # 15:15 is the closing auction's
+                got.append((float(r[2]), float(r[3])))
+        if len(got) >= 60:
+            V.trend30 = YT.downtrend30(got)
+    _YT["facts"] = bool(f) and V.trend30 is not None
+
+
+async def _yt_snapshot(e: int, today: str, quotes: dict) -> None:
+    """The chain as minute e ends: price and open interest of the 10 strikes on each side of the money, and of every option the
+    rules follow; at 9:20 video 109 marks its two options."""
+    V, spot = _YT["V"], LE._index_ltp(quotes, "NIFTY")
+    if not spot:
+        return
+    atm = int(LE.atm_strike(spot, 50))
+    want = [(True, s, atm + 50 * i) for i in range(-YT_WIDE, YT_WIDE + 1) for s in (1, -1)]
+    mark = V.marks is None and e == 4
+    if mark:
+        want += [(not V.isexp, s, atm + s * 50 * i) for i in range(-2, 17) for s in (1, -1)]
+    want = sorted(set(want) | set(V.need), key=str)
+    con = dict(zip(want, await asyncio.gather(*(_yt_contract(*k) for k in want))))
+    qs = await _quote_tokens([c["token"] for c in con.values() if c])
+    quotes.update(qs)
+    price: dict = {}
+    for k, c in con.items():
+        q = qs.get(c["token"]) if c else None
+        if not q or not _ltp(q):
+            continue
+        near, s, K = k
+        price[k] = float(q["ltp"])
+        _YT["hl"][k] = (float(q.get("high") or 0.0), float(q.get("low") or 0.0))        # the day's high and low so far
+        if near:
+            V.close.setdefault((s, K), YT.blank())[e] = float(q["ltp"])
+            if float(q.get("oi") or 0) > 0:
+                V.oi.setdefault((s, K), YT.blank())[e] = float(q["oi"])
+    if not price:
+        return
+    _YT["snap"] = e
+    save: dict = {}
+    if mark:
+        V.marks = YT.mark109({(s, K): v for (near, s, K), v in price.items() if near is not V.isexp}, float(spot))
+        save["marks"] = {n: list(V.marks[s]) for s, n in ((1, "C"), (-1, "P")) if s in V.marks}
+    if e == 0 or (e + 1) % 5 == 0:                           # video 151 decides on these; kept for a restart
+        at = YT.r100(spot)
+        _YT["oi"][str(e)] = {str(K): [float(V.oi[(s, K)][e]) for s in (1, -1)] for K in range(at - 500, at + 501, 100)
+                             if all((s, K) in V.oi and np.isfinite(V.oi[(s, K)][e]) for s in (1, -1))}
+        save["oi"] = _YT["oi"]
+    if save:
+        await meta_coll.update_one({"_id": f"yt|{today}"}, {"$set": {"kind": "yt", "on": today, "at": LE._now(), **save}}, upsert=True)
+
+
+async def _yt_candles(token: str, today: str, now_ist: datetime) -> tuple:
+    """One option's closed 1-minute candles today as open, high, low, close by minute (a minute without a trade stays empty;
+    the close keeps the last price)."""
+    rows = await asyncio.wait_for(angel_client.candles("NFO", token, "1", f"{today} 09:15", now_ist.strftime("%Y-%m-%d %H:%M")),
+                                  AX_CANDLE_WAIT_S)
+    a = [YT.blank() for _ in range(4)]
+    for r in rows or []:
+        try:
+            ts = datetime.fromisoformat(str(r[0])).astimezone(LE.IST)
+            i, v = ts.hour * 60 + ts.minute - 555, [float(x) for x in r[1:5]]
+        except (TypeError, ValueError, IndexError):
+            continue
+        if ts.date().isoformat() == today and 0 <= i < 375 and ts + timedelta(minutes=1) <= now_ist and all(x > 0 for x in v):
+            for x, y in zip(a, v):
+                x[i] = y
+    last = float("nan")
+    for i in range(375):
+        last = a[3][i] if np.isfinite(a[3][i]) else last
+        a[3][i] = last
+    return tuple(a)
+
+
+async def _yt_fetch(opn: list[dict], today: str, now_ist: datetime) -> bool:
+    """The candles the rules still wait for: those of the short trades and of options near their level or stop every minute,
+    the others every minute until 9:46 and every five after it (a level fills at its own price whenever it is read). True when
+    something new came."""
+    V, due = _YT["V"], []
+    held = {(bool(p["yt"]["near"]), int(p["view"]), int(p["contract"]["strike"])) for p in opn
+            if (p.get("yt") or {}).get("k") and p.get("opened_on") == today and p.get("book") != "yt109-btst"}
+    for k in V.need:
+        have = _YT["at"].get(k, 0)
+        if have >= V.n:
+            continue
+        lvl, stp, (dh, dl) = V.watch.get(k), V.guard.get(k), _YT["hl"].get(k, (0.0, 0.0))
+        if (k not in V.bare and k not in held and (lvl is not None or stp is not None) and dh > 0 and dl > 0
+                and (lvl is None or dh < lvl) and (stp is None or dl > stp)):
+            continue                                         # the day's high is under its level and its low over its stop: nothing to see
+        a = V.close.get(k[1:]) if k[0] else None
+        px = float(a[V.n - 1]) if a is not None and np.isfinite(a[V.n - 1]) else 0.0
+        hot = k in held or px >= 0.97 * V.watch.get(k, float("inf")) or 0 < px <= 1.05 * V.guard.get(k, 0.0)
+        if hot or V.n <= YT_BUSY_END or V.n - have >= 5:
+            due.append((0 if hot else 1, have, str(k), k))
+    new = False
+    for _rank, _have, _name, k in sorted(due)[:YT_FETCH]:
+        c = await _yt_contract(*k)
+        if not c:
+            _YT["at"][k] = 10 ** 6                           # no such contract on file: its rule simply does not trade
+            continue
+        try:
+            V.candle[k] = await _yt_candles(c["token"], today, now_ist)
+            _YT["at"][k], new = V.n, True
+        except Exception as exc:  # noqa: BLE001 - asked again next pass
+            logger.warning("[best_bt] candles of %s not in: %s", c["tradingsymbol"], str(exc)[:100] or type(exc).__name__)
+            break
+    return new
+
+
+def _yt_plans(known: dict) -> dict[str, list[dict]]:
+    V, out = _YT["V"], {}
+    V.need, V.watch, V.guard, V.bare, V.want_pick = set(), {}, {}, set(), None
+    for b in YT_BOOKS:
+        fn = YT.RULES[b.id]
+        if fn is None:
+            continue
+        try:
+            out[b.id] = fn(V, known.get(b.id))
+        except Exception:  # noqa: BLE001 - one rule's fault never stops the others
+            logger.exception("[best_bt] the rule of %s failed", b.id)
+    return out
+
+
+def _yt_view(book: Book, today: str, k: str, s: int, minute: int, spot: float | None) -> dict:
+    return {"id": f"native:{book.id}|{today}|{k}", "src": "native", "key": "YT", "kind": "index", "under": "NIFTY", "side": s,
+            "view": s, "entry_t": int(LE._now().timestamp()), "entry": spot, "spot": spot, "tf": None,
+            "sym": f"{book.name.split(':')[0]} {YT.hm(minute)}", "setup": {1: "YT_CE", -1: "YT_PE"}.get(s)}
+
+
+async def _yt_buy(book: Book, v: dict, near: bool, s: int, K: int, quotes: dict, today: str, yt: dict,
+                  fill: float | None) -> tuple[dict | None, str | None]:
+    """(the position, a note). (None, None) = no live price yet: tried again next pass."""
+    con = await _yt_contract(near, s, K)
+    if not con:
+        await _decide(book, v, f"no contract on file for NIFTY {K} {'CE' if s > 0 else 'PE'}")
+        return None, f"Skipped: {book.name}: no contract on file."
+    q = quotes.get(con["token"]) or (await _quote_tokens([con["token"]])).get(con["token"]) or {}
+    quotes[con["token"]] = q
+    if fill is not None:                                     # a resting buy-stop, filled at its level
+        q = {**q, "ltp": q.get("ltp") or fill, "ask": round(fill + YT.SLIP, 2)}
+    px = fill_price("BUY", q)
+    if px is None:
+        return None, None
+    qty, cash = int(con["lot_size"]) * LOTS, await account_cash(book.id)
+    if px * qty > cash:
+        why = f"needs Rs {px * qty:,.0f} of premium; the paper account has Rs {cash:,.0f}"
+        await _decide(book, v, why)
+        return None, f"Skipped: {book.name}: {why}."
+    doc = await _open(book, v, con, q, today, False, {"yt": {**yt, "near": near}, "fill": "level" if fill is not None else "market",
+                                                      "index_at_entry": LE._index_ltp(quotes, "NIFTY")})
+    await _decide(book, v, "taken", tradingsymbol=con["tradingsymbol"], price=(doc or {}).get("entry_price"))
+    return doc, f"Paper buy {qty} {con['tradingsymbol']} at {px:g} ({v['sym']})." if doc else None
+
+
+async def _yt_sell(p: dict, ex: tuple, quotes: dict) -> str | None:
+    """ex = (the exit's minute, a level's fill or None for the market, why)."""
+    x, level, why = ex
+    token = p["contract"]["token"]
+    q = quotes.get(token) or (await _quote_tokens([token])).get(token) or {}
+    px = max(round(float(level), 2), 0.05) if level is not None else fill_price("SELL", q)
+    y = {**(p.get("yt") or {}), "x": x}
+    if px is None:
+        await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {"exit_due": why, "yt": y}})
+        p["exit_due"] = why
+        return None
+    await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {"yt": y}})
+    await _close(p, px, why, q)
+    p["status"], p["yt"] = "CLOSED", y
+    return f"{p['name']}: out of {p['contract']['tradingsymbol']} at {px:g} ({why.replace('_', ' ')})."
+
+
+async def _yt_carry(opn: list[dict], m: int, today: str, now_ist: datetime, quotes: dict) -> list[str]:
+    """Video 109's options bought the day before: the stop until 9:25, then sold."""
+    notes = []
+    for p in opn:
+        if (p.get("opened_on") or today) >= today or p.get("exit_due"):
+            continue
+        y, token = p.get("yt") or {}, p["contract"]["token"]
+        if int(y.get("seen", 0)) >= min(m, 10):
+            continue
+        o = None
+        try:
+            o = await _yt_candles(token, today, now_ist)
+        except Exception as exc:  # noqa: BLE001 - before 9:25 asked again next pass; from then on it is sold anyway
+            logger.warning("[best_bt] candles of %s not in: %s", p["contract"]["tradingsymbol"], str(exc)[:100] or type(exc).__name__)
+            if m < 10:
+                continue
+        ex = YT.carry109(float(y.get("stop") or 0.0), o, m)
+        if ex:
+            notes.append(await _yt_sell(p, ex, quotes))
+        else:
+            await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {"yt": {**y, "seen": m}}})
+    return notes
+
+
+async def _yt_hero(book: Book, m: int, quotes: dict, today: str) -> list[str | None]:
+    """Video 19: the strike NIFTY has just stood on, its call and put at Rs 5-10, held 15 minutes."""
+    V, notes = _YT["V"], []
+    K = YT.touch19(V) if V.n == m else None
+    if K is None or any(f"{book.id}|native:{book.id}|{today}|{k}" in _decided for k in "CP"):
+        return notes
+    for s, k in ((1, "C"), (-1, "P")):
+        con = await _yt_contract(True, s, K)
+        q = (quotes.get(con["token"]) or (await _quote_tokens([con["token"]])).get(con["token"]) or {}) if con else {}
+        if con and _ltp(q) and 5 <= float(q["ltp"]) <= 10:
+            quotes[con["token"]] = q
+            _doc, note = await _yt_buy(book, _yt_view(book, today, k, s, m, V.cf(m - 1)), True, s, K, quotes, today,
+                                       {"k": k, "m": m, "end": min(m + 15, 375)}, None)
+            notes.append(note)
+    return notes
+
+
+async def yt_step(now_ist: datetime, today: str, quotes: dict) -> list[str]:
+    """The video strategies, once a minute: what closed, the chain, the rules, then entries and exits."""
+    m = now_ist.hour * 60 + now_ist.minute - 555             # the minutes closed so far
+    if m < 0 or m > 375:
+        return []
+    if _YT.get("day") != today:
+        _YT.update(_yt_new(today))
+    await _yt_started()
+    if not _YT["loaded"]:
+        await _yt_load(today)
+        if not _YT["loaded"]:
+            return []
+    try:
+        await _yt_facts(today, quotes)
+    except Exception as exc:  # noqa: BLE001 - asked again in a minute; the rules that need them wait
+        logger.warning("[best_bt] the video strategies' facts are not in: %s", str(exc)[:120] or type(exc).__name__)
+    if m < 1:
+        return []
+    V, book_of = _YT["V"], {b.id: b for b in YT_BOOKS}
+    opn = [p async for p in positions_coll.find({"status": "OPEN", "exit_mode": "yt"})]
+    notes = await _yt_carry(opn, m, today, now_ist, quotes)
+    try:
+        bars = await nifty_1m(now_ist, today)
+    except Exception as exc:  # noqa: BLE001 - the candles in hand still serve
+        logger.warning("[best_bt] NIFTY's 1-minute candles unavailable: %s", str(exc)[:120] or type(exc).__name__)
+        bars = _N1["bars"] if _N1["day"] == today else {}
+    for k, v in bars.items():
+        if 555 <= k < 930:
+            V.O[k - 555], V.H[k - 555], V.L[k - 555], V.C[k - 555] = v
+    real, live = min(max(bars, default=554) - 554, 375), LE._index_ltp(quotes, "NIFTY")
+    V.n = max(V.n, real, m if m > YT.END + 1 else 0)         # after 15:15 no rule reads NIFTY: the clock alone moves on
+    if real < m - 2 and live and any(p.get("opened_on") == today for p in opn):
+        V.O[m - 1] = V.H[m - 1] = V.L[m - 1] = V.C[m - 1] = live      # the candles stopped coming: a stop is still watched
+        V.n = m
+    if _YT["snap"] < m - 1:
+        await _yt_snapshot(m - 1, today, quotes)
+    if V.n < 1:
+        return [n for n in notes if n]
+    mine: dict[str, dict] = {}
+    known: dict[str, dict] = {}
+    async for p in positions_coll.find({"exit_mode": "yt", "opened_on": today}):
+        y = p.get("yt") or {}
+        mine[f"{p['book']}|{y.get('k')}"] = p
+        if p.get("status") == "CLOSED" and y.get("x") is not None:
+            known.setdefault(p["book"], {})[str(y["k"])] = int(y["x"])
+    plans = _yt_plans(known)
+    if V.want_pick is not None and V.picks is None:
+        r = V.want_pick
+        e = next((x for x in (r, r + 1, r + 2) if any(np.isfinite(a[x]) for a in V.close.values())), None)
+        if e is not None or V.n > r + 3:
+            V.picks = YT.pick40(V, r, e) if e is not None else {"r": r, 1: None, -1: None}
+            await meta_coll.update_one({"_id": f"yt|{today}"}, {"$set": {"kind": "yt", "on": today, "picks": {
+                "r": r, "C": V.picks[1], "P": V.picks[-1]}}}, upsert=True)
+            plans = _yt_plans(known)
+    if await _yt_fetch(opn, today, now_ist):
+        plans = _yt_plans(known)
+    spot = LE._index_ltp(quotes, "NIFTY")
+    for bid, todo in plans.items():
+        for t in todo:
+            notes += await _yt_trade(book_of[bid], t, mine, m, spot, today, quotes)
+    notes += await _yt_hero(book_of["yt19-3pm"], m, quotes, today)
+    for b in YT_BOOKS:                                       # a day without a trade says why, once
+        if b.id in _YT["said"]:
+            continue
+        if any(k.startswith(f"{b.id}|native:{b.id}|{today}|") for k in _decided):
+            _YT["said"].add(b.id)
+            continue
+        why = YT.quiet(b.id, V)
+        if why:
+            await _decide(b, _yt_view(b, today, "quiet", 0, m, spot), why)
+            _YT["said"].add(b.id)
+    return [n for n in notes if n]
+
+
+async def _yt_trade(book: Book, t: dict, mine: dict, m: int, spot: float | None, today: str, quotes: dict) -> list[str | None]:
+    """One plan: bought if it is new, half booked, sold when its exit has happened."""
+    key, notes = f"{book.id}|{t['k']}", []
+    p, v = mine.get(key), _yt_view(book, today, t["k"], t["s"], t["m"], spot)
+    if p is None:
+        if f"{book.id}|{v['id']}" in _decided:
+            return notes
+        late = m - t["at"]
+        if late >= YT_LATE + (2 if t["fill"] is not None else 0) or (t["x"] is not None and t["fill"] is None):
+            await _decide(book, v, f"missed: the {YT.hm(t['m'])} signal was seen {late} minutes late")
+            return notes
+        if book.id not in YT.SIDES and any(q["book"] == book.id and q["status"] == "OPEN" for q in mine.values()):
+            return notes                                     # one trade at a time: the open one first
+        yt = {"k": t["k"], "m": t["m"], "end": YT.clock_end(book.id, t["m"])}
+        if book.spec.get("overnight"):
+            yt.update(stop=t["fill"] / 2, end=10 ** 6)
+        p, note = await _yt_buy(book, v, t["near"], t["s"], t["K"], quotes, today, yt, t["fill"])
+        notes.append(note)
+        if p is None:
+            return notes
+        mine[key] = p
+    if p.get("status") != "OPEN" or p.get("exit_due"):
+        return notes
+    if t["part"] is not None and not p.get("part_price"):
+        token = p["contract"]["token"]
+        half = fill_price("SELL", quotes.get(token) or (await _quote_tokens([token])).get(token))
+        if half is not None:
+            p["part_price"] = half
+            await positions_coll.update_one({"_id": p["_id"], "status": "OPEN"}, {"$set": {"part_price": half, "part_at": LE._now()}})
+            notes.append(f"{p['name']}: half of {p['contract']['tradingsymbol']} booked at {half:g} (1:1).")
+    if t["x"] is not None:
+        notes.append(await _yt_sell(p, (t["x"], t["xfill"], t["why"]), quotes))
+    return notes
+
+
 # ── the page ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 
@@ -1749,7 +2212,7 @@ def _row(p: dict) -> dict:
         "exit_reason": p.get("exit_reason"), "exit_estimated": p.get("exit_estimated"), "exit_mode": p.get("exit_mode"),
         "src": p.get("src"), "src_key": p.get("src_key"), "src_sym": p.get("src_sym"), "src_closed": p.get("src_closed"),
         "contract_changed": p.get("contract_changed"), "rolls": p.get("rolls"), "desk_price": bool(p.get("desk")),
-        "part_price": (p.get("part") or {}).get("price"), "part_qty": (p.get("part") or {}).get("qty"),
+        "part_price": (p.get("part") or {}).get("price") or p.get("part_price"), "part_qty": (p.get("part") or {}).get("qty"),
         "opened_at": _iso(p.get("opened_at")), "closed_at": _iso(p.get("closed_at")), "opened_on": p.get("opened_on"),
         "closed_on": p.get("closed_on"),
     }
@@ -1791,7 +2254,7 @@ async def summary() -> dict:
             a["open"] += 1
             a["unrealized"] += float(p.get("unrealized_pnl") or 0.0)
             a["deployed"] += float(p.get("entry_price") or 0.0) * int(p.get("qty") or 0)
-    began = {i: ((await meta_coll.find_one({"_id": i})) or {}).get("started_at") for i in ("desk", *WAVES.values(), TEN.WAVE)}
+    began = {i: ((await meta_coll.find_one({"_id": i})) or {}).get("started_at") for i in ("desk", *WAVES.values(), TEN.WAVE, "wave|yt")}
     rows, tot = [], {"start": 0.0, "equity": 0.0, "net_pnl": 0.0, "unrealized": 0.0, "today_net": 0.0, "trades": 0,
                      "wins": 0, "open": 0, "fees": 0.0}
     for b in BOOKS:
@@ -1801,7 +2264,7 @@ async def summary() -> dict:
             "book": b.id, "name": b.name, "group": b.group, "source": b.source, "family": b.family, "src_key": b.src_key,
             "spec": {k: (list(x) if isinstance(x, tuple) else x) for k, x in b.spec.items()},
             "start_cash": START_CASH, "lots": int(b.spec.get("lots", LOTS)), "equity": round(equity, 2),
-            "started_at": _iso(began[TEN.WAVE if b.strategy == TEN.KEY else WAVES.get(b.strategy, "desk")]),
+            "started_at": _iso(began[TEN.WAVE if b.strategy == TEN.KEY else "wave|yt" if b.strategy == "YT" else WAVES.get(b.strategy, "desk")]),
             "cash": round(START_CASH + a["closed_net"] - a["deployed"], 2), "net_pnl": round(a["closed_net"], 2),
             "unrealized": round(a["unrealized"], 2), "return_pct": round((equity / START_CASH - 1) * 100, 2),
             "trades": a["trades"], "wins": a["wins"],

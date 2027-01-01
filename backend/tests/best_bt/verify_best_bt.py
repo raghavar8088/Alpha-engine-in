@@ -1,6 +1,6 @@
 """Best Backtested Strategies (PAPER MONEY): do the 63 option-buying books of the owner's 19 Dec 2026 backtest tables, and
-the 15 versions of AX-03 added on 22 Dec and the ten range breakouts of 24 Dec, each trade their own Rs 50,000 account,
-1 lot a trade, the way their backtests priced them - can one ever open by selling, and can the desk ever write to a desk it
+the 15 versions of AX-03 and the 12 YouTube strategies added on 22 Dec, the ten range breakouts of 24 Dec and the swapped one of 25 Dec, each trade
+their own Rs 50,000 account, 1 lot a trade, the way their backtests priced them - can one ever open by selling, and can the desk ever write to a desk it
 copies or send an order?
 
 Run:  python backend/tests/best_bt/verify_best_bt.py            (and once with BEST_BT_DESK_PRICES=0: this module's own live prices)
@@ -289,7 +289,9 @@ def fresh(day=DAY, hhmm="10:00", sec=0):
     BB._N5.update(at=None, series=None, tried=None)
     BB._NATIVE.update(day=None, last_bar=None, busy=None)
     BB._N1.update(day=None, bars={}, tried=None)
-    BB._AXF.update(day=None, closes=None, closes_on=[], closes_try=None, vix={}, vix_try={}, started=None, known=None)
+    BB._AXF.update(day=None, closes=None, closes_on=[], closes_try=None, vix={}, vix_try={}, started=None, known=None, pc=None)
+    BB._YT.clear()
+    BB._YT.update(day=None)
     BB._last.update(at=None, notes=[])
     BB._START["t"] = None
     BB.DESK.last.update(at=None, wide=None, changed=0, held_back=None, seen=None)
@@ -400,8 +402,14 @@ def run(coro):
     return asyncio.run(coro)
 
 
+YT_IDS = {b.id for b in BB.YT_BOOKS}
+
+
 def pos(book=None, status=None):
-    return [p for p in BB.positions_coll.docs if (book is None or p["book"] == book) and (status is None or p["status"] == status)]
+    """One book's positions; without a book, every book's but the video strategies' (they run in every section too, and have
+    their own checks)."""
+    return [p for p in BB.positions_coll.docs if (p["book"] == book if book else p["book"] not in YT_IDS)
+            and (status is None or p["status"] == status)]
 
 
 def one(book):
@@ -424,12 +432,12 @@ section("THE BOOKS")
 fresh()
 ids = [b.id for b in BB.BOOKS]
 by_table, by_family = Counter(b.group for b in BB.BOOKS), Counter(b.family for b in BB.BOOKS)
-check("93 books or more, each id once", len(ids) >= 93 and len(set(ids)) == len(ids), len(ids))
-check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15, K 10, L 5, each at least, and each with its title", all(
-    by_table[g] >= n for g, n in {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15, "K": 10, "L": 5}.items())
+check("106 books or more, each id once", len(ids) >= 106 and len(set(ids)) == len(ids), len(ids))
+check("the tables: A 3, B 19, C 6, D 9, F 10, G 9, H 7, I 15, J 12, K 10, L 5, M 1, each at least, and each with its title", all(
+    by_table[g] >= n for g, n in {"A": 3, "B": 19, "C": 6, "D": 9, "F": 10, "G": 9, "H": 7, "I": 15, "J": 12, "K": 10, "L": 5, "M": 1}.items())
     and set(by_table) == set(BB.GROUPS), dict(by_table))
-check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 31 on their own signals (PNT-01 V14, 15 of AX-03, 10 ranges, 5 of table L)",
-      all(by_family[f] >= n for f, n in {"copy": 29, "vrun": 27, "scalp": 6, "native": 31}.items())
+check("29 copies, 27 versions of 727 strategies, 6 scalping versions, 44 on their own signals (PNT-01 V14, 15 of AX-03, 11 ranges, 5 of table L, 12 videos)",
+      all(by_family[f] >= n for f, n in {"copy": 29, "vrun": 27, "scalp": 6, "native": 44}.items())
       and [b.name for b in BB.AX_BOOKS] == [f"AX-03 V{n}" for n in (
           "218", "328", "043", "038", "295", "035", "148", "401", "367", "228", "438", "394", "209", "372", "199")])
 check("the three sellers (AT2-01, QI2-01, AT2-03 V20) are left out",
@@ -1650,6 +1658,142 @@ step("11:56")
 check("an account that cannot pay for two strikes in the money: skipped, and says so", "1100-1145" not in rb_open()
       and "needs Rs 11,732" in why_not("1100-1145"), why_not("1100-1145"))
 
+section("TABLE M: 9:15-9:30 WITH THE STOP AND THE TARGET SWAPPED")
+
+SW = BB.AX.SWAPPED[0][0]
+# NIFTY flat at 25,645, opened there (yesterday closed at 25,600: up); the 9:15-9:30 range is 25,610-25,650: the stop is 20 points
+# from the entry
+SPAN = {"m0918": (25645.0, 25650.0, 25645.0, 25645.0), "m0922": (25645.0, 25645.0, 25610.0, 25645.0), "m0940": (25645.0,) * 4,
+        "m0950": (25645.0,) * 4}
+OUT_UP = {"m0934": (25646.0, 25662.0, 25646.0, 25660.0)}
+OUT_DOWN = {"m0934": (25620.0, 25621.0, 25598.0, 25600.0)}
+SCE, SPE, YDAY = "NIFTY22DEC2625550CE", "NIFTY22DEC2625700PE", "2026-12-17"
+
+
+def stored(px):
+    """Yesterday's last price in the app's own 5-minute candles; None: they are not there and Angel is asked."""
+    BB.TEN._stored = lambda now: {(YDAY, 925): (px,) * 4} if px else {}
+
+
+def sw_minutes(base=25645.0, **marks):
+    minutes(base=base, **{**SPAN, **marks})
+
+
+def sw_day(px=None, angel=True, **marks):
+    stored(px)
+    fresh(day=AXD, hhmm="09:15", sec=6)
+    sw_minutes(**marks)
+    fifteens()
+    vix(15.0)
+    index("NIFTY", 25645.0, 25645.0)
+    quote(SCE, 180.0, 179.5, 180.5)
+    quote(SPE, 170.0, 169.5, 170.5)
+    if not angel:
+        ANGEL.rows[(NIFTY_TOK, "1")].pop(YDAY)
+
+
+def sw():
+    return one(SW)
+
+
+STORED = BB.TEN._stored
+check("one book on its own signal, by the rules file the ranges use", [b.id for b in BB.BOOKS if b.group == "M"] == [SW]
+      and BB.BOOKS_BY_ID[SW].strategy == "SW" and BB._exit_mode(BB.BOOKS_BY_ID[SW], False) == "ax03" and SW not in RB.values())
+UP2 = {**OUT_UP, "m0936": (25660.0, 25680.5, 25645.0, 25660.0)}
+sw_day(m0932=(25646.0, 25670.0, 25646.0, 25648.0), **UP2)
+step("09:29")
+step("09:33")
+check("NIFTY over the range inside the first 5-minute candle: nothing is bought before that candle has closed", pos() == []
+      and decision(SW) is None)
+step("09:35", 2)
+check("two seconds after its end: Angel's candle gets five seconds first", pos() == [])
+step("09:35")
+check("the 9:30-9:35 candle closed over the range: bought six seconds later", sw().get("status") == "OPEN" and sw()["ax"]["em"] == 574, sw().get("ax"))
+check("the call two strikes in the money of the next expiry, 1 lot, at the offer", (sw()["contract"]["tradingsymbol"], sw()["entry_price"],
+      sw()["qty"], sw()["leg"]) == (SCE, 180.5, 65, "BUY"))
+check("entry 25,661, the stop half the range's height (20 points) under it, no target", (sw()["ax"]["px"], sw()["ax"]["stop"], sw()["ax"]["tgt"])
+      == (25661.0, 25641.0, None), sw()["ax"])
+check("the books of tables I and K have decided nothing yet", {d["book"] for d in BB.state_coll.docs if d.get("src_key") != "YT"} == {SW}, {d["book"] for d in BB.state_coll.docs})
+step("09:38")
+check("19.5 points in profit are short of the 20 at risk: the stop stays", sw()["status"] == "OPEN" and sw()["ax"]["best"] == 25680.5)
+sw_minutes(**UP2, m0938=(25665.0, 25681.0, 25645.0, 25665.0), m0939=(25665.0, 25666.0, 25661.0, 25662.0), m0944=(25690.0, 25701.0, 25690.0, 25700.0))
+step("09:39")
+check("20 points in profit: the minute that brings them does not use the moved stop yet", sw()["status"] == "OPEN" and sw()["ax"]["best"] == 25681.0)
+quote(SCE, 184.0, 183.5, 184.5)
+step("09:40")
+check("back at the entry a minute later: sold at the bid, and says the stop had moved there", (sw()["status"], sw()["exit_reason"], sw()["exit_price"])
+      == ("CLOSED", "index_entry", 183.5), sw().get("exit_reason"))
+step("09:46")
+check("one trade a day: the next candle that closes outside is not taken", len(pos()) == 1)
+sw_day(**OUT_UP, m0937=(25650.0, 25651.0, 25641.0, 25645.0))
+step("09:35")
+step("09:38")
+check("20 points against it: out at the stop", sw()["exit_reason"] == "index_stop", sw().get("exit_reason"))
+FAR = {**OUT_UP, "m1030": (25700.0, 26110.0, 25690.0, 26100.0)}
+sw_day(**FAR)
+step("09:35")
+step("10:31")
+sw_minutes(base=26000.0, **FAR)
+step("15:11")
+held = sw()["status"], sw()["ax"]["best"]
+step("15:12")
+check("449 points in profit: there is no target, it runs on until 15:12", held == ("OPEN", 26110.0) and sw()["exit_reason"] == "time_exit",
+      (held, sw().get("exit_reason")))
+sw_day(**OUT_DOWN)
+step("09:35")
+check("NIFTY opened up: a candle that closes under the range is not taken", pos() == [] and decision(SW) is None)
+sw_day(25680.0, **OUT_DOWN)
+step("09:35")
+check("yesterday closed at 25,680, so it opened down: the same candle buys the put two strikes in the money, the stop 20 points over the entry",
+      sw()["contract"]["tradingsymbol"] == SPE and (sw()["ax"]["px"], sw()["ax"]["stop"]) == (25599.0, 25619.0), sw().get("ax"))
+sw_day(25680.0, **OUT_UP)
+step("09:35")
+check("and one that closes over the range is not taken", pos() == [] and decision(SW) is None)
+sw_day(25590.0, angel=False, **OUT_UP)
+step("09:35")
+check("Angel has nothing for yesterday: its close comes from the app's own candles, and the trade is on time", sw().get("status") == "OPEN"
+      and BB._AXF["pc"] == 25590.0 and (AXD, "NIFTY") not in BB._FACTS)
+sw_day(angel=False, **OUT_UP)
+step("09:35")
+waits = pos() == [] and decision(SW) is None
+stored(25600.0)
+step("09:38")
+check("yesterday's close is nowhere: it waits; there three minutes later: still taken", waits and sw().get("status") == "OPEN")
+sw_day(angel=False, **OUT_UP)
+step("09:35")
+stored(25600.0)
+step("09:40")
+check("there five minutes later: too late, missed, and says so", pos() == []
+      and (decision(SW) or "").startswith("missed: NIFTY broke the range at 09:34, seen 5 minutes late"), decision(SW))
+sw_day(m1429=(25646.0, 25662.0, 25646.0, 25660.0))
+step("14:25")
+waits = decision(SW) is None
+step("14:30")
+check("the 14:25-14:30 candle is the last that can buy", waits and sw().get("status") == "OPEN" and sw()["ax"]["em"] == 869)
+sw_day(m1430=(25646.0, 25662.0, 25646.0, 25660.0))
+step("14:35")
+check("a day without one ends with the reason", pos() == [] and decision(SW) == "no break of 25,610.00-25,650.00 by 14:30", decision(SW))
+at_pnt, keep_step = [], BB.native_step
+
+
+async def slow(*a, **k):
+    at_pnt.append(sw().get("status"))
+    raise RuntimeError("Angel's candle queue")
+
+
+sw_day(**OUT_UP)
+BB.native_step = slow
+step("09:35")
+BB.native_step = keep_step
+check("these books come first in a pass: bought before PNT-01's step, which can wait on Angel for half a minute", at_pnt == ["OPEN"], at_pnt)
+rows = {r["book"]: r for r in run(BB.summary())["books"]}
+check("it starts on its own day, 1 lot on Rs 50,000", rows[SW]["started_at"] is not None and rows[SW]["lots"] == 1 and rows[SW]["group"] == "M"
+      and any(d["_id"] == "wave|sw1" and d["books"] == 1 for d in BB.meta_coll.docs))
+sw_day(25600.0, **OUT_UP)
+step("09:20")
+check("from 09:20 the facts of the other tables are still asked for", (AXD, "NIFTY") in BB._FACTS and BB._AXF["closes"] is not None)
+BB.TEN._stored = STORED
+
 section("NIFTY'S MINUTES FROM THE APP'S OWN PRICE STREAM")
 
 import app.services.angel_stream as AS  # noqa: E402
@@ -1733,6 +1877,507 @@ rb_day(hhmm="09:20", **UP)
 step("09:20")
 check("the earlier sessions' closes are asked for from 09:20, not only when the first range ends", BB._AXF["closes"] is not None
       and (NIFTY_TOK, "15", "2026-11-03") in ANGEL.asked and (AXD, "NIFTY") in BB._FACTS, ANGEL.asked)
+
+
+section("THE VIDEOS: 12 STRATEGIES OF TEN YOUTUBE VIDEOS, ON CLOSED 1-MINUTE CANDLES")
+
+YTD, YTM, YTX = "2026-12-18", "2026-12-21", "2026-12-22"        # a Friday; the Monday before an expiry; the expiry day
+OI: dict[str, list] = {}                                        # token -> [(from this time, open interest), ...]
+
+
+def series(day, base, marks=None):
+    """1-minute candles 09:15-15:29: flat at `base`, then the marks {"10:03": (open, high, low, close)}; a close holds on."""
+    y, mo, d = map(int, day.split("-"))
+    rows, px = [], base
+    for i in range(375):
+        ts = datetime(y, mo, d, 9, 15) + timedelta(minutes=i)
+        o, h, l, c = (marks or {}).get(ts.strftime("%H:%M"), (px,) * 4)
+        px = c
+        rows.append([ts.strftime("%Y-%m-%dT%H:%M:00+05:30"), o, h, l, c, 0])
+    return rows
+
+
+def spot1(base, marks=None, day=YTD):
+    ANGEL.rows.setdefault((NIFTY_TOK, "1"), {})[day] = series(day, base, marks)
+
+
+def opt1(k, cp, base, marks=None, day=YTD, exp="2026-12-22", oi=None):
+    tok = token_of(LE.angel_symbol("NIFTY", exp, k, cp))
+    ANGEL.rows.setdefault((tok, "1"), {})[day] = series(day, base, marks)
+    OI[tok] = oi or OI.get(tok) or [("09:15", 0)]
+
+
+def yt_day(day=YTD, hhmm="09:15"):
+    fresh(day=day, hhmm=hhmm, sec=6)
+    OI.clear()
+
+
+def yt_at(hhmm, day=None, sec=6):
+    """One pass; every quote is the close of its last closed minute, 0.50 between the last price and the bid or the offer."""
+    day = day or CLOCK["t"].date().isoformat()
+    at(hhmm, day, sec)
+    for (tok, res), days in ANGEL.rows.items():
+        done = [r for r in days.get(day, []) if r[0][11:16] < hhmm] if res == "1" and tok != BANK_TOK else []
+        if done:
+            px = done[-1][4]
+            ANGEL.quotes[tok] = {"ltp": px, "open": days[day][0][1], "bid": px - 0.5, "ask": px + 0.5,
+                                 "oi": ([v for t, v in OI.get(tok, []) if t <= hhmm] or [0])[-1],
+                                 "high": max(r[2] for r in done), "low": min(r[3] for r in done)}
+    run(BB.tick())
+
+
+def yt_run(frm, to, day=None):
+    a, b = (int(x[:2]) * 60 + int(x[3:]) for x in (frm, to))
+    for m in range(a, b + 1):
+        yt_at(f"{m // 60:02d}:{m % 60:02d}", day)
+
+
+def tr(book):
+    """(option, bought at, status, why sold, sold at) of a book's trades, in order."""
+    return [(p["contract"]["tradingsymbol"][12:], p["entry_price"], p["status"], p["exit_reason"], p["exit_price"])
+            for p in sorted(pos(book), key=lambda p: p["opened_at"])]
+
+
+def restart():
+    BB._decided.clear()
+    BB._FACTS.clear()
+    BB._FACTS_TRY.clear()
+    BB._AXF.update(day=None, closes=None, closes_try=None, vix={}, vix_try={}, started=None, known=None)
+    BB._N1.update(day=None, bars={}, tried=None)
+    BB._YT.clear()
+    BB._YT.update(day=None)
+
+
+check("12 books of ten videos, each with its rule; only video 109 may hold overnight", len(BB.YT_BOOKS) == 12
+      and [b.id for b in BB.YT_BOOKS if BB._intraday(b, b.spec, None) is False] == ["yt109-btst"]
+      and [b.id for b in BB.YT_BOOKS if BB.YT.RULES[b.id] is None] == ["yt19-3pm"])
+
+# 46: the 10:00-10:15 candle is 25,610-25,640
+TEN = {"10:03": (25625, 25640, 25625, 25630), "10:08": (25630, 25630, 25610, 25625), "10:20": (25630, 25645, 25628, 25642),
+       "10:40": (25620, 25622, 25604, 25606), "11:00": (25560, 25562, 25540, 25548)}
+
+
+def ten_am():
+    yt_day()
+    spot1(25625.0, TEN)
+    opt1(25650, "CE", 110.0, {"10:20": (111, 121, 111, 120), "10:40": (99, 99, 97, 98)})
+    opt1(25600, "PE", 90.0, {"10:40": (95, 101, 95, 100), "11:00": (125, 131, 125, 130)})
+
+
+ten_am()
+yt_at("10:15")
+yt_at("10:20", sec=50)
+check("46: NIFTY above the 10:00-10:15 candle inside the 10:20 minute: nothing before that minute has closed", tr("yt46-10am") == [])
+yt_at("10:21")
+check("46: closed: the at-the-money call at the offer, 1 lot", tr("yt46-10am") == [("25650CE", 120.5, "OPEN", None, None)]
+      and pos("yt46-10am")[0]["qty"] == 65 and pos("yt46-10am")[0]["leg"] == "BUY", tr("yt46-10am"))
+restart()
+yt_at("10:22")
+check("46: a restart buys nothing twice", len(pos("yt46-10am")) == 1)
+yt_at("10:40", sec=50)
+check("46: 25,604 is under its stop (5 points below the candle), but the minute is not over", tr("yt46-10am")[0][2] == "OPEN")
+yt_at("10:41")
+check("46: out at the bid, and the reverse trade bought in the same pass", tr("yt46-10am") == [
+    ("25650CE", 120.5, "CLOSED", "index_stop", 97.5), ("25600PE", 100.5, "OPEN", None, None)], tr("yt46-10am"))
+yt_at("10:59")
+yt_at("11:01")
+check("46: the reverse trade's target is 1.5 times its risk (25,545)", tr("yt46-10am")[1] == ("25600PE", 100.5, "CLOSED", "index_target", 129.5),
+      tr("yt46-10am")[1])
+check("46: net after Angel's charges", pos("yt46-10am")[0]["realized_pnl"] == net(120.5, 97.5))
+yt_run("11:02", "11:20")
+check("46: two trades a day at most", len(pos("yt46-10am")) == 2)
+
+ten_am()
+yt_at("10:15")
+yt_at("10:30")
+check("46: a break seen 9 minutes late is not taken, and says so", tr("yt46-10am") == []
+      and decision("yt46-10am") == "missed: the 10:20 signal was seen 9 minutes late", decision("yt46-10am"))
+
+ten_am()
+yt_at("10:21")
+ANGEL.fail_candles = True
+ANGEL.quotes[NIFTY_TOK]["ltp"] = 25603.0
+at("10:23", sec=6)
+run(BB.tick())
+early = tr("yt46-10am")[0][2]
+at("10:24", sec=6)
+run(BB.tick())
+check("46: NIFTY's candles stop coming: its live price stands in after two minutes, and the stop still works", early == "OPEN"
+      and tr("yt46-10am")[0][2:4] == ("CLOSED", "index_stop"), (early, tr("yt46-10am")))
+ten_am()
+yt_at("10:21")
+ANGEL.fail_candles = True
+ANGEL.quotes.pop(NIFTY_TOK)
+at("12:22", sec=6)
+run(BB.tick())
+early = tr("yt46-10am")[0][2]
+at("12:23", sec=6)
+run(BB.tick())
+check("46: neither candles nor NIFTY's price: the clock still ends it two hours after its entry", early == "OPEN"
+      and tr("yt46-10am")[0][3] == "time_exit", (early, tr("yt46-10am")))
+
+section("THE VIDEOS: THE 9:16 MANTRA (111, 16) AND ITS REVERSAL")
+
+
+def mantra():
+    """9:17 is the first red minute: the Rs 39 call (its candle 38-42) and the Rs 44 put (41-45)."""
+    yt_day()
+    spot1(25625.0, {"09:17": (25625, 25626, 25615, 25618)})
+    opt1(26000, "CE", 40.0, {"09:17": (40, 42, 38, 39), "09:20": (41, 43, 40.5, 42.5), "09:24": (46, 51, 45, 50.5)})
+    opt1(25950, "CE", 55.0)
+    opt1(25250, "PE", 42.0, {"09:17": (42, 45, 41, 44), "09:22": (44, 45.5, 43.5, 44), "09:26": (43, 43, 40, 40.5),
+                             "09:30": (42, 44, 41.5, 43.8), "09:31": (43.9, 44.6, 43.5, 44.5)})
+    opt1(25300, "PE", 52.0)
+
+
+mantra()
+yt_run("09:16", "09:20")
+check("111, 16: nothing until an option trades above its own high of the red minute", tr("yt111-mantra") == tr("yt16-mantra") == []
+      and next(d for d in BB.meta_coll.docs if d["_id"] == f"yt|{YTD}").get("picks") == {"r": 2, "C": 26000, "P": 25250})
+yt_at("09:21")
+check("111, 16: the resting buy-stop at 42 filled there (0.12 worse), not at the market", tr("yt111-mantra") == tr("yt16-mantra")
+      == [("26000CE", 42.12, "OPEN", None, None)] and pos("yt16-mantra")[0]["fill"] == "level", tr("yt16-mantra"))
+restart()
+yt_run("09:22", "09:24")
+check("111, 16: the put too, on its own level, after a restart in between", [x[:3] for x in tr("yt111-mantra")] == [
+    ("26000CE", 42.12, "OPEN"), ("25250PE", 45.12, "OPEN")], tr("yt111-mantra"))
+yt_at("09:25")
+check("111, 16: the call out at its target, 1:2 on its own candle (50)", tr("yt111-mantra")[0] == tr("yt16-mantra")[0]
+      == ("26000CE", 42.12, "CLOSED", "option_target", 50.0), tr("yt111-mantra")[0])
+yt_run("09:26", "09:27")
+check("111, 16: the put out at its stop (41, 0.12 worse)", tr("yt111-mantra")[1] == tr("yt16-mantra")[1]
+      == ("25250PE", 45.12, "CLOSED", "option_stop", 40.88), tr("yt111-mantra")[1])
+yt_run("09:28", "09:31")
+check("the reversal: the call broke out, the put lost its low and closed green above its middle: a buy-stop at 44, not yet hit",
+      tr("yt111-reversal") == [])
+yt_at("09:32")
+check("the reversal: bought at 44.12", tr("yt111-reversal") == [("25250PE", 44.12, "OPEN", None, None)], tr("yt111-reversal"))
+yt_run("09:33", "09:46")
+check("the reversal: 15 minutes at most, then the bid", tr("yt111-reversal") == [("25250PE", 44.12, "CLOSED", "time_exit", 44.0)],
+      tr("yt111-reversal"))
+check("111, 16: one call and one put a day", len(pos("yt111-mantra")) == len(pos("yt16-mantra")) == 2)
+
+yt_day(YTM)
+spot1(25625.0, {"09:17": (25625, 25626, 25615, 25618)}, YTM)
+for k, px in ((25600, 70.0), (25650, 52.0), (25700, 38.0)):
+    opt1(k, "CE", px, day=YTM)
+yt_run("09:16", "09:18")
+check("111, 16: the day before an expiry: the strike nearest the money that costs Rs 60 or less, not the Rs 40 one",
+      (next((d for d in BB.meta_coll.docs if d["_id"] == f"yt|{YTM}"), {}).get("picks") or {}).get("C") == 25650)
+
+section("THE VIDEOS: THE FIRST MINUTES (25, 127, 106)")
+
+
+def first_minute(trend="down"):
+    """9:15 opened at 25,640, went to 25,650 and closed at 25,625."""
+    yt_day()
+    spot1(25640.0, {"09:15": (25640, 25650, 25620, 25625)})
+    opt1(25650, "PE", 110.0, {"09:15": (110, 118, 105, 115), "09:16": (116, 119, 114, 118), "09:20": (125, 130, 124, 129),
+                              "09:24": (130, 136, 129, 135.5)})
+    if trend:                                           # NIFTY's 30-minute candles: two falling (or rising) swing highs and lows
+        up, d, i = -1 if trend == "down" else 1, date.fromisoformat(YTD), 0
+        days = []
+        from app.services import market_calendar
+        for _ in range(6):
+            d = market_calendar.previous_trading_day(d)
+            days.append(d.isoformat())
+        for day in reversed(days):
+            rows = []
+            for j in range(12):
+                px = 26000 + up * 5 * i + 10 * (12 - abs(i % 24 - 12))
+                rows.append([f"{day}T{(555 + 30 * j) // 60:02d}:{(555 + 30 * j) % 60:02d}:00+05:30", px, px + 1, px - 1, px, 0])
+                i += 1
+            ANGEL.rows.setdefault((NIFTY_TOK, "30"), {})[day] = rows
+
+
+first_minute()
+yt_at("09:15")
+yt_at("09:16")
+check("127: up, then back under the open: the at-the-money put at 9:16, at the offer", tr("yt127-915")
+      == [("25650PE", 115.5, "OPEN", None, None)], tr("yt127-915"))
+check("106: the 30-minute chart falls and the first minute closed under the average: the put as well", tr("yt106-vwap")
+      == [("25650PE", 115.5, "OPEN", None, None)], tr("yt106-vwap"))
+yt_at("09:17")
+check("25: a red first candle: the put above its own first high (118)", tr("yt25-first") == [("25650PE", 118.12, "OPEN", None, None)],
+      tr("yt25-first"))
+yt_run("09:18", "09:21")
+check("25: +10% (129.80)", tr("yt25-first") == [("25650PE", 118.12, "CLOSED", "option_target", 129.8)], tr("yt25-first"))
+check("106: sold after five minutes, at the bid", tr("yt106-vwap") == [("25650PE", 115.5, "CLOSED", "time_exit", 128.5)], tr("yt106-vwap"))
+yt_run("09:22", "09:25")
+check("127: 20 points on the option (135)", tr("yt127-915") == [("25650PE", 115.5, "CLOSED", "option_target", 135.0)], tr("yt127-915"))
+first_minute("up")
+yt_run("09:15", "09:17")
+check("106: no trade while the 30-minute chart is not falling, and it says so", tr("yt106-vwap") == []
+      and "not in a downtrend" in (decision("yt106-vwap") or ""), decision("yt106-vwap"))
+first_minute(None)
+yt_run("09:15", "09:17")
+check("106: the 30-minute candles not in: it waits, nothing decided", tr("yt106-vwap") == [] and decision("yt106-vwap") is None)
+first_minute()
+prev_candles("NIFTY", "2026-12-17", 25600.0, 25700.0, 25500.0, spike=60.0)       # yesterday's last 15 minutes: 25,600-25,660
+yt_run("09:15", "09:17")
+check("127: NIFTY opened inside yesterday's last 15-minute candle: no trade", tr("yt127-915") == []
+      and "inside yesterday's last 15-minute candle" in (decision("yt127-915") or ""), decision("yt127-915"))
+first_minute()
+opt1(25650, "PE", 110.0, {"09:15": (110, 118, 105, 115), "09:16": (113, 114, 104, 104.5)})
+yt_run("09:15", "09:18")
+check("127: its first minute's low (105) is the stop, 0.12 worse", tr("yt127-915") == [("25650PE", 115.5, "CLOSED", "option_stop", 104.88)],
+      tr("yt127-915"))
+yt_run("09:19", "09:20")
+check("25: 118 was not reached during 9:16: no trade", tr("yt25-first") == [] and "did not break" in (decision("yt25-first") or ""),
+      decision("yt25-first"))
+
+section("THE VIDEOS: 3 PM ON THE EXPIRY DAY (19)")
+
+
+def three_pm(pe=6.0):
+    yt_day(YTX, "15:00")
+    spot1(25625.0, {"15:05": (25640, 25656, 25638, 25652)}, YTX)
+    opt1(25650, "CE", 7.0, day=YTX)
+    opt1(25650, "PE", pe, day=YTX)
+
+
+three_pm()
+yt_run("15:01", "15:05", YTX)
+check("19: NIFTY has not stood on a strike yet", tr("yt19-3pm") == [])
+yt_at("15:06")
+check("19: it stood on 25,650: the call and the put, both at Rs 5-10", sorted(tr("yt19-3pm")) == [
+    ("25650CE", 7.5, "OPEN", None, None), ("25650PE", 6.5, "OPEN", None, None)], tr("yt19-3pm"))
+restart()
+yt_run("15:07", "15:20", YTX)
+check("19: held past 15:20 on its expiry day, bought once", len(pos("yt19-3pm", "OPEN")) == 2)
+yt_at("15:21")
+check("19: out after 15 minutes", {x[2:4] for x in tr("yt19-3pm")} == {("CLOSED", "time_exit")}, tr("yt19-3pm"))
+three_pm(pe=14.0)
+yt_run("15:01", "15:06", YTX)
+check("19: a put at Rs 14 is not bought", [x[0] for x in tr("yt19-3pm")] == ["25650CE"], tr("yt19-3pm"))
+yt_day()
+spot1(25625.0, {"15:05": (25640, 25656, 25638, 25652)})
+opt1(25650, "CE", 7.0)
+yt_run("15:05", "15:06")
+check("19: not on any other day", tr("yt19-3pm") == [] and "not an expiry day" in (decision("yt19-3pm") or ""), decision("yt19-3pm"))
+
+section("THE VIDEOS: OPEN INTEREST AT THE ROUND STRIKES (151)")
+
+
+def round_strikes(lean=2_000_000, start=1_800_000):
+    """NIFTY falls from 25,650 to 25,610, near 25,600; then 25,685, near 25,700 where more calls are written."""
+    yt_day()
+    spot1(25625.0, {"09:40": (25625, 25650, 25625, 25625), "10:04": (25625, 25625, 25608, 25610), "10:30": (25650, 25685, 25650, 25684)})
+    opt1(25600, "CE", 100.0, {"10:30": (120, 141, 120, 140)}, oi=[("09:15", 1_000_000), ("09:20", 1_100_000)])
+    opt1(25600, "PE", 80.0, oi=[("09:15", start), ("09:20", lean)])
+    opt1(25700, "CE", 60.0, oi=[("09:15", 3_000_000)])
+    opt1(25700, "PE", 130.0, oi=[("09:15", 1_000_000)])
+
+
+round_strikes()
+yt_run("09:16", "10:04")
+check("151: NIFTY is not at a round strike yet", tr("yt151-strikes") == tr("yt151-open") == [])
+yt_at("10:05")
+check("151: at 25,600 with twice the puts written: that strike's call; the opening side (more puts added) agrees",
+      tr("yt151-strikes") == tr("yt151-open") == [("25600CE", 100.5, "OPEN", None, None)], (tr("yt151-strikes"), tr("yt151-open")))
+restart()
+yt_run("10:06", "10:30")
+check("151: held; a restart keeps the open interest it needs", len(pos("yt151-strikes")) == len(pos("yt151-open")) == 1
+      and pos("yt151-open")[0]["status"] == "OPEN", (tr("yt151-strikes"), decision("yt151-open")))
+yt_at("10:31")
+check("151: within 20 points of 25,700, where more calls are written: out", tr("yt151-strikes") == tr("yt151-open")
+      == [("25600CE", 100.5, "CLOSED", "oi_target", 139.5)], tr("yt151-strikes"))
+round_strikes(lean=1_100_000, start=1_100_000)
+yt_run("09:16", "10:06")
+check("151: as many puts as calls at the strike: no trade", tr("yt151-strikes") == [] and tr("yt151-open") == [])
+check("151: the puts did not grow, the calls did: the opening side is down, no call that day", decision("yt151-open") is None)
+round_strikes(lean=1_900_000, start=1_800_000)
+yt_run("09:16", "09:22")
+check("151: both sides grew alike: no opening side, and it says so", "neither side" in (decision("yt151-open") or ""), decision("yt151-open"))
+
+section("THE VIDEOS: MARKED AT 9:20, BOUGHT AT +50%, SOLD THE NEXT MORNING (109)")
+
+
+def btst(marks=None, day=YTD, exp="2026-12-22", tomorrow=None):
+    yt_day(day)
+    spot1(25625.0, day=day)
+    for k, px in ((25900, 60.0), (25950, 52.0)):
+        opt1(k, "CE", px, marks if k == 25900 else None, day, exp)
+    for k, px in ((25350, 65.0), (25300, 55.0)):
+        opt1(k, "PE", px, None, day, exp)
+    nxt = "2026-12-21" if day == YTD else "2026-12-23"
+    spot1(25700.0, day=nxt)
+    opt1(25900, "CE", 95.0, tomorrow, nxt, exp)
+
+
+UP = {"11:00": (88, 92, 87, 91)}
+btst(UP)
+yt_run("09:16", "09:21")
+check("109: the call and the put nearest Rs 62.50 at 9:20", next(d for d in BB.meta_coll.docs if d["_id"] == f"yt|{YTD}").get("marks")
+      == {"C": [25900, 60.0], "P": [25350, 65.0]}, next(d for d in BB.meta_coll.docs if d["_id"] == f"yt|{YTD}").get("marks"))
+yt_at("10:59")
+yt_at("11:01")
+check("109: up 50% (90): bought at that level", tr("yt109-btst") == [("25900CE", 90.12, "OPEN", None, None)], tr("yt109-btst"))
+for t in ("14:00", "15:14", "15:21", "15:29"):
+    yt_at(t)
+check("109: held past the close; the day's other videos hold nothing", len(pos("yt109-btst", "OPEN")) == 1
+      and not [p for b in YT_IDS - {"yt109-btst"} for p in pos(b, "OPEN")])
+restart()
+yt_run("09:15", "09:24", YTM)
+check("109: the next trading day before 9:25: still held", len(pos("yt109-btst", "OPEN")) == 1, tr("yt109-btst"))
+yt_at("09:25")
+check("109: sold at 9:25, at the bid", tr("yt109-btst") == [("25900CE", 90.12, "CLOSED", "next_morning", 94.5)]
+      and pos("yt109-btst")[0]["closed_on"] == YTM, tr("yt109-btst"))
+btst({"11:00": (88, 92, 87, 91), "12:00": (91, 91, 44, 46)})
+yt_at("09:20")
+calls = []
+real_candles = ANGEL.candles
+
+
+async def logged(exchange, token, resolution, frm, to, **k):
+    if exchange == "NFO":
+        calls.append((CLOCK["t"].strftime("%H:%M"), token))
+    return await real_candles(exchange, token, resolution, frm, to, **k)
+
+
+ANGEL.candles = logged
+tok = token_of("NIFTY22DEC2625900CE")
+for t in ("09:25", "09:30", "09:40", "10:00", "10:30", "10:59", "11:01"):
+    yt_at(t)
+    if t == "10:59":
+        before = [c[0] for c in calls if c[1] == tok]
+check("109: while the option's day high is under its level, its candles are not asked for; at the level they are", before == []
+      and [c[0] for c in calls if c[1] == tok] == ["11:01"] and tr("yt109-btst") == [("25900CE", 90.12, "OPEN", None, None)],
+      (before, [c[0] for c in calls if c[1] == tok], tr("yt109-btst")))
+for t in ("11:10", "11:30", "11:59"):
+    yt_at(t)
+quiet_hold = [c[0] for c in calls if c[1] == tok]
+yt_at("12:01")
+check("109: held, its day low over its stop: not asked for; under it: asked, and out at 45 (0.12 worse)", quiet_hold == ["11:01"]
+      and tr("yt109-btst") == [("25900CE", 90.12, "CLOSED", "option_stop", 44.88)], (quiet_hold, tr("yt109-btst")))
+ANGEL.candles = real_candles
+btst({**UP, "14:00": (50, 50, 44, 46)})
+for t in ("09:20", "11:01", "14:01"):
+    yt_at(t)
+check("109: half its price gone the same day: the stop (45, 0.12 worse)", tr("yt109-btst") == [
+    ("25900CE", 90.12, "CLOSED", "option_stop", 44.88)], tr("yt109-btst"))
+btst(UP, tomorrow={"09:15": (40, 42, 38, 41)})
+for t in ("09:20", "11:01"):
+    yt_at(t)
+yt_at("09:16", YTM)
+check("109: the next morning opens under its stop: filled at that open", tr("yt109-btst") == [
+    ("25900CE", 90.12, "CLOSED", "option_stop", 39.88)], tr("yt109-btst"))
+btst(UP)
+for t in ("09:20", "11:01"):
+    yt_at(t)
+ANGEL.fail_candles = True
+yt_at("09:20", YTM)
+held = len(pos("yt109-btst", "OPEN"))
+yt_at("09:25")
+check("109: no candles the next morning: sold at 9:25 all the same", held == 1 and tr("yt109-btst")[0][2:4] == ("CLOSED", "next_morning"),
+      tr("yt109-btst"))
+btst({"15:20": (88, 92, 87, 91)})
+ANGEL.rows[(NIFTY_TOK, "1")][YTD] = ANGEL.rows[(NIFTY_TOK, "1")][YTD][:360]
+yt_run("09:19", "09:21")
+yt_run("15:10", "15:30")
+check("109: NIFTY without candles after 15:14 (a closing auction): its option is still followed to 15:30", tr("yt109-btst") == [
+    ("25900CE", 90.12, "OPEN", None, None)], (tr("yt109-btst"), decision("yt109-btst")))
+btst(UP, YTX, "2026-12-29")
+yt_run("09:19", "09:20")
+yt_at("11:01")
+check("109: on an expiry day next week's option", [p["contract"]["tradingsymbol"] for p in pos("yt109-btst")] == ["NIFTY29DEC2625900CE"],
+      [p["contract"]["tradingsymbol"] for p in pos("yt109-btst")])
+yt_day()
+spot1(25625.0)
+opt1(25900, "CE", 60.0)
+yt_run("09:19", "09:21")
+check("109: both options are needed at Rs 50-75: no put, no trade", "no call and put" in (decision("yt109-btst") or ""), decision("yt109-btst"))
+
+section("THE VIDEOS: ZERO TO HERO (04)")
+
+
+def zero_hero(**marks):
+    """Above yesterday's high (25,700): a red 15-minute candle at 10:15, and 10:30's closes back over its open."""
+    yt_day()
+    spot1(25690.0, {"10:00": (25690, 25740, 25690, 25740), "10:15": (25740, 25740, 25725, 25725), "10:30": (25725, 25745, 25725, 25745),
+                    "11:00": (25745, 25775, 25745, 25770), **{k[1:3] + ":" + k[3:]: v for k, v in marks.items()}})
+    opt1(25750, "CE", 100.0, {"11:00": (110, 125, 110, 120), "13:00": (150, 150, 150, 150)})
+
+
+zero_hero()
+yt_at("10:44")
+yt_at("10:45")
+check("04: the counter candle taken back: the at-the-money call", tr("yt04-zerohero") == [("25750CE", 100.5, "OPEN", None, None)], tr("yt04-zerohero"))
+yt_at("11:01")
+p = one("yt04-zerohero")
+check("04: 1:1 reached (25,772.70): half booked at the bid, the rest held; its open profit counts both halves", p["status"] == "OPEN"
+      and p["part_price"] == 119.5 and BB.unrealised(p, {"ltp": 120, "bid": 119.5}) == round(19 * 65, 2)
+      and BB.unrealised(p, {"ltp": 150, "bid": 149.5}) == round(34 * 65, 2), p.get("part_price"))
+yt_at("13:01")
+yt_at("15:14")
+restart()
+yt_at("15:15")
+check("04: the rest at 15:15: its price is the average of the two halves", tr("yt04-zerohero") == [("25750CE", 100.5, "CLOSED", "time_exit", 134.5)]
+      and one("yt04-zerohero")["realized_pnl"] == net(100.5, 134.5), tr("yt04-zerohero"))
+zero_hero(m1200=(25760, 25760, 25710, 25712))
+for t in ("10:45", "11:01", "12:01"):
+    yt_at(t)
+check("04: the stop after the half: the average again", tr("yt04-zerohero") == [("25750CE", 100.5, "CLOSED", "index_stop", 119.5)], tr("yt04-zerohero"))
+zero_hero()
+for t in ("10:45", "11:01"):
+    yt_at(t)
+ANGEL.fail_candles = True
+at("15:17", sec=6)
+run(BB.tick())
+check("04: sold by the clock, no candles: the half still counts", tr("yt04-zerohero")[0][3:] == ("time_exit", 119.5), tr("yt04-zerohero"))
+
+section("THE VIDEOS: MONEY, MISSING DATA, THE PAGE")
+
+mantra()
+BB.positions_coll.docs.append({"_id": "bb|yt16-mantra|old", "book": "yt16-mantra", "status": "CLOSED", "entry_price": 1.0, "qty": 65,
+                               "realized_pnl": -47_500.0, "opened_on": "2026-12-16", "closed_on": "2026-12-16", "exit_reason": "time_exit",
+                               "opened_at": CLOCK["t"], "contract": {"tradingsymbol": "NIFTY22DEC2625000CE"}})
+yt_run("09:16", "09:21")
+check("an account that cannot pay: skipped, and says so; the other book trades", len(pos("yt16-mantra")) == 1
+      and "needs Rs 2,738" in (decision("yt16-mantra") or "") and len(pos("yt111-mantra")) == 1, decision("yt16-mantra"))
+mantra()
+yt_run("09:16", "09:21")
+restart()
+ANGEL.fail_candles = True
+yt_run("09:25", "09:26")
+V = BB._YT["V"]
+check("a restart while Angel's candles fail: the live price stands in for the open trades, the 9:15 candle is unknown, and no book"
+      " gives a reason yet", V.n == 11 and not np.isfinite(V.O[0]) and not any(BB.YT.quiet(b, V) for b in YT_IDS)
+      and all(BB.YT.RULES[b.id](V) is not None for b in BB.YT_BOOKS if BB.YT.RULES[b.id]), (V.n, float(V.O[0])))
+ANGEL.fail_candles = False
+yt_at("09:27")
+check("the candles are back: the call's target of 9:24 is booked at its price", tr("yt111-mantra")[0]
+      == ("26000CE", 42.12, "CLOSED", "option_target", 50.0) and len(pos("yt111-mantra")) == 2, tr("yt111-mantra"))
+mantra()
+yt_run("09:16", "09:20")
+ANGEL.fail_candles = True
+yt_run("09:21", "09:22")
+ANGEL.fail_candles = False
+held = len(pos("yt111-mantra"))
+yt_at("09:23")
+check("two minutes without candles: the level still fills at its own price, seen 2 minutes late", held == 0
+      and [x[:2] for x in tr("yt111-mantra")] == [("26000CE", 42.12), ("25250PE", 45.12)], tr("yt111-mantra"))
+mantra()
+yt_run("09:16", "09:20")
+ANGEL.fail_candles = True
+yt_run("09:21", "09:27")
+ANGEL.fail_candles = False
+yt_at("09:28")
+check("seven minutes without them: too late, and it says so", tr("yt111-mantra") == [("25250PE", 45.12, "CLOSED", "option_stop", 40.88)] or (
+    "seen" in (decision("yt111-mantra") or "") and tr("yt111-mantra") == []), (tr("yt111-mantra"), decision("yt111-mantra")))
+first_minute("up")
+spot1(25625.0)
+yt_run("09:15", "09:32")
+for t in ("11:16", "15:00", "15:01", "15:02", "15:29"):
+    yt_at(t)
+said = {b: decision(b) for b in YT_IDS}
+check("a flat day: no trade in any of the 12, and each says why", not [p for b in YT_IDS for p in pos(b)]
+      and all((x or "").startswith("no trade: ") for x in said.values()), {b: x for b, x in said.items() if not (x or "").startswith("no trade")})
+rows = {r["book"]: r for r in run(BB.summary())["books"]}
+check("the 12 start on their own day, Rs 50,000 each", rows["yt46-10am"]["started_at"].startswith("2026-12-18T03:45")
+      and rows["yt46-10am"]["equity"] == 50_000 and rows["yt46-10am"]["group"] == "J", rows["yt46-10am"]["started_at"])
+check("their positions carry what the page draws", all(r["tradingsymbol"] and r["name"].startswith("Video") for r in [BB._row(p) for p in (
+    ten_am(), yt_at("10:21"), pos("yt46-10am"))[2]]))
 
 section("NOTHING ELSE IS EVER TOUCHED")
 
