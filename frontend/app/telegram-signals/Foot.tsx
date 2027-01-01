@@ -16,8 +16,8 @@ const ALSO: Record<Board, string> = {
   gold: "The gold price can differ from your broker’s by a dollar or two. MCX calls are shown but not followed.",
   crypto: "Prices are those of Binance futures. The brokers’ funding fee is not counted.",
 };
-/** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026; the 100 crypto, 100 gold and 100 option channels added later: 1 Jan 2027) */
-const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40% (−0.84% for the 100 channels added on 1 January 2027)", gold: "−0.01% (−0.04% for the 100 channels added on 1 January 2027)", crypto: "+0.05% (−0.23% for the 100 channels added on 1 January 2027)" };
+/** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026; the 200 crypto, 100 gold and 100 option channels added later: 1 Jan 2027) */
+const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40% (−0.84% for the 100 channels added on 1 January 2027)", gold: "−0.01% (−0.04% for the 100 channels added on 1 January 2027)", crypto: "+0.05% (−0.23% and −0.83% for the first and the second 100 channels added on 1 January 2027)" };
 
 export default function Foot({ board }: { board: Board }) {
   return (
