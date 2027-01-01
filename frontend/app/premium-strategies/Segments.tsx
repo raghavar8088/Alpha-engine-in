@@ -12,6 +12,7 @@ import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import GroupDays, { type GroupMember } from "./GroupDays";
+import type { RiskBoard } from "./rankEngine";
 import { KITS, UNTESTED, type BoardTab } from "./btKits";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
@@ -83,7 +84,7 @@ type Feed = {
   source?: string; instrument?: string; last_t?: number | null; last_price?: number | null; last_session?: string;
   state: string; reason: string; checked_at?: string; fetch_error?: string | null;
 };
-type BookRow = {
+export type BookRow = {
   mkt: string; market: string; segment: string; feed: string; state: string; reason: string; trades: number; closed: number;
   wins: number; pnl: number; open: number; unrealised: number; skipped: number; open_since: number | null;
 };
@@ -97,7 +98,7 @@ type SegTotals = {
   states: Record<string, number>; recent: SegTrade[]; positions: SegTrade[];
 };
 type Recorder = { connected: boolean; since?: number | null; last_msg_t?: number | null; written_to?: number | null; error?: string | null; at?: number };
-type SegStatus = Summary["status"] & {
+export type SegStatus = Summary["status"] & {
   feeds?: Record<string, Feed>; recorder?: Recorder; books?: Record<string, BookRow[]>; segments?: Record<string, SegTotals>;
   segments_at?: string; sh_start?: string;
 };
@@ -206,12 +207,12 @@ const MARKET_SEGS: Record<MarketTab, SegId[]> = { indian: ["in_options", "in_equ
  *  return and Avg daily profit, times 5 on Indian equity intraday and times 10 on crypto, gold and Forex & US. Options &
  *  F&O and Equity daily have none. Each multiplies the figure as the table prints it, so it is always the figure beside
  *  it times the multiple. */
-type Lev = { x: number; total: string; dayPct: string; dayRs: string; note: string };
+export type Lev = { x: number; total: string; dayPct: string; dayRs: string; note: string };
 const TEN: Lev = {
   x: 10, total: "Leverage 10x return", dayPct: "Avg daily return on leverage 10x", dayRs: "Avg daily profit on leverage 10x",
   note: "The 10x columns are the Total return, Avg daily return and Avg daily profit shown, times 10: as if every position, and its costs, were ten times as large. They are a straight multiple, not a replay, and a loss grows ten times too.",
 };
-const LEV: Partial<Record<SegId, Lev>> = {
+export const LEV: Partial<Record<SegId, Lev>> = {
   in_equity: {
     x: 5, total: "Intraday 5x return", dayPct: "Avg daily return on leverage 5x", dayRs: "Avg daily profit on leverage 5x",
     note: "The 5x columns are the Total return, Avg daily return and Avg daily profit shown, times 5: as if every position, and its costs, were five times as large. They are a straight multiple, not a replay: these accounts already trade with 5× intraday buying power, and the margin would not always allow five times their positions.",
@@ -404,6 +405,99 @@ const ADD_TO: Record<string, PageDeskKey[]> = {
 // says why in place of the button.
 const ADD_TO_OPTION_LIVE: PageDeskKey[] = ["option_live"];
 
+/** The strategies of one of the market's boards, in the order the board gives them before they are ranked. */
+export function segRows(books: SegStatus["books"], seg: SegId, byId: Record<string, Account>) {
+  const out: { acct: Account | undefined; id: string; b: BookRow }[] = [];
+  Object.entries(books ?? {}).forEach(([id, bs]) => bs.forEach((b) => { if (b.segment === seg) out.push({ acct: byId[id], id, b }); }));
+  return out.sort((x, y) => (STATE[x.b.state]?.rank ?? 9) - (STATE[y.b.state]?.rank ?? 9) || y.b.pnl - x.b.pnl
+    || BY_ID.compare(x.id, y.id));
+}
+
+/** What the Rank needs of each of them (RiskRank.tsx). */
+export const segSpecs = (rows: ReturnType<typeof segRows>, status: SegStatus): RiskSpec[] => rows.map(({ acct, id, b }) => ({
+  key: `${id}|${b.mkt}`, acct, id, mkt: b.mkt,
+  book: { pnl: b.pnl, unrealised: b.unrealised },
+  markets: [{ start: acct ? startOf(acct.source, id, b.market, status as StartStatus) : null, market: b.market }],
+  feeds: b.feed ? [b.feed] : [],
+}));
+
+// The board's head and one strategy's cells are also what the Delta Exchange Live Trading module shows under a strategy
+// ("Premium Strategies View", 1 Jan 2027, the owner's ask; ../delta-live/PremiumBoardRow.tsx): one place for both, so the
+// two pages always show the same columns and figures.
+export function BoardHead({ lev, daysFirst }: { lev?: Lev; daysFirst: boolean }) {
+  // 13 Dec 2026 (the owner: Monthly performance and Equity curve on every strategies table): right after the row's first
+  // Daily performance only - on the Premium Strategies page's boards the four day columns show twice (after Trades and
+  // near the end), and one calendar and one curve a row is enough
+  const dayHeads = (more: boolean) => (<>
+    <th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th>{more && <><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th></>}<th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
+  </>);
+  return (
+    <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title={AVG_RS_TITLE}>Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
+  );
+}
+
+export function BoardCells({ seg, acct, id, b, board, lev, daysFirst, isOpen = false, onToggle, onDetails, tickOn, tags }: {
+  seg: SegId; acct: Account | undefined; id: string; b: BookRow; board: RiskBoard | null; lev?: Lev; daysFirst: boolean;
+  isOpen?: boolean; onToggle?: () => void; onDetails: (t: DbdTarget) => void;
+  /** the board its tick box belongs to (Together.tsx); absent, no tick box */
+  tickOn?: string;
+  /** under its name: where it trades with real money, and the control that adds it there */
+  tags?: ReactNode }) {
+  const key = `${id}|${b.mkt}`;
+  // this book alone; capital is the account's
+  const cap = acct?.capital || null, ret = cap ? (b.pnl / cap) * 100 : null;
+  const lx = !lev || at10x(acct?.id) ? 1 : lev.x;
+  const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
+  // this market's trades of the strategy, by their session date (one read, shared by both places)
+  const dayCells = (more: boolean) => (
+    <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000}
+      pick={tickOn ? { board: tickOn, name: acct?.name, market: b.market, net: b.pnl, trades: b.closed } : undefined}
+      extra={more ? (ds, st, near) => <MonthEquityTds id={key} label={`${id} ${acct?.name ?? ""}`} days={ds} state={st} near={near}
+        capital={acct?.capital || 1000000} money={inr} /> : undefined} />
+  );
+  return (<>
+    <RiskRankTd board={board} id={key} />
+    <td>
+      {daysFirst ? (
+        <span className="pd-name sg-still"><span className="pd-id">{id}</span> {acct?.name ?? ""}</span>
+      ) : (
+        <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); onToggle?.(); }}>
+          <span className="pd-id">{id}</span> {acct?.name ?? ""}
+        </button>
+      )}
+      <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ")}</div>
+      {tags}
+      <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
+        onClick={(e) => {
+          e.stopPropagation();
+          onDetails({ id, name: acct?.name ?? "", capital: acct?.capital ?? 1000000, mkt: b.mkt, market: b.market, channel: acct?.channel,
+            stamp: acct?.updated_at, risk: board?.rows[key] ? { row: board.rows[key], n: board.n } : undefined });
+        }}>
+        View all details
+      </button>
+    </td>
+    <td className="pd-mkts">{b.market}</td>
+    <td className="sg-status"><Pill state={b.state} /><div className="sg-why">{b.reason}</div>
+      {daysFirst && (
+        <div className="sg-facts">
+          <span title={`${TRADED_TITLE} (the Trading days column)`}>Trading days <b><TradedDays id={id} mkt={b.mkt} closed={b.closed} /></b></span>
+          <span title="Winning trades as a share of its closed trades on this market (the Win rate column)">Win rate <b>{winPct}</b></span>
+        </div>
+      )}
+    </td>
+    <td>{b.closed + b.open}{b.skipped ? <div className="pd-sub">{b.skipped} not sized</div> : null}</td>
+    {daysFirst && dayCells(true)}
+    <td>{winPct}</td>
+    <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
+    <td>{cap ? rupees(cap) : "N/A"}</td>
+    <td className={tone(ret)}>{ret == null ? "N/A" : pct(ret, 3)}</td>
+    {lev && <td className={tone(ret)}>{ret == null ? "N/A" : pct(timesShown(ret, lx), 3)}</td>}
+    <TradedDayTds id={id} mkt={b.mkt} closed={b.closed} net={b.pnl} capital={cap} lev={lev ? lx : undefined} />
+    {dayCells(!daysFirst)}
+    <td>{b.open || "—"}</td>
+  </>);
+}
+
 function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks, subTags, pagePicks }: {
   seg: SegId; summary: Summary; now: number; study: string; setStudy: (s: string) => void; initialOpen?: string | null;
   locked?: boolean;    // a study's own tab: this study only, no study filter (the gold study tabs, 1 Dec 2026)
@@ -433,21 +527,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
     summary.accounts.forEach((a) => { m[a.id] = a; });
     return m;
   }, [summary]);
-  const rows = useMemo(() => {
-    const out: { acct: Account | undefined; id: string; b: BookRow }[] = [];
-    Object.entries(status.books ?? {}).forEach(([id, bs]) => bs.forEach((b) => { if (b.segment === seg) out.push({ acct: byId[id], id, b }); }));
-    return out.sort((x, y) => (STATE[x.b.state]?.rank ?? 9) - (STATE[y.b.state]?.rank ?? 9) || y.b.pnl - x.b.pnl
-      || BY_ID.compare(x.id, y.id));
-  }, [status.books, seg, byId]);
+  const rows = useMemo(() => segRows(status.books, seg, byId), [status.books, seg, byId]);
   // The tab's own board: every strategy's book in this segment, ranked on its trades here (rank.ts).
   // The tab's risk-adjusted rank (RiskRank.tsx, rankEngine.ts): every strategy's book in this market, scored against the
   // others here on its own trades in this market.
-  const specs = useMemo<RiskSpec[]>(() => rows.map(({ acct, id, b }) => ({
-    key: `${id}|${b.mkt}`, acct, id, mkt: b.mkt,
-    book: { pnl: b.pnl, unrealised: b.unrealised },
-    markets: [{ start: acct ? startOf(acct.source, id, b.market, status as StartStatus) : null, market: b.market }],
-    feeds: b.feed ? [b.feed] : [],
-  })), [rows, status]);
+  const specs = useMemo<RiskSpec[]>(() => segSpecs(rows, status), [rows, status]);
   const risk = useRiskBoard(specs, status);
   const board = risk.board;
   // The study filter: which study (its own tab, or a section of the Strategies tab) each strategy comes from. The board
@@ -488,12 +572,6 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const opened = rows.find((r) => `${r.id}|${r.b.mkt}` === openKey) ?? null;
   const lev = study === SIT ? undefined : LEV[seg];      // these ten use no leverage
   const daysFirst = useContext(PremiumBoardLayout);
-  // 13 Dec 2026 (the owner: Monthly performance and Equity curve on every strategies table): right after the row's first
-  // Daily performance only - on the Premium Strategies page's boards the four day columns show twice (after Trades and
-  // near the end), and one calendar and one curve a row is enough
-  const dayHeads = (more: boolean) => (<>
-    <th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th>{more && <><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th></>}<th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
-  </>);
 
   return (
     <div className="sg-seg">
@@ -868,72 +946,27 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           )}
           <ScrollBox className="ps-scroll">
             <table className="ps-table sg-table" {...draw.table}>
-              <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title={AVG_RS_TITLE}>Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
+              <BoardHead lev={lev} daysFirst={daysFirst} />
               <tbody>
                 {shown.slice(0, draw.n).map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
                   const isOpen = openKey === key;
-                  // this book alone; capital is the account's
-                  const cap = acct?.capital || null, ret = cap ? (b.pnl / cap) * 100 : null;
                   const addTo = seg === "in_options" ? ADD_TO_OPTION_LIVE : ADD_TO[b.mkt];
-                  const lx = !lev || at10x(acct?.id) ? 1 : lev.x;
-                  const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
-                  // this market's trades of the strategy, by their session date (one read, shared by both places)
-                  const dayCells = (more: boolean) => (
-                    <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000}
-                      pick={{ board: `premium|${seg}|${locked ? study : "all"}`, name: acct?.name, market: b.market, net: b.pnl, trades: b.closed }}
-                      extra={more ? (ds, st, near) => <MonthEquityTds id={key} label={`${id} ${acct?.name ?? ""}`} days={ds} state={st} near={near}
-                        capital={acct?.capital || 1000000} money={inr} /> : undefined} />
-                  );
                   return (
                     // Premium Strategies (10 Dec 2026, the owner: "disable this feature, not required"): a click on a row or
                     // its name opens nothing there; a book opened from a link (initialOpen) still shows above the table.
                     // Other boards keep the click.
                     <tr key={key} className={`pd-row${isOpen ? " on" : ""}${daysFirst ? " sg-still" : ""}`}
                       onClick={daysFirst ? undefined : () => setOpenKey(isOpen ? null : key)}>
-                      <RiskRankTd board={board} id={key} />
-                      <td>
-                        {daysFirst ? (
-                          <span className="pd-name sg-still"><span className="pd-id">{id}</span> {acct?.name ?? ""}</span>
-                        ) : (
-                          <button className="pd-name" aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpenKey(isOpen ? null : key); }}>
-                            <span className="pd-id">{id}</span> {acct?.name ?? ""}
-                          </button>
-                        )}
-                        <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ")}</div>
-                        <DeltaLiveTag listings={deltaPicks?.get(key)} />
-                        <DeltaSubDeskTags list={subTags?.book.get(key)} />
-                        {pagePicks && addTo && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== BO123 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
-                          <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={addTo} pagePicks={pagePicks} />
-                        )}
-                        <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setPnlOf({ id, name: acct?.name ?? "", capital: acct?.capital ?? 1000000, mkt: b.mkt, market: b.market, channel: acct?.channel,
-                              stamp: acct?.updated_at, risk: board?.rows[key] ? { row: board.rows[key], n: board.n } : undefined });
-                          }}>
-                          View all details
-                        </button>
-                      </td>
-                      <td className="pd-mkts">{b.market}</td>
-                      <td className="sg-status"><Pill state={b.state} /><div className="sg-why">{b.reason}</div>
-                        {daysFirst && (
-                          <div className="sg-facts">
-                            <span title={`${TRADED_TITLE} (the Trading days column)`}>Trading days <b><TradedDays id={id} mkt={b.mkt} closed={b.closed} /></b></span>
-                            <span title="Winning trades as a share of its closed trades on this market (the Win rate column)">Win rate <b>{winPct}</b></span>
-                          </div>
-                        )}
-                      </td>
-                      <td>{b.closed + b.open}{b.skipped ? <div className="pd-sub">{b.skipped} not sized</div> : null}</td>
-                      {daysFirst && dayCells(true)}
-                      <td>{winPct}</td>
-                      <td className={tone(b.pnl)}>{b.trades ? inr(b.pnl) : "—"}</td>
-                      <td>{cap ? rupees(cap) : "N/A"}</td>
-                      <td className={tone(ret)}>{ret == null ? "N/A" : pct(ret, 3)}</td>
-                      {lev && <td className={tone(ret)}>{ret == null ? "N/A" : pct(timesShown(ret, lx), 3)}</td>}
-                      <TradedDayTds id={id} mkt={b.mkt} closed={b.closed} net={b.pnl} capital={cap} lev={lev ? lx : undefined} />
-                      {dayCells(!daysFirst)}
-                      <td>{b.open || "—"}</td>
+                      <BoardCells seg={seg} acct={acct} id={id} b={b} board={board} lev={lev} daysFirst={daysFirst} isOpen={isOpen}
+                        onToggle={() => setOpenKey(isOpen ? null : key)} onDetails={setPnlOf} tickOn={`premium|${seg}|${locked ? study : "all"}`}
+                        tags={<>
+                          <DeltaLiveTag listings={deltaPicks?.get(key)} />
+                          <DeltaSubDeskTags list={subTags?.book.get(key)} />
+                          {pagePicks && addTo && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== BO123 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
+                            <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={addTo} pagePicks={pagePicks} />
+                          )}
+                        </>} />
                     </tr>
                   );
                 })}
@@ -1116,53 +1149,59 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
           {!tabView && tabOn?.below}
         </>
       )}
-      <style jsx global>{`
-        .sg-seg { display: flex; flex-direction: column; gap: 16px; }
-        .sg-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-muted); max-width: 980px; }
-        .sg-subtabs { display: flex; flex-wrap: wrap; gap: 8px; }
-        .sg-subtab { display: inline-flex; align-items: center; gap: 8px; background: var(--canvas-soft); border: 1px solid var(--panel-border);
-                     color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-        .sg-subtab:hover { color: var(--text); }
-        .sg-subtab.on { color: var(--purple); border-color: var(--purple); background: var(--purple-dim); }
-        .sg-count { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--panel); color: var(--text-muted);
-                    border: 1px solid var(--panel-border); font-variant-numeric: tabular-nums; }
-        .sg-feeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-        .sg-feed { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 12px; background: var(--canvas-soft);
-                   border: 1px solid var(--panel-border); min-width: 0; }
-        .sg-feed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .sg-feed-name { font-size: 14px; font-weight: 800; color: var(--text); }
-        .sg-feed-src { font-size: 11.5px; color: var(--text-faint); line-height: 1.45; overflow-wrap: anywhere; }
-        .sg-feed-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .sg-feed-nums b { color: var(--text); }
-        .sg-feed-why { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
-        .sg-feed-chk { font-size: 11px; color: var(--text-faint); }
-        .sg-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
-        .sg-pill.live { background: var(--gain-dim); color: var(--gain); }
-        .sg-pill.trade { background: var(--purple-dim); color: var(--purple); }
-        .sg-pill.idle { background: var(--panel); color: var(--text-muted); border: 1px solid var(--panel-border); }
-        .sg-pill.bad { background: var(--loss-dim); color: var(--loss); }
-        .sg-states { align-self: center; font-size: 12px; color: var(--text-faint); }
-        .sg-studies { align-items: center; }
-        .sg-studytabs { padding-left: 12px; border-left: 2px solid var(--panel-border); }
-        .sg-grouptabs { margin-left: 14px; }
-        .sg-chiplabel { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint); margin-right: 2px; }
-        .sg-table td { vertical-align: top; }
-        .sg-table th:nth-child(2), .sg-table th:nth-child(3) { text-align: left; }
-        .sg-status { text-align: left !important; white-space: normal !important; min-width: 240px; max-width: 420px; }
-        .sg-why { margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
-        .sg-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--text-muted);
-                    font-variant-numeric: tabular-nums; }
-        .sg-facts b { color: var(--text); font-weight: 800; }
-        .sg-open-state { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 10px; }
-        .sg-book-detail { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
-        /* Premium Strategies: the row and its name open nothing, so they look like text, not a button */
-        .pd-row.sg-still, .pd-name.sg-still { cursor: auto; }
-        .pd-name.sg-still { display: inline-block; }
-        .pd-name.sg-still:hover { color: var(--text); }
-        @media (max-width: 640px) {
-          .sg-status { min-width: 200px; }
-        }
-      `}</style>
+      <SegStyles />
     </>
+  );
+}
+
+export function SegStyles() {
+  return (
+    <style jsx global>{`
+      .sg-seg { display: flex; flex-direction: column; gap: 16px; }
+      .sg-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-muted); max-width: 980px; }
+      .sg-subtabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .sg-subtab { display: inline-flex; align-items: center; gap: 8px; background: var(--canvas-soft); border: 1px solid var(--panel-border);
+                   color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+      .sg-subtab:hover { color: var(--text); }
+      .sg-subtab.on { color: var(--purple); border-color: var(--purple); background: var(--purple-dim); }
+      .sg-count { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--panel); color: var(--text-muted);
+                  border: 1px solid var(--panel-border); font-variant-numeric: tabular-nums; }
+      .sg-feeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+      .sg-feed { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 12px; background: var(--canvas-soft);
+                 border: 1px solid var(--panel-border); min-width: 0; }
+      .sg-feed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .sg-feed-name { font-size: 14px; font-weight: 800; color: var(--text); }
+      .sg-feed-src { font-size: 11.5px; color: var(--text-faint); line-height: 1.45; overflow-wrap: anywhere; }
+      .sg-feed-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+      .sg-feed-nums b { color: var(--text); }
+      .sg-feed-why { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+      .sg-feed-chk { font-size: 11px; color: var(--text-faint); }
+      .sg-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+      .sg-pill.live { background: var(--gain-dim); color: var(--gain); }
+      .sg-pill.trade { background: var(--purple-dim); color: var(--purple); }
+      .sg-pill.idle { background: var(--panel); color: var(--text-muted); border: 1px solid var(--panel-border); }
+      .sg-pill.bad { background: var(--loss-dim); color: var(--loss); }
+      .sg-states { align-self: center; font-size: 12px; color: var(--text-faint); }
+      .sg-studies { align-items: center; }
+      .sg-studytabs { padding-left: 12px; border-left: 2px solid var(--panel-border); }
+      .sg-grouptabs { margin-left: 14px; }
+      .sg-chiplabel { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint); margin-right: 2px; }
+      .sg-table td { vertical-align: top; }
+      .sg-table th:nth-child(2), .sg-table th:nth-child(3) { text-align: left; }
+      .sg-status { text-align: left !important; white-space: normal !important; min-width: 240px; max-width: 420px; }
+      .sg-why { margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
+      .sg-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--text-muted);
+                  font-variant-numeric: tabular-nums; }
+      .sg-facts b { color: var(--text); font-weight: 800; }
+      .sg-open-state { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 10px; }
+      .sg-book-detail { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+      /* Premium Strategies: the row and its name open nothing, so they look like text, not a button */
+      .pd-row.sg-still, .pd-name.sg-still { cursor: auto; }
+      .pd-name.sg-still { display: inline-block; }
+      .pd-name.sg-still:hover { color: var(--text); }
+      @media (max-width: 640px) {
+        .sg-status { min-width: 200px; }
+      }
+    `}</style>
   );
 }

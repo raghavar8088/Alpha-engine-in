@@ -10,6 +10,7 @@ import { HEALTH_LIGHT, LIGHT, SEVERITY, TRACKER, ago, dayText, desc, dur, n2, pc
   type Alert, type Alerts, type Check, type Coverage, type Health, type Ledger, type LedgerRow, type Range, type StratDetail,
   type StratRow, type Strategies, type TradeRow } from "./trackerData";
 import { apiFetch } from "../../lib/api";
+import { PremiumAllButton, PremiumButton, PremiumFeed, PremiumUnder, usePremiumView } from "./PremiumUnder";
 
 // ── Strategy Performance ─────────────────────────────────────────────────────────────────────────────────────────
 
@@ -24,6 +25,8 @@ export function StrategiesTab({ range, filters }: { range: Range; filters: Filte
   const [product, setProduct] = useState(filters.product);
   const [status, setStatus] = useState("");
   const [traded, setTraded] = useState("traded");
+  const prem = usePremiumView();      // each strategy's paper row of the Premium Strategies page (1 Jan 2027)
+  const isTg = (r: StratRow) => r.desk.startsWith("tg_");      // a Telegram channel is not a Premium strategy
   const d = sp.data;
   const rows = useMemo(() => (d?.strategies ?? []).filter((r) => (!desk || r.desk === desk) && (!product || r.product === product)
     && (!status || r.status === status) && (traded !== "traded" || r.trades > 0)), [d, desk, product, status, traded]);
@@ -32,6 +35,8 @@ export function StrategiesTab({ range, filters }: { range: Range; filters: Filte
     { key: "rank", label: "Rank", value: (r) => r.rank, w: 56 },
     { key: "strategy", label: "Strategy", value: (r) => r.strategy, align: "l", w: 92, title: (r) => desc(r),
       render: (r) => <button type="button" className="dtk-link" onClick={(e) => { e.stopPropagation(); nav.strategy(r.desk, r.strategy, r.mkt); }}>{r.strategy}</button> },
+    { key: "premium", label: "Premium", value: () => null, align: "l", w: 190, sortable: false, act: true,
+      render: (r) => (isTg(r) ? "—" : <PremiumButton view={prem} id={r.key} />) },
     { key: "name", label: "Name", value: (r) => r.strategy_name, align: "l", w: 200 },
     { key: "desk", label: "Desk", value: (r) => r.desk_title, align: "l", w: 150 },
     { key: "product", label: "Instrument", value: (r) => r.product, align: "l", w: 86 },
@@ -79,7 +84,10 @@ export function StrategiesTab({ range, filters }: { range: Range; filters: Filte
             <Stat k="Strategies traded" v={top.length} sub={`${top.filter((r) => r.net > 0).length} in profit`} />
           </div>
         ) : null}
-        <DataTable rows={rows} cols={cols} rowKey={(r) => r.key} name="delta-strategies" caption="Strategy leaderboard" sort={{ key: "rank", dir: 1 }}
+        {rows.length ? <PremiumAllButton view={prem} /> : null}
+        <PremiumFeed view={prem} rows={rows.filter((r) => !isTg(r)).map((r) => ({ acct: r.strategy, mkt: r.mkt, id: r.key }))} />
+        <DataTable rows={rows} cols={cols} rowKey={(r) => r.key} name="delta-strategies"
+          under={(r) => (!isTg(r) && prem.on(r.key) ? <PremiumUnder under={r.key} acct={r.strategy} mkt={r.mkt} /> : null)} caption="Strategy leaderboard" sort={{ key: "rank", dir: 1 }}
           dim={sp.changing} onRow={(r) => nav.strategy(r.desk, r.strategy, r.mkt)}
           toolbar={<>
             <Select label="Desk" value={desk} set={setDesk} options={nav.desks} />

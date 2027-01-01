@@ -71,8 +71,12 @@ function applySort(table: HTMLTableElement) {
   if (!st || !tbody) return;
   const index = columnOf(table, st.th);
   if (index < 0) return;
-  const rows = Array.from(tbody.rows);
-  if (rows.length < 2) return;
+  const all = Array.from(tbody.rows);
+  // a row that belongs under another one (data-under = that row's data-fold; 1 Jan 2027: the Delta tables' Premium
+  // Strategies View) is not sorted: it stays right under it
+  const under = all.filter((r) => r.dataset.under !== undefined);
+  const rows = under.length ? all.filter((r) => r.dataset.under === undefined) : all;
+  if (rows.length < 2 && !under.length) return;
 
   // a cell may name its own sort value in data-sort (13 Dec 2026: a chart cell, whose text is not its value); "" = none
   const keyed = rows.map((row) => ({
@@ -82,9 +86,15 @@ function applySort(table: HTMLTableElement) {
   // Stable: equal keys keep the order the page produced them in.
   keyed.sort((x, y) => compare(x.key, y.key, st.dir));
   // Already in this order: leave the rows alone. Moving them would wake the observer below, which sorts again, without end (25 Dec 2026).
-  if (keyed.every((k, i) => k.row === rows[i])) return;
+  let order = keyed.map((k) => k.row);
+  if (under.length) {
+    const of = new Map(under.map((r) => [r.dataset.under, r]));
+    order = order.flatMap((r) => { const u = r.dataset.fold === undefined ? undefined : of.get(r.dataset.fold); return u ? [r, u] : [r]; });
+    if (order.length !== all.length) return;      // a row between two draws: the next change sorts again
+  }
+  if (order.every((r, i) => r === all[i])) return;
   const frag = document.createDocumentFragment();
-  for (const k of keyed) frag.appendChild(k.row);
+  for (const r of order) frag.appendChild(r);
   tbody.appendChild(frag);
 }
 
@@ -128,6 +138,7 @@ function wireHeader(table: HTMLTableElement, th: HTMLTableCellElement) {
 }
 
 function wire(table: HTMLTableElement) {
+  if (table.hasAttribute("data-no-sort")) return;      // a table of one row
   const head = table.tHead?.rows[0];
   if (wired.has(table)) {
     // a header cell that appeared after the table was wired (a column shown once its data loads) gets its mark too -

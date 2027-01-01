@@ -98,6 +98,7 @@ import { dollars } from "./format";
 import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
 import { ComboBar, ComboTools, SelBox, SelHead, selStore } from "../delta-live/Combined";
 import type { ComboItem, Prods } from "../delta-live/combine";
+import { PremiumAllButton, PremiumButton, PremiumFeed, PremiumUnder, usePremiumView } from "../delta-live/PremiumUnder";
 import { PostLink, TgSignals, type TgPost, type TgState } from "../delta-telegram/TgSignals";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
@@ -1439,6 +1440,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         days: (dd.days?.[k] ?? []).map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades ?? 0, wins: d.wins ?? 0 })), open: open.get(k) ?? [] };
     });
   }, [together, s, dd.days, tg]);
+  // 1 Jan 2027 (the owner's ask): a strategy's paper row of the Premium Strategies page right under its real-money row
+  const prem = usePremiumView();
+  const premiumOn = isDelta && !tg;
   const ticks = selStore(`${s.desk ?? ""}${scope ? `:${scope.key}` : ""}`);
   // 3 Dec 2026 (the owner): the whole group's daily performance at the top of each tab - a desk's own tab from the
   // desk's record (the server's by_day, every trade of the desk), a view from its strategies' own days added up
@@ -1819,6 +1823,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </div>
       )}
       {together && !picking && <ComboTools store={ticks} table={stratTable} items={combo} tg={tg} />}
+      {premiumOn && s.picks.length > 0 && <PremiumAllButton view={prem} />}
+      {premiumOn && <PremiumFeed view={prem} rows={picksShown} />}
       {rank2 && (
         <div className="ld-tiers" role="note" aria-label={tg ? "Channels by tier" : "Strategies by tier"}>
           {TIER_KEYS.map((t) => (
@@ -2022,7 +2028,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 ) : null,
               };
               return (
-                <tr key={key} data-pk={key} data-sel={together ? key : undefined} className={`${inTrade(p) ? "ld-row-on" : ""}${isOff(p) ? " ld-row-off" : ""}${
+                <Fragment key={key}>
+                <tr data-pk={key} data-fold={key} data-sel={together ? key : undefined} className={`${inTrade(p) ? "ld-row-on" : ""}${isOff(p) ? " ld-row-off" : ""}${
                   picking && isOff(p) && ticked.has(key) && !heldHere.has(key) ? " ld-row-sel" : ""}`}>
                   {together && <td className="cmb-c"><SelBox store={ticks} id={key} label={`${p.acct} ${p.product}`} /></td>}
                   {hasRank && (
@@ -2048,6 +2055,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         View all details
                       </button>
                     ) : null}
+                    {premiumOn ? <PremiumButton view={prem} id={key} /> : null}
                   </td>
                   {hasCfg && (
                     <td className="ld-onoff">
@@ -2083,6 +2091,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                   )}
                   {COL_ORDER[cols].map((g) => <Fragment key={g}>{cells[g]}</Fragment>)}
                 </tr>
+                {premiumOn && prem.on(key) ? <PremiumUnder under={key} acct={p.acct} mkt={p.mkt} src={p.src} /> : null}
+                </Fragment>
               );
             })}
           </tbody>

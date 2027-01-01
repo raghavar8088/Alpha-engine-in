@@ -15,7 +15,7 @@
 // 25 Dec 2026, night (the owner: the trades, days and equity curve of the strategies ticked in the table, together): the
 // strategies table has the desks' own tick column, line, bar and combined view (Combined.tsx). A strategy on two books of
 // the main account has ONE set of real trades, shown on both rows: ticking either ticks both, and they count once.
-import { useCallback, useRef, useState } from "react";
+import { Fragment, useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usd, tone, spct, px, ist, ago, freshStatus, deltaDayBasis, deltaDbdTarget, type LiveStatus, type LiveTrade, type Rank }
   from "../premium-strategies/LiveDelta";
@@ -29,6 +29,7 @@ import { dollars } from "../premium-strategies/format";
 import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import { ComboBar, ComboTools, SelBox, SelHead, selStore } from "./Combined";
 import type { ComboItem, Prods } from "./combine";
+import { PremiumAllButton, PremiumButton, PremiumFeed, PremiumUnder, usePremiumView } from "./PremiumUnder";
 
 /** One desk of the market as the page reads it: its status, or why not; sub = on a Delta sub-account of its own. */
 export type TotalDesk = { key: string; label: string; s: LiveStatus | null; err: string | null; sub: boolean };
@@ -79,6 +80,7 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
   const [only, setOnly] = useState("all");           // the desk filter: "all" or a desk's key
   const [kind, setKind] = useState<Kind>("all");     // the trades: all, open, closed
   const [q, setQ] = useState("");                    // a strategy's id or name
+  const prem = usePremiumView();                     // each strategy's paper row of the Premium Strategies page (1 Jan 2027)
   const pagePicks = usePagePicks(!!addTo?.length);
   const coin = market === "gold" ? "gold" : "crypto";
   // a sub-account desk as its own tab shows it (9 Dec 2026): its own data only, from its start
@@ -331,6 +333,8 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
           + "desk's own. The paper record and rank are the desk's own table's too."}
       </p>
       {combo.length > 1 ? <ComboTools store={ticks} table={table} items={combo} /> : null}
+      {rowsShown.length ? <PremiumAllButton view={prem} /> : null}
+      <PremiumFeed view={prem} rows={rowsShown.map((r) => ({ mkt: r.p.mkt, acct: r.p.acct, id: `${r.d.key}|${r.key}` }))} />
       {rowsShown.length ? (
         <div className="dts-scroll dts-tall">
           <table className="dts-t dts-strats" ref={table}>
@@ -367,8 +371,10 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                 const ds = dayState === "ready" ? got!.days![r.key] ?? [] : null;
                 const dc = ds ? dayCounts(ds) : null;
                 const basis = deltaDayBasis(p);
+                const row = `${d.key}|${r.key}`;
                 return (
-                  <tr key={`${d.key}|${r.key}`} data-sel={idOf(r)} className={on === false ? "dts-off" : r.open.length ? "dts-in" : ""}>
+                  <Fragment key={row}>
+                  <tr data-fold={row} data-sel={idOf(r)} className={on === false ? "dts-off" : r.open.length ? "dts-in" : ""}>
                     <td className="cmb-c"><SelBox store={ticks} id={idOf(r)} label={`${p.acct} ${p.product}`} /></td>
                     <td className="l">{deskCell(d)}</td>
                     <td className="l dts-strat" {...(dk ? lbAttrs(r.key, { kind: "delta", desk: dk }, { name: p.name, market: p.product }) : {})}>
@@ -386,6 +392,7 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                           View all details
                         </button>
                       ) : null}
+                      <PremiumButton view={prem} id={row} />
                     </td>
                     <td className="l">{p.product}</td>
                     <td className={on ? "gain" : "dts-dim"}>{on === null ? "—" : on ? "ON" : "OFF"}</td>
@@ -411,6 +418,8 @@ export default function TotalStrategies({ market, desks, now, addTo = null, onOp
                     <td title={k ? `Rank ${k.pos} of ${k.of} on the ${d.label}` : "not ranked"}>{k ? k.pos : "—"}</td>
                     <td className={`l ${tier ? tier.cls : "dts-dim"}`}>{tier ? tier.label : k?.tier ?? "—"}</td>
                   </tr>
+                  {prem.on(row) ? <PremiumUnder under={row} acct={p.acct} mkt={p.mkt} src={p.src} /> : null}
+                  </Fragment>
                 );
               })}
             </tbody>

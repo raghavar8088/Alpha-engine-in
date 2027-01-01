@@ -216,38 +216,44 @@ export function RiskRankNote({ board, loaded, total, failed, scope, ids, foot }:
           research board.
         </p>}
       </details>
-      <style jsx global>{`
-        .rrk-note { margin: 4px 0 10px; font-size: 12.5px; color: var(--text-muted); }
-        /* the leaderboards keep the Strategy column readable; the table scrolls sideways instead of squeezing it (here,
-           above both boards, so it holds from the first paint, not only once a row's day boxes have loaded) */
-        .pd-table td:nth-child(2), .sg-table td:nth-child(2) { min-width: 250px; }
-        .rrk-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-        .rrk-bar { display: inline-block; width: 220px; height: 6px; border-radius: 99px; background: var(--canvas-soft); overflow: hidden; }
-        .rrk-bar i { display: block; height: 100%; background: var(--brand); }
-        .rrk-counts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-        .rrk-count { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--text); }
-        .rrk-faint { color: var(--text-faint); }
-        .rrk-how { margin-top: 6px; }
-        .rrk-how summary { cursor: pointer; font-weight: 700; color: var(--brand); }
-        .rrk-stages { margin: 8px 0; padding-left: 20px; line-height: 1.6; }
-        .rrk-table { max-width: 900px; margin-top: 6px; }
-        .rrk-table td, .rrk-table th { padding: 5px 8px; text-align: left; border-bottom: 1px solid var(--canvas-soft); }
-        .rrk-badge, .rrk-cell::before { display: inline-block; min-width: 20px; padding: 1px 5px; border-radius: 5px; font-size: 10.5px;
-          font-weight: 800; text-align: center; line-height: 1.5; background: var(--canvas-soft); color: var(--text-muted); }
-        .rrk-cell { white-space: nowrap; font-weight: 800; }
-        .rrk-cell::before { content: attr(data-tier); margin-right: 6px; }
-        .rrk-cell::after { content: " · " attr(data-score); font-weight: 500; font-size: 11px; color: var(--text-faint); }
-        .rrk-cell[data-score=""]::after { content: ""; }
-        .rrk-wait::before, .rrk-wait::after { content: none; }
-        [data-tier="S"].rrk-badge, .rrk-cell[data-tier="S"]::before { background: var(--gain); color: var(--panel); }
-        [data-tier="A"].rrk-badge, .rrk-cell[data-tier="A"]::before { background: var(--gain-dim); color: var(--gain); }
-        [data-tier="B"].rrk-badge, .rrk-cell[data-tier="B"]::before { background: var(--brand-dim); color: var(--brand); }
-        [data-tier="C"].rrk-badge, .rrk-cell[data-tier="C"]::before { background: var(--canvas-soft); color: var(--text); }
-        [data-tier="D"].rrk-badge, .rrk-cell[data-tier="D"]::before { background: var(--loss-dim); color: var(--loss); }
-        [data-tier="F"].rrk-badge, .rrk-cell[data-tier="F"]::before { background: var(--loss); color: var(--panel); }
-        [data-tier="U"].rrk-badge, .rrk-cell[data-tier="U"]::before { background: var(--canvas-soft); color: var(--text-faint); }
-      `}</style>
+      <RiskRankStyles />
     </div>
+  );
+}
+
+export function RiskRankStyles() {
+  return (
+    <style jsx global>{`
+      .rrk-note { margin: 4px 0 10px; font-size: 12.5px; color: var(--text-muted); }
+      /* the leaderboards keep the Strategy column readable; the table scrolls sideways instead of squeezing it (here,
+         above both boards, so it holds from the first paint, not only once a row's day boxes have loaded) */
+      .pd-table td:nth-child(2), .sg-table td:nth-child(2) { min-width: 250px; }
+      .rrk-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+      .rrk-bar { display: inline-block; width: 220px; height: 6px; border-radius: 99px; background: var(--canvas-soft); overflow: hidden; }
+      .rrk-bar i { display: block; height: 100%; background: var(--brand); }
+      .rrk-counts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+      .rrk-count { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--text); }
+      .rrk-faint { color: var(--text-faint); }
+      .rrk-how { margin-top: 6px; }
+      .rrk-how summary { cursor: pointer; font-weight: 700; color: var(--brand); }
+      .rrk-stages { margin: 8px 0; padding-left: 20px; line-height: 1.6; }
+      .rrk-table { max-width: 900px; margin-top: 6px; }
+      .rrk-table td, .rrk-table th { padding: 5px 8px; text-align: left; border-bottom: 1px solid var(--canvas-soft); }
+      .rrk-badge, .rrk-cell::before { display: inline-block; min-width: 20px; padding: 1px 5px; border-radius: 5px; font-size: 10.5px;
+        font-weight: 800; text-align: center; line-height: 1.5; background: var(--canvas-soft); color: var(--text-muted); }
+      .rrk-cell { white-space: nowrap; font-weight: 800; }
+      .rrk-cell::before { content: attr(data-tier); margin-right: 6px; }
+      .rrk-cell::after { content: " · " attr(data-score); font-weight: 500; font-size: 11px; color: var(--text-faint); }
+      .rrk-cell[data-score=""]::after { content: ""; }
+      .rrk-wait::before, .rrk-wait::after { content: none; }
+      [data-tier="S"].rrk-badge, .rrk-cell[data-tier="S"]::before { background: var(--gain); color: var(--panel); }
+      [data-tier="A"].rrk-badge, .rrk-cell[data-tier="A"]::before { background: var(--gain-dim); color: var(--gain); }
+      [data-tier="B"].rrk-badge, .rrk-cell[data-tier="B"]::before { background: var(--brand-dim); color: var(--brand); }
+      [data-tier="C"].rrk-badge, .rrk-cell[data-tier="C"]::before { background: var(--canvas-soft); color: var(--text); }
+      [data-tier="D"].rrk-badge, .rrk-cell[data-tier="D"]::before { background: var(--loss-dim); color: var(--loss); }
+      [data-tier="F"].rrk-badge, .rrk-cell[data-tier="F"]::before { background: var(--loss); color: var(--panel); }
+      [data-tier="U"].rrk-badge, .rrk-cell[data-tier="U"]::before { background: var(--canvas-soft); color: var(--text-faint); }
+    `}</style>
   );
 }
 

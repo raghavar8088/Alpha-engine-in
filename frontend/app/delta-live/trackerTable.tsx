@@ -19,6 +19,8 @@ export type Col<T> = {
   w?: number;
   help?: string;
   sortable?: boolean;
+  /** a column of buttons: nothing to export, no hover text */
+  act?: boolean;
   cls?: (r: T) => string;
 };
 
@@ -28,6 +30,7 @@ type Props<T> = {
   rowKey: (r: T) => string;
   name: string;                       // export file name
   expand?: (r: T) => ReactNode;
+  under?: (r: T) => ReactNode;        // a whole row of its own right under a row, or null (1 Jan 2027)
   toolbar?: ReactNode;                // the tab's own filters, in the same row as the search box
   sort?: { key: string; dir: 1 | -1 };
   empty?: ReactNode;
@@ -48,7 +51,7 @@ const cmp = (a: Cell, b: Cell) => {
   return String(a).localeCompare(String(b), "en", { numeric: true });
 };
 
-export function DataTable<T>({ rows, cols, rowKey, name, expand, toolbar, sort, empty, maxHeight = 560, page = 100,
+export function DataTable<T>({ rows, cols, rowKey, name, expand, under, toolbar, sort, empty, maxHeight = 560, page = 100,
   onRow, rowCls, caption, dim, note }: Props<T>) {
   const [sk, setSk] = useState<{ key: string; dir: 1 | -1 } | null>(sort ?? null);
   const [q, setQ] = useState("");
@@ -114,8 +117,8 @@ export function DataTable<T>({ rows, cols, rowKey, name, expand, toolbar, sort, 
     if (n.has(k)) n.delete(k); else n.add(k);
     return n;
   });
-  const data = () => view.map((r) => cols.map((c) => c.value(r)));
-  const head = cols.map((c) => c.label);
+  const data = () => view.map((r) => cols.filter((c) => !c.act).map((c) => c.value(r)));
+  const head = cols.filter((c) => !c.act).map((c) => c.label);
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 
   return (
@@ -181,7 +184,7 @@ export function DataTable<T>({ rows, cols, rowKey, name, expand, toolbar, sort, 
                     ) : null}
                     {cols.map((c) => {
                       const v = c.value(r);
-                      const t = c.title ? c.title(r) : v === null || v === undefined ? undefined : String(v);
+                      const t = c.act ? undefined : c.title ? c.title(r) : v === null || v === undefined ? undefined : String(v);
                       return (
                         <td key={c.key} className={`${c.align ?? "r"} ${c.cls ? c.cls(r) : ""}`} title={t}>
                           {c.render ? c.render(r) : v === null || v === undefined || v === "" ? "—" : String(v)}
@@ -194,6 +197,7 @@ export function DataTable<T>({ rows, cols, rowKey, name, expand, toolbar, sort, 
                       <td colSpan={cols.length + 1}><div className="dtk-exp">{expand(r)}</div></td>
                     </tr>
                   ) : null}
+                  {under?.(r)}
                 </Fragment>
               );
             })}
