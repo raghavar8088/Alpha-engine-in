@@ -22,6 +22,7 @@ import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { CAPITAL, at as when, statusOf, type Board, type Channel, type Signal } from "../../lib/telegramSignals";
 import LongBody from "../../components/leaderboard/LongBody";
+import { TgLivePick, liveMarket, onDesk, useTgDesks } from "./TgLivePick";
 
 /** the market as the table names it; tradingDays.ts finds its calendar by the first word (NSE days, weekdays, every day) */
 const MARKET: Record<Board, string> = { in: "NSE shares", opt: "NSE and BSE options", gold: "Gold and silver", crypto: "Bitcoin and other coins" };
@@ -79,11 +80,12 @@ function download(r: Row) {
   window.setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-type Filter = "all" | "trade" | "none";
+type Filter = "all" | "trade" | "none" | "live";
 
 export default function ChannelBoard({ board: market, rows: input, days, at }: { board: Board; rows: { c: Channel; list: Signal[] }[]; days: number; at: string }) {
   const [filter, setFilter] = useState<Filter>("all"), [open, setOpen] = useState<{ u: string } | null>(null);
   const label = MARKET[market];
+  const live = liveMarket(market), desks = useTgDesks(live !== null);      // gold and crypto channels can be traded with real money
   const rows = useMemo(() => input.map(({ c, list }) => rowOf(c, list)), [input]);
   const now = Date.parse(`${at}:00+05:30`), start = new Date(now - days * 86_400_000).toISOString();
   const board = useMemo(() => {
@@ -91,8 +93,8 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
     return rows.length ? rankBoard(rows.map((r): RiskInput => ({ id: r.c.u, capital: r.capital || CAPITAL, net: r.realised + r.openPnl, realised: r.realised, unrealised: r.openPnl, closed: r.closed, wins: r.wins, pf: r.pf,
       days: r.days.map((d) => ({ date: d.date, pnl: d.pnl })), sessions, overLimit: 0, reconciled: true, equityOk: null, feedStale: !!r.c.err })), now) : null;
   }, [rows, start, label, now]);
-  const inTrade = rows.filter((r) => r.open).length;
-  const shown = sortByRisk(rows.filter((r) => filter === "all" || (filter === "trade" ? r.open > 0 : !r.open)), board, (r) => r.c.u);
+  const inTrade = rows.filter((r) => r.open).length, onLive = rows.filter((r) => onDesk(desks, live, r.c.u)).length;
+  const shown = sortByRisk(rows.filter((r) => filter === "all" || (filter === "live" ? onDesk(desks, live, r.c.u) : filter === "trade" ? r.open > 0 : !r.open)), board, (r) => r.c.u);
   const states = (Object.keys(STATE) as St[]).map((s) => [s, rows.filter((r) => r.st === s).length] as const).filter(([, n]) => n).map(([s, n]) => `${n} ${STATE[s].label.toLowerCase()}`).join(" · ");
   const close = useCallback(() => setOpen(null), []);
   const picked = open ? rows.find((r) => r.c.u === open.u) : undefined;
@@ -109,7 +111,8 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
     <div className="tgb">
       <PsBoardStyles />
       <div className="ps-chips">
-        {([["all", `All · ${rows.length}`], ["trade", `In a trade · ${inTrade}`], ["none", `No open trade · ${rows.length - inTrade}`]] as [Filter, string][]).map(([k, t]) => (
+        {([["all", `All · ${rows.length}`], ["trade", `In a trade · ${inTrade}`], ["none", `No open trade · ${rows.length - inTrade}`],
+          ...(onLive || filter === "live" ? [["live", `Live trading · ${onLive}`]] : [])] as [Filter, string][]).map(([k, t]) => (
           <button key={k} type="button" className={`ps-chip${filter === k ? " on" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{t}</button>
         ))}
         <span className="sg-states">{states}</span>
@@ -143,6 +146,7 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
                       <button type="button" className="ps-chip dbd-open" title="Day-by-day P&L, equity curve, win rates and every trade" onClick={() => setOpen({ u: c.u })}>View all details</button>
                       {any && <button type="button" className="tgb-dl" aria-label={`Download the trades of ${c.n}`} title="Download this channel's paper trades for Excel" onClick={() => download(r)}><DownloadIcon size={13} /></button>}
                     </span>
+                    {live && <TgLivePick ch={c.u} name={c.n} market={live} desks={desks} />}
                   </td>
                   <td className="pd-mkts">{label}</td>
                   <td className="sg-status">

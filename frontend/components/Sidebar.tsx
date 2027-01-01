@@ -288,6 +288,19 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Below the two Telegram modules (2027-01-01, the owner's ask): Delta Live Telegram Trading - REAL money on Delta Exchange India. The
+        // gold and crypto signals of the channels added in Telegram signals become real positions. Delta Live's ring around the paper plane.
+        href: "/delta-telegram",
+        label: "Delta Live Telegram Trading",
+        icon: (
+          <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M16.6 7.8L7 11.5l3.4 1.4 1.3 3.5 4.9-8.6z" />
+            <path d="M10.4 12.9l6.2-5.1" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.

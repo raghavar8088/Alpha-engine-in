@@ -81,6 +81,10 @@
 // 25 Dec 2026, night (the owner: "when I select a few strategies I want to see the trades data, combined view, and the
 // equity curve only for the selected strategies"), the same tables only: a tick box as the first column, and with it a
 // line above the table, a bar on screen while something is ticked, and the combined view it opens (delta-live/Combined.tsx).
+// 1 Jan 2027, Delta Live Telegram Trading (app/delta-telegram; the owner: "UI should be exactly the Delta Exchange Live
+// Trading module"): its two desks (tg_crypto, tg_gold) are shown by this same view. There a pick is a Telegram channel and a
+// "paper trade" is one of its signals, so the words differ (`tg` below), the signals have a table of their own
+// (delta-telegram/TgSignals.tsx) and a trade links its post. Every other desk reads exactly as before.
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { apiFetch } from "../../lib/api";
@@ -94,6 +98,7 @@ import { dollars } from "./format";
 import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
 import { ComboBar, ComboTools, SelBox, SelHead, selStore } from "../delta-live/Combined";
 import type { ComboItem, Prods } from "../delta-live/combine";
+import { PostLink, TgSignals, type TgPost, type TgState } from "../delta-telegram/TgSignals";
 
 type Rec = { trades: number; wins: number; pnl_usd: number; open: number };
 /** A pick's own paper trades now (18 Nov): its closed record since the paper desk started it, and its open trades. */
@@ -144,7 +149,8 @@ export type Signal = { id: string; acct: string; mkt: string; src?: string; side
   stop: number | null; target: number | null; open: boolean; exit: number | null; exit_t: number | null; reason: string | null;
   r: number | null; r_now: number | null;
   desk: { status: string; why?: string | null; pnl_usd?: number | null; unrealised_usd?: number | null; mode?: string;
-    contracts?: number | null } };
+    contracts?: number | null; parts?: number; parts_open?: number };
+  tg?: TgPost };                            // a Telegram desk's signal: its post (1 Jan 2027)
 type Plan = { price: number; contracts: number; risk_usd: number; notional_usd: number; margin_usd: number; capped: boolean };
 export type LiveTrade = { id: string; acct: string; mkt: string; product: string; name: string; mode: "live" | "shadow"; status: string;
   reason?: string; side: number; contracts?: number; fill?: number; stop: number; target: number | null; mark?: number;
@@ -153,7 +159,9 @@ export type LiveTrade = { id: string; acct: string; mkt: string; product: string
   // stop_id: the stop rests on Delta; stop_app: this server watches it (28 Nov 2026, gold); target_app: likewise (25 Nov)
   legs?: { stop?: string; stop_limit?: string; target?: string; stop_id?: string | null; stop_app?: string | null;
     target_app?: string | null };
-  paper_entry_t?: number | null; entry_fee?: number; book?: string };
+  paper_entry_t?: number | null; entry_fee?: number; book?: string;
+  // a Telegram desk's trade is one part of a signal, each part with a target of its own (1 Jan 2027)
+  setup?: string | null; signal?: { id: string; part: number; of: number; coin?: string | null; url?: string | null; posted?: number | null } | null };
 type Totals = { trades: number; wins: number; pnl_usd: number; fees_usd: number; skipped: number; errors: number };
 export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boolean; pin_required?: boolean; mode: "off" | "shadow" | "live"; since?: number;
   armed_at?: number; switched_off?: string | null; last_error?: string | null; last_error_at?: number; errors_in_row?: number;
@@ -200,7 +208,10 @@ export type LiveStatus = { configured_db: boolean; keys: boolean; pin_set: boole
   books?: AccountBooks | null;
   // 8 Dec 2026: a desk on a Delta sub-account of its own (the Premium Crypto and Premium Gold Desks) - its account;
   // absent on every other desk
-  subaccount?: SubAccount | null };
+  subaccount?: SubAccount | null;
+  // 1 Jan 2027: every open real trade on that sub-account, each with its desk (a Premium desk shares it with a Telegram
+  // desk); absent on an older server. And a Telegram desk's reader of the channels
+  account_open?: (LiveTrade & { desk: string })[] | null; telegram?: TgState | null };
 /** A desk's own Delta sub-account (8 Dec 2026, premium_live._sub_view): whether its key is set (never the key), and,
  *  read at most every minute, the Delta user id its key reads (the last four digits only), its wallet and what it holds. */
 export type SubAccount = { account: string; title: string; keys: boolean; uid?: string[] | null;
@@ -253,8 +264,14 @@ const BOOK_LABEL: Record<string, string> = { gold: "Gold desk", crypto: "Bitcoin
   premium_btc: "Premium 7 Strategies", premium_set01: "Premium Strategies Set 01 (bitcoin)",
   premium_gold_set01: "Premium Strategies Set 01 (gold)",
   // 8 Dec 2026: the two desks on Delta sub-accounts of their own
-  premium_crypto_desk: "Premium Crypto Desk", premium_gold_desk: "Premium Gold Desk" };
+  premium_crypto_desk: "Premium Crypto Desk", premium_gold_desk: "Premium Gold Desk",
+  // 1 Jan 2027: the two desks of Delta Live Telegram Trading, on the same two sub-accounts
+  tg_crypto: "Telegram Crypto Desk", tg_gold: "Telegram Gold Desk" };
 export const bookLabel = (k?: string | null) => (k ? BOOK_LABEL[k] ?? k : "—");
+/** A desk of Delta Live Telegram Trading (1 Jan 2027): its picks are Telegram channels. */
+export const isTg = (k?: string | null) => !!k && k.startsWith("tg_");
+/** "strategy" or "strategies", on a Telegram desk "channel" or "channels". */
+const noun = (tg: boolean, n = 1) => (tg ? (n === 1 ? "channel" : "channels") : n === 1 ? "strategy" : "strategies");
 
 export const usd = (v: number | null | undefined, signed = false) => {
   if (v === null || v === undefined || Number.isNaN(v)) return "—";
@@ -307,8 +324,8 @@ const dol = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits
 /** The money line under a lots stepper: the lots' value and the margin they hold, in dollars and rupees (dollars only
  *  while no USD/INR rate is known). LotCtl draws it from data attributes (CSS ::before/::after), so the cell's text stays
  *  the lots number the app-wide sorter reads. */
-const lotLine = (m: LotMoney | null) => (m ? {
-  value: m.fx ? `${dol(m.value)} · ${inr(m.value, m.fx)} of ${m.what}` : `${dol(m.value)} of ${m.what}`,
+const lotLine = (m: LotMoney | null, tg = false) => (m ? {
+  value: `${m.fx ? `${dol(m.value)} · ${inr(m.value, m.fx)}` : dol(m.value)} ${tg ? "a signal" : `of ${m.what}`}`,
   margin: m.fx ? `margin ${dol(m.margin)} · ${inr(m.margin, m.fx)}` : `margin ${dol(m.margin)}`,
 } : null);
 /** One line over the open positions of a desk on a Delta sub-account of its own (9 Dec 2026). The owner saw Delta
@@ -318,6 +335,10 @@ const lotLine = (m: LotMoney | null) => (m ? {
 function NetLine({ s }: { s: LiveStatus }) {
   const pos = s.subaccount?.positions;
   if (!pos) return null;
+  // 1 Jan 2027: a sub-account two desks trade (a Premium desk and a Telegram desk): both desks' trades make the position
+  const all = s.account_open ?? null;
+  const shared = !!all && all.some((t) => t.desk !== s.desk);
+  if (shared) return <SharedNetLine s={s} all={all!} pos={pos} />;
   const per = new Map<string, { long: number; short: number }>();
   for (const t of s.open) {
     if (t.mode !== "live" || t.status === "entering") continue;      // not on Delta (shadow), or not yet
@@ -343,7 +364,41 @@ function NetLine({ s }: { s: LiveStatus }) {
           </span>
         );
       })}
-      {"Delta keeps one position a coin on an account. Each trade here still closes on its own, at its stop, its target or its strategy's exit."}
+      {`Delta keeps one position a coin on an account. Each trade here still closes on its own, at its stop, its target or ${isTg(s.desk) ? "when the channel says close" : "its strategy's exit"}.`}
+    </div>
+  );
+}
+/** The same line for a sub-account that two desks trade (1 Jan 2027): each coin's trades, desk by desk, and their sum. */
+function SharedNetLine({ s, all, pos }: { s: LiveStatus; all: (LiveTrade & { desk: string })[];
+  pos: NonNullable<SubAccount["positions"]> }) {
+  const per = new Map<string, Map<string, { long: number; short: number }>>();
+  for (const t of all) {
+    if (t.mode !== "live" || t.status === "entering") continue;      // not on Delta (shadow), or not yet
+    const coin = per.get(t.product) ?? new Map<string, { long: number; short: number }>();
+    const x = coin.get(t.desk) ?? { long: 0, short: 0 };
+    if (t.side > 0) x.long += t.contracts ?? 0;
+    else x.short += t.contracts ?? 0;
+    coin.set(t.desk, x);
+    per.set(t.product, coin);
+  }
+  if (!per.size) return null;
+  const held = (sym: string) => pos.filter((p) => (p.symbol ?? "") === sym).reduce((a, p) => a + p.size, 0);
+  const said = (x: { long: number; short: number }) => [x.long ? `${x.long} long` : "", x.short ? `${x.short} short` : ""].filter(Boolean).join(" and ");
+  return (
+    <div className="ld-note" role="note">
+      {Array.from(per.entries()).map(([sym, coin]) => {
+        const net = Array.from(coin.values()).reduce((a, x) => a + x.long - x.short, 0);
+        const h = held(sym);
+        const desks = Array.from(coin.entries()).sort(([a], [b]) => Number(b === s.desk) - Number(a === s.desk));
+        return (
+          <span key={sym}>
+            <b>{sym}</b>
+            {`: ${desks.map(([d, x]) => `${d === s.desk ? "this desk" : `the ${bookLabel(d)}`} ${said(x)}`).join(", ")}; on Delta one position, ${net ? signedN(net) : "0"}`
+              + (h !== net ? `. Delta was read at ${signedN(h)} (read every minute; a real difference shows at the top of this tab). ` : ". ")}
+          </span>
+        );
+      })}
+      {"Two desks trade this sub-account, and Delta keeps one position a coin on it. Each trade still closes on its own, at its own stop, target or exit."}
     </div>
   );
 }
@@ -368,9 +423,11 @@ function ProtectionLine({ p }: { p: Protection }) {
     </div>
   );
 }
-const sizeLabel = (r: number | "min" | null) => (r === "min" ? "1 contract a trade" : `${usd(r)} a trade`);
+const sizeLabel = (r: number | "min" | null, tg = false) => (tg ? (r === "min" ? "each channel's own lots" : `${usd(r)} a signal`)
+  : r === "min" ? "1 contract a trade" : `${usd(r)} a trade`);
 export const px = (v: number | null | undefined) =>
-  v === null || v === undefined ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: v > 1000 ? 1 : 2 });
+  v === null || v === undefined ? "—" : v.toLocaleString("en-US", v && Math.abs(v) < 20 ? { maximumSignificantDigits: 5 }   // a small coin
+    : { maximumFractionDigits: v > 1000 ? 1 : 2 });
 export const tone = (v: number | null | undefined) => (!v ? "" : v > 0 ? "gain" : "loss");
 /** A signed percent with the U+2212 minus (the app's table sorter reads both). */
 export const spct = (v: number | null | undefined, d = 2) =>
@@ -478,8 +535,9 @@ const skipWhy = (t: LiveTrade, k: SkipKind) => {
 };
 
 /** What the picks' own backtests said, counted from the data (so it stays true when a desk's picks change). */
-const verdict = (picks: Pick[]) => {
+const verdict = (picks: Pick[], tg = false) => {
   const n = picks.length;
+  if (tg) return !n ? "No channel is added yet." : n === 1 ? "This channel was never tested on past years." : `None of these ${n} channels was ever tested on past years.`;
   const count = (w: string) => picks.filter((p) => p.backtest.startsWith(w)).length;
   const lose = count("loses"), earn = count("earns"), never = count("never"), pooled = count("pooled");
   const factory = count("factory");
@@ -506,12 +564,15 @@ const DELETING = "deleting several";      // pickBusy while several strategies a
  *  Delta page's Total strategies tabs (13 Dec 2026), so both open the same details. */
 export function deltaDbdTarget(s: LiveStatus, p: Pick): DbdTarget {
   const key = pkey(p);
+  const tg = isTg(s.desk);
+  const market = tg && p.mkt === "CRYPTO" ? "every coin it trades" : p.product;    // its product there is only the unit of a lot
   return { id: p.acct, name: p.name,
     // 5 Dec 2026: its trades on every book that lists it, so its return basis is the most margin it held on any
     capital: Math.max(p.results?.peak_margin_usd ?? 0, p.history?.peak_margin_usd ?? 0),
-    market: `${p.product}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
-    exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk }, module: `Delta Exchange Live Trading${s.title ? ` · ${s.title}` : ""}`,
-      strategies: [{ id: key, name: p.name, market: p.product }], only: { id: key, name: p.name } } : undefined,
+    market: `${market}${s.title ? ` · ${s.title}` : ""}${p.history ? " · with its trades on the other books" : ""}`,
+    exportCtx: s.desk ? { source: { kind: "delta", desk: s.desk },
+      module: `${tg ? "Delta Live Telegram Trading" : "Delta Exchange Live Trading"}${s.title ? ` · ${s.title}` : ""}`,
+      strategies: [{ id: key, name: p.name, market: tg ? p.mkt : p.product }], only: { id: key, name: p.name } } : undefined,
     real: { load: () => loadRealTrades(s.desk!, key, bookLabel) } };
 }
 
@@ -789,7 +850,7 @@ function SizePanel({ s, onPick, busy }: { s: LiveStatus; onPick?: (p: Pick, chan
   });
   const tot = rows.reduce((a, r) => ({ lots: a.lots + r.n, value: a.value + (r.m?.value ?? 0), margin: a.margin + (r.m?.margin ?? 0) }),
     { lots: 0, value: 0, margin: 0 });
-  const free = s.wallet?.available ?? null;
+  const free = (isTg(s.desk) ? s.subaccount?.wallet ?? s.wallet : s.wallet)?.available ?? null;
   const ladder = [1, 2, 5, 10, 25, 50, 100, 250].filter((n) => n <= max);
   if (!ladder.includes(max)) ladder.push(max);
   const cell = (v: number) => <>{dol(v)}<div className="ld-sub">{inr(v, fx)}</div></>;      // dollars, rupees under them
@@ -876,6 +937,13 @@ function SizePanel({ s, onPick, busy }: { s: LiveStatus; onPick?: (p: Pick, chan
     </section>
   );
 }
+/** A rank's parts in a Telegram desk's words: there the "paper record" is the channel's signals, each followed by itself. */
+const tgWords = (t: string) => t.replace(/paper trade since its pick yet/g, "signal has ended since you added it").replace(/since its pick/g, "since you added it")
+  .replace(/^Starting point: .*$/m, "Starting point: −0.10R a signal, as no channel was tested on past years.")
+  .replace(/^Paper record: (\d+) trades?( since) it was picked(.*?) and \d+ before \(counted a quarter\): .*$/m, "Its signals: $1 ended$2 you added it$3.")
+  .replace(/^Real copies against their paper twins:.*$/m, "").replace(/^Paper risk:/m, "Risk of its signals:")
+  .replace(/the paper desk's costs/g, "the costs").replace(/paper record/g, "record").replace(/strategies/g, "channels").replace(/strategy/g, "channel")
+  .replace(/\n{2,}/g, "\n");
 /** What this desk did with a paper trade, as a badge (the reason goes under it). */
 const DESK_STATE: Record<string, { label: string; cls: string }> = {
   open: { label: "Copied · open", cls: "open" }, entering: { label: "Copied · entering", cls: "open" },
@@ -898,7 +966,7 @@ const NOTE_SVG = (
 /** A strategy's own note (24 Nov 2026, the owner's ask): "+ Note" opens a box under the strategy's description; a saved
  *  note shows there (with an icon by the name), Edit changes it, and Delete or an empty note removes it. Ctrl/Cmd+Enter
  *  saves, Escape cancels. */
-function NoteCtl({ note, max, busy, onSave }: { note?: Note | null; max: number; busy: boolean;
+function NoteCtl({ note, max, busy, onSave, what = "strategy" }: { note?: Note | null; max: number; busy: boolean; what?: string;
   onSave: (text: string) => Promise<boolean> }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -907,8 +975,8 @@ function NoteCtl({ note, max, busy, onSave }: { note?: Note | null; max: number;
   if (open) {
     return (
       <div className="ld-note-ed">
-        <textarea value={draft} maxLength={max} rows={3} autoFocus aria-label="Your note for this strategy"
-          placeholder="Your note for this strategy" onChange={(e) => setDraft(e.target.value)}
+        <textarea value={draft} maxLength={max} rows={3} autoFocus aria-label={`Your note for this ${what}`}
+          placeholder={`Your note for this ${what}`} onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) save(draft); }} />
         <div className="ld-note-row">
           <button type="button" className="ld-lot-save" disabled={busy || draft.trim() === text} onClick={() => save(draft)}>Save</button>
@@ -997,7 +1065,7 @@ const matcher = (v: string, hayOf: (acct: string) => string): ((acct: string) =>
   return terms.length ? (acct) => { const h = hayOf(acct); return terms.every((t) => h.includes(t)); } : null;
 };
 /** A filter value in a sentence: "DD-01", or "strategies matching “rsi”". */
-const who = (v: string) => (isSearch(v) ? `strategies matching “${v.slice(1)}”` : v);
+const who = (v: string, tg = false) => (isSearch(v) ? `${noun(tg, 2)} matching “${v.slice(1)}”` : v);
 const SEARCH_SVG = (
   <svg className="ld-fsel-i" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
     <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -1010,7 +1078,7 @@ const SEARCH_SVG = (
  *  "heikin", "factory"). Click one (or arrow to it and Enter) to show only it; Enter on "All N matching" shows every match.
  *  Each list keeps its own. A strategy picked earlier whose rows have since gone (its position closed, or its decisions
  *  are no longer among the latest) stays listed at 0, so the box never reads "All strategies" over a filtered list. */
-function StratFilter({ label, value, onChange, opts, descOf, hayOf, counts = true }: { label: string; value: string;
+function StratFilter({ label, value, onChange, opts, descOf, hayOf, counts = true, tg = false }: { label: string; value: string; tg?: boolean;
   onChange: (v: string) => void; opts: NameOpt[]; descOf: (acct: string) => string; hayOf: (acct: string) => string;
   counts?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -1025,12 +1093,12 @@ function StratFilter({ label, value, onChange, opts, descOf, hayOf, counts = tru
     ? [...opts, { acct: value, n: 0 }].sort((a, b) => byCode(a.acct, b.acct)) : opts;
   const terms = termsOf(q);
   const hits = terms.length ? list.filter((o) => { const h = hayOf(o.acct); return terms.every((t) => h.includes(t)); }) : list;
-  const rows: { v: string; text: string; sub?: string; n?: number }[] = [{ v: "", text: "All strategies" },
+  const rows: { v: string; text: string; sub?: string; n?: number }[] = [{ v: "", text: `All ${noun(tg, 2)}` },
     ...(terms.length && hits.length > 1 ? [{ v: `${SEARCH}${q.trim()}`, text: `All ${hits.length} matching “${q.trim()}”` }] : []),
     ...hits.map((o) => ({ v: o.acct, text: o.acct, sub: descOf(o.acct), n: counts ? o.n : undefined }))];
   const m = search ? matcher(value, hayOf) : null;
   const matchN = m ? list.filter((o) => m(o.acct)).length : 0;
-  const label0 = !value ? "" : search ? `“${value.slice(1)}” · ${matchN} ${matchN === 1 ? "strategy" : "strategies"}`
+  const label0 = !value ? "" : search ? `“${value.slice(1)}” · ${matchN} ${noun(tg, matchN)}`
     : `${value}${descOf(value) ? ` — ${descOf(value)}` : ""}`;
   // typing highlights the best row: every match when there are several, else the one; with nothing typed, the current choice
   useEffect(() => {
@@ -1071,11 +1139,11 @@ function StratFilter({ label, value, onChange, opts, descOf, hayOf, counts = tru
       <input ref={inp} type="text" role="combobox" aria-label={label} title={open ? undefined : label0 || label}
         aria-expanded={open} aria-controls={`${uid}-list`} aria-autocomplete="list"
         aria-activedescendant={open && hi >= 0 ? `${uid}-o${hi}` : undefined} autoComplete="off" spellCheck={false}
-        placeholder={open ? "Search a code or a word" : "All strategies"} value={open ? q : label0}
+        placeholder={open ? (tg ? "Search a channel" : "Search a code or a word") : `All ${noun(tg, 2)}`} value={open ? q : label0}
         onFocus={openList} onMouseDown={() => { if (document.activeElement === inp.current) openList(); }}
         onBlur={close} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
       {value ? (
-        <button type="button" className="ld-fsel-x" aria-label="Show all strategies" title="Show all strategies"
+        <button type="button" className="ld-fsel-x" aria-label={`Show all ${noun(tg, 2)}`} title={`Show all ${noun(tg, 2)}`}
           onMouseDown={(e) => e.preventDefault()} onClick={() => choose("")} />
       ) : <span className="ld-fsel-c" aria-hidden="true" />}
       {open && (
@@ -1092,7 +1160,7 @@ function StratFilter({ label, value, onChange, opts, descOf, hayOf, counts = tru
           ))}
           {terms.length && !hits.length ? (
             <span className="ld-fsel-o ld-fsel-none" role="option" aria-disabled="true" aria-selected={false}>
-              {`No strategy matches “${q.trim()}”`}</span>
+              {`No ${noun(tg)} matches “${q.trim()}”`}</span>
           ) : null}
         </span>
       )}
@@ -1182,6 +1250,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const stratTable = useRef<HTMLTableElement>(null);
   const pagePicks = usePagePicks(!!addTo?.length);      // what those desks list, read once for every row (DeltaAddPick)
   const isLive = s.mode === "live";
+  const tg = isTg(s.desk);                        // Delta Live Telegram Trading: channels and their signals (1 Jan 2027)
   const pinNeeded = s.pin_required !== false;     // an older server, or one with PREMIUM_LIVE_REQUIRE_PIN=1
   const m = MODE[s.mode] ?? MODE.off;
   const L = s.limits;
@@ -1189,10 +1258,12 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const risks = L.risk_cap_usd ? [1, 2, 3, 4, 5].filter((r) => r >= (L.risk_min_usd ?? 1) && r <= (L.risk_cap_usd ?? 5)) : [];
   const oneContract = L.sizing === "min";       // one contract a trade, the smallest order (the default from 15 Nov)
   const lotsSet = s.picks.filter((p) => (p.cfg?.contracts ?? 1) > 1).length;     // strategies set above one contract (23 Nov)
-  const sizeText = oneContract
+  const sizeText = tg && oneContract
+    ? `each channel's own lots, 1 lot a signal unless set higher${lotsSet ? ` (${lotsSet} ${noun(tg, lotsSet)} set higher)` : ""}`
+    : oneContract
     ? (lotsSet ? `each strategy's own lots, 1 contract unless set higher in the strategies table (${lotsSet} ${lotsSet === 1 ? "strategy" : "strategies"} set higher)`
       : "1 contract a trade (the smallest order Delta allows)")
-    : `${usd(L.risk_usd)} risked a trade`;
+    : `${usd(L.risk_usd)} risked a ${tg ? "signal" : "trade"}`;
   const canClose = !!L.close_trade && !!onCloseTrade;   // a server that closes one trade, on the Delta module (2 Dec)
   // 3 Dec 2026: this desk's open trades that Delta no longer holds (closed there outside this app), from the account
   // check every desk's status carries; only on the Delta module and a server that books them
@@ -1242,6 +1313,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
     before: rows.filter((t) => kinds.get(t.id) === "before").length,
     error: rows.filter((t) => t.status === "error").length,
   });
+  // the wallet tile: a Telegram desk shows its sub-account's money before it ever went live too (read every minute)
+  const own = tg ? s.subaccount?.wallet : null, purse = own ?? s.wallet, purseAt = own ? s.subaccount?.at ?? null : s.wallet_at;
   const counts = decCounts(s.recent);                  // every latest decision: the "Signals not taken" tile
   // each list's own strategy filter (24 Nov, StratFilter): "" = all strategies; the chips then count within it
   const [dName, setDName] = useState("");
@@ -1362,10 +1435,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
     }
     return s.picks.map((p) => {
       const k = pkey(p);
-      return { id: k, key: k, desk: s.desk!, acct: p.acct, name: p.name, product: p.product, on: !isOff(p), res: p.results ?? null,
+      return { id: k, key: k, desk: s.desk!, acct: p.acct, name: p.name, product: tg && p.mkt === "CRYPTO" ? "Crypto" : p.product, on: !isOff(p), res: p.results ?? null,
         days: (dd.days?.[k] ?? []).map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades ?? 0, wins: d.wins ?? 0 })), open: open.get(k) ?? [] };
     });
-  }, [together, s, dd.days]);
+  }, [together, s, dd.days, tg]);
   const ticks = selStore(`${s.desk ?? ""}${scope ? `:${scope.key}` : ""}`);
   // 3 Dec 2026 (the owner): the whole group's daily performance at the top of each tab - a desk's own tab from the
   // desk's record (the server's by_day, every trade of the desk), a view from its strategies' own days added up
@@ -1456,10 +1529,11 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   return (
     <div className="ld">
       <div className="ld-warn" role="note">
-        <b>Real money, on strategies that are not proven.</b>{" "}
+        <b>{`Real money, on ${noun(tg, 2)} that are not proven.`}</b>{" "}
         {intro ?? <>Since 8 Nov the paper desk&apos;s bitcoin strategies lost a combined −397R and its gold strategies −166R.</>}{" "}
-        {s.picks.length || !s.subaccount ? verdict(s.picks) : null}{" "}
-        {noDayStop ? `The size is the one chosen for this: ${sizeText}, and every signal becomes a real position: no daily loss stop.`
+        {s.picks.length || !s.subaccount ? verdict(s.picks, tg) : null}{" "}
+        {tg ? `The size is ${sizeText}. Every signal that reaches its entry price becomes a real position: no daily loss stop.`
+          : noDayStop ? `The size is the one chosen for this: ${sizeText}, and every signal becomes a real position: no daily loss stop.`
           : `The size is the one chosen for this: ${sizeText} and a ${usd(L.daily_stop_usd)} daily loss stop.`}
       </div>
 
@@ -1467,7 +1541,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         <div className="ld-status-top">
           <div className="ld-head">
             <span className={`ld-mode ${m.cls}`}>{m.label}</span>
-            <span className="ld-what">{m.what}</span>
+            <span className="ld-what">{tg && isLive ? "Real orders go to Delta when a new signal of these channels reaches its entry price." : m.what}</span>
           </div>
           <div className="ld-facts">
             <span>Delta keys <b className={s.keys ? "gain" : "loss"}>{s.keys ? "yes" : "no"}</b></span>
@@ -1501,7 +1575,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div className="ld-switch-text">
               <b>{isLive ? "Live trading: ON" : "Live trading: OFF"}</b>
               <span>
-                {busy === "live" ? "Checking Delta and switching on…" : busy === "off" ? "Switching off…" : isLive
+                {busy === "live" ? "Checking Delta and switching on…" : busy === "off" ? "Switching off…" : tg ? (isLive
+                  ? "A signal posted from now on becomes a real order when its entry price is reached. Switch OFF to stop new trades; a position already open still closes at its stop, its target or when the channel says close."
+                  : `Switch ON to start: real orders for the signals posted from then on, ${sizeText}.${s.picks.length ? "" : " No channel is added yet: add one in Telegram signals first."}${s.mode === "shadow" ? " A shadow test is running now: decisions are logged, nothing is sent." : ""}`)
+                  : isLive
                   ? "Real orders go to Delta for every new signal. Switch OFF to stop new trades; a position already open still closes at its stop, its target or its strategy's exit."
                   : `Switch ON to start: a real order for every new signal, ${sizeText}${noDayStop ? "" : `, stopping for the day after a ${usd(L.daily_stop_usd)} loss`}.${s.mode === "shadow" ? " A shadow test is running now: decisions are logged, nothing is sent." : ""}`}
               </span>
@@ -1514,7 +1591,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               <div className="ld-seg" role="radiogroup" aria-labelledby={`ld-risk-k-${s.desk ?? "desk"}`}>
                 {L.sizing !== undefined && (
                   <button type="button" role="radio" aria-checked={oneContract} className={`ld-seg-b${oneContract ? " on" : ""}`}
-                    disabled={!!busy} onClick={() => onRisk("min")}>1 contract</button>
+                    disabled={!!busy} onClick={() => onRisk("min")}>{tg ? "Own lots" : "1 contract"}</button>
                 )}
                 {risks.map((r) => {
                   const on = !oneContract && Math.abs(L.risk_usd - r) < 0.005;
@@ -1525,7 +1602,12 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 })}
               </div>
               <span className="ld-risk-s">
-                {busy === "risk" ? "Saving…" : oneContract
+                {busy === "risk" ? "Saving…" : tg ? (oneContract
+                  ? `Each signal takes its channel's own lots, shared out over its targets; 1 lot goes to the first target. ${s.desk === "tg_gold"
+                    ? "1 lot is one XAUTUSD contract (0.001 ounce of gold)."
+                    : "1 lot is about the money of one bitcoin contract (0.001 BTC), and at least one contract of the coin."} What a signal loses at its stop depends on how far away the stop is, plus fees.`
+                  : "A dollar amount is the most one signal loses if its stop is hit, plus fees. A signal whose smallest order (one contract) would lose more is skipped.")
+                  : oneContract
                   ? `Every trade is 1 contract, the smallest order Delta allows${canPick ? ", unless you set a strategy's own lots higher in the strategies table" : ""}. What one contract loses at its stop depends on how far away the stop is: on bitcoin usually $0.20-0.60, on gold under 5 cents, plus fees. ${noCap ? "Every signal is taken at one contract, however far its stop (a stop more than 7% away is pulled in to 7%, inside the point where Delta would liquidate at 10x)." : "A trade whose one contract would lose more than $5 is skipped."}`
                   : "A dollar amount is the most one trade loses if its stop is hit, plus about $0.10-0.30 of fees. A trade whose smallest order (one contract) would lose more is skipped."}
               </span>
@@ -1533,8 +1615,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           )}
           {ask && (
             <div className="ld-ctl-row">
-              <label>{ask === "live" ? "Your PIN, to switch ON" : ask === "risk" ? `Your PIN, to set ${sizeLabel(pendingRisk)}`
-                : ask === "pick" ? `Your PIN, to change ${pendingPick?.acct ?? "this strategy"}` : "Your PIN, to close every position"}
+              <label>{ask === "live" ? "Your PIN, to switch ON" : ask === "risk" ? `Your PIN, to set ${sizeLabel(pendingRisk, tg)}`
+                : ask === "pick" ? `Your PIN, to change ${pendingPick?.acct ?? `this ${noun(tg)}`}` : "Your PIN, to close every position"}
                 <input type="password" autoComplete="off" inputMode="numeric" autoFocus value={pin} onChange={(e) => setPin(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter") onSubmitPin(); }} />
               </label>
@@ -1542,7 +1624,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember the PIN on this device
               </label>
               <button className={`ld-btn${ask === "live" ? " danger" : ""}`} disabled={!!busy || !pin} onClick={onSubmitPin}>
-                {ask === "live" ? "Switch ON — real money" : ask === "risk" ? `Set ${sizeLabel(pendingRisk)}`
+                {ask === "live" ? "Switch ON — real money" : ask === "risk" ? `Set ${sizeLabel(pendingRisk, tg)}`
                   : ask === "pick" ? `Save ${pendingPick?.acct ?? "the change"}` : "Close every position now"}
               </button>
               <button className="ld-btn" disabled={!!busy} onClick={onCancel}>Cancel</button>
@@ -1572,7 +1654,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           <span className="ld-k">Today, real money (IST)</span>
           <span className={`ld-v ${tone(lvToday)}`}>{usd(lvToday, true)}</span>
           <span className="ld-bar" aria-hidden="true"><span style={{ width: `${dayUsed}%` }} className={dayUsed >= 75 ? "hot" : ""} /></span>
-          <span className="ld-s">{noDayStop ? "no daily loss stop: every signal is copied" : dayLeft > 0 ? `${usd(dayLeft)} left before the ${usd(L.daily_stop_usd)} daily stop` : "daily stop reached: no new trade today"}</span>
+          <span className="ld-s">{noDayStop ? (tg ? "no daily loss stop: every signal is taken" : "no daily loss stop: every signal is copied") : dayLeft > 0 ? `${usd(dayLeft)} left before the ${usd(L.daily_stop_usd)} daily stop` : "daily stop reached: no new trade today"}</span>
         </div>
         )}
         {sum ? (
@@ -1595,9 +1677,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </div>
         {hasPaper && (
           <div className="ld-tile">
-            <span className="ld-k">On paper now</span>
-            <span className="ld-v">{`${pCounts.inTrade} / ${pCounts.all}`}</span>
-            <span className="ld-s">{pv ? `strategies in a paper trade · paper desk ${ago(pv.at ? pv.at - (pv.paper_age_s ?? 0) : null, now)}`
+            <span className="ld-k">{tg ? "Signals running now" : "On paper now"}</span>
+            <span className="ld-v">{tg ? s.picks.reduce((a, p) => a + (p.paper?.open.length ?? 0), 0) : `${pCounts.inTrade} / ${pCounts.all}`}</span>
+            <span className="ld-s">{tg ? `${s.telegram?.waiting ? `${s.telegram.waiting} more ${s.telegram.waiting === 1 ? "waits" : "wait"} for the entry price · ` : ""}${s.telegram?.reader.ok
+              ? `channels read ${ago(pv?.at ? pv.at - (s.telegram.reader.age_s ?? 0) : null, now)}` : "the channels are not being read now: no new trade"}` : pv ? `strategies in a paper trade · paper desk ${ago(pv.at ? pv.at - (pv.paper_age_s ?? 0) : null, now)}`
               : "the paper desk could not be read just now"}</span>
           </div>
         )}
@@ -1609,15 +1692,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           </div>
         ) : (
         <div className="ld-tile">
-          <span className="ld-k">Signals not taken</span>
+          <span className="ld-k">{tg ? "Parts not taken" : "Signals not taken"}</span>
           <span className="ld-v">{live.skipped}</span>
-          <span className="ld-s">{`${L.follow_all ? (counts.before ? `all time · of the last ${counts.all} decisions, ${counts.before} were paper trades from before their strategy joined (never copyable) and ${counts.skipped} real skips` : "skipped: closed on paper first, too big or no balance") : "skipped as late, drifted or too big"}${live.errors ? ` · ${live.errors} error${live.errors === 1 ? "" : "s"}` : ""}`}</span>
+          <span className="ld-s">{tg ? `parts of signals, each a trade of its own: not in within 10 minutes of the entry price, or no free money${live.errors ? ` · ${live.errors} error${live.errors === 1 ? "" : "s"}` : ""}` : `${L.follow_all ? (counts.before ? `all time · of the last ${counts.all} decisions, ${counts.before} were paper trades from before their strategy joined (never copyable) and ${counts.skipped} real skips` : "skipped: closed on paper first, too big or no balance") : "skipped as late, drifted or too big"}${live.errors ? ` · ${live.errors} error${live.errors === 1 ? "" : "s"}` : ""}`}</span>
         </div>
         )}
         <div className="ld-tile">
           <span className="ld-k">Delta wallet</span>
-          <span className="ld-v">{s.wallet ? usd(s.wallet.balance) : "—"}</span>
-          <span className="ld-s">{s.wallet ? `${usd(s.wallet.available)} free · read ${ago(s.wallet_at, now)}` : "read when the desk goes live"}</span>
+          <span className="ld-v">{purse ? usd(purse.balance) : "—"}</span>
+          <span className="ld-s">{purse ? `${usd(purse.available)} free · read ${ago(purseAt, now)}${tg ? ` · shared with the ${s.desk === "tg_gold" ? "Premium Gold Desk" : "Premium Crypto Desk"}` : ""}` : "read when the desk goes live"}</span>
         </div>
         {showShadow && !scope && (
           <div className="ld-tile">
@@ -1655,7 +1738,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             <div className="ld-res-days">
               <DayBlock days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
                 note={SL?.books.length ? "every strategy of this book together, with their real trades on the other books that list them: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day"
-                  : "every strategy of this desk together: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day"} />
+                  : `every ${noun(tg)} of this desk together: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day`} />
               <div className="ld-res-cal">
                 <DayCalendar days={groupDays} capital={R.peak_margin_usd || undefined} money={dollars}
                   basis={`the desk's peak margin (${usd(R.peak_margin_usd)}, its Total return basis)`} />
@@ -1704,12 +1787,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       {(s.desk === "premium_gold" || s.desk === "premium_btc" || s.desk === "premium_gold_set01") && <SizePanel s={s} onPick={canPick ? onPick : undefined} busy={!!busy || !!pickBusy} />}
 
       <h4 className="ld-h ld-h-row">
-        <span>{`The ${s.picks.length} ${sc ? sc.title : "strategies"}, real-money results`}</span>
+        <span>{tg ? (s.picks.length === 1 ? "The channel, real-money results" : `The ${s.picks.length} channels, real-money results`)
+          : `The ${s.picks.length} ${sc ? sc.title : "strategies"}, real-money results`}</span>
         {(hasPaper || s.picks.length > 1 || pName) && (
-          <span className="ld-filters" role="group" aria-label="Show strategies">
-            {(s.picks.length > 1 || pName) && <StratFilter label="Filter the strategies by name" value={pName} onChange={setPName}
+          <span className="ld-filters" role="group" aria-label={`Show ${noun(tg, 2)}`}>
+            {(s.picks.length > 1 || pName) && <StratFilter tg={tg} label={`Filter the ${noun(tg, 2)} by name`} value={pName} onChange={setPName}
               opts={optsOf(s.picks)} descOf={descOf} hayOf={hayOf} counts={false} />}
-            {hasPaper && ([["all", "All"], ["inTrade", "In a paper trade"], ["real", "With real trades"], ["waiting", "Waiting"],
+            {hasPaper && ([["all", "All"], ["inTrade", tg ? "Signal running" : "In a paper trade"], ["real", "With real trades"], ["waiting", tg ? "No signal running" : "Waiting"],
               ...(hasCfg ? [["off", "Switched off"] as [PFilter, string]] : [])] as [PFilter, string][]).map(([k, label]) => (
               <button key={k} type="button" className={`ld-fchip${pf === k ? " on" : ""}`} aria-pressed={pf === k}
                 onClick={() => setPf(k)}>{label} <span>{pfCounts[k]}</span></button>
@@ -1730,30 +1814,30 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         <div className="ld-delall">
           <button type="button" className={`ld-fchip${picking ? " on" : ""}`} aria-pressed={picking} disabled={deleting}
             onClick={() => (picking ? stopPicking() : setPicking(true))}>{picking ? "Stop selecting" : "Select several to delete"}</button>
-          <span className="ld-dim">{picking ? "Tick strategies in the Trading column. Only switched-off ones have a box; the bar below deletes what is ticked."
-            : `${free.length} switched-off ${free.length === 1 ? "strategy" : "strategies"} can be deleted.`}</span>
+          <span className="ld-dim">{picking ? `Tick ${noun(tg, 2)} in the Trading column. Only switched-off ones have a box; the bar below deletes what is ticked.`
+            : `${free.length} switched-off ${noun(tg, free.length)} can be deleted.`}</span>
         </div>
       )}
-      {together && !picking && <ComboTools store={ticks} table={stratTable} items={combo} />}
+      {together && !picking && <ComboTools store={ticks} table={stratTable} items={combo} tg={tg} />}
       {rank2 && (
-        <div className="ld-tiers" role="note" aria-label="Strategies by tier">
+        <div className="ld-tiers" role="note" aria-label={tg ? "Channels by tier" : "Strategies by tier"}>
           {TIER_KEYS.map((t) => (
-            <span key={t} className={`ld-tier ${TIERS[t].cls}`} title={TIERS[t].what}>{TIERS[t].label} <b>{tierCount[t]}</b></span>
+            <span key={t} className={`ld-tier ${TIERS[t].cls}`} title={tg ? tgWords(TIERS[t].what) : TIERS[t].what}>{TIERS[t].label} <b>{tierCount[t]}</b></span>
           ))}
           {luck && luck.luck_bar !== undefined && (
-            <span className="ld-dim">{`Luck bar: with ${luck.luck_n} strategies on this desk, the luckiest with no edge would show t ${luck.luck_bar.toFixed(2)}.`}</span>
+            <span className="ld-dim">{`Luck bar: with ${luck.luck_n} ${noun(tg, tg ? luck.luck_n : 2)} on this desk, the luckiest with no edge would show t ${luck.luck_bar.toFixed(2)}.`}</span>
           )}
         </div>
       )}
       <ScrollX className="ld-card ld-scroll">
         <table className={`ld-table ld-strats${picking ? " cmb-off" : ""}`} ref={stratTable}>
           <thead>
-            <tr>{together && <th className="cmb-c"><SelHead store={ticks} table={stratTable} /></th>}
+            <tr>{together && <th className="cmb-c"><SelHead store={ticks} table={stratTable} tg={tg} /></th>}
               {hasRank && <th title={rank2 ? "Tier first (Proven, Promising, Unproven, Likely losing), then expected R. Hover a rank for its parts; the note under the table says how."
               : "1 = most likely to make money from here (see the note under the table)"}>Rank</th>}
-              <th className="l">Strategy</th>
-              {hasCfg && <th title="ON: every new signal of this strategy becomes a real trade. OFF: none; one already open still closes at its stop, target or exit.">Trading</th>}
-              {hasCfg && <th title="Contracts a new real trade of this strategy takes">Lots</th>}
+              <th className="l">{tg ? "Channel" : "Strategy"}</th>
+              {hasCfg && <th title={`ON: every new signal of this ${noun(tg)} becomes a real trade. OFF: none; one already open still closes at its stop, target or exit.`}>Trading</th>}
+              {hasCfg && <th title={tg ? "Lots a new signal of this channel takes, shared out over its targets" : "Contracts a new real trade of this strategy takes"}>Lots</th>}
               {COL_ORDER[cols].map((g) => <Fragment key={g}>{heads[g]}</Fragment>)}</tr>
           </thead>
           <tbody>
@@ -1768,14 +1852,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
               const openN = r ? r.open : lv?.open ?? 0;
               const k = p.rank;
               const k2 = rank2 && k?.tier ? k : null;     // the research's rank (29 Nov)
-              const tip = k ? (k2 ? rankTip2(k) : rankTip(k)) : undefined;
+              const tip = k ? (tg ? tgWords(rankTip2(k)) : k2 ? rankTip2(k) : rankTip(k)) : undefined;
               const ws = k2 ? warnsOf(k2) : [];
               const c = p.cfg;
               const key = pkey(p);
               const lock = !canPick || !c || !!busy || pickBusy === key;
               const lotsNote = !canPick ? "Shown read-only: the server does not take changes yet"
                 : !oneContract ? `Not used while the desk sizes every trade by ${usd(L.risk_usd)} of risk`
-                : `${c?.contracts ?? 1} contract${(c?.contracts ?? 1) === 1 ? "" : "s"} a trade; 1 to ${c?.max ?? 1}. A trade already open keeps its size.`;
+                : `${tg ? `${plural(c?.contracts ?? 1, "lot")} a signal` : `${c?.contracts ?? 1} contract${(c?.contracts ?? 1) === 1 ? "" : "s"} a trade`}; 1 to ${c?.max ?? 1}. A trade already open keeps its size.`;
               // its cells after Lots, in the same groups as the header (29 Nov 2026, night)
               const cells: Record<ColGroup, ReactNode> = {
                 exp: hasRank ? (
@@ -1788,10 +1872,12 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         : k2.p_luck >= 0.95 ? "hi" : k2.p_luck >= 0.8 ? "mid" : "lo"}`} title={tip}>
                         {k2 && k2.p_luck !== null && k2.p_luck !== undefined ? lpct(k2.p_luck) : "—"}</td>
                       <td className="ld-need" data-need={k2?.need_n ? `of ~${needText(k2.need_n)}` : undefined}
-                        title={k2 ? (k2.need_n ? `${plural(k2.post_n, "paper trade")} since its pick; at its expected ${sr(k2.edge_r)} it needs about ${needText(k2.need_n)} to pass the luck check at 95%`
+                        title={tg ? (k2 ? tgWords(k2.need_n ? `${plural(k2.post_n, "signal")} ended since its pick; at its expected ${sr(k2.edge_r)} it needs about ${needText(k2.need_n)} to pass the luck check at 95%`
+                          : `${plural(k2.post_n, "signal")} ended since its pick; its expected R is not above zero, so no number of signals would prove it`) : undefined)
+                          : k2 ? (k2.need_n ? `${plural(k2.post_n, "paper trade")} since its pick; at its expected ${sr(k2.edge_r)} it needs about ${needText(k2.need_n)} to pass the luck check at 95%`
                           : `${plural(k2.post_n, "paper trade")} since its pick; its expected R is not above zero, so no number of trades would prove it`) : undefined}>
                         {k2 ? k2.post_n : "—"}</td>
-                      <td className="l ld-warns" title={k2 ? (ws.length ? ws.map((w) => w.say(k2)).join("\n") : "No warning, or too few trades to judge one") : undefined}>
+                      <td className="l ld-warns" title={k2 ? (ws.length ? (tg ? tgWords(ws.map((w) => w.say(k2)).join("\n")) : ws.map((w) => w.say(k2)).join("\n")) : "No warning, or too few trades to judge one") : undefined}>
                         {ws.length ? ws.map((w) => <span key={w.key} className="ld-wchip">{w.label}</span>) : <span className="ld-dim">—</span>}</td>
                       <td className={`ld-num ${tone(k2?.usd_day)}`} title={tip}>
                         {k2 && k2.usd_day !== null && k2.usd_day !== undefined
@@ -1806,14 +1892,14 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                       <td className="l">
                         {p.paper === null || p.paper === undefined ? <span className="ld-dim">—</span> : o ? (
                           <>
-                            <span className="ld-badge open">In a trade</span>{" "}
+                            <span className="ld-badge open">{tg ? "Running" : "In a trade"}</span>{" "}
                             <span className={`ld-side ${o.side > 0 ? "long" : "short"}`}>{o.side > 0 ? "Long" : "Short"}</span>
                             <div className="ld-sub">{`since ${ist(o.entry_t)} · ${o.r_now !== null ? `${rr(o.r_now)} now` : "marked at the next bar"}${p.paper.open.length > 1 ? ` · ${p.paper.open.length} open` : ""}`}</div>
                           </>
                         ) : (
                           <>
-                            <span className="ld-badge skipped">Waiting</span>
-                            <div className="ld-sub">{p.paper.last_t ? `last signal ${ist(p.paper.last_t)}` : "no paper trade yet"}</div>
+                            <span className="ld-badge skipped">{tg ? "None" : "Waiting"}</span>
+                            <div className="ld-sub">{p.paper.last_t ? `last signal ${ist(p.paper.last_t)}` : tg ? "no signal since you added it" : "no paper trade yet"}</div>
                           </>
                         )}
                       </td>
@@ -1929,7 +2015,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                           <div className="ld-sub">{p.paper.partial
                             ? (p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won, of the paper trades listed below`
                               : "no closed trade among the paper trades listed below")
-                            : p.paper.trades ? `${plural(p.paper.trades, "trade")} · ${pct(p.paper.wins, p.paper.trades)} won` : "no closed trade yet"}</div>
+                            : p.paper.trades ? `${plural(p.paper.trades, tg ? "signal" : "trade")} · ${pct(p.paper.wins, p.paper.trades)} won` : tg ? "no signal has ended yet" : "no closed trade yet"}</div>
                         </>
                       ) : <span className="ld-dim">—</span>}
                     </td>
@@ -1942,19 +2028,19 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                   {hasRank && (
                     <td className={k2 ? `ld-rk ${TIERS[k2.tier ?? "unproven"].cls}` : k ? `ld-rk ${rankCls(k)}` : "ld-dim"}
                       data-tier={k2 ? TIERS[k2.tier ?? "unproven"].label : undefined}
-                      title={tip ?? "not ranked: the paper side could not be read"}>
+                      title={tip ?? (tg ? "not ranked yet" : "not ranked: the paper side could not be read")}>
                       {k ? k.pos : "—"}</td>
                   )}
                   <td className="l ld-strat"
                     {...(isDelta && s.desk ? lbAttrs(key, { kind: "delta", desk: s.desk }, { name: p.name, market: p.product }) : {})}>
-                    <b>{p.acct}</b>{notes?.[key]?.text ? <span className="ld-note-i" role="img" aria-label="has a note" title={notes[key].text}>{NOTE_SVG}</span> : null}{" "}
-                    <span className="ld-chip">{p.product}</span>
+                    {tg ? <a className="ld-ch" href={`https://t.me/${p.acct}`} target="_blank" rel="noopener noreferrer" title="Open the channel in Telegram"><b>{p.acct}</b></a> : <b>{p.acct}</b>}{notes?.[key]?.text ? <span className="ld-note-i" role="img" aria-label="has a note" title={notes[key].text}>{NOTE_SVG}</span> : null}{" "}
+                    <span className="ld-chip">{tg && p.mkt === "CRYPTO" ? "Crypto" : p.product}</span>
                     {p.src === "gold_h1" ? <span className="ld-chip ld-chip-src">Gold Desk H1</span> : null}
                     {p.src === "gold_sf" ? <span className="ld-chip ld-chip-src">Strategy Factory</span> : null}
                     <div className="ld-sub">{p.name}</div>
                     {alsoOn ? <AlsoOnTags list={alsoOn[key]} /> : null}
                     {addTo?.length ? <DeltaAddPick strategyKey={key} mkt={p.mkt} name={p.name} targets={addTo} pagePicks={pagePicks} /> : null}
-                    {notes && onNote ? <NoteCtl note={notes[key]} max={noteMax} busy={noteBusy === key} onSave={(v) => onNote(p, v)} /> : null}
+                    {notes && onNote ? <NoteCtl note={notes[key]} max={noteMax} busy={noteBusy === key} what={noun(tg)} onSave={(v) => onNote(p, v)} /> : null}
                     {showDays ? (
                       <button type="button" className="ld-dbd"
                         title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the daily table, cumulative curve, overall figures, a projection and every real trade"
@@ -1967,7 +2053,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     <td className="ld-onoff">
                       <button type="button" role="switch" aria-checked={c?.on !== false} aria-label={`${p.acct} ${p.product} trading`}
                         className={`ld-mini${c?.on !== false ? " on" : ""}`} disabled={lock}
-                        title={c?.on !== false ? "ON: its next signal places a real order. Click to switch it OFF." : "OFF: no new real trade. Click to switch it ON."}
+                        title={c?.on !== false ? "ON: its next signal places a real order. Click to switch it OFF." : tg ? "OFF: no new real trade. Click to switch it ON: it then takes the signals posted from now on." : "OFF: no new real trade. Click to switch it ON."}
                         onClick={() => onPick?.(p, { on: c?.on === false })}>
                         <span className="ld-mini-k" aria-hidden="true" />
                         <span className="ld-mini-t">{c?.on !== false ? "On" : "Off"}</span>
@@ -1983,7 +2069,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                         <button type="button" className="ld-del ld-del-row" aria-label={`Delete ${p.acct} ${p.product} and its data`}
                           disabled={!!busy || !!pickBusy || heldHere.has(key)}
                           title={heldHere.has(key) ? "It still has a trade open on this desk: delete it once that trade has closed."
-                            : "Delete this strategy and all its data from this desk. It asks first."}
+                            : `Delete this ${noun(tg)} and all its data from this desk. It asks first.`}
                           onClick={() => onDelete?.([p])}>{pickBusy === key ? "Deleting…" : "Delete"}</button>
                       ) : null}
                     </td>
@@ -1992,7 +2078,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                     <td className="ld-lots-c">
                       <LotCtl value={c?.contracts ?? 1} max={c?.max ?? 1} disabled={lock || !oneContract} title={lotsNote}
                         onSave={(n) => onPick?.(p, { contracts: n })}
-                        money={oneContract ? (n) => lotLine(lotMoney(s, p.product, n)) : undefined} />
+                        money={oneContract ? (n) => lotLine(lotMoney(s, p.product, n), tg) : undefined} />
                     </td>
                   )}
                   {COL_ORDER[cols].map((g) => <Fragment key={g}>{cells[g]}</Fragment>)}
@@ -2003,14 +2089,15 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         </table>
         {!picksShown.length && <p className="ld-dim ld-pad">{!pName ? (sc?.best && !s.picks.length
           ? `None of the ${GROUP_NAME[sc.group]} has ${BEST_MIN_TRADES} or more closed real trades and a profit yet.`
-          : "None of these strategies is in this state right now.")
-          : picksN.length ? (isSearch(pName) ? `None of the ${who(pName)} is in this state right now.` : `${pName} is not in this state right now.`)
+          : tg && !s.picks.length ? "No channel yet. Open Telegram signals, find the channel in the Gold or Crypto tab and press “Add to live trading” under its name."
+          : `None of these ${noun(tg, 2)} is in this state right now.`)
+          : picksN.length ? (isSearch(pName) ? `None of the ${who(pName, tg)} is in this state right now.` : `${pName} is not in this state right now.`)
           : scope ? (isSearch(pName) ? `No strategy on this tab matches “${pName.slice(1)}”.` : `${pName} is not one of this tab's strategies.`)
-          : isSearch(pName) ? `No strategy on this desk matches “${pName.slice(1)}”.` : `${pName} is no longer one of this desk's strategies.`}</p>}
+          : isSearch(pName) ? `No ${noun(tg)} on this desk matches “${pName.slice(1)}”.` : `${pName} is no longer one of this desk's ${noun(tg, 2)}.`}</p>}
         <p className="ld-foot">
-          {SL ? "A strategy's figures here count its real trades on every book that lists it (6 Dec 2026), so they are "
-            + "the same in every set, and this book's boxes at the top count them the same way. " : ""}Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the strategy held at
-          one time{oneMargin ? ` (one contract at ${L.leverage}x holds about ${usd(oneMargin)} now)` : ""}; avg % /
+          {SL && !tg ? "A strategy's figures here count its real trades on every book that lists it (6 Dec 2026), so they are "
+            + "the same in every set, and this book's boxes at the top count them the same way. " : ""}Real money only, closed trades, after Delta&apos;s fees. Return % = net P&amp;L ÷ the most margin the {noun(tg)} held at
+          one time{oneMargin && !tg ? ` (one contract at ${L.leverage}x holds about ${usd(oneMargin)} now)` : ""}; avg % /
           trading day = return % ÷ trading days, the IST days on which one of its real trades closed. No t-stat under {MIN_T} trades,
           and no profit factor before a losing trade.
           {hasInv ? ` Capital invested = every real trade's margin added up so far, closed and open (each trade's contracts × its fill ÷ ${L.leverage}x); Returns = the closed trades' net P&L plus the open trades' P&L now; Return % on capital = Returns ÷ Capital invested.${fxNow ? ` Rupees at ₹${fxNow.toFixed(2)} a dollar, today's rate.` : ""}` : null}
@@ -2019,22 +2106,33 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
           <p className="ld-foot">
             {"Daily performance, Win days, Loss days and Win/Loss %: one box per IST day on which one of its real trades closed, that "
               + "day's net P&L after Delta's fees (the same days as Trading days); hovering a box also shows the day's return on the "
-              + "most margin the strategy held at one time (its Return % basis). Monthly performance is its own calendar, a month at a "
-              + "time: each day with a closed real trade shows its date and that day's return on the most margin it held on any book "
-              + "that lists it; a day without one shows only its date. Equity curve is the running total of its closed real trades' "
+              + `most margin the ${noun(tg)} held at one time (its Return % basis). Monthly performance is its own calendar, a month at a `
+              + `time: each day with a closed real trade shows its date and that day's return on the most margin it held${tg ? "" : " on any book "
+              + "that lists it"}; a day without one shows only its date. Equity curve is the running total of its closed real trades' `
               + "net P&L after fees, by IST close day, from 0 at its first real trade, the same curve as in View all details (open "
               + "trades are not in it); click it for the full curve. View all details opens its day-by-day record and "
               + `every real trade.${dd.state === "error" ? " The days could not be read just now; they are read again with the next closed trade." : ""}`}
-            <br /><DayLegend />
+            {tg && !s.picks.length ? null : <><br /><DayLegend /></>}
           </p>
         )}
         {hasRank && s.rank_method && !rank2 && (
           <p className="ld-foot">{`${s.rank_method} Hover a rank for its parts. Green = 70% or more likely positive, amber 50-70%, grey under 50%. It is an estimate from short records, not a promise.`}</p>
         )}
-        {rank2 && s.rank_method && (
+        {tg && rank2 && (
+          <p className="ld-foot">{"Rank = tier first (Proven, Promising, Unproven, Likely losing), then the expected net R a signal (R = what a signal risks at its stop), best first. No channel was "
+            + "tested on past years, so each one starts at −0.10R, and its own signals since you added it move it from there; a short record stays near the start. Below zero = Likely losing. Above zero, the luck check: how likely "
+            + "the record is better than the best that luck alone gives among these channels. Proven = 95% or more with 30 or more signals, Promising = 80% or more. Hover a rank for its parts. Many channels delete calls that lost, so the page "
+            + `counts a signal from the moment it is posted, whatever happens to the post later. Warnings never move the order: ${WARNS.map((w) => `${w.label} = ${tgWords(w.what)}`).join("; ")}. An estimate from short records, not a promise.`}</p>
+        )}
+        {!tg && rank2 && s.rank_method && (
           <p className="ld-foot">{`${s.rank_method} Hover a rank for its parts. Warnings never move the order: ${WARNS.map((w) => `${w.label} = ${w.what}`).join("; ")}. $ a day = expected R × its paper trades a day × what a trade risks at its stop at its lots now; the paper drawdown is its record's worst fall from a peak. Both are for sizing lots, not for ranking. Estimates from short records, not promises.`}</p>
         )}
-        {hasCfg && (
+        {tg && hasCfg && (
+          <p className="ld-foot">
+            {`Trading ON/OFF and Lots are each channel's own. OFF takes no new signal of that channel; a trade already open still closes at its stop, its target or when the channel says close. ON again takes only the signals posted from then on. Lots = what each new signal takes, 1 up to ${s.picks[0]?.cfg?.max ?? (s.desk === "tg_gold" ? L.lots_max?.XAUTUSD : L.lots_max?.BTCUSD) ?? 1}, shared out over its targets; a trade already open keeps its size. Switching ON and raising the lots ask you once; OFF and lowering are instant.${!oneContract ? ` Lots are not used while the desk sizes every signal by ${usd(L.risk_usd)} of risk (Trade size above).` : ""}`}
+          </p>
+        )}
+        {!tg && hasCfg && (
           <p className="ld-foot">
             {`Trading ON/OFF and Lots are each strategy's own. OFF takes no new real trade for that strategy (its open paper trades wait, so ON again copies one still open); a real trade already open still closes at its stop, its target or its strategy's exit. Lots = the contracts each new real trade takes, 1 up to ${Object.entries(L.lots_max ?? {}).map(([sym, n]) => `${n} on ${sym}`).join(", ")}; a trade already open keeps its size. Switching ON and raising the lots ask you once; OFF and lowering are instant.${!oneContract ? ` Lots are not used while the desk sizes every trade by ${usd(L.risk_usd)} of risk (Trade size above).` : ""}${!canPick ? " The server running now does not take these changes yet, so they are shown read-only." : ""}`}
           </p>
@@ -2045,23 +2143,23 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       </ScrollX>
       {together && (
         <ComboBar store={ticks} table={stratTable} items={combo} prods={(s.products ?? {}) as Prods} hidden={picking} wait={!dd.days && dd.state === "loading"}
-          tab={`${bookLabel(s.desk)}${scope ? ` · ${SCOPES[scope.key].label}` : ""}`} />
+          tg={tg} tab={`${bookLabel(s.desk)}${scope ? ` · ${SCOPES[scope.key].label}` : ""}`} />
       )}
       {picking && (
-        <div className="ld-pickbar" role="region" aria-label="Delete the selected strategies">
+        <div className="ld-pickbar" role="region" aria-label={`Delete the selected ${noun(tg, 2)}`}>
           <div className="ld-pickbar-t">
-            <b>{`${selected.length} of ${free.length} switched-off ${free.length === 1 ? "strategy" : "strategies"} selected`}</b>
+            <b>{`${selected.length} of ${free.length} switched-off ${noun(tg, free.length)} selected`}</b>
             <span role="status">{selected.length ? selected.map((p) => p.acct).join(", ")
               : pickMsg ?? "Tick them in the Trading column, or select every one shown."}</span>
           </div>
           <div className="ld-pickbar-b">
             <button type="button" className="ld-fchip" disabled={deleting || !free.length} onClick={tickShown}
-              title="Every switched-off strategy the table shows now, with its filters">Select all shown</button>
+              title={`Every switched-off ${noun(tg)} the table shows now, with its filters`}>Select all shown</button>
             <button type="button" className="ld-fchip" disabled={deleting || !selected.length} onClick={() => setTicked(new Set())}>Clear</button>
             <button type="button" className="ld-fchip" disabled={deleting} onClick={stopPicking}>Close</button>
             <button type="button" className="ld-del solid" disabled={!!busy || !!pickBusy || !selected.length}
               onClick={async () => { if (await onDelete?.(selected)) setTicked(new Set()); }}>
-              {deleting ? `Deleting ${selected.length}…` : `Delete ${selected.length || ""} ${selected.length === 1 ? "strategy" : "strategies"}`.replace("  ", " ")}</button>
+              {deleting ? `Deleting ${selected.length}…` : `Delete ${selected.length || ""} ${noun(tg, selected.length)}`.replace("  ", " ")}</button>
           </div>
         </div>
       )}
@@ -2095,12 +2193,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       {s.signals !== undefined && (
         <>
           <h4 className="ld-h ld-h-row">
-            <span>{`The strategies' paper trades, newest first, and what this desk did${scope ? ` (theirs among the desk's latest ${scope.signalsOf})` : ""}`}</span>
+            <span>{tg ? "The channels' signals, newest first, and what this desk did" : `The strategies' paper trades, newest first, and what this desk did${scope ? ` (theirs among the desk's latest ${scope.signalsOf})` : ""}`}</span>
             {s.signals ? (
-              <span className="ld-filters" role="group" aria-label="Show paper trades">
-                {(sOpts.length > 1 || sName) && <StratFilter label="Filter the paper trades by strategy" value={sName}
+              <span className="ld-filters" role="group" aria-label={tg ? "Show signals" : "Show paper trades"}>
+                {(sOpts.length > 1 || sName) && <StratFilter tg={tg} label={tg ? "Filter the signals by channel" : "Filter the paper trades by strategy"} value={sName}
                   onChange={setSName} opts={sOpts} descOf={descOf} hayOf={hayOf} />}
-                {([["all", "All"], ["copied", "Copied"], ["skipped", "Skipped"], ["not", "Not copied"]] as [SFilter, string][]).map(([k, label]) => (
+                {((tg ? [["all", "All"], ["copied", "Taken"], ["skipped", "Too late or no money"], ["not", "Not taken"]]
+                  : [["all", "All"], ["copied", "Copied"], ["skipped", "Skipped"], ["not", "Not copied"]]) as [SFilter, string][]).map(([k, label]) => (
                   <button key={k} type="button" className={`ld-fchip${sf === k ? " on" : ""}`} aria-pressed={sf === k}
                     onClick={() => setSf(k)}>{label} <span>{sCounts[k]}</span></button>
                 ))}
@@ -2108,8 +2207,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             ) : null}
           </h4>
           {s.signals === null ? (
-            <p className="ld-dim ld-empty">The paper desk could not be read just now; its trades show again on the next refresh.</p>
-          ) : sigShown.length ? (
+            <p className="ld-dim ld-empty">{tg ? "The signals could not be read just now; they show again on the next refresh."
+              : "The paper desk could not be read just now; its trades show again on the next refresh."}</p>
+          ) : tg && sigShown.length ? <TgSignals rows={sigShown} /> : sigShown.length ? (
             <div className="ld-card ld-scroll ld-log">
               <table className="ld-table ld-signals">
                 <thead>
@@ -2141,7 +2241,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 </tbody>
               </table>
             </div>
-          ) : <p className="ld-dim ld-empty">{sName ? (sigN.length ? `None of the latest paper trades of ${who(sName)} is of this kind.`
+          ) : tg ? <p className="ld-dim ld-empty">{sName || sig.length ? "No signal of this kind in the list."
+            : s.picks.length ? "No signal since you added these channels. Each new one shows here within seconds of its post, taken or not, with the reason." : "No channel is added yet."}</p>
+          : <p className="ld-dim ld-empty">{sName ? (sigN.length ? `None of the latest paper trades of ${who(sName)} is of this kind.`
             : `No paper trade of ${who(sName)} among the latest ${sig.length}.`)
             : sig.length ? "Nothing of this kind in the latest paper trades."
             : scope ? `None of the ${scope.deskName}'s latest ${scope.signalsOf} paper trades is from these strategies: the desk lists only its latest ${scope.signalsOf}.`
@@ -2153,7 +2255,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         <span>Real positions open ({openAll.length})</span>
         {openAll.length || oName ? (
           <span className="ld-filters">
-            {(oOpts.length > 1 || oName) && <StratFilter label="Filter the open positions by strategy" value={oName}
+            {(oOpts.length > 1 || oName) && <StratFilter tg={tg} label={`Filter the open positions by ${noun(tg)}`} value={oName}
               onChange={setOName} opts={oOpts} descOf={descOf} hayOf={hayOf} />}
             {openAll.length ? (
               <span className={`ld-h-aside ${tone(oName ? openShownPnl : openPnl)}`}>
@@ -2167,7 +2269,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       {s.subaccount ? <NetLine s={s} /> : null}
       {closeMsg && <div className="ld-note ld-pickmsg" role="status">{closeMsg}</div>}
       {openAll.length && !openShown.length ? (
-        <p className="ld-dim ld-empty">{isSearch(oName) ? `No real position is open now for ${who(oName)}.` : `${oName} has no real position open now.`}</p>
+        <p className="ld-dim ld-empty">{isSearch(oName) ? `No real position is open now for ${who(oName, tg)}.` : `${oName} has no real position open now.`}</p>
       ) : openAll.length ? (
         <div className="ld-pos-grid">
           {openShown.map((t) => (
@@ -2183,9 +2285,10 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 <div><dt>Filled</dt><dd>{px(t.fill)}</dd></div>
                 <div><dt>Mark</dt><dd>{px(t.mark)}</dd></div>
                 <div><dt>{t.legs && !t.legs.stop_id && t.legs.stop_app ? "Stop, app watches" : "Stop on Delta"}</dt><dd>{t.legs?.stop ?? px(t.stop)}</dd></div>
-                <div><dt>Target</dt><dd>{t.legs?.target ?? (t.target ? px(t.target) : "paper exit")}</dd></div>
+                <div><dt>Target</dt><dd>{t.legs?.target ?? (t.target ? px(t.target) : tg ? "none given" : "paper exit")}</dd></div>
                 <div><dt>Since</dt><dd>{ist(t.opened_at ?? t.created_at)}</dd></div>
               </dl>
+              {t.signal ? <div className="ld-sub">{t.signal.of > 1 ? `part ${t.signal.part} of ${t.signal.of} of its signal · ` : ""}{`posted ${ist(t.signal.posted)} · `}<PostLink url={t.signal.url} who={t.acct} /></div> : null}
               <div className="ld-sub">{t.mode === "shadow" ? "shadow · " : ""}{happened(t)}{t.book && t.book !== s.desk
                 ? ` · this strategy's trade on the ${bookLabel(t.book)}, shown here at the strategy level: close it there` : ""}</div>
               {(() => {
@@ -2223,7 +2326,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             </div>
           ))}
         </div>
-      ) : <p className="ld-dim ld-empty">Nothing open. A position opens when one of these strategies enters on the paper desk.</p>}
+      ) : <p className="ld-dim ld-empty">{tg ? "Nothing open. A position opens when a signal of one of these channels reaches its entry price." : "Nothing open. A position opens when one of these strategies enters on the paper desk."}</p>}
 
       {hist && (
         <>
@@ -2275,12 +2378,13 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
       <h4 className="ld-h ld-h-row">
         <span>{`Real-money decisions, newest first${scope ? ` (theirs among the desk's latest ${scope.recentOf})` : ""}`}</span>
         <span className="ld-filters" role="group" aria-label="Show">
-          {(dOpts.length > 1 || dName) && <StratFilter label="Filter the decisions by strategy" value={dName}
+          {(dOpts.length > 1 || dName) && <StratFilter tg={tg} label={`Filter the decisions by ${noun(tg)}`} value={dName}
             onChange={setDName} opts={dOpts} descOf={descOf} hayOf={hayOf} />}
           {([["all", "All", ""], ["real", "Trades", ""],
-            ["skipped", "Skipped", "Real signals that could not be copied: they closed on paper too fast, or the desk could not read them in time"],
+            ["skipped", "Skipped", tg ? "Signals that could not go in within 10 minutes of their entry price, or for want of free money"
+              : "Real signals that could not be copied: they closed on paper too fast, or the desk could not read them in time"],
             ["before", "Before it joined", "Paper trades from before their strategy was added to this desk, listed when it joined: never copyable, not missed"],
-            ["error", "Errors", ""]] as [Filter, string, string][]).map(([k, label, tip]) => (
+            ["error", "Errors", ""]] as [Filter, string, string][]).filter(([k]) => !(tg && k === "before")).map(([k, label, tip]) => (
             <button key={k} type="button" className={`ld-fchip${filter === k ? " on" : ""}`} aria-pressed={filter === k}
               title={tip || undefined} onClick={() => setFilter(k)}>{label} <span>{dCounts[k]}</span></button>
           ))}
@@ -2290,7 +2394,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         <div className="ld-card ld-scroll ld-log">
           <table className="ld-table">
             <thead>
-              <tr><th className="l">When (IST)</th><th className="l">Strategy</th><th>Side</th><th className="l">What happened</th>
+              <tr><th className="l">When (IST)</th><th className="l">{tg ? "Channel" : "Strategy"}</th><th>Side</th><th className="l">What happened</th>
                 <th>Contracts</th><th>In → out</th><th>Fees</th><th>P&amp;L</th></tr>
             </thead>
             <tbody>
@@ -2301,7 +2405,8 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                 return (
                   <tr key={t.id} className={t.status === "skipped" ? "ld-row-dim" : ""}>
                     <td className="l">{ist(t.created_at)}</td>
-                    <td className="l"><b>{t.acct}</b> <span className="ld-chip">{t.product}</span>{t.mode === "shadow" ? <span className="ld-chip">shadow</span> : null}</td>
+                    <td className="l"><b>{t.acct}</b> <span className="ld-chip">{t.product}</span>{t.mode === "shadow" ? <span className="ld-chip">shadow</span> : null}{t.signal
+                      ? <div className="ld-sub">{t.signal.of > 1 ? `part ${t.signal.part} of ${t.signal.of} · ` : ""}<PostLink url={t.signal.url} who={t.acct} /></div> : null}</td>
                     <td><span className={`ld-side ${t.side > 0 ? "long" : "short"}`}>{t.side > 0 ? "Long" : "Short"}</span></td>
                     <td className="l ld-why"><span className={`ld-badge ${st.cls}`}>{st.label}</span>{w ? <div className="ld-sub">{w}</div> : null}</td>
                     <td>{t.contracts ?? t.plan?.contracts ?? "—"}</td>
@@ -2314,17 +2419,17 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
             </tbody>
           </table>
         </div>
-      ) : <p className="ld-dim ld-empty">{dName ? (recentN.length ? `None of the latest decisions of ${who(dName)} is of this kind.`
-        : `No decision of ${who(dName)} among the latest ${s.recent.length}.`)
+      ) : <p className="ld-dim ld-empty">{dName ? (recentN.length ? `None of the latest decisions of ${who(dName, tg)} is of this kind.`
+        : `No decision of ${who(dName, tg)} among the latest ${s.recent.length}.`)
         : s.recent.length ? "Nothing of this kind in the latest decisions."
         : scope ? `None of the ${scope.deskName}'s latest ${scope.recentOf} decisions is from these strategies: the desk lists only its latest ${scope.recentOf}. Each strategy's own results are in the table above.`
-        : "No signal from these strategies yet."}</p>}
+        : tg ? "No signal has been decided on yet." : "No signal from these strategies yet."}</p>}
 
       <details className="ld-card ld-more-info">
         <summary>How this desk works, and its limits</summary>
         <ul className="ld-notes">
           {s.notes.map((n, i) => <li key={i}>{n}</li>)}
-          <li>{`Limits: ${oneContract ? (noCap ? "1 contract a trade, its stop at most 7% from the price" : `1 contract a trade (skipped if it would lose more than ${usd(L.risk_cap_usd)})`) : `${usd(L.risk_usd)} risk a trade`}, ${noDayStop ? "no daily stop" : `${usd(L.daily_stop_usd)} daily stop`}, at most ${usd(L.max_notional_usd)} of notional a position, ${L.leverage}x leverage, ${L.follow_all ? "every open paper trade copied however late or far (it waits while the price is not inside its stop and target, or for free margin)" : `a signal older than ${Math.round(L.max_lag_s / 60)} minutes or already ${Math.round(L.drift_frac * 100)}% of its risk away is skipped`}.`}</li>
+          {tg ? null : <li>{`Limits: ${oneContract ? (noCap ? "1 contract a trade, its stop at most 7% from the price" : `1 contract a trade (skipped if it would lose more than ${usd(L.risk_cap_usd)})`) : `${usd(L.risk_usd)} risk a trade`}, ${noDayStop ? "no daily stop" : `${usd(L.daily_stop_usd)} daily stop`}, at most ${usd(L.max_notional_usd)} of notional a position, ${L.leverage}x leverage, ${L.follow_all ? "every open paper trade copied however late or far (it waits while the price is not inside its stop and target, or for free margin)" : `a signal older than ${Math.round(L.max_lag_s / 60)} minutes or already ${Math.round(L.drift_frac * 100)}% of its risk away is skipped`}.`}</li>}
         </ul>
       </details>
 
@@ -2344,6 +2449,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
         .ld .ld-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
           background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; }
         .ld .ld-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
+        .ld a.ld-ch { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+        .ld a.ld-ch:hover, .ld a.ld-post:hover { text-decoration: underline; }
+        .ld a.ld-post { color: var(--brand); white-space: nowrap; }
         .ld .gain { color: var(--gain); }
         .ld .loss { color: var(--loss); }
         .ld .ld-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
@@ -2724,7 +2832,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
 export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, cols = "classic", fresh = false,
   alsoOn = null, addTo = null }: {
   desk?: "gold" | "crypto" | "premium_gold" | "premium_btc" | "premium_set01" | "premium_gold_set01"
-    | "premium_crypto_desk" | "premium_gold_desk"; intro?: ReactNode;
+    | "premium_crypto_desk" | "premium_gold_desk" | "tg_crypto" | "tg_gold"; intro?: ReactNode;
   // a view of the gold desk's strategies (29 Nov 2026, evening): the same desk, its routes and requests, shown for those
   // strategies only; onMain opens the desk's own tab
   scope?: ScopeKey | null; onMain?: () => void;
@@ -2759,6 +2867,7 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
   const [closeMsg, setCloseMsg] = useState<string | null>(null);      // the last close, shown over the open positions
   const [bookBusy, setBookBusy] = useState<string | null>(null);      // the trade being booked closed (3 Dec 2026)
   const notesUrl = `/api/premium-paper/live/notes/${desk}`;
+  const tg = isTg(desk);                                              // its picks are Telegram channels (1 Jan 2027)
 
   const load = useCallback(async () => {
     try {
@@ -2839,6 +2948,8 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       if (r?.ok) {
         setMsg(key === "live" ? "Live trading is ON: a real order goes to Delta for the next signal."
           : key === "flatten" ? "Every position is closed, and live trading is OFF."
+          : key === "risk" && tg ? (riskUsd === "min" ? "From the next signal, each signal takes its channel's own lots."
+            : `From the next signal, a signal loses at most ${usd(riskUsd)} at its stop, plus fees.`)
           : key === "risk" ? (riskUsd === "min" ? "From the next signal, every trade is 1 contract, the smallest order."
             : `From the next signal, a trade loses at most ${usd(riskUsd)} at its stop, plus fees.`)
           : key === "off" ? "Live trading is OFF: no new trades." : "Shadow test running: decisions are logged, nothing is sent.");
@@ -2863,7 +2974,9 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     }
   };
   const goLive = (p: string) => {
-    if (!window.confirm(`Turn live trading ON? A real order goes to Delta Exchange for every new signal of these ${s?.picks.length ?? ""} strategies.`)) return;
+    if (!window.confirm(tg ? (s?.picks.length ? `Turn live trading ON? Every signal that ${s.picks.length === 1 ? "this channel posts" : `these ${s.picks.length} channels post`} from now on becomes a real order on Delta Exchange when its entry price is reached.`
+      : "Turn live trading ON? No channel is added yet; a channel you add and switch ON in Telegram signals then trades real money on Delta Exchange.")
+      : `Turn live trading ON? A real order goes to Delta Exchange for every new signal of these ${s?.picks.length ?? ""} strategies.`)) return;
     act("live", p);
   };
   const doFlatten = (p: string) => {
@@ -2882,7 +2995,8 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     // one contract, or a lower amount, is always safe; a dollar amount above the current size asks once, since a trade
     // that hits its stop then loses more
     if (typeof r === "number" && (s?.limits.sizing === "min" || r > (s?.limits.risk_usd ?? 0))
-      && !window.confirm(`Raise the size to ${usd(r)} of risk a trade? A trade that hits its stop then loses up to ${usd(r)}.`)) return;
+      && !window.confirm(tg ? `Set the size to ${usd(r)} of risk a signal? A signal that hits its stop then loses up to ${usd(r)}, whatever its channel's lots.`
+        : `Raise the size to ${usd(r)} of risk a trade? A trade that hits its stop then loses up to ${usd(r)}.`)) return;
     act("risk", p, r);
   };
   const onRisk = (r: number | "min") => {
@@ -2910,6 +3024,8 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       if (r?.status) setS(r.status);
       if (r?.ok) {
         setPickMsg(ch.on === false ? `${ch.acct} is OFF: no new real trade (one already open still closes as usual).`
+          : ch.on === true && tg ? `${ch.acct} is ON: its signals posted from now on become real orders on Delta${r.status?.mode === "live" ? "" : ", once this desk is LIVE"}.`
+          : tg ? `${ch.acct}: ${plural(ch.contracts ?? 1, "lot")} a signal from its next signal.`
           : ch.on === true ? `${ch.acct} is ON: real orders on Delta again (a paper trade of it still open is copied at the next check).`
           : `${ch.acct}: ${ch.contracts} contract${ch.contracts === 1 ? "" : "s"} a trade from its next signal.`
             + (r.also?.length ? ` The same now on ${r.also.map((a: { desk: string }) => bookLabel(a.desk)).join(", ")}, which list it too.` : ""));
@@ -2938,7 +3054,12 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       const perMargin = recentPlan ? recentPlan.margin_usd / recentPlan.contracts : null;
       const n = change.contracts ?? cur.contracts;
       const mm = lotMoney(s, p.product, n);             // what n contracts are now, in dollars and rupees (24 Nov)
-      const text = change.on === true
+      const text = tg ? (change.on === true
+        ? `Switch ${p.acct} ON? Its signals posted from now on place real orders on Delta Exchange, ${plural(n, "lot")} a signal${mm ? ` (about ${dol(mm.value)}${inrIn(mm.value, mm.fx)})` : ""}. Nobody tested this channel on past years.`
+        : `Trade ${plural(n, "lot")} a signal on ${p.acct} with real money? `
+          + (mm ? `That is about ${dol(mm.value)}${inrIn(mm.value, mm.fx)} a signal, holding about ${dol(mm.margin)}${inrIn(mm.margin, mm.fx)} of margin. ` : "")
+          + `Each new signal then risks about ${n} times what one lot loses at its stop. A trade already open keeps its size.`)
+        : change.on === true
         ? `Switch ${p.acct} (${p.product}) ON? ${inTrade(p) ? "Its paper trade open now is copied to Delta Exchange at once, at the price then, and each"
           : "Its"} next signal places a real order on Delta Exchange, ${n} contract${n === 1 ? "" : "s"} a trade.`
         : `Trade ${n} contracts a trade on ${p.acct} (${p.product}) with real money? `
@@ -2968,11 +3089,12 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     // the strategy's trades on the other books that list it, which stay there
     const what = !trades ? "no closed real trade" : s.subaccount
       ? `${plural(trades, "closed real trade")}, ${usd(net, true)} net` : "the closed real trades made on this desk";
-    if (!window.confirm(`Delete ${one ? `${one.acct} (${one.product})` : `${ps.length} switched-off strategies`} from ${desk_}?\n\n`
+    if (!window.confirm(`Delete ${one ? `${one.acct}${tg ? "" : ` (${one.product})`}` : `${ps.length} switched-off ${noun(tg, 2)}`} from ${desk_}?\n\n`
       + (one ? "" : `${names.slice(0, 12).join(", ")}${names.length > 12 ? ` and ${names.length - 12} more` : ""}\n\n`)
       + `All data here goes too: ${what}, plus lots, notes and history. ${desk_}'s P&L, win rate and equity curve will no longer `
       + "count them, so they will differ from the money Delta shows.\n\n"
-      + (s.subaccount ? "No order is sent to Delta. Paper trades and other desks are not changed. "
+      + (tg ? "No order is sent to Delta. Telegram signals and the other desks are not changed. "
+        : s.subaccount ? "No order is sent to Delta. Paper trades and other desks are not changed. "
         : "No order is sent to Delta and paper trades are not changed. Another desk that lists "
           + `${one ? "it" : "one of them"} keeps it with its own trades, but its totals stop counting the trades made here. `
           + (s.limits.delete_hides ? "They leave the P&L & Activity Tracker too; the account's own totals there stay, as they are "
@@ -2987,7 +3109,7 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
       const gone: string[] = r?.deleted ?? [];
       const refused: { key: string; why: string }[] = r?.refused ?? [];
       if (gone.length) {
-        setPickMsg(`Deleted ${gone.length === 1 ? gone[0].split("|")[0] : `${gone.length} strategies`} from ${desk_}, with `
+        setPickMsg(`Deleted ${gone.length === 1 ? gone[0].split("|")[0] : `${gone.length} ${noun(tg, 2)}`} from ${desk_}, with `
           + `${plural(r.trades ?? 0, "closed real trade")}${r.trades ? ` (${usd(r.net_usd, true)} net)` : ""}.`
           + (refused.length ? ` Not deleted: ${refused.slice(0, 3).map((x) => x.why.replace("|", " ")).join("; ")}${refused.length > 3 ? ` and ${refused.length - 3} more` : ""}.` : ""));
         // the page's boxes, curve and labels read the desks again now
@@ -2998,7 +3120,7 @@ export default function LiveDelta({ desk = "gold", intro, scope = null, onMain, 
     } catch (e) {
       // the server may have finished though its answer was lost on the way: the desk is read again, and shows which
       setPickMsg(`No confirmation: ${e instanceof Error ? e.message : "the request failed"} The desk is being read again: a `
-        + "strategy still listed was not deleted.");
+        + `${noun(tg)} still listed was not deleted.`);
       window.dispatchEvent(new Event("delta-picks-changed"));
     } finally {
       setPickBusy(null);

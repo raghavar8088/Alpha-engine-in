@@ -13,6 +13,9 @@
 // own caution when Delta and the desk's trades differ - every action here names the desk, so the server reads and
 // changes only this sub-account - what was matched from here, the desk's equity curve and the desk itself (LiveDelta,
 // whose every request is the desk's own route).
+// 1 Jan 2027: each of the two sub-accounts is shared with a desk of Delta Live Telegram Trading (/delta-telegram). The
+// status then carries every open trade on the account (`account_open`); what Delta holds is compared with all of them, and
+// the lines below name the other desk while it has a trade there. An older server sends none: everything reads as before.
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import LiveDelta, { ago, usd, tone, px, ist, signedN, sideWord, bookConfirmText, bookedText, bookLabel,
@@ -99,13 +102,20 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
     const v = Number((s?.products?.[p] as { contract_value?: number } | undefined)?.contract_value);
     return v > 0 ? v : undefined;
   };
-  const split = s && books && !books.why ? deltaSplit(open, books.account, cvOf) : null;
+  // 1 Jan 2027: every open trade on the sub-account, the Telegram desk's too
+  const onAcct = s?.account_open ?? open;
+  const others = (s?.account_open ?? []).filter((t) => t.desk !== d.key);
+  const mates = Array.from(new Set(others.map((t) => bookLabel(t.desk))));
+  const shared = mates.length > 0;
+  const whose = shared ? `this desk's and the ${mates.join(" and the ")}'s` : "this desk's";
+  const theTrades = shared ? "the two desks' open trades" : "this desk's open trades";
+  const split = s && books && !books.why ? deltaSplit(onAcct, books.account, cvOf) : null;
   const pos = sub?.positions ?? null;
   // 9 Dec 2026 (the owner: Delta showed nothing held while this desk listed open positions): Delta keeps ONE position
-  // a coin on an account, the sum of every trade on it, so a long and a short of the same coin cancel there. This desk
-  // is the only one on its sub-account, so each coin's open trades added up are what Delta holds.
+  // a coin on an account, the sum of every trade on it, so a long and a short of the same coin cancel there. Each
+  // coin's open trades on the sub-account added up (both desks' since 1 Jan 2027) are what Delta holds.
   const nets = new Map<string, { long: number; short: number }>();
-  for (const t of open) {
+  for (const t of onAcct) {
     if (t.mode !== "live" || t.status === "entering") continue;      // not on Delta (shadow), or not yet
     const x = nets.get(t.product) ?? { long: 0, short: 0 };
     if (t.side > 0) x.long += t.contracts ?? 0;
@@ -182,7 +192,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
     const n = r.book?.length ?? 0;
     const o = r.outside;
     if (fixBusy || !window.confirm(`${d.label}'s Delta sub-account holds no ${r.product}. Book all ${n} open ${r.product} trades `
-      + `of this desk (${(r.book ?? []).map((x) => `${x.acct} ${sideWord(x.side)} ${x.contracts}`).join("; ")}) closed here, `
+      + `of ${shared ? "the two desks" : "this desk"} (${(r.book ?? []).map((x) => `${x.acct} ${sideWord(x.side)} ${x.contracts}${x.desk !== d.key ? `, ${bookLabel(x.desk)}` : ""}`).join("; ")}) closed here, `
       + `with NO order sent? Each one's own stop and target on Delta are cancelled first, and all are booked at one price: `
       + `${o ? `${px(o.avg_price)}, the ${o.side} of ${o.filled} on Delta at ${ist(o.at)} that this app did not send` : "the market's mid price now (no order that closed them was found)"}. `
       + "The server reads the sub-account again first and stops if it holds any.")) return;
@@ -197,7 +207,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
     const c = r.close;
     if (!c || fixBusy) return;
     if (!window.confirm(`Close ${c.size} ${r.product} on ${d.label}'s Delta sub-account now, with real money? It holds `
-      + `${signed(r.account)} ${r.product} and this desk's open trades come to ${signed(r.trades)}, so `
+      + `${signed(r.account)} ${r.product} and ${theTrades} come to ${signed(r.trades)}, so `
       + `${plural(c.size, "contract")} there ${c.size === 1 ? "is" : "are"} owned by no trade here. One reduce-only market `
       + `${c.side} of ${c.size} is sent: it can only reduce the position, never open one, and no trade, switch or P&L of `
       + "this desk changes. The server reads the sub-account again first and refuses if the number has changed.")) return;
@@ -212,7 +222,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
     const m = r.match;
     if (!m || fixBusy) return;
     if (!window.confirm(`${matchLabel(m, r.product)} (${d.label}'s sub-account) now, with real money? It holds `
-      + `${signed(r.account)} ${r.product} and this desk's open trades come to ${signed(r.trades)}. One market ${m.side} of ${m.size} is sent`
+      + `${signed(r.account)} ${r.product} and ${theTrades} come to ${signed(r.trades)}. One market ${m.side} of ${m.size} is sent`
       + (m.reduce_only ? ", reduce-only (it can only reduce the position)" : " (not reduce-only)")
       + `, so that it then holds ${signed(r.trades)}, exactly what the trades hold. No trade, switch or P&L of this `
       + "desk changes. The server reads the sub-account again first and refuses if the numbers have changed.")) return;
@@ -224,7 +234,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
         const after = Number(res.account_after) || 0;
         return `${res.side === "sell" ? "Sold" : "Bought"} ${res.filled} ${r.product} on Delta at ${px(Number(res.avg_price) || null)}`
           + `${res.reduce_only ? ", reduce-only" : ""}: the sub-account now holds ${signed(after)} ${r.product}`
-          + `${after === Number(res.trades) ? ", the same as this desk's trades" : ""}.`;
+          + `${after === Number(res.trades) ? `, the same as ${shared ? "the two desks'" : "this desk's"} trades` : ""}.`;
       }, r.product);
   };
   const bookTable = (r: BooksRow, rows: BookTrade[]) => (
@@ -237,7 +247,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
         <tbody>
           {rows.map((x) => (
             <tr key={`${x.desk}|${x.id}`} className={x.bookable ? "" : "dim"}>
-              <td className="l"><b>{x.acct}</b></td>
+              <td className="l"><b>{x.acct}</b>{x.desk !== d.key ? ` (${bookLabel(x.desk)})` : null}</td>
               <td className="l">
                 {x.bookable ? (
                   <button type="button" className="dlx-fix-btn" disabled={!!fixBusy}
@@ -309,22 +319,22 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
           <span className="dlx-k">Held on Delta</span>
           <span className="dlx-v dlx-v-sm">{!pos ? "—" : pos.length ? pos.map((p) => `${signed(p.size)} ${p.symbol ?? ""}`).join(" · ") : "Nothing"}</span>
           <span className="dlx-s">{!pos ? "what the sub-account holds, read every minute"
-            : same && !pos.length ? `this desk's ${legs} cancel out: Delta keeps one position a coin, their sum`
-            : same ? `this desk's ${legs}, added up (Delta keeps one position a coin) · ${pos.map((p) => `at ${px(p.entry)}`).join(" · ")}, Delta's average entry`
+            : same && !pos.length ? `${whose} ${legs} cancel out: Delta keeps one position a coin, their sum`
+            : same ? `${whose} ${legs}, added up (Delta keeps one position a coin) · ${pos.map((p) => `at ${px(p.entry)}`).join(" · ")}, Delta's average entry`
             : pos.length ? `${pos.map((p) => `${p.symbol ?? ""} at ${px(p.entry)}`).join(" · ")} (Delta's average entry)`
               : "no open position on this sub-account"}</span>
         </div>
         <div className="dlx-stat">
           <span className="dlx-k">Open now</span>
           <span className={`dlx-v ${open.length ? tone(openPnl) : ""}`}>{!s ? "—" : open.length ? usd(openPnl, true) : "0"}</span>
-          <span className="dlx-s">{`${plural(open.length, "position")} of this desk${same ? ` (${legs}): on Delta one position a coin, ${netText}` : ""}`}</span>
+          <span className="dlx-s">{`${plural(open.length, "position")} of this desk${shared ? ` · ${others.length} more of the ${mates.join(" and the ")} on this sub-account` : same ? ` (${legs}): on Delta one position a coin, ${netText}` : ""}`}</span>
         </div>
         <div className="dlx-stat">
           <span className="dlx-k">On Delta, unrealized</span>
-          <span className={`dlx-v ${split && open.length ? tone(unreal) : ""}`}>{!open.length ? "0" : unreal !== null ? usd(unreal, true) : "—"}</span>
-          <span className="dlx-s">{!open.length ? "nothing open on Delta" : split
-            ? `${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees: the three add up to Open now`
-            : "shown while the sub-account matches the desk's trades"}</span>
+          <span className={`dlx-v ${split && onAcct.length ? tone(unreal) : ""}`}>{!onAcct.length ? "0" : unreal !== null ? usd(unreal, true) : "—"}</span>
+          <span className="dlx-s">{!onAcct.length ? "nothing open on Delta" : split
+            ? `${usd(split.realised, true)} already realized · ${usd(-split.fees, true)} fees: the three add up to ${shared ? "both desks' open P&L" : "Open now"}`
+            : `shown while the sub-account matches ${shared ? "the two desks'" : "the desk's"} trades`}</span>
         </div>
       </section>
 
@@ -351,10 +361,10 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
               const grows = r.account === 0 || Math.sign(r.account) === mSign;
               return (
                 <li key={r.product}>
-                  <b>{r.product}</b>: the sub-account holds <b>{signed(r.account)}</b> contracts, the desk&apos;s open trades{" "}
+                  <b>{r.product}</b>: the sub-account holds <b>{signed(r.account)}</b> contracts, {shared ? "the two desks'" : "the desk's"} open trades{" "}
                   <b>{signed(r.trades)}</b>
                   {r.desks.length
-                    ? ` (${r.desks.map((x) => `${signed(x.net)} in ${plural(x.trades, "trade")}`).join(", ")})`
+                    ? ` (${r.desks.map((x) => `${shared ? `${bookLabel(x.desk)} ` : ""}${signed(x.net)} in ${plural(x.trades, "trade")}`).join(", ")})`
                     : " (no open trade)"}
                   {`, since ${ago(r.since, now)}.`}
                   {!canFix ? (
@@ -432,7 +442,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
                         {`Open on Delta, owned by no trade here: ${unmanaged} ${sideWord(r.unmanaged_side)} ${r.product}`}
                       </div>
                       <p className="dlx-fix-p">
-                        {`The sub-account holds ${plural(unmanaged, "contract")} beyond this desk's open trades: closed in this app or placed by hand, but still open on Delta. Close them on Delta: one reduce-only market ${r.close.side} of ${r.close.size}, which can only reduce the position, never open one; no trade, switch or P&L of this desk changes. Left as it is, the sub-account keeps them after every trade here has closed.`}
+                        {`The sub-account holds ${plural(unmanaged, "contract")} beyond ${theTrades}: closed in this app or placed by hand, but still open on Delta. Close them on Delta: one reduce-only market ${r.close.side} of ${r.close.size}, which can only reduce the position, never open one; no trade, switch or P&L of this desk changes. Left as it is, the sub-account keeps them after every trade here has closed.`}
                         {!sure && nBook ? ` If one of the ${bkSide} trades above was closed on Delta, book it first: this number then drops by its contracts.` : ""}
                       </p>
                       <button type="button" className="dlx-fix-btn dlx-fix-order" disabled={!!fixBusy} onClick={() => closeOnDelta(r)}>
@@ -514,7 +524,7 @@ export default function SubDesk({ d, s, err, now, reload }: { d: SubDeskDef; s: 
           {"Its own sub-account: the desk reads and trades only the Delta sub-account whose API key is in its own key file on "
             + "the server (never in the repository). Before it switches ON, the server checks that key: it refuses when the "
             + "key is the one of the account the bitcoin and gold desks trade, or reads that same Delta account. The other "
-            + "desks never read or trade this sub-account, and this desk never reads or trades theirs. Switching ON sets "
+            + `desks never read or trade this sub-account${s?.account_open ? `, except the ${d.gold ? "Telegram Gold Desk" : "Telegram Crypto Desk"} (Delta Live Telegram Trading, 1 Jan 2027), which shares this account and its money with trades, lots and a switch of its own` : ""}, and this desk never reads or trades theirs. Switching ON sets `
             + "the leverage of its products on the sub-account to 10x, as on the other desks."}
         </p>
         <p>

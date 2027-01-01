@@ -132,6 +132,10 @@ export function publishSnapshot(snap: ModuleSwitches) {
   publish(fromSnapshot(snap));
 }
 
+/** Pages of a module that the server's list does not name yet: Delta Live Telegram Trading runs inside Delta Exchange Live
+ *  Trading's engine (1 Jan 2027), so that module's switch stops its new entries too. */
+const EXTRA_PAGES: Record<string, string[]> = { delta_live: ["/delta-telegram"] };
+
 /** Module keys whose page is this browser path. Shared app-wide services are left out of
  *  page headers - they have no page of their own and belong to Main Control. */
 export function modulesForPath(map: ModuleStatusMap, pathname: string): string[] {
@@ -139,7 +143,7 @@ export function modulesForPath(map: ModuleStatusMap, pathname: string): string[]
   const out: string[] = [];
   for (const [key, m] of Object.entries(map.modules)) {
     if (m.shared && m.group === "System") continue;
-    const pages = [m.href, ...(m.hrefs ?? [])].filter(Boolean);
+    const pages = [m.href, ...(m.hrefs ?? []), ...(EXTRA_PAGES[key] ?? [])].filter(Boolean);
     if (pages.some((h) => path === h || path.startsWith(h.replace(/\/+$/, "") + "/"))) out.push(key);
   }
   return out;

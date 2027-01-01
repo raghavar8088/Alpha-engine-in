@@ -11,10 +11,11 @@
 // days, and every real trade of theirs in one list. READ ONLY: nothing here can switch, size, close or delete anything (the
 // red "Select several to delete" of the same tables is apart, and only one of the two shows its boxes at a time).
 // The figures are combine.ts's; the only new reads are the ticked strategies' trades (the route View all details uses).
+// 1 Jan 2027: Delta Live Telegram Trading's two desks have the same view; there the rows are Telegram channels (`tg`).
 import { memo, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore,
   type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { bookLabel, ist, spct, tone, usd } from "../premium-strategies/LiveDelta";
+import { bookLabel, isTg, ist, spct, tone, usd } from "../premium-strategies/LiveDelta";
 import { DayBlock, DayCalendar } from "../premium-strategies/dailyStrip";
 import { EquitySpark } from "../premium-strategies/EquitySpark";
 import { loadRealRows, type RealTrade } from "../premium-strategies/deltaDays";
@@ -90,7 +91,7 @@ export const SelBox = memo(function SelBox({ store, id, label }: { store: SelSto
  *  hide rows in the page only, so the rows shown are read from it: after a tick, and when a filter hides or brings back
  *  rows. Its mark tells the app-wide sorter that this column does not sort (a click there would sort by nothing), and the
  *  filter bar passes over a head without a name. */
-export function SelHead({ store, table }: { store: SelStore; table: RefObject<HTMLTableElement | null> }) {
+export function SelHead({ store, table, tg = false }: { store: SelStore; table: RefObject<HTMLTableElement | null>; tg?: boolean }) {
   const sel = useSel(store);
   const box = useRef<HTMLInputElement>(null);
   const [mark, setMark] = useState<"none" | "some" | "all">("none");
@@ -116,19 +117,20 @@ export function SelHead({ store, table }: { store: SelStore; table: RefObject<HT
   return (
     <>
       <span className="cmb-nosort" data-sort-mark="" aria-hidden="true" />
-      <label className="cmb-box" title="Tick every strategy the table shows now, with its filters">
-        <input ref={box} type="checkbox" checked={mark === "all"} aria-label="Select every strategy shown for the combined view" onChange={flip} />
+      <label className="cmb-box" title={`Tick every ${tg ? "channel" : "strategy"} the table shows now, with its filters`}>
+        <input ref={box} type="checkbox" checked={mark === "all"} aria-label={`Select every ${tg ? "channel" : "strategy"} shown for the combined view`} onChange={flip} />
       </label>
     </>
   );
 }
 
 const plural = (n: number, w: string, ws = `${w}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? w : ws}`;
-const strategies = (n: number) => plural(n, "strategy", "strategies");
+const strategies = (n: number, tg = false) => (tg ? plural(n, "channel") : plural(n, "strategy", "strategies"));
 const rate = (w: number, n: number) => (n ? `${((100 * w) / n).toFixed(1)}%` : "—");
 
 /** The line above the table: what ticking does, and a group ticked in one click, of the rows the table shows now. */
-export function ComboTools({ store, table, items }: { store: SelStore; table: RefObject<HTMLTableElement | null>; items: ComboItem[] }) {
+export function ComboTools({ store, table, items, tg = false }: { store: SelStore; table: RefObject<HTMLTableElement | null>; items: ComboItem[]; tg?: boolean }) {
+  const all = tg ? "channels" : "strategies";
   const [empty, setEmpty] = useState(false);
   const pick = (of: (xs: ComboItem[]) => ComboItem[]) => {
     const shown = new Set(shownIds(table.current));
@@ -139,9 +141,9 @@ export function ComboTools({ store, table, items }: { store: SelStore; table: Re
   const top = (n: number) => () => pick((xs) => xs.filter((x) => x.res?.trades).sort(byNet).slice(0, n));
   return (
     <div className="cmb-tools">
-      <span className="cmb-tools-t"><b>See strategies together</b>
-        <span role="status">{empty ? " None of the strategies shown fits that." : " Tick them in the first column: their days, equity curve and trades are added up, only theirs."}</span></span>
-      <span className="cmb-quick" role="group" aria-label="Tick a group of the strategies shown">
+      <span className="cmb-tools-t"><b>{`See ${all} together`}</b>
+        <span role="status">{empty ? ` None of the ${all} shown fits that.` : " Tick them in the first column: their days, equity curve and trades are added up, only theirs."}</span></span>
+      <span className="cmb-quick" role="group" aria-label={`Tick a group of the ${all} shown`}>
         <button type="button" className="cmb-chip" onClick={top(5)} title="The 5 with the most net profit so far, of the rows the table shows now">Top 5 by profit</button>
         <button type="button" className="cmb-chip" onClick={top(10)} title="The 10 with the most net profit so far, of the rows the table shows now">Top 10 by profit</button>
         <button type="button" className="cmb-chip" onClick={() => pick((xs) => xs.filter((x) => (x.res?.trades ?? 0) > 0 && (x.res?.net_usd ?? 0) > 0))}
@@ -154,7 +156,9 @@ export function ComboTools({ store, table, items }: { store: SelStore; table: Re
 }
 
 /** The bar under the table, on screen while something is ticked, and the combined view it opens. */
-export function ComboBar({ store, table, items, prods, tab, wait = false, hidden = false }: {
+export function ComboBar({ store, table, items, prods, tab, wait = false, hidden = false, tg = false }: {
+  /** the rows are Telegram channels (1 Jan 2027) */
+  tg?: boolean;
   store: SelStore;
   table: RefObject<HTMLTableElement | null>;
   /** every strategy of the table, each once */
@@ -179,16 +183,16 @@ export function ComboBar({ store, table, items, prods, tab, wait = false, hidden
     <>
       <ComboStyles />
       {n > 0 && !hidden ? (
-        <div className="cmb-bar" role="region" aria-label="The selected strategies together">
+        <div className="cmb-bar" role="region" aria-label={`The selected ${tg ? "channels" : "strategies"} together`}>
           <div className="cmb-bar-t">
-            <b role="status">{`${strategies(n)} selected`}</b>
+            <b role="status">{`${strategies(n, tg)} selected`}</b>
             <span>{picked.map((x) => x.acct).join(", ")}</span>
           </div>
           <div className="cmb-bar-f">
             {sum.trades ? (
               <>
                 {sum.days.length ? (
-                  <EquitySpark id="selection" label={`${strategies(n)} together`} days={sum.days} money={dollars} onOpen={show}
+                  <EquitySpark id="selection" label={`${strategies(n, tg)} together`} days={sum.days} money={dollars} onOpen={show}
                     start={sum.startedAt ? new Date((sum.startedAt + 19800) * 1000).toISOString().slice(0, 10) : null} />
                 ) : null}
                 <span className="cmb-bar-n">
@@ -202,14 +206,14 @@ export function ComboBar({ store, table, items, prods, tab, wait = false, hidden
           </div>
           <div className="cmb-bar-b">
             <button type="button" className="cmb-chip cmb-bar-all" onClick={() => store.set([...store.get(), ...shownIds(table.current)])}
-              title="Every strategy the table shows now, with its filters">Select all shown</button>
+              title={`Every ${tg ? "channel" : "strategy"} the table shows now, with its filters`}>Select all shown</button>
             <button type="button" className="cmb-chip" onClick={() => store.set([])}>Clear</button>
             <button type="button" ref={opener} className="cmb-go" onClick={show}>See them together</button>
           </div>
         </div>
       ) : null}
       {open && typeof document !== "undefined"
-        ? createPortal(<ComboView store={store} items={items} prods={prods} tab={tab} wait={wait} onClose={close} />, document.body) : null}
+        ? createPortal(<ComboView store={store} items={items} prods={prods} tab={tab} wait={wait} tg={tg} onClose={close} />, document.body) : null}
     </>
   );
 }
@@ -221,11 +225,12 @@ export function ComboBar({ store, table, items, prods, tab, wait = false, hidden
 // big selection is read only when the owner asks for it. A strategy is read again once it has closed a trade since.
 const SUB_ACCOUNTS = new Set(["premium_crypto_desk", "premium_gold_desk"]);
 const SMALL_BOOK = "premium_set01";
-const askOf = (x: ComboItem) => (SUB_ACCOUNTS.has(x.desk) ? x.desk : SMALL_BOOK);
+const own = (k: string) => SUB_ACCOUNTS.has(k) || isTg(k);    // a desk whose trades are asked from itself
+const askOf = (x: ComboItem) => (own(x.desk) ? x.desk : SMALL_BOOK);
 const PARALLEL = 2;
 const AUTO = 40;               // up to this many ticked strategies' trades are read at once; more, with the button
 const read = new Map<string, { n: number; rows: RealTrade[] }>();
-const cacheKey = (x: ComboItem) => `${SUB_ACCOUNTS.has(x.desk) ? x.desk : "main"}|${x.key}`;
+const cacheKey = (x: ComboItem) => `${own(x.desk) ? x.desk : "main"}|${x.key}`;
 
 async function rowsOf(ask: string, desk: string, key: string): Promise<RealTrade[]> {
   try { return await loadRealRows(ask, key); } catch { /* a dropped connection, a busy server, a book that is gone */ }
@@ -305,8 +310,9 @@ const shortHash = (xs: string[]) => {
   return (h >>> 0).toString(36);
 };
 
-function ComboView({ store, items, prods, tab, wait, onClose }: { store: SelStore; items: ComboItem[]; prods: Prods; tab: string;
-  wait: boolean; onClose: () => void }) {
+function ComboView({ store, items, prods, tab, wait, tg, onClose }: { store: SelStore; items: ComboItem[]; prods: Prods; tab: string;
+  wait: boolean; tg: boolean; onClose: () => void }) {
+  const one = tg ? "channel" : "strategy", many = tg ? "channels" : "strategies";
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -328,7 +334,7 @@ function ComboView({ store, items, prods, tab, wait, onClose }: { store: SelStor
   const list = useMemo(() => (ready ? tradesOf(picked, trades.rows, prods) : []), [ready, picked, trades.rows, prods]);
   const timed = useMemo(() => (ready && sum.trades ? timedOf(list, sum.net, Date.now() / 1000) : null), [ready, list, sum]);
   const n = picked.length;
-  const them = n === 1 ? "this strategy" : `these ${n} strategies`;
+  const them = n === 1 ? `this ${one}` : `these ${n} ${many}`;
   const cap = timed && timed.peak > 0 ? timed.peak : undefined;
   const capText = `the most margin ${them} held at one time${n === 1 ? "" : " together"} (${usd(cap ?? null)})`;
   const kind = useMemo<EqKind>(() => ({ ...DELTA_KIND, returnTip: (b) => (b
@@ -348,13 +354,13 @@ function ComboView({ store, items, prods, tab, wait, onClose }: { store: SelStor
 
   return (
     <div className="cmb-back" data-lbf-off="" onClick={onClose} role="presentation">
-      <div className="cmb-view" ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${strategies(n)} together`}
+      <div className="cmb-view" ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${strategies(n, tg)} together`}
         onClick={(e) => e.stopPropagation()}>
         <header className="cmb-head">
-          <h3>{n ? `${strategies(n)} together` : "No strategy ticked"}</h3>
+          <h3>{n ? `${strategies(n, tg)} together` : `No ${one} ticked`}</h3>
           <button type="button" className="cmb-chip" onClick={onClose}>Close</button>
         </header>
-        <p className="cmb-sub">{`${tab} · real money on Delta Exchange, after Delta's fees · only the strategies you ticked`}</p>
+        <p className="cmb-sub">{`${tab} · real money on Delta Exchange, after Delta's fees · only the ${many} you ticked`}</p>
 
         {n && sum.trades ? (
           <p className="cmb-lead">
@@ -372,46 +378,46 @@ function ComboView({ store, items, prods, tab, wait, onClose }: { store: SelStor
         <div className="cmb-two">
           <div className="cmb-curve">
             {n ? (
-              <EquityCurve title={`Equity · ${n === 1 ? picked[0].acct : `${n} strategies together`}`} series={series} kind={kind} wait={wait}
+              <EquityCurve title={`Equity · ${n === 1 ? picked[0].acct : `${n} ${many} together`}`} series={series} kind={kind} wait={wait}
                 plotNote={`Cumulative net P&L of ${them} only (USD)`} basis={`the closed real trades of ${them} only`} />
-            ) : <p className="cmb-none">Tick at least one strategy in the list to see its curve, days and trades.</p>}
+            ) : <p className="cmb-none">{`Tick at least one ${one} in the list to see its curve, days and trades.`}</p>}
           </div>
           <div className="cmb-side"><WhoPays listed={listed} ticks={ticks} net={sum.net} store={store} /></div>
         </div>
 
         {n ? (
           <>
-            {n < all.n ? <Beside sum={sum} all={all} /> : null}
+            {n < all.n ? <Beside sum={sum} all={all} head={tg ? "Channels" : "Strategies"} /> : null}
             {sum.days.length ? (
               <div className="cmb-two cmb-days">
                 <section className="cmb-card">
                   <DayBlock days={sum.days} capital={cap} money={dollars}
-                    note={`${n === 1 ? "this strategy" : `the ${n} strategies together`}: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day`} />
+                    note={`${n === 1 ? `this ${one}` : `the ${n} ${many} together`}: one box per IST day a real trade closed, net of Delta's fees; hover a box for its day`} />
                   <div className="cmb-cal"><DayCalendar days={sum.days} capital={cap} money={dollars} basis={capText} /></div>
                 </section>
                 <DayTable rows={rows} cap={cap} many={n > 1} />
               </div>
             ) : wait ? <p className="cmb-none">Reading their days…</p> : null}
-            {ready ? <TradeList trades={list} />
+            {ready ? <TradeList trades={list} tg={tg} />
               : (
                 <section className="cmb-card cmb-wait" role="status">
                   <h4>Their real trades in one list</h4>
                   {listed.length > AUTO && !big ? (
                     <>
-                      <p>{`${plural(sum.trades, "closed trade")} of ${strategies(n)}. So many are read only when you ask, to keep the trading server free. The return and the drawdown trade by trade come with them.`}</p>
+                      <p>{`${plural(sum.trades, "closed trade")} of ${strategies(n, tg)}. So many are read only when you ask, to keep the trading server free. The return and the drawdown trade by trade come with them.`}</p>
                       <button type="button" className="cmb-go" onClick={() => setBig(true)}>Read their trades</button>
                     </>
                   ) : trades.failed ? (
                     <>
-                      <p>{`The trades of ${strategies(trades.failed)} could not be read just now.`}</p>
+                      <p>{`The trades of ${strategies(trades.failed, tg)} could not be read just now.`}</p>
                       <button type="button" className="cmb-chip" onClick={trades.again}>Try again</button>
                     </>
-                  ) : <p>{`Reading their trades: ${strategies(trades.left)} to go…`}</p>}
+                  ) : <p>{`Reading their trades: ${strategies(trades.left, tg)} to go…`}</p>}
                 </section>
               )}
             <p className="cmb-foot">
               {"Every figure is counted as the desk's own boxes count it: closed real trades, after Delta's fees, on the IST day they closed. "
-                + "A strategy on two books of the main account is counted once. Return % is the net P&L ÷ the most margin the ticked strategies held at one time. "
+                + (tg ? "" : "A strategy on two books of the main account is counted once. ") + `Return % is the net P&L ÷ the most margin the ticked ${many} held at one time. `
                 + "These are past results: picking the past winners always looks better than what follows."}
             </p>
           </>
@@ -467,7 +473,7 @@ function WhoPays({ listed, ticks, net, store }: { listed: ComboItem[]; ticks: Re
 }
 
 /** The ticked ones' figures beside those of every strategy of the tab. */
-function Beside({ sum, all }: { sum: ComboSum; all: ComboSum }) {
+function Beside({ sum, all, head }: { sum: ComboSum; all: ComboSum; head: string }) {
   const line = (k: string, s: ComboSum, cls: string) => {
     const d = s.days.length;
     return (
@@ -491,7 +497,7 @@ function Beside({ sum, all }: { sum: ComboSum; all: ComboSum }) {
       <h4>{`The ${sum.n} ticked, beside all ${all.n} of this tab`}</h4>
       <div className="cmb-x">
         <table className="cmb-t cmb-t-two">
-          <thead><tr>{["Strategies", "Net P&L", "Trades", "Trades won", "Win days", "Loss days", "Days won", "A trading day", "Best day", "Worst day", "Deepest fall"].map((k) => (
+          <thead><tr>{[head, "Net P&L", "Trades", "Trades won", "Win days", "Loss days", "Days won", "A trading day", "Best day", "Worst day", "Deepest fall"].map((k) => (
             <th key={k} title={k === "Deepest fall" ? "The deepest fall of the running total from its peak, at day ends" : k === "A trading day" ? "Net P&L ÷ the days a trade closed" : undefined}>
               {k}<span data-sort-mark="" hidden /></th>))}</tr></thead>
           <tbody>
@@ -543,7 +549,7 @@ type Show = "all" | "won" | "lost" | "open";
 const PAGE = 100;
 /** Every real trade of theirs in one list, the latest first. It sorts itself (a head's hidden mark tells the app-wide sorter
  *  so): that one orders the rows on the page, and here only a page of them is drawn. */
-function TradeList({ trades }: { trades: ComboTrade[] }) {
+function TradeList({ trades, tg }: { trades: ComboTrade[]; tg: boolean }) {
   const [show, setShow] = useState<Show>("all");
   const [sort, setSort] = useState<{ k: string; dir: 1 | -1 }>({ k: "closed", dir: -1 });
   const [n, setN] = useState(PAGE);
@@ -553,7 +559,7 @@ function TradeList({ trades }: { trades: ComboTrade[] }) {
   const cols: Col[] = [
     { k: "closed", label: "Closed (IST)", l: true, v: (t) => (t.open ? Infinity : t.closed) },
     { k: "opened", label: "Opened (IST)", l: true, v: (t) => t.opened },
-    { k: "acct", label: "Strategy", l: true, v: (t) => t.acct },
+    { k: "acct", label: tg ? "Channel" : "Strategy", l: true, v: (t) => t.acct },
     ...(books ? [{ k: "book", label: "Desk", l: true, v: (t: ComboTrade) => bookLabel(t.book) }] : []),
     { k: "side", label: "Side", l: true, v: (t) => t.side },
     { k: "contracts", label: "Contracts", v: (t) => t.contracts },
@@ -561,7 +567,7 @@ function TradeList({ trades }: { trades: ComboTrade[] }) {
     { k: "exit", label: "Exit / now ($)", tip: "A closed trade's exit price, an open one's price now", v: (t) => t.exit },
     { k: "pnl", label: "Net P&L", tip: "After Delta's fees; an open trade's is its P&L now", v: (t) => t.pnl },
     { k: "fees", label: "Fees", tip: "Delta's fees, already in the net P&L", v: (t) => t.fees },
-    { k: "run", label: "Running total", tip: "The ticked strategies' net P&L from the start through this trade", v: (t) => t.run },
+    { k: "run", label: "Running total", tip: `The ticked ${tg ? "channels" : "strategies"}' net P&L from the start through this trade`, v: (t) => t.run },
     { k: "why", label: "Why it closed", l: true, v: (t) => (t.open ? "Open" : whyOf(t.reason)) },
   ];
   const col = cols.find((c) => c.k === sort.k) ?? cols[0];
