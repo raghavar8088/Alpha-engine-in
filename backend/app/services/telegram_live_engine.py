@@ -6,8 +6,9 @@ will come from the channels"). Four public channels, each with its own On/Off sw
 
 WHERE THE CALLS COME FROM. Each channel's public web page (t.me/s/<name>), read every few seconds in market hours.
 telegram_live_reader turns a post into a call: contract, entry, targets, stop loss. It is strict: a post that is not
-clear is shown on the page with the reason and never traded. Nothing of a call is invented here: no stop loss in the
-post means there is none. When the channel edits a post, its new text counts: a waiting call follows it, an order that is
+clear is shown on the page with the reason and never traded. Nothing of a call is invented here but one thing, on the
+owner's word of 1 Jan 2027: a call without a stop loss gets one, DESK_STOP (30%) under the price it was really bought at.
+When the channel edits a post, its new text counts: a waiting call follows it, an order that is
 not filled yet is cancelled when another contract is meant now, and what is already bought stays, with a warning. A newer
 post for the same contract takes the place of one that still waits; is the newer one deleted, or corrected to another
 contract, the older one waits again. Nothing is bought while a post is missing on the page or shows other words than the
@@ -29,7 +30,8 @@ AM), later only at L or cheaper. Never more than 5% above L and never more than 
 (MAX_ABOVE, entry_cap): the order's own limit stays under it. Only a book with a buyer and a seller gives a price.
 
 EXIT. The lots are spread over the first targets (1 lot: target 1; 2 lots: targets 1 and 2; 5 lots, 3 targets: 2, 2, 1).
-The stop loss of the call, or a newer one the channel posts as an answer to it, sells what is left. So do the channel's
+The stop loss of the call, or a newer one the channel posts as an answer to it, sells what is left; until there is one,
+this desk's own at 30% under the buying price (the channel's takes its place, also when it is lower). So do the channel's
 own "book profit / exit" message (when that switch is on), the owner's Close, and 3:12 PM (SQUARE_OFF_HHMM). All
 positions are INTRADAY: Angel itself closes what is left at 3:20 PM.
 
@@ -93,10 +95,10 @@ class Channel:
 CHANNELS: tuple[Channel, ...] = (
     Channel("MARKET_STOCK_OPTION", "Stock Market Learning",
             "About one call a day: mostly SENSEX, some NIFTY and Bank Nifty options",
-            "Most of its calls have no stop loss: the whole premium of a trade can be lost."),
+            "Most of its calls have no stop loss: those are sold 30% below the buying price."),
     Channel("SMOC_Trading", "SHARE MARKET OPTION CALLS",
             "Two or three calls a week: NIFTY, SENSEX and Bank Nifty options",
-            "It keeps the stop loss for its paying members: the whole premium of a trade can be lost."),
+            "It keeps the stop loss for its paying members: its calls are sold 30% below the buying price."),
     Channel("Buls7", "STOCK EXPERT",
             "About one call a day, at 9:15 to 9:45 AM: options on single shares, with a stop loss"),
     Channel("OfficialHDFCSKY", "HDFC SKY",
@@ -120,6 +122,7 @@ ENTRY_CUTOFF_HHMM = "15:00"
 SQUARE_OFF_HHMM = "15:12"
 EXIT_LAST_HHMM = "15:18"                          # no exit order after this: Angel squares F&O intraday off at 15:20
 MAX_ABOVE = 0.05                                  # never more than this above the call's price
+DESK_STOP = 0.30                                  # a call without a stop loss: sold this much below the buying price (the owner, 1 Jan 2027)
 FIRST_LOOK_S = 120.0                              # an "at" call is taken at the market for this long after it was seen
 EDIT_MAX_AGE_S = 1800.0                           # an unclear post that is corrected later than this stays refused
 MAX_TRIES = 3                                     # entry orders for one call (each only after the last one did not fill)
@@ -1350,12 +1353,15 @@ async def _opened(p: dict, e: dict, filled: int, avg: float) -> None:
     lots = max(1, filled // lot)
     parts = _parts(lots, targets, lot)
     parts[-1]["qty"] += filled - lots * lot       # never a quantity that no part sells
+    own = {} if p.get("stop") else {"stop": _tick_round(price * (1 - DESK_STOP), p["contract"]["tick_size"], up=True), "stop_source": "desk"}
     await _save(p, entry=e, status="OPEN", qty_open=int(filled), qty=int(filled), lots=lots, entry_price=round(price, 2),
                 entry_basis="Angel's average fill" if avg else "the order's limit (Angel showed no average)",
-                filled_at=_now(), premium=round(price * filled, 2), parts=parts,
+                filled_at=_now(), premium=round(price * filled, 2), parts=parts, **own,
                 **({"desk_note": f"bought although {p['call_gone']}: the order was filled before it could be cancelled"}
                    if p.get("call_gone") else {}))
     await _event("filled", position_id=p["_id"], qty=int(filled), price=round(price, 2), order_id=e.get("order_id"))
+    if own:
+        await _event("desk_stop", position_id=p["_id"], stop=own["stop"])
 
 
 async def _void(p: dict, e: dict, why: str, final: bool) -> None:
@@ -2258,7 +2264,7 @@ async def summary() -> dict:
         "desk": {"main_control_on": mc_on, "now_ist": now.isoformat(), "session": list(SESSION),
                  "in_session": trading_day and SESSION[0] <= hhmm <= SESSION[1], "trading_day": trading_day,
                  "entry_cutoff": ENTRY_CUTOFF_HHMM, "square_off": SQUARE_OFF_HHMM, "exit_last": EXIT_LAST_HHMM,
-                 "order_type": ORDER_TYPE, "product": PRODUCT, "max_lots": MAX_LOTS, "max_above_pct": round(MAX_ABOVE * 100),
+                 "order_type": ORDER_TYPE, "product": PRODUCT, "max_lots": MAX_LOTS, "max_above_pct": round(MAX_ABOVE * 100), "desk_stop_pct": round(DESK_STOP * 100),
                  "tick_s": TICK_S, "read_on_s": READ_ON_S, "read_off_s": READ_OFF_S,
                  "angel_configured": angel_client.configured(), "last_tick": _last_tick.get("at"),
                  "last_notes": (_last_tick.get("entries") or {}).get("notes") or [],

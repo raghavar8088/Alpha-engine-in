@@ -2,7 +2,8 @@
 
 // Telegram Live Trading Indian Option (1 Jan 2027, the owner's ask: "take same ui copy of the Indian Market Option Live
 // Trading module"): REAL MONEY on Angel One. The option-buying calls of four public Telegram channels become real orders;
-// entry, targets and stop loss come only from the channel's own post. Each channel has its own switch and lots and starts
+// entry, targets and stop loss come from the channel's own post (no stop loss in it: 30% below the buying price, the
+// owner's word of 1 Jan 2027). Each channel has its own switch and lots and starts
 // OFF. Backend: app/services/telegram_live_engine.py, /api/telegram-live.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -159,7 +160,7 @@ function callState(c: Call, p: Position | undefined): { text: string; cls: strin
 const EVENT: Record<string, string> = {
   cancel: "Cancel sent to Angel", filled: "Bought", sold: "Sold", void: "Nothing bought", closed: "Trade closed",
   exit_decided: "Everything left is to be sold", target_touched: "Target reached", mismatch: "Disagrees with Angel",
-  channel_stop: "The channel moved its stop loss", channel_stop_ignored: "The channel's new stop loss is not taken",
+  desk_stop: "No stop loss in the call: this one is used", channel_stop: "The channel moved its stop loss", channel_stop_ignored: "The channel's new stop loss is not taken",
   channel_exit: "The channel said sell", channel_exit_ignored: "The channel said sell: not followed",
   call_edited: "The channel changed its targets or stop loss", call_changed_after_order: "The channel changed its post after the order",
   sold_elsewhere: "Sold outside this module (by hand, or by Angel)", close_requested: "Close: pressed by you", close_all: "Stop all: pressed by you",
@@ -215,8 +216,8 @@ function deskWarnings(s: Summary): string[] {
   return [...s.warnings, ...out.filter((o) => !s.warnings.some((w) => w.includes(o.key))).map((o) => o.text)].map(words);
 }
 
-/** "Usually no stop loss ..." with what that means. */
-const stopNote = (c: Channel) => (!c.stop_note ? null : /premium/i.test(c.stop_note) ? c.stop_note : `${c.stop_note.replace(/\.?$/, ".")} The whole premium can be lost.`);
+/** "Most of its calls have no stop loss: ..." and what the desk does then. */
+const stopNote = (c: Channel) => c.stop_note || null;
 
 const Out = () => (
   <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -347,6 +348,7 @@ export default function TelegramLiveTradingPage() {
   const t = s?.totals;
   const out = desk ? clock(desk.square_off) : "3:12 PM";
   const above = desk?.max_above_pct ?? 5;
+  const ownStop = desk?.desk_stop_pct ?? 30;
 
   const toggle = (c: Channel) => {
     if (!c.on) {
@@ -406,7 +408,7 @@ export default function TelegramLiveTradingPage() {
         crumb="Telegram Live Trading Indian Option"
         title="Telegram Live Trading Indian Option"
         subtitle={"REAL MONEY on Angel One. Every option-buying call of a Telegram channel that is switched ON below becomes a real order. "
-          + "The entry, the targets and the stop loss come only from the channel's own post. Every channel starts OFF."}
+          + `The entry, the targets and the stop loss come from the channel's own post; a call without a stop loss gets one ${ownStop}% below the buying price. Every channel starts OFF.`}
         actions={
           <button type="button" className="tl-stop" disabled={!s || busy !== null} onClick={stopAll}
             title="Switch every channel OFF and close every open real position of this module">
@@ -418,7 +420,7 @@ export default function TelegramLiveTradingPage() {
       <ul className="tl-how">
         <li><b>Buying</b>{`Only LIMIT orders, never more than ${above}% above the channel's price. If the price is higher, it waits.`}</li>
         <li><b>Targets</b>1 lot is sold at target 1. 2 lots: one at target 1, one at target 2. More are shared over the targets. Only one target: all lots there.</li>
-        <li><b>Stop loss</b>The channel&apos;s own, for all lots. If the call gives none, there is none: the whole premium can be lost.</li>
+        <li><b>Stop loss</b>{`The channel's own, for all lots. If it gives none: ${ownStop}% below the price the trade was bought at. Watched by this app every ${desk?.tick_s ?? 3} seconds.`}</li>
         <li><b>{out}</b>Everything still open is sold. Nothing stays overnight.</li>
       </ul>
 
@@ -587,7 +589,7 @@ export default function TelegramLiveTradingPage() {
               {`Trading: ON turns the channel's next calls into real orders (switching on asks once); calls it posted before that are never traded. Lots: 1 to ${desk.max_lots} a call. `
                 + `"Above ₹470": bought when the price reaches ₹470. "At ₹215": bought at that price. In both cases never more than ${above}% above it and never more than half of the way to target 1; `
                 + "until then the call waits. It is not bought when target 1 was reached first, or when the price is already below the stop loss. A call the desk cannot read without doubt is refused, and the "
-                + `reason stands in "Calls of today". A new stop loss posted by the channel replaces the old one. Orders are limits close to the market price: a buy not filled in 30 seconds is cancelled (at most 3 tries a call), a sale not filled in 8 seconds is sent again a little lower. `
+                + `reason stands in "Calls of today". Stop loss: the channel's own; without one, ${ownStop}% below the buying price. A new stop loss posted by the channel replaces the old one. Orders are limits close to the market price: a buy not filled in 30 seconds is cancelled (at most 3 tries a call), a sale not filled in 8 seconds is sent again a little lower. `
                 + "Capital invested = the premium paid; Return % = net P&L ÷ capital invested. Daily performance, Monthly performance and Equity curve: the channel's net P&L after Angel's charges on each "
                 + "day it closed a real trade, so they add up to its Net P&L; open positions count in none. Paper record: the same channel in the Telegram signals module, at its own sizes."}
             </p>
@@ -621,8 +623,9 @@ export default function TelegramLiveTradingPage() {
                           <td className="r" data-sort={p.ltp ?? ""}>{px(p.ltp)}<div className="tl-sub">{p.ltp_at ? hm(p.ltp_at, true) : ""}</div></td>
                           <td className={`r ${tone(pnl)}`} data-sort={pnl ?? ""}>{moneyPct(pnl, p.premium)}
                             {p.booked_pnl ? <div className="tl-sub">{`of it sold: ${sinr(p.booked_pnl)}`}</div> : null}</td>
-                          <td data-sort={p.stop ?? ""}>{p.stop != null ? px(p.stop) : <span className="w">none given</span>}
-                            {p.stop_source === "channel" ? <div className="tl-sub">moved by the channel</div> : null}
+                          <td data-sort={p.stop ?? ""}>{p.stop != null ? px(p.stop) : p.status === "PENDING" ? <span className="tl-dim">{`${ownStop}% below the buying price`}</span> : <span className="w">none given</span>}
+                            {p.stop_source === "channel" ? <div className="tl-sub">moved by the channel</div>
+                              : p.stop_source === "desk" ? <div className="tl-sub tl-small">{`${ownStop}% below the buying price: the call gave none`}</div> : null}
                             {p.stop_note ? <div className="tl-sub tl-small">{words(p.stop_note)}</div> : null}</td>
                           <td><Parts p={p} /></td>
                           <td className={`tl-state ${st.cls}`}>{st.text}</td>
@@ -665,7 +668,7 @@ export default function TelegramLiveTradingPage() {
                           </td>
                           <td className="tl-now" data-sort={c.entry?.[0] ?? ""}>{entryWords(c.ek, c.entry)}</td>
                           <td className="tl-now">{targetWords(c.targets)}</td>
-                          <td className="tl-now">{c.stop != null ? px(c.stop) : name ? <span className="w">none given</span> : "—"}</td>
+                          <td className="tl-now">{c.stop != null ? px(c.stop) : name ? <span className="tl-dim" title={`The call gives no stop loss: once bought, it is sold ${ownStop}% below the buying price`}>{`none: ${ownStop}% below buying`}</span> : "—"}</td>
                           <td className="r">{px(c.last_price)}</td>
                           <td className="tl-wrap"><b className={st.cls}>{st.text}</b>{st.why ? <div className="tl-dim">{st.why}</div> : null}
                             {c.notes?.length ? <div className="tl-sub tl-wrap">{words(c.notes.map((n) => n.replace(/\.$/, "")).join("; "))}</div> : null}</td>

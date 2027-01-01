@@ -916,7 +916,7 @@ def _():
     p = pos()
     check("filled at 472.50: open", p.get("status") == "OPEN" and p.get("entry_price") == 472.5 and p.get("qty_open") == 25, p)
     check("its plan: 1 lot at target 1", [(x["target"], x["lots"], x["qty"]) for x in p.get("parts", []) if x["lots"]] == [(500.0, 1, 25)], p.get("parts"))
-    check("no stop loss is invented", p.get("stop") is None and p.get("stop_source") is None, (p.get("stop"), p.get("stop_source")))
+    check("the call gives no stop loss: 30% under the buying price, 330.75", (p.get("stop"), p.get("stop_source")) == (330.75, "desk"), (p.get("stop"), p.get("stop_source")))
     price(S82, 499.9)
     go(3)
     check("just under the target: nothing is sold", sells() == [])
@@ -1613,6 +1613,83 @@ def _():
     check("after target 1 the stop sells only the lot that is left", qty(sells()) == [150, 150] and pos()["status"] == "CLOSED", qty(sells()))
 
 
+@scenario("A call without a stop loss: sold 30% under the buying price (the owner, 1 Jan 2027)")
+def _():
+    bought()
+    p = pos()
+    check("bought at 472.50: its stop loss is 330.75, this desk's own", (p["entry_price"], p["stop"], p["stop_source"]) == (472.5, 330.75, "desk"), (p["entry_price"], p["stop"], p["stop_source"]))
+    check("it stands in the order log", [e["stop"] for e in DB["telegram_live_events"].docs if e["kind"] == "desk_stop"] == [330.75])
+    check("the call itself still says that it gave none", p["call"]["stop"] is None and call(SML, p["post_id"])["stop"] is None, p["call"])
+    check("the page is told the percentage", run(TL.summary())["desk"]["desk_stop_pct"] == 30)
+    price(S82, 331)
+    go(3)
+    check("331: nothing", sells() == [])
+    price(S82, 330.75)
+    go(3)
+    check("330.75: all of it is sold, reason stop", qty(sells()) == [25] and (pos()["status"], pos()["exit_reason"]) == ("CLOSED", "stop"), (qty(sells()), pos()["exit_reason"]))
+    go(20)
+    price(S82, 475)
+    go(20)
+    check("and it is not bought again, also not when the price comes back", len(orders()) == 2, orders())
+
+    bought(lots=2)
+    price(S82, 501)
+    go(4)
+    check("2 lots: the first is sold at target 1, the stop loss of the other stays", qty(sells()) == [25] and (pos()["qty_open"], pos()["stop"]) == (25, 330.75), (qty(sells()), pos()["stop"]))
+    restart()
+    price(S82, 300)
+    go(4)
+    check("after a restart as well: the other lot is sold there", qty(sells()) == [25, 25] and pos()["status"] == "CLOSED", qty(sells()))
+
+    bought(SMOC, smoc(), N252, 216.35)
+    p = pos()
+    check("rounded up to a price that exists, never more than 30% away", p["entry_price"] * 0.7 <= p["stop"] < p["entry_price"] * 0.7 + 0.05 and near(p["stop"] * 20, round(p["stop"] * 20), 1e-6), (p["entry_price"], p["stop"]))
+
+    for text, ch, s_, at, sl in ((sml(sl="450"), SML, S82, 472, 450), (expert(), EXPERT, IND, 143, 120)):
+        bought(ch, text, s_, at)
+        check(f"a call with its own stop loss {sl} keeps it", (pos()["stop"], pos()["stop_source"]) == (sl, "call"), (pos()["stop"], pos()["stop_source"]))
+
+
+@scenario("This desk's own stop loss makes room for the channel's")
+def _():
+    for sl in ("SL-440", "SL-300"):
+        n = bought()
+        say(SML, sl, re=n)
+        go(2)
+        want = float(sl[3:])
+        check(f"{sl} as an answer: it counts" + (", although it is lower" if want < 330.75 else ""), (pos()["stop"], pos()["stop_source"]) == (want, "channel"), (pos()["stop"], pos()["stop_source"]))
+    price(S82, 320)
+    go(3)
+    check("320 with the channel's 300: nothing is sold", sells() == [])
+    price(S82, 299)
+    go(3)
+    check("299: sold", qty(sells()) == [25] and pos()["exit_reason"] == "stop", qty(sells()))
+
+    n = bought()
+    edit(SML, n, sml(sl="445"))
+    go(2)
+    check("the channel writes one into its post after the purchase: it counts", (pos()["stop"], pos()["stop_source"]) == (445, "call"), (pos()["stop"], pos()["stop_source"]))
+
+    n = bought()
+    say(SML, "SL-20", re=n)
+    go(2)
+    check("one that cannot be right is not taken: 30% stays", (pos()["stop"], pos()["stop_source"]) == (330.75, "desk") and pos()["stop_note"], pos())
+
+    start(SML)
+    n = say(SML, sml())
+    price(S82, 472)
+    ANGEL.mode = "open"
+    go(1)
+    check("the purchase is on its way: no stop loss yet", pos()["status"] == "PENDING" and pos()["stop"] is None, pos())
+    say(SML, "SL-440", re=n)
+    go(1)
+    for o in ANGEL.orders:
+        if o["status"] == "open":
+            ANGEL.fill(o, int(o["quantity"]))
+    go(2)
+    check("answered meanwhile: the channel's 440 counts from the first moment", (pos()["status"], pos()["stop"], pos()["stop_source"]) == ("OPEN", 440, "channel"), pos())
+
+
 @scenario("The channel moves the stop loss")
 def _():
     n = bought()
@@ -1629,7 +1706,7 @@ def _():
     n = bought()
     say(SML, "SL-540", re=n)
     go(3)
-    check("a stop loss far above the live price is a typing mistake: ignored with a note, nothing is sold", sells() == [] and pos()["stop"] is None and pos()["stop_note"], (sells(), pos()["stop"], pos()["stop_note"]))
+    check("a stop loss far above the live price is a typing mistake: ignored with a note, nothing is sold", sells() == [] and pos()["stop_source"] == "desk" and pos()["stop_note"], (sells(), pos()["stop"], pos()["stop_note"]))
     say(SML, "SL-475", re=n)
     go(3)
     check("475 with the price at 472: taken, and it sells", qty(sells()) == [25] and pos()["exit_reason"] == "stop", (qty(sells()), pos()["stop"]))
@@ -1638,7 +1715,7 @@ def _():
     say(SML, "SL-471", re=other)
     price("SENSEX2710782500PE", 200), price("SENSEX2711482500PE", 500)
     go(3)
-    check("a stop loss for another call does not touch this position", pos(tradingsymbol=S82)["stop"] is None and sells() == [], pos(tradingsymbol=S82).get("stop"))
+    check("a stop loss for another call does not touch this position", pos(tradingsymbol=S82)["stop_source"] == "desk" and sells() == [], pos(tradingsymbol=S82).get("stop"))
 
 
 @scenario("A new stop loss before the purchase, and two of them")
@@ -2547,7 +2624,7 @@ def _():
         check(f"{sl} for 'above 470': {status}, no order", c["status"] == status and c["stop"] is None and orders() == [], c)
     price(S82, 472)
     go(2)
-    check("the one that is far too low is not taken over", len(buys()) == 1 and pos()["stop"] is None, pos())
+    check("the one that is far too low is not taken over", len(buys()) == 1 and pos()["stop_source"] == "desk", pos())
 
 
 @scenario("The owner traded the same contract earlier in the day")
@@ -2871,11 +2948,11 @@ def _():
         go(3)
         return pos()
     p = answered(strike=82100, above="ABOVE 400", targets="430/460")
-    check("to another strike: the stop loss of the first contract is not taken over", p["tradingsymbol"] == other and p["stop"] is None, p)
+    check("to another strike: the stop loss of the first contract is not taken over", p["tradingsymbol"] == other and p["stop_source"] == "desk", p)
     p = answered(targets="505/550")
     check("only the targets: it stays", (p["tradingsymbol"], p["stop"], p["parts"][0]["target"]) == (S82, 440, 505), p)
     p = answered(above="ABOVE 430", targets="475/500")
-    check("to an entry price below it: it does not fit any more", p == {} or p["stop"] is None, p)
+    check("to an entry price below it: it does not fit any more", p == {} or p["stop_source"] == "desk", p)
     start(SML)
     n = say(SML, sml())
     price(S82, 472), price(other, 402), price("SENSEX2711482100CE", 800)
@@ -3472,7 +3549,7 @@ def _():
     check("an old answer never counts for a call that was posted after it", (call(SML, c)["status"], call(SML, c)["stop"]) == ("waiting", None), call(SML, c))
     price(S82, 459)
     go(3)
-    check("which is bought and held", pos(post_id=c).get("status") == "OPEN" and pos(post_id=c).get("stop") is None, pos(post_id=c))
+    check("which is bought and held", pos(post_id=c).get("status") == "OPEN" and pos(post_id=c).get("stop_source") == "desk", pos(post_id=c))
 
 
 @scenario("The newer call comes while an order runs out unfilled")
@@ -3527,7 +3604,7 @@ def _():
     edit(SMOC, n, smoc(sl="SL 200", targets="225/250++", expiry="12TH JANUARY EXPIRY"))
     go(2)
     p = pos()
-    check("another one: the position stays as it is, with a warning", p["status"] == "OPEN" and (p["stop"], p["parts"][0]["target"]) == (None, 230) and p["desk_note"], p)
+    check("another one: the position stays as it is, with a warning", p["status"] == "OPEN" and (p["stop_source"], p["parts"][0]["target"]) == ("desk", 230) and p["desk_note"], p)
 
 
 @scenario("The targets are corrected while a part is being sold")

@@ -94,7 +94,7 @@ export interface Position {
   qty_open: number;
   call: { ek: "above" | "at"; entry: number[]; targets: number[]; stop: number | null; text: string | null };
   stop: number | null;
-  stop_source: "call" | "channel" | null;
+  stop_source: "call" | "channel" | "desk" | null;   // desk: the call gave none
   stop_note?: string | null;   // a new stop loss of the channel that was not taken, and why
   parts: Part[];
   entry_price: number | null;
@@ -170,6 +170,7 @@ export interface Summary {
     product: string;
     max_lots: number;
     max_above_pct: number;
+    desk_stop_pct?: number;      // a call without a stop loss is sold this much below the buying price
     tick_s: number;
     read_on_s: number;
     read_off_s: number;
