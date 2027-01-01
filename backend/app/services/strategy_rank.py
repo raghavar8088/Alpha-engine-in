@@ -235,7 +235,7 @@ def _field(expr):
 
 # The drawdown walk sorts a desk's trades in memory, and the shared Atlas tier allows 32 MB of that: Pre-Live Selling's record outgrew
 # it, and its Rank answered 500 (found 1 Jan 2027). A record of more trades than this is walked some strategies at a time.
-WALK_TRADES = 80_000
+WALK_TRADES = 40_000     # about half of it: 77,167 trades were too many
 
 
 def walk_parts(counts: list, limit: int = WALK_TRADES) -> list:
