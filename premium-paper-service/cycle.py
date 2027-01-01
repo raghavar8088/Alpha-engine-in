@@ -2311,6 +2311,40 @@ def _run_ns50(db) -> dict:
         return {f"{i}|NIFTY_S50": str(exc)[:200] for i in ids}
 
 
+def _run_rounds(db) -> dict:
+    """Rounds 1000 and 1900 of the NIFTY option search (nifty_rounds.py, 29 Dec 2026): the result of their own five-minute job taken over into the ledger, once
+    per result. The job works in a container of its own, so this is one small file and no waiting. All forty are read before anything is written, and a
+    result that does not know a trade already sealed here, on a day it covers, is refused. Its own function, so a fault here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("nifty_rounds")]
+    if not ids:
+        return {}
+    try:
+        import nifty_rounds as NR
+        import settings as _ST
+        sig = NR.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, NR.GROUP):
+            return {}
+        res, first = NR.read(_ST.DATA), datetime.fromtimestamp(_ST.NR_START_T, _ST.IST).date().isoformat()
+        docs = {i: NR.documents(res, i) for i in ids}
+        for i in ids:
+            sealed = {d["_id"] for d in db.premium_trades.find({"acct": i, "sealed": True, "date": {"$in": res["days"]}}, {"_id": 1})}
+            if sealed - {d["_id"] for d in docs[i]}:
+                raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["date"] < first for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, NR.MARKET, docs[i], first, res["final"] or "0000-00-00", False)
+            R.LAST_SIGNALS[f"{i}|{NR.MARKET}"] = NR.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {NR.GROUP: NR.page(res)}}, upsert=True)
+        L.set_signature(db, NR.GROUP, sig)
+        log.info("nifty rounds 1000 and 1900: %s to %s, %d lines", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("nifty rounds 1000 and 1900")
+        return {f"{i}|NIFTY_RND": str(exc)[:200] for i in ids}
+
+
 def _run_tgs(db) -> dict:
     """Top Graded Strategies, NIFTY Scalping Round 50 (top_graded_scalps.py, 29 Dec 2026): the result of their own five-minute job taken over into the
     ledger, once per result. The job works in a container of its own, so this is one small file and no waiting. All twenty are read before anything is
@@ -2746,6 +2780,7 @@ def run_index_and_shares(db, now: datetime) -> dict:
     Grade 20 of 2,500, 2,750, 2,850, 3,000, 4,000 and 4,161 rounds, the five Cupid strategies and the 20 strongest shares: the pass itself is as it was."""
     errors = {**_run_stocks_top(db), **_run_ns50(db), **_run_r41(db), **_run_r40(db), **_run_r30(db), **_run_r28(db), **_run_r27(db), **_run_r25(db), **_run_ns100(db), **_run_ns270(db), **_run_nsr(db), **_run_tgs(db), **_run_cupid(db, now), **_run_strongest(db)}
     info = run_index(db, now)
+    errors.update(_run_rounds(db))          # behind the pass: nothing that a real order copies waits for these paper accounts
     return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
 
 

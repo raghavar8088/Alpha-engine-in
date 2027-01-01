@@ -347,6 +347,10 @@ TGS_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TGS_START", "2026-12
 NS50_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50_START", "2026-12-29T03:45:00+00:00")).timestamp())
 # ... and the other ten of the 60 (NS50-51 to NS50-60, the owner's ask of the evening of 29 Dec 2026): from the session after it (Wed 30 Dec, 09:15 IST).
 NS50B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50B_START", "2026-12-30T03:45:00+00:00")).timestamp())
+# The twenty highest-return strategies after round 1,000 and after round 1,900 of the 2,000-round NIFTY option search (catalog.R1000 and R1900;
+# nifty_rounds.py; the owner's ask of the evening of 29 Dec 2026): flat until the next session opens (Thu 31 Dec, 09:15 IST), then forward on the recorded
+# NIFTY option quotes; nothing before it is back-filled. nifty_rounds_job/rounds.sh states the same day.
+NR_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NR_START", "2026-12-31T03:45:00+00:00")).timestamp())
 
 # The fifty gold option buyers on Delta (catalog.GOB; the package gold_options50; the owner's ask of 29 Dec 2026): flat until gold's next trading day opens
 # (Tue 29 Dec, 04:30 IST), then forward on Delta's recorded quotes; nothing before it is back-filled.

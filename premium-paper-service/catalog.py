@@ -3212,6 +3212,20 @@ for _round, _when, _rows in _NSR_SETS:
                            f"+10% a day NIFTY scalp search, #{int(_no[-2:])} ({_by}, YouTube), {_share}% of the money a trade" + (f", the same version as {_same}" if _same else ""),
                            (_NSR_MARKET, f"R{_round}")))
         ACCOUNT_CAPITAL[_no] = 100_000.0
+# Rounds 1000 and 1900 of the 2,000-round NIFTY option search (29 Dec 2026, the owner: "at 1000 rounds top 20 strategies and 1900 rounds top 20 strategies
+# into paper trading in the premium strategies module"), nifty_rounds.py: the twenty highest-return strategies after each of the two rounds, on real 1-minute
+# NIFTY option prices of 24 Dec 2024 - 24 Dec 2026. Option buying, same-day trades, all, three quarters or half of the account in a trade as in the
+# backtest, profits reinvested, Rs 10 lakh an account. Ten strategies are in both lists; round 1,900's first ten are also R2K-01 .. R2K-10. Not proven: 24
+# of the 25 that were tried on August 2020 - December 2024, which the search had not seen, lost nearly the whole account. Never re-tune them. A market key and a cycle group of their own:
+# no pass of the desk runs them, because a job of its own works them out (cycle._run_rounds only takes its result over).
+R1000, R1900 = "nifty_round1000", "nifty_round1900"
+MONEY["NIFTY_RND"] = Money("nifty_rounds", margin=1.0, lot=65, max_open=2)          # each trade states its own size
+LABEL["NIFTY_RND"] = "Nifty options (recorded quotes)"
+from nifty_rounds_rows import ROWS as _NR_ROWS  # noqa: E402
+
+for _no, _words, _from in _NR_ROWS:
+    ACCOUNTS.append(_a(_no, R1000 if _no < "R1900" else R1900, _words, f"2,000-round NIFTY option search, #{int(_no[-2:])} after round {'1,000' if _no < 'R1900' else '1,900'}, from: {_from}",
+                       ("NIFTY_RND", _no[:5])))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

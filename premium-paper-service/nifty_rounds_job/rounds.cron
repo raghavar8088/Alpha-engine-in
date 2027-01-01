@@ -1,0 +1,5 @@
+# Rounds 1,000 and 1,900 of the NIFTY option search (R1000-01 .. R1900-20), paper only: every five minutes of a session (09:16-16:05 IST), then in the evening and once in
+# the morning for a day that is not finished. Times are UTC. Every run of rounds.sh ends at once when there is nothing to do.
+3-58/5 3-10 * * * sleep 30; /home/ubuntu/nifty_rounds/rounds.sh >> /home/ubuntu/nifty_rounds/cron.log 2>&1
+52 11,13 * * * /home/ubuntu/nifty_rounds/rounds.sh final >> /home/ubuntu/nifty_rounds/cron.log 2>&1
+52 1 * * * /home/ubuntu/nifty_rounds/rounds.sh final >> /home/ubuntu/nifty_rounds/cron.log 2>&1

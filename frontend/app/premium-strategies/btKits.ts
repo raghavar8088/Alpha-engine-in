@@ -46,7 +46,7 @@ export const KITS: Record<BoardTab, Kit> = {
 };
 
 /** Studies added after the backtest was made: their tab shows the paper trades only. */
-export const UNTESTED = new Set(["btc_youtube_200", "nifty_scalps50", "nifty_steady", "btc_futures_top20", ...FUT_SETS.map((s) => s.source)]);
+export const UNTESTED = new Set(["nifty_round1000", "nifty_round1900", "btc_youtube_200", "nifty_scalps50", "nifty_steady", "btc_futures_top20", ...FUT_SETS.map((s) => s.source)]);
 UNTESTED.add("top_grade_4161");      // R41: topGrade4161Start.ts
 UNTESTED.add("top_grade_4000");      // R40: topGrade4000Start.ts
 UNTESTED.add("top_grade_3000");      // R30: topGrade3000Start.ts
