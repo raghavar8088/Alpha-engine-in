@@ -3,8 +3,9 @@ studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
-desk shows for it. One that does not was read while the desk was writing: it is read again, twice at most. What then still does not add
-up is really so, and the page says it under Data accuracy, as before.
+desk shows for it. One that does not was read while the desk was writing (its longest pass in a session writes for 35 seconds, the trades
+first): it is read again every PAUSE seconds until it does, TRIES times at most. What then still does not add up is really so: the page says
+it under Data accuracy, as before, and the next runs do not wait for it again.
 """
 import gzip
 import json
@@ -16,6 +17,7 @@ import pack
 
 NAME = {"indian": "o_t990", "crypto": "o_t991", "gold": "o_t992", "global": "o_t993"}
 MEMORY = "fast_board_memory.json.gz"                 # not a name the app hands out
+TRIES, PAUSE = 9, 5
 FIELDS = {"_id": 0, "acct": 1, "mkt": 1, "date": 1, "pnl": 1, "open": 1, "skip": 1, "sealed": 1}
 
 
@@ -57,30 +59,32 @@ def read_days(db, ids, as_option, everything):
 
 
 def collect(db, memory, wait=time.sleep):
-    """(accounts, status, {account: days}, how many accounts were read, how many books do not add up)"""
+    """(accounts, status, {account: days}, how many accounts were read, {the accounts that do not add up: their stamp})"""
     accounts, status = read_desk(db)
     opt = set(status.get("as_option") or [])
-    old = memory.get("acct", {}) if memory.get("opt") == sorted(opt) else {}
+    old, known = (memory.get("acct", {}), memory.get("off", {})) if memory.get("opt") == sorted(opt) else ({}, {})
     days, todo = {}, set()
     for a in accounts:
         was = old.get(a["id"])
-        if was and was[0] == stamp(a) and not any(d[6] for m in was[1].values() for d in m.values()):
+        if was and was[0] == stamp(a) and a["id"] not in known and not any(d[6] for m in was[1].values() for d in m.values()):
             days[a["id"]] = was[1]
         else:
             todo.add(a["id"])
     read = len(todo)
     if todo:
         days.update(read_days(db, todo, opt, len(todo) > len(accounts) / 2))
+    seen = {a["id"]: stamp(a) for a in accounts}
     off = off_books(status, days)
-    for _ in range(2):
-        if not off:
+    for _ in range(TRIES):
+        if all(known.get(i) == seen.get(i) for i in off):
             break
-        wait(4)                                       # the desk was writing: its figures and its trades of the same moment
+        wait(PAUSE)                                   # the desk was writing: its figures and its trades of the same moment
         accounts, status = read_desk(db)
-        again = off | {a["id"] for a in accounts if a["id"] not in days}
+        again = off | {a["id"] for a in accounts if a["id"] not in days or seen.get(a["id"]) != stamp(a)}
         days.update(read_days(db, again, opt, False))
+        seen = {a["id"]: stamp(a) for a in accounts}
         off = off_books(status, days)
-    return accounts, status, days, read, len(off)
+    return accounts, status, days, read, {i: seen.get(i) for i in sorted(off)}
 
 
 def write(path, data):
@@ -108,9 +112,9 @@ def run(db, out, full=False, now=time.time, wait=time.sleep):
         z = gzip.compress(raw.encode("utf-8"), 6)
         write(os.path.join(out, f"{name}.bin"), z)
         size[tab] = len(z) // 1000
-    keep = {"opt": sorted(status.get("as_option") or []), "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
+    keep = {"opt": sorted(status.get("as_option") or []), "off": off, "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
     write(os.path.join(out, MEMORY), gzip.compress(json.dumps(keep, separators=(",", ":"), default=text).encode("utf-8"), 1))
-    return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {off}, KB {size}, {now() - t0:.1f} s"
+    return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {len(off)}, KB {size}, {now() - t0:.1f} s"
 
 
 if __name__ == "__main__":

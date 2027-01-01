@@ -140,8 +140,33 @@ def test_a_read_while_the_desk_writes_is_done_again(tmp_path):
 def test_what_really_does_not_add_up_is_written_and_counted(tmp_path):
     d = Desk()
     d.status["books"]["B"][0]["pnl"] = 5000.0
-    assert "do not add up 1" in go(d, tmp_path)
-    assert sum(x[1] for x in days(read(tmp_path, "o_t991"), "B", "BTC")) == 50
+    waits = []
+    assert "do not add up 1" in go(d, tmp_path, wait=waits.append)
+    assert sum(x[1] for x in days(read(tmp_path, "o_t991"), "B", "BTC")) == 50 and waits == [board.PAUSE] * board.TRIES
+    waits.clear()                                   # it is known now: read again at every run, never waited for again
+    assert "do not add up 1" in go(d, tmp_path, wait=waits.append) and waits == [] and d.log == [["B"]]
+    d.status["books"]["B"][0]["pnl"] = 50.0         # put right by the desk: at once as it should be
+    assert "do not add up 0" in go(d, tmp_path, wait=waits.append) and waits == []
+
+
+def test_a_long_pass_of_the_desk_is_waited_for(tmp_path):
+    """Trades first, the figures 35 seconds later: the file holds both of the same moment."""
+    d = Desk()
+    go(d, tmp_path)
+    d.trades.append({"acct": "B", "mkt": "BTC", "date": "2026-12-29", "pnl": 300.0, "open": False, "sealed": False})
+    d.accounts[1]["closed"] += 1
+    d.accounts[1]["realised"] += 300.0
+    waits = []
+
+    def wait(s):
+        waits.append(s)
+        if sum(waits) == 35:
+            d.status["books"]["B"][0]["pnl"] = 350.0
+
+    assert "do not add up 0" in go(d, tmp_path, wait=wait) and sum(waits) == 35
+    p = read(tmp_path, "o_t991")
+    k = p["bookK"].index("pnl") + 1
+    assert sum(x[1] for x in days(p, "B", "BTC")) == 350 == next(b[k] for b in p["books"] if b[0] == "B" and b[p["bookK"].index("mkt") + 1] == "BTC")
 
 
 def test_empty_records_leave_the_last_files(tmp_path):
