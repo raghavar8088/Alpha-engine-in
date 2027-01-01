@@ -275,6 +275,19 @@ const GROUPS: { label: string; links: { href: string; label: string; icon: React
         ),
       },
       {
+        // Directly below Telegram signals (2027-01-01, the owner's ask): Telegram Live Trading Indian Option - REAL money on Angel One. The option
+        // calls of the channels switched on there become real orders. The live desks' square around the paper plane.
+        href: "/telegram-live-trading",
+        label: "Telegram Live Trading Indian Option",
+        icon: (
+          <>
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+            <path d="M16.5 7.5L7 11.4l3.4 1.4 1.4 3.7 4.7-9z" />
+            <path d="M10.4 12.8l6.1-5.3" />
+          </>
+        ),
+      },
+      {
         // Directly below Gold Desk, as asked (2026-10-12). Cash-market intraday on the indexes
         // themselves — no options or futures — so an index line between the session's open and
         // close bars, not another option or bullion mark.
