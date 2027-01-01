@@ -1,7 +1,7 @@
 """Writes the ready-made files of the Premium Strategies page (pack.py), one a market tab, into the folder the app already serves the
 studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026). Two parts of the desk's
 status that pages of their own show go into files of their own: o_t994 the stock trade calls, o_t995 the all-time-high shares (1 Jan 2027).
-o_t996 and o_t997 are the Crypto tab's trades again at one lot and 10x (one_lot.py, 1 Jan 2027).
+o_t996 and o_t997 are the Crypto tab's trades again at one lot and 10x, o_t998 and o_t999 the Gold tab's (one_lot.py, 1 Jan 2027).
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
@@ -22,7 +22,7 @@ import pack
 NAME = {"indian": "o_t990", "crypto": "o_t991", "gold": "o_t992", "global": "o_t993"}
 PART = {"stock_calls": "o_t994", "ath_stocks": "o_t995"}          # pack.OTHER_MODULES: the pages read only this (boardPack.ts deskPart)
 MEMORY = "fast_board_memory.json.gz"                 # not a name the app hands out
-LOT_FILE, LOT_TRADES, LOT_MEMORY = "o_t996", "o_t997", "one_lot_memory.json.gz"
+LOT_FILES = {"crypto": ("o_t996", "o_t997", "one_lot_memory.json.gz"), "gold": ("o_t998", "o_t999", "one_lot_gold_memory.json.gz")}      # figures, trades, memory
 TRIES, PAUSE = 9, 5
 FIELDS = {"_id": 0, "acct": 1, "mkt": 1, "date": 1, "pnl": 1, "open": 1, "skip": 1, "sealed": 1}
 
@@ -116,16 +116,17 @@ def recall(path):
         return {}
 
 
-def write_one_lot(db, out, status, full, at):
+def write_one_lot(db, out, status, full, at, seg="crypto"):
     """Last, and on its own: whatever goes wrong here, the tabs' files are written already."""
+    figs, its_trades, mem = LOT_FILES[seg]
     try:
-        read = lambda ids: db.premium_trades.find({"acct": {"$in": ids}, "mkt": {"$in": list(one_lot.LOT)}}, {"_id": 0, **one_lot.FIELDS}).batch_size(5000)      # noqa: E731
-        data, trades, keep = one_lot.one_lot(status, read, {} if full else recall(os.path.join(out, LOT_MEMORY)), at)
-        for name, x, level in ((f"{LOT_TRADES}.bin", trades, 4), (f"{LOT_FILE}.bin", data, 6), (LOT_MEMORY, keep, 1)):
+        read = lambda ids: db.premium_trades.find({"acct": {"$in": ids}, "mkt": {"$in": list(one_lot.LOTS[seg])}}, {"_id": 0, **one_lot.FIELDS}).batch_size(5000)      # noqa: E731
+        data, trades, keep = one_lot.one_lot(status, read, {} if full else recall(os.path.join(out, mem)), at, seg)
+        for name, x, level in ((f"{its_trades}.bin", trades, 4), (f"{figs}.bin", data, 6), (mem, keep, 1)):
             write(os.path.join(out, name), gzip.compress(json.dumps(x, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=text).encode("utf-8"), level))
-        return f"one lot {len(data['rows'])} books, not matching yet {len(data['off'])}"
+        return f"one lot {seg} {len(data['rows'])} books, not matching yet {len(data['off'])}"
     except Exception as e:      # noqa: BLE001
-        return f"one lot NOT written: {type(e).__name__}: {e}"
+        return f"one lot {seg} NOT written: {type(e).__name__}: {e}"
 
 
 def run(db, out, full=False, now=time.time, wait=time.sleep):
@@ -148,7 +149,7 @@ def run(db, out, full=False, now=time.time, wait=time.sleep):
         put(key, name, {"v": 1, "at": int(now()), "part": status.get(key)})
     keep = {"opt": sorted(status.get("as_option") or []), "off": off, "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
     write(os.path.join(out, MEMORY), gzip.compress(json.dumps(keep, separators=(",", ":"), default=text).encode("utf-8"), 1))
-    lots = write_one_lot(db, out, status, full, now())
+    lots = ", ".join(write_one_lot(db, out, status, full, now(), seg) for seg in LOT_FILES)
     return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {len(off)}, KB {size}, {lots}, {now() - t0:.1f} s"
 
 

@@ -181,8 +181,8 @@ export async function packAhead(tab: PackTab): Promise<void> {
   keep(tab, buf);
 }
 
-/** The Crypto tab's trades at one lot and 10x (1 Jan 2027, premium-paper-service/fast_board/one_lot.py), in dollars: every strategy's figures (o_t996),
- *  and its trades (o_t997), read when one is opened. Old files are refused, as the boards' own. */
+/** The Crypto or the Gold tab's trades at one lot and 10x (1 Jan 2027, premium-paper-service/fast_board/one_lot.py), in dollars: every strategy's figures,
+ *  and its trades, read when one is opened. Old files are refused, as the boards' own. */
 async function lotFile<T>(name: string): Promise<T & { at: number }> {
   const r = await fetch(fileUrl(name), { cache: "no-store" });
   if (!r.ok) throw new Error(r.status === 404 ? "the one-lot figures have not been written yet" : `could not read the one-lot figures (${r.status})`);
@@ -191,17 +191,18 @@ async function lotFile<T>(name: string): Promise<T & { at: number }> {
   return raw;
 }
 export type LotFile = { at: number; fx: number; lev: number; keys: string[]; dates: string[]; rows: unknown[][]; show: string[]; open: unknown[][]; closed: unknown[][] };
-export const loadLots = () => lotFile<LotFile>("o_t996");
+export type LotTab = "crypto" | "gold";
+const LOT_FILES: Record<LotTab, [figures: string, trades: string]> = { crypto: ["o_t996", "o_t997"], gold: ["o_t998", "o_t999"] };
+export const loadLots = (tab: LotTab) => lotFile<LotFile>(LOT_FILES[tab][0]);
 type LotTrades = { at: number; show: string[]; books: Record<string, [unknown[][], unknown[][]]> };
-let lotTrades: Promise<LotTrades> | null = null, lotRead = 0;
-export function loadLotTrades(): Promise<LotTrades> {
-  if (!lotTrades || Date.now() - lotRead > 120_000) {
-    lotRead = Date.now();
-    const p = lotFile<LotTrades>("o_t997");
-    lotTrades = p;
-    p.catch(() => { if (lotTrades === p) lotTrades = null; });
-  }
-  return lotTrades;
+const lotTrades = new Map<LotTab, { p: Promise<LotTrades>; at: number }>();
+export function loadLotTrades(tab: LotTab): Promise<LotTrades> {
+  const had = lotTrades.get(tab);
+  if (had && Date.now() - had.at <= 120_000) return had.p;
+  const p = lotFile<LotTrades>(LOT_FILES[tab][1]);
+  lotTrades.set(tab, { p, at: Date.now() });
+  p.catch(() => { if (lotTrades.get(tab)?.p === p) lotTrades.delete(tab); });
+  return p;
 }
 
 /** One evening job's part of the desk's status (a few hundred KB at most), for the page that shows only that; the desk's whole answer (6 MB) when

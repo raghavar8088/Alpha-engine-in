@@ -1,9 +1,10 @@
-"""The Crypto tab's own paper trades again, each at ONE LOT and 10x leverage (1 Jan 2027, the owner's ask: the tab "Crypto 1Lot 10X").
+"""The Crypto and the Gold tab's own paper trades again, each at ONE LOT and 10x leverage (1 Jan 2027, the owner's asks: the tabs "Crypto 1Lot 10X"
+and "Gold 1 Lot 10X").
 
-No trade is added, left out or timed anew: every record the Crypto tab counts is here once, with its own entry, exit and costs. Only its
-size changes: one Delta lot (0.001 BTC, 0.01 ETH; an option position, one lot of it) instead of the lots its account's sizing rule gave.
-Pure: `figures` gets one book's records and returns dollars, `one_lot` the files o_t996 (every
-strategy's figures) and o_t997 (its trades, read when a strategy is opened); board.py writes them beside the tabs' files.
+No trade is added, left out or timed anew: every record the tab counts is here once, with its own entry, exit and costs. Only its
+size changes: one Delta lot (0.001 BTC, 0.01 ETH, 0.001 XAUT; an option position, one lot of it) instead of the lots its account's sizing rule gave.
+Pure: `figures` gets one book's records and returns dollars, `one_lot` a tab's two files: every
+strategy's figures, and its trades, read when a strategy is opened; board.py writes them beside the tabs' files.
 
     net         r_net x unit x lot: what the record made after all its costs, for one lot (r_net x unit is its result per coin)
     gross       its exit against its entry, one lot, before fees; cost = gross - net (Delta's fees with GST, funding where it is counted)
@@ -12,31 +13,41 @@ strategy's figures) and o_t997 (its trades, read when a strategy is opened); boa
     held        the most margin at one moment: positions held together add up, a closed one gives its margin back first
     fall        the deepest fall of the running total of closed trades, in the order they closed
 """
-SEG = "crypto"
-LOT = {"BTCUSD": 0.001, "BTC_SPOT": 0.001, "ETHUSD": 0.01, "BTC_OPT": 1.0}      # what one lot is, in the record's own units
+# what one lot is, in the record's own units
+LOTS = {"crypto": {"BTCUSD": 0.001, "BTC_SPOT": 0.001, "ETHUSD": 0.01, "BTC_OPT": 1.0},
+        "gold": {"XAUTUSD": 0.001, "XAUUSD": 0.001, "XAUT_OPT": 1.0}}      # XAUUSD: the older strategies' name for the same Delta XAUTUSD prices
+LOT = {m: x for s in LOTS.values() for m, x in s.items()}
+OPTIONS = ("BTC_OPT", "XAUT_OPT")
+OZ = 0.001                    # the gold option buyers (GOB, GR70 ...) are recorded per ounce, without a margin of their own: a lot is 0.001 of it
+IN_PRICE = {"XAUTUSD": (-0.15e-4, 0.95e-4), "XAUUSD": (-0.15e-4, 0.95e-4)}      # the slippage a price holds, as a share of the entry; see gross_of
 LEVERAGE = 10
 FIELDS = {"acct": 1, "mkt": 1, "sym": 1, "side": 1, "date": 1, "entry_t": 1, "exit_t": 1, "entry": 1, "exit": 1, "last": 1, "stop": 1, "target": 1,
           "unit": 1, "r_net": 1, "r_gross": 1, "margin_unit": 1, "reason": 1, "open": 1, "skip": 1, "sealed": 1, "rate": 1}
 NEWEST = 40
 
 
+def lot_of(t):
+    return OZ if t["mkt"] == "XAUT_OPT" and not t.get("margin_unit") else LOT[t["mkt"]]
+
+
 def net_of(t):
-    return (t.get("r_net") or 0.0) * (t.get("unit") or 0.0) * LOT[t["mkt"]]
+    return (t.get("r_net") or 0.0) * (t.get("unit") or 0.0) * lot_of(t)
 
 
 def gross_of(t):
     own = (t.get("r_gross") or 0.0) * (t.get("unit") or 0.0)
-    if t["mkt"] == "BTC_OPT":      # several legs can be in it: the record's own result before costs
-        return own
+    if t["mkt"] in OPTIONS:      # several legs can be in it: the record's own result before costs
+        return own * lot_of(t)
     move = t["side"] * (t["exit"] - t["entry"])
-    # the two differ by the slippage that is in the prices (up to 5.2 in 10,000 of the entry); by more when the trade was closed in parts:
+    # the two differ by the slippage that is in the prices (up to 5.2 in 10,000 of the entry, on gold 0.9); by more when the trade was closed in parts:
     # its exit is then the last part's price, and only the record has the whole result
-    return (move if -1.5e-4 < (own - move) / t["entry"] < 5.5e-4 else own) * LOT[t["mkt"]]
+    low, high = IN_PRICE.get(t["mkt"], (-1.5e-4, 5.5e-4))
+    return (move if low < (own - move) / t["entry"] < high else own) * LOT[t["mkt"]]
 
 
 def margin_of(t):
-    if t["mkt"] == "BTC_OPT":
-        return float(t.get("margin_unit") or 0.0)
+    if t["mkt"] in OPTIONS:
+        return float(t.get("margin_unit") or t["entry"] * lot_of(t))
     return t["entry"] * LOT[t["mkt"]] / LEVERAGE
 
 
@@ -90,11 +101,11 @@ def line(t):
     return [num(t.get(k)) for k in SHOW] + [num(net_of(t))]
 
 
-def one_lot(status, read, memory, at=0):
+def one_lot(status, read, memory, at=0, seg="crypto"):
     """(the figures' file, the trades' file, what the next run keeps). `read(ids)`: the records of those accounts. An account is read again when its book says another
     number of trades than the last run saw, holds a position (its open result moves) or has a trade that is not final; the desk writes
     its trades before its figures, so a book whose records do not match the board yet keeps what the last run made of it."""
-    books = {(i, b["mkt"]): b for i, bs in (status.get("books") or {}).items() for b in bs if b.get("segment") == SEG and b["mkt"] in LOT}
+    books = {(i, b["mkt"]): b for i, bs in (status.get("books") or {}).items() for b in bs if b.get("segment") == seg and b["mkt"] in LOTS[seg]}
     old = {tuple(k.split("|", 1)): v for k, v in (memory.get("books") or {}).items()}
 
     def sign(b):

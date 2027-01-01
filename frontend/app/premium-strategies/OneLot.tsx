@@ -1,6 +1,6 @@
 "use client";
 
-// "Crypto 1Lot 10X" (1 Jan 2027, the owner: the Crypto tab stays as it is; beside it a tab with the same data "like it started with 1 lot per trade",
+// "Crypto 1Lot 10X" and "Gold 1 Lot 10X" (1 Jan 2027, the owner: the Crypto tab stays as it is; beside it a tab with the same data "like it started with 1 lot per trade",
 // 10x leverage). The same strategies, names, state and rank as the Crypto tab, and exactly its trades: none added, none left out. Only the size differs:
 // one Delta lot a trade instead of the lots a ₹10,00,000 account's sizing rule gives. premium-paper-service/fast_board/one_lot.py works the figures out
 // in dollars from the desk's own records, every two minutes; here they are shown in rupees at the desk's newest rate. Paper only.
@@ -10,7 +10,8 @@ import { ScrollBox } from "../../components/TopScrollbar";
 import { useDrawnRows } from "../../components/leaderboard/lbRows";
 import { setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
 import { RowPickMark } from "../../components/leaderboard/RowPick";
-import { loadLots, loadLotTrades, type LotFile } from "./boardPack";
+import { GOLD_WINNERS, onStudyBoard } from "./goldWinnersIds";
+import { loadLots, loadLotTrades, type LotFile, type LotTab } from "./boardPack";
 import type { DbdTrade } from "./dailyPnl";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import DayByDay, { type DbdTarget } from "./DayByDay";
@@ -29,6 +30,10 @@ const rs = (n: number, signed = true): string => {
   return a >= 99.995 || a === 0 ? `${s}${inr(a).replace("+", "")}` : `${s}₹${a.toFixed(2)}`;
 };
 const bare = (n: number) => rs(n, false);
+const TAB: Record<LotTab, { of: string; title: string; lot: string }> = {
+  crypto: { of: "Crypto", title: "Crypto 1Lot 10X", lot: "0.001 BTC or 0.01 ETH" },
+  gold: { of: "Gold", title: "Gold 1 Lot 10X", lot: "0.001 ounce of gold on Delta (XAUT)" },
+};
 const count = (n: number) => n.toLocaleString("en-IN");
 
 /** One strategy at one lot, in rupees. */
@@ -51,8 +56,8 @@ function lotsOf(f: LotFile): Map<string, Lot> {
 const asTrade = (show: string[], r: unknown[]) => Object.fromEntries(show.map((k, i) => [k, r[i]])) as Record<string, never>;
 
 /** A strategy's trades at one lot, for View all details and the combined view. */
-async function tradesOf(key: string, fx: number): Promise<DbdTrade[]> {
-  const f = await loadLotTrades(), [on, done] = f.books[key] ?? [[], []], mkt = key.slice(key.indexOf("|") + 1);
+async function tradesOf(tab: LotTab, key: string, fx: number): Promise<DbdTrade[]> {
+  const f = await loadLotTrades(tab), [on, done] = f.books[key] ?? [[], []], mkt = key.slice(key.indexOf("|") + 1);
   const one = (open: boolean) => (r: unknown[], i: number): DbdTrade => {
     const t = asTrade(f.show, r) as unknown as DbdTrade & { net: number };
     return { ...t, id: `${key}-${open ? "o" : "c"}${i}`, mkt, qty: 1, open, pnl: t.net * fx };
@@ -62,14 +67,14 @@ async function tradesOf(key: string, fx: number): Promise<DbdTrade[]> {
 
 const ret = (v: number, on: number) => (on > 0 ? (100 * v) / on : null);
 
-const LotRow = memo(function LotRow({ r, fx, board, onOpen }: { r: Row; fx: number; board: RiskBoard | null; onOpen: (r: Row) => void }) {
+const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab; r: Row; fx: number; board: RiskBoard | null; onOpen: (r: Row) => void }) {
   const { key, id, acct, b, lot } = r, { days } = lot, traded = lot.closed + lot.open > 0;
   const cell = useRef<HTMLTableCellElement>(null);
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
   const cap = lot.held || undefined;
   useLayoutEffect(() => { setRowDays(cell.current, { days, capital: cap }); }, [days, cap]);
-  const pick = useMemo<RowPick>(() => ({ board: "premium|crypto-1-lot-10x", id: key, code: id, name: acct?.name, market: b.market, capital: cap, days, net: lot.net, trades: lot.closed,
-    stamp: `${lot.closed}|${lot.open}`, load: () => tradesOf(key, fx) }), [key, id, acct?.name, b.market, cap, days, lot, fx]);
+  const pick = useMemo<RowPick>(() => ({ board: `premium|${tab}-1-lot-10x`, id: key, code: id, name: acct?.name, market: b.market, capital: cap, days, net: lot.net, trades: lot.closed,
+    stamp: `${lot.closed}|${lot.open}`, load: () => tradesOf(tab, key, fx) }), [tab, key, id, acct?.name, b.market, cap, days, lot, fx]);
   const c = dayCounts(days), onHeld = ret(lot.all, lot.held), onUsed = ret(lot.all, lot.used);
   const winPct = lot.closed ? `${((100 * lot.wins) / lot.closed).toFixed(1)}%` : "—";
   const avg = days.length ? lot.all / days.length : null, avgPct = avg == null ? null : ret(avg, lot.held);
@@ -121,7 +126,7 @@ const LotRow = memo(function LotRow({ r, fx, board, onOpen }: { r: Row; fx: numb
 const Th = ({ t, children }: { t: string; children: string }) => <th><span title={t}>{children}</span></th>;
 const Head = () => (
   <thead><tr>
-    <RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><Th t="Closed and open trades: the same ones as on the Crypto tab">Trades</Th>
+    <RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><Th t="Closed and open trades: the same ones as on the tab beside this one">Trades</Th>
     <Th t="What one lot made after all costs, closed and open, in rupees; under it in dollars">{"Net P&L"}</Th>
     <Th t="Net P&L ÷ the most margin it held at one time, at 10x">Return %</Th>
     <Th t="Net P&L ÷ the margins of all its trades added up (the Delta desk's Return % on capital)">Total return</Th>
@@ -142,37 +147,44 @@ const Head = () => (
 
 const POLL_MS = 60_000;
 
-export default function OneLot({ summary, error }: { summary: Summary | null; error: string | null }) {
+export default function OneLot({ market, summary, error }: { market: LotTab; summary: Summary | null; error: string | null }) {
   const [file, setFile] = useState<LotFile | null>(null);
   const [bad, setBad] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    const read = () => { if (!document.hidden) loadLots().then((f) => { if (live) { setFile((o) => (o?.at === f.at ? o : f)); setBad(null); } }, (e) => { if (live) setBad(e instanceof Error ? e.message : "could not read the one-lot figures"); }); };
+    const read = () => { if (!document.hidden) loadLots(market).then((f) => { if (live) { setFile((o) => (o?.at === f.at ? o : f)); setBad(null); } }, (e) => { if (live) setBad(e instanceof Error ? e.message : "could not read the one-lot figures"); }); };
     read();
     const t = setInterval(read, POLL_MS);
     document.addEventListener("visibilitychange", read);
     return () => { live = false; clearInterval(t); document.removeEventListener("visibilitychange", read); };
-  }, []);
+  }, [market]);
   const problem = bad ?? (summary ? null : error);
-  if (!file || !summary) return <GlassPanel title="Crypto 1Lot 10X"><p className={`ps-foot${problem ? " ps-neg" : ""}`}>{problem ? `Nothing to show yet: ${problem}.` : "Loading the one-lot figures…"}</p></GlassPanel>;
-  return <LotBoard summary={summary} file={file} bad={bad} />;
+  if (!file || !summary) return <GlassPanel title={TAB[market].title}><p className={`ps-foot${problem ? " ps-neg" : ""}`}>{problem ? `Nothing to show yet: ${problem}.` : "Loading the one-lot figures…"}</p></GlassPanel>;
+  return <LotBoard tab={market} summary={summary} file={file} bad={bad} />;
 }
 
-function LotBoard({ summary, file, bad }: { summary: Summary; file: LotFile; bad: string | null }) {
-  const status = summary.status as SegStatus, { fx } = file;
+function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; file: LotFile; bad: string | null }) {
+  const status = summary.status as SegStatus, { fx } = file, { of: main, lot: oneLot } = TAB[tab];
   const [study, setStudy] = useState("all");
   const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
   const [openKey, setOpenKey] = useState<Row | null>(null);
   const close = useCallback(() => setOpenKey(null), []);
   const lots = useMemo(() => lotsOf(file), [file]);
-  const books = useMemo(() => segRows(status.books, "crypto", Object.fromEntries(summary.accounts.map((a) => [a.id, a]))), [status.books, summary.accounts]);
+  const books = useMemo(() => segRows(status.books, tab, Object.fromEntries(summary.accounts.map((a) => [a.id, a]))), [tab, status.books, summary.accounts]);
   const specs = useMemo(() => segSpecs(books, status), [books, status]);
   const risk = useRiskBoard(specs, status), board = risk.board;
   const rows = useMemo(() => books.flatMap(({ acct, id, b }): Row[] => { const key = `${id}|${b.mkt}`, lot = lots.get(key); return lot ? [{ key, id, acct, b, lot }] : []; }), [books, lots]);
   const srcOf = useMemo(() => new Map(rows.map((r) => [r.key, r.acct?.source ?? "other"])), [rows]);
-  const studies = useMemo(() => { const n: Record<string, number> = {}; srcOf.forEach((s) => { n[s] = (n[s] ?? 0) + 1; }); return n; }, [srcOf]);
+  // Gold Winners goes by its list of 30, as on the Gold tab: 8 of them are accounts of the gold futures study too
+  const isOf = useCallback((key: string) => study === "all" || (study === GOLD_WINNERS ? onStudyBoard(study, key.split("|")[0], undefined) : srcOf.get(key) === study), [study, srcOf]);
+  const studies = useMemo(() => {
+    const n: Record<string, number> = {};
+    srcOf.forEach((s) => { n[s] = (n[s] ?? 0) + 1; });
+    if (n[GOLD_WINNERS]) n[GOLD_WINNERS] = rows.filter((r) => onStudyBoard(GOLD_WINNERS, r.id, undefined)).length;
+    return n;
+  }, [srcOf, rows]);
   const studyKeys = ["all", ...STUDY_ORDER.filter((s, i) => studies[s] && STUDY_ORDER.indexOf(s) === i), ...Object.keys(studies).filter((s) => !STUDY_ORDER.includes(s)).sort()];
-  const here = useMemo(() => (study === "all" ? rows : rows.filter((r) => srcOf.get(r.key) === study)), [rows, study, srcOf]);
+  const here = useMemo(() => rows.filter((r) => isOf(r.key)), [rows, isOf]);
   const live = here.filter((r) => ACTIVE.includes(r.b.state)).length;
   const shown = useMemo(() => sortByRisk(here.filter((r) => filter === "all" || ACTIVE.includes(r.b.state) === (filter === "active")), board, (r) => r.key), [here, filter, board]);
   const draw = useDrawnRows(shown.length, `lot|${study}|${filter}`);
@@ -194,34 +206,34 @@ function LotBoard({ summary, file, bad }: { summary: Summary; file: LotFile; bad
     const of = (list: unknown[][]) => list.map((x) => {
       const t = asTrade(file.show, x) as unknown as SegTrade & { key: string; net: number }, [acct, mkt] = t.key.split("|");
       return { ...t, acct, mkt, market: names.get(t.key) ?? mkt, qty: 1, pnl: t.net * fx };
-    }).filter((t) => study === "all" || srcOf.get(t.key) === study);
+    }).filter((t) => isOf(t.key));
     return { open: of(file.open), closed: of(file.closed).slice(0, 40) };
-  }, [file, fx, rows, study, srcOf]);
+  }, [file, fx, rows, isOf]);
   const missing = books.length - rows.length;
   const target = useMemo<DbdTarget | null>(() => openKey && {
     id: openKey.id, name: openKey.acct?.name ?? "", capital: openKey.lot.held, mkt: openKey.b.mkt, market: openKey.b.market, channel: openKey.acct?.channel,
     risk: board?.rows[openKey.key] ? { row: board.rows[openKey.key], n: board.n } : undefined,
-    own: { load: () => tradesOf(openKey.key, fx), money: rs, unit: "lot", basis: "the most margin it held at one time at 1 lot and 10x leverage",
-      source: `The same paper trades as on the Crypto tab, each priced at one lot, in rupees at ₹${fx} a dollar. Max Drawdown here is counted at the end of each day; Biggest fall in the table counts after every trade. The Strategy ranking section is the Crypto tab's: it is worked out on the ₹10,00,000 account.` },
-  }, [openKey, fx, board]);
+    own: { load: () => tradesOf(tab, openKey.key, fx), money: rs, unit: "lot", basis: "the most margin it held at one time at 1 lot and 10x leverage",
+      source: `The same paper trades as on the ${main} tab, each priced at one lot, in rupees at ₹${fx} a dollar. Max Drawdown here is counted at the end of each day; Biggest fall in the table counts after every trade. The Strategy ranking section is the ${main} tab's: it is worked out on the strategy's full paper account.` },
+  }, [tab, main, openKey, fx, board]);
 
   return (
     <div className="sg-seg" data-one-lot="">
       <p className="sg-note">
-        <b>The Crypto tab&apos;s paper trades, each at 1 lot and 10x leverage.</b> The same strategies and the same trades; none is added or left out, and the Crypto tab is unchanged.
-        One lot is 0.001 BTC or 0.01 ETH. All rupees are at ₹{fx} a dollar.
+        <b>The {main} tab&apos;s paper trades, each at 1 lot and 10x leverage.</b> The same strategies and the same trades; none is added or left out, and the {main} tab is unchanged.
+        One lot is {oneLot}. All rupees are at ₹{fx} a dollar.
       </p>
       <details className="rrk-how">
         <summary>How the figures are worked out</summary>
         <ul className="rrk-stages">
-          <li><b>Net P&amp;L</b>: each trade&apos;s own result after its own costs, for one lot. Closed and open trades both count, as on the Crypto tab.</li>
+          <li><b>Net P&amp;L</b>: each trade&apos;s own result after its own costs, for one lot. Closed and open trades both count, as on the {main} tab.</li>
           <li><b>Return %</b>: Net P&amp;L ÷ the most margin the strategy held at one time. At 10x, a future&apos;s margin is a tenth of the position.</li>
           <li><b>Total return</b>: Net P&amp;L ÷ the margins of all its trades added up.</li>
           <li><b>Options</b>: an exchange gives no leverage on a bought option, so its margin is the full price paid. For a sold option it is the margin the paper desk recorded.
             A strategy with several options at once trades one lot of the whole combination.</li>
           <li><b>Small accounts</b>: a return of 300% on ₹700 of margin is about ₹2,100. Compare Biggest fall with Most margin held: where the fall is larger, that margin alone would not have been enough to keep trading.</li>
           <li><b>-10X accounts</b> take the same trades as their normal versions, so at one lot both can show the same result.</li>
-          <li><b>Rank</b> is the strategy&apos;s place on the Crypto tab, so a strategy is easy to find on both. Click any column&apos;s heading to sort by it.</li>
+          <li><b>Rank</b> is the strategy&apos;s place on the {main} tab, so a strategy is easy to find on both. Click any column&apos;s heading to sort by it.</li>
           <li>A trade that the strategy closed in parts uses its average result, because one lot cannot be split.</li>
         </ul>
       </details>
@@ -251,7 +263,7 @@ function LotBoard({ summary, file, bad }: { summary: Summary; file: LotFile; bad
         </>)}
       </GlassPanel>
 
-      <GlassPanel title="Strategies" note="1 lot · 10x leverage · in the Crypto tab's rank order">
+      <GlassPanel title="Strategies" note="1 lot · 10x leverage · in the rank order of the tab beside this one">
         <div className="ps-chips">
           {(["all", "active", "idle"] as const).map((k) => (
             <button key={k} className={`ps-chip${filter === k ? " on" : ""}`} onClick={() => setFilter(k)}>
@@ -259,17 +271,17 @@ function LotBoard({ summary, file, bad }: { summary: Summary; file: LotFile; bad
             </button>
           ))}
         </div>
-        <RiskRankNote board={board} loaded={risk.loaded} total={risk.total} failed={risk.failed} scope="on the Crypto tab's ₹10,00,000 accounts" ids={keys} />
+        <RiskRankNote board={board} loaded={risk.loaded} total={risk.total} failed={risk.failed} scope={`on the ${main} tab's full paper accounts`} ids={keys} />
         {missing > 0 && <p className="ps-foot">{`${missing} new strateg${missing === 1 ? "y" : "ies"} will follow with the next figures, within a few minutes.`}</p>}
         <ScrollBox className="ps-scroll">
           <table className="ps-table sg-table" {...draw.table}>
             <Head />
-            <tbody>{shown.slice(0, draw.n).map((r) => <LotRow key={r.key} r={r} fx={fx} board={board} onOpen={setOpenKey} />)}</tbody>
+            <tbody>{shown.slice(0, draw.n).map((r) => <LotRow key={r.key} tab={tab} r={r} fx={fx} board={board} onOpen={setOpenKey} />)}</tbody>
           </table>
         </ScrollBox>
         {draw.more && <p className="ps-foot" ref={draw.end}>{draw.all ? "More strategies follow as you scroll. " : `${draw.n} of ${shown.length} strategies drawn; the next ones follow as you scroll. `}<button className="ps-chip" onClick={draw.showAll}>Show all</button></p>}
         <p className="ps-foot"><DayLegend /></p>
-        <p className="ps-foot">{`Figures of ${istTime(file.at)} IST, worked out again every 2 minutes. A day is the one the trade was opened on, as on the Crypto tab.`}</p>
+        <p className="ps-foot">{`Figures of ${istTime(file.at)} IST, worked out again every 2 minutes. A day is the one the trade was opened on, as on the ${main} tab.`}</p>
       </GlassPanel>
 
       {target && <DayByDay target={target} onClose={close} />}

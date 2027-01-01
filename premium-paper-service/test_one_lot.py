@@ -1,4 +1,4 @@
-"""The Crypto tab's trades at one lot and 10x (fast_board/one_lot.py): the figures of a trade, the margin held, and what a run reads again."""
+"""The Crypto and Gold tabs' trades at one lot and 10x (fast_board/one_lot.py): the figures of a trade, the margin held, and what a run reads again."""
 import gzip
 import json
 import os
@@ -113,4 +113,27 @@ def test_trades_written_before_the_board_wait_for_it(tmp_path):
 
 
 def test_a_fault_here_never_stops_the_tabs_files(tmp_path):
-    assert board.write_one_lot(None, str(tmp_path), {"books": {"A": [book(1)]}}, False, 1).startswith("one lot NOT written")
+    assert board.write_one_lot(None, str(tmp_path), {"books": {"A": [book(1)]}}, False, 1).startswith("one lot crypto NOT written")
+
+
+def test_gold_is_a_thousandth_of_an_ounce():
+    f = one_lot.figures([fut(3600.0, 3700.0, 0, 9, mkt="XAUTUSD")])
+    assert f["gross"] == pytest.approx(0.1) and f["held"] == pytest.approx(0.36)
+
+
+def test_gold_options_recorded_per_lot_and_per_ounce_come_out_the_same():
+    lot = {**fut(20.0, 30.0, 0, 9, mkt="XAUT_OPT"), "unit": 0.02, "r_net": 0.45, "r_gross": 0.5, "margin_unit": 0.02}
+    ounce = {**lot, "unit": 20.0, "margin_unit": None}
+    a, b = one_lot.figures([lot]), one_lot.figures([ounce])
+    for k in ("net", "gross", "held", "used"):
+        assert a[k] == pytest.approx(b[k])
+    assert a["net"] == pytest.approx(0.009) and a["held"] == pytest.approx(0.02)
+
+
+def test_each_tab_has_its_own_files_and_only_its_own_books(tmp_path):
+    desk = Desk([fut(50000.0, 51000.0, 0, 100), fut(3600.0, 3700.0, 0, 9, mkt="XAUTUSD")])
+    status = {"books": {"A": [book(1), book(1, seg="gold", mkt="XAUTUSD")]}}
+    for seg in board.LOT_FILES:
+        assert f"one lot {seg} 1 books, not matching yet 0" in board.write_one_lot(desk, str(tmp_path), status, False, 1, seg)
+    assert read(tmp_path / "o_t996.bin")["rows"][0][0] == "A|BTCUSD" and read(tmp_path / "o_t998.bin")["rows"][0][0] == "A|XAUTUSD"
+    assert len({n for v in board.LOT_FILES.values() for n in v}) == 6
