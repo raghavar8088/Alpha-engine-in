@@ -19,7 +19,7 @@ MAINT_MARGIN = 0.0025         # 0.25% (clm.delta-maintenance-margin)
 PRICE_BAND = 0.05             # orders outside +-5% of mark are refused by the venue
 
 REST_URL = WC.DELTA_BASE_URL                 # https://api.india.delta.exchange
-WS_URL = os.getenv("WMI_LAB_WS_URL", "wss://socket.india.delta.exchange")
+WS_URL = os.getenv("WMI_LAB_WS_URL", "wss://public-socket.india.delta.exchange")   # the old address refuses the order book since 22 Dec 2026
 REFERENCE_SYMBOLS = ("ETHUSD", "XAUTUSD")    # same-venue cross references (live tickers + 5m bars)
 
 # ---- costs (clm.delta-fee-rates, clm.delta-cost-of-a-round-trip, clm.funding-no-venue-fee) ------------------------
@@ -32,7 +32,7 @@ FUNDING_HOURS_UTC = (0, 8, 16)   # 05:30, 13:30, 21:30 IST (clm.delta-funding-sc
 TF = {"1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "4h": 14400}
 TF_ORDER = list(TF)
 KEEP_BARS = {"1m": 2880, "3m": 1200, "5m": 1440, "15m": 960, "30m": 720, "1h": 1440, "4h": 540}
-BOOK_LEVELS = 60              # levels kept per side from each l2_orderbook snapshot
+BOOK_LEVELS = 60              # levels kept per side from each order-book snapshot (Delta's ob_l2 sends the best 15)
 STALE_BOOK_S = 12             # an order book older than this blocks new entries
 STALE_TRADE_S = 60            # no trade print for this long (BTCUSD prints many a second) = the trade feed is stale
 WS_SILENCE_S = 30             # no message at all for this long: reconnect

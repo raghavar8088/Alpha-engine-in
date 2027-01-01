@@ -1,6 +1,6 @@
 """Live public data for the lab - never a key, never an account endpoint.
 
-  Delta Exchange India websocket   order book (full snapshot every ~3 s), every trade print with its aggressor side,
+  Delta Exchange India websocket   order book (the best 15 levels, twice a second), every trade print with its aggressor side,
                                    mark price, funding rate + next settlement, tickers (BTCUSD, ETHUSD, XAUTUSD: open
                                    interest, spot index, quotes); reconnects with back-off, a silent socket is dropped
   Delta Exchange India REST        closed candles (BTCUSD 1m read 4 s after each minute; every timeframe at start),
@@ -95,6 +95,52 @@ def mempool() -> dict:
             "remaining_blocks": diff.get("remainingBlocks"), "progress_pct": diff.get("progressPercent")}
 
 
+# ------------------------------------------------------------------------------ Delta's channels since 22 Dec 2026
+# On that day the old address switched its order-book channel off and refused the lab's whole subscription with it. The public channels have an
+# address of their own now, with other names and short keys (docs.delta.exchange, 14 Oct 2026). Each message is turned into the form of before,
+# so everything behind Feed.handle stays as it was.
+
+def channels() -> list[dict]:
+    return [
+        {"name": "ticker", "symbols": [C.SYMBOL, *C.REFERENCE_SYMBOLS]},
+        {"name": "ob_l2", "symbols": [C.SYMBOL]},
+        {"name": "trades", "symbols": [C.SYMBOL]},
+        {"name": "mark_price", "symbols": [f"MARK:{C.SYMBOL}"]},
+        {"name": "funding_rate", "symbols": [C.SYMBOL]},
+    ]
+
+
+def refused(m: dict) -> list[str]:
+    """The channels Delta did not accept, from its answer to the subscription (or its plain error)."""
+    if m.get("type") == "error":
+        return [str(m.get("message") or "error")[:120]]
+    return [f"{c.get('name')}: {c['error']}"[:120] for c in m.get("channels") or [] if c.get("error")]
+
+
+def old_form(m: dict) -> dict:
+    k, sym = m.get("type"), m.get("sy")
+    if k == "trades":                                     # r: the buyer's role, t = taker, m = maker
+        return {"type": "all_trades", "symbol": sym, "price": m["p"], "size": m.get("s"), "timestamp": m.get("t"),
+                "buyer_role": {"t": "taker", "m": "maker"}[m["r"]]}
+    if k == "ob_l2":
+        return {"type": "l2_orderbook", "symbol": sym, "timestamp": m.get("lts") or m.get("ts"),
+                "buy": [{"limit_price": x[0], "size": x[1]} for x in m.get("b") or []],
+                "sell": [{"limit_price": x[0], "size": x[1]} for x in m.get("a") or []]}
+    if k == "mark_price" and "p" in m:
+        return {"type": k, "symbol": sym, "price": m["p"]}
+    if k == "funding_rate" and "fr" in m:
+        return {"type": k, "symbol": sym, "funding_rate": m["fr"], "next_funding_realization": m.get("nfr")}      # a predicted rate is no longer sent
+    if k == "ticker":
+        d = (m.get("d") or [{}])[0]
+        oi, q, px, to = d.get("oi") or [None, None], d.get("q") or [None] * 4, d.get("ohlc") or [None] * 4, d.get("to") or [None, None]
+        coins, mark = _f(oi[0]), _f(d.get("m"))
+        coins = coins * C.CONTRACT_BTC if coins is not None and sym == C.SYMBOL else None      # open interest now comes in contracts
+        return {"type": "v2/ticker", "symbol": sym, "oi": coins, "oi_contracts": oi[0], "oi_change_usd_6h": oi[1],
+                "oi_value_usd": coins * mark if coins is not None and mark is not None else None, "mark_price": d.get("m"), "spot_price": m.get("sp"),
+                "open": px[0], "high": px[1], "low": px[2], "close": px[3], "turnover_usd": to[1], "quotes": {"best_ask": q[0], "best_bid": q[2]}}
+    return m
+
+
 # -------------------------------------------------------------------------------------------------- the feed
 class Feed:
     """Owns the websocket and the REST pollers; writes into MarketData and calls the engine's hooks."""
@@ -116,24 +162,23 @@ class Feed:
                 async with websockets.connect(C.WS_URL, max_size=2 ** 23, ping_interval=20, ping_timeout=20,
                                               open_timeout=20, close_timeout=5) as ws:
                     await ws.send(json.dumps({"type": "enable_heartbeat"}))
-                    syms = ["BTCUSD", *C.REFERENCE_SYMBOLS]
-                    await ws.send(json.dumps({"type": "subscribe", "payload": {"channels": [
-                        {"name": "v2/ticker", "symbols": syms},
-                        {"name": "l2_orderbook", "symbols": [C.SYMBOL]},
-                        {"name": "all_trades", "symbols": [C.SYMBOL]},
-                        {"name": "mark_price", "symbols": [f"MARK:{C.SYMBOL}"]},
-                        {"name": "funding_rate", "symbols": [C.SYMBOL]},
-                    ]}}))
-                    md.ws.update(connected=True, since=time.time(), error=None)
-                    md.flow.connected(time.time())
-                    self.on_log("info", "websocket connected and subscribed")
-                    backoff = 1.0
+                    await ws.send(json.dumps({"type": "subscribe", "payload": {"channels": channels()}}))
                     while not self.stop:
                         raw = await asyncio.wait_for(ws.recv(), C.WS_SILENCE_S)
                         md.ws["last_msg"] = time.time()
                         self.msgs += 1
+                        m = json.loads(raw)
+                        if m.get("type") in ("subscriptions", "error"):
+                            no = refused(m)          # a refused channel is a lost feed, never a quiet one: from 22 Dec to 1 Jan it went unseen
+                            if no:
+                                raise RuntimeError("Delta refused " + "; ".join(no))
+                            md.ws.update(connected=True, since=time.time(), error=None)
+                            md.flow.connected(time.time())
+                            self.on_log("info", "websocket connected and subscribed")
+                            backoff = 1.0
+                            continue
                         try:
-                            self.handle(json.loads(raw))
+                            self.handle(old_form(m))
                         except Exception as exc:  # noqa: BLE001 - one bad message never kills the feed
                             log.warning("bad message: %s", exc)
             except asyncio.CancelledError:

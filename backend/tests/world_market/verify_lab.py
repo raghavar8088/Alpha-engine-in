@@ -14,6 +14,8 @@ What this pins down:
   engine     two synthetic days through the real engine minute by minute (prints, bars, strategies, routing, the
              desk's limits at every minute, funding settlements, the leaderboard); trade accounting adds up per book
   restart    a new engine restores trades, equity and open positions; missed minutes replayed against them
+  feed       Delta's public messages of 1 Jan 2027 (new names, short keys) reach the order book, the tape with the
+             right aggressor side, mark, funding and open interest; a refused channel is a lost feed, not a quiet one
   risk       max positions, opposite and same-direction exposure, open-risk cap, strategy cooldown, desk pause, daily
              loss halt (lifted the next IST day), drawdown halt (only the owner's resume lifts it); settings clamped
   commands   emergency close of every paper position; resume
@@ -443,9 +445,44 @@ def test_api(sync_db_client):
         store.adb = real
 
 
+def test_feed():
+    print("feed")
+    from app.services.world_market.lab import config as C, feed as F
+    from app.services.world_market.lab.market import MarketData
+    md = MarketData()
+    fd = F.Feed(md)
+    now = time.time()
+    md.flow.connected(now - 120)
+    say = lambda m: fd.handle(F.old_form(m))
+    say({"a": [["49479.0", "1336"], ["49479.5", "1634"]], "b": [["49478.5", "4071"], ["49478.0", "4946"]], "lts": int(now * 1e6), "sy": "BTCUSD", "ts": int(now * 1e6), "type": "ob_l2"})
+    ok("the order book: best bid and ask, sizes", md.book.ok and md.book.bids[0] == (49478.5, 4071.0) and md.book.asks[1] == (49479.5, 1634.0), str(md.book.bids))
+    for px, role, size in (("49479.0", "t", 5.0), ("49478.5", "m", 3.0), ("49479.0", "t", 2.0)):
+        say({"p": px, "r": role, "s": size, "sy": "BTCUSD", "t": int(now * 1e6), "ts": int(now * 1e6), "type": "trades"})
+    ok("r = t: the buyer was the taker, r = m: the seller", md.flow.window(now + 1, 60) == (7.0, 3.0, 3), str(md.flow.window(now + 1, 60)))
+    ok("the last print", md.flow.last_px == 49479.0 and abs(md.flow.last_t - now) < 1)
+    say({"p": "49474.5438121", "sy": "MARK:BTCUSD", "ts": 1, "type": "mark_price"})
+    say({"fi": 28800, "fr": 0.010000000000000002, "nfr": 1798819200000000, "sy": "BTCUSD", "ts": 1, "type": "funding_rate"})
+    ok("mark, funding and its next settlement", md.mark == 49474.5438121 and md.funding_rate == 0.010000000000000002 and md.next_funding_t == 1798819200 and md.predicted_funding is None)
+    for sym in ("BTCUSD", "ETHUSD"):
+        say({"d": [{"i": 27, "m": "49474.5", "m24hc": "-2.59", "ohlc": [50775.0, 51229.0, 48839.5, 49474.5], "oi": ["1132804", "7161674.59"], "pb": ["1", "2"],
+                    "q": ["49472.5", "954", "49472", "4044", None], "s": sym, "to": [1014534032.17, 1014534032.17]}], "sp": "49496.6", "sy": sym, "ts": 1, "type": "ticker"})
+    t = md.ticker
+    ok("open interest: contracts become bitcoin", abs(t["oi"] - 1132.804) < 1e-9 and abs(t["oi_value_usd"] - 1132.804 * 49474.5) < 1e-3 and t["oi_contracts"] == 1132804.0, str(t["oi"]))
+    ok("ticker: day, quotes, spot, turnover", (t["open"], t["high"], t["low"], t["close"], t["ask"], t["bid"], t["spot"], t["turnover_usd"]) == (50775.0, 51229.0, 48839.5, 49474.5, 49472.5, 49472.0, 49496.6, 1014534032.17), str(t))
+    ok("a reference market's mark, without a made-up open interest", md.refs["ETHUSD"]["ticker"]["mark"] == 49474.5 and md.refs["ETHUSD"]["ticker"]["oi"] is None)
+    say({"type": "heartbeat", "ts_origin": 1})
+    ok("a heartbeat changes nothing", md.ticker is t)
+    ok("accepted channels", F.refused({"channels": [{"name": c["name"], "symbols": c["symbols"]} for c in F.channels()], "type": "subscriptions"}) == [])
+    ok("a refused channel is seen", F.refused({"channels": [{"error": "subscription forbidden on this invalid channel", "name": "l2_orderbook"}, {"name": "trades"}], "type": "subscriptions"})
+       == ["l2_orderbook: subscription forbidden on this invalid channel"])
+    ok("so is the plain error of the old address", F.refused({"message": "Subscription forbidden: Invalid channel array", "type": "error"}) == ["Subscription forbidden: Invalid channel array"])
+    ok("the address of the public channels", C.WS_URL.startswith("wss://public-socket.") or "WMI_LAB_WS_URL" in os.environ)
+
+
 def main() -> int:
     t = time.time()
     test_isolation()
+    test_feed()
     test_risk()
     test_selftest()
     db = asyncio.run(test_engine())
