@@ -57,6 +57,7 @@ for _m in IXO.UNDER:                           # the index strategies' option re
     SEGMENT[_m + IXO.SUFFIX] = "in_options"
 SEGMENT["CUPID"], FEED_OF["CUPID"] = "in_equity_daily", "NSE"          # the five Cupid strategies: one share, full money
 SEGMENT["NSE20"], FEED_OF["NSE20"] = "in_equity_daily", "NSED"         # the 20 strongest shares: one account, changed once a month
+SEGMENT["N500M"], FEED_OF["N500M"] = "in_equity_daily", "NSED"         # Momentum in the NIFTY 500: five accounts, changed once a month
 SEGMENT["NSE5S"], FEED_OF["NSE5S"] = "in_equity", "NSE"          # the Stocks Intraday Top 10: shares inside the session, no leverage
 SEGMENT["NIFTY_S50"], FEED_OF["NIFTY_S50"] = "in_options", "NIFTY_OPT"          # NIFTY Scalps Top 50: the recorded option quotes
 for _mk in ("NIFTY_NVR", "NIFTY_NVRS"):          # the last 14 NIFTY option strategies from YouTube videos: the recorded option quotes
@@ -431,6 +432,9 @@ def _start_of(mk: str, acct=None) -> datetime:
     if acct is not None and acct.source == getattr(C, "STRONG", None):   # the 20 strongest shares: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.STRONG_START_T, timezone.utc)
+    if acct is not None and acct.source == getattr(C, "MOM5", None):   # Momentum in the NIFTY 500: their own start
+        import settings as _ST
+        return datetime.fromtimestamp(_ST.MOM5_START_T, timezone.utc)
     if acct is not None and acct.source == getattr(C, "BYT", None):   # the sixty bitcoin strategies from YouTube: their own start
         import settings as _ST
         return datetime.fromtimestamp(_ST.BYT_START_T, timezone.utc)
@@ -527,6 +531,9 @@ def _book_state(a, mk: str, key: str, s: dict, fd: dict | None, sig: dict, error
     if a.source == getattr(C, "STRONG", None):    # the 20 strongest shares: their evening job's word, also before the start
         import strongest_shares
         return strongest_shares.state(sig, now)
+    if a.source == getattr(C, "MOM5", None):      # Momentum in the NIFTY 500: their evening job's word, also before the start
+        import momentum_nifty500
+        return momentum_nifty500.state(sig, now)
     if now < start:
         return "waiting", f"Starts {start.astimezone(IST).strftime('%d %b, %H:%M IST')}; nothing is back-filled before that."
     if a.source == getattr(C, "SIT", None):       # the Stocks Intraday Top 10: their own job's word

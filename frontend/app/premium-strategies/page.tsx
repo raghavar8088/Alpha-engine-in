@@ -32,6 +32,7 @@ import { NS50 } from "./niftyScalps50Start";
 import { R1000, R1900 } from "./niftyRoundsStart";
 import { CUP } from "./cupidStart";
 import { STRONG } from "./strongest20Start";
+import { MOM5 } from "./momentum5Start";
 import { GR246, GR246_NAME } from "./goldOptionR246Start";
 import { GR266, GR266_NAME } from "./goldOptionR266Start";
 import { GR70, GR70_NAME } from "./goldOptionR70Start";
@@ -77,6 +78,7 @@ const StocksTop = dynamic(() => import("./StocksTop"), { ssr: false, loading: ()
 const Cupid264 = dynamic(() => import("./Cupid264"), { ssr: false, loading: () => <p className="ps-foot">Loading the backtested results…</p> });
 const CupidShare = dynamic(() => import("./CupidShare"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the Cupid strategies…</p> });
 const Strongest20 = dynamic(() => import("./Strongest20"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the 20 strongest shares…</p> });
+const Momentum5 = dynamic(() => import("./Momentum5"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the five momentum strategies…</p> });
 const NnvVersions = dynamic(() => import("./NnvVersions"), { ssr: false, loading: () => <p className="ps-foot">Loading the optimised versions…</p> });
 const NiftyNewVideos = dynamic(() => import("./NiftyNewVideos"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the rules of the new videos…</p> });
 const TopGradedScalps = dynamic(() => import("./TopGradedScalps"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest and the rules of the 20…</p> });
@@ -113,11 +115,12 @@ const IndiaV2 = dynamic(() => import("./IndiaV2"), { ssr: false, loading: Wait }
 const Sel15Nifty50 = dynamic(() => import("./Sel15Nifty50"), { ssr: false, loading: Wait });
 const PaperLine = dynamic(() => import("./LibraryCards").then((m) => m.PaperLine), { ssr: false });
 
-type Tab = "indian" | "india1lot" | "strongest" | "crypto" | "crypto1lot" | "gold" | "gold1lot" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
+type Tab = "indian" | "india1lot" | "strongest" | "momentum5" | "crypto" | "crypto1lot" | "gold" | "gold1lot" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
   { id: "indian", label: "Indian Market" },
   { id: "india1lot", label: "Indian Market 1 Lot" },
   { id: "strongest", label: "20 strongest shares (new)" },
+  { id: "momentum5", label: "Momentum: 5 strategies (new)" },
   { id: "crypto", label: "Crypto" },
   { id: "crypto1lot", label: "Crypto 1Lot 10X" },
   { id: "gold", label: "Gold" },
@@ -257,7 +260,7 @@ export default function PremiumStrategiesPage() {
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
   // a market tab reads its one ready-made file; the 100-channel Indian list spans every market, so it reads all four, as the other tabs do
-  const fileTab: BoardTab = tab === "india1lot" ? "indian" : tab === "crypto1lot" ? "crypto" : tab === "gold1lot" ? "gold" : tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
+  const fileTab: BoardTab = tab === "india1lot" || tab === "momentum5" ? "indian" : tab === "crypto1lot" ? "crypto" : tab === "gold1lot" ? "gold" : tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
   const { summary, error, keptAt } = usePaperSummary(fileTab, true);
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const hgCount = (summary?.accounts ?? []).filter((a) => a.source === HG).length;
@@ -357,6 +360,9 @@ export default function PremiumStrategiesPage() {
       {/* The 20 strongest shares (27 Dec 2026, the owner: "create separate tab for this"): one paper account of ₹10,00,000, a new list once a month; its row also
           stands on Indian Market > Equity daily. */}
       {tab === "strongest" && <Strongest20 summary={summary} error={error} onBoard={() => openSeg({ seg: "in_equity_daily", study: STRONG })} />}
+      {/* The five momentum strategies of one YouTube video (1 Jan 2027, the owner: "put all four strategies on paper"): five paper accounts of ₹10,00,000, new lists
+          once a month; their rows also stand on Indian Market > Equity daily. */}
+      {tab === "momentum5" && <Momentum5 summary={summary} error={error} onBoard={() => openSeg({ seg: "in_equity_daily", study: MOM5 })} />}
       {tab === "gold" && (
         <div className="ps-chips" role="tablist" aria-label="Gold views">
           <button role="tab" aria-selected={goldView === "accounts"} className={`ps-chip${goldView === "accounts" ? " on" : ""}`} onClick={() => setGoldView("accounts")}>

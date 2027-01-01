@@ -9,7 +9,7 @@ books and each book's days. Pure: `pack` gets what the desk's database holds and
 TABS = {"indian": ("in_options", "in_equity", "in_equity_daily"), "crypto": ("crypto",), "gold": ("gold",), "global": ("global",)}
 SUFFIX = "_IXO"                                      # an index strategy's trade on the real option (asOption.ts)
 LEAVE_ACC = {"by_market", "variants", "curve", "positions"}      # read only by the All accounts tab, which keeps the full answer
-INDIAN_ONLY = ("high_grade", "cupid_share", "strongest_shares", "stocks_top")
+INDIAN_ONLY = ("high_grade", "cupid_share", "strongest_shares", "momentum_nifty500", "stocks_top")
 OTHER_MODULES = ("ath_stocks", "stock_calls")         # their own pages read these from their own answer
 
 

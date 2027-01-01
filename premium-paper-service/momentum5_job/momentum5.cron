@@ -1,0 +1,5 @@
+# Momentum in the NIFTY 500 (paper): the evening job - always three minutes after the job of the 20 strongest shares, whose NSE files it reads. It ends at once when the day
+# is done. Times are UTC. Added 2027-01-01.
+8,28,48 12-17 * * 1-5 /home/ubuntu/momentum5.sh > /home/ubuntu/momentum5.last 2>&1
+8 13,15,17 * * 0,6 /home/ubuntu/momentum5.sh > /home/ubuntu/momentum5.last 2>&1
+38 2 * * * /home/ubuntu/momentum5.sh > /home/ubuntu/momentum5.last 2>&1

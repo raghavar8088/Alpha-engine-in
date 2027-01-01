@@ -3309,6 +3309,16 @@ from btc_yt_opts_rows import ROWS as _BYO_ROWS  # noqa: E402
 for _sid, _row in _BYO_ROWS.items():
     ACCOUNTS.append(_a(_sid, BYO, _row["name"], f"Bitcoin options from YouTube, as taught: {_row['video'][0]}", ("BTC_OPT", _sid.split("-", 1)[1])))
     ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts and what they block
+# Momentum in the NIFTY 500 (1 Jan 2027, the owner: "extract the strategies properly and backtest it", "yes, put all four strategies on paper"), the five strategies of
+# one YouTube video, momentum_nifty500.py: after the close of a month's last session a list out of NSE's official NIFTY 500 by monthly RSI, average gain over 2 weeks
+# to 6 months and the 52-week high; equal parts from the next session on. Delivery, nothing borrowed, no stop-loss. In the test on 2017 to 2026: +17.7% to +21.3% a
+# year after costs, NIFTY 500 with dividends +14.2%, deepest falls 34% to 64%. None proven; first judgement on 31 December 2027. A market key and a cycle group of
+# their own: no pass of the share pools runs them, because an evening job works them out (cycle._run_momentum5 only takes its result over).
+MOM5 = "momentum_nifty500"
+MONEY["N500M"] = Money("momentum5", margin=1.0, step=1, max_open=300, overnight=True, notional_pct=1.0)          # each trade states its own shares
+LABEL["N500M"] = "NSE stocks, NIFTY 500, equal parts"
+for _i, _n in (("M500-01", "RSI only"), ("M500-02", "strongest 10"), ("M500-03", "strongest 10 + RSI"), ("M500-04", "full system"), ("M500-05", "full system, held longer")):
+    ACCOUNTS.append(_a(_i, MOM5, f"Momentum NIFTY 500: {_n}", "Saketh Ramakrishna, YouTube, tested on 2017 to 2026", ("N500M", "v1")))
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

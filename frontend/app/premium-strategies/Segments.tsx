@@ -40,6 +40,7 @@ import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
 import { CUP, CUP_START } from "./cupidStart";
 import { STRONG, STRONG_START } from "./strongest20Start";
+import { MOM5, MOM5_START } from "./momentum5Start";
 import { GT10_START, GT_START } from "./goldTunedStart";
 import { GF10_START } from "./goldFuturesStart";
 import { HGG, HGG_ROUNDS, HGG_START } from "./highGradeGoldData";
@@ -139,7 +140,7 @@ export const PremiumBoardLayout = createContext(false);
  *  its study tabs' included; the same boards in another module are as before. */
 export const OptionLiveAdd = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
-export const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", R1000, R1900, NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
+export const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, MOM5, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", R1000, R1900, NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, "trade_room_hourly_sell");      // TRL-10 before the Bitcoin strategies from YouTube
 STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, ...PAPER_SETS.filter((s) => s.market === "crypto").map((s) => s.source));      // paperSets.ts
@@ -647,6 +648,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(STRONG_START) ? "Starts" : "Since"} {istTime(Date.parse(STRONG_START) / 1000)} IST</span>
           <span>{`This account buys the 20 strongest of NSE's 200 most traded shares, ₹10,00,000 without leverage, forward from ${istTime(Date.parse(STRONG_START) / 1000)} IST; nothing before that is back-filled. A new list is made after the last session of each month and booked at the next session's average prices. It is not proven. Its value against NIFTY 500, its shares and its next list are in the tab “20 strongest shares”.`}</span>
+        </div>
+      ) : study === MOM5 ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(MOM5_START) ? "Starts" : "Since"} {istTime(Date.parse(MOM5_START) / 1000)} IST</span>
+          <span>{`These five accounts buy shares of the NIFTY 500, ₹10,00,000 each without leverage, forward from ${istTime(Date.parse(MOM5_START) / 1000)} IST; nothing before that is back-filled. New lists are made after the last session of each month and booked at the next session's average prices. None is proven. The five side by side, their shares and their next lists are in the tab “Momentum: 5 strategies”.`}</span>
         </div>
       ) : study === SIT ? (
         <div className="ps-banner pd-wait" role="status">

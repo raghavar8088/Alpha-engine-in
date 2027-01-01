@@ -2920,6 +2920,43 @@ def _run_strongest(db) -> dict:
         return {f"{i}|NSE20": str(exc)[:200]}
 
 
+def _run_momentum5(db) -> dict:
+    """Momentum in the NIFTY 500 (momentum_nifty500.py, 1 Jan 2027): the result of its own evening job taken over into the ledger, once per result. The job works in a
+    container of its own, so this is one small file and no waiting. A result that does not know a trade already sealed here is refused. Its own function, so a fault
+    here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("momentum5")]
+    if not ids:
+        return {}
+    try:
+        import momentum_nifty500 as MN
+        import settings as _ST
+        res = MN.read(_ST.DATA)
+        if res is None:
+            return {}
+        sig = MN.signature(res)
+        if sig == L.signature(db, MN.SOURCE):
+            db.premium_meta.update_one({"_id": "status"}, {"$set": {f"{MN.SOURCE}.checked": res["checked"]}})
+            return {}
+        docs, first = {i: MN.documents(res, i) for i in ids}, datetime.fromtimestamp(_ST.MOM5_START_T, _ST.IST).date().isoformat()
+        sealed = {d["_id"] for d in db.premium_trades.find({"acct": {"$in": ids}, "sealed": True}, {"_id": 1})}
+        if sealed - {d["_id"] for x in docs.values() for d in x}:
+            raise RuntimeError("trades are recorded that the evening job's result does not know: nothing is changed")
+        if any(d["date"] < first for x in docs.values() for d in x):
+            raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, MN.MARKET, docs[i], first, res["day"], True)
+            R.LAST_SIGNALS[f"{i}|{MN.MARKET}"] = MN.signal(res, i)
+        L.update_accounts(db, ids)
+        money = {r["_id"]: r["equity"] for r in db.premium_accounts.find({"_id": {"$in": ids}}, {"equity": 1})}
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {MN.SOURCE: MN.page(res, money)}}, upsert=True)
+        L.set_signature(db, MN.SOURCE, sig)
+        log.info("momentum in the NIFTY 500: up to %s, holdings %s", res["day"], ", ".join(f"{i} {len(res['accounts'][i]['hold'])}" for i in ids))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("momentum in the NIFTY 500")
+        return {f"{i}|N500M": str(exc)[:200] for i in ids}
+
+
 def run_index_and_shares(db, now: datetime) -> dict:
     """The index pass, and before it the news of the Stocks Intraday Top 10, of NIFTY Scalps Top 50, of the Top Graded Strategies and of the Top
     Grade 20 of 2,500, 2,750, 2,850, 3,000, 4,000 and 4,161 rounds, the five Cupid strategies and the 20 strongest shares: the pass itself is as it was."""
@@ -2927,6 +2964,7 @@ def run_index_and_shares(db, now: datetime) -> dict:
     info = run_index(db, now)
     errors.update(_run_rest(db))          # behind the pass: nothing that a real order copies waits for these paper accounts
     errors.update(_run_rounds(db))          # behind the pass: nothing that a real order copies waits for these paper accounts
+    errors.update(_run_momentum5(db))       # behind the pass: nothing that a real order copies waits for these paper accounts
     return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
 
 

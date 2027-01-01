@@ -5,18 +5,20 @@
 // range the test calls normal, then what is booked next, the shares it holds, today's list, the months and every trade, and the rule with what to expect from it.
 // An evening job on the server makes the list and books the account (premium-paper-service/strongest_shares_job); the desk passes its result on as
 // status.strongest_shares (strongest_shares.page). Paper only: nothing here can place an order.
+// The chart and the tables also serve the five momentum accounts (Momentum5.tsx).
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
+import LongBody from "../../components/leaderboard/LongBody";
 import { MONTHS, inr, pct, rupees, tone } from "./format";
 import type { Summary } from "./PaperDesk";
 import { STRONG_BAND, STRONG_DEEPEST, STRONG_TEST } from "./strongest20Data";
 
 type Row = { name: string; company: string; close: number; score: number; above: number; month: number; traded: number; cap: number | null; flag: string | null; have: boolean };
-type Order = { name: string; company: string; side: "BUY" | "SELL"; n: number; price: number; why: string };
-type Hold = { name: string; company: string; n: number; since: string; avg: number; price: number; paid: number; got: number; value: number; profit: number; pct: number; place: number | null; waits: boolean };
-type Done = { name: string; since: string; day: string; days: number; paid: number; got: number; profit: number; pct: number };
-type Month = { month: string; value: number; profit: number; pct: number; index: number; open: boolean };
-type Page = {
+export type Order = { name: string; company: string; side: "BUY" | "SELL"; n: number; price: number; why: string };
+export type Hold = { name: string; company: string; n: number; since: string; avg: number; price: number; paid: number; got: number; value: number; profit: number; pct: number; place: number | null; waits: boolean };
+export type Done = { name: string; since: string; day: string; days: number; paid: number; got: number; profit: number; pct: number };
+export type Month = { month: string; value: number; profit: number; pct: number; index: number; open: boolean };
+export type Page = {
   day: string; start: string; first: string; running: boolean; sessions: number; money: number; checked: string; problem: string | null; next: { list: string; trade: string };
   cash: number; costs: number; board_off: number | null; value: [day: string, account: number, n500: number, n50: number, cash: number][]; final: boolean; list: Row[]; orders: Order[];
   hold: Hold[]; done: Done[]; done_all: [count: number, won: number, profit: number]; months: Month[]; trades: [day: string, side: string, name: string, n: number, price: number, amount: number, cost: number, why: string][];
@@ -27,22 +29,23 @@ const FULL = ["January", "February", "March", "April", "May", "June", "July", "A
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const at0 = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`);
 /** "2026-12-31" -> "31 Dec 2026" */
-const date = (iso: string) => { const d = at0(iso); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+export const date = (iso: string) => { const d = at0(iso); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 /** "2026-12-31" -> "Thursday 31 December 2026" */
-const longDate = (iso: string) => { const d = at0(iso); return `${WEEK[d.getUTCDay()]} ${d.getUTCDate()} ${FULL[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+export const longDate = (iso: string) => { const d = at0(iso); return `${WEEK[d.getUTCDay()]} ${d.getUTCDate()} ${FULL[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const grouped = (x: number, d = 0) => Math.abs(x).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 /** A percentage, never "−0.0%". */
-const pc = (x: number, d = 1) => pct(Number(x.toFixed(d)) + 0, d);
-const rs2 = (x: number) => `₹${grouped(x, 2)}`;
+export const pc = (x: number, d = 1) => pct(Number(x.toFixed(d)) + 0, d);
+export const rs2 = (x: number) => `₹${grouped(x, 2)}`;
 const crore = (x: number) => `₹${grouped(x)} crore`;
-const count = (n: number, one: string, many = `${one}s`) => `${grouped(n)} ${n === 1 ? one : many}`;
+export const count = (n: number, one: string, many = `${one}s`) => `${grouped(n)} ${n === 1 ? one : many}`;
 /** "+₹12,345 (+1.2%)" */
-const both = (rs: number, p: number) => `${inr(rs)} (${pc(p)})`;
+export const both = (rs: number, p: number) => `${inr(rs)} (${pc(p)})`;
 
+export type Band = [sessions: number, low: number, middle: number, high: number][];
 /** The normal range after i sessions, between the written rows. */
-function normal(i: number): [number, number, number] {
-  let a = STRONG_BAND[0];
-  for (const b of STRONG_BAND) {
+function rangeAt(band: Band, i: number): [number, number, number] {
+  let a = band[0];
+  for (const b of band) {
     if (b[0] >= i) {
       const f = b[0] === a[0] ? 0 : (i - a[0]) / (b[0] - a[0]);
       return b[0] === i ? [b[1], b[2], b[3]] : [a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2]), a[3] + f * (b[3] - a[3])];
@@ -52,8 +55,10 @@ function normal(i: number): [number, number, number] {
   return [a[1], a[2], a[3]];
 }
 
-/** The account and NIFTY 500 in the normal range of the test; before the start the range alone. */
-function Chart({ p }: { p: Page }) {
+/** The account and NIFTY 500 in the normal range of the test; before the start the range alone. others: more accounts, as thin lines behind it. */
+export function Chart({ p, range = STRONG_BAND, name = "Account", others = [] }: { p: Pick<Page, "value" | "running" | "sessions" | "money" | "start">; range?: Band; name?: string;
+  others?: { name: string; value: number[] }[] }) {
+  const normal = (i: number) => rangeAt(range, i);
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(960);
   const [at, setAt] = useState<number | null>(null);
@@ -67,10 +72,10 @@ function Chart({ p }: { p: Page }) {
   const V = p.value, run = p.running && p.sessions > 0, M = p.money, small = W < 620;
   const n = run ? Math.min(504, Math.max(63, Math.ceil(p.sessions * 1.15))) : 248;
   const H = small ? 260 : 330, L = 66, R = small ? 14 : 122, T = 14, B = 32;
-  const band: [number, number, number, number][] = STRONG_BAND.filter((b) => b[0] < n).map((b) => [b[0], b[1], b[2], b[3]]);
+  const band: [number, number, number, number][] = range.filter((b) => b[0] < n).map((b) => [b[0], b[1], b[2], b[3]]);
   band.push([n, ...normal(n)]);
   const rupee = (x: number) => M * (1 + x / 100);
-  const all = [M, ...band.flatMap((b) => [rupee(b[1]), rupee(b[3])]), ...(run ? V.flatMap((v) => [v[1], v[2]]) : [])];
+  const all = [M, ...band.flatMap((b) => [rupee(b[1]), rupee(b[3])]), ...(run ? [...V.flatMap((v) => [v[1], v[2]]), ...others.flatMap((o) => o.value)] : [])];
   const step = [25e3, 5e4, 1e5, 2e5, 25e4, 5e5, 1e6].find((z) => (Math.max(...all) - Math.min(...all)) / z <= 6) ?? 2e6;
   const lo = Math.floor(Math.min(...all) / step) * step, hi = Math.ceil(Math.max(...all) / step) * step;
   const X = (i: number) => L + ((W - L - R) * i) / n;
@@ -105,8 +110,9 @@ function Chart({ p }: { p: Page }) {
   return (
     <>
       <div className="s20-legend">
-        {run && <span><i />Account</span>}
+        {run && <span><i />{name}</span>}
         {run && <span><i className="g" />NIFTY 500 with dividends</span>}
+        {run && others.length > 0 && <span><i className="o" />The other {others.length}</span>}
         <span><i className="w" />Normal range, 8 of 10 times</span>
         <span><i className="m" />Middle of the test</span>
       </div>
@@ -126,11 +132,12 @@ function Chart({ p }: { p: Page }) {
           <path d={line(band.map((b) => [X(b[0]), Y(rupee(b[2]))]))} className="s20-mid" />
           {run ? (
             <>
+              {others.map((o) => <path key={o.name} d={line(o.value.map((v, i) => [X(i), Y(v)]))} className="s20-line o" />)}
               <path d={line(V.map((v, i) => [X(i), Y(v[2])]))} className="s20-line g" />
               <path d={line(V.map((v, i) => [X(i), Y(v[1])]))} className="s20-line" />
               <circle cx={X(end)} cy={Y(now[2])} r={5} className="s20-dot g" />
               <circle cx={X(end)} cy={Y(now[1])} r={5} className="s20-dot" />
-              {!small && label(X(end), ya, pc(100 * (now[1] / M - 1)), "Account", "a")}
+              {!small && label(X(end), ya, pc(100 * (now[1] / M - 1)), others.length ? "This one" : name, "a")}
               {!small && label(X(end), yb, pc(100 * (now[2] / M - 1)), "NIFTY 500", "b")}
             </>
           ) : !small && [["good", 2], ["middle", 1], ["bad", 0]].map(([w, k]) => label(W - R, Y(rupee(normal(n)[k as number])), pc(normal(n)[k as number], 0), w as string, w as string))}
@@ -139,8 +146,9 @@ function Chart({ p }: { p: Page }) {
         {at != null && nr && (
           <div className="s20-tip" style={small ? { right: 0 } : tipX > W / 2 ? { right: W - tipX + 14 } : { left: tipX + 14 }}>
             <b>{run ? longDate(V[at][0]) : at ? `After ${count(at, "session")}` : "Start"}</b>
-            {run && <span><i /><b>{`${rupees(V[at][1])} (${pc(100 * (V[at][1] / M - 1))})`}</b>Account</span>}
+            {run && <span><i /><b>{`${rupees(V[at][1])} (${pc(100 * (V[at][1] / M - 1))})`}</b>{name}</span>}
             {run && <span><i className="g" /><b>{`${rupees(V[at][2])} (${pc(100 * (V[at][2] / M - 1))})`}</b>NIFTY 500</span>}
+            {run && others.map((o) => <span key={o.name}><i className="o" /><b>{pc(100 * (o.value[at] / M - 1))}</b>{o.name}</span>)}
             <span><i className="w" /><b>{`${pc(nr[0])} to ${pc(nr[2])}`}</b>normal</span>
             <span><i className="m" /><b>{pc(nr[1])}</b>middle</span>
           </div>
@@ -151,12 +159,12 @@ function Chart({ p }: { p: Page }) {
         <div className="ps-scroll ps-tall">
           {run ? (
             <table className="ps-table">
-              <thead><tr><th>Day</th><th>Account</th><th>NIFTY 500 with dividends</th><th>NIFTY 50 with dividends</th><th>Cash</th></tr></thead>
+              <thead><tr><th>Day</th><th>{name}</th><th>NIFTY 500 with dividends</th>{others.length ? others.map((o) => <th key={o.name}>{o.name}</th>) : <th>NIFTY 50 with dividends</th>}<th>Cash</th></tr></thead>
               <tbody>
-                {[...V].reverse().map((v) => (
+                {V.map((v, i) => [v, i] as const).reverse().map(([v, i]) => (
                   <tr key={v[0]}>
                     <td data-sort={v[0]}>{date(v[0])}</td><td data-sort={v[1]}>{`${rupees(v[1])} (${pc(100 * (v[1] / M - 1))})`}</td><td data-sort={v[2]}>{`${rupees(v[2])} (${pc(100 * (v[2] / M - 1))})`}</td>
-                    <td data-sort={v[3]}>{`${rupees(v[3])} (${pc(100 * (v[3] / M - 1))})`}</td><td>{rupees(v[4])}</td>
+                    {(others.length ? others.map((o) => o.value[i]) : [v[3]]).map((x, k) => <td key={k} data-sort={x}>{`${rupees(x)} (${pc(100 * (x / M - 1))})`}</td>)}<td>{rupees(v[4])}</td>
                   </tr>
                 ))}
               </tbody>
@@ -182,11 +190,11 @@ function Tile({ k, v, d, hero, cls }: { k: string; v: string; d: ReactNode; hero
 }
 
 /** A share: its symbol, and the company under it. */
-const Share = ({ name, company }: { name: string; company: string }) => <td className="ps-name s20-l">{name}{company !== name && <div className="pd-sub">{company}</div>}</td>;
+export const Share = ({ name, company }: { name: string; company: string }) => <td className="ps-name s20-l">{name}{company !== name && <div className="pd-sub">{company}</div>}</td>;
 
 /** Profit or loss as a bar from a middle line, with its numbers. most: the largest of the column. */
-function Gain({ rs, p, most }: { rs: number; p: number; most: number }) {
-  const w = most ? Math.max(1.5, (50 * Math.abs(rs)) / most) : 0;
+export function Gain({ rs, p, most }: { rs: number; p: number; most: number }) {
+  const w = most && Math.round(rs) ? Math.max(1.5, (50 * Math.abs(rs)) / most) : 0;
   return (
     <td data-sort={rs} className="s20-gain">
       <span className={`n ${tone(Math.round(rs))}`}>{both(rs, p)}</span>
@@ -195,7 +203,7 @@ function Gain({ rs, p, most }: { rs: number; p: number; most: number }) {
   );
 }
 
-function CopyList({ rows }: { rows: Row[] }) {
+export function CopyList({ rows, label = "Copy the 20 for TradingView" }: { rows: { name: string }[]; label?: string }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
     const text = rows.map((r) => `NSE:${r.name.replace(/[^A-Z0-9]/g, "_")}`).join(",");
@@ -206,7 +214,7 @@ function CopyList({ rows }: { rows: Row[] }) {
     setDone(true);
     setTimeout(() => setDone(false), 1800);
   };
-  return <button type="button" className="ps-chip s20-copy" onClick={copy}>{done ? "Copied" : "Copy the 20 for TradingView"}</button>;
+  return <button type="button" className="ps-chip s20-copy" onClick={copy}>{done ? "Copied" : label}</button>;
 }
 
 function List({ p }: { p: Page }) {
@@ -245,31 +253,32 @@ function List({ p }: { p: Page }) {
   );
 }
 
-function Holdings({ p }: { p: Page }) {
+/** off: the place of a share that is not on today's list. leaves: when a share is sold. */
+export function Holdings({ p, off = "not rising", leaves = "A share leaves the account only when it is no longer among the 20 on a new list." }: { p: Pick<Page, "hold" | "day">; off?: string; leaves?: string }) {
   const most = Math.max(...p.hold.map((h) => Math.abs(h.profit)), 1);
   return (
     <GlassPanel title={`Shares in the account (${p.hold.length})`} note={`at the close of ${date(p.day)}`}>
       <div className="ps-scroll">
         <table className="ps-table">
           <thead><tr><th className="s20-l">Share</th><th>Profit or loss</th><th>Value</th><th>Number</th><th>Average purchase price</th><th>Price</th><th>Paid, with costs</th><th>Received</th><th>Held since</th><th>Place today</th></tr></thead>
-          <tbody>
-            {p.hold.map((h) => (
+          <LongBody rows={p.hold}>
+            {(h) => (
               <tr key={`${h.name}-${h.since}`}>
                 <Share name={h.name} company={h.company} />
                 <Gain rs={h.profit} p={h.pct} most={most} />
                 <td>{rupees(h.value)}</td><td data-sort={h.n}>{count(h.n, "share")}</td><td>{rs2(h.avg)}</td><td>{rs2(h.price)}</td><td>{rupees(h.paid)}</td><td>{rupees(h.got)}</td><td data-sort={h.since}>{date(h.since)}</td>
-                <td data-sort={h.place ?? 999}>{h.waits ? "sale waits for a price" : h.place ? `No. ${h.place}` : "not rising"}</td>
+                <td data-sort={h.place ?? 999}>{h.waits ? "sale waits for a price" : h.place ? `No. ${h.place}` : off}</td>
               </tr>
-            ))}
-          </tbody>
+            )}
+          </LongBody>
         </table>
       </div>
-      <p className="ps-foot">Profit or loss = value + received − paid. Received: part sales, dividends and cash from rights issues or demergers. A share leaves the account only when it is no longer among the 20 on a new list.</p>
+      <p className="ps-foot">Profit or loss = value + received − paid. Received: part sales, dividends and cash from rights issues or demergers. {leaves}</p>
     </GlassPanel>
   );
 }
 
-function Orders({ p }: { p: Page }) {
+export function Orders({ p }: { p: Pick<Page, "orders" | "day" | "next"> }) {
   const buys = p.orders.filter((o) => o.side === "BUY").length;
   return (
     <GlassPanel title={`To be booked on ${longDate(p.next.trade)}`} note={`${count(buys, "purchase")}, ${count(p.orders.length - buys, "sale")}`}>
@@ -277,22 +286,22 @@ function Orders({ p }: { p: Page }) {
       <div className="ps-scroll">
         <table className="ps-table">
           <thead><tr><th className="s20-l">Buy or sell</th><th className="s20-l">Share</th><th>Number</th><th>Last close</th><th>Amount</th><th className="s20-l">Reason</th></tr></thead>
-          <tbody>
-            {p.orders.map((o) => (
+          <LongBody rows={p.orders}>
+            {(o) => (
               <tr key={`${o.side}-${o.name}`}>
                 <td className="s20-l"><span className={`s20-tag ${o.side === "BUY" ? "b" : ""}`}>{o.side === "BUY" ? "Buy" : "Sell"}</span></td>
                 <Share name={o.name} company={o.company} />
                 <td data-sort={o.n}>{count(o.n, "share")}</td><td>{rs2(o.price)}</td><td>{rupees(o.n * o.price)}</td><td className="s20-l">{o.why}</td>
               </tr>
-            ))}
-          </tbody>
+            )}
+          </LongBody>
         </table>
       </div>
     </GlassPanel>
   );
 }
 
-function Months({ p }: { p: Page }) {
+export function Months({ p }: { p: Pick<Page, "months"> }) {
   const most = Math.max(...p.months.map((m) => Math.abs(m.profit)), 1);
   return (
     <GlassPanel title="Month by month" note="after costs">
@@ -314,7 +323,7 @@ function Months({ p }: { p: Page }) {
   );
 }
 
-function Trades({ p }: { p: Page }) {
+export function Trades({ p }: { p: Pick<Page, "done" | "done_all" | "trades" | "trades_all" | "costs" | "notes"> }) {
   const [n, won, sum] = p.done_all, most = Math.max(...p.done.map((e) => Math.abs(e.profit)), 1);
   if (!p.trades.length) return null;
   return (
@@ -453,6 +462,13 @@ export default function Strongest20({ summary, error, onBoard }: { summary: Summ
         {"The same account stands in the ranking with the other strategies: "}
         <button type="button" className="ps-chip" onClick={onBoard}>Indian Market › Equity daily</button>
       </p>
+      <S20Style />
+    </div>
+  );
+}
+
+export function S20Style() {
+  return (
       <style jsx global>{`
         .s20 { display: flex; flex-direction: column; gap: 16px; }
         .s20-tiles { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 14px; }
@@ -471,6 +487,7 @@ export default function Strongest20({ summary, error, onBoard }: { summary: Summ
         .s20-legend span { display: inline-flex; align-items: center; gap: 8px; }
         .s20-legend i, .s20-tip i { width: 18px; height: 0; border-top: 2px solid var(--chart-s1); flex: none; }
         .s20-legend i.g, .s20-tip i.g { border-color: var(--text-faint); }
+        .s20-legend i.o, .s20-tip i.o { border-top: 1px solid var(--chart-neutral); }
         .s20-legend i.w, .s20-tip i.w { height: 11px; border: 0; border-radius: 3px; background: var(--chart-s1); opacity: 0.2; }
         .s20-legend i.m, .s20-tip i.m { border-top: 2px dashed var(--text-faint); }
         .s20-chart { position: relative; margin-top: 8px; }
@@ -484,6 +501,7 @@ export default function Strongest20({ summary, error, onBoard }: { summary: Summ
         .s20-mid { fill: none; stroke: var(--text-faint); stroke-width: 1.5; stroke-dasharray: 6 4; }
         .s20-line { fill: none; stroke: var(--chart-s1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
         .s20-line.g { stroke: var(--text-faint); }
+        .s20-line.o { stroke: var(--chart-neutral); stroke-width: 1; }
         .s20-dot { fill: var(--chart-s1); stroke: var(--panel); stroke-width: 2; }
         .s20-dot.g { fill: var(--text-faint); }
         .s20-cross { stroke: var(--text-faint); }
@@ -527,6 +545,5 @@ export default function Strongest20({ summary, error, onBoard }: { summary: Summ
           .s20 .panel .panel-note { white-space: normal; }
         }
       `}</style>
-    </div>
   );
 }

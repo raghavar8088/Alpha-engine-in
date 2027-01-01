@@ -240,6 +240,37 @@ On the page: Premium Strategies > 20 strongest shares, a tab of its own (the own
 - Checks: `STRONG_TEST_RESULTS=<folder of result_<day>.json> python test_strongest_shares.py` (the evenings of an old year, one after the other, through the ledger: money to the
   rupee, no recorded trade changes, a job that stays away, broken results).
 
+## Momentum in the NIFTY 500: M500-01 to M500-05 (source `momentum_nifty500`)
+
+Five accounts of Rs 10 lakh, one for each strategy of the video "How to Find Your Trading Edge in 2027" (Saketh Ramakrishna), from `settings.MOM5_START_T`: the first lists
+are those of Thu 31 Dec 2026, the first purchases are booked on Mon 4 Jan 2027. After that a new list after the close of every month's last session, out of NSE's official
+NIFTY 500 of that day, booked at NSE's average price of the next session. Delivery only, nothing borrowed, no stop-loss; 0.25% costs a side and Rs 16 a company sold.
+
+| Account | Rule | Test 2017 to 2026, a year | Deepest fall |
+|---|---|---|---|
+| M500-01 RSI only | every share with a monthly RSI (14) above 70, until it is under 60 | +20.5% | -33.8% |
+| M500-02 strongest 10 | the 10 with the highest average gain over 2 weeks, 1, 3 and 6 months | +17.7% | -64.2% |
+| M500-03 strongest 10 + RSI | the 10 strongest of those that pass the RSI rule | +19.7% | -52.7% |
+| M500-04 full system | and the price at most 10% under the 52-week high | +21.3% | -53.1% |
+| M500-05 full system, held longer | bought like M500-04, kept until the monthly RSI is under 60 | +20.0% | -38.5% |
+
+NIFTY 500 with dividends made +14.2% a year in the same test, deepest fall 38.1%. None of the five is proven: the rules were made with these years in view. They were sealed
+before the start (`momentum5_job/RULES.md`, its md5 is checked on every run) and are not changed on paper results; the first judgement is on 31 December 2027.
+
+On the page: Premium Strategies > Momentum: 5 strategies, a tab of its own, and as five rows on Indian Market > Equity daily.
+
+- **Two parts**, as for the 20 strongest shares: an evening job (`momentum5_job/`) in a small container of its own (about 3 seconds) works the accounts out and writes
+  `result.json`; this desk only takes it over (`momentum_nifty500.py`, `cycle._run_momentum5`, behind every index pass) into the ledger, the status rows and
+  `status.momentum_nifty500`. One ledger trade is one holding period of a share. A market key of its own (`N500M`) and a cycle group no pass runs.
+- **Where it lives.** `/data/premium/momentum5` on this service's volume: `momentum5.py`, `core.py` (the same file as `strongest_shares_job/core.py`, a copy so that a change
+  there cannot change these accounts), `RULES.md`, `by_hand.csv`, `ref/` (`months.npz`: the month-end closes up to the start for the RSI; `rules_seal.json`), `members/` (NSE's
+  list of the NIFTY 500 of each month's end), `lists/` and `kept/` (made once, they stay), `job.log`. It reads the sessions' files that the job of the 20 strongest shares
+  keeps in `/data/premium/top20`, so `momentum5.cron` starts it three minutes behind that job, and it needs `holidays.json` there.
+- **Rules it keeps.** The accounts are worked out again from the first day on every run, so a missed evening is made good; what was booked is compared with it and never changed.
+  When NSE's member list cannot be read, an ordinary evening goes on with the last one and says so, and a month's last evening waits until the next morning.
+- Checks: `MOM5_TEST_RESULTS=<folder of result_<day>.json> python test_momentum_nifty500.py` (the evenings of an old half year through the ledger: money to the rupee, no recorded
+  trade changes, a job that stays away, broken results).
+
 ## The index strategies on the real option (`ix_options.py`, 27 December 2026)
 
 The strategies that read the NIFTY or Bank Nifty index itself were priced as one index-futures lot. Since the owner's order of 27 December 2026 the page shows and
