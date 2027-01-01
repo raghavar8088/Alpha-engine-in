@@ -77,6 +77,22 @@ SAFETY
   * Money: a buy needs its premium in Angel's available cash; a sale needs the margin Angel's own calculator quotes.
   * No daily loss stop and no automatic switch-off (the owner's standing rules). Warnings are shown instead.
 
+ADDED FROM THE PREMIUM STRATEGIES PAGE (1 Jan 2027, the owner: "when I can add the strategies to the Indian Market Option
+Live Trading module for the live trading, same like crypto and gold"). Every row of that page's Options & F&O boards has the
+control of the Crypto and Gold boards (frontend DeltaAddPick.tsx); add_pick, remove_pick and page_picks are its server side.
+  * An added strategy is a document of `option_live_settings` with page=True. It joins PICKS and PICKS_BY_BOOK at every read
+    of the settings (so at every tick, and after a restart), and is then a strategy like the ones above: its own switch and
+    lots, the same claims, orders, broker checks and square-off. Taking it off leaves its closed trades in the totals.
+  * Offered: NIFTY and BANKNIFTY (index signals: the ATM option, or the strike the strategy's own rule names, OWN_STRIKE), and
+    every paper market whose trades are bought Nifty options (market_of). Not offered: sellers (BUY_ONLY), trades held for
+    days (this desk is flat every afternoon), a spread (NOT_ADDED, NOT_ADDED_BOOKS).
+  * Many of those option buyers have no stop on the option itself (theirs is on the index, or it is a time), and some move it
+    while the trade runs. So an added contract strategy has its own copy rule (page_check: at most PAGE_DRIFT away from the
+    paper's price, and never more than half of the way to its stop), follows the stop and target its paper trade has NOW
+    (_levels), and without them sells when the paper trade is closed.
+  * A paper trade bought in several parts is several records, and each part is bought at the strategy's lots.
+The strategies written in this file behave exactly as before.
+
 Collections: option_live_positions, option_live_state, option_live_settings, option_live_events (an order log).
 """
 
@@ -86,9 +102,11 @@ import asyncio
 import logging
 import math
 import os
+import re
 import time
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from statistics import median
 from uuid import uuid4
 
 from app.core.db import db, instruments_collection, nifty_scalp_positions_collection
@@ -123,6 +141,7 @@ class Pick:
     name: str
     channel: str = ""
     added: str = "2026-12-12"
+    page: bool = False   # added from the Premium Strategies page (add_pick), not written in this file
 
     @property
     def book(self) -> str:
@@ -130,16 +149,16 @@ class Pick:
 
     @property
     def kind(self) -> str:
-        return MARKETS[self.mkt]["kind"]
+        return market_of(self.mkt)["kind"]
 
     @property
     def underlying(self) -> str:
-        return MARKETS[self.mkt]["underlying"]
+        return market_of(self.mkt)["underlying"]
 
     @property
     def scalp(self) -> bool:
         """A book of the NIFTY 50 Option Scalping desk (nifty_scalp_positions), not of the Premium paper desk."""
-        return MARKETS[self.mkt].get("source") == "nifty_scalp"
+        return market_of(self.mkt).get("source") == "nifty_scalp"
 
 
 # "exit_levels" (default True): the position also closes at the paper trade's stop and target on Angel's live price.
@@ -157,6 +176,36 @@ MARKETS: dict[str, dict] = {
                     "label": "NIFTY 50 Option Scalping desk: buys the same option it buys (the one nearest the money, "
                              "nearest expiry, the expiry day included) and sells it when that desk sells"},
 }
+
+# The Premium paper desk keeps some option buyers under a market name of their own (NIFTY_S50, NIFTY_R41, ...: a name a
+# set of strategies). Their trades are those of NIFTY_OPT: bought, each naming its own Nifty option. A set that comes later
+# is read the same way; what this desk cannot trade is refused by name, and BUY_ONLY refuses any sale at the order.
+OWN_NAME_MARKET = re.compile(r"NIFTY_[A-Z0-9]+")
+NOT_ADDED: dict[str, str] = {
+    "NIFTY_OPTS": "it sells options, and this desk only buys them",
+    "NIFTY_D": "it holds its trades for days, and this desk closes everything the same afternoon",
+    "NIFTY_SCALP": "it belongs to the NIFTY 50 Option Scalping desk, not to Premium Strategies",
+    "NIFTY_IXO": "that is the option record of an index strategy; the strategy itself is added as NIFTY",
+}
+NOT_ADDED_BOOKS: dict[str, str] = {
+    "FY-02|NIFTY": "its rule is a spread: it also sells an option, and this desk only buys them",
+}
+# The index strategies whose own rule names another strike than the one at the money: the paper desk's list
+# (premium-paper-service/ix_options.OWN), so that the real option is the one their row shows.
+OWN_STRIKE: dict[str, tuple[str, int]] = {
+    "PR-09|NIFTY": ("itm", 200), "TR-01|BANKNIFTY": ("itm", 100), "TE-01|BANKNIFTY": ("itm", 100),
+    "J08-05|NIFTY": ("otm", 100), "J08-05|BANKNIFTY": ("otm", 200), "UX-01|NIFTY": ("premium", 250),
+}
+PREMIUM_STRIKES = 20                              # "premium": the strikes at the money and deeper that are priced
+
+
+def market_of(mkt: str) -> dict | None:
+    """What this desk does with a paper market; None for one it cannot trade."""
+    m = MARKETS.get(mkt)
+    if m is None and mkt not in NOT_ADDED and OWN_NAME_MARKET.fullmatch(mkt or ""):
+        return MARKETS["NIFTY_OPT"]
+    return m
+
 
 UNDERLYINGS: dict[str, dict] = {
     "NIFTY": {"index_token": "99926000", "step": 50},
@@ -190,6 +239,7 @@ SQUARE_OFF_HHMM = os.getenv("OPTION_LIVE_SQUARE_OFF", "15:12")
 EXIT_LAST_HHMM = "15:18"                          # no exit order after this: Angel squares F&O intraday off at 15:20
 COPY_WINDOW_S = float(os.getenv("OPTION_LIVE_COPY_WINDOW_S", "1200"))
 MAX_DRIFT_R = 0.5
+PAGE_DRIFT = 0.10                                 # added from the page, option contracts: at most 10% from the paper's price
 MISSING_GRACE_S = 300.0
 EARLY_GRACE_S = 1500.0                            # the same for an entry bought at the touch (option_live_fast), before the
 #                                                   paper desk has written the trade: it takes one for up to 20 minutes
@@ -225,6 +275,9 @@ _costs_cache: dict = {"at": -1e9, "data": None}
 _funds_cache: dict = {"at": -1e9, "data": None}
 _paper_cache: dict = {"at": -1e9, "data": None}
 _last_tick: dict = {}
+_levels: dict[str, tuple[float, float | None]] = {}          # open paper trade id -> (stop, target) it has now (page picks)
+_reads = 0                                        # reads of the settings started, and the newest one joined (_join_page)
+_joined = 0
 
 
 def _now() -> datetime:
@@ -252,6 +305,11 @@ def _aware(x):
 def _iso(x) -> str | None:
     x = _aware(x)
     return x.isoformat() if isinstance(x, datetime) else None
+
+
+def _ist_day(x) -> str:
+    x = _aware(x)
+    return x.astimezone(IST).date().isoformat() if isinstance(x, datetime) else ""
 
 
 def _clamp_lots(v) -> int:
@@ -577,10 +635,19 @@ async def _paper_status(ids: list[str]) -> tuple[dict[str, str], set[str]]:
         pdb = _paper_db()
         if pdb is None:
             raise OptionLiveError("the Premium paper desk's database is not configured")
-        async for t in pdb.premium_trades.find({"_id": {"$in": list(prem)}}, {"open": 1, "reason": 1}):
+        now: dict[str, tuple[float, float | None]] = {}
+        async for t in pdb.premium_trades.find({"_id": {"$in": list(prem)}},
+                                               {"open": 1, "reason": 1, "stop": 1, "target": 1}):
             seen.add(t["_id"])
             if not t.get("open"):
                 closed[t["_id"]] = t.get("reason") or "closed"
+            else:
+                now[t["_id"]] = (float(t.get("stop") or 0.0), float(t.get("target") or 0.0) or None)
+        for i in prem:                                     # a trade the desk is writing anew just now keeps its last levels
+            if i in now:
+                _levels[i] = now[i]
+            elif i in seen:
+                _levels.pop(i, None)
     if scalp:
         sids = sorted({p.acct for p in PICKS if p.scalp})           # the (strategy_id, status) index, not a scan
         async for p in scalp_positions_coll.find({"strategy_id": {"$in": sids}, "position_id": {"$in": scalp}},
@@ -613,12 +680,69 @@ def copy_check(paper: dict, x: float | None, now_utc: datetime) -> tuple[str | N
     return None, True
 
 
+def page_check(paper: dict, x: float | None, now_utc: datetime) -> tuple[str | None, bool]:
+    """copy_check for an option contract of a strategy added from the page, at the option's live price `x`. Its paper trade
+    may have no stop on the option, or one already moved to the entry or past it, so the distance to the stop cannot be the
+    only measure: the price may be at most PAGE_DRIFT away from the paper's, and no further than MAX_DRIFT_R of the way to a
+    stop below the entry. Such an option can be bought only."""
+    side, entry, stop, target = paper["side"], paper["entry"], paper["stop"], paper["target"]
+    if side != 1 or entry <= 0:
+        return "the paper trade has no usable side or entry", True
+    age = now_utc.timestamp() - paper["entry_t"]
+    if age > COPY_WINDOW_S:
+        return f"the paper entry is more than {COPY_WINDOW_S / 60:.0f} minutes old", True
+    if not x:
+        return "no live price yet", False
+    if stop > 0 and x <= stop:
+        return "the price is already beyond the paper stop", True
+    if target and x >= target:
+        return "the price is already at the paper target", True
+    far = PAGE_DRIFT * entry
+    if 0 < stop < entry:
+        far = min(far, MAX_DRIFT_R * (entry - stop))
+    if abs(x - entry) > far:
+        return (f"the option is {abs(x / entry - 1) * 100:.0f}% {'above' if x > entry else 'below'} the paper's price "
+                f"({far / entry * 100:.0f}% allowed)"), False
+    return None, True
+
+
 # ── settings (the page's switches and lots) ───────────────────────────────────────────────────────────────────────
 
 
+def _join_page(rows: list[dict]) -> None:
+    """PICKS and PICKS_BY_BOOK: the strategies written in this file, then those added from the page (not taken off since),
+    the oldest first. Without an await inside, so no other part of the desk ever sees half of it."""
+    global PICKS
+    own = tuple(p for p in PICKS if not p.page)
+    have = {p.book for p in own}
+    added = []
+    for s in sorted((s for s in rows if s.get("page") and not s.get("removed_at")),
+                    key=lambda s: (_iso(s.get("added_at")) or "", str(s["_id"]))):
+        acct, _, mkt = str(s["_id"]).partition("|")
+        if not acct or market_of(mkt) is None or s["_id"] in have:
+            continue
+        added.append(Pick(acct, mkt, str(s.get("name") or acct), str(s.get("channel") or ""),
+                          added=_ist_day(s.get("added_at")), page=True))
+    if tuple(added) == tuple(p for p in PICKS if p.page):
+        return
+    PICKS = own + tuple(added)
+    now = {p.book for p in added}
+    PICKS_BY_BOOK.update({p.book: p for p in added})
+    for b in [b for b, p in PICKS_BY_BOOK.items() if p.page and b not in now]:
+        del PICKS_BY_BOOK[b]
+
+
 async def settings_map() -> dict[str, dict]:
+    """Every strategy's switch and lots. The strategies added from the page are read here, and join PICKS."""
+    global _reads, _joined
+    _reads += 1
+    mine = _reads
+    rows = [s async for s in settings_coll.find({})]
+    if mine > _joined:                                     # an older read that ends after a newer one changes nothing
+        _joined = mine
+        _join_page(rows)
     out = {p.book: {"on": False, "lots": 1, "updated_at": None} for p in PICKS}
-    async for s in settings_coll.find({"_id": {"$in": list(out)}}):
+    for s in rows:
         cur = out.get(s["_id"])
         if cur is not None:
             cur.update(on=bool(s.get("on")), lots=_clamp_lots(s.get("lots", 1)), updated_at=_iso(s.get("updated_at")))
@@ -626,6 +750,8 @@ async def settings_map() -> dict[str, dict]:
 
 
 async def set_strategy(book: str, on: bool | None = None, lots: int | None = None) -> dict:
+    if book not in PICKS_BY_BOOK:
+        await settings_map()                               # added from the page, and not read yet since the start
     if book not in PICKS_BY_BOOK:
         raise OptionLiveError(f"{book} is not one of this desk's strategies")
     upd: dict = {"updated_at": _now()}
@@ -989,7 +1115,9 @@ def _exit_reason(p: dict, quotes: dict, closed: dict, seen: set | None, now_ist:
         x = float((quotes.get(p["contract"]["token"]) or {}).get("ltp") or 0.0) or None
     if x:
         side, stop, target = paper["side"], paper["stop"], paper["target"]
-        if side * (x - stop) <= 0:
+        if p.get("page"):                   # added from the page: as its paper trade stands now (a stop can move, or be none)
+            stop, target = _levels.get(pid, (stop, target))
+        if stop and side * (x - stop) <= 0:
             return "stop", save
         if target and side * (x - target) >= 0:
             return "target", save
@@ -1007,6 +1135,9 @@ async def _manage(quotes: dict) -> dict:
     except Exception as exc:  # noqa: BLE001 - without the paper desk a missing trade is never taken as gone
         logger.warning("[option_live] paper desk unreadable for exits: %s", exc)
         closed, seen = {}, None
+    held = {p["paper_id"] for p in rows}
+    for i in [i for i in _levels if i not in held]:
+        del _levels[i]
     now_ist, now = _ist(), _now()
     due: list[dict] = []
     for p in rows:
@@ -1100,6 +1231,35 @@ def early_claim(t: dict) -> str:
     return f"early|{t['acct']}|{t['mkt']}|{t['date']}"
 
 
+async def _own_strike(pick: Pick, spot: float, expiry: str, opt: str, quotes: dict
+                      ) -> tuple[dict | None, str | None, bool]:
+    """(contract, why not, final) for an index strategy whose own rule names the strike (OWN_STRIKE), as the paper desk
+    picks it: so many points in or out of the money, or the option at the money or deeper whose offer is nearest a price."""
+    u, sg = pick.underlying, 1 if opt == "CE" else -1
+    how, v = OWN_STRIKE[pick.book]
+    step = UNDERLYINGS[u]["step"]
+    atm = atm_strike(spot, step)
+    if how != "premium":
+        c, why = await find_contract(u, expiry, atm - sg * v if how == "itm" else atm + sg * v, opt)
+        return c, why, True
+    found = []
+    for n in range(PREMIUM_STRIKES + 1):
+        c, _why = await find_contract(u, expiry, atm - sg * n * step, opt)
+        if c:
+            found.append(c)
+    if not found:
+        return None, f"no {u} {opt} contracts of {expiry} on file", True
+    try:
+        quotes.update(await _quotes([c["token"] for c in found]))
+    except Exception as exc:  # noqa: BLE001
+        return None, f"Angel option quotes unavailable: {str(exc)[:100]}", False
+    priced = [(abs(float(q.get("ask") or q.get("ltp")) - v), c["strike"], c) for c in found
+              for q in [quotes.get(c["token"]) or {}] if q.get("ask") or q.get("ltp")]
+    if not priced:
+        return None, f"no live {u} {opt} prices yet", False
+    return min(priced, key=lambda x: x[:2])[2], None, True
+
+
 async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> dict:
     """New entries: the paper desk's open trades of the strategies that are on. `early` (option_live_fast) = trades seen
     live, before the paper desk has written them: every check below is the same, but a refusal is not claimed, so the
@@ -1108,7 +1268,7 @@ async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> d
     if not SESSION[0] <= hhmm < ENTRY_CUTOFF_HHMM:
         return {"opened": 0, "notes": [f"No new entries outside {SESSION[0]}-{ENTRY_CUTOFF_HHMM} IST."]}
     st = await settings_map()
-    active = {b: PICKS_BY_BOOK[b] for b, s in st.items() if s["on"]}
+    active = {b: PICKS_BY_BOOK[b] for b, s in st.items() if s["on"] and b in PICKS_BY_BOOK}
     if not active:
         return {"opened": 0, "notes": ["No strategy is switched on."]}
     since = int((_now() - timedelta(seconds=COPY_WINDOW_S + 4 * TICK_S)).timestamp())
@@ -1162,6 +1322,9 @@ async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> d
             i["why"] = f"no {i['pick'].underlying} option expiry on file"
             continue
         opt = "CE" if i["t"]["side"] > 0 else "PE"
+        if i["pick"].page and i["pick"].book in OWN_STRIKE:
+            i["contract"], i["why"], i["final"] = await _own_strike(i["pick"], spot, exp, opt, quotes)
+            continue
         i["contract"], i["why"] = await find_contract(i["pick"].underlying, exp,
                                                       atm_strike(spot, UNDERLYINGS[i["pick"].underlying]["step"]), opt)
     need = [i["contract"]["token"] for i in plan if i["contract"] and i["contract"]["token"] not in quotes]
@@ -1179,7 +1342,7 @@ async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> d
         c, t = i["contract"], i["t"]
         q = quotes.get(c["token"]) or {}
         level = i.get("level") if i["pick"].kind == "index" else (float(q.get("ltp") or 0.0) or None)
-        i["why"], i["final"] = copy_check(t, level, now)
+        i["why"], i["final"] = (page_check if i["pick"].page and i["pick"].kind == "contract" else copy_check)(t, level, now)
         if i["why"]:
             continue
         i["qty"] = st_lots[i["pick"].book] * c["lot_size"]
@@ -1195,8 +1358,8 @@ async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> d
             i["group"] = (i["pick"].book, i["t"]["entry_t"], i["leg"])
             groups.setdefault(i["group"], []).append(i)
     committed = 0.0                      # premium or margin the groups before this one will use, this same tick
-    for (_book, _et, leg), items in groups.items():
-        funds = await account_funds(force=True)
+    for n, ((_book, _et, leg), items) in enumerate(groups.items()):
+        funds = await account_funds(force=n == 0)        # no order goes out between these reads: one is enough (FUNDS_TTL_S)
         if not funds["ok"]:
             for i in items:
                 i["why"], i["final"] = "Angel's funds could not be read", False
@@ -1254,7 +1417,7 @@ async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> d
         if why:
             notes.append(f"Not copied: {label}: {why}.")
             continue
-        if not (await settings_map())[pick.book]["on"]:
+        if not ((await settings_map()).get(pick.book) or {}).get("on"):
             await _decide(claim, "switched off just before the order")
             continue
         c = i["contract"]
@@ -1268,6 +1431,7 @@ async def _take_entries(early: list[dict] | None = None, dry: bool = False) -> d
             "status": "PENDING" if rec["state"] in ("placed", "unknown") else "VOID",
             "opened_on": today, "opened_at": now, "updated_at": now,
             **({"fast": True, "paper_grace_s": EARLY_GRACE_S} if early is not None else {}),
+            **({"page": True} if pick.page else {}),
         }
         if rec["state"] == "rejected":
             pos.update(void_reason=f"Angel refused the order: {rec['error']}", exit_reason="entry_not_filled",
@@ -1390,6 +1554,7 @@ async def request_close(position_id: str) -> dict:
 async def close_all(switch_off: bool = True) -> dict:
     """The owner's stop: every strategy OFF (when asked) and every open position closed."""
     if switch_off:
+        await settings_map()                               # with the strategies added from the page
         for p in PICKS:
             await settings_coll.update_one({"_id": p.book}, {"$set": {"on": False, "updated_at": _now()}}, upsert=True)
     n = 0
@@ -1409,6 +1574,125 @@ async def _act_now() -> dict:
         return {"ran": False, "note": "the market is closed: open positions close at the next session's first tick"}
     res = await tick(entries=False)
     return {"ran": True, "manage": res.get("manage"), "orders": res.get("orders")}
+
+
+# ── strategies added from the Premium Strategies page (1 Jan 2027) ────────────────────────────────────────────────
+
+PAGE_DESK = "option_live"                         # this desk's key in the page's control (DeltaAddPick.tsx)
+LOOK_TRADES = 80
+
+
+async def look(key: str) -> dict:
+    """Can this strategy of the Premium paper desk trade here, and what does one of its trades buy? Read only; the page's
+    control shows it before the owner confirms, and add_pick asks it again. `ok` False comes with `why`."""
+    book = str(key or "").strip()
+    acct, _, mkt = book.partition("|")
+    out: dict = {"ok": False, "book": book, "why": None}
+    m = market_of(mkt)
+    why = NOT_ADDED.get(mkt) or NOT_ADDED_BOOKS.get(book) or (None if acct and m and m.get("source") is None else
+                                                              "this desk trades only Nifty and Bank Nifty options")
+    if why:
+        return {**out, "why": why}
+    pdb = _paper_db()
+    if pdb is None:
+        return {**out, "why": "the Premium paper desk's database is not configured on this server"}
+    a = await pdb.premium_accounts.find_one({"_id": acct}, {"name": 1, "channel": 1})
+    if a is None:
+        return {**out, "why": f"the Premium paper desk has no account {acct}"}
+    rows = [t async for t in pdb.premium_trades.find({"acct": acct}, {"mkt": 1, "sym": 1, "side": 1, "entry": 1, "entry_t": 1})
+            .sort("entry_t", -1).limit(LOOK_TRADES) if t.get("mkt") == mkt]
+    out.update(name=a.get("name") or acct, channel=a.get("channel") or "", kind=m["kind"], underlying=m["underlying"],
+               trades=len(rows), last_t=max((int(t.get("entry_t") or 0) for t in rows), default=None))
+    if m["kind"] == "contract":
+        if any(int(t.get("side") or 0) < 0 for t in rows):
+            return {**out, "why": NOT_ADDED["NIFTY_OPTS"]}
+        if any(parse_paper_symbol(t.get("sym")) is None or not str(t["sym"]).startswith(f"{m['underlying']} ") for t in rows):
+            return {**out, "why": f"its paper trades are not {m['underlying']} options this desk can read"}
+    each: dict[tuple, int] = {}
+    for t in rows:
+        k = (t.get("entry_t"), int(t.get("side") or 0))
+        each[k] = each.get(k, 0) + 1
+    out["parts"] = max(each.values(), default=1)           # records of one entry: each part is bought at the strategy's lots
+    px = [float(t["entry"]) for t in rows if t.get("entry")]
+    try:
+        books = (await lot_costs())["books"]
+        near = next((c for b, c in books.items() if (p := PICKS_BY_BOOK.get(b)) and p.kind == "index" and not p.page
+                     and c["underlying"] == m["underlying"]), None)
+        out["lot_size"] = near["lot_size"] if near else None
+        if near:
+            out["per_lot"] = (round(median(px) * near["lot_size"], 2) if m["kind"] == "contract" and px
+                              else near["premium_per_lot"])
+        funds = await account_funds()
+        out["available"] = funds["available"] if funds["ok"] else None
+    except Exception as exc:  # noqa: BLE001 - the numbers help the owner; the strategy can be added without them
+        logger.info("[option_live] no cost for %s: %s", book, str(exc)[:120])
+    return {**out, "ok": True}
+
+
+async def add_pick(key: str, lots: int | None = None, name: str | None = None) -> dict:
+    """The owner's tick on a Premium Strategies row: the strategy joins this desk, ON, at `lots` (else 1). REAL MONEY: the
+    route asks for the words first. From the next tick on, its new paper trades (and one that is open and young enough to
+    copy) are real orders. A strategy that is here already is switched ON."""
+    book = str(key or "").strip()
+    if lots is not None and (int(lots) != lots or not 1 <= int(lots) <= MAX_LOTS):
+        raise OptionLiveError(f"lots must be a whole number from 1 to {MAX_LOTS}")
+    await settings_map()
+    if book in PICKS_BY_BOOK:
+        return {"ok": True, "book": book, "already": True, **await set_strategy(book, on=True, lots=lots)}
+    seen = await look(book)
+    if not seen["ok"]:
+        return {"ok": False, "book": book, "why": seen["why"]}
+    now, n = _now(), int(lots or 1)
+    await settings_coll.update_one({"_id": book}, {"$set": {
+        "page": True, "name": str(seen["name"] or name or book)[:200], "channel": str(seen["channel"])[:120], "on": True,
+        "lots": n, "added_at": now, "removed_at": None, "updated_at": now}}, upsert=True)
+    await _event("added", book=book, on=True, lots=n, note="from the Premium Strategies page")
+    logger.warning("[option_live] %s added from the Premium Strategies page: ON at %d lot(s)", book, n)
+    _paper_cache["at"] = _costs_cache["at"] = -1e9        # its figures show at the page's next read
+    st = (await settings_map()).get(book) or {}
+    return {"ok": bool(st.get("on")), "book": book, "parts": seen.get("parts"), **st,
+            **({} if st.get("on") else {"why": "it was saved, but the desk does not list it yet: look at the desk's page"})}
+
+
+async def remove_pick(key: str) -> dict:
+    """Take a strategy that was added from the page off this desk. Refused (`open`) while a trade of it is open or ordered:
+    switched OFF, that trade is still managed to its exit. Its closed trades stay in the desk's results."""
+    book = str(key or "").strip()
+    await settings_map()
+    pick = PICKS_BY_BOOK.get(book)
+    if pick is None:
+        return {"ok": False, "book": book, "why": "it is not on this desk"}
+    if not pick.page:
+        return {"ok": False, "book": book, "why": "it is one of the desk's own strategies: it can be switched OFF, not taken off"}
+    async with _lock:                                      # never between an entry decision and its order
+        if any(p.get("book") == book for p in await _live_positions()):
+            return {"ok": False, "book": book, "open": True, "why": "a real trade of it is open: switch it OFF, and take it off "
+                                                                    "once that trade has closed"}
+        now = _now()
+        await settings_coll.update_one({"_id": book}, {"$set": {"on": False, "removed_at": now, "updated_at": now}})
+        await _event("removed", book=book, on=False, note="from the Premium Strategies page")
+        logger.warning("[option_live] %s taken off the desk", book)
+        await settings_map()
+    return {"ok": True, "book": book}
+
+
+async def page_picks() -> dict:
+    """What this desk lists, for the control on the Premium Strategies rows (the same answer the Delta desks give)."""
+    from app.services.desk_switches import is_on
+    st = await settings_map()
+    try:
+        live = bool(await is_on(DESK)) and angel_client.configured()
+    except Exception:  # noqa: BLE001 - Main Control cannot be read: it fails open, as everywhere
+        live = angel_client.configured()
+    picks = {p.book: {"contracts": st[p.book]["lots"], "on": st[p.book]["on"], "added_at": p.added if p.page else None,
+                      "src": "premium" if p.page else None} for p in PICKS if not p.scalp and p.book in st}
+    unders = list(UNDERLYINGS)
+    return {"ok": True,
+            "desks": {PAGE_DESK: {"title": "Indian Market Option Live Trading", "account": "Angel One",
+                                  "mode": "live" if live else "off", "switched_off": None, "products": unders, "picks": picks}},
+            "markets": {k: v["underlying"] for k, v in MARKETS.items() if k not in NOT_ADDED},
+            "not_added": NOT_ADDED, "not_added_books": NOT_ADDED_BOOKS,
+            "lots_max": {u: MAX_LOTS for u in unders}, "lots_default": 1, "pin_required": False, "confirm": "REAL MONEY"}
 
 
 # ── read models for the page ──────────────────────────────────────────────────────────────────────────────────────
@@ -1471,6 +1755,7 @@ async def paper_stats(force: bool = False) -> dict:
     if not force and _paper_cache["data"] is not None and _mono() - _paper_cache["at"] < PAPER_STATS_TTL_S:
         return _paper_cache["data"]
     out: dict[str, dict] = {}
+    prices: dict[str, list[float]] = {}
     try:
         # the NIFTY 50 Option Scalping books: that desk's own closed positions of the strategy (its Rs 2 lakh account)
         scalp = {p.acct: p for p in PICKS if p.scalp}
@@ -1494,7 +1779,7 @@ async def paper_stats(force: bool = False) -> dict:
             books = {p.book for p in PICKS if not p.scalp}
             async for t in pdb.premium_trades.find(
                     {"acct": {"$in": sorted({p.acct for p in PICKS if not p.scalp})}, "open": False, "qty": {"$gt": 0}},
-                    {"acct": 1, "mkt": 1, "pnl": 1, "date": 1}):
+                    {"acct": 1, "mkt": 1, "pnl": 1, "date": 1, "entry": 1}):
                 b = f"{t.get('acct')}|{t.get('mkt')}"
                 if b not in books:
                     continue
@@ -1505,6 +1790,11 @@ async def paper_stats(force: bool = False) -> dict:
                 r["net_pnl"] += pnl
                 if t.get("date"):
                     r["days"].add(t["date"])
+                pick = PICKS_BY_BOOK.get(b)
+                if pick and pick.page and pick.kind == "contract" and t.get("entry"):
+                    prices.setdefault(b, []).append(float(t["entry"]))
+        for b, px in prices.items():
+            out[b]["typical_entry"] = round(median(px), 2)
         for r in out.values():
             r["net_pnl"] = round(r["net_pnl"], 2)
             r["win_rate"] = round(r["wins"] / r["trades"] * 100, 1) if r["trades"] else None
@@ -1518,6 +1808,9 @@ async def paper_stats(force: bool = False) -> dict:
 def _row(p: dict) -> dict:
     c = p.get("contract") or {}
     e = p.get("entry") or {}
+    paper = {k: (p.get("paper") or {}).get(k) for k in ("sym", "side", "entry", "stop", "target", "setup")}
+    if p.get("page") and p.get("status") in LIVE and p.get("paper_id") in _levels:
+        paper["stop"], paper["target"] = _levels[p["paper_id"]]                 # the ones its exits go by
     return {
         "id": p["_id"], "book": p.get("book"), "acct": p.get("acct"), "mkt": p.get("mkt"),
         "strategy_name": p.get("strategy_name"), "status": p.get("status"), "leg": p.get("leg"),
@@ -1531,10 +1824,10 @@ def _row(p: dict) -> dict:
         "ltp": p.get("ltp"), "index_ltp": p.get("index_ltp"), "unrealized_pnl": p.get("unrealized_pnl"),
         "gross_pnl": p.get("gross_pnl"), "fees": p.get("fees"), "realized_pnl": p.get("realized_pnl"),
         "premium": p.get("premium"), "money_check": p.get("money_check"),
-        "paper": {k: (p.get("paper") or {}).get(k) for k in ("sym", "side", "entry", "stop", "target", "setup")},
+        "paper": paper,
         "paper_id": p.get("paper_id"), "void_reason": p.get("void_reason"),
         "reconcile_status": p.get("reconcile_status"), "reconcile_note": p.get("reconcile_note"),
-        "close_requested": bool(p.get("close_requested")),
+        "close_requested": bool(p.get("close_requested")), "page": bool(p.get("page")),
         "opened_at": _iso(p.get("opened_at")), "filled_at": _iso(p.get("filled_at")),
         "closed_at": _iso(p.get("closed_at")), "opened_on": p.get("opened_on"), "closed_on": p.get("closed_on"),
     }
@@ -1583,16 +1876,35 @@ def _capital(p: dict) -> float:
     return float(p.get("premium") or 0.0)
 
 
+def _own_cost(pick: Pick, cost: dict | None, paper: dict | None) -> dict | None:
+    """What a lot costs. An added option buyer picks its own contracts, often not those at the money: the middle price its
+    paper trades paid says more than today's option at the money."""
+    typical = (paper or {}).get("typical_entry")
+    if not cost or not typical:
+        return cost
+    return {**cost, "premium_per_lot": round(typical * cost["lot_size"], 2),
+            "what": "option bought: about this much premium a lot (the middle price its paper trades paid)"}
+
+
 async def summary() -> dict:
     from app.services.desk_switches import is_on
     st = await settings_map()
+    picks = PICKS                              # one list for the whole answer, whatever the page adds or takes off meanwhile
     today = _today()
-    real: dict[str, dict] = {p.book: {"trades": 0, "wins": 0, "net_pnl": 0.0, "fees": 0.0, "capital": 0.0,
-                                      "days": set(), "today_net": 0.0, "today_trades": 0, "open": 0,
-                                      "unrealized": 0.0} for p in PICKS}
+
+    def blank() -> dict:
+        return {"trades": 0, "wins": 0, "net_pnl": 0.0, "fees": 0.0, "capital": 0.0, "days": set(), "today_net": 0.0,
+                "today_trades": 0, "open": 0, "unrealized": 0.0}
+
+    real: dict[str, dict] = {p.book: blank() for p in picks}
+    gone: dict[str, dict] = {}                 # added from the page and taken off since: its real money stays in the totals
     open_rows, warnings = [], []
     async for p in positions_coll.find({"status": {"$in": ["CLOSED", *LIVE]}}):
         r = real.get(p.get("book"))
+        if r is None and p.get("page"):
+            g = gone.setdefault(p["book"], {"book": p["book"], "acct": p.get("acct"), "mkt": p.get("mkt"),
+                                            "name": p.get("strategy_name"), "real": blank()})
+            r = g["real"]
         if p["status"] in LIVE:
             open_rows.append(_row(p))
             if r is not None:
@@ -1626,22 +1938,24 @@ async def summary() -> dict:
             r["today_trades"] += 1
     costs = await lot_costs()
     paper = await paper_stats()
-    strategies = []
-    for p in PICKS:
-        r = real[p.book]
+    for r in [*real.values(), *(g["real"] for g in gone.values())]:
         r["days"] = len(r["days"])
         for k in ("net_pnl", "fees", "capital", "today_net", "unrealized"):
             r[k] = round(r[k], 2)
         r["win_rate"] = round(r["wins"] / r["trades"] * 100, 1) if r["trades"] else None
         r["return_pct"] = round(r["net_pnl"] / r["capital"] * 100, 2) if r["capital"] else None
+    strategies = []
+    for p in picks:
+        r = real[p.book]
         strategies.append({
             "book": p.book, "acct": p.acct, "mkt": p.mkt, "name": p.name, "channel": p.channel, "added": p.added,
-            "kind": p.kind, "underlying": p.underlying, "market_label": MARKETS[p.mkt]["label"],
+            "page": p.page,
+            "kind": p.kind, "underlying": p.underlying, "market_label": market_of(p.mkt)["label"],
             "on": st[p.book]["on"], "lots": st[p.book]["lots"], "max_lots": MAX_LOTS,
             "setting_updated_at": st[p.book]["updated_at"], "real": r, "paper": paper.get(p.book),
             "paper_source": ("NIFTY 50 Option Scalping desk, its Rs 2 lakh paper account" if p.scalp
                              else "Premium Strategies paper account"),
-            "cost": (costs.get("books") or {}).get(p.book),
+            "cost": _own_cost(p, (costs.get("books") or {}).get(p.book), paper.get(p.book)),
         })
     decisions = []
     start = datetime.combine(_ist().date(), datetime.min.time(), IST).astimezone(timezone.utc)
@@ -1656,11 +1970,12 @@ async def summary() -> dict:
         mc_on = None
     now = _ist()
     hhmm = now.strftime("%H:%M")
+    counted = [*(s["real"] for s in strategies), *(g["real"] for g in gone.values())]
     totals = {
-        "net_pnl": round(sum(s["real"]["net_pnl"] for s in strategies), 2),
-        "today_net": round(sum(s["real"]["today_net"] for s in strategies), 2),
-        "trades": sum(s["real"]["trades"] for s in strategies),
-        "wins": sum(s["real"]["wins"] for s in strategies),
+        "net_pnl": round(sum(r["net_pnl"] for r in counted), 2),
+        "today_net": round(sum(r["today_net"] for r in counted), 2),
+        "trades": sum(r["trades"] for r in counted),
+        "wins": sum(r["wins"] for r in counted),
         "open": len(open_rows), "unrealized": round(sum(float(r.get("unrealized_pnl") or 0) for r in open_rows), 2),
         "on": sum(1 for s in strategies if s["on"]),
     }
@@ -1674,7 +1989,8 @@ async def summary() -> dict:
                  "last_notes": (_last_tick.get("entries") or {}).get("notes") or [],
                  "held": (_last_tick.get("manage") or {}).get("held") or []},
         "account": await account_funds(),
-        "strategies": strategies, "open_positions": open_rows, "decisions": decisions,
+        "strategies": strategies, "removed": sorted(gone.values(), key=lambda g: g["book"]),
+        "open_positions": open_rows, "decisions": decisions,
         "totals": totals, "warnings": warnings, "costs_at": costs.get("at"), "costs_error": costs.get("error"),
     }
 

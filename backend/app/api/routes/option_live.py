@@ -8,6 +8,11 @@ while the module is OFF.
 Since 30 Dec 2026 a strategy also has `fast` (off | shadow | on) and `fast_exit` (app/services/option_live_fast.py),
 both off until they are set here; "on" and fast_exit need the same phrase. GET /fast shows them and what they recorded.
 That module is imported only where it is used: a fault in it can never take the switches or Close away.
+
+Since 1 Jan 2027 strategies are also added from the Premium Strategies page (option_live_engine, "ADDED FROM THE PREMIUM
+STRATEGIES PAGE"): GET /page-picks says what the desk lists, GET /page-picks/look what one strategy would buy, and POST
+/page-picks/add (with the phrase: the strategy is ON at once) and /page-picks/remove change it. A refusal of the desk is a
+normal answer, {"ok": false, "why": ...}, as the Delta desks give it.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -22,12 +27,23 @@ CONFIRM = "REAL MONEY"
 
 
 class StrategyRequest(BaseModel):
-    book: str = Field(..., min_length=3, max_length=40)        # "ACCT|MKT", e.g. "AX-03|NIFTY"
+    book: str = Field(..., min_length=3, max_length=80)        # "ACCT|MKT", e.g. "AX-03|NIFTY"
     on: bool | None = None
     lots: int | None = Field(default=None, ge=1, le=engine.MAX_LOTS)
     confirm: str | None = None                                   # "REAL MONEY" to switch a strategy ON
     fast: str | None = Field(default=None, pattern="^(off|shadow|on)$")      # its entry at the touch
     fast_exit: bool | None = None                                 # its unfilled exit orders priced again after 2 s
+
+
+class AddRequest(BaseModel):
+    key: str = Field(..., min_length=3, max_length=80)           # "ACCT|MKT", the Premium Strategies row's key
+    lots: int | None = Field(default=None, ge=1, le=engine.MAX_LOTS)
+    name: str | None = Field(default=None, max_length=300)
+    confirm: str | None = None                                   # "REAL MONEY"
+
+
+class RemoveRequest(BaseModel):
+    key: str = Field(..., min_length=3, max_length=80)
 
 
 class CloseAllRequest(BaseModel):
@@ -80,6 +96,31 @@ async def strategy(req: StrategyRequest, current_user: dict = Depends(get_curren
     except engine.OptionLiveError as exc:
         raise HTTPException(400, str(exc)) from exc
     return {"book": req.book, **s}
+
+
+@router.get("/page-picks")
+async def page_picks(current_user: dict = Depends(get_current_user)):
+    return await engine.page_picks()
+
+
+@router.get("/page-picks/look")
+async def look(key: str = Query(..., min_length=3, max_length=80), current_user: dict = Depends(get_current_user)):
+    return await engine.look(key)
+
+
+@router.post("/page-picks/add")
+async def add_pick(req: AddRequest, current_user: dict = Depends(get_current_user)):
+    if not _confirmed(req.confirm):
+        raise HTTPException(400, f"Adding a strategy places real orders on Angel One: send confirm '{CONFIRM}'.")
+    try:
+        return await engine.add_pick(req.key, req.lots, req.name)
+    except engine.OptionLiveError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@router.post("/page-picks/remove")
+async def remove_pick(req: RemoveRequest, current_user: dict = Depends(get_current_user)):
+    return await engine.remove_pick(req.key)
 
 
 @router.get("/fast")

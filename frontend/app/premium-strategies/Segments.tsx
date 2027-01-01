@@ -133,6 +133,10 @@ export type StudyTab = { study: string; label: string; segs: SegId[]; group?: st
  *  days and win rate. premium-strategies/page.tsx turns it on for every board it shows, its study tabs' included; the
  *  same board in another module (a Version 2 tab there) is as before. */
 export const PremiumBoardLayout = createContext(false);
+/** "+ Add to Option Live" under every Options & F&O strategy (1 Jan 2027, the owner's ask: the Crypto and Gold boards'
+ *  control, for the real-money desk on Angel One): premium-strategies/page.tsx turns it on for its Indian Market boards,
+ *  its study tabs' included; the same boards in another module are as before. */
+export const OptionLiveAdd = createContext(false);
 /** The study chips' order: the 20-channel study (its own tab) first; a study not listed here follows, by name. */
 const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", R1000, R1900, NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
@@ -396,6 +400,9 @@ const ADD_TO: Record<string, PageDeskKey[]> = {
   BTCUSD: ["crypto", "premium_crypto_desk"], ETHUSD: ["crypto", "premium_crypto_desk"],
   BTC_OPT: ["opt_crypto"], XAUT_OPT: ["opt_gold"],
 };
+// 1 Jan 2027: every row of Options & F&O (OptionLiveAdd) has the desk on Angel One instead; what that desk cannot trade
+// says why in place of the button.
+const ADD_TO_OPTION_LIVE: PageDeskKey[] = ["option_live"];
 
 function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, deltaPicks, subTags, pagePicks }: {
   seg: SegId; summary: Summary; now: number; study: string; setStudy: (s: string) => void; initialOpen?: string | null;
@@ -868,6 +875,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   const isOpen = openKey === key;
                   // this book alone; capital is the account's
                   const cap = acct?.capital || null, ret = cap ? (b.pnl / cap) * 100 : null;
+                  const addTo = seg === "in_options" ? ADD_TO_OPTION_LIVE : ADD_TO[b.mkt];
                   const lx = !lev || at10x(acct?.id) ? 1 : lev.x;
                   const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
                   // this market's trades of the strategy, by their session date (one read, shared by both places)
@@ -895,8 +903,8 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         <div className="pd-sub">{[acct?.channel, acct ? studyLabel(acct.source) : null].filter((x, i, a) => x && a.indexOf(x) === i).join(" · ")}</div>
                         <DeltaLiveTag listings={deltaPicks?.get(key)} />
                         <DeltaSubDeskTags list={subTags?.book.get(key)} />
-                        {pagePicks && ADD_TO[b.mkt] && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== BO123 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
-                          <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={ADD_TO[b.mkt]} pagePicks={pagePicks} />
+                        {pagePicks && addTo && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== BO123 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
+                          <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={addTo} pagePicks={pagePicks} />
                         )}
                         <button className="ps-chip dbd-open" title="This market's day-by-day P&L, cumulative curve, win rates, drawdown and projection"
                           onClick={(e) => {
@@ -1001,7 +1009,9 @@ export default function Segments({ market, summary, error, focus, lockStudy, stu
   // "Also on Premium Crypto / Premium Gold Desk" (9 Dec 2026): the same boards, the two sub-account desks (DeltaSubDeskTag.tsx)
   const subTags = useSubDeskTags(!!deltaLive);
   // "+ Add to Delta Live" (10 Dec 2026): the same boards, one read of the desks for every row (DeltaAddPick.tsx)
-  const pagePicks = usePagePicks(!!deltaLive);
+  // or, on the Premium Strategies page's Indian Market boards, "+ Add to Option Live" (1 Jan 2027)
+  const optionLive = useContext(OptionLiveAdd) && market === "indian";
+  const pagePicks = usePagePicks(!!deltaLive || optionLive, optionLive ? "angel" : "delta");
   const segs = MARKET_SEGS[market];
   const [sub, setSub] = useState<SegId>(focus && segs.includes(focus.seg) ? focus.seg : segs[0]);
   // The study filter holds across Indian Market's sub-tabs, so a study opened from its own tab stays shown.

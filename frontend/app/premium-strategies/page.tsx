@@ -13,7 +13,7 @@ import GlassPanel from "../../components/GlassPanel";
 import { PREMIUM, type Version } from "./data";
 import { day, inr, num, pct, tone } from "./format";
 import PaperDesk, { SOURCE_LABEL, usePaperSummary, type Account } from "./PaperDesk";
-import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
+import Segments, { OptionLiveAdd, PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
 import { GOLD_WINNERS, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { BTF20 } from "./btcFutures20Start";
 import { FUT_SETS } from "./btcFuturesSets";
@@ -311,9 +311,10 @@ export default function PremiumStrategiesPage() {
   const trades = PREMIUM.novTrades.filter((t) => tradeFilter === "ALL" || t.v === tradeFilter);
   const u4 = ALL.find((v) => v.id === "U4");
 
-  // every board on this page: the day columns also right after Trades, trading days and win rate in Status (Segments.tsx)
+  // every board on this page: the day columns also right after Trades, trading days and win rate in Status (Segments.tsx),
+  // and "+ Add to Option Live" on the Options & F&O rows
   return (
-    <PremiumBoardLayout.Provider value={true}><div className="ps-page">
+    <PremiumBoardLayout.Provider value={true}><OptionLiveAdd.Provider value={true}><div className="ps-page">
       <script dangerouslySetInnerHTML={{ __html: EARLY }} />
       <PageHeader
         crumb="Premium Strategies"
@@ -1628,6 +1629,6 @@ export default function PremiumStrategiesPage() {
           .ps-rule { grid-template-columns: 1fr; gap: 2px; }
         }
       `}</style>
-    </div></PremiumBoardLayout.Provider>
+    </div></OptionLiveAdd.Provider></PremiumBoardLayout.Provider>
   );
 }

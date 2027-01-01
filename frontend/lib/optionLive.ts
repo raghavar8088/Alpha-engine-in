@@ -1,7 +1,8 @@
 // Indian Market Option Live Trading (12 Dec 2026): the data layer of /option-live-trading. REAL MONEY.
-// Every call goes to /api/option-live (backend app/api/routes/option_live.py, services/option_live_engine.py): six
-// Premium Strategies Nifty and Bank Nifty books copied into real NFO option orders on Angel One. Its POSTs switch a
-// strategy on or off, set its lots, close one position, or close them all.
+// Every call goes to /api/option-live (backend app/api/routes/option_live.py, services/option_live_engine.py): paper
+// strategies copied into real NFO option orders on Angel One, the desk's own ones and, since 1 Jan 2027, those added from
+// the Premium Strategies page (components/DeltaAddPick.tsx). Its POSTs switch a strategy on or off, set its lots, take an
+// added one off, close one position, or close them all.
 import { apiFetch } from "./api";
 
 export const OL = "/api/option-live";
@@ -42,6 +43,7 @@ export interface PaperRecord {
   win_rate: number | null;
   net_pnl: number;
   days: number;
+  typical_entry?: number;     // an added option buyer: the middle price its paper trades paid for an option
 }
 
 export interface Strategy {
@@ -51,6 +53,7 @@ export interface Strategy {
   name: string;
   channel: string;
   added: string;
+  page?: boolean;             // added from the Premium Strategies page (it can be taken off again)
   kind: "index" | "contract";
   underlying: string;
   market_label: string;
@@ -98,7 +101,7 @@ export interface Position {
   fees: number | null;
   realized_pnl: number | null;
   premium: number | null;
-  paper: { sym: string; side: number; entry: number; stop: number; target: number | null; setup: string };
+  paper: { sym: string; side: number; entry: number; stop: number | null; target: number | null; setup: string };
   paper_id: string;
   void_reason: string | null;
   reconcile_status: string | null;
@@ -143,6 +146,7 @@ export interface Summary {
   account: { ok: boolean; available: number; net: number; utilised?: number; m2m_realized?: number;
     m2m_unrealized?: number; error?: string; at: string };
   strategies: Strategy[];
+  removed?: { book: string; acct: string; mkt: string; name: string | null; real: RealRecord }[];   // taken off, with real trades
   open_positions: Position[];
   decisions: Decision[];
   totals: { net_pnl: number; today_net: number; trades: number; wins: number; open: number; unrealized: number;
@@ -199,5 +203,10 @@ const post = (path: string, body: unknown) =>
 
 export const setStrategy = (book: string, change: { on?: boolean; lots?: number }) =>
   post("/strategy", { book, ...change, ...(change.on ? { confirm: CONFIRM } : {}) });
+/** Take a strategy that was added from the Premium Strategies page off the desk: `ok` false comes with `why`. */
+export const removeStrategy = async (book: string) => {
+  const r = await post("/page-picks/remove", { key: book });
+  if (!r?.ok) throw new Error(`${book.split("|")[0]} was not taken off: ${r?.why ?? "the server refused it"}.`);
+};
 export const closePosition = (id: string) => post(`/positions/${encodeURIComponent(id)}/close`, {});
 export const closeAll = () => post("/close-all", { confirm: CONFIRM, switch_off: true });

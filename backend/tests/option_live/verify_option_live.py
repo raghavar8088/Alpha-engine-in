@@ -384,6 +384,7 @@ want = {"AX-03|NIFTY", "FP-01|NIFTY", "G39-01|BANKNIFTY", "UP-01|NIFTY", "TS-02|
 check("the owner's five option-buying books of 12 Dec 2026 are the desk's strategies", want <= books, sorted(books))
 check("no strategy that sells options (AT2-03 was taken off on 16 Dec 2026)", "AT2-03|NIFTY_OPTS" not in books
       and not any(p.mkt == "NIFTY_OPTS" for p in OL.PICKS) and OL.BUY_ONLY is True)
+fresh()                                 # an unknown book: the settings are read for one added from the page (1 Jan 2027)
 try:
     run(OL.set_strategy("AT2-03|NIFTY_OPTS", on=True))
     check("AT2-03 cannot be switched on", False)
@@ -1322,6 +1323,436 @@ r = ps.get(SC_MES) or {}
 check("its paper record: the scalping desk's own closed positions of that strategy (another name not counted)",
       r.get("trades") == 2 and r.get("wins") == 1 and r.get("net_pnl") == 3000.0 and r.get("days") == 1, r)
 
+section("ADDED FROM THE PREMIUM STRATEGIES PAGE (1 Jan 2027)")
+
+OWN = OL.PICKS
+ACCTS = [{"_id": "NB-077", "name": "Opening range retest", "channel": "Some Channel"},
+         {"_id": "R4161-09", "name": "Round 4161, version 9", "channel": ""}, {"_id": "TR-01", "name": "Gap rule", "channel": "T"},
+         {"_id": "PR-09", "name": "Two in the money", "channel": "P"}, {"_id": "UX-01", "name": "Rs 250 option", "channel": "U"},
+         {"_id": "J08-05", "name": "One out of the money", "channel": "J"}, {"_id": "QI2-01", "name": "Short strangle", "channel": ""},
+         {"_id": "FY-02", "name": "Bull call spread", "channel": ""}, {"_id": "AX-03", "name": "the desk's own", "channel": ""},
+         {"_id": "SIT-03", "name": "A share rule", "channel": ""}, {"_id": "NS50-09", "name": "Two halves", "channel": ""}]
+NB, R41 = "NB-077|NIFTY_OPT", "R4161-09|NIFTY_R41"
+CE = "NIFTY 15DEC26 25600 CE"
+CET = "NIFTY15DEC2625600CE"
+
+
+def fresh_page():
+    fresh()
+    OL.PICKS = OWN                                                  # as after a restart
+    for b in [b for b, x in OL.PICKS_BY_BOOK.items() if x.page]:
+        del OL.PICKS_BY_BOOK[b]
+    OL._levels.clear()
+    PAPER.premium_accounts = FakeCollection(ACCTS)
+    index("NIFTY", 25610.0)
+    index("BANKNIFTY", 64230.0)
+
+
+def add(key, lots=None):
+    return run(OL.add_pick(key, lots))
+
+
+def set_paper(_id, **kw):
+    for d in PAPER.premium_trades.docs:
+        if d["_id"] == _id:
+            d.update(kw)
+
+
+def buys():
+    return [o for o in ANGEL.sent() if o["transactiontype"] == "BUY"]
+
+
+def sells_():
+    return [o for o in ANGEL.sent() if o["transactiontype"] == "SELL"]
+
+
+check("which paper markets it can trade", all((OL.market_of(m) or {}).get("kind") == "contract" for m in
+      ("NIFTY_OPT", "NIFTY_S50", "NIFTY_RND", "NIFTY_R41", "NIFTY_TGS", "NIFTY_SR", "NIFTY_S270"))
+      and OL.market_of("NIFTY")["kind"] == "index" and OL.market_of("BANKNIFTY")["underlying"] == "BANKNIFTY"
+      and not any(OL.market_of(m) for m in ("NIFTY_D", "NIFTY_IXO", "NSE15", "BTC_OPT", "XAUUSD", "FINNIFTY_X", "", None)))
+
+fresh_page()
+say = {k: run(OL.look(k)) for k in ("QI2-01|NIFTY_OPTS", "QI2-01|NIFTY_D", "FY-02|NIFTY", "SIT-03|NSE5S", "ZZ-99|NIFTY_OPT", "NB-077",
+                                    "|NIFTY_OPT", "ns_10m_40|NIFTY_SCALP")}
+check("refused with a reason: sellers, trades held for days, the spread, shares, an unknown account, half a key",
+      all(v["ok"] is False and v["why"] for v in say.values()) and "sells options" in say["QI2-01|NIFTY_OPTS"]["why"]
+      and "for days" in say["QI2-01|NIFTY_D"]["why"] and "spread" in say["FY-02|NIFTY"]["why"]
+      and "no account ZZ-99" in say["ZZ-99|NIFTY_OPT"]["why"], {k: v["why"] for k, v in say.items()})
+bad = [add(k) for k in say if k != "ns_10m_40|NIFTY_SCALP"]          # (that one is the desk's own: it would be switched ON)
+check("nor can any of them be added, and nothing is written", all(r["ok"] is False for r in bad)
+      and OL.settings_coll.docs == [] and OL.PICKS == OWN)
+paper("NB-077", "NIFTY_OPT", CE, -1, 100.0, 130.0, None, epoch("09:30"), open_=False)
+check("a strategy whose own paper trades sell options is refused whatever its market is called",
+      "sells options" in (run(OL.look(NB))["why"] or ""))
+PAPER.premium_trades.docs.clear()
+paper("NB-077", "NIFTY_OPT", "BANKNIFTY 29DEC26 64200 CE", 1, 100.0, None, None, epoch("09:30"), open_=False)
+check("and one whose trades are not Nifty options", "can read" in (run(OL.look(NB))["why"] or ""))
+
+fresh_page()
+for n, px in ((1, 90.0), (2, 110.0), (3, 130.0)):
+    paper("NB-077", "NIFTY_OPT", CE, 1, px, None, None, epoch("09:30") + 60 * n, open_=False)
+PAPER.premium_trades.docs[-1]["_id"] += "|2"
+paper("NB-077", "NIFTY_OPT", CE, 1, 130.0, None, None, epoch("09:33"), open_=False)
+quote("NIFTY22DEC2625600CE", 150.0)
+quote("NIFTY22DEC2625600PE", 150.0)
+quote(CET, 120.0)
+quote("NIFTY15DEC2625600PE", 110.0)
+v = run(OL.look(NB))
+check("what it buys is said before it is added: two parts an entry, Rs 120 x 65 a lot, Angel's money",
+      v["ok"] and v["parts"] == 2 and v["per_lot"] == 7800.0 and v["lot_size"] == 65 and v["available"] == 100000.0
+      and v["trades"] == 4 and v["name"] == "Opening range retest", v)
+check("looking changes nothing", OL.settings_coll.docs == [] and ANGEL.posts == [] and OL.PICKS == OWN)
+
+fresh_page()
+r = add(NB, 2)
+st = run(OL.settings_map())
+check("added: ON at 2 lots, a strategy of the desk with its paper name", r["ok"] and r["on"] is True and r["lots"] == 2
+      and st[NB]["on"] and st[NB]["lots"] == 2 and OL.PICKS_BY_BOOK[NB].name == "Opening range retest"
+      and OL.PICKS_BY_BOOK[NB].page and OL.PICKS[:len(OWN)] == OWN and len(OL.PICKS) == len(OWN) + 1, r)
+check("no other strategy was touched", not any(v["on"] for b, v in st.items() if b != NB))
+OL.PICKS = OWN
+del OL.PICKS_BY_BOOK[NB]
+pid = paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:58"))
+quote(CET, 101.0, bid=100.5, ask=101.5)
+run(OL.tick())
+check("after a restart the first tick knows it again, and copies a paper trade that has NO stop on the option",
+      len(ANGEL.sent()) == 1 and buys()[0]["tradingsymbol"] == CET and buys()[0]["quantity"] == "130"
+      and buys()[0]["price"] == "103.55", ANGEL.sent())
+run(OL.tick())
+quote(CET, 30.0, bid=29.5, ask=30.5)
+run(OL.tick())
+check("70% lower it is held, as its paper trade is (no stop on the option)", len(ANGEL.sent()) == 1
+      and positions()[0]["status"] == "OPEN")
+close_paper(pid, "NIFTY stop")
+run(OL.tick())
+run(OL.tick())
+check("sold when its paper trade is closed", len(sells_()) == 1 and positions()[0]["status"] == "CLOSED"
+      and positions()[0]["exit_reason"] == "paper_NIFTY stop", positions()[0].get("exit_reason"))
+
+for ltp, buys_, label in ((111.0, 0, "11% above the paper's price: it waits"), (109.0, 1, "9% above: bought"),
+                          (89.0, 0, "11% below: it waits"), (91.0, 1, "9% below: bought")):
+    fresh_page()
+    add(NB)
+    paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:58"))
+    quote(CET, ltp)
+    run(OL.tick())
+    check(f"no stop, {label}", len(ANGEL.sent()) == buys_ and len(OL.state_coll.docs) == buys_, ANGEL.sent())
+fresh_page()
+add(NB)
+paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:58"))
+quote(CET, 120.0)
+run(OL.tick())
+said = run(OL.summary())["desk"]["last_notes"]
+check("why it waits is on the page", any("20% above the paper's price (10% allowed)" in n for n in said), said)
+quote(CET, 108.0)
+run(OL.tick())
+check("the price comes back within it: bought", len(ANGEL.sent()) == 1)
+for stop_, ltp, buys_, label in ((90.0, 106.0, 0, "a stop 10% away: 6% from the paper's price is more than half the way, it waits"),
+                                 (90.0, 104.0, 1, "4% is not: bought"), (40.0, 111.0, 0, "a far stop: still at most 10%"),
+                                 (100.0, 104.0, 1, "a stop already at the entry: bought 4% above it"),
+                                 (115.0, 109.0, 0, "a stop already past the live price: never copied"),
+                                 (100.0, 99.0, 0, "below a stop that stands at the entry: never copied")):
+    fresh_page()
+    add(NB)
+    paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, stop_, None, epoch("09:58"))
+    quote(CET, ltp)
+    run(OL.tick())
+    check(label, len(ANGEL.sent()) == buys_ and len(OL.state_coll.docs) == (1 if "never" in label or buys_ else 0),
+          (ANGEL.sent(), [d.get("decision") for d in OL.state_coll.docs]))
+fresh_page()
+add(NB)
+paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, 108.0, epoch("09:58"))
+quote(CET, 108.0)
+run(OL.tick())
+check("already at its paper target: never copied", ANGEL.sent() == [] and len(OL.state_coll.docs) == 1)
+fresh_page()
+add(NB)
+paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:39"))
+quote(CET, 100.0)
+run(OL.tick())
+check("a paper entry 21 minutes old: never copied", ANGEL.sent() == [])
+
+fresh_page()
+add(R41)
+pid = paper("R4161-09", "NIFTY_R41", CE, 1, 100.0, 70.0, 200.0, epoch("09:58"))
+quote(CET, 100.0)
+run(OL.tick())
+run(OL.tick())
+check("a set with a market name of its own is copied the same way", positions()[0]["status"] == "OPEN"
+      and positions()[0]["mkt"] == "NIFTY_R41" and positions()[0]["underlying"] == "NIFTY", positions())
+quote(CET, 118.0)
+set_paper(pid, stop=110.0)
+run(OL.tick())
+row = run(OL.summary())["open_positions"][0]
+check("its paper stop has moved up: the page shows the new one, and it is still held", row["paper"]["stop"] == 110.0
+      and row["paper"]["target"] == 200.0 and positions()[0]["paper"]["stop"] == 70.0 and len(ANGEL.sent()) == 1, row["paper"])
+set_paper(pid, stop=120.0)                                          # the paper desk has pulled its stop up
+run(OL.tick())
+check("its paper stop has moved up, past the live price: sold at once", len(sells_()) == 1
+      and positions()[0]["exit_reason"] == "stop", positions()[0].get("exit_reason"))
+
+fresh_page()
+add(R41)
+pid = paper("R4161-09", "NIFTY_R41", CE, 1, 100.0, 70.0, 200.0, epoch("09:58"))
+quote(CET, 100.0)
+run(OL.tick())
+run(OL.tick())
+set_paper(pid, stop=95.0)
+run(OL.tick())
+kept = PAPER.premium_trades.docs
+PAPER.premium_trades.docs = []                                      # the paper desk is writing its trades anew this second
+quote(CET, 94.0)
+run(OL.tick())
+PAPER.premium_trades.docs = kept
+check("while the paper desk rewrites the trade, the last stop it had still counts", len(sells_()) == 1
+      and positions()[0]["exit_reason"] == "stop", positions()[0].get("exit_reason"))
+
+fresh_page()
+add(R41)
+paper("R4161-09", "NIFTY_R41", CE, 1, 100.0, 70.0, 200.0, epoch("09:58"))
+quote(CET, 100.0)
+run(OL.tick())
+run(OL.tick())
+quote(CET, 201.0)
+run(OL.tick())
+check("its paper target on the live price: sold", len(sells_()) == 1 and positions()[0]["exit_reason"] == "target")
+
+fresh_page()
+on("AX-03|NIFTY")
+pid = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+index("NIFTY", 25660.0)
+quote("NIFTY15DEC2625650PE", 120.0)
+run(OL.tick())
+run(OL.tick())
+set_paper(pid, stop=25650.0)                                        # only a strategy added from the page follows this
+run(OL.tick())
+check("a strategy of the desk's own list keeps the stop it was copied with, as before", len(ANGEL.sent()) == 1)
+
+fresh_page()
+add("NS50-09|NIFTY_S50", 2)
+paper("NS50-09", "NIFTY_S50", CE, 1, 100.0, 70.0, 110.0, epoch("09:58"))
+paper("NS50-09", "NIFTY_S50", CE, 1, 100.0, 70.0, None, epoch("09:58"))
+PAPER.premium_trades.docs[-1]["_id"] += "|2"
+quote(CET, 100.0)
+run(OL.tick())
+run(OL.tick())
+check("a trade bought in two parts: each part at the strategy's lots", [o["quantity"] for o in buys()] == ["130", "130"]
+      and [p["status"] for p in positions()] == ["OPEN", "OPEN"])
+quote(CET, 110.0)
+run(OL.tick())
+run(OL.tick())
+check("the part with the target is sold there, the other is held", sorted(p["status"] for p in positions()) == ["CLOSED", "OPEN"]
+      and len(sells_()) == 1)
+
+section("ITS STRIKES, AS THE PAPER DESK PICKS THEM")
+
+for book, side, spot, want_ts, label in (
+        ("PR-09|NIFTY", 1, 25610.0, "NIFTY15DEC2625400CE", "200 points in the money, a call: below the index"),
+        ("PR-09|NIFTY", -1, 25610.0, "NIFTY15DEC2625800PE", "a put: above it"),
+        ("J08-05|NIFTY", 1, 25610.0, "NIFTY15DEC2625700CE", "100 points out of the money, a call"),
+        ("TR-01|BANKNIFTY", -1, 64230.0, "BANKNIFTY29DEC2664300PE", "Bank Nifty, 100 points in the money, a put")):
+    fresh_page()
+    acct, mkt = book.split("|")
+    add(book)
+    paper(acct, mkt, mkt, side, spot, spot - 100 * side, spot + 100 * side, epoch("09:58"))
+    index(mkt, spot)
+    quote(want_ts, 200.0)
+    run(OL.tick())
+    check(f"{book}: {label}", [o["tradingsymbol"] for o in ANGEL.sent()] == [want_ts], [o["tradingsymbol"] for o in ANGEL.sent()])
+fresh_page()
+add("UX-01|NIFTY")
+paper("UX-01", "NIFTY", "NIFTY", 1, 25610.0, 25510.0, 25710.0, epoch("09:58"))
+for k, px in ((25700, 90.0), (25650, 120.0), (25600, 150.0), (25550, 185.0), (25500, 222.0), (25450, 262.0), (25400, 305.0)):
+    quote(f"NIFTY15DEC26{k}CE", px)
+run(OL.tick())
+check("UX-01: the call at the money or deeper whose offer is nearest Rs 250", [o["tradingsymbol"] for o in ANGEL.sent()]
+      == ["NIFTY15DEC2625450CE"], [o["tradingsymbol"] for o in ANGEL.sent()])
+fresh_page()
+add("UX-01|NIFTY")
+paper("UX-01", "NIFTY", "NIFTY", -1, 25610.0, 25710.0, 25510.0, epoch("09:58"))
+run(OL.tick())
+check("without prices it waits, and nothing is claimed", ANGEL.sent() == [] and OL.state_coll.docs == [])
+try:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ixo_rules", ROOT / "premium-paper-service" / "ix_options.py")
+    IXO = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(IXO)
+    theirs = {f"{a}|{m}": ("premium" if k == "prem" else k, v) for (a, m), (k, v) in IXO.OWN.items() if k != "spread"}
+    check("exactly the paper desk's own list (ix_options.OWN)", theirs == OL.OWN_STRIKE, theirs)
+    check("and its spreads are refused", {f"{a}|{m}" for (a, m), (k, _v) in IXO.OWN.items() if k == "spread"} == set(OL.NOT_ADDED_BOOKS))
+except ImportError as exc:
+    check("the paper desk's own list could be read", False, exc)
+
+section("TAKING ONE OFF")
+
+fresh_page()
+add(NB)
+pid = paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:58"))
+quote(CET, 100.0)
+run(OL.tick())
+r = run(OL.remove_pick(NB))
+check("an entry order is out: refused, still listed", r["ok"] is False and r.get("open") is True and NB in OL.PICKS_BY_BOOK
+      and run(OL.settings_map())[NB]["on"] is True, r)
+run(OL.tick())
+r = run(OL.remove_pick(NB))
+check("a trade of it is open: refused", r["ok"] is False and r.get("open") is True, r)
+run(OL.set_strategy(NB, on=False))
+run(OL.tick())
+check("switched OFF: the open trade is kept and managed", positions()[0]["status"] == "OPEN" and len(ANGEL.sent()) == 1)
+quote(CET, 120.0)
+close_paper(pid, "target")
+run(OL.tick())
+run(OL.tick())
+net = positions()[0]["realized_pnl"]
+check("and sold when its paper trade closes", positions()[0]["status"] == "CLOSED" and net > 0)
+before = run(OL.summary())
+r = run(OL.remove_pick(NB))
+after = run(OL.summary())
+check("then it is taken off", r["ok"] is True and NB not in OL.PICKS_BY_BOOK and OL.PICKS == OWN
+      and not any(x["book"] == NB for x in after["strategies"]), r)
+check("its real money stays in the desk's totals, and its row is listed as taken off", before["totals"]["net_pnl"]
+      == after["totals"]["net_pnl"] == net and after["totals"]["trades"] == 1 and len(after["removed"]) == 1
+      and after["removed"][0]["book"] == NB and after["removed"][0]["real"]["net_pnl"] == net, after["removed"])
+check("while it was listed it was not among those", before["removed"] == [])
+paper("NB-077", "NIFTY_OPT", CE, 1, 120.0, None, None, epoch("09:59"))
+run(OL.tick())
+check("off the desk: its next paper trade is not copied", len(ANGEL.sent()) == 2)
+r = add(NB, 3)
+check("added again later: ON at the new lots", r["ok"] and run(OL.settings_map())[NB] ["lots"] == 3
+      and run(OL.summary())["removed"] == [])
+check("one of the desk's own cannot be taken off", run(OL.remove_pick("AX-03|NIFTY"))["ok"] is False
+      and "AX-03|NIFTY" in OL.PICKS_BY_BOOK)
+check("nor one that is not there", run(OL.remove_pick("ZZ-1|NIFTY_OPT"))["ok"] is False)
+
+section("ITS SWITCH, AND THINGS THAT HAPPEN AT THE SAME TIME")
+
+fresh_page()
+r = add("AX-03|NIFTY", 2)
+check("the page's tick on one of the desk's own switches it ON at those lots", r["ok"] and r["already"]
+      and run(OL.settings_map())["AX-03|NIFTY"] == {**run(OL.settings_map())["AX-03|NIFTY"], "on": True, "lots": 2}
+      and not OL.PICKS_BY_BOOK["AX-03|NIFTY"].page)
+add(NB)
+run(OL.close_all())
+OL.PICKS = OWN
+del OL.PICKS_BY_BOOK[NB]
+add(NB)
+OL.PICKS = OWN
+del OL.PICKS_BY_BOOK[NB]
+run(OL.close_all())
+check("Close all switches an added strategy OFF too, also right after a restart", not any(v["on"] for v in
+      run(OL.settings_map()).values()) and run(OL.settings_map())[NB]["on"] is False)
+OL.PICKS = OWN
+del OL.PICKS_BY_BOOK[NB]
+r = run(OL.set_strategy(NB, lots=4))
+check("its lots can be changed right after a restart", r["lots"] == 4 and r["on"] is False)
+for bad_ in (0, OL.MAX_LOTS + 1, 1.5):
+    try:
+        add(R41, bad_)
+        check(f"lots {bad_} refused", False)
+    except OL.OptionLiveError:
+        check(f"lots {bad_} refused", R41 not in OL.PICKS_BY_BOOK)
+
+fresh_page()
+add(NB)
+paper("NB-077", "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:58"))
+quote(CET, 100.0)
+real_claim = OL._claim
+
+
+async def off_meanwhile(*a, **k):
+    OL.settings_coll.docs = [{**d, "on": False, "removed_at": OL._now()} for d in OL.settings_coll.docs]
+    return await real_claim(*a, **k)
+
+
+OL._claim = off_meanwhile
+run(OL.tick())
+OL._claim = real_claim
+check("taken off between the decision and the order: no order, and the tick goes on", ANGEL.sent() == []
+      and "switched off just before" in OL.state_coll.docs[0]["decision"], OL.state_coll.docs)
+
+
+async def slow_read_then_add():
+    """A read of the settings that began before an add and ends after it must not undo it."""
+    gate, slow = asyncio.Event(), OL.settings_coll
+    rows = [dict(d) for d in slow.docs]
+
+    class Slow:
+        def find(self, *a, **k):
+            async def gen():
+                await gate.wait()
+                for d in rows:
+                    yield d
+            return gen()
+    OL.settings_coll = Slow()
+    old = asyncio.create_task(OL.settings_map())
+    await asyncio.sleep(0)
+    OL.settings_coll = slow
+    await OL.add_pick(NB, 1)
+    gate.set()
+    st_ = await old
+    return st_, NB in OL.PICKS_BY_BOOK
+
+fresh_page()
+st_, still = run(slow_read_then_add())
+check("a read that began before an add and ends after it does not take it away", still and st_.get(NB, {"on": False})["on"] is False)
+
+fresh_page()
+add(R41)
+paper("R4161-09", "NIFTY_R41", CE, -1, 100.0, 130.0, None, epoch("09:58"))
+quote(CET, 100.0)
+run(OL.tick())
+check("if an added strategy ever SELLS an option on paper, that is not copied", ANGEL.sent() == []
+      and "SELLING" in OL.state_coll.docs[0]["decision"])
+
+fresh_page()
+ANGEL.cash = 19_000.0
+MANY = [f"NB-{n:03d}|NIFTY_OPT" for n in range(1, 41)]
+PAPER.premium_accounts = FakeCollection([{"_id": b.split("|")[0], "name": b, "channel": ""} for b in MANY])
+for b in MANY:
+    add(b)
+    paper(b.split("|")[0], "NIFTY_OPT", CE, 1, 100.0, None, None, epoch("09:58"))
+quote(CET, 100.0)
+calls = {"n": 0}
+real_funds = ANGEL.funds
+
+
+async def counted_funds():
+    calls["n"] += 1
+    return await real_funds()
+
+ANGEL.funds = counted_funds
+run(OL.tick())
+check("forty strategies, one signal, Rs 19,000: as many orders as the money pays for, the rest say so",
+      len(ANGEL.sent()) == 2 and sum("needs about Rs" in (d.get("decision") or "") for d in OL.state_coll.docs) == 38,
+      (len(ANGEL.sent()), calls))
+check("Angel is asked for its money once, not forty times", calls["n"] == 1, calls)
+sm = run(OL.summary())
+check("the page lists all of them after the desk's own", [s["book"] for s in sm["strategies"]] == [p.book for p in OWN] + MANY
+      and all(s["page"] for s in sm["strategies"][len(OWN):]) and not any(s["page"] for s in sm["strategies"][:len(OWN)]))
+
+fresh_page()
+for n, px in ((1, 200.0), (2, 220.0), (3, 260.0)):
+    paper("NB-077", "NIFTY_OPT", CE, 1, px, None, None, epoch("09:20") + 60 * n, open_=False)
+for ts in ("NIFTY15DEC2625600CE", "NIFTY15DEC2625600PE"):
+    quote(ts, 100.0)
+add(NB)
+row = next(s for s in run(OL.summary())["strategies"] if s["book"] == NB)
+check("its lot costs what its own paper trades paid (220 x 65), not today's option at the money", row["cost"]["premium_per_lot"] == 14300.0
+      and row["paper"]["trades"] == 3 and row["kind"] == "contract" and row["market_label"], (row["cost"], row["paper"]))
+
+fresh_page()
+pp = run(OL.page_picks())
+d_ = pp["desks"]["option_live"]
+check("what the page's control reads: the desk, its lots and words, and only strategies of the Premium page",
+      pp["ok"] and pp["confirm"] == "REAL MONEY" and pp["lots_max"] == {"NIFTY": OL.MAX_LOTS, "BANKNIFTY": OL.MAX_LOTS}
+      and d_["mode"] == "live" and "AX-03|NIFTY" in d_["picks"] and d_["picks"]["AX-03|NIFTY"]["added_at"] is None
+      and not any("NIFTY_SCALP" in b for b in d_["picks"]) and "NIFTY_OPTS" in pp["not_added"] and "NIFTY_OPTS" not in pp["markets"])
+add(NB, 2)
+d_ = run(OL.page_picks())["desks"]["option_live"]["picks"][NB]
+check("an added one says since when", d_["on"] and d_["contracts"] == 2 and d_["added_at"] == "2026-12-14" and d_["src"] == "premium", d_)
+fresh_page()
+OL.PICKS = OWN
+
 section("THE PAGE")
 
 fresh()
@@ -1378,6 +1809,22 @@ r = client.post("/api/option-live/positions/OL-none/close")
 check("Close on an unknown position is a 404", r.status_code == 404)
 r = client.get("/api/option-live/positions?status=open")
 check("positions read", r.status_code == 200 and r.json() == {"positions": []})
+PAPER.premium_accounts = FakeCollection(ACCTS)
+r = client.post("/api/option-live/page-picks/add", json={"key": NB, "lots": 1})
+check("adding a strategy without the words is refused, nothing is written", r.status_code == 400 and OL.PICKS == OWN
+      and not any(d["_id"] == NB for d in OL.settings_coll.docs), r.text[:120])
+r = client.get("/api/option-live/page-picks/look", params={"key": NB})
+check("looking at it needs none", r.status_code == 200 and r.json()["ok"] is True and OL.PICKS == OWN, r.text[:160])
+r = client.post("/api/option-live/page-picks/add", json={"key": NB, "lots": OL.MAX_LOTS + 1, "confirm": "REAL MONEY"})
+check("nor at too many lots", r.status_code == 422 and OL.PICKS == OWN)
+r = client.post("/api/option-live/page-picks/add", json={"key": NB, "lots": 2, "confirm": "REAL MONEY", "name": "x"})
+check("with them: ON at its lots", r.status_code == 200 and r.json()["ok"] is True and r.json()["lots"] == 2, r.text[:160])
+r = client.get("/api/option-live/page-picks")
+check("and listed", r.json()["desks"]["option_live"]["picks"][NB]["on"] is True)
+r = client.post("/api/option-live/page-picks/add", json={"key": "QI2-01|NIFTY_OPTS", "confirm": "REAL MONEY"})
+check("a seller: a normal answer with the reason", r.status_code == 200 and r.json()["ok"] is False and "sells" in r.json()["why"])
+r = client.post("/api/option-live/page-picks/remove", json={"key": NB})
+check("taken off", r.status_code == 200 and r.json()["ok"] is True and OL.PICKS == OWN, r.text[:160])
 
 section("MAIN CONTROL")
 

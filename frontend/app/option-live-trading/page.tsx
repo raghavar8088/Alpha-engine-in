@@ -4,6 +4,9 @@
 // copied into real NFO option orders: an index book's long buys the at-the-money call and its short the put. Option
 // buying only since 16 Dec 2026 (AT2-03, a straddle seller, was taken off). Each strategy has its own switch and lots, like the Delta Exchange desk, and
 // starts OFF. Backend: app/services/option_live_engine.py, /api/option-live.
+// 1 Jan 2027 (the owner's ask): strategies are added from the Premium Strategies page, "+ Add to Option Live" under any
+// Options & F&O strategy there (components/DeltaAddPick.tsx). They follow the desk's own ones here, each with its date and,
+// once OFF, a Take off button.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -22,6 +25,7 @@ import {
   fetchDaily,
   fetchOrders,
   fetchSummary,
+  removeStrategy,
   setStrategy,
   type Day,
   type OrderEvent,
@@ -45,6 +49,8 @@ const px = (v: number | null | undefined) => (v == null ? "—" : num(v, 2));
 const IST = "Asia/Kolkata";
 const hm = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleTimeString("en-IN", { timeZone: IST, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : "—";
+/** An IST day (YYYY-MM-DD) as "1 Jan". */
+const dayOf = (d: string) => (/^\d{4}-\d\d-\d\d$/.test(d) ? new Date(`${d}T12:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : d);
 const dayTime = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString("en-IN", { timeZone: IST, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : "—";
 
@@ -52,6 +58,9 @@ const MKT: Record<string, string> = {
   NIFTY: "NIFTY", BANKNIFTY: "BANKNIFTY", NIFTY_OPT: "NIFTY options",
   NIFTY_SCALP: "NIFTY 50 Option Scalping",   // 14 Dec 2026: two strategies of that desk, copied contract for contract
 };
+// some sets of Nifty option buyers have a paper market of their own (NIFTY_S50, NIFTY_R41, ...)
+const mktName = (mkt: string) => MKT[mkt] ?? (mkt.startsWith("NIFTY_") ? MKT.NIFTY_OPT : mkt);
+const ADD_FROM = "/premium-strategies";
 
 function whyClosed(r: string | null): string {
   if (!r) return "—";
@@ -108,13 +117,17 @@ function stateText(p: Position): { text: string; cls: string } {
   return { text: "Open", cls: "" };
 }
 
+/** An added option buyer picks its own contract: the middle price its paper trades paid. */
+const typicalOf = (s: Strategy) => (s.page && s.kind === "contract" ? s.paper?.typical_entry : undefined);
+
 function lotLine(s: Strategy, lots: number): { v: string; g: string } | null {
   const c = s.cost;
   if (!c) return null;
   const qty = lots * c.lot_size;
+  const own = typicalOf(s);
   return {
     v: `${num(qty)} qty · ≈ ${c.premium_per_lot ? inr(c.premium_per_lot * lots) : "—"} premium`,
-    g: `ATM ${num(c.strike)} call or put, ${c.expiry}`,
+    g: own ? `its own option, about ₹${num(own)} in its paper trades` : `ATM ${num(c.strike)} call or put, ${c.expiry}`,
   };
 }
 
@@ -246,6 +259,11 @@ export default function OptionLiveTradingPage() {
     act(`lots:${s.book}`, () => setStrategy(s.book, { lots: n }), `${s.acct}: ${n} lot${n > 1 ? "s" : ""} a trade.`);
   };
 
+  const takeOff = (x: Strategy) => {
+    if (!window.confirm(`Take ${x.acct} off this desk?\n\nIt is OFF now. Its real trades stay in the desk's results, and it can be added again from Premium Strategies.`)) return;
+    act(`off:${x.book}`, () => removeStrategy(x.book), `${x.acct} taken off.`);
+  };
+
   const closeOne = (p: Position) => {
     const side = p.leg === "BUY" ? "SELL" : "BUY";
     if (!window.confirm(`Close ${p.tradingsymbol} now?\n\nA ${side} limit order for ${p.qty_open || p.qty} goes to Angel One at once.`)) return;
@@ -260,6 +278,7 @@ export default function OptionLiveTradingPage() {
   const s = summary;
   const desk = s?.desk;
   const t = s?.totals;
+  const canAdd = !!s?.removed;      // the server has the Premium Strategies page's part (an older one sends no `removed`)
 
   // 13 Dec 2026: each strategy's days, and its View all details - every real trade of its book (the route's most closed
   // ones) and its open positions, on its capital invested (the table's Return % basis)
@@ -287,9 +306,11 @@ export default function OptionLiveTradingPage() {
         title="Indian Market Option Live Trading"
         subtitle={"REAL MONEY on Angel One. Copies Premium Strategies paper trades of the strategies switched on below into real NFO option "
           + "orders, a few minutes after each paper entry: a Nifty or Bank Nifty book's long buys the at-the-money call and its short the "
-          + "put: option buying only. Each position closes when its paper trade closes, at the paper stop or target "
-          + "on Angel's live prices, or at the desk's square-off. The two NIFTY 50 Option Scalping strategies buy the very option that "
-          + "desk buys, seconds after it, and sell it when that desk sells (or at the square-off). Every strategy starts OFF."}
+          + "put, and an option buyer's own contract is bought as it is: option buying only. Each position closes when its paper trade closes, at the paper stop or target "
+          + "on Angel's live prices, or at the desk's square-off. "
+          + (canAdd ? "Add more with \"+ Add to Option Live\" under any Options & F&O strategy of the Premium Strategies page. " : "") + "The two NIFTY 50 Option Scalping strategies buy the very option that "
+          + "desk buys, seconds after it, and sell it when that desk sells (or at the square-off). The desk's own strategies start OFF"
+          + (canAdd ? "; one added from Premium Strategies is ON from then." : ".")}
         actions={
           <button type="button" className="ol-stop" disabled={!s || busy !== null} onClick={stopAll}
             title="Switch every strategy OFF and close every open real position">
@@ -304,7 +325,7 @@ export default function OptionLiveTradingPage() {
       {missing && (
         <GlassPanel title="Waiting for the server">
           <p className="ol-p">
-            This module&apos;s server part is not installed yet. It goes live with the next backend restart; the six strategies,
+            This module&apos;s server part is not installed yet. It goes live with the next backend restart; the strategies,
             their switches and lots appear here then. Nothing trades until you switch a strategy on.
           </p>
         </GlassPanel>
@@ -341,6 +362,12 @@ export default function OptionLiveTradingPage() {
           )}
 
           <GlassPanel title="Strategies" note="real trades only, after Angel's charges">
+            {canAdd && (
+              <p className="ol-p ol-add">
+                <a href={ADD_FROM}>+ Add a strategy from Premium Strategies</a>
+                <span className="ol-dim">Indian Market, Options &amp; F&amp;O: &quot;+ Add to Option Live&quot; under the strategy.</span>
+              </p>
+            )}
             <div className="ol-scroll">
               <table className="ol-t ol-strats">
                 <thead>
@@ -375,13 +402,19 @@ export default function OptionLiveTradingPage() {
                         <RowPickMark pick={{ board: "option-live", id: x.book, code: x.acct, name: x.name, market: x.market_label, capital: x.real.capital || null, words: REAL_ANGEL,
                           days: bookDays ? bookDays[x.book] ?? NO_DAYS : daysSt === "error" ? undefined : null, stamp: `${x.real.trades}|${x.real.open}`,
                           load: async () => toDbd((await fetchClosed(1000)).positions.filter((p) => p.book === x.book), (s.open_positions ?? []).filter((p) => p.book === x.book)) }} />
-                        <div><b>{x.acct}</b> <span className="ol-chip">{MKT[x.mkt] ?? x.mkt}</span></div>
+                        <div><b>{x.acct}</b> <span className="ol-chip">{mktName(x.mkt)}</span>{x.page ? <> <span className="ol-chip ol-added">{`Added ${dayOf(x.added)}`}</span></> : null}</div>
                         <div className="ol-desc">{x.name}</div>
                         <div className="ol-dim">{x.channel}{x.channel ? " · " : ""}{x.market_label}</div>
                         {x.real.trades || x.real.open ? (
                           <button type="button" className="ol-dbd" onClick={() => openDetails(x)}
                             title="Its day-by-day real-money P&L: the daily boxes, win and loss days, the calendar, the daily table, cumulative curve, overall figures, a projection and every real trade">
                             View all details
+                          </button>
+                        ) : null}
+                        {x.page && !x.on && !x.real.open ? (
+                          <button type="button" className="ol-dbd" disabled={busy !== null} onClick={() => takeOff(x)}
+                            title="Added from Premium Strategies and OFF now: take it off this desk. Its real trades stay in the results.">
+                            Take off
                           </button>
                         ) : null}
                       </td>
@@ -424,13 +457,24 @@ export default function OptionLiveTradingPage() {
                 </tbody>
               </table>
             </div>
+            {(s.removed ?? []).length > 0 && (
+              <p className="ol-foot">
+                {"Taken off, their real trades still in the totals above: "}
+                {(s.removed ?? []).map((g, i) => (
+                  <span key={g.book}>{i ? " · " : ""}<b>{g.acct}</b>{` ${g.real.trades} ${g.real.trades === 1 ? "trade" : "trades"} `}<span className={tone(g.real.net_pnl)}>{sinr(g.real.net_pnl)}</span></span>
+                ))}
+              </p>
+            )}
             <p className="ol-foot">
               {`Trading: ON copies the strategy's next paper trade into a real order (switching on asks once). Lots: a trade's size, 1 to ${desk.max_lots}; `
                 + "under the lots, what that many lots costs now (the at-the-money option's premium"
                 + `${s.costs_at ? `, read ${hm(s.costs_at)}` : ""}). Every strategy here only buys options. An index book buys the nearest expiry's at-the-money `
                 + `option${desk.skip_expiry_day ? ", the next expiry's on an expiry day" : ""}. A paper trade is copied within ${desk.copy_window_min} `
                 + "minutes of its entry, unless the price has run more than half its stop distance (it waits) or is already beyond its stop or at its "
-                + "target (it is skipped). Orders are marketable limits a little beyond the best price; one not filled in 30 seconds is cancelled. "
+                + "target (it is skipped). An option buyer added from Premium Strategies buys the very option its paper trade bought, when its price is "
+                + "within 10% of the paper's (and no more than half the way to its stop); a trade it takes in several parts is bought in as many, each "
+                + "at the lots set; it follows the stop and target its paper trade has at the time, and without them sells when the paper trade "
+                + "closes. Orders are marketable limits a little beyond the best price; one not filled in 30 seconds is cancelled. "
                 + "Capital invested = the premium paid; Return % = net P&L ÷ capital invested. Paper record = the paper "
                 + "account's own closed trades, at its own sizes."}
               {" Daily performance, Monthly performance and Equity curve: a strategy's net P&L after Angel's charges on each IST day it closed "
@@ -454,6 +498,7 @@ export default function OptionLiveTradingPage() {
                     {s.open_positions.map((p) => {
                       const st = stateText(p);
                       const idx = p.mkt === "NIFTY" || p.mkt === "BANKNIFTY";
+                      const levels = [p.paper.stop ? `stop ${px(p.paper.stop)}` : "no stop on the option", p.paper.target ? `target ${px(p.paper.target)}` : ""];
                       return (
                         <tr key={p.id}>
                           <td><b>{p.acct}</b><div className="ol-dim">{dayTime(p.opened_at)}</div></td>
@@ -464,7 +509,7 @@ export default function OptionLiveTradingPage() {
                           <td className="r">{px(p.ltp)}</td>
                           <td className={`r ${tone(p.unrealized_pnl)}`}>{sinr(p.unrealized_pnl)}</td>
                           <td className="ol-dim">
-                            {`${p.paper.side > 0 ? "Long" : "Short"} ${idx ? "index" : "premium"}: stop ${px(p.paper.stop)}${p.paper.target ? ` · target ${px(p.paper.target)}` : ""}`}
+                            {`${p.paper.side > 0 ? "Long" : "Short"} ${idx ? "index" : "premium"}: ${levels.filter(Boolean).join(" · ")}`}
                             {idx && p.index_ltp ? ` · index now ${px(p.index_ltp)}` : ""}
                           </td>
                           <td className={st.cls}>{st.text}</td>
@@ -567,7 +612,9 @@ export default function OptionLiveTradingPage() {
                     {orders.map((o, i) => (
                       <tr key={`${o.at}-${i}`}>
                         <td>{dayTime(o.at)}</td>
-                        <td>{o.kind === "order" ? o.purpose : o.kind === "setting" ? `${o.book?.split("|")[0]}: ${o.on != null ? (o.on ? "ON" : "OFF") : ""}${o.lots != null ? ` ${o.lots} lots` : ""}` : o.kind.replace(/_/g, " ")}</td>
+                        <td>{o.kind === "order" ? o.purpose : o.kind === "setting" ? `${o.book?.split("|")[0]}: ${o.on != null ? (o.on ? "ON" : "OFF") : ""}${o.lots != null ? ` ${o.lots} lots` : ""}`
+                          : o.kind === "added" || o.kind === "removed" ? `${o.book?.split("|")[0]}: ${o.kind === "added" ? `added, ON at ${o.lots} ${o.lots === 1 ? "lot" : "lots"}` : "taken off"}`
+                          : o.kind.replace(/_/g, " ")}</td>
                         <td className="mono">{o.tradingsymbol ?? ""}</td>
                         <td>{o.side ?? ""}</td>
                         <td className="r">{o.qty ?? ""}</td>
@@ -595,6 +642,12 @@ export default function OptionLiveTradingPage() {
         .ol-dayc :global(.ps-neg) { color: var(--loss); }
         .ol-dbd { display: block; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--panel-border); border-radius: 8px;
           background: var(--canvas-soft); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .ol-dbd:disabled { opacity: 0.5; cursor: not-allowed; }
+        .ol-add { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-bottom: 10px; }
+        .ol-add a { padding: 3px 12px; border: 1px solid var(--accent-border); border-radius: 999px; color: var(--accent); font-size: 12px;
+          font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .ol-add a:hover { background: var(--accent-dim); }
+        .ol-added { color: var(--accent); border-color: var(--accent-border); white-space: nowrap; }
         .ol-dbd:hover { border-color: var(--panel-border-hover); color: var(--text); }
         .ol :global(.g) { color: var(--gain); }
         .ol :global(.l) { color: var(--loss); }
