@@ -233,6 +233,25 @@ def _field(expr):
     return f"${expr}" if isinstance(expr, str) else expr
 
 
+# The drawdown walk sorts a desk's trades in memory, and the shared Atlas tier allows 32 MB of that: Pre-Live Selling's record outgrew
+# it, and its Rank answered 500 (found 1 Jan 2027). A record of more trades than this is walked some strategies at a time.
+WALK_TRADES = 80_000
+
+
+def walk_parts(counts: list, limit: int = WALK_TRADES) -> list:
+    """[(strategy, its trades)] as lists of strategies of at most `limit` trades together (one with more is alone); [None]: all at once."""
+    if sum(n for _, n in counts) <= limit:
+        return [None]
+    parts, now, size = [], [], 0
+    for sid, n in counts:
+        if now and size + n > limit:
+            parts.append(now)
+            now, size = [], 0
+        now.append(sid)
+        size += n
+    return parts + [now] if now else parts
+
+
 async def position_stats(coll, match: dict, *, key="strategy_id", pnl: str = "realized_pnl",
                          deployed=None, day=None, ts: str = "closed_at",
                          recent: int = RECENT_SESSIONS) -> dict[str, dict]:
@@ -253,6 +272,7 @@ async def position_stats(coll, match: dict, *, key="strategy_id", pnl: str = "re
     day_expr = _field(day)
 
     stats: dict[str, dict] = {}
+    counts: list = []
     async for g in coll.aggregate([
             {"$match": match},
             {"$project": {"_id": 0, "k": k, "p": p, "d": d if d is not None else {"$literal": None}}},
@@ -265,6 +285,7 @@ async def position_stats(coll, match: dict, *, key="strategy_id", pnl: str = "re
         if g["_id"] is None:
             continue
         n, s, ss = int(g["n"]), float(g["s"]), float(g["ss"])
+        counts.append((g["_id"], n))
         mean = s / n if n else 0.0
         t = None
         if n >= 2:
@@ -293,17 +314,19 @@ async def position_stats(coll, match: dict, *, key="strategy_id", pnl: str = "re
             st["daily"][str(dd)[:10]] = float(g["net"] or 0.0)
             sessions.add(str(dd)[:10])
 
-    async for g in coll.aggregate([
-            {"$match": match},
-            {"$project": {"k": k, "p": p, "t": _field(ts)}},
-            {"$setWindowFields": {"partitionBy": "$k", "sortBy": {"t": 1, "_id": 1}, "output": {
-                "cum": {"$sum": "$p", "window": {"documents": ["unbounded", "current"]}}}}},
-            {"$setWindowFields": {"partitionBy": "$k", "sortBy": {"t": 1, "_id": 1}, "output": {
-                "peak": {"$max": "$cum", "window": {"documents": ["unbounded", "current"]}}}}},
-            {"$group": {"_id": "$k", "dd": {"$max": {"$subtract": [{"$max": ["$peak", 0]}, "$cum"]}}}}]):
-        st = stats.get(str(g["_id"]))
-        if st is not None:
-            st["max_drawdown"] = round(float(g["dd"] or 0.0), 2)
+    for part in walk_parts(counts):
+        async for g in coll.aggregate([
+                {"$match": match},
+                {"$project": {"k": k, "p": p, "t": _field(ts)}},
+                *([] if part is None else [{"$match": {"k": {"$in": part}}}]),
+                {"$setWindowFields": {"partitionBy": "$k", "sortBy": {"t": 1, "_id": 1}, "output": {
+                    "cum": {"$sum": "$p", "window": {"documents": ["unbounded", "current"]}}}}},
+                {"$setWindowFields": {"partitionBy": "$k", "sortBy": {"t": 1, "_id": 1}, "output": {
+                    "peak": {"$max": "$cum", "window": {"documents": ["unbounded", "current"]}}}}},
+                {"$group": {"_id": "$k", "dd": {"$max": {"$subtract": [{"$max": ["$peak", 0]}, "$cum"]}}}}]):
+            st = stats.get(str(g["_id"]))
+            if st is not None:
+                st["max_drawdown"] = round(float(g["dd"] or 0.0), 2)
 
     ordered_sessions = sorted(sessions)
     for st in stats.values():
