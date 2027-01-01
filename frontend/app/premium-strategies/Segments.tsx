@@ -288,7 +288,7 @@ function FeedCard({ id, f, now }: { id: string; f: Feed | undefined; now: number
 }
 
 function RecorderCard({ r, now }: { r: Recorder | undefined; now: number }) {
-  const up = !!r?.connected && !!r.at && now / 1000 - r.at < 120;
+  const up = !!r?.connected && !!r.at && now / 1000 - r.at < 480;      // the state comes with the desk's figures, which are up to some minutes old
   return (
     <div className="sg-feed">
       <div className="sg-feed-top"><span className="sg-feed-name">Delta trade feed</span><span className={`sg-pill ${up ? "live" : "bad"}`}>{up ? "Connected" : "Not connected"}</span></div>
