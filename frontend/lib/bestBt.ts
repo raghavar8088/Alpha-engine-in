@@ -1,8 +1,9 @@
 // Indian Market Option Live Trading > Best Backtested Strategies (20 Dec 2026): the data layer of /best-backtested. PAPER
 // MONEY. Read only: /api/best-bt (backend app/api/routes/best_bt.py, services/best_bt_engine.py) trades the 63 option-buying
-// strategies of the owner's 19 Dec backtest tables, the 15 versions of AX-03 added on 22 Dec, and the ten range breakouts and the
-// five first-10-points books of 24 Dec, by itself, 1 lot a trade (those five: 2), each on its own Rs 50,000 paper account. There is
-// no POST: nothing here can switch, size or close a book, or send an order. Their backtest results: ./bestBtData.ts.
+// strategies of the owner's 19 Dec backtest tables, the 15 versions of AX-03 added on 22 Dec, the ten range breakouts and the five
+// first-10-points books of 24 Dec, the swapped 9:15-9:30 range and the 12 YouTube strategies (both live from 1 Jan 2027), by itself,
+// 1 lot a trade (those five: 2), each on its own Rs 50,000 paper account. There is no POST: nothing here can switch, size or
+// close a book, or send an order. Their backtest results: ./bestBtData.ts.
 import { apiFetch } from "./api";
 
 export const BB = "/api/best-bt";
@@ -19,7 +20,7 @@ export interface BbBook {
   spec: Record<string, unknown>;
   start_cash: number;
   lots: number;
-  /** When this book first ran: the first 63 with the desk, tables I, K and L each on their own first day. */
+  /** When this book first ran: the first 63 with the desk, tables I, J, K, L and M each on their own first day. */
   started_at?: string | null;
   equity: number;
   cash: number;
@@ -51,7 +52,7 @@ export interface BbPosition {
   qty: number;
   entry_price: number;
   exit_price: number | null;
-  /** The lot sold first (table L sells one lot at +10 and the other later). */
+  /** The lot sold first (table L sells one lot at +10 and the other later), or the price of the half video 04 books at 1:1 (its exit is the average of the two; no quantity). */
   part_price?: number | null;
   part_qty?: number | null;
   ltp: number | null;

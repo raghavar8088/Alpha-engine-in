@@ -10,6 +10,9 @@
 // month, on their own signals (backend best_bt_ax03.py), on the same terms.
 // 24 Dec 2026, the owner's "yes add these 10 as paper trading books": table K, the ten picks of the study of 1,953 morning ranges,
 // by the same rules file, on the same terms.
+// 1 Jan 2027, the owner's "even if any are like added for the paper trading but not deployed, deploy those also": table J, the 12 option-buying
+// strategies of ten of the owner's YouTube videos (backend best_bt_videos.py, built 22 Dec), and table M, the 9:15-9:30 range with the stop and
+// the target in each other's place (built 24 Dec), on the same terms.
 // 30 Dec 2026, the owner: every paper strategy in the Premium Strategies module too, and none taken away from here: the same content is that module's
 // tab Indian Market > Best Backtested Strategies (`inside`: the page's title stays off, what it says and the Refresh button stay).
 // Backend: app/services/best_bt_engine.py, /api/best-bt (read only). Backtest results: lib/bestBtData.ts (generated).
@@ -32,7 +35,7 @@ import LongBody from "../../components/leaderboard/LongBody";
 
 const POLL_MS = 15_000;
 const SLOW_POLL_MS = 60_000;
-const GROUPS = ["L", "K", "I", "A", "B", "C", "D", "F", "G", "H"];
+const GROUPS = ["M", "L", "K", "J", "I", "A", "B", "C", "D", "F", "G", "H"];
 const CAP = BEST_BT.capital;
 /** The days the market was open in the backtest's window: 424 (every weekday session, and the Budget-day Sunday session of
  *  1 Feb 2026; the Diwali Muhurat hour is not a session). */
@@ -40,6 +43,8 @@ const TD = BEST_BT.window.trading_days ?? 0;
 const AX_N = BEST_BT.books.filter((b) => b.g === "I").length;
 const RB_N = BEST_BT.books.filter((b) => b.g === "K").length;
 const TP_N = BEST_BT.books.filter((b) => b.g === "L").length;
+const SW_N = BEST_BT.books.filter((b) => b.g === "M").length;
+const YT_N = BEST_BT.books.filter((b) => b.g === "J").length;
 /** Lots a trade of a table's books. */
 const lotsOf = (g: string) => (g === "L" ? "2 lots" : "1 lot");
 
@@ -102,6 +107,25 @@ function howHere(b: BtBook): string {
       : b.source === "factory" ? `${b.src_key.replace("@", " ")} (Index Option Buying, Strategy Factory tab)` : "";
   const what = index ? "each signal buys the at-the-money call (long) or put (short), nearest expiry, the next one on an expiry day"
     : "buys the option the strategy buys";
+  if (b.src_key === "SW") {
+    const [from, to] = b.spec.win as [number, number];
+    return `Watches NIFTY's ${clock(from)}-${clock(to)} range here, on closed 1-minute candles. When a 5-minute candle closes above it `
+      + "and NIFTY opened above yesterday's close, it buys the call; below it after an opening below, the put: two strikes in the money, "
+      + "nearest expiry, the next one on an expiry day. It sells when NIFTY has gone half the range's height against the entry; once "
+      + "NIFTY has gone that far in its favour, when it is back at the entry; else at 15:12. One trade a day, none from 14:30.";
+  }
+  if (b.src_key === "YT") {
+    const v = String(b.spec.video);
+    const market = ["04", "19", "46", "106", "151"].includes(v);
+    const watch = v === "151" ? "NIFTY's closed 1-minute candles and the option chain's open interest, read once a minute,"
+      : market ? "NIFTY's closed 1-minute candles" : "the closed 1-minute candles of NIFTY and of its options";
+    const fill = market ? "bought at the live offer and sold at the live bid, seconds after the minute that decides it has closed"
+      : v === "127" ? "bought at the live offer; its stop and target fill at their own price, as orders resting at the exchange would"
+        : "its buy level, stop and target fill at their own price, as orders resting at the exchange would; a time exit sells at the live bid";
+    return `Runs the video's rules here on ${watch} from Angel: ${fill}.`
+      + (v === "04" ? " One lot cannot be split: its exit price is the average of the two halves." : "")
+      + (b.spec.overnight ? " The only book of this table that holds overnight." : "");
+  }
   if (b.src_key === "AX-03") {
     const itm = b.spec.strike === 1 ? "one strike in the money" : "at the money";
     const confirm = Array.isArray(b.spec.kind) && b.spec.kind[0] === "confirm";
@@ -174,6 +198,10 @@ function whyClosed(r: string | null): string {
     index_stop: "NIFTY at its stop",
     index_target: "NIFTY at its target",
     premium_target: "The option at its target",
+    option_stop: "The option at its stop",
+    option_target: "The option at its target",
+    oi_target: "Near a strike whose open interest leans against it",
+    next_morning: "Sold the next morning, 9:25 (its rule)",
     target: "The desk's premium target",
     stoploss: "The desk's premium stop",
     eod: "End of day (15:20 cycle)",
@@ -481,13 +509,15 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
   const btTotal = BEST_BT.books.reduce((a, b) => a + b.bt.net, 0);
   /** When the tables added after the desk's first day started. */
   const ownStart: Record<string, string | null> = {
+    M: s?.books.find((b) => b.group === "M")?.started_at ?? null,
     L: s?.books.find((b) => b.group === "L")?.started_at ?? null,
+    J: s?.books.find((b) => b.group === "J")?.started_at ?? null,
     K: s?.books.find((b) => b.group === "K")?.started_at ?? null,
     I: s?.books.find((b) => b.group === "I")?.started_at ?? null,
   };
 
-  const about = `PAPER MONEY. ${BEST_BT.books.length} option-buying strategies: the ${BEST_BT.books.length - AX_N - RB_N - TP_N} of the 19 Dec backtest tables, the `
-    + `${AX_N} best of 500 versions of AX-03 (22 Dec), ${RB_N} optimised range breakouts (24 Dec) and ${TP_N} that buy for the first 10 points (24 Dec, 2 lots), each on its own ₹50,000 paper `
+  const about = `PAPER MONEY. ${BEST_BT.books.length} option-buying strategies: the ${BEST_BT.books.length - AX_N - RB_N - TP_N - SW_N - YT_N} of the 19 Dec backtest tables, the `
+    + `${AX_N} best of 500 versions of AX-03 (22 Dec), ${RB_N} optimised range breakouts (24 Dec), ${TP_N} that buy for the first 10 points (24 Dec, 2 lots), ${YT_N} of ten YouTube videos and the 9:15-9:30 breakout with SL and TP swapped (both from 1 Jan 2027), each on its own ₹50,000 paper `
     + "account, 1 lot a trade unless said otherwise, always on. Each trades the way its backtest priced it, with Angel's charges: the strategies copied from "
     + "Premium Strategies at that desk's own prices and times, the others at Angel's live prices; "
     + "no order is ever sent, and no other desk is changed. None of these results is proven: each was picked from many tries.";
@@ -523,7 +553,7 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
             <b>PAPER MONEY</b>
             <span>Accounts: <b>{`${s.books.length} × ${inr(d.start_cash)}`}</b>{`, ${d.lots} lot a trade (table L: 2), always on`}</span>
             <span>{"Started "}<b>{dayTime(d.started_at)}</b>{" (trades opened before that are not copied)"}
-              {["I", "K", "L"].map((g) => (ownStart[g] ? <span key={g}>{`; table ${g} `}<b>{dayTime(ownStart[g])}</b></span> : null))}</span>
+              {["I", "K", "L", "J", "M"].map((g) => (ownStart[g] ? <span key={g}>{`; table ${g} `}<b>{dayTime(ownStart[g])}</b></span> : null))}</span>
             <span>Market: <b>{d.in_session ? "open" : "closed"}</b>{` (${d.session[0]}-${d.session[1]} IST)`}</span>
             <span>{`Last pass ${hm(d.last_tick)}`}</span>
           </div>
@@ -546,7 +576,7 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
           <li><b>Copy</b>{" - the strategy's own trades, unchanged. An option strategy buys the very option; an index signal buys the at-the-money call (long) or put (short) of the nearest expiry, the next one on an expiry day (Bank Nifty: the monthly), and a position held into its expiry day rolls to the next expiry at 15:10. In when the source opens, out when it closes. A copy from Premium Strategies is the very same trade as there: the same option, price and time, so both pages show the same winning and losing days. Only the % differ: there an account has ₹10,00,000 and buys several lots, here it has ₹50,000 and buys 1 lot."}</li>
           <li><b>Version</b>{" - a version of a Premium (727) strategy: its trades, filtered by the version's rules (time, direction, expiry days, India VIX, the day's trend, the opening gap, yesterday's range, trades a day), on the version's option (strike steps, next expiry), with its exits (hold to 15:14 with a premium stop instead of the strategy's exit, a trailing stop, a time limit). A version holding past its strategy's exit takes no new trade until it is out, as in its backtest."}</li>
           <li><b>Scalping version</b>{" - a version of a NIFTY 50 Option Scalping strategy: the desk's fire with the version's filters and option; the desk's premium target and stop on that option, checked on the desk's 10-minute cycle; out at the 15:20 cycle (1-hour books) or after 5 days and on the expiry day (4-hour and daily books). A version that keeps the desk's option and exits sells when the desk sells."}</li>
-          <li><b>Own signals</b>{" - PNT-01 V14 runs PNT-01's rules itself, with RSI 65 / 35 instead of 70 / 30. The 15 versions of AX-03 (table I) watch the break of NIFTY's morning range themselves, on closed 1-minute candles, and buy or sell seconds after the minute that decides it - as their backtest did. The 10 range breakouts (table K) do the same with ten other morning ranges. The 5 books of table L read NIFTY's closed 5- and 15-minute candles, buy 2 lots seconds after the candle that gives the signal, and sell one lot 10 points up and the other later."}</li>
+          <li><b>Own signals</b>{" - PNT-01 V14 runs PNT-01's rules itself, with RSI 65 / 35 instead of 70 / 30. The 15 versions of AX-03 (table I) watch the break of NIFTY's morning range themselves, on closed 1-minute candles, and buy or sell seconds after the minute that decides it - as their backtest did. The 10 range breakouts (table K) do the same with ten other morning ranges, and table M with the 9:15-9:30 one, when a 5-minute candle closes outside it. The 12 YouTube strategies (table J) run each video's rules the same way, on the 1-minute candles of NIFTY and of its options and on the option chain; a level they wait for fills at its own price. The 5 books of table L read NIFTY's closed 5- and 15-minute candles, buy 2 lots seconds after the candle that gives the signal, and sell one lot 10 points up and the other later."}</li>
         </ul>
         <p className="bb-foot">
           {`Fills: a trade copied from Premium Strategies carries that desk's price - the recorded offer (to buy) or bid (to sell) in the minute of the signal, 5 paise worse. Every other trade is bought at the best offer and sold at the best bid when this module acts. Angel's option charges on every trade. A buy needs its premium in the account (₹50,000 + closed P&L - open premium); when the account cannot pay, the trade is skipped and the reason shown. `
@@ -559,7 +589,7 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
           {"With real money these copies would not get the same prices: the Premium desk works in rounds and writes a trade down 3 to 7 minutes after its signal, at times 12. An order sent then gets the price of that later moment, better or worse. Until 28 Dec 2026 this page showed those later prices, so a day could win here and lose in Premium Strategies (SPI-01 on 23 Dec); all trades since 21 Dec now carry the desk's prices. A trade the desk takes back when it works the day out again in the evening is taken back here too."}
         </p>
         <p className="bb-foot">
-          {"What can differ from the backtests: a trade of the scalping desk or the Strategy Factory is copied seconds after it opens, and one opened and closed within 15 seconds is missed; a version that buys another strike or expiry than its strategy, and the Bank Nifty trades before 28 Dec 2026, have no price at the Premium desk and carry the live price of the minute this module saw them; a signal a source skipped because it was busy is missed here too; a copied strategy's part-bookings are not copied (the whole lot leaves at the final exit); PNT-01 V8's risk comes from this desk's own 5-minute Supertrend; PNT-01 V14 runs on Angel's 5-minute candles; a break that a book of table I or K sees five minutes late or more (a server restart), and a candle that a book of table L sees more than two minutes late, are not taken."}
+          {"What can differ from the backtests: a trade of the scalping desk or the Strategy Factory is copied seconds after it opens, and one opened and closed within 15 seconds is missed; a version that buys another strike or expiry than its strategy, and the Bank Nifty trades before 28 Dec 2026, have no price at the Premium desk and carry the live price of the minute this module saw them; a signal a source skipped because it was busy is missed here too; a copied strategy's part-bookings are not copied (the whole lot leaves at the final exit); PNT-01 V8's risk comes from this desk's own 5-minute Supertrend; PNT-01 V14 runs on Angel's 5-minute candles; a signal that a book of table I, J, K or M sees five minutes late or more (a server restart), and a candle that a book of table L sees more than two minutes late, are not taken; the YouTube strategies read the whole live option chain, their backtest only the strikes it had data for."}
         </p>
       </GlassPanel>
 
@@ -619,7 +649,7 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                         <td className="mono">{p.tradingsymbol}{p.contract_changed ? <div className="bb-dim">{"the version's own option"}</div> : null}</td>
                         <td className="r">{p.qty}</td>
                         <td className="r">{px(p.entry_price)}</td>
-                        <td className="r">{px(p.ltp)}</td>
+                        <td className="r">{px(p.ltp)}{p.part_price != null && p.part_qty == null ? <div className="bb-dim">{`half booked at ${px(p.part_price)}`}</div> : null}</td>
                         <td className={`r ${tone(p.unrealized_pnl)}`}>{sinr(p.unrealized_pnl)}</td>
                         <td className="bb-dim">{`${p.src_sym ?? p.src_key ?? "—"}${p.src_closed ? " (closed; this book holds on by its own rule)" : ""}`}</td>
                         <td>{dayTime(p.opened_at)}</td>
@@ -674,7 +704,7 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
                         <td className="mono">{p.tradingsymbol}</td>
                         <td className="r">{p.qty}</td>
                         <td className="r">{px(p.entry_price)}</td>
-                        <td className="r">{p.part_price != null ? `${px(p.part_price)} / ` : ""}{px(p.exit_price)}{p.exit_estimated ? " (estimated)" : ""}</td>
+                        <td className="r">{p.part_price != null ? (p.part_qty != null ? `${px(p.part_price)} / ` : `half ${px(p.part_price)}, average `) : ""}{px(p.exit_price)}{p.exit_estimated ? " (estimated)" : ""}</td>
                         <td className={`r ${tone(p.realized_pnl)}`}>{sinr(p.realized_pnl)}</td>
                         <td className="r">{inr(p.fees, 2)}</td>
                         <td className={`r ${tone(p.gross_pnl)}`}>{sinr(p.gross_pnl)}</td>

@@ -32,7 +32,7 @@ const board = (study: string, { summary, error }: Data) => (
 
 export const MODULES: Module[] = [
   // on the server's option desk, not on the paper desk: its number is written here
-  { id: "bb", market: "indian", label: "Best Backtested Strategies", sources: [], n: 93, home: { href: "/best-backtested", name: "Best Backtested Strategies" },
+  { id: "bb", market: "indian", label: "Best Backtested Strategies", sources: [], n: 106, home: { href: "/best-backtested", name: "Best Backtested Strategies" },
     view: () => <div className="ps-own"><BestBacktested inside /></div> },
   { id: "tgn", market: "indian", label: "Top Grade NIFTY Options Strategies", sources: ["nifty_top_grade"], home: { href: "/top-grade-nifty", name: "Top Grade NIFTY Options Strategies" },
     view: (d) => <><NoteTopGrade />{board("nifty_top_grade", d)}<TopGradeBacktest /></> },
