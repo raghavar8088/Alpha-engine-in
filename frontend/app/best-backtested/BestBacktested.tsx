@@ -18,6 +18,8 @@
 // Backend: app/services/best_bt_engine.py, /api/best-bt (read only). Backtest results: lib/bestBtData.ts (generated).
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLastFirst } from "../../lib/lastAnswer";
+import AsOfNote from "../../components/AsOfNote";
 import { createPortal } from "react-dom";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
@@ -437,7 +439,7 @@ function GroupPanel({ g, live, onDetails, pickOf, showMonths, onToggle, ready }:
 
 export default function BestBacktested({ inside = false }: { inside?: boolean }) {
   const [s, setS] = useState<BbSummary | null>(null);
-  const [closed, setClosed] = useState<BbPosition[]>([]);
+  const [closed, setClosed] = useState<BbPosition[] | null>(null);      // null: not read yet
   const [error, setError] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -445,12 +447,12 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
   const [months, setMonths] = useState<Record<string, boolean>>({});
   const closeDbd = useCallback(() => setDbd(null), []);
   const alive = useRef(true);
+  const [get, asOf] = useLastFirst();
 
   const loadSummary = useCallback(async () => {
     try {
-      const r = await fetchBbSummary();
+      await get("summary", "best-bt|summary", fetchBbSummary, (r) => { if (alive.current) setS(r); });
       if (!alive.current) return;
-      setS(r);
       setError(null);
       setMissing(false);
     } catch (e) {
@@ -459,16 +461,15 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
       if (msg === "Not Found") setMissing(true);
       else setError(msg);
     }
-  }, []);
+  }, [get]);
 
   const loadClosed = useCallback(async () => {
     try {
-      const r = await fetchBbClosed(300);
-      if (alive.current) setClosed(r.positions ?? []);
+      await get("closed", "best-bt|closed", () => fetchBbClosed(300), (r) => { if (alive.current) setClosed(r.positions ?? []); });
     } catch {
       /* the summary reports a server problem; the list keeps what it last read */
     }
-  }, []);
+  }, [get]);
 
   useEffect(() => {
     alive.current = true;
@@ -540,6 +541,7 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
       )}
 
       {error && <ErrorBanner message={error} onRetry={() => { setError(null); handleRefresh(); }} />}
+      <AsOfNote at={asOf} failed={!!error} />
 
       {missing && (
         <GlassPanel title="Paper trading starts with the server">
@@ -685,8 +687,8 @@ export default function BestBacktested({ inside = false }: { inside?: boolean })
             {d.last_notes.length > 0 && <p className="bb-foot">{d.last_notes.join(" ")}</p>}
           </GlassPanel>
 
-          <GlassPanel title="Closed paper trades" note={`${closed.length} shown, newest first`}>
-            {closed.length === 0 ? <p className="bb-p bb-dim">No paper trade has closed yet.</p> : (
+          <GlassPanel title="Closed paper trades" note={closed ? `${closed.length} shown, newest first` : undefined}>
+            {!closed ? <p className="bb-p bb-dim">Loading…</p> : closed.length === 0 ? <p className="bb-p bb-dim">No paper trade has closed yet.</p> : (
               <div className="bb-scroll">
                 <table className="bb-t">
                   <thead>

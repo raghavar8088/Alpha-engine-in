@@ -8,11 +8,11 @@ function when(at: number): string {
   return day(at) === day(Date.now()) ? `${time} today` : `${day(at)}, ${time}`;
 }
 
-export default function AsOfNote({ at, failed }: { at: number | null; failed?: boolean }) {
+export default function AsOfNote({ at, failed, prices }: { at: number | null; failed?: boolean; prices?: boolean }) {
   if (at === null) return null;
   return (
     <div role="status" style={{ padding: "8px 12px", borderRadius: 9, border: "1px solid var(--panel-border)", background: "var(--canvas-soft)", color: "var(--text-muted)", fontSize: 12.5 }}>
-      <b style={{ color: "var(--text)" }}>{`From your last visit, ${when(at)} IST.`}</b>{failed ? " The new figures could not be read." : " The new figures are loading."}
+      <b style={{ color: "var(--text)" }}>{prices ? `Prices of ${when(at)} IST.` : `Figures of ${when(at)} IST.`}</b>{failed ? " The new figures could not be read." : prices ? " The new prices are loading." : " The new figures are loading."}
     </div>
   );
 }

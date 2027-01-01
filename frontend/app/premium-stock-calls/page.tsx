@@ -276,13 +276,14 @@ function TradeCalls({ tabs }: { tabs: ReactNode }) {
       if (alive.current) { setLive(l); setError(null); }
     } catch (e) { if (alive.current) { setLive((x) => x ?? null); setError(e instanceof Error ? e.message : String(e)); } }
   }, []);
-  const prices = useCallback(async () => {
+  const prices = useCallback(async (asked?: Promise<Map<string, number> | null> | null) => {
     if (!begun(next.current, Date.now())) return;                          // evenings, weekends: the closing prices are the newest there are
-    try { const q = await loadQuotes(); if (alive.current && q.size) setMap(q); } catch { /* the last closing prices stay */ }
+    try { const q = await (asked ?? loadQuotes()); if (alive.current && q?.size) setMap(q); } catch { /* the last closing prices stay */ }
   }, []);
   useEffect(() => {
     alive.current = true;
-    load().then(prices);
+    const asked = marketOpen(Date.now()) ? loadQuotes().catch(() => null) : null;      // 500 live quotes: not after the calls, beside them
+    load().then(() => prices(asked));
     setNow(Date.now());
     const a = setInterval(() => { if (!document.hidden) load(); }, 10 * 60_000), b = setInterval(() => { setNow(Date.now()); if (!document.hidden && marketOpen(Date.now())) prices(); }, 2 * 60_000);
     return () => { alive.current = false; clearInterval(a); clearInterval(b); };

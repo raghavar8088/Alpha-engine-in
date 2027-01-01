@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AsOfNote from "@/components/AsOfNote";
+import { useMarks } from "@/lib/marks";
 import GlassPanel from "../../components/GlassPanel";
 import DeskHistory from "../../components/DeskHistory";
 import PageHeader from "../../components/PageHeader";
@@ -163,6 +165,7 @@ export default function FnoPositionsPage() {
 
   const activeAccount = accounts.find((a) => a.account_id === accountId) ?? null;
 
+  const marks = useRef<(d: { refreshing?: boolean; marks_at?: string | null }) => void>(() => {});
   const loadPositions = useCallback(async () => {
     if (!accountId) return;
     setError(null);
@@ -170,6 +173,7 @@ export default function FnoPositionsPage() {
       const data = await fetchFnoPositions(accountId, positionsFilter === "all" ? undefined : positionsFilter);
       setPositions(data.positions);
       setSummary(data.summary);
+      marks.current(data);
       // The server already computed the window for the stored start date, so it fills on
       // the same round trip; the calendar only calls out again when it MOVES.
       if (data.summary?.performance) {
@@ -180,6 +184,8 @@ export default function FnoPositionsPage() {
       setError(e instanceof Error ? e.message : "Failed to load positions");
     }
   }, [accountId, positionsFilter]);
+  const [pricesAt, gotMarks] = useMarks(loadPositions);
+  marks.current = gotMarks;
 
   useEffect(() => {
     loadPositions();
@@ -520,6 +526,7 @@ export default function FnoPositionsPage() {
       </div>
 
       {error && <ErrorBanner message={error} />}
+      <AsOfNote at={pricesAt} prices />
       {notice && <div className="notice">{notice}</div>}
 
       {/* Renders only on the one account the 3 PM roller owns, so the other paper

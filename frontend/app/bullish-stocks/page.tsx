@@ -140,7 +140,8 @@ export default function BullishStocksPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      await get("screen", `bullish|${index}|${bullishOnly}`, () => fetchBullishStocks(index, !bullishOnly), setData);
+      await get("screen", `bullish|${index}|${bullishOnly}`, () => fetchBullishStocks(index, !bullishOnly), setData,
+        { early: (d) => (d.refreshing ? Date.parse(d.computed_at) : null) });
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to run the bullish screen");

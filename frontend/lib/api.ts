@@ -157,7 +157,7 @@ export async function apiFetch(path: string, init?: RequestInit & { timeoutMs?: 
   const pending = (async () => {
     await untilVisible();
     const data = await sendRequest(path, init);
-    if (isPausedApi(path)) {
+    if (isPausedApi(path) && data?.refreshing !== true) {     // not the server's last answer while it reads the new one
       if (frozenReads.size >= FROZEN_READ_MAX) {
         const oldest = frozenReads.keys().next().value;
         if (oldest !== undefined) frozenReads.delete(oldest);
@@ -2068,8 +2068,8 @@ export async function placeManualOrder(payload: PlaceManualOrderRequest): Promis
   return apiFetch("/api/manual-positions/orders", { method: "POST", body: JSON.stringify(payload) });
 }
 
-export async function fetchManualPositions(accountId: string, status?: string): Promise<{ positions: ManualPosition[]; summary: ManualPositionsSummary }> {
-  const params = new URLSearchParams({ account_id: accountId });
+export async function fetchManualPositions(accountId: string, status?: string): Promise<{ positions: ManualPosition[]; summary: ManualPositionsSummary; refreshing?: boolean; marks_at?: string | null }> {
+  const params = new URLSearchParams({ account_id: accountId, ready: "1" });
   if (status) params.set("status", status);
   return apiFetch(`/api/manual-positions/positions?${params.toString()}`);
 }
@@ -2269,8 +2269,8 @@ export async function placeFnoOrder(payload: PlaceFnoOrderRequest): Promise<FnoO
   return apiFetch("/api/fno-positions/orders", { method: "POST", body: JSON.stringify(payload) });
 }
 
-export async function fetchFnoPositions(accountId: string, status?: string): Promise<{ positions: FnoPosition[]; summary: FnoPositionsSummary }> {
-  const qs = new URLSearchParams({ account_id: accountId });
+export async function fetchFnoPositions(accountId: string, status?: string): Promise<{ positions: FnoPosition[]; summary: FnoPositionsSummary; refreshing?: boolean; marks_at?: string | null }> {
+  const qs = new URLSearchParams({ account_id: accountId, ready: "1" });
   if (status) qs.set("status", status);
   return apiFetch(`/api/fno-positions/positions?${qs.toString()}`);
 }
@@ -3161,11 +3161,12 @@ export interface BullishStocksScreen {
   unscreened_note: string;
   plan: { stop_pct: number; target_pct: number; trail_pct: number };
   computed_at: string;
+  refreshing?: boolean;      // the server's last screen: its new one is being read
   rows: BullishStockRow[];
 }
 
 export async function fetchBullishStocks(index: string, all = false): Promise<BullishStocksScreen> {
-  return apiFetch(`/api/bullish-stocks/screen?index=${encodeURIComponent(index)}&all=${all ? "true" : "false"}`);
+  return apiFetch(`/api/bullish-stocks/screen?index=${encodeURIComponent(index)}&all=${all ? "true" : "false"}&ready=1`);
 }
 
 export interface MomentumRegime {

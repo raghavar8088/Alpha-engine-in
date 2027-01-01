@@ -11,6 +11,8 @@
  */
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { useLastFirst } from "../../lib/lastAnswer";
+import AsOfNote from "../../components/AsOfNote";
 import PageHeader from "../../components/PageHeader";
 import GlassPanel from "../../components/GlassPanel";
 import StatusPill from "../../components/StatusPill";
@@ -85,6 +87,7 @@ export default function CommodityPage() {
   const [records, setRecords] = useState<CmdRecords | null>(null);
   const [positions, setPositions] = useState<CommodityPosition[]>([]);
   const [trades, setTrades] = useState<CommodityTrade[]>([]);
+  const [here, setHere] = useState({ positions: false, trades: false });     // read at least once: until then a list is loading, not empty
   const [market, setMarket] = useState<CmdMarket | null>(null);
   const [coverage, setCoverage] = useState<CommodityCoverage | null>(null);
   const [lab, setLab] = useState<{ run: CmdLabRun | null; verdicts: CmdLabVerdict[] } | null>(null);
@@ -95,12 +98,18 @@ export default function CommodityPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
+  const [get, asOf] = useLastFirst();
+
   const load = useCallback(async () => {
     try {
-      setSummary(await fetchCommoditySummary());
+      const top = fetchCommoditySummary().then(setSummary);                 // beside the lists, not before them
+      top.catch(() => {});
       if (tab === "record") {
-        const [r, p, t] = await Promise.all([fetchCommodityRecords(), fetchCommodityPositions(), fetchCommodityTrades(60)]);
-        setRecords(r); setPositions(p.open ?? []); setTrades(t);
+        await Promise.all([
+          get("records", "commodity|records", () => fetchCommodityRecords(), setRecords),
+          fetchCommodityPositions().then((p) => { setPositions(p.open ?? []); setHere((h) => ({ ...h, positions: true })); }),
+          fetchCommodityTrades(60).then((t) => { setTrades(t); setHere((h) => ({ ...h, trades: true })); }),
+        ]);
       } else if (tab === "market") {
         const [m, b] = await Promise.all([fetchCommodityMarket(), fetchCommodityBars()]);
         setMarket(m); setCoverage(b.coverage);
@@ -110,11 +119,12 @@ export default function CommodityPage() {
       } else if (tab === "money") {
         setMoney(await fetchCommodityRealMoney());
       }
+      await top;
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load the commodity desk");
     }
-  }, [tab]);
+  }, [tab, get]);
 
   useEffect(() => {
     load();
@@ -170,6 +180,7 @@ export default function CommodityPage() {
       />
 
       {error && <ErrorBanner message={error} onRetry={load} />}
+      {tab === "record" && <AsOfNote at={asOf} failed={!!error} />}
 
       <div className="desk-tabs">
         <button className={tab === "record" ? "dt active" : "dt"} onClick={() => setTab("record")}>Research record</button>
@@ -233,8 +244,8 @@ export default function CommodityPage() {
 
           {records && <StrategyRecords rows={records.strategies} capital={summary?.per_strategy_allocation} />}
 
-          <GlassPanel title={`Open positions (${positions.length})`} note="each marked on its OWN contract; rolled before its delivery window">
-            {!positions.length ? (
+          <GlassPanel title={here.positions ? `Open positions (${positions.length})` : "Open positions"} note="each marked on its OWN contract; rolled before its delivery window">
+            {!here.positions && !error ? <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>Loading…</p> : !positions.length ? (
               <EmptyState title="No open positions" note="Entries need a live quote — a trade must have printed this session." />
             ) : (
               <div className="table-scroll">
@@ -262,7 +273,7 @@ export default function CommodityPage() {
           </GlassPanel>
 
           <GlassPanel title="Latest closed trades" note="gross, charges, net">
-            {!trades.length ? <EmptyState title="No closed trades yet" note="" /> : (
+            {!here.trades && !error ? <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>Loading…</p> : !trades.length ? <EmptyState title="No closed trades yet" note="" /> : (
               <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th className="l">Contract</th><th className="l">Pattern</th><th>TF</th><th>Side</th><th>Entry</th><th>Exit</th><th>Gross</th><th>Costs</th><th>Net</th><th>Why</th><th>Closed</th></tr></thead>

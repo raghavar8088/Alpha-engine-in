@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AsOfNote from "@/components/AsOfNote";
+import { useMarks } from "@/lib/marks";
 import GlassPanel from "../../components/GlassPanel";
 import PageHeader from "../../components/PageHeader";
 import ErrorBanner from "../../components/ErrorBanner";
@@ -94,6 +96,7 @@ export default function PositionsPage() {
     if (typeof window !== "undefined") window.localStorage.setItem(SELECTED_ACCOUNT_KEY, id);
   }, []);
 
+  const marks = useRef<(d: { refreshing?: boolean; marks_at?: string | null }) => void>(() => {});
   const loadPositions = useCallback(async () => {
     if (!accountId) return;
     setError(null);
@@ -101,12 +104,15 @@ export default function PositionsPage() {
       const data = await fetchManualPositions(accountId, positionsFilter === "all" ? undefined : positionsFilter);
       setPositions(data.positions);
       setSummary(data.summary);
+      marks.current(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load positions");
     } finally {
       setLoading(false);
     }
   }, [accountId, positionsFilter]);
+  const [pricesAt, gotMarks] = useMarks(loadPositions);
+  marks.current = gotMarks;
 
   const loadOrders = useCallback(async () => {
     if (!accountId) return;
@@ -298,6 +304,7 @@ export default function PositionsPage() {
       </div>
 
       {error && <ErrorBanner message={error} />}
+      <AsOfNote at={pricesAt} prices />
       {notice && <div className="notice">{notice}</div>}
 
       {tab === "positions" ? (

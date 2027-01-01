@@ -15,6 +15,8 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
+import { useLastFirst } from "../../lib/lastAnswer";
+import AsOfNote from "../../components/AsOfNote";
 import GlassPanel from "../../components/GlassPanel";
 import PageHeader from "../../components/PageHeader";
 import ErrorBanner from "../../components/ErrorBanner";
@@ -111,11 +113,18 @@ export default function PreLivePage() {
   const [phrase, setPhrase] = useState("");
   const [moneyMsg, setMoneyMsg] = useState<string | null>(null);
 
+  const [get, asOf] = useLastFirst();
+
   const loadTournament = useCallback(async () => {
-    const [s, r, t, d] = await Promise.all([fetchPreLiveStatus(), fetchPreLiveRecords(), fetchPreLiveTrades(80), fetchPreLiveDaily(400)]);
-    setStatus(s); setRecords(r); setTrades(t.trades); setDays(d.days);
-    setTotals({ sessions: d.sessions_total, net: d.total_net, real: d.total_real_net });
-  }, []);
+    await Promise.all([                                                    // each part as soon as it is here, the last visit's until then
+      fetchPreLiveStatus().then(setStatus),
+      get("records", "prelive|records", fetchPreLiveRecords, setRecords),
+      get("trades", "prelive|trades", () => fetchPreLiveTrades(80), (t) => setTrades(t.trades)),
+      get("daily", "prelive|daily", () => fetchPreLiveDaily(400), (d) => {
+        setDays(d.days); setTotals({ sessions: d.sessions_total, net: d.total_net, real: d.total_real_net });
+      }),
+    ]);
+  }, [get]);
   const loadResearch = useCallback(async () => {
     const [h, v, l, c, m] = await Promise.all([
       fetchOptionHypotheses(), fetchVolDesk(), fetchBuyingLab(), fetchChainRecorder(), fetchRealMoney(),
@@ -231,6 +240,7 @@ export default function PreLivePage() {
       </div>
 
       {error && <ErrorBanner message={error} />}
+      {tab === "tournament" && <AsOfNote at={asOf} failed={!!error} />}
 
       {tab === "factory" ? (
         <FactoryDeskView desk="index-buying" />
@@ -273,7 +283,7 @@ export default function PreLivePage() {
             <div className="tile">
               <div className="tile-label">Track record</div>
               <div className={`tile-value ${tone(totals.net)}`}>{signed(totals.net)}</div>
-              <div className="tile-sub">paper, {totals.sessions ?? days.length} sessions · {greenDays} green</div>
+              <div className="tile-sub">{totals.sessions === undefined ? "paper" : `paper, ${totals.sessions} sessions · ${greenDays} green`}</div>
             </div>
             <div className="tile">
               <div className="tile-label">Real-money estimate</div>

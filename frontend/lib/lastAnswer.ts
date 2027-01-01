@@ -41,11 +41,12 @@ const istDay = (ms: number) => new Date(ms + 19800_000).toISOString().slice(0, 1
 /** [read one answer, when the oldest one on screen was read (null: all are the server's own)]. `slot`: the page's list that the answer fills;
  *  `key`: which answer it is (another index, another day); `show`: called with the kept answer and its time, then with the server's and null.
  *  A later read of the same key (a page refreshes itself) goes straight to the server; an answer for a key that was left meanwhile is
- *  dropped. Fails as `read` does, and the kept answer stays on screen with its time. */
+ *  dropped. `early`: the time of an answer that the server marks as its last one (`?ready=1`), null for a new one: shown
+ *  the same way and asked for again. Fails as `read` does, and the kept answer stays on screen with its time. */
 export function useLastFirst() {
   const want = useRef(new Map<string, string>()), have = useRef(new Map<string, string>());
   const [ats, setAts] = useState<Record<string, number | null>>({});
-  const get = useCallback(async <T,>(slot: string, key: string, read: () => Promise<T>, show: (data: T, at: number | null) => void, o: { today?: boolean } = {}): Promise<void> => {
+  const get = useCallback(async <T,>(slot: string, key: string, read: () => Promise<T>, show: (data: T, at: number | null) => void, o: { today?: boolean; early?: (data: T) => number | null } = {}): Promise<void> => {
     want.current.set(slot, key);
     const put = (data: T, at: number | null) => {
       if (want.current.get(slot) !== key) return;
@@ -53,13 +54,23 @@ export function useLastFirst() {
       show(data, at);
       setAts((x) => ((x[slot] ?? null) === at ? x : { ...x, [slot]: at }));
     };
-    let here = false;
-    if (have.current.get(slot) !== key) {
+    let here = false, shown = 0;
+    const first = have.current.get(slot) !== key;
+    if (first) {
       store<Kept>("readonly", (s) => s.get(key)).then((k) => {
-        if (k && !here && Date.now() - k.at < OLDEST && (!o.today || istDay(k.at) === istDay(Date.now()))) put(k.data as T, k.at);
+        if (k && !here && k.at > shown && Date.now() - k.at < OLDEST && (!o.today || istDay(k.at) === istDay(Date.now()))) { shown = k.at; put(k.data as T, k.at); }
       });
     }
-    const data = await read();
+    let data = await read();
+    for (let n = 0; o.early; n += 1) {                                     // the server's own last answer, its new one is being read behind it
+      const at = o.early(data);
+      if (at === null) break;
+      if (first && at > shown) { shown = at; put(data, at); }
+      if (n === 15) return;
+      await new Promise((go) => setTimeout(go, 2000));
+      if (want.current.get(slot) !== key) return;
+      data = await read();
+    }
     here = true;
     put(data, null);
     store("readwrite", (s) => s.put({ at: Date.now(), data }, key));

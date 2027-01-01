@@ -43,13 +43,10 @@ export default function PortfolioPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([fetchHoldings(), fetchPositions(), fetchFunds()])
-      .then(([h, p, f]) => {
-        setHoldings(h);
-        setPositions(p);
-        setFunds(f);
-      })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load portfolio"));
+    const failed = (err: unknown) => setError(err instanceof Error ? err.message : "Failed to load portfolio");
+    fetchHoldings().then(setHoldings).catch(failed);        // each part as soon as the broker has answered it
+    fetchPositions().then(setPositions).catch(failed);
+    fetchFunds().then(setFunds).catch(failed);
     fetchPortfolioAnalytics()
       .then(setAnalytics)
       .catch(() => {}); // analytics is additive; raw tables above already report load errors
