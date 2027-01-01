@@ -21,6 +21,10 @@ Every one buys a single option, a call on an up signal and a put on a down signa
 - size: the desk's rule, 1% of the account's equity in premium a trade (the backtest's own: $100 on $10,000), and never more
   contracts than Delta's order book usually shows (vol_cap: 2,000 when the option costs under $10, else 7,500).
 
+Since 25 Dec 2026 each rule has a second account (<id>-10X, the owner's table of these six at Rs 50,000 and 10x): Rs 50,000, every trade
+controls Rs 5,00,000 of bitcoin, nothing reinvested (catalog.Money.controls_inr, sized in the ledger). It runs the rule by itself, flat at
+settings.BOV10_START_T, so it is a fresh account and not a copy of the other one's trades.
+
 `run` is called by dx_cycle.py after the YouTube option books (dx_desk.run), every two minutes, as its own step: a fault here
 cannot reach them. Each book's engine state is kept beside theirs (DATA/dxo_state), so the recorder keeps the quotes of
 every contract these books hold. Paper only: nothing here can reach a broker.
@@ -59,6 +63,7 @@ PERP_WAIT_S = 180            # the perpetual's candle may lag the index's by thi
 LISTED_S = 1800              # a strike must have been quoted this long before it may be bought
 SIGNAL_WAIT_S = 180          # a signal with no quotes on its own minute is used on the next snapshot within this time
 CHEAP, CAP_CHEAP, CAP = 10.0, 2000, 7500
+TEN = "-10X"                 # the end of a 10x account's id
 
 
 # ── the rules ────────────────────────────────────────────────────────────────────────
@@ -446,16 +451,28 @@ class BookEngine(E.Engine):
 def to_doc(acct: str, tr: dict, last_t: int) -> dict:
     doc = D.to_doc(acct, MKT, tr, last_t)
     doc["vol_cap"] = CAP_CHEAP if doc["entry"] < CHEAP else CAP          # contracts Delta's book usually shows
+    if acct.endswith(TEN):                                               # what the ledger sizes a 10x account's trade by, dollars a contract
+        cv, btc = E.CV["BTC"], float(doc["info"]["btc"])
+        doc["under_unit"] = round(btc * cv, 6)                           # the bitcoin it controls
+        doc["pay_unit"] = round(doc["entry"] * cv + E.fee(doc["entry"], btc, cv), 6)     # the premium and its fee
     return doc
+
+
+def rule_of(acct: str) -> Rule:
+    return RULES[acct.removesuffix(TEN)]
+
+
+def start_of(acct: str) -> int:
+    return S.BOV10_START_T if acct.endswith(TEN) else S.BOV_START_T
 
 
 # ── the desk's cycle ─────────────────────────────────────────────────────────────────
 
 def run(db, now: float | None = None, fetch=_fetch) -> dict:
-    """One cycle of the six books over the snapshots recorded since their last one."""
+    """One cycle of the books (six rules, two accounts each) over the snapshots recorded since their last one."""
     books = [a.id for a in C.ACCOUNTS if a.source == C.BOV]
     info: dict = {"books": len(books), "trades": 0, "errors": {}}
-    now, start = time.time() if now is None else now, S.BOV_START_T
+    now = time.time() if now is None else now
     try:
         k = candles(now, fetch=fetch)
     except Exception as exc:  # noqa: BLE001 - said on every book's row; tried again next cycle
@@ -465,14 +482,16 @@ def run(db, now: float | None = None, fetch=_fetch) -> dict:
     info["index_to"] = k.upto
     if now - k.upto > STALE_S:
         info["errors"] = {f"{b}|{MKT}": f"Delta's BTC index candles stop {int(now - k.upto) // 60} minutes ago" for b in books}
-    if now < start:                                                       # flat until then; the accounts already show
-        L.update_accounts(db, books)
-        info["waiting"] = len(books)
-        return info
+    waiting = [b for b in books if now < start_of(b)]                     # flat until then; the accounts already show
+    if waiting:
+        L.update_accounts(db, waiting)
+        info["waiting"] = len(waiting)
+        books = [b for b in books if b not in waiting]
     engs: dict = {}
     for acct in books:
         try:
-            e = BookEngine(Version(RULES[acct], k, start), "BTC", start)
+            start = start_of(acct)
+            e = BookEngine(Version(rule_of(acct), k, start), "BTC", start)
             st = D._load(acct, MKT)
             if st:
                 e.load(st)
@@ -483,7 +502,7 @@ def run(db, now: float | None = None, fetch=_fetch) -> dict:
             info["errors"][f"{acct}|{MKT}"] = str(exc)[:200]
     if not engs:
         return info
-    from_t = min((e.last_t + 1) if e.last_t is not None else start - 120 for e in engs.values())
+    from_t = min((e.last_t + 1) if e.last_t is not None else start_of(b) - 120 for b, e in engs.items())
     broken: set = set()
     last = mark_ch = None
     for snap in X.read_snaps("BTC", from_t, k.upto):
@@ -503,7 +522,6 @@ def run(db, now: float | None = None, fetch=_fetch) -> dict:
     if last is None:
         return info
     info["last_t"] = last
-    day0 = datetime.fromtimestamp(start, timezone.utc).date().isoformat()
     for acct, e in engs.items():
         if acct in broken:
             continue
@@ -512,6 +530,7 @@ def run(db, now: float | None = None, fetch=_fetch) -> dict:
             op = e.open_trade(mark_ch or E.Chain({"t": last, "s": None, "q": []}))
             if op is not None:
                 docs.append(to_doc(acct, op, last))
+            day0 = datetime.fromtimestamp(start_of(acct), timezone.utc).date().isoformat()
             info["trades"] += L.persist(db, acct, MKT, docs, day0, D.SEALED_ALL, True)
             e.trades = []
             D._save(acct, MKT, None, e.dump())

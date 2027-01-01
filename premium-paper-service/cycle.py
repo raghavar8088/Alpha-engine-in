@@ -371,10 +371,11 @@ def run_index(db, now: datetime) -> dict:
     r2k_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "R2K", None)]       # _run_r2k
     nb_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NB", None)]         # _run_nb
     nsc_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NSC", None)]       # _run_nsc
+    yn_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "YN", None)]         # _run_yn
     tgn_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "TGN", None)]       # _run_tgn
     nst_books = [(a, mk) for a, mk, _v in C.books_in("index") if a.source == getattr(C, "NST", None)]       # _run_nst
     books = [(a, mk, v, _from(db, a, mk)) for a, mk, v in C.books_in("index")
-             if a.source not in (getattr(C, "ND186", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "DW", None), getattr(C, "NV", None), getattr(C, "R2K", None),
+             if a.source not in (getattr(C, "ND186", None), getattr(C, "NSC", None), getattr(C, "NB", None), getattr(C, "YN", None), getattr(C, "DW", None), getattr(C, "NV", None), getattr(C, "R2K", None),
                                  getattr(C, "TGN", None), getattr(C, "NST", None))]
     iv_books = [b for b in books if b[0].source == getattr(C, "YCI2", None)]   # Version 2: _run_iv2
     books = [b for b in books if b[0].source != getattr(C, "YCI2", None)]
@@ -485,6 +486,14 @@ def run_index(db, now: datetime) -> dict:
         except Exception as exc:  # noqa: BLE001
             log.exception("new nifty videos")
             errors["new nifty videos"] = str(exc)[:200]
+    if yn_books:                      # nor these; last, and with a time limit of their own
+        try:
+            n_yn, yn_to = _run_yn(db, yn_books, {n: mk[n][0] for n in mk}, now, errors, touched)
+            n_docs += n_yn
+            opt_to = opt_to or yn_to
+        except Exception as exc:  # noqa: BLE001
+            log.exception("592 videos")
+            errors["592 videos"] = str(exc)[:200]
     if tgn_books:                     # nor these
         try:
             n_tgn, tgn_to = _run_tgn(db, tgn_books, {n: mk[n][0] for n in mk}, final, now, errors, touched)
@@ -804,6 +813,20 @@ def _run_nv(db, books, nifty, now: datetime, errors: dict, touched: set) -> tupl
         except Exception as exc:  # noqa: BLE001
             broken(rid, exc)
     return n_docs, last_t
+
+
+def _run_yn(db, books, markets, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:
+    """The 665 strategies of the 592 NIFTY option videos (yt592/run.py, 26 Dec 2026) on the recorded option chain: worked forward minute by
+    minute, their place kept in DATA/yn. Paper only. Flat until settings.YN_START_T. Returns (documents, the last snapshot's time)."""
+    import settings as _ST
+    import ze_opt as O
+    from research import II
+    from yt592 import run as YN
+    try:
+        from tradingai_shared.nse_calendar import NSE_HOLIDAYS
+    except Exception:  # noqa: BLE001 - the fixed holidays are in yt592
+        NSE_HOLIDAYS = {}
+    return YN.run(db, books, markets["NIFTY"], markets["BANKNIFTY"], now, errors, touched, F=F, II=II, O=O, L=L, R=R, S=_ST, holidays=NSE_HOLIDAYS)
 
 
 def _run_nsc(db, books, markets, now: datetime, errors: dict, touched: set) -> tuple[int, int | None]:
@@ -1443,6 +1466,7 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
                                          getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None),
+                                         getattr(C, "TRL", None),
                                          getattr(C, "BTG", None), getattr(C, "YV", None),
                                          getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None), getattr(C, "BT30", None), getattr(C, "BT305", None), getattr(C, "BT40", None), getattr(C, "BT425", None))]      # YV, BTF, BT25 and the sets after it: their own jobs, in btc200 and btc_fut20, 25, 27, 30, 305, 40, 425
     if btc_books:
@@ -1516,6 +1540,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     byt = [b for b in books if b[0].source == getattr(C, "BYT", None)]
     if byt:
         n_docs += _run_byt(db, byt, errors, touched)
+    trl = [b for b in books if b[0].source == getattr(C, "TRL", None)]
+    if trl:
+        n_docs += _run_trl(db, trl, errors, touched)
     btg = [b for b in books if b[0].source == getattr(C, "BTG", None)]
     if btg:
         n_docs += _run_btg(db, btg, errors, touched)
@@ -2048,6 +2075,34 @@ def _run_byt(db, books, errors: dict, touched: set) -> int:
             errors[key] = str(exc)[:200]
         _tick(db)
     log.info("youtube bitcoin: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
+
+
+def _run_trl(db, books, errors: dict, touched: set) -> int:
+    """TRL-10, the hourly bitcoin sell from The Trade Room's live streams (trade_room.py, 26 Dec 2026): replayed from settings.TRL_START_T, flat until
+    then; a trade this desk has not recorded yet is taken only on fresh minutes. Its own function, so a fault here stops no other book."""
+    final = F.btc_final_day()
+    late = time.time() - YC2_LATE_S.get("global", 1200)
+    n_docs = 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            import hist_versions as HV
+            import settings as _ST
+            import trade_room as TR
+            tape = TR.open_tape(F, HV.read_funding(_ST.DATA), _ST.TRL_START_T)          # _run_hv keeps bitcoin's funding up to date
+            have = {d["_id"]: bool(d.get("sealed")) for d in db.premium_trades.find({"acct": a.id}, {"sealed": 1})}
+            docs, fate = tape.run(_ST.TRL_START_T, have, late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            if docs or not all(have.values()):      # nothing to write or to replace: the book's trades stay as they are
+                start = datetime.fromtimestamp(_ST.TRL_START_T, timezone.utc).date().isoformat()
+                n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
     return n_docs
 
 

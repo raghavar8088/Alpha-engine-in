@@ -224,6 +224,12 @@ def nb_start(acct: str) -> int:
 NSC_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NSC_START", "2026-12-28T03:45:00+00:00")).timestamp())
 NSC_START_DATE = datetime.fromtimestamp(NSC_START_T, IST).date()
 NSC_LATE_S = 1200
+# The 665 strategies of the 592 NIFTY option videos (catalog.YN; the package yt592; the owner's ask of 26 Dec 2026): flat until the next NSE
+# session opens (Mon 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled, and an order this desk comes more than
+# YN_LATE_S late for is not taken.
+YN_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_YN_START", "2026-12-28T03:45:00+00:00")).timestamp())
+YN_START_DATE = datetime.fromtimestamp(YN_START_T, IST).date()
+YN_LATE_S = 1200
 # The ten best of the 2,000-round NIFTY option search (catalog.R2K; nifty_top10.py; the owner's ask of 26 Dec 2026): flat until the next
 # NSE session opens (Mon 28 Dec, 09:15 IST), then forward on real quotes; nothing before it is back-filled.
 R2K_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_R2K_START", "2026-12-28T03:45:00+00:00")).timestamp())
@@ -239,6 +245,8 @@ NST_START_DATE = datetime.fromtimestamp(NST_START_T, IST).date()
 # The six Bitcoin option-buying versions (catalog.BOV; btc_opt_versions.py; the owner's ask of 24 Dec 2026): flat until this
 # minute, a few minutes after their deploy, then forward on Delta's recorded BTC option quotes; nothing before it is back-filled.
 BOV_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOV_START", "2026-12-24T15:00:00+00:00")).timestamp())
+# The same six at Rs 50,000 and 10x (their -10X accounts; the owner's ask of 25 Dec 2026): flat until this minute, then likewise.
+BOV10_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOV10_START", "2026-12-25T08:30:00+00:00")).timestamp())
 # Twelve more Bitcoin option buyers of the same study (catalog.BOW; btc_opt_web.py; the owner's ask of 24 Dec 2026): flat until
 # this minute, a few minutes after their deploy, then forward on the same quotes; nothing before it is back-filled.
 BOW_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BOW_START", "2026-12-24T17:30:00+00:00")).timestamp())
@@ -248,6 +256,9 @@ TTT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TTT_START", "2026-12
 # The sixty bitcoin strategies from YouTube (catalog.BYT; btc_youtube.py; the owner's ask of 25 Dec 2026): flat until this minute, a few minutes
 # after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 BYT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYT_START", "2026-12-25T18:30:00+00:00")).timestamp())
+# TRL-10, the hourly bitcoin sell from The Trade Room's live streams (catalog.TRL; trade_room.py; the owner's ask of 26 Dec 2026): flat until this
+# minute, a few minutes after its deploy, then forward on Delta's candles; nothing before it is back-filled.
+TRL_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TRL_START", "2026-12-26T13:30:00+00:00")).timestamp())
 # The BTC Top Grades accounts, ten at normal size and the same ten at 10x (catalog.BTG; btc_top_grades.py; the owner's ask of 26 Dec 2026): flat
 # until this minute, a few minutes after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 BTG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BTG_START", "2026-12-26T18:15:00+00:00")).timestamp())

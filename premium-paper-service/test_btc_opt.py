@@ -1,5 +1,5 @@
-"""The six Bitcoin option-buying versions (btc_opt_versions.py) on a made-up market: a random bitcoin index, and option chains priced from
-it with a bid / ask gap. Checks the desk's own way of running them (short cycles, state saved between them) and the rules every trade
+"""The six Bitcoin option-buying versions (btc_opt_versions.py), two accounts each, on a made-up market: a random bitcoin index, and option
+chains priced from it with a bid / ask gap. Checks the desk's own way of running them (short cycles, state saved between them) and the rules every trade
 must keep. No network, no real database.      python premium-paper-service/test_btc_opt.py
 Needs numpy and mongomock. (Against the study itself, 24 Dec 2026: 33,166 signals at 400 moments the same, and on the quotes the desk
 recorded 10 - 21 Dec 2026 every trade of the study with the same contract and entry minute.)"""
@@ -23,6 +23,7 @@ import catalog as C  # noqa: E402
 import dx_chain as X  # noqa: E402
 import dx_desk as D  # noqa: E402
 import dx_engine as E  # noqa: E402
+import ledger as L  # noqa: E402
 import segments as SG  # noqa: E402
 import settings as S  # noqa: E402
 
@@ -37,9 +38,12 @@ def check(name, ok, detail=""):
 
 # ── the wiring ──
 acc = [a for a in C.ACCOUNTS if a.source == C.BOV]
-check("one account a rule, ids unique", {a.id for a in acc} == set(B.RULES) and len(C.BY_ID) == len(C.ACCOUNTS))
+ten = {a.id for a in acc if a.id.endswith("-10X")}
+check("two accounts a rule, ids unique", {a.id for a in acc} == set(B.RULES) | {f"{x}-10X" for x in B.RULES} and len(ten) == len(B.RULES) and len(C.BY_ID) == len(C.ACCOUNTS))
 check("on the BTC option market only", all([m for m, _ in a.books] == ["BTC_OPT"] for a in acc))
-check("they start at BOV_START_T", all(SG._start_of("BTC_OPT", a).timestamp() == S.BOV_START_T for a in acc))
+check("each starts at its own start", all(SG._start_of("BTC_OPT", a).timestamp() == (S.BOV10_START_T if a.id in ten else S.BOV_START_T) == B.start_of(a.id) for a in acc))
+check("the 10x accounts have Rs 50,000 and control Rs 5,00,000, the others are sized as before",
+      all((C.ACCOUNT_CAPITAL.get(a.id), getattr(C.ACCOUNT_MONEY.get(a.id), "controls_inr", None)) == ((5e4, 5e5) if a.id in ten else (None, None)) for a in acc))
 
 # ── the market: a day-start 34 days of minutes, the quotes only for the last 3 days ──
 DAY0 = 1_790_000_000 // 86400 * 86400
@@ -53,7 +57,8 @@ vol = rng.gamma(2.0, 4000, N)
 IDX = {DAY0 + 60 * i: (open_[i], high[i], low[i], close[i], 0.0) for i in range(N) if i % 997 or not i}      # now and then a minute is missing
 PRP = {DAY0 + 60 * i: (open_[i], high[i], low[i], close[i], vol[i]) for i in range(N)}
 START, END = DAY0 + 31 * 86400 + 3600, DAY0 + 34 * 86400 - 3600
-S.BOV_START_T = START
+START10 = START + 9 * 3600                                     # the 10x accounts come nine hours later
+S.BOV_START_T, S.BOV10_START_T = START, START10
 clock = [0.0]
 
 
@@ -94,15 +99,15 @@ real_day = SNAPS[-1]["t"]
 
 
 def replay(folder, steps):
-    """Every trade of the six after cycles at the given times; the states and minutes in `folder`."""
+    """Every trade of the twelve accounts after cycles at the given times; the states and minutes in `folder`."""
     D.STATE, B.STORE = Path(os.environ["PREMIUM_DATA_DIR"]) / folder / "state", Path(os.environ["PREMIUM_DATA_DIR"]) / folder / "min"
     db = mongomock.MongoClient().db
     errors = {}
     for now in steps:
         clock[0] = now
         errors.update(B.run(db, now, fetch)["errors"])
-    keep = ("_id", "sym", "side", "entry_t", "exit_t", "entry", "exit", "stop", "target", "reason", "open", "qty", "pnl", "vol_cap", "setup")
-    return sorted(({k: d.get(k) for k in keep} | {"T": d["info"]["T"], "d": d["info"]["d"], "leg": d["legs"][0], "acct": d["acct"]}
+    keep = ("_id", "sym", "side", "entry_t", "exit_t", "entry", "exit", "stop", "target", "reason", "open", "qty", "pnl", "vol_cap", "setup", "skip", "net_usd_unit")
+    return sorted(({k: d.get(k) for k in keep} | {"T": d["info"]["T"], "d": d["info"]["d"], "btc": d["info"]["btc"], "leg": d["legs"][0], "acct": d["acct"]}
                    for d in db.premium_trades.find({})), key=lambda d: d["_id"]), errors, db
 
 
@@ -116,20 +121,20 @@ while now < END:
     now += pick.choice([60, 120, 120, 121, 240, 600, 1100])
 many, err2, db2 = replay("many", steps + [END + 60])
 check("no errors", not err1 and not err2, (err1, err2))
-check("all six traded", {d["acct"] for d in one} == set(B.RULES), sorted({d["acct"] for d in one}))
+check("all twelve traded", {d["acct"] for d in one} == {a.id for a in acc}, sorted({d["acct"] for d in one}))
 check("short cycles give the same trades as one pass", one == many, next(((a, b) for a, b in zip(one, many) if a != b), (len(one), len(many))))
 
 # ── what every trade must keep ──
 k = B.candles(END + 60, fetch=fetch)
 for d in one:
-    r, leg = B.RULES[d["acct"]], d["leg"]
+    r, leg = B.RULES[d["acct"].replace("-10X", "")], d["leg"]
     typ, _, strike, exp = E.parse(leg["sym"])
     sig = B.signals(r, k)
     j = int(np.searchsorted(sig["T"], d["T"]))
     good = sig["T"][j] == d["T"] and sig["d"][j] == d["d"] and (typ == "C") == (d["d"] > 0)
     fill = min(t for t in range(d["T"] + 60, d["T"] + 400, 60) if t in AT and t > min(u for u in range(d["T"], d["T"] + 240, 60) if u in AT))
     good &= d["entry_t"] == fill and d["entry"] == next(x[2] for x in AT[fill]["q"] if x[0] == leg["sym"])
-    good &= exp - d["T"] >= r.min_hours * 3600 and d["T"] >= START and d["T"] - LISTED[leg["sym"]] >= B.LISTED_S
+    good &= exp - d["T"] >= r.min_hours * 3600 and d["T"] >= (START10 if d["acct"] in ten else START) and d["T"] - LISTED[leg["sym"]] >= B.LISTED_S
     if not d["open"]:
         good &= d["exit_t"] <= max(d["T"] + r.hold * 60, d["entry_t"]) + 180 and d["exit_t"] <= exp - r.before * 60 + 180
         good &= d["exit"] == (next(x[1] for x in AT[d["exit_t"]]["q"] if x[0] == leg["sym"]) or 0)
@@ -153,6 +158,44 @@ first = min((d for d in one if d["acct"] == "S029-V185"), key=lambda d: d["entry
 check("1% of the account in premium a trade", 0.985 <= first["qty"] * first["entry"] * 0.001 * 94 / 10_000 <= 1.0 or first["qty"] == first["vol_cap"], first["qty"])
 check("the account shows", a["source"] == C.BOV and a["capital"] == 1_000_000 and a["closed"] + a["open"] == sum(d["acct"] == "S029-V185" for d in one))
 
+# ── the 10x accounts' money: worked out here from the rule in words, and set against the ledger's ──
+FX, wrong, cuts = 94.0, [], 0                                   # the ledger's rate when the database has none
+for i in sorted(ten):
+    money = 50_000.0
+    for d in sorted((d for d in one if d["acct"] == i), key=lambda d: d["entry_t"]):
+        fee = 1.18 * min(0.0001 * d["btc"] * 0.001, 0.035 * d["entry"] * 0.001)
+        want, can = int(500_000 // (d["btc"] * 0.001 * FX)), int(money // ((d["entry"] * 0.001 + fee) * FX))
+        n = min(want, can)
+        cuts += can < want
+        made = round(n * d["net_usd_unit"] * FX, 2)
+        if d["qty"] != n or abs(d["pnl"] - made) > 0.011 + n * 1e-6 * FX or (n == 0) != (d["skip"] == "no cash left"):
+            wrong.append((d["_id"], d["qty"], n, d["pnl"], made, d["skip"]))
+        money += d["pnl"]
+    a = db1.premium_accounts.find_one({"_id": i})
+    if a["capital"] != 50_000 or abs(a["equity"] - money) > 0.05 or a["equity"] < 0:
+        wrong.append((i, a["capital"], a["equity"], money))
+check("the 10x accounts: Rs 5,00,000 of bitcoin a trade, paid in full, nothing reinvested", not wrong, wrong[:3])
+same = {(d["acct"].replace("-10X", ""), d["entry_t"], d["sym"]) for d in one if d["acct"] in ten} & {(d["acct"], d["entry_t"], d["sym"]) for d in one if d["acct"] not in ten}
+check("mostly the same trades as the first accounts", len(same) >= 0.6 * sum(d["acct"] in ten for d in one), (len(same), sum(d["acct"] in ten for d in one)))
+
+
+def trade(n, entry, exit_, usd=50_000.0):
+    """The n-th trade of a 10x account by hand: bought at `entry`, sold at `exit_`, no exit fee."""
+    fee = E.fee(entry, usd, 0.001)
+    return {"_id": f"t{n}", "acct": "S306-V058-10X", "mkt": "BTC_OPT", "sym": "x", "side": 1, "date": "2026-12-25", "exit_date": "2026-12-25", "entry_t": n * 100, "exit_t": n * 100 + 50,
+            "entry": entry, "exit": exit_, "stop": None, "target": None, "last": None, "setup": "", "unit": entry * 0.001, "r_net": ((exit_ - entry) * 0.001 - fee) / (entry * 0.001),
+            "margin_unit": entry * 0.001, "vol_cap": 7500, "under_unit": usd * 0.001, "pay_unit": entry * 0.001 + fee}
+
+
+w = L.walk([trade(1, 4000.0, 0.0), trade(2, 4000.0, 0.0), trade(3, 4000.0, 8000.0)], {"2026-12-25": 100.0}, "2026-12-25", 50_000.0)
+f = [w["fields"][f"t{n}"] for n in (1, 2, 3)]
+paid = 4.0 + E.fee(4000.0, 50_000.0, 0.001)                     # dollars a contract; 100 contracts control Rs 5,00,000 at Rs 100 a dollar
+left = 50_000 - 100 * paid * 100
+check("full size, then what is left buys, then nothing", [x["qty"] for x in f] == [100, int(left // (paid * 100)), 0] and f[2]["skip"] == "no cash left" and 0 <= w["summary"]["equity"] < paid * 100,
+      ([x["qty"] for x in f], f[2]["skip"], w["summary"]["equity"]))
+w = L.walk([trade(1, 200.0, 4000.0), trade(2, 200.0, 200.0)], {"2026-12-25": 100.0}, "2026-12-25", 50_000.0)
+check("a gain is not reinvested", [w["fields"][x]["qty"] for x in ("t1", "t2")] == [100, 100] and w["summary"]["equity"] > 80_000, w["summary"]["equity"])
+
 # ── faults ──
 clock[0] = END + 60
 
@@ -163,13 +206,21 @@ def down(sym, a_, b_):
 
 B.STORE = Path(os.environ["PREMIUM_DATA_DIR"]) / "none"
 info = B.run(mongomock.MongoClient().db, END + 60, down)
-check("no candles at all: said on every row, nothing raised", len(info["errors"]) == 6 and all("Delta" in v for v in info["errors"].values()), info)
+check("no candles at all: said on every row, nothing raised", len(info["errors"]) == len(acc) and all("Delta" in v for v in info["errors"].values()), info)
 db = mongomock.MongoClient().db
 D.STATE, B.STORE = (Path(os.environ["PREMIUM_DATA_DIR"]) / "late" / x for x in ("state", "min"))
 B.run(db, END + 60, fetch)
 check("quotes a day old open nothing", all(d["T"] > END - 1500 for d in db.premium_trades.find({}, {"info": 1}) for d in [d["info"]]))
+S.BOV10_START_T = END + 7200
+D.STATE, B.STORE = (Path(os.environ["PREMIUM_DATA_DIR"]) / "half" / x for x in ("state", "min"))
+db, D.LATE_S = mongomock.MongoClient().db, 10 ** 9
+info = B.run(db, END + 60, fetch)
+D.LATE_S = late
+rows = {a["_id"]: (a["capital"], a["closed"] + a["open"]) for a in db.premium_accounts.find({})}
+check("the 10x accounts wait and show while the first six trade as ever", info.get("waiting") == len(ten) and not info["errors"] and all(rows[i] == (50_000, 0) for i in ten)
+      and sorted((d["_id"], d["qty"], d["pnl"]) for d in db.premium_trades.find({})) == sorted((d["_id"], d["qty"], d["pnl"]) for d in one if d["acct"] not in ten), info)
 S.BOV_START_T = END + 7200
 info = B.run(db, END + 60, fetch)
-check("before the start: waiting", info.get("waiting") == 6 and not info["errors"], info)
+check("before the start: waiting", info.get("waiting") == len(acc) and not info["errors"], info)
 print("FAILED: " + ", ".join(FAILS) if FAILS else "all ok")
 sys.exit(1 if FAILS else 0)

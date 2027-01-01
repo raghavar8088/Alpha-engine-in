@@ -17,6 +17,7 @@ exactly as before.
 An account may start with other money than Rs 10 lakh (catalog.ACCOUNT_CAPITAL), and a strategy that chooses its own size
 puts it on the trade (`fixed_qty`): the daily-win scalps, 24 Dec 2026. Every other account and trade has neither.
 The gold month's top 20 put the same rupees in every trade, ten times their first money (catalog.Money.value_inr, 25 Dec 2026).
+The Bitcoin option buyers' 10x accounts buy the contracts that control ten times their first money (controls_inr, 25 Dec 2026).
 """
 
 from __future__ import annotations
@@ -138,6 +139,12 @@ def _size(d: dict, cash: float, used_margin: float, rate: float) -> tuple[float,
     if getattr(cfg, "value_inr", 0.0):     # the same value in every trade while the account has money, whatever it has made or lost
         q = math.floor(cfg.value_inr / entry / cfg.step + 1e-9) * cfg.step
         return q, q * entry * cfg.margin, None
+    if getattr(cfg, "controls_inr", 0.0):  # the same rupees of bitcoin in every trade; what it costs is paid in full, as far as the money goes
+        q = min(cfg.controls_inr / (d["under_unit"] * rate), free / (d["pay_unit"] * rate), d.get("vol_cap") or math.inf)
+        q = math.floor(q / cfg.step + 1e-9) * cfg.step
+        if q <= 0:
+            return 0.0, 0.0, "no cash left"
+        return q, q * d["margin_unit"] * rate, None
     if getattr(cfg, "notional_pct", 0.0):  # a fixed share of the money as the position's value (the history test's top 10)
         q = min(cfg.notional_pct * (d.get("size_x") or 1.0) * cash / entry, free / (cfg.margin * entry))      # size_x: a rule's own bigger trade (BYT)
         q = math.floor(q / cfg.step + 1e-9) * cfg.step

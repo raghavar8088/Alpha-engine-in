@@ -32,6 +32,7 @@ class Money:
     fixed_inr: float = 0.0      # a fixed rupee amount per buy (accumulation) instead of risk sizing
     notional_pct: float = 0.0   # a fixed share of equity as each position's value instead of risk sizing (ACCOUNT_MONEY)
     value_inr: float = 0.0      # every position worth this many rupees while the account has money, nothing reinvested (GOLD20)
+    controls_inr: float = 0.0   # every bought option controls this many rupees of its underlying, nothing reinvested (BOV's -10X)
 
 
 # 5x INTRADAY LEVERAGE (2026-11-16, the owner: "if the account and the strategies are in Indian equity intraday, do
@@ -2384,6 +2385,15 @@ BOV_STRATEGIES = (     # (id, original, version, place by the last six months, n
 for _sid, _orig, _vid, _rank, _name in BOV_STRATEGIES:
     ACCOUNTS.append(_a(_sid, BOV, f"BTC option buying, {_name}", f"BTC option buying versions, #{_rank}: {_vid} of {_orig}",
                        ("BTC_OPT", _vid)))
+# The same six at the size of the table the owner sent on 25 Dec 2026 (two years, month by month, % of Rs 50,000: "add these strategies
+# for paper trading"): accounts of their own with Rs 50,000, in which every trade controls Rs 5,00,000 of bitcoin (10x), in whole
+# contracts. The premium and its fee are paid in full, a trade the account cannot pay for is cut to the contracts it can, and nothing
+# is reinvested. Each runs its rule by itself, flat at settings.BOV10_START_T.
+for _sid, _orig, _vid, _rank, _name in BOV_STRATEGIES:
+    ACCOUNTS.append(_a(f"{_sid}-10X", BOV, f"BTC option buying at 10x, {_name}",
+                       f"BTC option buying versions at 10x, #{_rank}: {_vid} of {_orig}", ("BTC_OPT", _vid)))
+    ACCOUNT_MONEY[f"{_sid}-10X"] = Money("options", "USD", margin=1.0, step=1.0, overnight=True, controls_inr=500_000.0)
+    ACCOUNT_CAPITAL[f"{_sid}-10X"] = 50_000.0
 
 # Twelve NIFTY weekly-option strategies as YouTube videos teach them (24 Dec 2026, the owner, on the table of their backtest: "add
 # these strategies too for the paper trading"): the best six months among 75 that the study in D:/intraday_ai_data/btc484bt ran on real
@@ -2526,6 +2536,14 @@ for _rank, (_sid, _no) in enumerate((*((x[0], x[1]) for x in _BYT_BEST), *((x, 0
                        f"Bitcoin from YouTube, #{_rank} of the 50 best versions: {_sid}, {_vid}" if _no else
                        f"Bitcoin from YouTube, #{_rank - len(_BYT_BEST)} of the 10 best as taught: {_sid}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.2 if _sid == "A007-2" else 1.0, step=1e-6, notional_pct=1.0)
+# TRL-10, an hourly bitcoin sell written from the live streams of the YouTube channel The Trade Room (26 Dec 2026, the owner, on its backtest: "yes, add
+# TRL-10 to the paper desk"), trade_room.py. Of sixteen rules only this one also made money on the years kept back for one last test (January 2023 - 24
+# December 2026: 137 trades, +18.0%); luck does as well 15 times in 100. Sized as this market is: 1% of the account at the stop. Not proven, so only the
+# trades from its start on test it.
+TRL = "trade_room_hourly_sell"
+ACCOUNTS.append(_a("TRL-10", TRL, "Hourly bitcoin sell in New York's morning: a red 1-hour candle closes under the EMA 9 and 15 while the 4-hour and daily trend is "
+                                  "down; stop over the last 8 hours' high, target 3 times the stop, out at 4:50 pm New York",
+                   "The Trade Room (YouTube live streams)", ("BTCUSD", "V0")))
 # The ten highest-return versions of the last round of a 2,000-round search on NIFTY's weekly options (26 Dec 2026, the owner: "add these 10
 # strategies to paper trading with 50K each"), nifty_top10.py, in the order of their two-year return. Option buying, same-day trades, the whole
 # account in every trade (the eighth: 75%), profit reinvested. The search kept the most profitable of 60 million versions on 24 Dec 2024 - 24 Dec
@@ -2860,6 +2878,15 @@ for _n, (_lead, _in, _same) in enumerate(_HGG_R3550_IN, 81):
     ACCOUNTS.append(_a(f"HGG-{_n}", HGG, f"High Grade Gold {_n}, {_lead}: {_in}",
                        f"Gold swing search, #{_n - 80} of round 3,550" + (f", the same account as {_same}" if _same else ""), ("XAUTUSD", "1x")))
     ACCOUNT_MONEY[f"HGG-{_n}"] = Money("global", "USD", margin=1.0, step=0.001, notional_pct=1.0)         # each trade states its size
+# All 665 strategies taken from 592 YouTube videos about NIFTY options (26 Dec 2026, the owner: "complete the rules, after that add all the 665
+# strategies to the Premium Strategies module, paper trading"), the package yt592. What a video leaves open is filled by fixed house rules, said
+# with each strategy on the page. One lot (65) a leg on the recorded NIFTY option quotes, Rs 10 lakh an account; a leg is a trade of its own.
+# None is proven. Shown on the tab "592 NIFTY videos".
+YN = "yt592_videos"
+from yt592.accounts import ROWS as _YN_ROWS  # noqa: E402
+
+for _no, _name, _by, _kind in _YN_ROWS:
+    ACCOUNTS.append(_a(f"YN-{_no}", YN, f"NIFTY options: {_name}", f"{_by} (YouTube)", ("NIFTY_OPT" if _kind == "buy" else "NIFTY_OPTS", "V0")))
 # Stocks Intraday Top 10 (27 Dec 2026, the owner: "1,350  34,198%  take this round top 10 strategies, deploy this top 10 strategies for the paper trading"),
 # stocks_top.py: the ten best accounts of round 1,350 of a search among share strategies that close inside the session. Each is one account of Rs 10 lakh
 # that 40 versions share in order of priority on the 200 most traded NSE shares. No leverage: all open positions together are never worth more than the
