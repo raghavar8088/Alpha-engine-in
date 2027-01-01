@@ -311,6 +311,7 @@ def fresh():
     OL.instruments_collection = FakeCollection(contracts())
     PAPER.premium_trades = FakeCollection()
     OL.scalp_positions_coll = FakeCollection()          # the NIFTY 50 Option Scalping desk's positions (14 Dec 2026)
+    OL.telegram_positions_coll = FakeCollection()       # the Telegram live desk's positions (1 Jan 2027)
     OL._name_warned.clear()
     OL._broker_at = -1e9
     OL._waiting.clear()
@@ -544,6 +545,149 @@ close_paper(pid)
 run(OL.tick())
 pos = positions()[0]
 check("Angel disagrees: marked, and NO exit order", len(ANGEL.sent()) == 1 and pos["reconcile_status"] == "mismatch")
+
+section("THE TELEGRAM DESK HOLDS THE SAME CONTRACT (1 Jan 2027)")
+
+PE = "NIFTY15DEC2625650PE"
+
+
+def both(their_rows, angel_extra, ago=None, cancelled=None):
+    """AX-03 holds 65 of PE; the Telegram desk's records say `their_rows`; Angel shows `angel_extra` more than ours.
+    `ago`: the Telegram desk sent a sale of 65 so many seconds before our exit; `cancelled`: and one before that, of which
+    this quantity was filled before it was cancelled."""
+    fresh()
+    on("AX-03|NIFTY")
+    p = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+    index("NIFTY", 25660.0)
+    quote(PE, 120.0)
+    run(OL.tick())
+    run(OL.tick())
+    ANGEL.hand[PE] = angel_extra
+    OL.telegram_positions_coll = FakeCollection(
+        [{"_id": f"TL-{n}", "status": "OPEN", "opened_on": "2026-12-14", "exit_working": False, "leg": "BUY",
+          "contract": {"tradingsymbol": PE}, "qty_open": 65, **r,
+          **({"exit_orders": [*([{"order_id": "T1", "qty": 65, "filled": cancelled, "state": "placed", "status": "cancelled",
+                                  "placed_at": OL._now() + timedelta(seconds=31)}] if cancelled is not None else []),
+                              {"order_id": "T2", "qty": 65, "state": "placed", "placed_at": OL._now() + timedelta(seconds=40 - ago)}]}
+             if ago is not None else {})}
+         for n, r in enumerate(their_rows)])
+    close_paper(p)
+    advance(40)
+    run(OL.tick())
+    return positions()[0]
+
+
+pos = both([{}], 65)
+check("both hold 65 and Angel shows 130: no mismatch, this desk sells its own 65 and no more",
+      pos.get("reconcile_status") != "mismatch" and [(o["transactiontype"], o["quantity"]) for o in ANGEL.sent()[1:]]
+      == [("SELL", "65")], (pos.get("reconcile_note"), ANGEL.sent()[1:]))
+run(OL.tick())
+pos = positions()[0]
+check("closed at its own fill, 65 stay with the Telegram desk", pos["status"] == "CLOSED"
+      and pos["exit_reason"] == "paper_target" and run(ANGEL.broker_positions())[0]["netqty"] == "65",
+      (pos["status"], pos.get("exit_reason")))
+pos = both([{"qty_open": 65}, {"qty_open": 130}], 195)
+check("two of its positions are added up", pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 2)
+for extra, what in ((0, "not yet"), (65, "already")):
+    pos = both([{"status": "PENDING", "qty_open": 0, "entry": {"order_id": "T1", "qty": 65}}], extra)
+    check(f"its purchase is on the way and Angel shows it {what}: nothing is marked, and our exit goes out",
+          pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 2, pos.get("reconcile_note"))
+pos = both([{"exit_working": True}], 65, ago=5)
+check("its sale is on the way and Angel shows 130, enough for both: our exit goes out at once",
+      pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 2, pos.get("reconcile_note"))
+pos = both([{"exit_working": True}], 0, ago=5)
+check("its sale is on the way and Angel shows 65: is that without its sale already? No exit now, and nothing is marked",
+      pos["status"] == "OPEN" and pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 1,
+      (pos.get("reconcile_note"), ANGEL.sent()[1:]))
+advance(10)
+run(OL.tick())
+check("... ten seconds later it is clear: our exit goes out", [(o["transactiontype"], o["quantity"]) for o in ANGEL.sent()[1:]]
+      == [("SELL", "65")], ANGEL.sent()[1:])
+pos = both([{"exit_working": True}], 65, ago=1, cancelled=0)
+check("its first sale was cancelled unfilled, the second is on the way: only that one counts, our exit goes out at once",
+      pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 2, pos.get("reconcile_note"))
+pos = both([{"exit_working": True, "qty_open": 130}], 65, ago=1, cancelled=65)
+check("its first sale was filled before the cancel came: both count, no exit before the book is clear",
+      pos["status"] == "OPEN" and pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 1, (pos.get("reconcile_note"), ANGEL.sent()[1:]))
+pos = both([{"exit_working": True}], 0, ago=2)
+ANGEL.hand[PE] = -65                              # its sale was filled; the other 65 had been closed by hand
+ANGEL.trades += [{"orderid": o, "tradingsymbol": PE, "transactiontype": "SELL", "fillsize": "65", "fillprice": px, "producttype": "INTRADAY"}
+                 for o, px in (("T2", "119"), ("HAND", "125"))]
+advance(10)
+run(OL.tick())
+pos = positions()[0]
+check("65 of the 130 were closed by hand before its sale: this desk sells nothing that is gone, and is booked at the owner's price",
+      len(ANGEL.sent()) == 1 and (pos["status"], pos["exit_price"]) == ("CLOSED", 125.0), (ANGEL.sent()[1:], pos["status"], pos.get("exit_price")))
+pos = both([{}], 0)
+check("the Telegram desk's 65 were closed by hand, ours are there: as before, our exit goes out",
+      pos.get("reconcile_status") != "mismatch" and [(o["transactiontype"], o["quantity"]) for o in ANGEL.sent()[1:]]
+      == [("SELL", "65")], (pos.get("reconcile_note"), ANGEL.sent()[1:]))
+pos = both([{"qty_open": 130}], 65)
+check("one of its two lots was closed by hand: there is enough for ours, our exit goes out",
+      pos.get("reconcile_status") != "mismatch" and [(o["transactiontype"], o["quantity"]) for o in ANGEL.sent()[1:]]
+      == [("SELL", "65")], (pos.get("reconcile_note"), ANGEL.sent()[1:]))
+pos = both([{}], 130)
+check("65 more than both desks hold: marked with both quantities, and NO exit order, as before", len(ANGEL.sent()) == 1
+      and pos["reconcile_status"] == "mismatch" and "the Telegram desk's +65" in pos["reconcile_note"],
+      pos.get("reconcile_note"))
+pos = both([{}], -65)
+check("Angel is flat: NO exit order (its own closing fills decide, as before)", len(ANGEL.sent()) == 1,
+      (pos["status"], pos.get("reconcile_note")))
+early = {"entry": {"order_id": "T1", "placed_at": OL._now() - timedelta(hours=2)}}
+done = {"status": "CLOSED", "qty_open": 0, **early, "exit_orders": [{"order_id": "T2", "placed_at": OL._now() - timedelta(hours=1)}]}
+for known in (True, False):
+    fresh()
+    on("AX-03|NIFTY")
+    ANGEL.trades += [{"orderid": o, "tradingsymbol": PE, "transactiontype": side, "fillsize": "65", "fillprice": px, "producttype": "INTRADAY"}
+                     for o, side, px in (("T1", "BUY", "100"), ("T2", "SELL", "110"))]
+    OL.telegram_positions_coll = FakeCollection([{"_id": "TL-1", "opened_on": "2026-12-14", "contract": {"tradingsymbol": PE}, **done}] if known else [])
+    paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+    index("NIFTY", 25660.0)
+    quote(PE, 120.0)
+    run(OL.tick())
+    ANGEL.hand[PE] = -65                          # Angel's position book does not show our own purchase yet
+    run(OL.tick())
+    first = positions()[0]["status"]
+    ANGEL.hand[PE] = 0
+    advance(40)
+    run(OL.tick())
+    pos = positions()[0]
+    if known:
+        check("the Telegram desk bought and sold the contract earlier today and Angel's book runs late: its sale is not taken for ours",
+              first == pos["status"] == "OPEN" and pos.get("reconcile_status") != "mismatch", (first, pos["status"], pos.get("reconcile_note")))
+    else:
+        check("... a sale that no desk knows is (this is how a position closed by hand is found)", pos["status"] == "CLOSED", pos["status"])
+for ago, ok in ((5, True), (30, False)):
+    pos = both([{"status": "CLOSED", "qty_open": 0}], 65, ago=ago)
+    check(f"the Telegram desk sold its 65 {ago} s ago and Angel's book still shows them: "
+          + ("it may be late, our exit goes out" if ok else "marked, as before"),
+          (pos.get("reconcile_status") != "mismatch", len(ANGEL.sent())) == ((True, 2) if ok else (False, 1)), pos.get("reconcile_note"))
+for what, row in (("of an earlier day", {"opened_on": "2026-12-11"}), ("closed", {"status": "CLOSED"}),
+                  ("never filled", {"status": "VOID", "qty_open": 0}),
+                  ("in another contract", {"contract": {"tradingsymbol": "NIFTY15DEC2625700PE"}})):
+    pos = both([row], 0)
+    check(f"its record {what} does not count", pos.get("reconcile_status") != "mismatch" and len(ANGEL.sent()) == 2,
+          pos.get("reconcile_note"))
+    pos = both([row], 65)
+    check(f"... and 65 more at Angel than ours is a mismatch as before, its record {what}",
+          pos["reconcile_status"] == "mismatch" and pos["reconcile_note"] == f"Angel's net +130 vs this desk's +65 in {PE}"
+          and len(ANGEL.sent()) == 1, pos.get("reconcile_note"))
+
+
+class Broken:
+    def find(self, *a, **k):
+        raise RuntimeError("the database does not answer")
+
+
+_fc = FakeCollection
+FakeCollection = lambda docs=None: Broken() if docs and docs[0].get("_id") == "TL-0" else _fc(docs)  # noqa: E731
+pos = both([{}], 0)
+check("its records cannot be read: as before, our exit goes out", pos.get("reconcile_status") != "mismatch"
+      and len(ANGEL.sent()) == 2, pos.get("reconcile_note"))
+pos = both([{}], 65)
+check("... and Angel's 130 against our 65 is a mismatch, as before", pos["reconcile_status"] == "mismatch"
+      and len(ANGEL.sent()) == 1, pos.get("reconcile_note"))
+FakeCollection = _fc
 
 section("ORDERS THAT DO NOT FILL, AND LOST REPLIES")
 

@@ -161,7 +161,8 @@ const EVENT: Record<string, string> = {
   exit_decided: "Everything left is to be sold", target_touched: "Target reached", mismatch: "Disagrees with Angel",
   channel_stop: "The channel moved its stop loss", channel_stop_ignored: "The channel's new stop loss is not taken",
   channel_exit: "The channel said sell", channel_exit_ignored: "The channel said sell: not followed",
-  call_edited: "The channel changed its targets or stop loss", close_requested: "Close: pressed by you", close_all: "Stop all: pressed by you",
+  call_edited: "The channel changed its targets or stop loss", call_changed_after_order: "The channel changed its post after the order",
+  sold_elsewhere: "Sold outside this module (by hand, or by Angel)", close_requested: "Close: pressed by you", close_all: "Stop all: pressed by you",
 };
 const CALL_EVENTS = ["call", "call_changed", "call_done"];
 
@@ -586,7 +587,7 @@ export default function TelegramLiveTradingPage() {
               {`Trading: ON turns the channel's next calls into real orders (switching on asks once); calls it posted before that are never traded. Lots: 1 to ${desk.max_lots} a call. `
                 + `"Above ₹470": bought when the price reaches ₹470. "At ₹215": bought at that price. In both cases never more than ${above}% above it and never more than half of the way to target 1; `
                 + "until then the call waits. It is not bought when target 1 was reached first, or when the price is already below the stop loss. A call the desk cannot read without doubt is refused, and the "
-                + `reason stands in "Calls of today". A new stop loss posted by the channel replaces the old one. Orders are limits close to the market price: a buy not filled in 30 seconds is cancelled (at most 3 tries a call), a sale not filled in 15 seconds is sent again a little lower. `
+                + `reason stands in "Calls of today". A new stop loss posted by the channel replaces the old one. Orders are limits close to the market price: a buy not filled in 30 seconds is cancelled (at most 3 tries a call), a sale not filled in 8 seconds is sent again a little lower. `
                 + "Capital invested = the premium paid; Return % = net P&L ÷ capital invested. Daily performance, Monthly performance and Equity curve: the channel's net P&L after Angel's charges on each "
                 + "day it closed a real trade, so they add up to its Net P&L; open positions count in none. Paper record: the same channel in the Telegram signals module, at its own sizes."}
             </p>
@@ -638,6 +639,11 @@ export default function TelegramLiveTradingPage() {
               </div>
             )}
             {desk.held.length > 0 && <p className="tl-foot w">{words(desk.held.join(" · "))}</p>}
+            {s.open_positions.length > 0 && (
+              <p className="tl-foot">
+                {"To sell early, press Close here and not in the Angel app: when both sell in the same few seconds, more can be sold than you hold."}
+              </p>
+            )}
           </GlassPanel>
 
           <GlassPanel title="Calls of today" note="what the channels posted and what the desk did">

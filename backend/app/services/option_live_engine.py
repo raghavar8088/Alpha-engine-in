@@ -105,6 +105,7 @@ state_coll = db["option_live_state"]
 settings_coll = db["option_live_settings"]
 events_coll = db["option_live_events"]
 scalp_positions_coll = nifty_scalp_positions_collection     # the NIFTY 50 Option Scalping desk's positions (read only)
+telegram_positions_coll = db["telegram_live_positions"]     # the Telegram live desk's positions (read only)
 SCALP_ID = "ns:"                                            # a scalping-desk position's paper id here: "ns:<position_id>"
 
 
@@ -809,6 +810,37 @@ async def _book_close(p: dict, basis: str, reason: str | None = None) -> None:
                    money["fees"])
 
 
+async def _telegram_desk(symbols: set[str]) -> tuple[dict[str, int], dict[str, int], dict[str, int], set[str]]:
+    """What the Telegram live desk (telegram_live_engine, the same Angel account) does today in these contracts: (quantity it
+    holds, what Angel's position book may show on top of that for a moment, its sales of the last 12 seconds, its order ids).
+    Angel's books show both desks together, the position book 1 to 3 seconds late. Only its own records are read; without an
+    answer this desk decides alone, as before 1 Jan 2027."""
+    qty: dict[str, int] = {}
+    more: dict[str, int] = {}
+    going: dict[str, int] = {}
+    ids: set[str] = set()
+    try:
+        async for p in telegram_positions_coll.find({"opened_on": _today()}):
+            ts = str((p.get("contract") or {}).get("tradingsymbol") or "")
+            if ts not in symbols:
+                continue
+            buy, sales = p.get("entry") or {}, [r for r in p.get("exit_orders") or [] if r]
+            ids |= {str(r["order_id"]) for r in (buy, *sales) if r.get("order_id")}
+            if p.get("status") in ("PENDING", "OPEN"):
+                qty[ts] = qty.get(ts, 0) + int(p.get("qty_open") or 0)
+            if p.get("status") == "PENDING":
+                more[ts] = more.get(ts, 0) + int(buy.get("qty") or 0)
+            for r in sales:
+                if r.get("state") != "rejected" and r.get("placed_at") and (_now() - _aware(r["placed_at"])).total_seconds() < 12:
+                    n = int(r.get("filled" if str(r.get("status") or "") in ("cancelled", "canceled", "rejected") else "qty") or 0)
+                    if n:                         # a cancelled sale takes out only what was filled
+                        going[ts], more[ts] = going.get(ts, 0) + n, more.get(ts, 0) + n
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("[option_live] the Telegram desk's positions could not be read: %s", str(exc)[:120])
+        return {}, {}, {}, set()
+    return qty, more, going, ids
+
+
 async def _reconcile_broker(force: bool = False) -> dict:
     """Bring OPEN positions in line with Angel's own position book. Never sends an order."""
     global _broker_at
@@ -837,12 +869,16 @@ async def _reconcile_broker(force: bool = False) -> dict:
         ours.setdefault(p["contract"]["tradingsymbol"], []).append(p)
     out = {"checked": len(rows), "closed_by_broker": 0, "mismatch": 0, "net": net}
     trades = None
+    theirs, more, going, their_ids = await _telegram_desk(set(ours))
     for ts, group in ours.items():
         if ts in busy or ts not in net:
             continue
         legs = {p["leg"] for p in group}
         ledger = sum(int(p["qty_open"]) * (1 if p["leg"] == "BUY" else -1) for p in group)
-        if net[ts] == ledger:
+        if ts in going and 0 < ledger and net[ts] - going[ts] < ledger:
+            out.setdefault("wait", []).append(ts)                 # the book may not show the Telegram desk's sale yet: no exit now
+            continue
+        if ledger <= net[ts] <= ledger + theirs.get(ts, 0) + more.get(ts, 0):     # with the Telegram desk's part, or some of it
             for p in group:
                 if p.get("reconcile_status") == "mismatch":
                     await _save(p, reconcile_status="ok", reconcile_note=None)
@@ -855,7 +891,7 @@ async def _reconcile_broker(force: bool = False) -> dict:
                 except Exception:  # noqa: BLE001
                     trades = []
             known = {str(r.get("order_id")) for p in group
-                     for r in [p.get("entry") or {}, *(p.get("exit_orders") or [])] if r.get("order_id")}
+                     for r in [p.get("entry") or {}, *(p.get("exit_orders") or [])] if r.get("order_id")} | their_ids
             fills = [t for t in trades if str(t.get("tradingsymbol") or "") == ts
                      and str(t.get("transactiontype") or "").upper() == close_side
                      and str(t.get("orderid") or "") not in known]
@@ -875,6 +911,8 @@ async def _reconcile_broker(force: bool = False) -> dict:
                 out["closed_by_broker"] += 1
             continue
         why = f"Angel's net {net[ts]:+d} vs this desk's {ledger:+d} in {ts}"
+        if theirs.get(ts):
+            why += f" and the Telegram desk's {theirs[ts]:+d}"
         for p in group:
             if p.get("reconcile_status") != "mismatch":
                 await _event("mismatch", position_id=p["_id"], note=why)
@@ -963,6 +1001,9 @@ async def _manage(quotes: dict) -> dict:
         p = fresh.get(p["_id"])
         if (not p or p["status"] != "OPEN" or p.get("exit_working") or int(p.get("qty_open") or 0) <= 0
                 or p.get("reconcile_status") == "mismatch"):
+            continue
+        if p["contract"]["tradingsymbol"] in out["broker"].get("wait", ()):
+            out["held"].append(f"{p['contract']['tradingsymbol']}: the Telegram desk has just sold the same contract; looked at again at once")
             continue
         reason = p.get("exit_reason") or "exit"
         attempts = int(p.get("exit_attempts") or 0)

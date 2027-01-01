@@ -146,6 +146,11 @@ _MODULES: list[Module] = [
        note="Real NFO option orders on Angel One, copied from six Premium Strategies books (each with "
             "its own switch and lots). OFF stops new entries; open positions keep being managed to "
             "their exits. Close and Close all still work while OFF; switching a strategy on does not."),
+    _m("telegram_live", "Telegram Live Trading Indian Option (REAL MONEY)", "Trading", "/telegram-live-trading",
+       ["/api/telegram-live"],
+       note="Real option orders on Angel One (NSE and BSE), from the option-buying calls of four Telegram channels "
+            "(each with its own switch and lots). OFF stops new entries; open positions keep being managed to "
+            "their exits. Close and Close all still work while OFF; switching a channel on does not."),
     _m("index_intraday", "Indian Index Intraday Trading", "Trading", "/index-intraday",
        ["/api/index-intraday"],
        note="Cash-market index intraday, paper only. OFF stops new paper entries, its Angel "
@@ -279,6 +284,9 @@ _OFF_BEHAVIOUR: dict[str, tuple[tuple[str, ...], bool]] = {
     # real money on Angel One NFO: option_live_engine.loop runs through gated() and _loop_tick takes no
     # entries while entries_blocked(); the count is its PENDING and OPEN positions
     "option_live": (("app.services.option_live_engine:open_count",), True),
+    # real money on Angel One NFO and BFO: telegram_live_engine's order loop runs through gated() and takes no
+    # entries while entries_blocked(); the count is its PENDING and OPEN positions
+    "telegram_live": (("app.services.telegram_live_engine:open_count",), True),
     # entries here are only ever YOUR orders, which the API refuses while OFF; orders and
     # positions already placed keep being worked until flat
     "paper_broker": (("pt_positions",), True),

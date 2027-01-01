@@ -1253,6 +1253,27 @@ async def start_option_live() -> None:
         logger.exception("Indian Market Option Live Trading: the fast path did not start")
 
 
+# Telegram Live Trading Indian Option (1 Jan 2027; /api/telegram-live): REAL MONEY - the option-buying calls of four
+# Telegram channels as real option orders on Angel One, each channel with its own switch and lots (all start OFF). Its
+# loop obeys Main Control (key telegram_live). app/services/telegram_live_engine.py. A failure here must not stop the app.
+try:
+    from app.api.routes.telegram_live import router as telegram_live_router
+    app.include_router(telegram_live_router)
+except Exception:  # noqa: BLE001
+    logger.exception("could not load the Telegram Live Trading router")
+
+
+@app.on_event("startup")
+async def start_telegram_live() -> None:
+    try:
+        from app.services import telegram_live_engine as _tl
+        await _tl.ensure_indexes()
+        app.state.telegram_live_task = asyncio.create_task(_tl.loop())
+        logger.info("Telegram Live Trading loop started: %d channels", len(_tl.CHANNELS))
+    except Exception:  # noqa: BLE001 - a startup hook never stops the app
+        logger.exception("Telegram Live Trading loop did not start")
+
+
 # Indian Market Option Live Trading > Paper Trades (16 Dec 2026; /api/option-paper): PAPER MONEY ONLY - every strategy of
 # that desk that BUYS options, on its own Rs 50,000 paper account, 1 lot a trade, always on. Its own engine, collections and loop: it never
 # sends an order and never writes the live desk's records. app/services/option_paper_engine.py. A failure here must not
