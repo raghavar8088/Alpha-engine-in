@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/make-starts-lite.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "next lint"

@@ -1,0 +1,168 @@
+"""The Premium Strategies page's ready-made files (fast_board): what they hold, what a run reads again, and a read in the middle of the desk's own writing."""
+import copy
+import gzip
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fast_board"))
+import board  # noqa: E402
+import pack  # noqa: E402
+
+
+class Rows(list):
+    def batch_size(self, _n):
+        return self
+
+
+class Table:
+    def __init__(self, rows, log):
+        self.rows, self.log = rows, log
+
+    def find(self, q, fields):
+        ids = q.get("acct", {}).get("$in") if q else None
+        self.log.append(sorted(ids) if ids is not None else "all")
+        drop = {k for k, v in fields.items() if v == 0}
+        return Rows({k: v for k, v in copy.deepcopy(r).items() if k not in drop or k == "_id"} for r in self.rows if ids is None or r["acct"] in ids)
+
+    def find_one(self, _q):
+        return copy.deepcopy(self.rows[0]) if self.rows else None
+
+
+class Desk:
+    """Three accounts: A on NIFTY options (index records switched to the option), B on Bitcoin and gold, C without a trade."""
+
+    def __init__(self):
+        self.log = []
+        t = lambda acct, mkt, date, pnl, **k: {"acct": acct, "mkt": mkt, "date": date, "pnl": pnl, "open": False, "sealed": True, **k}  # noqa: E731
+        self.trades = [t("A", "NIFTY", "2026-12-28", 999.0), t("A", "NIFTY_IXO", "2026-12-28", 100.12345), t("A", "NIFTY_IXO", "2026-12-28", -40.0),
+                       t("A", "NIFTY_IXO", "2026-12-29", 0.00001), t("A", "NIFTY_IXO", "2026-12-29", 5.0, open=True), t("A", "NIFTY_IXO", "2026-12-29", 7.0, skip="size"),
+                       t("B", "BTC", "2026-12-28", 50.0), t("B", "XAU", "2026-12-28", -20.0)]
+        acct = lambda i, closed, realised: {"_id": i, "name": i, "source": "s", "capital": 1000000, "equity": 1000000 + realised, "closed": closed, "realised": realised,  # noqa: E731
+                                            "unrealised": 0.0, "curve": [1], "positions": [1], "by_market": [1], "variants": [1]}
+        self.accounts = [acct("A", 3, 60.12346), acct("B", 2, 30.0), acct("C", 0, 0.0)]
+        book = lambda mkt, seg, pnl: {"mkt": mkt, "segment": seg, "market": mkt, "pnl": pnl, "unrealised": 0.0, "state": "waiting"}  # noqa: E731
+        self.status = {"_id": "status", "as_option": ["NIFTY"], "segments": {"in_options": {"pnl": 1}, "crypto": {"pnl": 2}, "gold": {"pnl": 3}},
+                       "books": {"A": [book("NIFTY", "in_options", 60.12346)], "B": [book("BTC", "crypto", 50.0), book("XAU", "gold", -20.0)], "C": [book("NIFTY", "in_options", 0.0)]}}
+
+    premium_accounts = property(lambda s: Table(s.accounts, []))
+    premium_trades = property(lambda s: Table(s.trades, s.log))
+    premium_meta = property(lambda s: Table([s.status], []))
+
+    def close(self, pnl, days_only=False):
+        self.trades.append({"acct": "B", "mkt": "BTC", "date": "2026-12-29", "pnl": pnl, "open": False, "sealed": True})
+        if not days_only:
+            self.book(pnl)
+
+    def book(self, pnl):
+        self.accounts[1]["closed"] += 1
+        self.accounts[1]["realised"] += pnl
+        self.status["books"]["B"][0]["pnl"] += pnl
+
+
+def read(folder, name):
+    with gzip.open(os.path.join(folder, f"{name}.bin"), "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def days(p, acct, mkt):
+    k = p["bookK"].index("mkt") + 1
+    n = next(i for i, b in enumerate(p["books"]) if b[0] == acct and b[k] == mkt)
+    f = p["days"][n]
+    return [(p["dates"][f[i]], *f[i + 1: i + 8]) for i in range(0, len(f), 8)]
+
+
+def go(d, out, **k):
+    d.log.clear()
+    return board.run(d, str(out), now=lambda: 1000.0, wait=k.pop("wait", lambda _s: None), **k)
+
+
+def test_what_a_file_holds(tmp_path):
+    go(Desk(), tmp_path)
+    p = read(tmp_path, "o_t990")
+    assert p["at"] == 1000 and p["tab"] == "indian" and [r[p["accK"].index("id")] for r in p["acc"]] == ["A", "C"]
+    assert not {"curve", "positions", "by_market", "variants"} & set(p["accK"])
+    # the option records under the strategy's own market; the index records, the open and the skipped ones are not counted; a tiny gain stays a gain
+    assert days(p, "A", "NIFTY") == [("2026-12-28", 60.1235, 2, 1, 1, 100.1235, 40, 0), ("2026-12-29", 0.0001, 1, 1, 0, 0.0001, 0, 0)]
+    assert days(p, "C", "NIFTY") == [] and list(p["status"]["segments"]) == ["in_options"]
+    # an account on two tabs comes with both its books on each of them
+    assert days(read(tmp_path, "o_t991"), "B", "XAU") == [("2026-12-28", -20, 1, 0, 1, 0, 20, 0)] == days(read(tmp_path, "o_t992"), "B", "XAU")
+    assert read(tmp_path, "o_t993")["acc"] == []
+    assert not [f for f in os.listdir(tmp_path) if f.endswith(".tmp")]
+
+
+def test_only_changed_accounts_are_read_again(tmp_path):
+    d = Desk()
+    go(d, tmp_path)
+    assert d.log == ["all"]
+    go(d, tmp_path)
+    assert d.log == []
+    d.close(12.5)
+    go(d, tmp_path)
+    assert d.log == [["B"]] and days(read(tmp_path, "o_t991"), "B", "BTC")[-1] == ("2026-12-29", 12.5, 1, 1, 0, 12.5, 0, 0)
+    d.trades[-1]["sealed"] = False                  # a provisional day is read until it is sealed, though no figure changes
+    go(d, tmp_path, full=True)
+    assert days(read(tmp_path, "o_t991"), "B", "BTC")[-1][-1] == 1
+    d.trades[-1]["sealed"] = True
+    go(d, tmp_path)
+    assert d.log == [["B"]] and days(read(tmp_path, "o_t991"), "B", "BTC")[-1][-1] == 0
+
+
+def test_an_index_market_switched_to_options_is_read_whole(tmp_path):
+    d = Desk()
+    go(d, tmp_path)
+    d.status["as_option"] = []
+    d.accounts[0].update(closed=1, realised=999.0)
+    d.status["books"]["A"][0]["pnl"] = 999.0
+    go(d, tmp_path)
+    assert d.log == ["all"] and days(read(tmp_path, "o_t990"), "A", "NIFTY") == [("2026-12-28", 999, 1, 1, 0, 999, 0, 0)]
+
+
+def test_a_read_while_the_desk_writes_is_done_again(tmp_path):
+    d = Desk()
+    go(d, tmp_path)
+    d.trades.append({"acct": "B", "mkt": "BTC", "date": "2026-12-29", "pnl": 300.0, "open": False, "sealed": True})
+    d.accounts[1]["closed"] += 1                    # the account is written, its book's profit comes a moment later
+    d.accounts[1]["realised"] += 300.0
+    waits = []
+
+    def wait(s):
+        waits.append(s)
+        d.status["books"]["B"][0]["pnl"] = 350.0
+
+    line = go(d, tmp_path, wait=wait)
+    p = read(tmp_path, "o_t991")
+    assert len(waits) == 1 and "do not add up 0" in line and sum(x[1] for x in days(p, "B", "BTC")) == 350
+
+
+def test_what_really_does_not_add_up_is_written_and_counted(tmp_path):
+    d = Desk()
+    d.status["books"]["B"][0]["pnl"] = 5000.0
+    assert "do not add up 1" in go(d, tmp_path)
+    assert sum(x[1] for x in days(read(tmp_path, "o_t991"), "B", "BTC")) == 50
+
+
+def test_empty_records_leave_the_last_files(tmp_path):
+    d = Desk()
+    go(d, tmp_path)
+    was = (tmp_path / "o_t990.bin").read_bytes()
+    d.accounts = []
+    with pytest.raises(SystemExit):
+        go(d, tmp_path)
+    assert (tmp_path / "o_t990.bin").read_bytes() == was
+
+
+def test_a_broken_memory_is_a_full_read(tmp_path):
+    d = Desk()
+    (tmp_path / board.MEMORY).write_bytes(b"not a file of mine")
+    go(d, tmp_path)
+    assert d.log == ["all"]
+
+
+def test_names_the_app_hands_out():
+    import re
+    ok = re.compile(r"(?:status|[ov]_(?:now|hist|t[0-9]{1,3}))\.bin")      # backend/app/api/routes/premium_paper.py _VERSIONS_FILE
+    assert all(ok.fullmatch(f"{n}.bin") for n in board.NAME.values()) and not ok.fullmatch(board.MEMORY)
+    assert set(board.NAME) == set(pack.TABS)

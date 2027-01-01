@@ -166,17 +166,19 @@ export const EQ_HEAD_TITLE = "The running total of its closed trades' net P&L af
 
 /** A strategy row's Monthly performance and Equity curve cells, from the same days and return basis as its Daily
  *  performance boxes. `days` null: still being read (`state`); `cellProps` go on both cells (e.g. a table's own marker). */
-export function MonthEquityTds({ id, label, days, capital, money, start, state = "ready", cellProps }: {
+export function MonthEquityTds({ id, label, days, capital, money, start, state = "ready", near = true, cellProps }: {
   id: string; label: string; days: StripDay[] | null; capital?: number; money: (n: number, signed?: boolean) => string;
-  start?: string | null; state?: "ready" | "loading" | "error"; cellProps?: Record<string, string> }) {
+  start?: string | null; state?: "ready" | "loading" | "error"; cellProps?: Record<string, string>;
+  /** false: the row is far from the screen; its cells keep what a sort reads, the pictures come when it is near */
+  near?: boolean }) {
   const has = !!days && days.length > 0;
   const empty = <span className="dst-count">{state === "loading" ? "…" : "—"}</span>;
   return (<>
     <td {...cellProps} className="mec-mon" data-sort={has ? (monthCellKey(days!, capital)?.toFixed(4) ?? "") : ""}>
-      {has ? <DayMonthCell days={days!} capital={capital} money={money} /> : empty}
+      {has && near ? <DayMonthCell days={days!} capital={capital} money={money} /> : has ? <span className="dst-count">…</span> : empty}
     </td>
     <td {...cellProps} className="mec-eq" data-sort={has ? days!.reduce((a, d) => a + d.pnl, 0).toFixed(4) : ""}>
-      {has ? <EquitySpark id={id} label={label} days={days!} start={start} capital={capital} money={money} /> : empty}
+      {has && near ? <EquitySpark id={id} label={label} days={days!} start={start} capital={capital} money={money} /> : has ? <span className="dst-count">…</span> : empty}
     </td>
     <style jsx global>{`
       .mec-mon, .mec-eq { text-align: left !important; }

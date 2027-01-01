@@ -31,6 +31,7 @@ import { createPortal } from "react-dom";
 import type { StripDay } from "../../app/premium-strategies/dailyStrip";
 import { exportCapabilities, openExport, type ExportContext, type ExportSource, type RangeKey } from "../../lib/strategyExport";
 import { needDays, rowDaysOf } from "./lbRegistry";
+import { needRows, rowsMissing, rowsTotal, whenDrawn } from "./lbRows";
 import { DownloadIcon } from "./ExportPanel";
 import { TickTogether, TogetherBar, canTick } from "./Together";
 
@@ -328,8 +329,8 @@ function readRows(t: HTMLTableElement, cols: ColInfo[]): Row[] {
   const textCols = cols.filter((c) => !DYNAMIC.test(c.key));
   Array.from(body.rows).forEach((tr) => {
     const n = tr.cells.length;
-    const wide = Array.from(tr.cells).some((c) => (c.colSpan || 1) >= 3);
-    if (out.length && (n < Math.min(3, ncols) || (wide && n <= 2))) { out[out.length - 1].details.push(tr); return; }
+    const wide = n <= 2 && Array.from(tr.cells).some((c) => (c.colSpan || 1) >= 3);
+    if (out.length && (n < Math.min(3, ncols) || wide)) { out[out.length - 1].details.push(tr); return; }
     const idEl = tr.querySelector<HTMLElement>("[data-lb-id]");
     const nameEl = tr.querySelector<HTMLElement>("[data-lb-name]");
     const capEl = tr.querySelector<HTMLElement>("[data-lb-cap]");
@@ -351,10 +352,13 @@ function readRows(t: HTMLTableElement, cols: ColInfo[]): Row[] {
       const r = rowDaysOf(tr.querySelector(".dst"));
       if (r) { dayState = "ready"; days = r.days; if (!capital && r.capital) capital = r.capital; }
     }
-    const text = [idEl?.dataset.lbId, nameEl?.dataset.lbName, ...textCols.slice(0, 4).map((c) => cellText(cellAt(tr, c.pos)))]
-      .filter(Boolean).join(" ").toLowerCase();
+    let text: string | null = null; // read when a search asks for it: thousands of rows are read again on every change of the table
     out.push({ tr, details: [], index: out.length, id: idEl?.dataset.lbId ?? null, src: idEl?.dataset.lbSrc ?? null,
-      name: nameEl?.dataset.lbName ?? null, market: mktEl?.dataset.lbMkt ?? null, capital, pageCap, dayState, days, text });
+      name: nameEl?.dataset.lbName ?? null, market: mktEl?.dataset.lbMkt ?? null, capital, pageCap, dayState, days,
+      get text() {
+        return (text ??= [idEl?.dataset.lbId, nameEl?.dataset.lbName, ...textCols.slice(0, 4).map((c) => cellText(cellAt(tr, c.pos)))]
+          .filter(Boolean).join(" ").toLowerCase());
+      } });
   });
   return out;
 }
@@ -569,6 +573,7 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
   }, [table]);
 
   handlers.current.row = (tr) => {
+    if (rowsMissing(table)) { whenDrawn(table, () => handlers.current.row(tr)); return; }
     const ctx = exportContext(tr);
     if (ctx) openExport(ctx);
   };
@@ -576,6 +581,7 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
     const cols = headerColumns(table);
     const c = cols.find((x) => x.th === th);
     if (!c) return;
+    needRows(table);
     const r = btn.getBoundingClientRect();
     const rows = readRows(table, cols);
     setPop((p) => (p && p.key === c.key ? null : {
@@ -691,8 +697,11 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
         lastNeed.current = Date.now();
         needDays();
       }
+      // a filter is about every strategy of the board: the rows not drawn yet are asked for, and counted as not known until then
+      const total = Math.max(rows.length, rowsTotal(table));
+      if (total > rows.length && activeCount(cur)) { needRows(table); loading += total - rows.length; }
       setHasSource(sourced);
-      const next: Stats = { total: rows.length, shown, loading, cur: cur$, period };
+      const next: Stats = { total, shown, loading, cur: cur$, period };
       setStats((p) => (sameStats(p, next) ? p : next));
     };
     const sched = () => { if (!raf) raf = window.requestAnimationFrame(run); };
@@ -811,7 +820,8 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
   }
 
   return (
-    <div className="lbf" role="search" aria-label="Filter this leaderboard">
+    // a hand on the bar: a long board's other rows are made meanwhile, so they are there when the first letter is typed
+    <div className="lbf" role="search" aria-label="Filter this leaderboard" onFocusCapture={() => needRows(table)}>
       <div className="lbf-bar">
         <span className="lbf-search">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -889,7 +899,7 @@ function Toolbar({ table }: { table: HTMLTableElement }) {
         <button type="button" className="lbf-btn" onClick={reset} disabled={!n}>Reset</button>
         {canExport && hasSource && (
           <button type="button" className="lbf-btn lbf-export" title="Export this leaderboard's data: Excel, CSV or JSON"
-            onClick={() => { const ctx = exportContext(); if (ctx) openExport(ctx); }}>
+            onClick={() => whenDrawn(table, () => { const ctx = exportContext(); if (ctx) openExport(ctx); })}>
             <DownloadIcon size={13} /> Export
           </button>
         )}
@@ -1065,6 +1075,7 @@ export default function LeaderboardTools() {
     <TogetherBar />
     <style jsx global>{`
       tr[data-lbf-hide] { display: none !important; }
+      table[data-lb-window] > tbody > tr:not([data-lb-on]) { display: none; }
       .lbf-host { margin: 0 0 10px; }
       .lbf { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
       .lbf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

@@ -10,6 +10,7 @@ import type { DbdTrade } from "./dailyPnl";
 import { loadTrades } from "./dailyStrip";
 import { FACTORS, QUAL, TIERS, factorText, rankBoard, type RiskBoard, type RiskInput, type RiskRow, type Tier } from "./rankEngine";
 import { sessionDates } from "./tradingDays";
+import { packedDays } from "./boardPack";
 
 /** One row of a board, as the page knows it: whose account, which market (null = the whole account's record). */
 export type RiskSpec = {
@@ -26,16 +27,25 @@ const REREAD_MS = 15 * 60_000;     // the whole board is read again at most this
 
 function inputOf(s: RiskSpec, data: DbdTrade[] | undefined, status: Summary["status"] | undefined): RiskInput | null {
   const a = s.acct;
-  if (!a || !data) return null;
+  const ready = packedDays(s.id, s.mkt);
+  if (!a || (!data && !ready)) return null;
   const capital = a.capital || 1_000_000;
   const overLimit = Object.values((a as Account & { over_limit?: Record<string, number> }).over_limit ?? {}).reduce((x, n) => x + (n || 0), 0);
   const feeds = (status as { feeds?: Record<string, { state?: string }> } | undefined)?.feeds ?? {};
   const feedStale = s.feeds.some((f) => feeds[f]?.state === "stale");
   const equityOk = Math.abs(a.equity - (a.capital + a.realised + a.unrealised)) <= 1;
   const sessions = sessionDates(s.markets);
+  if (ready) {
+    // the same sums, already made by day (boardPack.ts)
+    let n = 0, win = 0, gw = 0, gl = 0, realised = 0;
+    for (const d of ready) { n += d.trades; win += d.wins; gw += d.won; gl += d.lost; realised += d.pnl; }
+    const unrealised = s.book?.unrealised ?? 0, net = s.book?.pnl ?? realised + unrealised;
+    return { id: s.key, capital, net, realised, unrealised, closed: n, wins: win, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null,
+      days: ready.map((d) => ({ date: d.date, pnl: d.pnl })), sessions, overLimit, reconciled: Math.abs(realised - (net - unrealised)) <= 1, equityOk, feedStale };
+  }
   // every row from its trades (this market's, or all of the account's), each counted on its own session date
   {
-    const ts = data.filter((t) => !t.skip && (!s.mkt || t.mkt === s.mkt));
+    const ts = (data ?? []).filter((t) => !t.skip && (!s.mkt || t.mkt === s.mkt));
     const closedT = ts.filter((t) => !t.open);
     const byDate = new Map<string, number>();
     let win = 0, gw = 0, gl = 0, realised = 0;
@@ -57,6 +67,7 @@ function inputOf(s: RiskSpec, data: DbdTrade[] | undefined, status: Summary["sta
   }
 }
 
+const NOTHING = new Map<string, DbdTrade[]>();
 /** Rank one board. Reads every row's record (cached; the rows on screen share it), shows progress, then ranks. */
 export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | undefined) {
   const [data, setData] = useState<Map<string, DbdTrade[]> | null>(null);
@@ -64,11 +75,14 @@ export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | unde
   const [failed, setFailed] = useState(0);
   const [tick, setTick] = useState(0);
   const members = useMemo(() => specs.map((s) => s.key).join("|"), [specs]);
+  // every row's days came with the tab's file: nothing to read, the rank is there with the table
+  const packed = useMemo(() => specs.some((s) => s.acct) && specs.every((s) => !s.acct || packedDays(s.id, s.mkt)), [specs]);
   useEffect(() => {
     const t = setInterval(() => setTick((x) => x + 1), REREAD_MS);
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
+    if (packed) return;
     let live = true, done = 0, timer = 0;
     // the count is shown once a second: each change of it draws the whole board again, and 850 of them, one per strategy
     // read, kept the page too busy for a click (26 Dec 2026)
@@ -96,14 +110,15 @@ export function useRiskBoard(specs: RiskSpec[], status: Summary["status"] | unde
     return () => { live = false; window.clearTimeout(timer); };
     // members / tick decide when to read again; the figures inside specs are re-ranked below without a re-read
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [members, tick]);
+  }, [members, tick, packed]);
   const board = useMemo(() => {
-    if (!data) return null;
-    const inputs = specs.map((s) => inputOf(s, data.get(s.key), status)).filter((x): x is RiskInput => x !== null);
+    if (!data && !packed) return null;
+    const inputs = specs.map((s) => inputOf(s, data?.get(s.key), status)).filter((x): x is RiskInput => x !== null);
     return inputs.length ? rankBoard(inputs) : null;
-  }, [data, specs, status]);
+  }, [data, packed, specs, status]);
   // data: every account's trades as read, by spec key - the board's own daily performance adds them up (GroupDays.tsx)
-  return { board, data, loaded, total: specs.filter((s) => s.acct).length, failed };
+  const total = specs.filter((s) => s.acct).length;
+  return { board, data: packed ? data ?? NOTHING : data, loaded: packed ? total : loaded, total, failed: packed ? 0 : failed };
 }
 
 /** Rows in risk-rank order; before the board is ready (or for a row it lacks) the given order is kept. */
@@ -126,7 +141,8 @@ export function RiskRankTd({ board, id }: { board: RiskBoard | null; id: string 
   const r = board?.rows[id];
   if (!r) return <td className="rrk-cell rrk-wait" title="Ranking: reading every strategy's day-by-day record">…</td>;
   return (
-    <td className="rrk-cell" data-tier={r.tier} data-score={r.score == null ? "" : r.score.toFixed(1)} title={tierLine(r)}>
+    // its reason is written when the mouse comes over it: a board has 2,281 of them
+    <td className="rrk-cell" data-tier={r.tier} data-score={r.score == null ? "" : r.score.toFixed(1)} onMouseEnter={(e) => { e.currentTarget.title = tierLine(r); }}>
       {r.rank}
     </td>
   );

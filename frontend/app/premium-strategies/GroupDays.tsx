@@ -12,18 +12,20 @@ import GlassPanel from "../../components/GlassPanel";
 import { analyse, type DbdTrade } from "./dailyPnl";
 import { DayBlock, DayCalendar, type StripDay } from "./dailyStrip";
 import { rupees } from "./format";
+import type { PackDay } from "./boardPack";
 
-export type GroupMember = { trades: DbdTrade[] | undefined; mkt: string | null; capital: number };
+/** `days`: the member's days when the tab's file has them (boardPack.ts); else they come from its trades. */
+export type GroupMember = { trades: DbdTrade[] | undefined; days?: PackDay[]; mkt: string | null; capital: number };
 
 /** Every member's days added up by date, oldest first, with the capital and count of the members that were read. */
 export function sumDays(members: GroupMember[]): { days: StripDay[]; capital: number; n: number } {
   const by = new Map<string, StripDay>();
   let capital = 0, n = 0;
   members.forEach((m) => {
-    if (!m.trades) return;
+    if (!m.trades && !m.days) return;
     n += 1;
     capital += m.capital;
-    analyse(m.trades, 1, m.mkt).days.forEach((d) => {
+    (m.days ?? analyse(m.trades ?? [], 1, m.mkt).days).forEach((d) => {
       const x = by.get(d.date) ?? { date: d.date, pnl: 0, trades: 0 };
       x.pnl += d.pnl;
       x.trades = (x.trades ?? 0) + d.trades;

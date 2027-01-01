@@ -1,0 +1,3 @@
+# The Premium Strategies page's ready-made files, every two minutes (the odd ones: the option versions' own job has the even ones); once a night from all the trades again (18:55 UTC = 00:25 IST)
+1-59/2 * * * * /home/ubuntu/fast_board/board.sh >> /home/ubuntu/fast_board/cron.log 2>&1
+55 18 * * * /home/ubuntu/fast_board/board.sh full >> /home/ubuntu/fast_board/cron.log 2>&1

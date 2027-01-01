@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { needRows, rowsMissing } from "./leaderboard/lbRows";
 
 /**
  * Makes every table in the app sortable, without touching any of them.
@@ -120,7 +121,8 @@ function wireHeader(table: HTMLTableElement, th: HTMLTableCellElement) {
     // Same column toggles direction; a new column starts ascending.
     const next: State = cur && cur.th === th ? { th, dir: cur.dir === 1 ? -1 : 1 } : { th, dir: 1 };
     active.set(table, next);
-    applySort(table);
+    needRows(table);                  // a long board draws only its first rows: it is sorted when the others are there (the observer below)
+    if (!rowsMissing(table)) applySort(table);
     paintHeaders(table);
   });
 }
@@ -144,6 +146,7 @@ function wire(table: HTMLTableElement) {
   // React swaps row contents on every refresh; re-apply whatever the user chose.
   const obs = new MutationObserver(() => {
     if (!active.get(table)) return;
+    if (rowsMissing(table)) { needRows(table); return; }      // the first twelve by rank are not the first twelve of a sort
     window.requestAnimationFrame(() => applySort(table));
   });
   obs.observe(tbody, { childList: true });

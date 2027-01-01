@@ -2,11 +2,12 @@
 
 // The Premium Strategies paper desk: one Rs 10 lakh account per strategy. The desk runs in its own container
 // (premium-paper-service) and this page only reads its records from /api/premium-paper.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { asShown, setAsOption } from "./asOption";
+import { PACK_TABS, loadPack, packAhead, packGood, packKept, packLate, packNow, packShown, type Pack, type PackTab } from "./boardPack";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import GroupDays, { type GroupMember } from "./GroupDays";
@@ -119,9 +120,44 @@ SOURCE_LABEL.btc_futures_top20_all = "Top 20 BTC Futures, 2,000 rounds";      //
 for (const s of FUT_SETS) SOURCE_LABEL[s.source] = `Top 20 BTC Futures, ${s.rounds} rounds`;      // btcFuturesSets.ts
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
-export function usePaperSummary() {
+/** `tab`: a market tab's board, read from its one ready-made file (boardPack.ts); null: the page's other tabs, which need the whole desk. */
+export function usePaperSummary(tab?: PackTab | null): { summary: Summary | null; error: string | null; keptAt?: number } {
   const [summary, setSummary] = useState<Summary | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [board, setBoard] = useState<{ tab: PackTab; pack: Pack; late: boolean } | null>(null);
+  const [direct, setDirect] = useState(false);       // there is no file, or its job has stopped: the desk itself is read, as before
+  const useFile = !!tab && !direct;
+  useEffect(() => {
+    if (!tab) return;
+    let live = true, newest = false, asked = 0, later = 0, on = false;
+    const show = (pack: Pack) => {
+      if (!live) return;
+      setAsOption(pack.summary.status);
+      const put = () => setBoard((b) => (b?.tab === tab && b.pack.at === pack.at && !b.late ? b : { tab, pack, late: packLate(pack) }));
+      if (on) startTransition(put); else put();      // a refresh is worked out beside what the reader does
+      on = true;
+    };
+    const have = packNow(tab);
+    if (have) show(have); else void packKept(tab).then((p) => { if (p && !newest) show(p); });
+    const read = async () => {
+      asked = Date.now();
+      try {
+        const p = await loadPack(tab);
+        newest = true;
+        show(p);
+        if (live) setDirect(false);
+      } catch {
+        if (live && !packGood(tab)) setDirect(true);
+      }
+    };
+    void read().then(() => {      // the other tabs open at once too: their files are read ahead when this one is on the screen
+      if (live && packNow(tab)) later = window.setTimeout(() => { for (const t of PACK_TABS) if (t !== tab) void packAhead(t).catch(() => undefined); }, 2500);
+    });
+    const again = () => { if (!document.hidden && Date.now() - asked > POLL_MS - 5000) void read(); };
+    const t = setInterval(again, POLL_MS);
+    document.addEventListener("visibilitychange", again);
+    return () => { live = false; clearInterval(t); window.clearTimeout(later); document.removeEventListener("visibilitychange", again); };
+  }, [tab]);
   const load = useCallback(async () => {
     try {
       const s = (await apiFetch("/api/premium-paper/summary")) as Summary;
@@ -133,11 +169,18 @@ export function usePaperSummary() {
     }
   }, []);
   useEffect(() => {
+    if (useFile) return;
     load();
     const t = setInterval(load, POLL_MS);
     return () => clearInterval(t);
-  }, [load]);
-  return { summary, error };
+  }, [load, useFile]);
+  // the file's figures, or the desk's once those are here; the rows below take their days from the same place
+  const pack = tab && board?.tab === tab && !(direct && summary) ? board : null;
+  if (tab !== undefined) packShown(pack?.pack ?? null);
+  const filed = tab !== undefined;
+  useEffect(() => (filed ? () => packShown(null) : undefined), [filed]);      // another module's boards, opened from here, read their own days
+  if (pack) return { summary: pack.pack.summary, error: null, keptAt: pack.late || direct ? pack.pack.at : undefined };
+  return useFile ? { summary: null, error: null } : { summary, error };
 }
 
 function EquityCurve({ curve, capital }: { curve: [string, number][]; capital: number }) {

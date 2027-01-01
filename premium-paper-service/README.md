@@ -327,3 +327,16 @@ Twenty more paper accounts, BT40-01 to BT40-20, made in the same way: the code o
 
 Twenty more paper accounts, BT425-01 to BT425-20, made in the same way: the code of `btc_fut20/` with their own accounts, start, job (`b425.sh`, `b425.cron`) and status
 (`premium_meta.status.groups.btc_fut425`). The search keeps its full list of 20 every 10 rounds. This is the last list before round 4,254, where #1 had the same number of trades and the same result. Not proven, never re-tuned. Checks: `BTF_TEST_SET=425 python test_btc_fut20.py`.
+
+## The page's ready-made files (`fast_board/`, from 1 January 2027)
+
+The Premium Strategies page used to read every account of the desk and then, for the Rank and the day boxes, the trades of every strategy one by one: 1,854 requests on one tab.
+`board.py` adds those trades up by day once for everybody and writes one gzipped file per market tab (Indian, Crypto, Gold, Forex & US), `o_t990.bin` to `o_t993.bin`, into the
+folder `/api/premium-paper/live-versions` serves. It only reads the desk's records.
+
+- **How it runs.** `board.sh` from the server's crontab (`board.cron`): every two minutes, and once a night from all the trades again. One run takes one to six seconds in a small
+  container with limits. Between two runs it reads only the trades of the accounts that changed, and reads an account again when its days do not add up to its result.
+- **When it stops.** The page reads the desk itself, as before, once a file is older than 15 minutes (`frontend/app/premium-strategies/boardPack.ts`). To stop it on purpose, take the
+  two lines out of the crontab.
+- `pack.py` says what a file holds. An account's `variants`, `by_market`, `curve` and `positions` are left out: a new board that needs one of them has to take it back in.
+- Tests: `test_fast_board.py`.

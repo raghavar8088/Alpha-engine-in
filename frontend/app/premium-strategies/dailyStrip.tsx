@@ -20,6 +20,7 @@ import { asShown } from "./asOption";
 import { analyse, type DbdTrade } from "./dailyPnl";
 import { MONTHS, day, inr, pct } from "./format";
 import { useRowSeen } from "./rowSeen";
+import { packedDays } from "./boardPack";
 
 /** `wins`: the day's winning trades, where the source has them (the leaderboard filters' trade win rate over a range). */
 export type StripDay = { date: string; pnl: number; trades?: number; wins?: number };
@@ -97,7 +98,7 @@ export function useTradedDays(id: string, mkt: string | null, closed: number): n
     return () => { on.delete(f); if (!on.size && readers.get(id) === on) readers.delete(id); };
   }, [id]);
   const n = useSyncExternalStore(sub, () => daysRead(id, mkt), () => null);
-  return n ?? (closed <= 1 ? Math.max(closed, 0) : null);
+  return packedDays(id, mkt)?.length ?? n ?? (closed <= 1 ? Math.max(closed, 0) : null);
 }
 
 /** Every trade of an account, all pages, newest first (as the API sorts them). */
@@ -655,36 +656,66 @@ export function Consistency({ days, title }: { days: StripDay[]; title?: string 
   );
 }
 
+// One look-out for the rows of a long board whose days are known: their boxes and curves are drawn when they come near the screen
+const farRows = new WeakMap<Element, Set<() => void>>();
+let lookout: IntersectionObserver | null = null;
+function whenNear(el: Element, then: () => void): () => void {
+  lookout ??= new IntersectionObserver((es) => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      const fs = farRows.get(e.target);
+      farRows.delete(e.target);
+      lookout?.unobserve(e.target);
+      fs?.forEach((f) => f());
+    }
+  }, { rootMargin: "600px" });
+  const had = farRows.get(el), fs = had ?? new Set<() => void>();
+  if (!had) { farRows.set(el, fs); lookout.observe(el); }
+  fs.add(then);
+  return () => {
+    fs.delete(then);
+    if (!fs.size && farRows.get(el) === fs) { farRows.delete(el); lookout?.unobserve(el); }
+  };
+}
+
 /** A leaderboard row's four cells - Daily performance, Win days, Loss days, Win/Loss % - loaded once the row is on screen. */
 export function DayCells({ id, stamp, mkt, capital, max = 12, extra, pick }: { id: string; stamp: string; mkt: string | null; capital?: number; max?: number;
   /** its tick box and the combined view (26 Dec 2026): the board it is added up in, its name and market */
   pick?: { board: string; name?: string; market?: string;
     /** the page's own closed net P&L and trades: which ones made the most is known before any trade is read */
     net?: number | null; trades?: number | null };
-  /** cells right after Daily performance, given its days once read (13 Dec 2026: Monthly performance, Equity curve) */
-  extra?: (days: StripDay[] | null, state: "ready" | "loading" | "error") => ReactNode }) {
+  /** cells right after Daily performance, given its days once read (13 Dec 2026: Monthly performance, Equity curve); near: the row
+   *  is near the screen, so its pictures are worth drawing */
+  extra?: (days: StripDay[] | null, state: "ready" | "loading" | "error", near: boolean) => ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = useState(false);
-  const [days, setDays] = useState<StripDay[] | null>(null);
+  const [read, setDays] = useState<StripDay[] | null>(null);
   const [err, setErr] = useState(false);
+  const ready = packedDays(id, mkt);          // they came with the tab's file: nothing to read
+  const packed = !!ready, near = !packed || seen;
+  const days = useMemo<StripDay[] | null>(() => ready?.map((d) => ({ date: d.date, pnl: d.pnl, trades: d.trades, wins: d.wins })) ?? read, [ready, read]);
   useEffect(() => {
     const el = ref.current;
     if (!el || seen) return;
     if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
+    if (packed) return whenNear(el.closest("tr") ?? el, () => setSeen(true)); // the row, so its boxes are there when the table is moved sideways
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { rootMargin: "200px" });
     io.observe(el);
     // the leaderboard filters (a date range, a day-based filter) need every row's days, on screen or not
     const now = () => { setSeen(true); io.disconnect(); };
     window.addEventListener(NEED_DAYS, now);
     return () => { io.disconnect(); window.removeEventListener(NEED_DAYS, now); };
-  }, [seen]);
+  }, [seen, packed]);
   useEffect(() => {
-    if (!seen) return;
+    if (!seen || packed) return;
     let live = true;
     // its number of trading days (useTradedDays) comes with its boxes, not a second later
     loadDays(id, stamp, mkt).then((d) => { if (live) { setDays(d); setErr(false); readers.get(id)?.forEach((f) => f()); } }).catch(() => { if (live) setErr(true); });
     return () => { live = false; };
-  }, [seen, id, stamp, mkt]);
+  }, [seen, packed, id, stamp, mkt]);
+  // the filter bar's own record of them, whether the boxes are drawn yet or not
+  const cell = useRef<HTMLTableCellElement>(null);
+  useLayoutEffect(() => { if (days) setRowDays(cell.current, { days, capital }); }, [days, capital]);
   const c = days ? dayCounts(days) : null;
   const board = pick?.board, name = pick?.name, market = pick?.market, net = pick?.net, trades = pick?.trades;
   const row = useMemo<RowPick | null>(() => (board ? { board, id: mkt ? `${id}|${mkt}` : id, code: id, name, market, capital, net, trades, stamp, days: err ? undefined : days,
@@ -692,15 +723,15 @@ export function DayCells({ id, stamp, mkt, capital, max = 12, extra, pick }: { i
     seen: () => { const ts = lastRead.get(id); return ts ? (mkt ? ts.filter((t) => t.mkt === mkt) : ts) : null; } } : null),
   [board, name, market, net, trades, id, mkt, capital, stamp, days, err]);
   return (<>
-    <td className="dst-td" data-lb-days={days ? "ready" : err ? "error" : "loading"}
+    <td ref={cell} className="dst-td" data-lb-days={days ? "ready" : err ? "error" : "loading"}
       {...lbAttrs(mkt ? `${id}|${mkt}` : id, { kind: "premium" }, { capital })}>
       {row ? <RowPickMark pick={row} /> : null}
       <span ref={ref}>
-        {days ? (days.length ? <DayStrip days={days} max={max} capital={capital} /> : <span className="dst-count">no closed trade yet</span>)
+        {days && near ? (days.length ? <DayStrip days={days} max={max} capital={capital} /> : <span className="dst-count">no closed trade yet</span>)
           : <span className="dst-count">{err ? "could not read" : "…"}</span>}
       </span>
     </td>
-    {extra ? extra(days, days ? "ready" : err ? "error" : "loading") : null}
+    {extra ? extra(days, days ? "ready" : err ? "error" : "loading", near) : null}
     <td className="dst-num ps-pos">{c && c.n ? c.up : "—"}</td>
     <td className="dst-num ps-neg">{c && c.n ? c.down : "—"}</td>
     <td>{days && days.length ? <WinLossBar days={days} /> : "—"}</td>

@@ -71,6 +71,8 @@ import { R40, R40_START } from "./topGrade4000Start";
 import { R41, R41_START } from "./topGrade4161Start";
 import { NS50, NS50B_START, NS50_START } from "./niftyScalps50Start";
 import { NNV5_START, NNV_START } from "./niftyNewVideosStart";
+import { packedDays } from "./boardPack";
+import { useDrawnRows } from "../../components/leaderboard/lbRows";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
 import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
@@ -333,10 +335,13 @@ function BookTrades({ acct, mkt, positions }: { acct: string; mkt: string; posit
   );
 }
 
+const BY_ID = new Intl.Collator("en", { numeric: true });
+
 function TradeTable({ rows, open }: { rows: SegTrade[]; open?: boolean }) {
-  return (
+  const draw = useDrawnRows(rows.length, open ? "open" : "closed");      // the first ones, the rest as you scroll (lbRows.ts)
+  return (<>
     <div className="ps-scroll">
-      <table className="ps-table">
+      <table className="ps-table" {...draw.table}>
         <thead>
           <tr>
             <th>Strategy</th><th>Instrument</th><th>Side</th><th>Qty</th><th>Entered (IST)</th><th>Entry</th>
@@ -345,7 +350,7 @@ function TradeTable({ rows, open }: { rows: SegTrade[]; open?: boolean }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((t, i) => (
+          {rows.slice(0, draw.n).map((t, i) => (
             <tr key={`${t.acct}-${t.mkt}-${t.sym}-${t.entry_t}-${t.side}-${i}`}>
               <td className="ps-name">{t.acct}</td><td>{t.sym === t.mkt ? t.market : t.sym}</td><td>{t.side > 0 ? "Long" : "Short"}</td><td>{t.qty}</td>
               <td>{istTime(t.entry_t)}</td><td>{price(t.entry)}</td>
@@ -357,7 +362,8 @@ function TradeTable({ rows, open }: { rows: SegTrade[]; open?: boolean }) {
         </tbody>
       </table>
     </div>
-  );
+    {draw.more && <p className="ps-foot" ref={draw.end}>The next trades follow as you scroll.</p>}
+  </>);
 }
 
 /** One study's share of a segment, in the shape the desk writes for the whole segment. */
@@ -419,7 +425,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
     const out: { acct: Account | undefined; id: string; b: BookRow }[] = [];
     Object.entries(status.books ?? {}).forEach(([id, bs]) => bs.forEach((b) => { if (b.segment === seg) out.push({ acct: byId[id], id, b }); }));
     return out.sort((x, y) => (STATE[x.b.state]?.rank ?? 9) - (STATE[y.b.state]?.rank ?? 9) || y.b.pnl - x.b.pnl
-      || x.id.localeCompare(y.id, "en", { numeric: true }));
+      || BY_ID.compare(x.id, y.id));
   }, [status.books, seg, byId]);
   // The tab's own board: every strategy's book in this segment, ranked on its trades here (rank.ts).
   // The tab's risk-adjusted rank (RiskRank.tsx, rankEngine.ts): every strategy's book in this market, scored against the
@@ -452,11 +458,13 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   }, [study, segTot, inStudy, byId]);
   // The board's daily performance (5 Dec 2026): every strategy shown here (this study's), its days on this market added up
   const members = useMemo<GroupMember[]>(() => inStudy.map((r) => ({
-    trades: risk.data?.get(`${r.id}|${r.b.mkt}`), mkt: r.b.mkt, capital: r.acct?.capital || 1000000,
+    trades: risk.data?.get(`${r.id}|${r.b.mkt}`), days: packedDays(r.id, r.b.mkt), mkt: r.b.mkt, capital: r.acct?.capital || 1000000,
   })), [inStudy, risk.data]);
   const picked = inStudy.filter((r) => filter === "all" || (filter === "active" ? ACTIVE.includes(r.b.state) : !ACTIVE.includes(r.b.state)));
   // the Top 20 BTC Futures keep the order of the search's table, #1 to #20; every other board goes by rank
   const shown = study === BTF20 || futs ? [...picked].sort((a, b) => btfPlace(a.id) - btfPlace(b.id)) : sortByRisk(picked, board, (r) => `${r.id}|${r.b.mkt}`);
+  // only the rows near the screen are drawn; the filters, a sort, the tick boxes and the export ask for all of them (lbRows.ts)
+  const draw = useDrawnRows(shown.length, `${seg}|${study}|${filter}`);
   const active = inStudy.filter((r) => ACTIVE.includes(r.b.state)).length;
   const btcStart = status.btc_start ? Date.parse(status.btc_start) / 1000 : null;
   const shStart = status.sh_start ? Date.parse(status.sh_start) / 1000 : null;
@@ -837,10 +845,10 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
             <p className="ps-foot">{`Showing ${inStudy.length === 1 ? "the one strategy" : `the ${inStudy.length} strategies`} from ${studyLabel(study)}; each Rank is its place among all ${rows.length} strategies of this market.`}</p>
           )}
           <ScrollBox className="ps-scroll">
-            <table className="ps-table sg-table">
+            <table className="ps-table sg-table" {...draw.table}>
               <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title={AVG_RS_TITLE}>Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
               <tbody>
-                {shown.map(({ acct, id, b }) => {
+                {shown.slice(0, draw.n).map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
                   const isOpen = openKey === key;
                   // this book alone; capital is the account's
@@ -851,7 +859,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                   const dayCells = (more: boolean) => (
                     <DayCells id={id} stamp={acct?.updated_at ?? ""} mkt={b.mkt} capital={acct?.capital || 1000000}
                       pick={{ board: `premium|${seg}|${locked ? study : "all"}`, name: acct?.name, market: b.market, net: b.pnl, trades: b.closed }}
-                      extra={more ? (ds, st) => <MonthEquityTds id={key} label={`${id} ${acct?.name ?? ""}`} days={ds} state={st}
+                      extra={more ? (ds, st, near) => <MonthEquityTds id={key} label={`${id} ${acct?.name ?? ""}`} days={ds} state={st} near={near}
                         capital={acct?.capital || 1000000} money={inr} /> : undefined} />
                   );
                   return (
@@ -909,6 +917,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
               </tbody>
             </table>
           </ScrollBox>
+          {draw.more && <p className="ps-foot" ref={draw.end}>{draw.all ? "More strategies follow as you scroll. " : `${draw.n} of ${shown.length} strategies drawn; the next ones follow as you scroll. `}<button className="ps-chip" onClick={draw.showAll}>Show all</button></p>}
           <p className="ps-foot"><DayLegend /></p>
           <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}{inStudy.some((r) => at10x(r.acct?.id)) ? " The accounts that already trade at 10x show their own figures in those columns." : ""}</p>
         </>)}

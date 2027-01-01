@@ -146,12 +146,21 @@ const EULER = 0.5772156649015329;
 
 // -- one strategy's factor values -----------------------------------------------------------------------------------
 
+/** A session list that is in order, each date once, as a set; null when it is not (2,281 strategies share a few dozen lists). */
+const ordered = new WeakMap<string[], Set<string> | null>();
+function inOrder(list: string[]): Set<string> | null {
+  let s = ordered.get(list);
+  if (s === undefined) { s = list.every((d, i) => !i || list[i - 1] < d) ? new Set(list) : null; ordered.set(list, s); }
+  return s;
+}
+
 export type FactorRead = ReturnType<typeof factorValues>;
 export function factorValues(x: RiskInput, today: string) {
   const C = x.capital || 1_000_000;
   const byDate = new Map<string, number>();
   for (const d of x.days) byDate.set(d.date, (byDate.get(d.date) ?? 0) + d.pnl);
-  const dates = [...new Set([...x.sessions, ...byDate.keys()])].sort();
+  const known = inOrder(x.sessions);
+  const dates = known && [...byDate.keys()].every((d) => known.has(d)) ? x.sessions : [...new Set([...x.sessions, ...byDate.keys()])].sort();
   const series = dates.map((date) => ({ date, pnl: byDate.get(date) ?? 0 }));
   if (series.length) series[series.length - 1] = { ...series[series.length - 1], pnl: series[series.length - 1].pnl + x.unrealised };
   const r = series.map((d) => (100 * d.pnl) / C);
@@ -214,72 +223,87 @@ function percentiles(vals: (number | null)[], higher: boolean): (number | null)[
 const fmtPct = (v: number | null, dp = 3) => (v == null ? "—" : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(dp)}%`);
 const fmtX = (v: number | null) => (v == null ? "—" : v === Infinity ? "∞" : v.toFixed(2));
 
-/** One strategy's row, from its own figures, its percentile on each factor among the board's strategies, and the board's luck benchmark. */
+/** One strategy's row, from its own figures, its percentile on each factor among the board's strategies, and the board's luck benchmark.
+ *  The score and the tier are worked out at once. Its texts (why, factors, checks, validation) are written when they are first read: a
+ *  board ranks 2,281 strategies and shows a few dozen, and writing them all was most of the ranking's time (30 Dec 2026). */
 export function riskRow(x: RiskInput, v: FactorRead, pct: (k: FactorKey) => number | null, bench: number | null): RiskRow {
   const evaluated = x.closed > 0;
   const ev = evidence(x.closed, v.sessions);
-  const factors = FACTORS.map((f) => {
-    const p = evaluated ? (pct(f.key) ?? 0) : null;    // an evaluated strategy without the value scores 0 on it
-    return { ...f, raw: v.values[f.key], pct: p, points: p == null ? null : (p * f.weight) / 100 };
-  });
-  const factorScore = evaluated ? factors.reduce((s, f) => s + (f.points ?? 0), 0) : null;
+  const pcts = FACTORS.map((f) => (evaluated ? (pct(f.key) ?? 0) : null));    // an evaluated strategy without the value scores 0 on it
+  const pointsOf = (i: number) => { const p = pcts[i]; return p == null ? null : (p * FACTORS[i].weight) / 100; };
+  const factorScore = evaluated ? FACTORS.reduce((s, _, i) => s + (pointsOf(i) ?? 0), 0) : null;
   const score = factorScore == null ? null : 50 + (factorScore - 50) * ev.weight;
   const dsr = bench != null && v.moments ? psr(v.moments, bench) : null;
   const C = x.capital || 1_000_000;
   const exp = x.closed ? x.realised / x.closed : null;
   const full = v.sessions >= QUAL.sessions;
   const st = (ok: boolean): Check["status"] => (ok ? "pass" : "fail");
-  const checks: Check[] = [
-    { key: "net", label: "Net profitability", need: "positive", value: `${x.net >= 0 ? "+" : "−"}₹${Math.round(Math.abs(x.net)).toLocaleString("en-IN")}`, status: st(x.net > 0) },
-    { key: "exp", label: "Net expectancy", need: "positive", value: exp == null ? "—" : `${exp >= 0 ? "+" : "−"}₹${Math.round(Math.abs(exp)).toLocaleString("en-IN")} a trade`, status: st(exp != null && exp > 0) },
-    { key: "pf", label: "Profit factor", need: `at least ${QUAL.pf.toFixed(2)}`, value: fmtX(v.values.pf), status: st(v.values.pf != null && v.values.pf >= QUAL.pf) },
-    { key: "trades", label: "Closed trades", need: `at least ${QUAL.trades}`, value: String(x.closed), status: st(x.closed >= QUAL.trades) },
-    { key: "sessions", label: "Forward-testing duration", need: `at least ${QUAL.sessions} market sessions`, value: `${v.sessions} sessions`, status: st(full) },
-    { key: "dd", label: "Maximum drawdown", need: `no more than ${QUAL.maxDd}%`, value: v.dd == null ? "—" : `${v.dd.toFixed(2)}%`, status: st(v.dd != null && v.dd <= QUAL.maxDd) },
-    { key: "data", label: "Data accuracy", need: "verified", value: x.reconciled === false || x.equityOk === false ? "does not add up" : "verified", status: st(x.reconciled !== false && x.equityOk !== false && C > 0) },
-    { key: "costs", label: "Trading cost calculation", need: "included", value: "included in every trade", status: "pass" },
-    { key: "limits", label: "Risk-limit violations", need: "none", value: x.overLimit ? `${x.overLimit} trade${x.overLimit === 1 ? "" : "s"} past the sizing limits` : "none", status: st(x.overLimit === 0) },
-    { key: "oos", label: "Out-of-sample validation", need: "last third of its sessions net positive", value: v.oos == null ? `after ${QUAL.sessions} sessions` : `${v.oos >= 0 ? "+" : "−"}₹${Math.round(Math.abs(v.oos)).toLocaleString("en-IN")}`, status: v.oos == null ? "pending" : st(v.oos > 0) },
-    { key: "dsr", label: "Selection-luck check (DSR)", need: `at least ${QUAL.dsr.toFixed(2)} for tiers S and A`, value: !full ? `after ${QUAL.sessions} sessions` : dsr == null ? "board too small" : dsr.toFixed(2), status: !full ? "pending" : dsr == null ? "pass" : st(dsr >= QUAL.dsr) },
+  const is = {
+    net: st(x.net > 0), exp: st(exp != null && exp > 0), pf: st(v.values.pf != null && v.values.pf >= QUAL.pf), trades: st(x.closed >= QUAL.trades),
+    sessions: st(full), dd: st(v.dd != null && v.dd <= QUAL.maxDd), data: st(x.reconciled !== false && x.equityOk !== false && C > 0),
+    costs: "pass" as Check["status"], limits: st(x.overLimit === 0), oos: v.oos == null ? "pending" as Check["status"] : st(v.oos > 0),
+    dsr: !full ? "pending" as Check["status"] : dsr == null ? "pass" as Check["status"] : st(dsr >= QUAL.dsr),
+  };
+  const checksOf = (): Check[] => [
+    { key: "net", label: "Net profitability", need: "positive", value: `${x.net >= 0 ? "+" : "−"}₹${Math.round(Math.abs(x.net)).toLocaleString("en-IN")}`, status: is.net },
+    { key: "exp", label: "Net expectancy", need: "positive", value: exp == null ? "—" : `${exp >= 0 ? "+" : "−"}₹${Math.round(Math.abs(exp)).toLocaleString("en-IN")} a trade`, status: is.exp },
+    { key: "pf", label: "Profit factor", need: `at least ${QUAL.pf.toFixed(2)}`, value: fmtX(v.values.pf), status: is.pf },
+    { key: "trades", label: "Closed trades", need: `at least ${QUAL.trades}`, value: String(x.closed), status: is.trades },
+    { key: "sessions", label: "Forward-testing duration", need: `at least ${QUAL.sessions} market sessions`, value: `${v.sessions} sessions`, status: is.sessions },
+    { key: "dd", label: "Maximum drawdown", need: `no more than ${QUAL.maxDd}%`, value: v.dd == null ? "—" : `${v.dd.toFixed(2)}%`, status: is.dd },
+    { key: "data", label: "Data accuracy", need: "verified", value: x.reconciled === false || x.equityOk === false ? "does not add up" : "verified", status: is.data },
+    { key: "costs", label: "Trading cost calculation", need: "included", value: "included in every trade", status: is.costs },
+    { key: "limits", label: "Risk-limit violations", need: "none", value: x.overLimit ? `${x.overLimit} trade${x.overLimit === 1 ? "" : "s"} past the sizing limits` : "none", status: is.limits },
+    { key: "oos", label: "Out-of-sample validation", need: "last third of its sessions net positive", value: v.oos == null ? `after ${QUAL.sessions} sessions` : `${v.oos >= 0 ? "+" : "−"}₹${Math.round(Math.abs(v.oos)).toLocaleString("en-IN")}`, status: is.oos },
+    { key: "dsr", label: "Selection-luck check (DSR)", need: `at least ${QUAL.dsr.toFixed(2)} for tiers S and A`, value: !full ? `after ${QUAL.sessions} sessions` : dsr == null ? "board too small" : dsr.toFixed(2), status: is.dsr },
   ];
   // every rule but the luck check qualifies; the luck check decides only whether S or A is open to it
-  const qualified = checks.every((c) => c.key === "dsr" || c.status === "pass");
-  const fails = checks.filter((c) => c.key !== "dsr" && c.status !== "pass");
-  const lucky = checks.find((c) => c.key === "dsr")!.status === "pass";
+  const qualified = (Object.keys(is) as (keyof typeof is)[]).every((k) => k === "dsr" || is[k] === "pass");
+  const fails = () => checksOf().filter((c) => c.key !== "dsr" && c.status !== "pass");
+  const lucky = is.dsr === "pass";
   let tier: Tier;
-  let why: string;
-  if (!evaluated) { tier = "U"; why = "not evaluated: no closed trade yet"; }
-  else if (v.dd != null && v.dd > QUAL.maxDd) { tier = "F"; why = `risk limit breached: drawdown ${v.dd.toFixed(2)}% of its equity high, over ${QUAL.maxDd}%`; }
+  let say: () => string;
+  if (!evaluated) { tier = "U"; say = () => "not evaluated: no closed trade yet"; }
+  else if (v.dd != null && v.dd > QUAL.maxDd) { const dd = v.dd; tier = "F"; say = () => `risk limit breached: drawdown ${dd.toFixed(2)}% of its equity high, over ${QUAL.maxDd}%`; }
   else if (qualified) {
     const s = score ?? 0;
     tier = s >= 90 ? "S" : s >= 80 ? "A" : s >= 70 ? "B" : s >= 50 ? "C" : "D";
-    why = tier === "D" ? "qualified, but scores below 50" : `qualified, score ${s.toFixed(1)}`;
+    say = tier === "D" ? () => "qualified, but scores below 50" : () => `qualified, score ${s.toFixed(1)}`;
     if ((tier === "S" || tier === "A") && !lucky) {
       tier = "B";
-      why = `qualified, score ${s.toFixed(1)}, but its record does not yet beat selection luck (DSR ${dsr == null ? "—" : dsr.toFixed(2)} under ${QUAL.dsr.toFixed(2)}), so it is held at B`;
+      say = () => `qualified, score ${s.toFixed(1)}, but its record does not yet beat selection luck (DSR ${dsr == null ? "—" : dsr.toFixed(2)} under ${QUAL.dsr.toFixed(2)}), so it is held at B`;
     }
   } else if (x.net <= 0 && x.closed >= QUAL.establishedTrades && v.sessions >= QUAL.establishedSessions) {
-    tier = "D"; why = `established net loss over ${x.closed} trades and ${v.sessions} sessions`;
+    tier = "D"; say = () => `established net loss over ${x.closed} trades and ${v.sessions} sessions`;
   } else if (x.closed >= QUAL.trades && full) {
-    tier = "D"; why = `enough history, but did not qualify: ${fails.map((c) => c.label.toLowerCase()).join(", ")}`;
+    tier = "D"; say = () => `enough history, but did not qualify: ${fails().map((c) => c.label.toLowerCase()).join(", ")}`;
   } else {
-    tier = "U"; why = `needs more testing: ${fails.map((c) => `${c.label.toLowerCase()} ${c.value}`).join("; ")}`;
+    tier = "U"; say = () => `needs more testing: ${fails().map((c) => `${c.label.toLowerCase()} ${c.value}`).join("; ")}`;
   }
+  // written on the first read and kept; still ordinary fields to a page that puts its own words in, copies the row or sends it on
+  let why: string | undefined, factors: RiskRow["factors"] | undefined, checks: Check[] | undefined, validation: RiskRow["validation"] | undefined;
   return {
-    id: x.id, rank: null, tier, why, score, factorScore, evidence: ev, qualified, factors, checks,
-    validation: [
-      { label: "Trades and P&L", ok: x.reconciled, note: x.reconciled === null ? "not checkable here" : x.reconciled ? "its closed trades add up to its realised P&L" : "its trades do not add up to its realised P&L" },
-      { label: "Equity", ok: x.equityOk, note: x.equityOk === null ? "the account's own figure" : x.equityOk ? "capital + realised + open = equity" : "capital + realised + open differs from equity" },
-      { label: "Capital", ok: C > 0, note: `₹${Math.round(C).toLocaleString("en-IN")}` },
-      { label: "Fees and slippage", ok: true, note: "the desk nets brokerage, exchange fees, taxes and slippage into every trade" },
-      { label: "Market data", ok: x.feedStale ? null : true, note: x.feedStale ? "a feed is stale now: the strategy waits rather than trade on old prices" : "its feeds are current" },
-    ],
+    id: x.id, rank: null, tier,
+    get why() { return (why ??= say()); }, set why(s) { why = s; },
+    score, factorScore, evidence: ev, qualified,
+    get factors() { return (factors ??= FACTORS.map((f, i) => ({ ...f, raw: v.values[f.key], pct: pcts[i], points: pointsOf(i) }))); }, set factors(s) { factors = s; },
+    get checks() { return (checks ??= checksOf()); }, set checks(s) { checks = s; },
+    get validation() {
+      return (validation ??= [
+        { label: "Trades and P&L", ok: x.reconciled, note: x.reconciled === null ? "not checkable here" : x.reconciled ? "its closed trades add up to its realised P&L" : "its trades do not add up to its realised P&L" },
+        { label: "Equity", ok: x.equityOk, note: x.equityOk === null ? "the account's own figure" : x.equityOk ? "capital + realised + open = equity" : "capital + realised + open differs from equity" },
+        { label: "Capital", ok: C > 0, note: `₹${Math.round(C).toLocaleString("en-IN")}` },
+        { label: "Fees and slippage", ok: true, note: "the desk nets brokerage, exchange fees, taxes and slippage into every trade" },
+        { label: "Market data", ok: x.feedStale ? null : true, note: x.feedStale ? "a feed is stale now: the strategy waits rather than trade on old prices" : "its feeds are current" },
+      ]);
+    }, set validation(s) { validation = s; },
     sessions: v.sessions, activeDays: v.activeDays, psr: v.values.confidence, dsr,
     sharpe: v.moments && v.moments.sd > 0 ? v.moments.mean / v.moments.sd : null,
     maxDd: v.dd, worstDay: v.values.worst_day, oos: v.oos,
   };
 }
 
+const BY_ID = new Intl.Collator("en", { numeric: true });
 /** The board: every strategy scored against the others on it, tiered, and put in rank order. */
 export function rankBoard(inputs: RiskInput[], now = Date.now()): RiskBoard {
   const today = new Date(now + 19_800_000).toISOString().slice(0, 10);
@@ -307,7 +331,7 @@ export function rankBoard(inputs: RiskInput[], now = Date.now()): RiskBoard {
   const order = inputs.map((x) => x.id).sort((a, b) => {
     const A = rows[a], B = rows[b];
     return TIER_ORDER.indexOf(A.tier) - TIER_ORDER.indexOf(B.tier) || (B.score ?? -1) - (A.score ?? -1)
-      || (net.get(b) ?? 0) - (net.get(a) ?? 0) || a.localeCompare(b, "en", { numeric: true });
+      || (net.get(b) ?? 0) - (net.get(a) ?? 0) || BY_ID.compare(a, b);
   });
   order.forEach((id, k) => { rows[id].rank = k + 1; });
   const counts = { S: 0, A: 0, B: 0, C: 0, D: 0, F: 0, U: 0 } as Record<Tier, number>;

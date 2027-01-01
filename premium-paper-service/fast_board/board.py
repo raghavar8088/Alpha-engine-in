@@ -1,0 +1,120 @@
+"""Writes the ready-made files of the Premium Strategies page (pack.py), one a market tab, into the folder the app already serves the
+studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026).
+
+It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
+still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
+desk shows for it. One that does not was read while the desk was writing: it is read again, twice at most. What then still does not add
+up is really so, and the page says it under Data accuracy, as before.
+"""
+import gzip
+import json
+import os
+import sys
+import time
+
+import pack
+
+NAME = {"indian": "o_t990", "crypto": "o_t991", "gold": "o_t992", "global": "o_t993"}
+MEMORY = "fast_board_memory.json.gz"                 # not a name the app hands out
+FIELDS = {"_id": 0, "acct": 1, "mkt": 1, "date": 1, "pnl": 1, "open": 1, "skip": 1, "sealed": 1}
+
+
+def text(x):
+    """A value the way the app's own answer writes it (a time as ISO text)."""
+    return x.isoformat() if hasattr(x, "isoformat") else str(x)
+
+
+def stamp(a):
+    return [a.get("closed"), round(a.get("realised") or 0, 4)]
+
+
+def off_books(status, days):
+    """The accounts with a book whose closed trades do not add up to the profit shown for it."""
+    out = set()
+    for i, bs in (status.get("books") or {}).items():
+        for b in bs:
+            got = sum(d[0] for d in days.get(i, {}).get(b["mkt"], {}).values())
+            if abs(got - ((b.get("pnl") or 0) - (b.get("unrealised") or 0))) > 1:
+                out.add(i)
+    return out
+
+
+def read_desk(db):
+    accounts = list(db.premium_accounts.find({}, {"positions": 0, "curve": 0, "by_market": 0, "variants": 0}))
+    for a in accounts:
+        a["id"] = a.pop("_id")
+    status = db.premium_meta.find_one({"_id": "status"}) or {}
+    status.pop("_id", None)
+    return accounts, status
+
+
+def read_days(db, ids, as_option, everything):
+    by = {i: [] for i in ids}
+    for t in db.premium_trades.find({} if everything else {"acct": {"$in": sorted(ids)}}, FIELDS).batch_size(10000):
+        if t["acct"] in by:
+            by[t["acct"]].append(t)
+    return {i: pack.days_of(ts, as_option) for i, ts in by.items()}
+
+
+def collect(db, memory, wait=time.sleep):
+    """(accounts, status, {account: days}, how many accounts were read, how many books do not add up)"""
+    accounts, status = read_desk(db)
+    opt = set(status.get("as_option") or [])
+    old = memory.get("acct", {}) if memory.get("opt") == sorted(opt) else {}
+    days, todo = {}, set()
+    for a in accounts:
+        was = old.get(a["id"])
+        if was and was[0] == stamp(a) and not any(d[6] for m in was[1].values() for d in m.values()):
+            days[a["id"]] = was[1]
+        else:
+            todo.add(a["id"])
+    read = len(todo)
+    if todo:
+        days.update(read_days(db, todo, opt, len(todo) > len(accounts) / 2))
+    off = off_books(status, days)
+    for _ in range(2):
+        if not off:
+            break
+        wait(4)                                       # the desk was writing: its figures and its trades of the same moment
+        accounts, status = read_desk(db)
+        again = off | {a["id"] for a in accounts if a["id"] not in days}
+        days.update(read_days(db, again, opt, False))
+        off = off_books(status, days)
+    return accounts, status, days, read, len(off)
+
+
+def write(path, data):
+    tmp = f"{path}.tmp"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)                             # a reader gets the old file or the new one, never half of one
+
+
+def run(db, out, full=False, now=time.time, wait=time.sleep):
+    t0 = now()
+    memory = {}
+    if not full:
+        try:
+            with gzip.open(os.path.join(out, MEMORY), "rt", encoding="utf-8") as f:
+                memory = json.load(f)
+        except (OSError, ValueError, EOFError):
+            memory = {}
+    accounts, status, days, read, off = collect(db, memory, wait)
+    if not accounts or not status.get("books"):
+        raise SystemExit("the desk's records are empty: the last files stay as they are")
+    size = {}
+    for tab, name in NAME.items():
+        raw = json.dumps(pack.pack(tab, accounts, status, days, now()), separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=text)
+        z = gzip.compress(raw.encode("utf-8"), 6)
+        write(os.path.join(out, f"{name}.bin"), z)
+        size[tab] = len(z) // 1000
+    keep = {"opt": sorted(status.get("as_option") or []), "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
+    write(os.path.join(out, MEMORY), gzip.compress(json.dumps(keep, separators=(",", ":"), default=text).encode("utf-8"), 1))
+    return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {off}, KB {size}, {now() - t0:.1f} s"
+
+
+if __name__ == "__main__":
+    from pymongo import MongoClient
+
+    desk = MongoClient(os.environ["FACTORY_MONGO_URL"], serverSelectionTimeoutMS=5000)[os.getenv("PREMIUM_MONGO_DB", "alpha_engine_premium")]
+    print(time.strftime("%d %b %H:%M:%S"), run(desk, os.environ["FB_OUT"], "full" in sys.argv[1:]), flush=True)

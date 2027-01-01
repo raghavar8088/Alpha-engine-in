@@ -24,9 +24,7 @@
 //
 // The figures are NET of brokerage, exchange fees, taxes and slippage, and INCLUDE open positions marked to the last bar.
 // The daily averages are arithmetic (total / trading days), not compounded.
-import { SL } from "./shortlistData";
-import { GV } from "./goldV2Data";
-import { GSC } from "./goldScalpData";
+import { GSC_STARTS, GV_STARTS, IV_BATCH_OF, IV_SET_START, SL_START } from "./startsLite";
 import { DX_STARTS } from "./deltaOptionsStarts";
 import { HV_START } from "./histTop10Start";
 import { BX5_START } from "./bx02Top5Start";
@@ -77,7 +75,6 @@ import { R40, R40_START } from "./topGrade4000Start";
 import { R41, R41_START } from "./topGrade4161Start";
 import { NS50, ns50Start } from "./niftyScalps50Start";
 import { nnvStart } from "./niftyNewVideosStart";
-import { IV_BOOKS, IV_SETS } from "./indexV2Data";
 import { IV2_STARTS } from "./indiaV2Starts";
 
 // NSE closures on weekdays, 2026 - a copy of shared/tradingai_shared/nse_calendar.py NSE_HOLIDAYS, the list every
@@ -93,23 +90,22 @@ const US_HOLIDAYS = new Set([
 ]);
 const YC_START = "2026-11-09T10:00:00Z";      // settings.PREMIUM_YC_START: the 11 YouTube channels
 const GV_START = "2026-12-01T04:00:00Z";      // settings.PREMIUM_YCG2_START: Gold Version 2 (the 100-channel list)
-const GV_STARTS = new Map(GV.map((s) => [s.id, s.paperStart]));   // batch 2 (the searches): settings.YCG2B_START_T
+// GV_STARTS: batch 2 (the searches): settings.YCG2B_START_T
 const YG50_START = "2026-12-06T23:00:00Z";     // settings.PREMIUM_YG50_START: the YouTube 50 gold strategies
 const YG100_START = "2026-12-09T23:00:00Z";    // settings.PREMIUM_YG100_START: the YouTube 100 gold strategies
-const GSC_STARTS = new Map(GSC.map((s) => [s.id, s.paperStart]));   // settings.ygs_start(set): the gold scalping list, a start per set
+// GSC_STARTS: settings.ygs_start(set): the gold scalping list, a start per set
 // settings.PREMIUM_DXO_START: the YouTube option strategies on Delta (BTC and XAUT options; every day, weekends too). The
 // owner's second list starts at its own time (settings.dxo_start(2)): DX_STARTS holds each strategy's, from dx_export.py.
 export const DXO_START = "2026-12-10T18:00:00Z";
 const GY_START = "2026-11-22T22:00:00Z";      // settings.PREMIUM_YC5_START: the gold channels 21-40
-const SL_START = new Map(SL.map((s) => [s.id, s.paperStart]));
 const TR_START = "2026-11-15T19:30:00Z";      // settings.PREMIUM_YC4_START: The Trade Room
 // Index option buying Version 2: the list and the two searches' starts (`paperStart` in ./iv2/list, search and search3),
 // then each set's own from IV_SETS.
 const IV_BATCH = new Map<string, string>([
   ["list", "2026-12-02T03:45:00Z"], ["search", "2026-12-04T03:45:00Z"], ["search3", "2026-12-07T03:45:00Z"],
-  ...IV_SETS.map((s): [string, string] => [s.id, s.start]),
+  ...IV_SET_START,
 ]);
-const IV_STARTS = new Map(IV_BOOKS.map(([id, batch]) => [id, IV_BATCH.get(batch)]));
+const IV_STARTS = new Map([...IV_BATCH_OF].map(([id, batch]) => [id, IV_BATCH.get(batch)]));
 // the desk's first studies, which all started with it
 const PAPER_STUDIES = new Set(["vwap", "booming_bulls", "liquidity_sweep", "youtube_top20", "crypto_playlist", "sniper_headshot"]);
 
@@ -278,13 +274,19 @@ export function tradingDays(books: DayBook[], now = Date.now()): number | null {
 /** The market sessions themselves (each date once, in order), by the same rule as tradingDays(): a session counts once it
  *  has opened, if the strategy started before it closed. [] when none of its books has started. For the risk-adjusted
  *  rank (rankEngine.ts), whose daily series has a zero for each of these days with no closed trade. */
+// Strategies with the same calendar and start share one list (do not change it): 2,281 of them have a few dozen. Kept for ten seconds.
+let lists = { at: 0, of: new Map<string, string[]>() };
 export function sessionDates(books: DayBook[], now = Date.now()): string[] {
   const live = books
     .map((b) => ({ cal: calOf(b), at: b.start ? startAt(b.start) : NaN }))
     .filter((b): b is { cal: Cal; at: number } => b.cal !== null && Number.isFinite(b.at) && b.at <= now);
   if (!live.length) return [];
+  if (Math.abs(now - lists.at) > 10_000) lists = { at: now, of: new Map() };
+  const key = live.map((b) => `${b.cal}${b.at}`).join("|"), had = lists.of.get(key);
+  if (had) return had;
   const last = isoOf(now + DAY);
   const out: string[] = [];
+  lists.of.set(key, out);
   for (let d = isoOf(Math.min(...live.map((b) => b.at)) - DAY), guard = 0; d <= last && guard < 4000; d = nextDay(d), guard++) {
     if (live.some((b) => {
       const s = session(b.cal, d);

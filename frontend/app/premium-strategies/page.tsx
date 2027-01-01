@@ -12,9 +12,7 @@ import Link from "next/link";
 import GlassPanel from "../../components/GlassPanel";
 import { PREMIUM, type Version } from "./data";
 import { day, inr, num, pct, tone } from "./format";
-import LibraryCards, { PaperLine } from "./LibraryCards";
 import PaperDesk, { SOURCE_LABEL, usePaperSummary, type Account } from "./PaperDesk";
-import Sel15Nifty50 from "./Sel15Nifty50";
 import Segments, { PremiumBoardLayout, SEG_PLACE, type SegFocus } from "./Segments";
 import { GOLD_WINNERS, GOLD_WINNER_IDS, onStudyBoard } from "./goldWinnersIds";
 import { BTF20 } from "./btcFutures20Start";
@@ -38,16 +36,8 @@ import { GR266, GR266_NAME } from "./goldOptionR266Start";
 import { GR70, GR70_NAME } from "./goldOptionR70Start";
 import { GOB, GOB20, GOB20_IDS, GOB20_NAME } from "./goldOptionTop50Start";
 import { HGG } from "./highGradeGoldData";
-import Channels20 from "./Channels20";
-import Intraday4 from "./Intraday4";
-import Shortlist from "./Shortlist";
-import WebSources from "./WebSources";
-import LiveDelta from "./LiveDelta";
-import YtChannels from "./YtChannels";
-import TradeRoom from "./TradeRoom";
-import GoldYt from "./GoldYt";
-import GoldV2 from "./GoldV2";
 import dynamic from "next/dynamic";
+import { EARLY, type PackTab } from "./boardPack";
 // The YouTube 50 view loads its data (rules and five-year backtests) only when its chip is opened.
 const Gold50 = dynamic(() => import("./Gold50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 50 strategies…</p> });
 const Gold100 = dynamic(() => import("./Gold100"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 100 strategies…</p> });
@@ -102,8 +92,23 @@ const NiftyScalps10 = dynamic(() => import("./NiftyScalps10"), { ssr: false, loa
 const DailyWin = dynamic(() => import("./DailyWin"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the daily-win backtests…</p> });
 import StudyBoards from "./StudyBoards";
 import ModuleTab, { ModuleChips } from "./ModuleTabs";
-import IndexV2 from "./IndexV2";
-import IndiaV2 from "./IndiaV2";
+
+// a tab's own code and lists come when it is opened (30 Dec 2026): the first tab used to wait for all of them
+const Wait = () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading…</p>;
+const Channels20 = dynamic(() => import("./Channels20"), { ssr: false, loading: Wait });
+const Intraday4 = dynamic(() => import("./Intraday4"), { ssr: false, loading: Wait });
+const Shortlist = dynamic(() => import("./Shortlist"), { ssr: false, loading: Wait });
+const WebSources = dynamic(() => import("./WebSources"), { ssr: false, loading: Wait });
+const LiveDelta = dynamic(() => import("./LiveDelta"), { ssr: false, loading: Wait });
+const YtChannels = dynamic(() => import("./YtChannels"), { ssr: false, loading: Wait });
+const TradeRoom = dynamic(() => import("./TradeRoom"), { ssr: false, loading: Wait });
+const GoldYt = dynamic(() => import("./GoldYt"), { ssr: false, loading: Wait });
+const GoldV2 = dynamic(() => import("./GoldV2"), { ssr: false, loading: Wait });
+const LibraryCards = dynamic(() => import("./LibraryCards"), { ssr: false, loading: Wait });
+const IndexV2 = dynamic(() => import("./IndexV2"), { ssr: false, loading: Wait });
+const IndiaV2 = dynamic(() => import("./IndiaV2"), { ssr: false, loading: Wait });
+const Sel15Nifty50 = dynamic(() => import("./Sel15Nifty50"), { ssr: false, loading: Wait });
+const PaperLine = dynamic(() => import("./LibraryCards").then((m) => m.PaperLine), { ssr: false });
 
 type Tab = "indian" | "strongest" | "crypto" | "gold" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
@@ -245,7 +250,9 @@ export default function PremiumStrategiesPage() {
   };
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
-  const { summary, error } = usePaperSummary();
+  // a market tab reads its one ready-made file; the 100-channel Indian list spans every market, so it reads the whole desk, as the other tabs do
+  const fileTab: PackTab | null = tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : null;
+  const { summary, error, keptAt } = usePaperSummary(fileTab);
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const hgCount = (summary?.accounts ?? []).filter((a) => a.source === HG).length;
   const sitCount = (summary?.accounts ?? []).filter((a) => a.source === SIT).length;
@@ -303,6 +310,7 @@ export default function PremiumStrategiesPage() {
   // every board on this page: the day columns also right after Trades, trading days and win rate in Status (Segments.tsx)
   return (
     <PremiumBoardLayout.Provider value={true}><div className="ps-page">
+      <script dangerouslySetInnerHTML={{ __html: EARLY }} />
       <PageHeader
         crumb="Premium Strategies"
         title="Premium Strategies"
@@ -335,6 +343,7 @@ export default function PremiumStrategiesPage() {
         <Link href="/premium-strategies/intraday" prefetch={false} className="ps-tab">Premium Intraday Strategies</Link>
       </div>
 
+      {keptAt ? <p className="ps-foot" role="status">{`Figures of ${new Date(keptAt * 1000).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}, the last ones read. The new ones are on their way…`}</p> : null}
       {tab === "paper" && <PaperDesk summary={summary} error={error} noOpen />}
       {/* The 20 strongest shares (27 Dec 2026, the owner: "create separate tab for this"): one paper account of ₹10,00,000, a new list once a month; its row also
           stands on Indian Market > Equity daily. */}

@@ -20,6 +20,7 @@ import { EquitySpark } from "../../app/premium-strategies/EquitySpark";
 import type { DbdTrade } from "../../app/premium-strategies/dailyPnl";
 import { dollars, inr, rupees } from "../../app/premium-strategies/format";
 import { PAPER, needDays, onRowPicks, rowPickOf, type RowPick } from "./lbRegistry";
+import { needRows, rowsMissing, whenDrawn } from "./lbRows";
 import { byNet, capitalOf, codeOf, figOf, netOf, sumOf, type Fig } from "./togetherFigures";
 
 const TogetherView = dynamic(() => import("./TogetherView"), { ssr: false });
@@ -221,6 +222,8 @@ export function TickTogether({ table, nameOf }: { table: HTMLTableElement; nameO
       const nm = nameOf(table);
       if (b.name !== nm && b.tables.values().next().value === table) { b.name = nm; news = true; }
       for (const { pick } of rows) if (b.items.get(pick.id) !== pick) { b.items.set(pick.id, pick); news = true; }
+      // one ticked on an earlier visit may stand far below the rows drawn so far
+      if (rowsMissing(table)) { const known = b.items; if ([...b.sel].some((id) => !known.has(id))) needRows(table); }
       // a column that arrives later (the Rank) becomes the first: the boxes move over to it
       const headNow = headCell(table);
       table.querySelectorAll<HTMLTableCellElement>("[data-lbp-c]").forEach((c) => {
@@ -254,12 +257,12 @@ export function TickTogether({ table, nameOf }: { table: HTMLTableElement; nameO
       }
       const h = headCell(table);
       if (h && !boxIn(h)) {
-        addBox(h, true, () => {
+        addBox(h, true, () => whenDrawn(table, () => {
           if (!b) return;
           const ids = shownOf(table).map((p) => p.id);
           if (ids.length && ids.every((x) => b!.sel.has(x))) { const off = new Set(ids); setTicked(b, [...b.sel].filter((x) => !off.has(x))); }
           else setTicked(b, [...b.sel, ...ids]);
-        });
+        }));
         boxIn(h)?.firstElementChild?.setAttribute("aria-label", "Select every strategy shown");
       }
       sync();
@@ -289,7 +292,7 @@ export function TickTogether({ table, nameOf }: { table: HTMLTableElement; nameO
 
   if (!board) return null;
   /** Ticks a group of the rows shown, by their net P&L; rows whose days are read only when on screen are asked for first. */
-  const pick = (of: (xs: { p: RowPick; net: number }[]) => { p: RowPick; net: number }[]) => () => {
+  const pick = (of: (xs: { p: RowPick; net: number }[]) => { p: RowPick; net: number }[]) => () => whenDrawn(table, () => {
     const go = (rows: PickRow[]): boolean => {
       const seen = new Map<string, RowPick>();
       for (const r of rows) if (!r.tr.hasAttribute("data-lbf-hide")) seen.set(r.pick.id, r.pick);
@@ -303,7 +306,7 @@ export function TickTogether({ table, nameOf }: { table: HTMLTableElement; nameO
     };
     waiting.current = null;
     if (!go(pickRows(table))) { waiting.current = go; needDays(); }
-  };
+  });
   const top = (n: number) => pick((xs) => [...xs].sort((a, b) => b.net - a.net).slice(0, n));
   return (
     <div className="lbp-tools">
@@ -402,7 +405,7 @@ function Bar({ b, v, opener, onOpen }: { b: Board; v: number; opener: React.RefO
         ) : <span className="lbp-dim">{`No closed ${words.trade} yet.`}</span>}
       </div>
       <div className="lbp-bar-b">
-        <button type="button" className="lbp-chip lbp-bar-all" onClick={() => setTicked(b, [...b.sel, ...[...b.tables].flatMap((t) => shownOf(t).map((p) => p.id))])}
+        <button type="button" className="lbp-chip lbp-bar-all" onClick={() => [...b.tables].forEach((t) => whenDrawn(t, () => setTicked(b, [...b.sel, ...shownOf(t).map((p) => p.id)])))}
           title="Every strategy the table shows now, with its filters">Select all shown</button>
         <button type="button" className="lbp-chip" onClick={() => setTicked(b, [])}>Clear</button>
         <button type="button" ref={opener} className="lbp-go" onClick={onOpen}>See them together</button>
