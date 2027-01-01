@@ -1,0 +1,2 @@
+# Bitcoin scalps of the 45-day study on paper (84 accounts): every five minutes, day and night, at a moment when the other bitcoin jobs are done.
+1-59/5 * * * * sleep 45; /home/ubuntu/btc_scalps/scalps.sh >> /home/ubuntu/btc_scalps/job.log 2>&1

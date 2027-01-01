@@ -26,7 +26,7 @@ import { BX5_START } from "./bx02Top5Start";
 import { TH4_START } from "./th04LowStart";
 import { T20_START } from "./th04Top20Start";
 import { CCI2_START, CCI_START } from "./cciGoldStart";
-import { G56B_START, G56_START } from "./gold56Start";
+import { G56B_START, G56C_START, G56_START } from "./gold56Start";
 import { GOLD20_START } from "./goldTop20Start";
 import { TTT_START } from "./tripleTStart";
 import { BYT_START } from "./btcYoutubeStart";
@@ -34,6 +34,7 @@ import { YV_START } from "./btcYoutube200Start";
 import { BTG, BTG_NORMAL, BTG_START, BTG_TEN } from "./btcTopGradesStart";
 import { BTF, BTF20, BTF_START, btfPlace } from "./btcFutures20Start";
 import { FUT_SETS, futSet, wentBy } from "./btcFuturesSets";
+import { PAPER_SETS, paperSet } from "./paperSets";
 import { HG, HG_START } from "./highGradeStart";
 import { SIT, SIT_START } from "./stocksTopStart";
 import { CUP, CUP_START } from "./cupidStart";
@@ -136,7 +137,9 @@ export const PremiumBoardLayout = createContext(false);
 const STUDY_ORDER = ["high_grade", SIT, CUP, STRONG, ...FUT_SETS.map((s) => s.source), BTF, BO123, BO117, TBO, TPO, GR266, GR246, GR70, GOB, "high_grade_gold", "btc_top_grades", "btc_youtube_200", "btc_youtube", "triple_t", "gold_month_top20_10x", "btc_option_web", "nifty_steady", "nifty_top_grade", "nifty_top10", R1000, R1900, NS50, "nifty_scalps10", "nifty_videos", "yt200_videos", "btc_option_versions", "dw_scalps", "nd186_versions", "j08_versions", "pr12_trend", "gold_winners_10x", "gold_futures_10x", "gold_tuned_10x", "gold_tuned_versions", "gold56_versions", "sf0451_versions", "th04_top20", "th04_low", "bx02_top5", "hist_top10", "youtube_gold_scalp", "youtube_delta_options", "youtube_gold_100", "youtube_gold_50", "youtube_gold_v2", "youtube_gold", "youtube_index_v2", "youtube_v2", "youtube_traderoom", "youtube_shortlist", "youtube_channels20", "youtube_channels11", "youtube_top20", "booming_bulls", "crypto_playlist", "sniper_headshot",
   "vwap", "liquidity_sweep"];
 STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, "trade_room_hourly_sell");      // TRL-10 before the Bitcoin strategies from YouTube
+STUDY_ORDER.splice(STUDY_ORDER.indexOf("btc_youtube_200"), 0, ...PAPER_SETS.filter((s) => s.market === "crypto").map((s) => s.source));      // paperSets.ts
 STUDY_ORDER.splice(STUDY_ORDER.indexOf("yt200_videos"), 0, "yt592_videos");      // the 592 NIFTY videos before the 200
+STUDY_ORDER.splice(STUDY_ORDER.indexOf("yt200_videos"), 0, ...PAPER_SETS.filter((s) => s.market === "indian").map((s) => s.source));
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R41);      // the Top Grade 20 Strategies of 4,161 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R40);      // the Top Grade 20 Strategies of 4,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
 STUDY_ORDER.splice(STUDY_ORDER.indexOf(NS50), 0, R30);      // the Top Grade 20 Strategies of 3,000 Rounds just before the NIFTY Scalps of round 50, as their tabs
@@ -404,6 +407,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const status = summary.status as SegStatus;
   const def = SEG[seg];
   const futs = futSet(study);
+  const own = paperSet(study);
   const btg = !!locked && (study === BTG_NORMAL || study === BTG_TEN || study === BTF20 || !!futs);
   const segTot = status.segments?.[seg];
   const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
@@ -607,7 +611,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
       ) : study === "gold56_versions" ? (
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">Since {istTime(Date.parse(G56_START) / 1000)} IST</span>
-          <span>{`These accounts trade forward from ${istTime(Date.parse(G56_START) / 1000)} IST (the four added later, GLD-SF0484, GLD-SF0469, GLD-SF0023 and GLD-SF0310, from ${istTime(Date.parse(G56B_START) / 1000)} IST) on Delta Exchange's live XAUTUSD candles. Each trade is priced as the real-money engine's copy of the strategy's paper trade (its delays, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
+          <span>{`These accounts trade forward from ${istTime(Date.parse(G56_START) / 1000)} IST (the four added later, GLD-SF0484, GLD-SF0469, GLD-SF0023 and GLD-SF0310, from ${istTime(Date.parse(G56B_START) / 1000)} IST, and the two originals of 1 January, GLD-SF0205 and GLD-SF0324, from ${istTime(Date.parse(G56C_START) / 1000)} IST) on Delta Exchange's live XAUTUSD candles. Each trade is priced as the real-money engine's copy of the strategy's paper trade (its delays, Delta's fees and funding); nothing before that is back-filled. Their backtest is below.`}</span>
         </div>
       ) : study === "sf0451_versions" ? (
         <div className="ps-banner pd-wait" role="status">
@@ -720,6 +724,11 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
         <div className="ps-banner pd-wait" role="status">
           <span className="ps-pill ps-pill-neutral">{now < Date.parse(R41_START) ? "Starts" : "Since"} {istTime(Date.parse(R41_START) / 1000)} IST</span>
           <span>{`These 20 accounts trade forward from ${istTime(Date.parse(R41_START) / 1000)} IST on the recorded NIFTY option chain, ₹10,00,000 each, the whole account in a trade (two put in less) and the profit reinvested: they buy at the ask and sell at the bid recorded right after the signal. Nothing before that is back-filled. A new trade shows here within about 10 minutes. 19 of them play the same rules as in the Top Grade 20 of 4,000 rounds, so they make the same trades. They are not proven: `}{locked ? <>their backtest and their rules are <a href="#top-grade-4161">below the board</a></> : "their backtest and their rules are in the tab “Top Grade 20 Strategies of 4,161 Rounds: NIFTY 50 Option Buying”"}.</span>
+        </div>
+      ) : own ? (
+        <div className="ps-banner pd-wait" role="status">
+          <span className="ps-pill ps-pill-neutral">{now < Date.parse(own.start) ? "Starts" : "Since"} {istTime(Date.parse(own.start) / 1000)} IST</span>
+          <span>{`These ${own.n} accounts trade on paper from ${istTime(Date.parse(own.start) / 1000)} IST, ₹10,00,000 each; nothing before that is back-filled. ${own.how} They are not proven: `}{locked ? <>their rules and their backtest are <a href="#paper-set">below the board</a></> : `their rules and their backtest are in the tab “${own.label}”`}.</span>
         </div>
       ) : roundOf(study) ? (
         <div className="ps-banner pd-wait" role="status">

@@ -8,6 +8,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import NoteSteady from "../steady-nifty/Note";
 import NoteTopGrade from "../top-grade-nifty/Note";
+import { PAPER_SETS } from "./paperSets";
 import type { Summary } from "./PaperDesk";
 import Segments, { type MarketTab } from "./Segments";
 
@@ -19,6 +20,7 @@ const TopGradeBacktest = dynamic(() => import("../top-grade-nifty/Backtest"), { 
 const SteadyBacktest = dynamic(() => import("../steady-nifty/Backtest"), { ssr: false, loading: () => <Loading what="the backtest" /> });
 const T10Backtest = dynamic(() => import("../nifty-top10/NiftyTop10").then((m) => m.T10Backtest), { ssr: false, loading: () => <Loading what="the backtest" /> });
 const Videos592 = dynamic(() => import("./Videos592"), { ssr: false, loading: () => <Loading what="the rules of the 592 videos" /> });
+const PaperSet = dynamic(() => import("./PaperSet"), { ssr: false, loading: () => <Loading what="the rules and the backtest" /> });
 
 type Data = { summary: Summary | null; error: string | null };
 type Module = { id: string; market: MarketTab; label: string; sources: string[]; n?: number; home?: { href: string; name: string }; view: (d: Data) => ReactNode };
@@ -49,6 +51,17 @@ export const MODULES: Module[] = [
   { id: "gbt", market: "gold", label: "Gold BACKTESTING · Top 20 Strategies", sources: ["gold_tuned_versions", "gold_tuned_10x", "gold56_versions", "sf0451_versions"],
     home: { href: "/gold-backtesting", name: "Gold BACKTESTING" }, view: (d) => <GoldBacktesting {...d} /> },
 ];
+
+// strategies that were built or asked for on paper and had never got there (paperSets.ts): their live board, then their rules and backtests
+MODULES.push(...PAPER_SETS.map((s): Module => ({
+  id: s.id, market: s.market, label: s.label, sources: [s.source],
+  view: (d) => (
+    <>
+      <Segments key={s.id} market={s.market} summary={d.summary} error={d.error} lockStudy={s.source} focus={{ seg: s.seg, study: s.source, at: 0 }} />
+      <PaperSet key={`rules-${s.id}`} set={s} />
+    </>
+  ),
+})));
 
 /** The chips of one market; `view` is the one that is open. */
 export function ModuleChips({ market, view, open, summary }: { market: MarketTab; view: string; open: (v: `mod:${string}`) => void; summary: Summary | null }) {

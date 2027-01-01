@@ -49,5 +49,22 @@ COPY premium-paper-service/*.py premium-paper-service/*.npz ./
 COPY premium-paper-service/yt592 ./yt592
 COPY premium-paper-service/nscalp ./nscalp
 COPY premium-paper-service/yt200 ./yt200
+# settings.py and catalog.py read the names and the starts of these sets, whose trades are worked out by jobs of their own.
+COPY premium-paper-service/btc200 ./btc200
+COPY premium-paper-service/btc_fut20 ./btc_fut20
+COPY premium-paper-service/btc_fut25 ./btc_fut25
+COPY premium-paper-service/btc_fut27 ./btc_fut27
+COPY premium-paper-service/btc_fut30 ./btc_fut30
+COPY premium-paper-service/btc_fut305 ./btc_fut305
+COPY premium-paper-service/btc_fut40 ./btc_fut40
+COPY premium-paper-service/btc_fut425 ./btc_fut425
+COPY premium-paper-service/btc_r117 ./btc_r117
+COPY premium-paper-service/btc_r123 ./btc_r123
+COPY premium-paper-service/btc_scalps ./btc_scalps
+COPY premium-paper-service/btc_top50 ./btc_top50
+COPY premium-paper-service/gold_options246 ./gold_options246
+COPY premium-paper-service/gold_options266 ./gold_options266
+COPY premium-paper-service/gold_options50 ./gold_options50
+COPY premium-paper-service/gold_options70 ./gold_options70
 
 CMD ["python", "main.py"]

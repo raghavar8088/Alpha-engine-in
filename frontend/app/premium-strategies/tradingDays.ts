@@ -75,6 +75,7 @@ import { R40, R40_START } from "./topGrade4000Start";
 import { R41, R41_START } from "./topGrade4161Start";
 import { NS50, ns50Start } from "./niftyScalps50Start";
 import { ROUNDS_START, roundOf } from "./niftyRoundsStart";
+import { paperSet } from "./paperSets";
 import { nnvStart } from "./niftyNewVideosStart";
 import { IV2_STARTS } from "./indiaV2Starts";
 
@@ -208,6 +209,8 @@ export function startOf(source: string, id: string, market: string, status: Star
   if (source === R41) return R41_START;
   if (source === NS50) return ns50Start(id);
   if (roundOf(source)) return ROUNDS_START;
+  const own = paperSet(source);
+  if (own) return own.start;
   if (source === "yt200_videos") return nnvStart(id);
   if (source === "nifty_top_grade") return TGN_START;
   if (source === "nifty_steady") return NST_START;

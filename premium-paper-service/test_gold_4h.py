@@ -54,7 +54,7 @@ def check(name, cond, detail=""):
 
 # -- 1. the accounts -------------------------------------------------------------------------------------------------------------
 mine = [a for a in C.ACCOUNTS if a.id in C.G56B_IDS]
-old = [a for a in C.ACCOUNTS if a.source == C.G56 and a.id not in C.G56B_IDS]
+old = [a for a in C.ACCOUNTS if a.source == C.G56 and a.id not in C.G56B_IDS and a.id not in getattr(C, "G56C_IDS", ())]
 check("four accounts of the gold studies' list, ids unique across the desk", len(mine) >= 4 and all(a.source == C.G56 and a.id in GV.BY_ID for a in mine) and len(C.BY_ID) == len(C.ACCOUNTS))
 check("the whole account behind a trade, weekends too", all(C.ACCOUNT_MONEY[a.id].notional_pct == 1.0 and a.id in C.G56_ALL_WEEK for a in mine))
 check("a start of their own; the older ones keep theirs", all(SG._start_of("XAUTUSD", a).timestamp() == START for a in mine) and all(SG._start_of("XAUTUSD", a).timestamp() == S.G56_START_T for a in old))

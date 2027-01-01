@@ -12,6 +12,7 @@ import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import GroupDays, { type GroupMember } from "./GroupDays";
 import { FUT_SETS } from "./btcFuturesSets";
+import { PAPER_SETS } from "./paperSets";
 import { DAYS_NOTE, startOf, type StartStatus } from "./tradingDays";
 import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE, TradedDayTds } from "./tradedDays";
 import MarginTiles from "../intraday-stocks/MarginTiles";
@@ -121,6 +122,7 @@ SOURCE_LABEL.btc_top_grades_10x = "BTC Top Grades at 10x";
 SOURCE_LABEL.btc_futures_top20 = "Top 20 BTC Futures, #11 to #20";      // BTF: btcFutures20Start.ts
 SOURCE_LABEL.btc_futures_top20_all = "Top 20 BTC Futures, 2,000 rounds";      // BTF20: all twenty on one board
 for (const s of FUT_SETS) SOURCE_LABEL[s.source] = `Top 20 BTC Futures, ${s.rounds} rounds`;      // btcFuturesSets.ts
+for (const s of PAPER_SETS) SOURCE_LABEL[s.source] = s.label;      // paperSets.ts
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
 /** `tab`: the market whose accounts the page shows, read from its one ready-made file (boardPack.ts); "all": every market's, from the four

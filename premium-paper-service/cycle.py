@@ -1466,9 +1466,10 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     btc_books = [b for b in books if b[1] == "BTCUSD" and not _is_yc(b[0])
                  and b[0].source not in (getattr(C, "HV", None), getattr(C, "HV5", None), getattr(C, "TH4", None),
                                          getattr(C, "TH4V", None), getattr(C, "TTT", None), getattr(C, "BYT", None),
+                                         getattr(C, "BYM", None),
                                          getattr(C, "TRL", None),
                                          getattr(C, "BTG", None), getattr(C, "YV", None),
-                                         getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None), getattr(C, "BT30", None), getattr(C, "BT305", None), getattr(C, "BT40", None), getattr(C, "BT425", None))]      # YV, BTF, BT25 and the sets after it: their own jobs, in btc200 and btc_fut20, 25, 27, 30, 305, 40, 425
+                                         getattr(C, "BTF", None), getattr(C, "BT25", None), getattr(C, "BT27", None), getattr(C, "BT30", None), getattr(C, "BT305", None), getattr(C, "BT40", None), getattr(C, "BT425", None), getattr(C, "B45", None))]      # YV, BTF, BT25 and the sets after it: their own jobs, in btc200 and btc_fut20, 25, 27, 30, 305, 40, 425
     if btc_books:
         firsts = [_btc_replay_from(db, a.id) for a, _, _, _ in btc_books]
         bm = F.btc_market(min(firsts) - timedelta(days=GLOBAL_WARM_DAYS))
@@ -1540,6 +1541,9 @@ def _run_global(db, now: datetime, new: dict, errors: dict, first: set) -> dict:
     byt = [b for b in books if b[0].source == getattr(C, "BYT", None)]
     if byt:
         n_docs += _run_byt(db, byt, errors, touched)
+    bym = [b for b in books if b[0].source == getattr(C, "BYM", None)]
+    if bym:
+        n_docs += _run_bym(db, bym, errors, touched)
     trl = [b for b in books if b[0].source == getattr(C, "TRL", None)]
     if trl:
         n_docs += _run_trl(db, trl, errors, touched)
@@ -1800,6 +1804,7 @@ def _run_g56(db, books, errors: dict, touched: set) -> int:
         try:
             b = GV.BY_ID[a.id]
             since = _ST.G56B_START_T if a.id in getattr(C, "G56B_IDS", ()) else _ST.G56_START_T
+            since = _ST.G56C_START_T if a.id in getattr(C, "G56C_IDS", ()) else since          # the originals added on 1 Jan 2027
             start = datetime.fromtimestamp(since, timezone.utc).date().isoformat()
             tr, fate = GV.run(b, papers, m, fund, since)
             R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
@@ -2075,6 +2080,46 @@ def _run_byt(db, books, errors: dict, touched: set) -> int:
             errors[key] = str(exc)[:200]
         _tick(db)
     log.info("youtube bitcoin: %s books in %.1fs", len(books), time.time() - t0)
+    return n_docs
+
+
+def _run_bym(db, books, errors: dict, touched: set) -> int:
+    """The other 75 bitcoin strategies from YouTube on Delta's BTCUSD, exactly as taught (btc_youtube_more.py, 1 Jan 2027), flat until settings.BYM_START_T. As
+    _run_byt: an account goes on from its recorded trades, and one the desk has not recorded is taken only on fresh minutes: the last
+    btc_youtube_more.LATE_S seconds before the last stored minute. Its own function, so a fault here stops no other book."""
+    t0, n_docs = time.time(), 0
+    try:
+        import btc_youtube_more as BM
+        import hist_versions as HV
+        import settings as _ST
+        desk = BM.open_pass(F, HV.read_funding(_ST.DATA), _ST.DATA / "btc_youtube", _ST.BYM_START_T,
+                            lambda why: errors.update({"feed Binance order flow": why}))                 # the order flow is the one btc_youtube keeps
+        have: dict = {}
+        since = int(t0) - BM.B.MEMORY_DAYS * 86400
+        for d in db.premium_trades.find({"acct": {"$in": [b[0].id for b in books]}, "$or": [{"sealed": False}, {"entry_t": {"$gte": since}}, {"exit_t": {"$gte": since}}]}).sort(
+                [("entry_t", 1), ("_id", 1)]):
+            have.setdefault(d["acct"], []).append(d)
+        late, final = desk.now * 60 - BM.LATE_S, F.btc_final_day()
+        start = datetime.fromtimestamp(_ST.BYM_START_T, timezone.utc).date().isoformat()
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("btc_youtube_more")
+        errors["btc_youtube_more"] = str(exc)[:200]
+        return 0
+    for a, mk, _v, _on in books:
+        key = f"{a.id}|{mk}"
+        try:
+            mine = have.get(a.id, [])
+            docs, fate = desk.run(BM.BY_ID[a.id], mine, late)
+            R.LAST_SIGNALS[key] = {"n_today": int(fate.get("n_today") or 0), "last_t": fate.get("last_t"),
+                                   "today": bool(fate.get("today")), "taken": fate.get("taken"), "why": fate.get("why")}
+            if docs or not all(d.get("sealed") for d in mine):      # nothing to write or to replace: the book's trades stay as they are
+                n_docs += L.persist(db, a.id, mk, docs, start, final, True)
+            touched.add(a.id)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("%s", key)
+            errors[key] = str(exc)[:200]
+        _tick(db)
+    log.info("youtube bitcoin, the other 75: %s books in %.1fs", len(books), time.time() - t0)
     return n_docs
 
 
@@ -2364,6 +2409,44 @@ def _run_ns50(db) -> dict:
     except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
         log.exception("nifty scalps top 50")
         return {f"{i}|NIFTY_S50": str(exc)[:200] for i in ids}
+
+
+def _run_rest(db) -> dict:
+    """The last 14 NIFTY option strategies from YouTube videos (nifty_rest.py, 30 Dec 2026): the result of their own five-minute job taken over into the ledger, once
+    per result. The job works in a container of its own, so this is one small file and no waiting. All 14 are read before anything is written, and a result that
+    does not know a position held here, or a trade sealed here that was finished on a day the result covers, is refused. A finished trade is sealed at once, an open
+    one is written again every time: positions may be held for days. Its own function, so a fault here stops no other book."""
+    ids = [a.id for a, _mk, _v in C.books_in("nifty_rest")]
+    if not ids:
+        return {}
+    try:
+        import nifty_rest as NVR
+        import settings as _ST
+        sig = NVR.signature(_ST.DATA)
+        if sig is None or sig == L.signature(db, NVR.GROUP):
+            return {}
+        res, first = NVR.read(_ST.DATA), datetime.fromtimestamp(_ST.NVR_START_T, _ST.IST).date().isoformat()
+        docs = {i: NVR.documents(res, i) for i in ids}
+        for i in ids:
+            there = {d["_id"]: d["open"] for d in docs[i]}
+            for d in db.premium_trades.find({"acct": i}, {"_id": 1, "sealed": 1, "exit_date": 1}):
+                if d["sealed"] and d["exit_date"] < (res["since"] or first):
+                    continue                                              # finished long ago: the job does not repeat it
+                if d["_id"] not in there or (d["sealed"] and there[d["_id"]]):
+                    raise RuntimeError("trades are recorded that the job's result does not know: nothing is changed")
+            if any(d["entry_t"] < _ST.NVR_START_T for d in docs[i]):
+                raise RuntimeError("a trade from before the start: nothing is changed")
+        for i in ids:
+            L.persist(db, i, NVR.MARKET[i], docs[i], first, "9999-12-31", True)
+            R.LAST_SIGNALS[f"{i}|{NVR.MARKET[i]}"] = NVR.signal(res, i)
+        L.update_accounts(db, ids)
+        db.premium_meta.update_one({"_id": "status"}, {"$set": {NVR.GROUP: NVR.page(res)}}, upsert=True)
+        L.set_signature(db, NVR.GROUP, sig)
+        log.info("the last 14 nifty videos: %s to %s, %d lines", res["day"], res["clock"], sum(len(x) for x in docs.values()))
+        return {}
+    except Exception as exc:  # noqa: BLE001 - never stops the rest of the pass
+        log.exception("the last 14 nifty videos")
+        return {f"{a.id}|{mk}": str(exc)[:200] for a, mk, _v in C.books_in("nifty_rest")}
 
 
 def _run_rounds(db) -> dict:
@@ -2835,6 +2918,7 @@ def run_index_and_shares(db, now: datetime) -> dict:
     Grade 20 of 2,500, 2,750, 2,850, 3,000, 4,000 and 4,161 rounds, the five Cupid strategies and the 20 strongest shares: the pass itself is as it was."""
     errors = {**_run_stocks_top(db), **_run_ns50(db), **_run_r41(db), **_run_r40(db), **_run_r30(db), **_run_r28(db), **_run_r27(db), **_run_r25(db), **_run_ns100(db), **_run_ns270(db), **_run_nsr(db), **_run_tgs(db), **_run_cupid(db, now), **_run_strongest(db)}
     info = run_index(db, now)
+    errors.update(_run_rest(db))          # behind the pass: nothing that a real order copies waits for these paper accounts
     errors.update(_run_rounds(db))          # behind the pass: nothing that a real order copies waits for these paper accounts
     return {**info, "errors": {**(info.get("errors") or {}), **errors}} if errors else info
 

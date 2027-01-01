@@ -3,6 +3,7 @@
 // newer tabs: /bt-<tab>/, made on the owner's PC with the desk's own programs and, for the versions, with the engine the paper trading uses
 // (premium-paper-service/cg_versions). Nothing here is live and nothing can place an order.
 import { FUT_SETS } from "./btcFuturesSets";
+import { PAPER_SETS } from "./paperSets";
 import { NS_ROUNDS } from "./nsRounds";
 
 export type BoardTab = "in_options" | "crypto" | "gold" | "in_equity";
@@ -54,5 +55,6 @@ UNTESTED.add("top_grade_2850");      // R28: topGrade2850Start.ts
 UNTESTED.add("top_grade_2750");      // R27: topGrade2750Start.ts
 UNTESTED.add("top_grade_2500");      // R25: topGrade2500Start.ts
 for (const r of NS_ROUNDS) UNTESTED.add(r.source);      // nsRounds.ts
+for (const s of PAPER_SETS) UNTESTED.add(s.source);      // paperSets.ts
 UNTESTED.add("nifty_scalps100");      // NS100: niftyScalps100Start.ts
 UNTESTED.add("top_graded_scalps");      // TGS: topGradedScalpsStart.ts

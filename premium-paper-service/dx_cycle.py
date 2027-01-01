@@ -49,6 +49,14 @@ def main(group: str = "options") -> int:
         except Exception as exc:  # noqa: BLE001
             log.exception("btc_opt_teams failed")
             info["btc_option_top_performers"] = {"error": str(exc)[:300]}
+        try:                                    # thirteen option strategies from YouTube with an engine of their own, apart from all of those
+            import btc_yt_opts
+            own = btc_yt_opts.run(db)
+            info["errors"].update(own.pop("errors"))
+            info["btc_youtube_options"] = own
+        except Exception as exc:  # noqa: BLE001
+            log.exception("btc_yt_opts failed")
+            info["btc_youtube_options"] = {"error": str(exc)[:300]}
         info["peak_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
         L.note_cycle(db, group, True, time.time() - t0, info)
         log.info("%s done in %.1fs: %s", group, time.time() - t0, info)

@@ -2127,6 +2127,15 @@ G56B_STRATEGIES = (
 )
 G56B_IDS = frozenset(_r[0] for _r in G56B_STRATEGIES)
 G56_STRATEGIES += G56B_STRATEGIES
+# The originals of these studies that still had no account (1 Jan 2027; the owner, 30 Dec 2026: strategies that "are not added, add those also"
+# for paper trading): only their changed version O006 traded here. Same engine and money, a start of their own (settings.G56C_START_T).
+# Both lost money in their backtest, before June 2026 and after: forward paper books only, never to be re-tuned.
+G56C_STRATEGIES = (
+    ("GLD-SF0205", ("SF0205",), "original", "", 1, "original", "SF0205 Heikin Ashi Flip, 45-minute gold"),
+    ("GLD-SF0324", ("SF0324",), "original", "", 1, "original", "SF0324 Opening Range Breakout, 45-minute gold"),
+)
+G56C_IDS = frozenset(_r[0] for _r in G56C_STRATEGIES)
+G56_STRATEGIES += G56C_STRATEGIES
 for _sid, _mem, _vid, _set, _mo, _kind, _name in G56_STRATEGIES:
     ACCOUNTS.append(_a(_sid, G56, _name, {"original": "Gold studies: original strategy", "group": "Gold studies: group"}.get(
         _kind, f"Gold studies: version {_vid}"), ("XAUTUSD", _vid)))
@@ -2536,6 +2545,17 @@ for _rank, (_sid, _no) in enumerate((*((x[0], x[1]) for x in _BYT_BEST), *((x, 0
                        f"Bitcoin from YouTube, #{_rank} of the 50 best versions: {_sid}, {_vid}" if _no else
                        f"Bitcoin from YouTube, #{_rank - len(_BYT_BEST)} of the 10 best as taught: {_sid}", ("BTCUSD", _vid)))
     ACCOUNT_MONEY[_id] = Money("global", "USD", margin=0.2 if _sid == "A007-2" else 1.0, step=1e-6, notional_pct=1.0)
+# The other 75 perpetual strategies of the same 142-strategy study, exactly as taught (V000), on Delta's BTCUSD, flat until settings.BYM_START_T (the owner
+# on 26 Dec 2026: "add the pending strategies to the paper trading in the premium strategies module"), btc_youtube_more.py, in the study's order. The whole
+# account behind every trade, results reinvested. Over the two years to 24 Dec 2026 only 3 of the 75 made money and none is proven, so only the trades from
+# their start on test them. Never tune them.
+BYM = "btc_youtube_more"
+from btc_youtube_more_rows import NAMES as _BYM_NAMES  # noqa: E402
+
+for _sid, _name in _BYM_NAMES.items():
+    _id = f"BYT-{_sid}-V000"
+    ACCOUNTS.append(_a(_id, BYM, f"{_name}: exactly as taught", f"Bitcoin from YouTube, the other 75: {_sid}, as taught", ("BTCUSD", "V000")))
+    ACCOUNT_MONEY[_id] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
 # TRL-10, an hourly bitcoin sell written from the live streams of the YouTube channel The Trade Room (26 Dec 2026, the owner, on its backtest: "yes, add
 # TRL-10 to the paper desk"), trade_room.py. Of sixteen rules only this one also made money on the years kept back for one last test (January 2023 - 24
 # December 2026: 137 trades, +18.0%); luck does as well 15 times in 100. Sized as this market is: 1% of the account at the stop. Not proven, so only the
@@ -3021,6 +3041,18 @@ from btc_fut425.names import CHANNEL as _BT425_CH, NAMES as _BT425_NAMES, VARIAN
 for _sid, _name in _BT425_NAMES.items():
     ACCOUNTS.append(_a(_sid, BT425, _name, _BT425_CH[_sid], ("BTCUSD", _BT425_V)))
     ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)     # each trade states its size
+# The 84 bitcoin scalps of the study "45 winning days" (25 Dec 2026; the owner's ask of 30 Dec 2026 to put every backtested strategy on paper), the package
+# btc_scalps: 83 rules from YouTube videos, freqtrade and the study's own list, each in the one version that won all of the 45 days from 10 November to
+# 24 December 2026, and an averaging bot. Delta's BTCUSD perpetual, no leverage, results reinvested, Rs 10 lakh an account. Not proven: the versions were
+# looked for among 1.54 crore after those days were over, none of the 83 made money over 2020, 2021, 2022, 2025 and 2026 up to 9 November together, and
+# random entries searched the same way reach such a record too. Never re-tune them. A job of their own runs them every five minutes, btc_scalps/desk.py,
+# started by scalps.sh.
+B45 = "btc_scalps_45"
+from btc_scalps.rows import ROWS as _B45_ROWS  # noqa: E402
+
+for _sid, _tf, _name, _chan in _B45_ROWS:
+    ACCOUNTS.append(_a(_sid, B45, _name, _chan, ("BTCUSD", _tf)))
+    ACCOUNT_MONEY[_sid] = Money("global", "USD", margin=1.0, step=1e-6, notional_pct=1.0)
 # NIFTY 50 option-buying SCALPS from new YouTube videos: ten, then 50 more (27 Dec 2026, the owner: "i want 10 nifty 50 option buying scalping strategies, extract from the
 # YouTube videos, then add it to the Premium Strategies module", "backtesting is not required"), the package nscalp. One lot (65) a trade on the recorded
 # NIFTY option quotes, Rs 10 lakh an account. No backtest was made, so nothing is known about them yet: only the trades from their start on test them.
@@ -3253,6 +3285,30 @@ from nifty_rounds_rows import ROWS as _NR_ROWS  # noqa: E402
 for _no, _words, _from in _NR_ROWS:
     ACCOUNTS.append(_a(_no, R1000 if _no < "R1900" else R1900, _words, f"2,000-round NIFTY option search, #{int(_no[-2:])} after round {'1,000' if _no < 'R1900' else '1,900'}, from: {_from}",
                        ("NIFTY_RND", _no[:5])))
+# The last 14 NIFTY weekly-option strategies of the 75 as YouTube videos teach them (30 Dec 2026, the owner: "if any strategies are not added add those also to the
+# premium strategies module for the paper trading"), nifty_rest.py: of the 30 rules of that study (NV above) without an account, two make the trades of NV-088-1 and
+# NV-090-1, fourteen are in the 592-video set (YN), these are the rest. On real 1-minute NIFTY option prices, 23 Dec 2024 - 17 Dec 2026, ALL 14 LOST: none is proven,
+# never re-tune them. One lot (65) an order as in the study, Rs 10 lakh an account; positions may be held for days. A cycle group of their own: no pass of the desk runs
+# them, because a job of its own works them out (cycle._run_rest only takes its result over).
+NVR = "nifty_videos_rest"
+MONEY["NIFTY_NVR"] = Money("nifty_rest", margin=1.0, lot=65, max_open=40, overnight=True)          # bought: the premium is paid in full; each trade states its own lots
+MONEY["NIFTY_NVRS"] = Money("nifty_rest", margin=20.0, lot=65, max_open=2, overnight=True)          # sold: each trade states the money it blocks
+LABEL["NIFTY_NVR"], LABEL["NIFTY_NVRS"] = "Nifty options (recorded quotes)", "Nifty options sold (recorded quotes)"
+from nifty_rest_rows import ROWS as _NVR_ROWS  # noqa: E402
+
+for _no, _kind, _by, _words in _NVR_ROWS:
+    ACCOUNTS.append(_a(f"NV-{_no}", NVR, f"NIFTY options: {_words}", f"{_by} (YouTube), as taught", ("NIFTY_NVR" if _kind == "buys" else "NIFTY_NVRS", "V0")))
+# Bitcoin options from YouTube, as taught (1 Jan 2027, part of the owner's ask of 30 Dec 2026 to bring every backtested set onto paper in Premium
+# Strategies), btc_yt_opts.py: the option strategies of the study of 142 YouTube videos on Bitcoin trading, V000 only, on Delta's recorded quotes. Rs 10
+# lakh each, options on as much Bitcoin as the money would buy, no leverage, results carried forward. In the study (25 December 2024 - 24 December 2026, real
+# one-minute option prices, all fees) eleven of the thirteen lost money, so nothing is proven: only the trades from their start on count. Never re-tune
+# them. The fourteenth option strategy of that study, A051-1, is DXB-05. The perpetual strategies of the same study are BYT.
+BYO = "btc_youtube_options"
+from btc_yt_opts_rows import ROWS as _BYO_ROWS  # noqa: E402
+
+for _sid, _row in _BYO_ROWS.items():
+    ACCOUNTS.append(_a(_sid, BYO, _row["name"], f"Bitcoin options from YouTube, as taught: {_row['video'][0]}", ("BTC_OPT", _sid.split("-", 1)[1])))
+    ACCOUNT_MONEY[_sid] = Money("options", "USD", margin=0.001, step=1.0, overnight=True)     # each trade states its contracts and what they block
 BY_ID = {a.id: a for a in ACCOUNTS}
 
 

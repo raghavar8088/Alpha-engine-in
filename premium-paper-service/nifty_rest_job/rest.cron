@@ -1,0 +1,5 @@
+# The last 14 NIFTY option strategies from YouTube videos (NV-007-1 .. NV-371-2), paper only: every five minutes of a session (09:16-16:05 IST), then in the
+# evening and once in the morning for a day that is not finished. Times are UTC. Every run of rest.sh ends at once when there is nothing to do.
+4-59/5 3-10 * * * sleep 45; /home/ubuntu/nifty_rest/rest.sh >> /home/ubuntu/nifty_rest/cron.log 2>&1
+53 11,13 * * * /home/ubuntu/nifty_rest/rest.sh final >> /home/ubuntu/nifty_rest/cron.log 2>&1
+53 1 * * * /home/ubuntu/nifty_rest/rest.sh final >> /home/ubuntu/nifty_rest/cron.log 2>&1

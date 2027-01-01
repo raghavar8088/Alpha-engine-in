@@ -180,6 +180,9 @@ PR12T_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_PR12T_START", "202
 G56_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56_START", "2026-12-24T16:30:00+00:00")).timestamp())
 # The four 4-hour originals added to them (catalog.G56B_IDS; the owner's ask of 25 Dec 2026): the same, from their own minute.
 G56B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56B_START", "2026-12-25T07:00:00+00:00")).timestamp())
+# The originals of them that still had no account (catalog.G56C_IDS; the owner's ask of 30 Dec 2026): the same, from their own minute
+# (Fri 1 Jan, 16:30 IST).
+G56C_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_G56C_START", "2027-01-01T11:00:00+00:00")).timestamp())
 # The 400 tuned gold versions (catalog.TUNED; gold_tuned.py; the owner's ask of 24 Dec 2026): flat until this minute, a few
 # minutes after their deploy, then forward on Delta XAUTUSD; nothing before it is back-filled.
 TUNED_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TUNED_START", "2026-12-24T17:35:00+00:00")).timestamp())
@@ -256,6 +259,9 @@ TTT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TTT_START", "2026-12
 # The sixty bitcoin strategies from YouTube (catalog.BYT; btc_youtube.py; the owner's ask of 25 Dec 2026): flat until this minute, a few minutes
 # after their deploy, then forward on Delta's candles; nothing before it is back-filled.
 BYT_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYT_START", "2026-12-25T18:30:00+00:00")).timestamp())
+# The other 75 bitcoin strategies from YouTube, exactly as taught (catalog.BYM; btc_youtube_more.py; the owner's ask of 26 and 30 Dec 2026): flat until
+# this minute (Fri 1 Jan 2027, 16:30 IST), then forward on Delta's candles; nothing before it is back-filled.
+BYM_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYM_START", "2027-01-01T11:00:00+00:00")).timestamp())
 # TRL-10, the hourly bitcoin sell from The Trade Room's live streams (catalog.TRL; trade_room.py; the owner's ask of 26 Dec 2026): flat until this
 # minute, a few minutes after its deploy, then forward on Delta's candles; nothing before it is back-filled.
 TRL_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TRL_START", "2026-12-26T13:30:00+00:00")).timestamp())
@@ -281,6 +287,9 @@ from btc_fut305.start import START_T as BT305_START_T  # noqa: E402
 from btc_fut40.start import START_T as BT40_START_T  # noqa: E402
 # The twenty best accounts of that search after round 4,250 (catalog.BT425; the package btc_fut425; the owner's ask of 30 Dec 2026): the same way again.
 from btc_fut425.start import START_T as BT425_START_T  # noqa: E402
+# The 84 bitcoin scalps of the study "45 winning days" (catalog.B45; the package btc_scalps; 1 Jan 2027): flat until this minute, nothing before it is
+# back-filled. Their own job (btc_scalps/scalps.sh) reads the same file, and the same variable from this container's settings.
+from btc_scalps.start import START_T as B45_START_T  # noqa: E402
 
 
 # The High Grade Strategies, ten accounts of NSE shares held for days (catalog.HG; high_grade.py; the owner's ask of 26 Dec 2026): flat until the next
@@ -298,6 +307,9 @@ from btc_r117.start import START_T as BO117_START_T  # noqa: E402
 # The Top 20 BTC Options, Round 123 accounts (catalog.BO123; the package btc_r123; the owner's ask of 31 Dec 2026): flat until one minute, a few minutes
 # after their deploy, then forward on Delta's recorded quotes; nothing before it is back-filled. Their own job runs them (btc_r123/desk.py).
 from btc_r123.start import START_T as BO123_START_T  # noqa: E402
+# The thirteen Bitcoin option strategies of the study of 142 YouTube videos, as taught (catalog.BYO; btc_yt_opts.py; the owner's ask of 30 Dec 2026): flat
+# until this minute (Fri 1 Jan 2027, 16:30 IST), a few minutes after their deploy, then forward on Delta's recorded quotes; nothing before it is back-filled.
+BYO_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_BYO_START", "2027-01-01T11:00:00+00:00")).timestamp())
 # The High Grade Gold accounts (catalog.HGG; high_grade_gold.py; the owner's ask of 26 Dec 2026): flat until gold's next trading day opens
 # (Mon 28 Dec, 04:30 IST), then forward on Delta's XAUTUSD; nothing before it is back-filled.
 HGG_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_HGG_START", "2026-12-27T23:00:00+00:00")).timestamp())
@@ -358,6 +370,9 @@ TGS_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_TGS_START", "2026-12
 NS50_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50_START", "2026-12-29T03:45:00+00:00")).timestamp())
 # ... and the other ten of the 60 (NS50-51 to NS50-60, the owner's ask of the evening of 29 Dec 2026): from the session after it (Wed 30 Dec, 09:15 IST).
 NS50B_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NS50B_START", "2026-12-30T03:45:00+00:00")).timestamp())
+# The last 14 NIFTY option strategies of the 75 from YouTube videos (catalog.NVR; nifty_rest.py; the owner's ask of 30 Dec 2026): flat until the session of Mon 4 Jan 2027
+# opens, 09:15 IST, then forward on the recorded NIFTY option quotes; nothing before it is back-filled. nifty_rest_job/rest.sh states the same day.
+NVR_START_T = int(datetime.fromisoformat(os.getenv("PREMIUM_NVR_START", "2027-01-04T03:45:00+00:00")).timestamp())
 # The twenty highest-return strategies after round 1,000 and after round 1,900 of the 2,000-round NIFTY option search (catalog.R1000 and R1900;
 # nifty_rounds.py; the owner's ask of the evening of 29 Dec 2026): flat until the next session opens (Thu 31 Dec, 09:15 IST), then forward on the recorded
 # NIFTY option quotes; nothing before it is back-filled. nifty_rounds_job/rounds.sh states the same day.
