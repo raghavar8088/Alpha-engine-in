@@ -199,6 +199,7 @@ CANCEL_RESEND_S = 15.0
 UNKNOWN_GRACE_S = 120.0                           # an order whose reply was lost, looked for in the order book this long
 EXIT_RETRY_S = 30.0                               # after Angel rejects an exit
 BROKER_CHECK_S = 30.0
+BOOK_LATE_S = 20.0                       # so long after a purchase Angel's position book may still show the time before it
 ENTRY_PAD = 0.02                                  # a buy's limit 2% above the best offer, a sale's 2% below the bid
 EXIT_PAD, EXIT_PAD_STEP, EXIT_PAD_MAX = 0.03, 0.02, 0.15
 ORDER_TYPE = os.getenv("OPTION_LIVE_ORDER_TYPE", "LIMIT").strip().upper()
@@ -841,6 +842,37 @@ async def _telegram_desk(symbols: set[str]) -> tuple[dict[str, int], dict[str, i
     return qty, more, going, ids
 
 
+async def _own_orders() -> set[str]:
+    """Angel's order ids of everything this desk bought and sold today, its closed positions too."""
+    return {str(r["order_id"]) async for p in positions_coll.find({"opened_on": _today()})
+            for r in [p.get("entry") or {}, *(p.get("exit_orders") or [])] if r and r.get("order_id")}
+
+
+def _closing_fills(trades: list[dict], ts: str, side: str, entry_ids: set[str], known: set[str]) -> list[dict]:
+    """The fills that can have closed a position without this desk: not one of the `known` orders, and not from before the
+    position's own purchase (`entry_ids`). Without that purchase in the trade book the book is older than it: none."""
+    own = [str(t.get("filltime") or "") for t in trades if str(t.get("orderid") or "") in entry_ids]
+    if not own:
+        return []
+    since = min(own)
+    return [t for t in trades if str(t.get("tradingsymbol") or "") == ts
+            and str(t.get("transactiontype") or "").upper() == side and str(t.get("orderid") or "") not in known
+            and not (len(since) == len(str(t.get("filltime") or "")) == 8 and str(t["filltime"]) < since)]
+
+
+def _all_gone(trades: list[dict], ts: str, side: str, entry_ids: set[str], known: set[str]) -> list[dict]:
+    """The day's trades in this contract, our purchase among them, come to zero: nothing is held, whoever sold it (by hand
+    before our purchase, for one, while the Telegram desk then sold as many as it had bought). The fills that give the price:
+    those of no desk, otherwise all closing ones. [] when the trades do not come to zero."""
+    day = [t for t in trades if str(t.get("tradingsymbol") or "") == ts
+           and str(t.get("producttype") or "INTRADAY").upper() in ("INTRADAY", "MIS")]
+    if not entry_ids & {str(t.get("orderid") or "") for t in day} or round(sum(
+            float(t.get("fillsize") or 0) * (1 if str(t.get("transactiontype") or "").upper() == "BUY" else -1) for t in day)):
+        return []
+    closing = [t for t in day if str(t.get("transactiontype") or "").upper() == side]
+    return [t for t in closing if str(t.get("orderid") or "") not in known] or closing
+
+
 async def _reconcile_broker(force: bool = False) -> dict:
     """Bring OPEN positions in line with Angel's own position book. Never sends an order."""
     global _broker_at
@@ -890,18 +922,26 @@ async def _reconcile_broker(force: bool = False) -> dict:
                     trades = list(await angel_client.trade_book() or [])
                 except Exception:  # noqa: BLE001
                     trades = []
-            known = {str(r.get("order_id")) for p in group
-                     for r in [p.get("entry") or {}, *(p.get("exit_orders") or [])] if r.get("order_id")} | their_ids
-            fills = [t for t in trades if str(t.get("tradingsymbol") or "") == ts
-                     and str(t.get("transactiontype") or "").upper() == close_side
-                     and str(t.get("orderid") or "") not in known]
+            # A contract bought a second time on one day: the sale of the first time (this desk's own, or by hand) closes
+            # nothing now, and right after the purchase the position book still shows the zero from before it (1 Jan 2027).
+            entries = {str((p.get("entry") or {}).get("order_id") or "") for p in group} - {""}
+            known = await _own_orders() | their_ids
+            fills = _closing_fills(trades, ts, close_side, entries, known)
             qty = sum(float(t.get("fillsize") or 0) for t in fills)
-            if qty <= 0:
-                for p in group:
-                    await _save(p, reconcile_status="mismatch",
-                                reconcile_note="Angel is flat but its trade book shows no closing fill")
-                    out["mismatch"] += 1
-                continue
+            if qty < abs(ledger):
+                last = max((_aware(p.get("filled_at")) for p in group if p.get("filled_at")), default=None)
+                if last and (_now() - last).total_seconds() < BOOK_LATE_S:
+                    out.setdefault("wait", []).append(ts)
+                    continue
+                gone = _all_gone(trades, ts, close_side, entries, known)
+                if not gone:
+                    for p in group:
+                        await _save(p, reconcile_status="mismatch",
+                                    reconcile_note="Angel is flat but its trade book shows " + (
+                                        f"only {int(qty)} of {abs(ledger)} closed" if qty > 0 else "no closing fill"))
+                        out["mismatch"] += 1
+                    continue
+                fills, qty = gone, sum(float(t.get("fillsize") or 0) for t in gone)
             px = sum(float(t.get("fillprice") or 0) * float(t.get("fillsize") or 0) for t in fills) / qty
             for p in group:
                 fl = list(p.get("exit_fills") or [])
@@ -1003,7 +1043,7 @@ async def _manage(quotes: dict) -> dict:
                 or p.get("reconcile_status") == "mismatch"):
             continue
         if p["contract"]["tradingsymbol"] in out["broker"].get("wait", ()):
-            out["held"].append(f"{p['contract']['tradingsymbol']}: the Telegram desk has just sold the same contract; looked at again at once")
+            out["held"].append(f"{p['contract']['tradingsymbol']}: Angel's position book may be a moment behind; looked at again at once")
             continue
         reason = p.get("exit_reason") or "exit"
         attempts = int(p.get("exit_attempts") or 0)

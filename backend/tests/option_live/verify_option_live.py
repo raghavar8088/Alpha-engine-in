@@ -176,7 +176,7 @@ class FakeAngel:
         row["status"] = "complete" if qty == int(row["quantity"]) else "open"
         self.trades.append({"orderid": row["orderid"], "tradingsymbol": row["tradingsymbol"],
                             "transactiontype": row["transactiontype"], "fillsize": str(qty), "fillprice": str(px),
-                            "producttype": "INTRADAY"})
+                            "producttype": "INTRADAY", "filltime": CLOCK["t"].strftime("%H:%M:%S")})
 
     async def _post(self, path, payload):
         self.posts.append((path, dict(payload)))
@@ -227,7 +227,8 @@ class FakeAngel:
         """The owner closes a position by hand in the Angel app."""
         self.hand[ts] = self.hand.get(ts, 0) + (qty if side == "BUY" else -qty)
         self.trades.append({"orderid": f"HAND{len(self.trades)}", "tradingsymbol": ts, "transactiontype": side,
-                            "fillsize": str(qty), "fillprice": str(px), "producttype": "INTRADAY"})
+                            "fillsize": str(qty), "fillprice": str(px), "producttype": "INTRADAY",
+                            "filltime": CLOCK["t"].strftime("%H:%M:%S")})
 
 
 CLOCK = {"t": datetime(2026, 12, 14, 10, 0, tzinfo=IST)}
@@ -688,6 +689,154 @@ pos = both([{}], 65)
 check("... and Angel's 130 against our 65 is a mismatch, as before", pos["reconcile_status"] == "mismatch"
       and len(ANGEL.sent()) == 1, pos.get("reconcile_note"))
 FakeCollection = _fc
+
+section("THE SAME CONTRACT A SECOND TIME ON ONE DAY (1 Jan 2027)")
+
+
+def twice(by_hand):
+    """AX-03 bought and sold 65 of PE (its own sale at 130, or by hand at 130) and has just bought 65 again."""
+    global second
+    fresh()
+    at("10:00")
+    OL.telegram_positions_coll = FakeCollection([])
+    on("AX-03|NIFTY")
+    first = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+    index("NIFTY", 25660.0)
+    quote(PE, 120.0)
+    run(OL.tick())
+    advance(10)
+    run(OL.tick())
+    advance(40)
+    if by_hand:
+        ANGEL.hand_close(PE, 65, "SELL", 130)
+        run(OL.tick())
+        close_paper(first)
+    else:
+        quote(PE, 130.0)
+        ANGEL.fill_px[PE] = 130.0
+        close_paper(first)
+        run(OL.tick())
+        advance(10)
+        run(OL.tick())
+        ANGEL.fill_px.clear()
+    at("10:05")
+    quote(PE, 120.0)
+    second = paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("10:04"))
+    run(OL.tick())
+    return sorted(positions(), key=lambda p: p["opened_at"])
+
+
+def newest():
+    return max(positions(), key=lambda p: p["opened_at"])
+
+
+def sales():
+    return [o["quantity"] for o in ANGEL.sent() if o["transactiontype"] == "SELL"]
+
+
+for hand in (False, True):
+    how = "by hand in the Angel app" if hand else "by this desk"
+    rows = twice(hand)
+    n = len(sales())
+    check(f"the first 65 were sold {how}, and the same contract is bought again", len(rows) == 2 and rows[0]["status"] == "CLOSED"
+          and rows[0]["exit_price"] == 130.0 and rows[1]["status"] == "PENDING", [(r["status"], r.get("exit_reason")) for r in rows])
+    was = ANGEL.hand.get(PE, 0)
+    ANGEL.hand[PE] = was - 65                     # Angel's position book still shows the zero from before the second purchase
+    advance(40)                                   # so that Angel's position book is asked again in this tick
+    run(OL.tick())
+    pos = newest()
+    check("... Angel's book runs late: the second purchase stays OPEN, it is not closed with the first sale",
+          (pos["status"], pos["qty_open"], pos.get("reconcile_status")) == ("OPEN", 65, None),
+          (pos["status"], pos.get("exit_reason"), pos.get("exit_price"), pos.get("reconcile_note")))
+    close_paper(second)
+    advance(10)
+    run(OL.tick())
+    check("... its exit is due while the book still shows zero: no order yet, and nothing is marked",
+          newest()["status"] == "OPEN" and newest().get("reconcile_status") is None and len(sales()) == n, newest().get("reconcile_note"))
+    ANGEL.hand[PE] = was
+    advance(10)
+    run(OL.tick())
+    advance(10)
+    run(OL.tick())
+    check("... the book shows the 65: they are sold, once, and booked at their own price",
+          newest()["status"] == "CLOSED" and sales()[n:] == ["65"] and newest()["exit_reason"] == "paper_target"
+          and newest()["exit_price"] != 130.0, (newest()["status"], sales(), newest().get("exit_price")))
+
+    twice(hand)
+    n = len(sales())
+    advance(10)
+    run(OL.tick())
+    advance(40)
+    ANGEL.hand_close(PE, 65, "SELL", 111)
+    run(OL.tick())
+    pos = newest()
+    check("the second 65 are closed by hand too: booked at that price alone, no order",
+          (pos["status"], pos.get("exit_price"), pos.get("exit_reason")) == ("CLOSED", 111.0, "broker_squared_off") and len(sales()) == n,
+          (pos["status"], pos.get("exit_price"), pos.get("reconcile_note")))
+
+    twice(hand)
+    n, was = len(sales()), ANGEL.hand.get(PE, 0)
+    advance(10)
+    run(OL.tick())
+    ANGEL.hand[PE] = was - 65
+    close_paper(second)
+    advance(40)
+    run(OL.tick())
+    pos = newest()
+    check("Angel still shows zero 40 s after the purchase and no sale explains it: marked, no order, not booked as closed",
+          (pos["status"], pos.get("reconcile_status")) == ("OPEN", "mismatch") and len(sales()) == n, (pos["status"], pos.get("reconcile_note")))
+    ANGEL.trades.append({"orderid": "H2", "tradingsymbol": PE, "transactiontype": "SELL", "fillsize": "25", "fillprice": "110",
+                         "producttype": "INTRADAY", "filltime": CLOCK["t"].strftime("%H:%M:%S")})
+    advance(40)
+    run(OL.tick())
+    pos = newest()
+    check("... a sale of 25 does not explain 65 either", pos["status"] == "OPEN" and pos["reconcile_note"].endswith("only 25 of 65 closed")
+          and len(sales()) == n, (pos["status"], pos.get("reconcile_note")))
+    ANGEL.hand[PE] = was
+    ANGEL.trades.pop()
+    advance(40)
+    run(OL.tick())
+    run(OL.tick())
+    check("... the book is right again: the mark goes and the exit goes out", sales()[n:] == ["65"], (sales(), newest().get("reconcile_note")))
+
+rows = twice(False)
+n = len(sales())
+advance(10)
+run(OL.tick())
+ANGEL.trades = [t for t in ANGEL.trades if t["orderid"] != newest()["entry"]["order_id"]]
+ANGEL.trades.append({"orderid": "H1", "tradingsymbol": PE, "transactiontype": "SELL", "fillsize": "65", "fillprice": "110", "producttype": "INTRADAY"})
+ANGEL.hand[PE] = -65
+advance(40)
+run(OL.tick())
+check("the trade book does not show our own purchase yet: it is too old to close anything", newest()["status"] == "OPEN"
+      and len(sales()) == n, (newest()["status"], newest().get("reconcile_note")))
+
+for theirs_sold in (True, False):
+    fresh()
+    at("10:00")
+    on("AX-03|NIFTY")
+    OL.telegram_positions_coll = FakeCollection([{"_id": "TL-1", "opened_on": "2026-12-14", "contract": {"tradingsymbol": PE}, "status": "CLOSED", "qty_open": 0,
+                                                  "entry": {"order_id": "T1"}, "exit_orders": [{"order_id": "T2", "placed_at": OL._now() - timedelta(hours=1)}]}])
+    ANGEL.trades += [{"orderid": o, "tradingsymbol": PE, "transactiontype": side, "fillsize": "65", "fillprice": px, "producttype": "INTRADAY", "filltime": tm}
+                     for o, side, px, tm in (("T1", "BUY", "100", "09:50:00"), ("HAND", "SELL", "112", "09:59:57"))]
+    paper("AX-03", "NIFTY", "NIFTY", -1, 25663.45, 25754.45, 25638.45, epoch("09:58"))
+    index("NIFTY", 25660.0)
+    quote(PE, 120.0)
+    run(OL.tick())
+    advance(10)
+    run(OL.tick())
+    if theirs_sold:                               # the Telegram desk sells the 65 it thinks it holds: those are ours
+        ANGEL.trades.append({"orderid": "T2", "tradingsymbol": PE, "transactiontype": "SELL", "fillsize": "65", "fillprice": "118", "producttype": "INTRADAY", "filltime": "10:00:12"})
+    ANGEL.hand[PE] = -65
+    advance(40)
+    run(OL.tick())
+    pos = positions()[0]
+    if theirs_sold:
+        check("the Telegram desk's 65 were sold by hand before our purchase, then that desk sold 65: Angel's trades come to zero, ours is closed",
+              (pos["status"], pos.get("exit_price")) == ("CLOSED", 112.0) and not sales(), (pos["status"], pos.get("exit_price"), pos.get("reconcile_note")))
+    else:
+        check("... Angel's trades do not come to zero: marked, not closed", (pos["status"], pos.get("reconcile_status")) == ("OPEN", "mismatch")
+              and not sales(), (pos["status"], pos.get("reconcile_note")))
 
 section("ORDERS THAT DO NOT FILL, AND LOST REPLIES")
 
