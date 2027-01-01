@@ -5,6 +5,7 @@
 // password and signing out are inside the app: app/security.
 
 import { FormEvent, useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 import PasswordField from "@/components/PasswordField";
 import { send, type What } from "@/lib/signIn";
 import { forgetPacks } from "../premium-strategies/boardPack";
@@ -94,15 +95,7 @@ export default function SignInPage() {
     <div className="si">
       <Styles />
       <div className="si-card">
-        <div className="si-brand">
-          <span aria-hidden="true">
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 17l6-6 4 4 8-8" />
-              <path d="M15 6h6v6" />
-            </svg>
-          </span>
-          TradingAI
-        </div>
+        <div className="si-brand"><Logo width={244} /></div>
 
         {me === null && <p className="si-wait" role="status">One moment…</p>}
 
@@ -122,7 +115,8 @@ export default function SignInPage() {
           <form onSubmit={signIn}>
             <h1>{answered ? "Now the password" : "Sign in"}</h1>
             <p>Type the app password. This device then stays signed in for 30 days.</p>
-            {/* The browser's password manager needs a name to save the password under. */}
+            {/* The browser's password manager needs a name to save the password under. It keeps the app's old name: with another
+                one the browser would no longer fill in the password it has saved. */}
             <input className="si-hidden" type="text" name="username" autoComplete="username" value="TradingAI" readOnly tabIndex={-1} aria-hidden="true" />
             <PasswordField id="password" label="Password" value={password} onChange={setPassword} focus />
             {told}

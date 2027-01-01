@@ -81,6 +81,10 @@
   --chrome-active-text: #002953;
   --chrome-active-icon: #f25f00;
 
+  /* The logo's own black and its thin gold rim: the same in both themes, because the picture is gold on black. */
+  --logo-ground: #000000;
+  --logo-rim: rgba(214, 168, 62, 0.4);
+
   --scrim: rgba(0, 20, 41, 0.46);
   --shadow-sm: 0 1px 3px rgba(0, 41, 83, 0.07);
   --shadow-md: 0 8px 24px -12px rgba(0, 41, 83, 0.16);
@@ -363,6 +367,17 @@ a:focus-visible {
   }
 }
 
+/* The company's logo (components/Logo.tsx): in the menu, on the sign-in form and in the footer. */
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--logo-ground);
+  box-shadow: 0 0 0 1px var(--logo-rim);
+}
+
 .menu-btn {
   display: none;
   position: fixed;
@@ -409,39 +424,18 @@ a:focus-visible {
   background: rgba(255, 255, 255, 0.2);
   background-clip: padding-box;
 }
+/* As wide as the menu's own rows, and as far from the top (14px) as from the sides. */
 .sidebar .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px 18px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--chrome-border);
-  color: var(--chrome-strong);
-}
-.sidebar .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--action-gradient);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 14px -6px rgba(255, 103, 0, 0.65);
+  position: relative;
   flex-shrink: 0;
+  margin: -8px 0 10px;
 }
-.sidebar .brand-mark svg {
-  width: 16px;
-  height: 16px;
-}
-.sidebar .brand-name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.1px;
-  color: var(--chrome-strong);
-}
+/* On a phone: in the logo's empty corner, beside the crown. */
 .sidebar .close-btn {
   display: none;
-  margin-left: auto;
+  position: absolute;
+  top: 6px;
+  right: 6px;
   background: none;
   border: none;
   color: var(--chrome-strong);

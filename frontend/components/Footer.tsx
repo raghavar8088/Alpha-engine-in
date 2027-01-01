@@ -1,11 +1,13 @@
 "use client";
 
+import Logo from "./Logo";
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="cols">
         <div>
-          <div className="brand">TradingAI</div>
+          <div className="brand"><Logo width={164} /></div>
           <p className="desc">
             An NSE-focused research and execution terminal — live market data, strategy backtesting, options
             analytics, and an AI research layer, built on the Dhan API.
@@ -31,7 +33,7 @@ export default function Footer() {
           <p className="note">Not investment advice. Backtests are simulations, not guarantees of future results.</p>
         </div>
       </div>
-      <div className="bottom">© {new Date().getFullYear()} TradingAI. Personal research project, not a registered broker or investment advisor.</div>
+      <div className="bottom">© {new Date().getFullYear()} El Dorado (The Golden One). Personal research project, not a registered broker or investment advisor.</div>
 
       <style jsx>{`
         .footer {
@@ -45,10 +47,8 @@ export default function Footer() {
           gap: 28px;
         }
         .brand {
-          font-family: var(--font-display);
-          font-weight: 800;
-          font-size: 16px;
-          margin-bottom: 10px;
+          width: 180px;
+          margin-bottom: 14px;
         }
         .desc {
           font-size: 12.5px;

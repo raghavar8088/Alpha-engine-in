@@ -10,7 +10,7 @@ import { SIGN_IN_GUARD } from "@/lib/signInGuard";
 import "./globals.css";
 
 export const metadata = {
-  title: "TradingAI",
+  title: "El Dorado (The Golden One)",
   description: "Live NSE market data dashboard",
 };
 

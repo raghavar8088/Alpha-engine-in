@@ -84,7 +84,7 @@ export default function SecurityPage() {
           <form onSubmit={change} className="si-card">
             <h2>Change the password</h2>
             <p>Every other device then has to sign in again.</p>
-            {/* The browser's password manager needs a name to save the password under. */}
+            {/* The browser's password manager needs a name to save the password under: the same one as on the sign-in form. */}
             <input className="si-hidden" type="text" name="username" autoComplete="username" value="TradingAI" readOnly tabIndex={-1} aria-hidden="true" />
             <PasswordField id="current" label="Password now" value={password} onChange={setPassword} />
             <PasswordField id="fresh" label="New password, 10 characters or more" value={fresh} onChange={setFresh} fresh />

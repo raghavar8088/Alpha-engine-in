@@ -11,9 +11,7 @@ export default function Styles() {
       .si-card h2 { margin: 0; font-size: 16px; font-weight: 800; }
       .si-card p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-muted); }
       .si-card form { display: flex; flex-direction: column; }
-      .si-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; font-family: var(--font-display); font-size: 18px; font-weight: 800; }
-      .si-brand span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--action-gradient); color: var(--on-accent); }
-      .si-brand svg { width: 20px; height: 20px; }
+      .si-brand { width: min(260px, 100%); margin: 0 auto 28px; }
       .si-field { margin-top: 18px; }
       .si-field label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; }
       .si-input { display: flex; align-items: center; border: 1px solid var(--panel-border-hover); border-radius: 12px; background: var(--panel); }

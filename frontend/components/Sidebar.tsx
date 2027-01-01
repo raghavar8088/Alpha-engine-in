@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { useEffect, useState } from "react";
 
@@ -954,13 +955,7 @@ export default function Sidebar() {
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
       <aside className={`sidebar${open ? " open" : ""}`}>
         <div className="brand">
-          <div className="brand-mark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 17l6-6 4 4 8-8" />
-              <path d="M15 6h6v6" />
-            </svg>
-          </div>
-          <div className="brand-name">TradingAI</div>
+          <Logo width={196} />
           <button className="close-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
           </button>
