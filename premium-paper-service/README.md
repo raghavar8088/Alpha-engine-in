@@ -343,5 +343,5 @@ of its own: `o_t994.bin` the stock trade calls, `o_t995.bin` the all-time-high s
 - **When it stops.** The page reads the desk itself, as before, once a file is older than 15 minutes (`frontend/app/premium-strategies/boardPack.ts`). To stop it on purpose, take the
   two lines out of the crontab.
 - `pack.py` says what a file holds. An account's `variants`, `by_market`, `curve` and `positions` are left out: a new board that needs one of them has to take it back in.
-- `one_lot.py` writes `o_t996.bin` (figures) and `o_t997.bin` (trades) for the tab Crypto 1Lot 10X, `o_t998.bin` and `o_t999.bin` for Gold 1 Lot 10X: the Crypto and Gold tabs' own trades at one Delta lot and 10x, in dollars.
+- `one_lot.py` writes `o_t996.bin` (figures) and `o_t997.bin` (trades) for the tab Crypto 1Lot 10X, `o_t998.bin` and `o_t999.bin` for Gold 1 Lot 10X: the Crypto and Gold tabs' own trades at one Delta lot and 10x, in dollars. `one_lot_india.py` does the same for the Indian Market's Options & F&O (`o_t988.bin`, `o_t989.bin`, tab Indian Market 1 Lot): rupees, no leverage, one lot's own brokerage.
 - Tests: `test_fast_board.py`, `test_one_lot.py`.

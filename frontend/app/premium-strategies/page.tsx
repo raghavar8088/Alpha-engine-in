@@ -113,9 +113,10 @@ const IndiaV2 = dynamic(() => import("./IndiaV2"), { ssr: false, loading: Wait }
 const Sel15Nifty50 = dynamic(() => import("./Sel15Nifty50"), { ssr: false, loading: Wait });
 const PaperLine = dynamic(() => import("./LibraryCards").then((m) => m.PaperLine), { ssr: false });
 
-type Tab = "indian" | "strongest" | "crypto" | "crypto1lot" | "gold" | "gold1lot" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
+type Tab = "indian" | "india1lot" | "strongest" | "crypto" | "crypto1lot" | "gold" | "gold1lot" | "global" | "paper" | "strategies" | "results" | "november" | "daily" | "method" | "channels20" | "intraday4" | "shortlist" | "live" | "websources" | "ytchannels" | "traderoom";
 const TABS: { id: Tab; label: string }[] = [
   { id: "indian", label: "Indian Market" },
+  { id: "india1lot", label: "Indian Market 1 Lot" },
   { id: "strongest", label: "20 strongest shares (new)" },
   { id: "crypto", label: "Crypto" },
   { id: "crypto1lot", label: "Crypto 1Lot 10X" },
@@ -256,7 +257,7 @@ export default function PremiumStrategiesPage() {
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
   // a market tab reads its one ready-made file; the 100-channel Indian list spans every market, so it reads all four, as the other tabs do
-  const fileTab: BoardTab = tab === "crypto1lot" ? "crypto" : tab === "gold1lot" ? "gold" : tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
+  const fileTab: BoardTab = tab === "india1lot" ? "indian" : tab === "crypto1lot" ? "crypto" : tab === "gold1lot" ? "gold" : tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
   const { summary, error, keptAt } = usePaperSummary(fileTab, true);
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const hgCount = (summary?.accounts ?? []).filter((a) => a.source === HG).length;
@@ -1052,6 +1053,8 @@ export default function PremiumStrategiesPage() {
 
       {/* The Crypto and the Gold tab's own paper trades at one lot and 10x (1 Jan 2027, the owner's ask): the same trades, no more and no fewer; those tabs stay as they are. */}
       {tab === "crypto1lot" && <OneLot key="crypto" market="crypto" summary={summary} error={error} />}
+      {/* The Options & F&O part of the Indian Market tab at one lot, without leverage (the owner's ask, 1 Jan 2027). */}
+      {tab === "india1lot" && <OneLot key="india" market="india" summary={summary} error={error} />}
       {tab === "gold1lot" && <OneLot key="gold" market="gold" summary={summary} error={error} />}
 
       {/* The study tabs (2 Dec 2026, the owner's ask): each opens on the live trading board of its own strategies, one chip

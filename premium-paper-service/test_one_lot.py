@@ -69,7 +69,7 @@ class Desk:
 
     def find(self, q, _f):
         self.asked.append(q["acct"]["$in"])
-        return Cursor(t for t in self.rows if t["acct"] in q["acct"]["$in"] and t["mkt"] in q["mkt"]["$in"])
+        return Cursor(t for t in self.rows if t["acct"] in q["acct"]["$in"] and ("mkt" not in q or t["mkt"] in q["mkt"]["$in"]))
 
 
 def book(closed, open_=0, pnl=1.0, seg="crypto", mkt="BTCUSD"):
@@ -131,9 +131,54 @@ def test_gold_options_recorded_per_lot_and_per_ounce_come_out_the_same():
 
 
 def test_each_tab_has_its_own_files_and_only_its_own_books(tmp_path):
-    desk = Desk([fut(50000.0, 51000.0, 0, 100), fut(3600.0, 3700.0, 0, 9, mkt="XAUTUSD")])
-    status = {"books": {"A": [book(1), book(1, seg="gold", mkt="XAUTUSD")]}}
+    desk = Desk([fut(50000.0, 51000.0, 0, 100), fut(3600.0, 3700.0, 0, 9, mkt="XAUTUSD"), opt(100.0, 110.0)])
+    status = {"books": {"A": [book(1), book(1, seg="gold", mkt="XAUTUSD"), book(1, seg="in_options", mkt="NIFTY_OPT")]}}
     for seg in board.LOT_FILES:
         assert f"one lot {seg} 1 books, not matching yet 0" in board.write_one_lot(desk, str(tmp_path), status, False, 1, seg)
     assert read(tmp_path / "o_t996.bin")["rows"][0][0] == "A|BTCUSD" and read(tmp_path / "o_t998.bin")["rows"][0][0] == "A|XAUTUSD"
-    assert len({n for v in board.LOT_FILES.values() for n in v}) == 6
+    assert len({n for v in board.LOT_FILES.values() for n in v}) == 9
+
+
+def opt(entry, exit_, lots=1, mkt="NIFTY_OPT", side=1, cost=None, size=65, **more):
+    """A NIFTY option trade of `lots` lots; `cost`: the whole trade's costs in rupees (None: one order in, one out, as Angel One charges)."""
+    q = lots * size
+    first, last = entry * q, exit_ * q
+    fee = cost if cost is not None else 47.2 + 0.000445 * (first if side > 0 else last) + 0.001915 * (last if side > 0 else first)
+    gross = side * (exit_ - entry)
+    return {**fut(entry, exit_, 0, 9, mkt=mkt), "side": side, "unit": 1.0, "r_gross": gross, "r_net": gross - fee / q, "qty": q, "rate": 1.0, **more}
+
+
+def india(trades, as_option=()):
+    return list(one_lot.one_lot_india.records(trades, set(as_option)))
+
+
+def test_ten_lots_of_a_trade_come_out_as_the_same_trade_at_one_lot():
+    one, ten = (one_lot.figures(india([opt(100.0, 110.0, n)])) for n in (1, 10))
+    for k in ("net", "gross", "cost", "held", "used"):
+        assert one[k] == pytest.approx(ten[k])
+    assert one["gross"] == pytest.approx(650.0) and one["held"] == pytest.approx(6500.0) and one["cost"] > 47.2
+
+
+def test_costs_booked_for_every_lot_stay_and_a_small_win_can_be_a_loss_at_one_lot():
+    f = one_lot.figures(india([opt(100.0, 110.0, 4, cost=400.0)]))
+    assert f["cost"] == pytest.approx(100.0)
+    f = one_lot.figures(india([opt(100.0, 100.8, 100)]))
+    assert opt(100.0, 100.8, 100)["r_net"] > 0 and f["net"] < 0 and f["wins"] == 0
+
+
+def test_legs_opened_together_keep_their_proportion():
+    legs = [opt(50.0, 40.0, 2, "NIFTY_OPTS", 1, setup="fly - leg 1 of 2", margin_inr=130000.0), opt(30.0, 20.0, 4, "NIFTY_OPTS", -1, setup="fly - leg 2 of 2", margin_inr=0.0)]
+    r = india(legs)
+    assert [t["lots"] for t in r] == [1, 2] and one_lot.figures(r)["held"] == pytest.approx(65000.0)
+    assert [t["lots"] for t in india([opt(50.0, 40.0, 3), opt(50.0, 40.0, 7)])] == [1, 1]
+
+
+def test_a_sold_combination_without_a_recorded_margin_gets_the_desks_rule():
+    r = india([opt(100.0, 90.0, 1, "NIFTY_OPTS", -1, setup="sale - leg 1 of 2", margin_inr=0.0), opt(4.0, 2.0, 1, "NIFTY_OPTS", 1, setup="sale - leg 2 of 2", margin_inr=0.0)])
+    assert [round(t["margin_unit"]) for t in r] == [130000, 260]
+
+
+def test_an_index_strategy_counts_its_option_trade_once():
+    both = [opt(25000.0, 25100.0, 3, "NIFTY"), opt(150.0, 180.0, 3, "NIFTY_IXO"), opt(300.0, 330.0, 2, "BANKNIFTY_IXO", size=30)]
+    r = india(both, ("NIFTY", "BANKNIFTY"))
+    assert [(t["shown"], round(t["margin_unit"])) for t in r] == [("NIFTY", 9750), ("BANKNIFTY", 9000)]

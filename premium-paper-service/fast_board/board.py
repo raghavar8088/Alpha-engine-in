@@ -1,7 +1,7 @@
 """Writes the ready-made files of the Premium Strategies page (pack.py), one a market tab, into the folder the app already serves the
 studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026). Two parts of the desk's
 status that pages of their own show go into files of their own: o_t994 the stock trade calls, o_t995 the all-time-high shares (1 Jan 2027).
-o_t996 and o_t997 are the Crypto tab's trades again at one lot and 10x, o_t998 and o_t999 the Gold tab's (one_lot.py, 1 Jan 2027).
+o_t996 and o_t997 are the Crypto tab's trades again at one lot and 10x, o_t998 and o_t999 the Gold tab's, o_t988 and o_t989 the Indian Market's options at one lot without leverage (one_lot.py, 1 Jan 2027).
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
@@ -17,12 +17,14 @@ import sys
 import time
 
 import one_lot
+import one_lot_india
 import pack
 
 NAME = {"indian": "o_t990", "crypto": "o_t991", "gold": "o_t992", "global": "o_t993"}
 PART = {"stock_calls": "o_t994", "ath_stocks": "o_t995"}          # pack.OTHER_MODULES: the pages read only this (boardPack.ts deskPart)
 MEMORY = "fast_board_memory.json.gz"                 # not a name the app hands out
-LOT_FILES = {"crypto": ("o_t996", "o_t997", "one_lot_memory.json.gz"), "gold": ("o_t998", "o_t999", "one_lot_gold_memory.json.gz")}      # figures, trades, memory
+LOT_FILES = {"crypto": ("o_t996", "o_t997", "one_lot_memory.json.gz"), "gold": ("o_t998", "o_t999", "one_lot_gold_memory.json.gz"),
+             "in_options": ("o_t988", "o_t989", "one_lot_india_memory.json.gz")}      # figures, trades, memory
 TRIES, PAUSE = 9, 5
 FIELDS = {"_id": 0, "acct": 1, "mkt": 1, "date": 1, "pnl": 1, "open": 1, "skip": 1, "sealed": 1}
 
@@ -120,7 +122,9 @@ def write_one_lot(db, out, status, full, at, seg="crypto"):
     """Last, and on its own: whatever goes wrong here, the tabs' files are written already."""
     figs, its_trades, mem = LOT_FILES[seg]
     try:
-        read = lambda ids: db.premium_trades.find({"acct": {"$in": ids}, "mkt": {"$in": list(one_lot.LOTS[seg])}}, {"_id": 0, **one_lot.FIELDS}).batch_size(5000)      # noqa: E731
+        india = seg == "in_options"                  # an account's option and index records under many names: one_lot_india.py picks the shown ones
+        only, more = ({}, one_lot_india.FIELDS) if india else ({"mkt": {"$in": list(one_lot.LOTS[seg])}}, {})
+        read = lambda ids: db.premium_trades.find({"acct": {"$in": ids}, **only}, {"_id": 0, **one_lot.FIELDS, **more}).batch_size(5000)      # noqa: E731
         data, trades, keep = one_lot.one_lot(status, read, {} if full else recall(os.path.join(out, mem)), at, seg)
         for name, x, level in ((f"{its_trades}.bin", trades, 4), (f"{figs}.bin", data, 6), (mem, keep, 1)):
             write(os.path.join(out, name), gzip.compress(json.dumps(x, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=text).encode("utf-8"), level))

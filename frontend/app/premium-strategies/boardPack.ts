@@ -181,7 +181,7 @@ export async function packAhead(tab: PackTab): Promise<void> {
   keep(tab, buf);
 }
 
-/** The Crypto or the Gold tab's trades at one lot and 10x (1 Jan 2027, premium-paper-service/fast_board/one_lot.py), in dollars: every strategy's figures,
+/** The Crypto or the Gold tab's trades at one lot and 10x, or the Indian Market's options at one lot without leverage (in rupees) (1 Jan 2027, premium-paper-service/fast_board/one_lot.py), in dollars: every strategy's figures,
  *  and its trades, read when one is opened. Old files are refused, as the boards' own. */
 async function lotFile<T>(name: string): Promise<T & { at: number }> {
   const r = await fetch(fileUrl(name), { cache: "no-store" });
@@ -191,8 +191,8 @@ async function lotFile<T>(name: string): Promise<T & { at: number }> {
   return raw;
 }
 export type LotFile = { at: number; fx: number; lev: number; keys: string[]; dates: string[]; rows: unknown[][]; show: string[]; open: unknown[][]; closed: unknown[][] };
-export type LotTab = "crypto" | "gold";
-const LOT_FILES: Record<LotTab, [figures: string, trades: string]> = { crypto: ["o_t996", "o_t997"], gold: ["o_t998", "o_t999"] };
+export type LotTab = "crypto" | "gold" | "india";
+const LOT_FILES: Record<LotTab, [figures: string, trades: string]> = { crypto: ["o_t996", "o_t997"], gold: ["o_t998", "o_t999"], india: ["o_t988", "o_t989"] };
 export const loadLots = (tab: LotTab) => lotFile<LotFile>(LOT_FILES[tab][0]);
 type LotTrades = { at: number; show: string[]; books: Record<string, [unknown[][], unknown[][]]> };
 const lotTrades = new Map<LotTab, { p: Promise<LotTrades>; at: number }>();

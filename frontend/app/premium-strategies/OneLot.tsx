@@ -3,6 +3,7 @@
 // "Crypto 1Lot 10X" and "Gold 1 Lot 10X" (1 Jan 2027, the owner: the Crypto tab stays as it is; beside it a tab with the same data "like it started with 1 lot per trade",
 // 10x leverage). The same strategies, names, state and rank as the Crypto tab, and exactly its trades: none added, none left out. Only the size differs:
 // one Delta lot a trade instead of the lots a ₹10,00,000 account's sizing rule gives. premium-paper-service/fast_board/one_lot.py works the figures out
+// (the Indian Market's options in rupees: one_lot_india.py, the tab "Indian Market 1 Lot", without leverage)
 // in dollars from the desk's own records, every two minutes; here they are shown in rupees at the desk's newest rate. Paper only.
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import GlassPanel from "../../components/GlassPanel";
@@ -21,7 +22,7 @@ import type { Account, Summary } from "./PaperDesk";
 import type { RiskBoard } from "./rankEngine";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard } from "./RiskRank";
 import { useRowSeen } from "./rowSeen";
-import { ACTIVE, Pill, STUDY_ORDER, SegStyles, TradeTable, segRows, segSpecs, studyLabel, type BookRow, type SegStatus, type SegTrade } from "./Segments";
+import { ACTIVE, Pill, STUDY_ORDER, SegStyles, TradeTable, segRows, segSpecs, studyLabel, type BookRow, type SegId, type SegStatus, type SegTrade } from "./Segments";
 import { TRADED_TITLE } from "./tradedDays";
 
 /** Rupees: one lot makes a few at a time, so under ₹100 the paise show. */
@@ -30,9 +31,10 @@ const rs = (n: number, signed = true): string => {
   return a >= 99.995 || a === 0 ? `${s}${inr(a).replace("+", "")}` : `${s}₹${a.toFixed(2)}`;
 };
 const bare = (n: number) => rs(n, false);
-const TAB: Record<LotTab, { of: string; title: string; lot: string }> = {
-  crypto: { of: "Crypto", title: "Crypto 1Lot 10X", lot: "0.001 BTC or 0.01 ETH" },
-  gold: { of: "Gold", title: "Gold 1 Lot 10X", lot: "0.001 ounce of gold on Delta (XAUT)" },
+const TAB: Record<LotTab, { of: string; title: string; lot: string; seg: SegId; pick: string }> = {
+  crypto: { of: "Crypto", title: "Crypto 1Lot 10X", lot: "0.001 BTC or 0.01 ETH", seg: "crypto", pick: "premium|crypto-1-lot-10x" },
+  gold: { of: "Gold", title: "Gold 1 Lot 10X", lot: "0.001 ounce of gold on Delta (XAUT)", seg: "gold", pick: "premium|gold-1-lot-10x" },
+  india: { of: "Indian Market", title: "Indian Market 1 Lot", lot: "65 of NIFTY or 30 of Bank Nifty", seg: "in_options", pick: "premium|india-1-lot" },
 };
 const count = (n: number) => n.toLocaleString("en-IN");
 
@@ -59,8 +61,8 @@ const asTrade = (show: string[], r: unknown[]) => Object.fromEntries(show.map((k
 async function tradesOf(tab: LotTab, key: string, fx: number): Promise<DbdTrade[]> {
   const f = await loadLotTrades(tab), [on, done] = f.books[key] ?? [[], []], mkt = key.slice(key.indexOf("|") + 1);
   const one = (open: boolean) => (r: unknown[], i: number): DbdTrade => {
-    const t = asTrade(f.show, r) as unknown as DbdTrade & { net: number };
-    return { ...t, id: `${key}-${open ? "o" : "c"}${i}`, mkt, qty: 1, open, pnl: t.net * fx };
+    const t = asTrade(f.show, r) as unknown as DbdTrade & { net: number; lots?: number };
+    return { ...t, id: `${key}-${open ? "o" : "c"}${i}`, mkt, qty: t.lots ?? 1, open, pnl: t.net * fx };
   };
   return [...on.map(one(true)), ...done.map(one(false))];
 }
@@ -73,7 +75,7 @@ const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
   const cap = lot.held || undefined;
   useLayoutEffect(() => { setRowDays(cell.current, { days, capital: cap }); }, [days, cap]);
-  const pick = useMemo<RowPick>(() => ({ board: `premium|${tab}-1-lot-10x`, id: key, code: id, name: acct?.name, market: b.market, capital: cap, days, net: lot.net, trades: lot.closed,
+  const pick = useMemo<RowPick>(() => ({ board: TAB[tab].pick, id: key, code: id, name: acct?.name, market: b.market, capital: cap, days, net: lot.net, trades: lot.closed,
     stamp: `${lot.closed}|${lot.open}`, load: () => tradesOf(tab, key, fx) }), [tab, key, id, acct?.name, b.market, cap, days, lot, fx]);
   const c = dayCounts(days), onHeld = ret(lot.all, lot.held), onUsed = ret(lot.all, lot.used);
   const winPct = lot.closed ? `${((100 * lot.wins) / lot.closed).toFixed(1)}%` : "—";
@@ -81,7 +83,7 @@ const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab
   const td = (v: number | null, text: string, sub?: string | null, colour = true) => (
     <td className={colour ? tone(v) : ""} data-sort={v ?? ""}>{traded && v != null ? text : "—"}{traded && v != null && sub ? <div className="pd-sub">{sub}</div> : null}</td>
   );
-  const usd = (v: number, signed = true) => dollars(v / fx, signed);
+  const inUsd = tab !== "india", usd = (v: number, signed = true) => (inUsd ? dollars(v / fx, signed) : null);
   return (
     <tr className="pd-row sg-still" data-lot-key={key}>
       <RiskRankTd board={board} id={key} />
@@ -98,7 +100,7 @@ const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab
         </div>
       </td>
       <td>{lot.closed + lot.open}</td>
-      {td(lot.all, rs(lot.all), `${usd(lot.all)}${lot.open ? ` · open ${rs(lot.openNet)}` : ""}`)}
+      {td(lot.all, rs(lot.all), [usd(lot.all), lot.open ? `open ${rs(lot.openNet)}` : null].filter(Boolean).join(" · "))}
       {td(onHeld, pct(onHeld, 1))}
       {td(onUsed, pct(onUsed))}
       <td ref={cell} className="dst-td" data-lb-days="ready" data-sort={days.length} data-lb-id={key} data-lb-name={`${id} ${acct?.name ?? ""}`} data-lb-mkt={b.market} data-lb-cap={cap ? cap.toFixed(2) : undefined}>
@@ -124,21 +126,21 @@ const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab
 });
 
 const Th = ({ t, children }: { t: string; children: string }) => <th><span title={t}>{children}</span></th>;
-const Head = () => (
+const Head = ({ india }: { india: boolean }) => (
   <thead><tr>
     <RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><Th t="Closed and open trades: the same ones as on the tab beside this one">Trades</Th>
-    <Th t="What one lot made after all costs, closed and open, in rupees; under it in dollars">{"Net P&L"}</Th>
-    <Th t="Net P&L ÷ the most margin it held at one time, at 10x">Return %</Th>
-    <Th t="Net P&L ÷ the margins of all its trades added up (the Delta desk's Return % on capital)">Total return</Th>
+    <Th t={`What one lot made after all costs, closed and open, in rupees${india ? "" : "; under it in dollars"}`}>{"Net P&L"}</Th>
+    <Th t={india ? "Net P&L ÷ the most money its open trades needed at one time, without leverage" : "Net P&L ÷ the most margin it held at one time, at 10x"}>Return %</Th>
+    <Th t={india ? "Net P&L ÷ the money of all its trades added up" : "Net P&L ÷ the margins of all its trades added up (the Delta desk's Return % on capital)"}>Total return</Th>
     <Th t="One box per day it closed a trade: the number is the day of the month, boxes read oldest to latest under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss">Daily performance</Th>
     <Th t={MONTH_HEAD_TITLE}>Monthly performance</Th><Th t={EQ_HEAD_TITLE}>Equity curve</Th>
     <Th t="Days in profit, of the days with a closed trade">Win days</Th><Th t="Days in loss, of the days with a closed trade">Loss days</Th>
     <Th t="Days in profit as a share of the days with a closed trade">{"Win/Loss %"}</Th>
     <Th t="Winning trades as a share of the closed trades">Win rate</Th>
     <Th t="What the prices gave, before the costs">Profit before fees</Th>
-    <Th t="The exchange's fees with 18% GST, and funding or spread where the strategy's own record counts them">Fees</Th>
-    <Th t="The most margin its open positions needed together at one moment, at 10x">Most margin held</Th>
-    <Th t="The margin of each of its trades, added up (capital invested)">All margins added up</Th>
+    <Th t={india ? "Brokerage of ₹20 an order, exchange charges, STT, stamp duty and GST for one lot, and the spread where the strategy's own record counts it" : "The exchange's fees with 18% GST, and funding or spread where the strategy's own record counts them"}>Fees</Th>
+    <Th t={india ? "The most money its open positions needed together at one moment: the full price of a bought option, the margin of a sold one" : "The most margin its open positions needed together at one moment, at 10x"}>{india ? "Most money used" : "Most margin held"}</Th>
+    <Th t="The money of each of its trades, added up (capital invested)">{india ? "All trades' money added up" : "All margins added up"}</Th>
     <Th t="The deepest fall of the running total from a high point, counted each time a trade closed">Biggest fall</Th>
     <Th t={TRADED_TITLE}>Trading days</Th><Th t="Return % divided by the trading days (arithmetic, not compounded)">Avg daily return</Th>
     <Th t="Net P&L divided by the trading days">Avg daily profit</Th><th>Open</th>
@@ -164,13 +166,13 @@ export default function OneLot({ market, summary, error }: { market: LotTab; sum
 }
 
 function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; file: LotFile; bad: string | null }) {
-  const status = summary.status as SegStatus, { fx } = file, { of: main, lot: oneLot } = TAB[tab];
+  const status = summary.status as SegStatus, { fx } = file, { of: main, lot: oneLot, seg } = TAB[tab], india = tab === "india";
   const [study, setStudy] = useState("all");
   const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
   const [openKey, setOpenKey] = useState<Row | null>(null);
   const close = useCallback(() => setOpenKey(null), []);
   const lots = useMemo(() => lotsOf(file), [file]);
-  const books = useMemo(() => segRows(status.books, tab, Object.fromEntries(summary.accounts.map((a) => [a.id, a]))), [tab, status.books, summary.accounts]);
+  const books = useMemo(() => segRows(status.books, seg, Object.fromEntries(summary.accounts.map((a) => [a.id, a]))), [seg, status.books, summary.accounts]);
   const specs = useMemo(() => segSpecs(books, status), [books, status]);
   const risk = useRiskBoard(specs, status), board = risk.board;
   const rows = useMemo(() => books.flatMap(({ acct, id, b }): Row[] => { const key = `${id}|${b.mkt}`, lot = lots.get(key); return lot ? [{ key, id, acct, b, lot }] : []; }), [books, lots]);
@@ -204,8 +206,8 @@ function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; 
   const lists = useMemo(() => {
     const names = new Map(rows.map((r) => [r.key, r.b.market]));
     const of = (list: unknown[][]) => list.map((x) => {
-      const t = asTrade(file.show, x) as unknown as SegTrade & { key: string; net: number }, [acct, mkt] = t.key.split("|");
-      return { ...t, acct, mkt, market: names.get(t.key) ?? mkt, qty: 1, pnl: t.net * fx };
+      const t = asTrade(file.show, x) as unknown as SegTrade & { key: string; net: number; lots?: number }, [acct, mkt] = t.key.split("|");
+      return { ...t, acct, mkt, market: names.get(t.key) ?? mkt, qty: t.lots ?? 1, pnl: t.net * fx };
     }).filter((t) => isOf(t.key));
     return { open: of(file.open), closed: of(file.closed).slice(0, 40) };
   }, [file, fx, rows, isOf]);
@@ -213,26 +215,34 @@ function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; 
   const target = useMemo<DbdTarget | null>(() => openKey && {
     id: openKey.id, name: openKey.acct?.name ?? "", capital: openKey.lot.held, mkt: openKey.b.mkt, market: openKey.b.market, channel: openKey.acct?.channel,
     risk: board?.rows[openKey.key] ? { row: board.rows[openKey.key], n: board.n } : undefined,
-    own: { load: () => tradesOf(tab, openKey.key, fx), money: rs, unit: "lot", basis: "the most margin it held at one time at 1 lot and 10x leverage",
-      source: `The same paper trades as on the ${main} tab, each priced at one lot, in rupees at ₹${fx} a dollar. Max Drawdown here is counted at the end of each day; Biggest fall in the table counts after every trade. The Strategy ranking section is the ${main} tab's: it is worked out on the strategy's full paper account.` },
-  }, [tab, main, openKey, fx, board]);
+    own: { load: () => tradesOf(tab, openKey.key, fx), money: rs, unit: "lot", basis: india ? "the most money it used at one time at 1 lot" : "the most margin it held at one time at 1 lot and 10x leverage",
+      source: `The same paper trades as on the ${main} tab, each priced at one lot, in rupees${india ? "" : ` at ₹${fx} a dollar`}. Max Drawdown here is counted at the end of each day; Biggest fall in the table counts after every trade. The Strategy ranking section is the ${main} tab's: it is worked out on the strategy's full paper account.` },
+  }, [tab, main, india, openKey, fx, board]);
 
   return (
     <div className="sg-seg" data-one-lot="">
       <p className="sg-note">
-        <b>The {main} tab&apos;s paper trades, each at 1 lot and 10x leverage.</b> The same strategies and the same trades; none is added or left out, and the {main} tab is unchanged.
-        One lot is {oneLot}. All rupees are at ₹{fx} a dollar.
+        <b>The {main} tab&apos;s {india ? "Options & F&O " : ""}paper trades, each at 1 lot{india ? ", without leverage" : " and 10x leverage"}.</b> The same strategies and the same trades; none is added or left out, and the {main} tab is unchanged.
+        One lot is {oneLot}.{india ? " Shares are not in it." : ` All rupees are at ₹${fx} a dollar.`}
       </p>
       <details className="rrk-how">
         <summary>How the figures are worked out</summary>
         <ul className="rrk-stages">
           <li><b>Net P&amp;L</b>: each trade&apos;s own result after its own costs, for one lot. Closed and open trades both count, as on the {main} tab.</li>
-          <li><b>Return %</b>: Net P&amp;L ÷ the most margin the strategy held at one time. At 10x, a future&apos;s margin is a tenth of the position.</li>
-          <li><b>Total return</b>: Net P&amp;L ÷ the margins of all its trades added up.</li>
-          <li><b>Options</b>: an exchange gives no leverage on a bought option, so its margin is the full price paid. For a sold option it is the margin the paper desk recorded.
-            A strategy with several options at once trades one lot of the whole combination.</li>
-          <li><b>Small accounts</b>: a return of 300% on ₹700 of margin is about ₹2,100. Compare Biggest fall with Most margin held: where the fall is larger, that margin alone would not have been enough to keep trading.</li>
-          <li><b>-10X accounts</b> take the same trades as their normal versions, so at one lot both can show the same result.</li>
+          {india ? <li><b>Return %</b>: Net P&amp;L ÷ the most money the strategy&apos;s open trades needed at one time.</li>
+            : <li><b>Return %</b>: Net P&amp;L ÷ the most margin the strategy held at one time. At 10x, a future&apos;s margin is a tenth of the position.</li>}
+          <li><b>Total return</b>: Net P&amp;L ÷ the {india ? "money" : "margins"} of all its trades added up.</li>
+          {india ? (<>
+            <li><b>Fees</b>: a broker takes ₹20 an order for one lot or a hundred. So a strategy that trades many lots on the {main} tab pays relatively more here,
+              and a very small win there can be a small loss at one lot.</li>
+            <li><b>Money used</b>: a bought option needs its full price. For a sold option it is the margin the paper desk recorded, often 20 times the premium;
+              for a sold option without a hedge a real broker asks for much more, near ₹1.9 lakh a lot, so its real Return % would be far lower.</li>
+            <li><b>Combinations</b>: options opened together as one position keep their proportion, so one leg can have 2 lots where another has 1.</li>
+            <li><b>Index strategies</b> are counted on the real option their signal bought, as on the {main} tab.</li>
+          </>) : <li><b>Options</b>: an exchange gives no leverage on a bought option, so its margin is the full price paid. For a sold option it is the margin the paper desk recorded.
+            A strategy with several options at once trades one lot of the whole combination.</li>}
+          <li><b>Small accounts</b>: {india ? "a return of 50% on ₹8,000 is ₹4,000" : "a return of 300% on ₹700 of margin is about ₹2,100"}. Compare Biggest fall with {india ? "Most money used" : "Most margin held"}: where the fall is larger, that {india ? "money" : "margin"} alone would not have been enough to keep trading.</li>
+          <li><b>-10X accounts</b> take the same trades as their normal versions{india ? ", ten lots at a time" : ""}, so at one lot both can show the same result.</li>
           <li><b>Rank</b> is the strategy&apos;s place on the {main} tab, so a strategy is easy to find on both. Click any column&apos;s heading to sort by it.</li>
           <li>A trade that the strategy closed in parts uses its average result, because one lot cannot be split.</li>
         </ul>
@@ -251,7 +261,7 @@ function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; 
       <div className="pd-tiles">
         <div className="pd-tile"><span className="ps-stat-label">Strategies</span><span className="pd-tile-val">{count(here.length)}</span><span className="pd-tile-sub">{`${count(tot.up)} of the ${count(tot.traded)} that traded are in profit`}</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Net P&amp;L, all at 1 lot</span><span className={`pd-tile-val ${tone(tot.all)}`}>{rs(tot.all)}</span><span className="pd-tile-sub">{`closed ${rs(tot.net)} · open ${rs(tot.openNet)}`}</span></div>
-        <div className="pd-tile"><span className="ps-stat-label">Return on their margin</span><span className={`pd-tile-val ${tone(tot.all)}`}>{pct(ret(tot.all, tot.held))}</span><span className="pd-tile-sub">{`on ${bare(tot.held)}, each strategy's most margin added up`}</span></div>
+        <div className="pd-tile"><span className="ps-stat-label">{india ? "Return on their money" : "Return on their margin"}</span><span className={`pd-tile-val ${tone(tot.all)}`}>{pct(ret(tot.all, tot.held))}</span><span className="pd-tile-sub">{`on ${bare(tot.held)}, each strategy's most ${india ? "money used" : "margin"} added up`}</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Trades closed</span><span className="pd-tile-val">{count(tot.closed)}</span><span className="pd-tile-sub">{tot.closed ? `${((100 * tot.wins) / tot.closed).toFixed(1)}% won · fees ${bare(tot.cost)}` : "no closed trade yet"}</span></div>
         <div className="pd-tile"><span className="ps-stat-label">Open positions</span><span className="pd-tile-val">{tot.open}</span><span className="pd-tile-sub">1 lot each, at the last price</span></div>
       </div>
@@ -259,11 +269,11 @@ function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; 
       <GlassPanel title="Daily performance" note={study === "all" ? "every strategy together, 1 lot each" : `the ${studyLabel(study).replace(/ strategies$/i, "")} strategies together, 1 lot each`}>
         {!tot.days.length ? <p className="ps-foot">No closed trade yet, so there is no day to show.</p> : (<>
           <DayBlock days={tot.days} capital={tot.held || undefined} money={rs} title={`${here.length === 1 ? "The one strategy" : `All ${count(here.length)} strategies`} together`} note={`${tot.days.length} days with a closed trade`} />
-          <div className="lot-cal"><DayCalendar days={tot.days} capital={tot.held || undefined} money={rs} basis={`their margins added up (${bare(tot.held)})`} /></div>
+          <div className="lot-cal"><DayCalendar days={tot.days} capital={tot.held || undefined} money={rs} basis={`their ${india ? "money" : "margins"} added up (${bare(tot.held)})`} /></div>
         </>)}
       </GlassPanel>
 
-      <GlassPanel title="Strategies" note="1 lot · 10x leverage · in the rank order of the tab beside this one">
+      <GlassPanel title="Strategies" note={`1 lot · ${india ? "no" : "10x"} leverage · in the rank order of the tab beside this one`}>
         <div className="ps-chips">
           {(["all", "active", "idle"] as const).map((k) => (
             <button key={k} className={`ps-chip${filter === k ? " on" : ""}`} onClick={() => setFilter(k)}>
@@ -275,7 +285,7 @@ function LotBoard({ tab, summary, file, bad }: { tab: LotTab; summary: Summary; 
         {missing > 0 && <p className="ps-foot">{`${missing} new strateg${missing === 1 ? "y" : "ies"} will follow with the next figures, within a few minutes.`}</p>}
         <ScrollBox className="ps-scroll">
           <table className="ps-table sg-table" {...draw.table}>
-            <Head />
+            <Head india={india} />
             <tbody>{shown.slice(0, draw.n).map((r) => <LotRow key={r.key} tab={tab} r={r} fx={fx} board={board} onOpen={setOpenKey} />)}</tbody>
           </table>
         </ScrollBox>

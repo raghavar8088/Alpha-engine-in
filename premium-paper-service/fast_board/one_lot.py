@@ -5,6 +5,7 @@ No trade is added, left out or timed anew: every record the tab counts is here o
 size changes: one Delta lot (0.001 BTC, 0.01 ETH, 0.001 XAUT; an option position, one lot of it) instead of the lots its account's sizing rule gave.
 Pure: `figures` gets one book's records and returns dollars, `one_lot` a tab's two files: every
 strategy's figures, and its trades, read when a strategy is opened; board.py writes them beside the tabs' files.
+The Indian Market tab's options go the same way in rupees and without leverage: one_lot_india.py prices their records first.
 
     net         r_net x unit x lot: what the record made after all its costs, for one lot (r_net x unit is its result per coin)
     gross       its exit against its entry, one lot, before fees; cost = gross - net (Delta's fees with GST, funding where it is counted)
@@ -13,11 +14,14 @@ strategy's figures, and its trades, read when a strategy is opened; board.py wri
     held        the most margin at one moment: positions held together add up, a closed one gives its margin back first
     fall        the deepest fall of the running total of closed trades, in the order they closed
 """
+import one_lot_india
+
 # what one lot is, in the record's own units
 LOTS = {"crypto": {"BTCUSD": 0.001, "BTC_SPOT": 0.001, "ETHUSD": 0.01, "BTC_OPT": 1.0},
-        "gold": {"XAUTUSD": 0.001, "XAUUSD": 0.001, "XAUT_OPT": 1.0}}      # XAUUSD: the older strategies' name for the same Delta XAUTUSD prices
+        "gold": {"XAUTUSD": 0.001, "XAUUSD": 0.001, "XAUT_OPT": 1.0},
+        "in_options": {one_lot_india.MKT: 1.0}}      # XAUUSD: the older strategies' name for the same Delta XAUTUSD prices
 LOT = {m: x for s in LOTS.values() for m, x in s.items()}
-OPTIONS = ("BTC_OPT", "XAUT_OPT")
+OPTIONS = ("BTC_OPT", "XAUT_OPT", one_lot_india.MKT)
 OZ = 0.001                    # the gold option buyers (GOB, GR70 ...) are recorded per ounce, without a margin of their own: a lot is 0.001 of it
 IN_PRICE = {"XAUTUSD": (-0.15e-4, 0.95e-4), "XAUUSD": (-0.15e-4, 0.95e-4)}      # the slippage a price holds, as a share of the entry; see gross_of
 LEVERAGE = 10
@@ -46,6 +50,8 @@ def gross_of(t):
 
 
 def margin_of(t):
+    if t["mkt"] == one_lot_india.MKT:
+        return t["margin_unit"]                      # nothing for a leg whose money stands on another leg of its combination
     if t["mkt"] in OPTIONS:
         return float(t.get("margin_unit") or t["entry"] * lot_of(t))
     return t["entry"] * LOT[t["mkt"]] / LEVERAGE
@@ -97,15 +103,17 @@ def num(x):
     return round(x, 6) if isinstance(x, float) else x
 
 
-def line(t):
-    return [num(t.get(k)) for k in SHOW] + [num(net_of(t))]
+def line(t, show=SHOW):
+    return [num(t.get(k)) for k in show] + [num(net_of(t))]
 
 
 def one_lot(status, read, memory, at=0, seg="crypto"):
     """(the figures' file, the trades' file, what the next run keeps). `read(ids)`: the records of those accounts. An account is read again when its book says another
     number of trades than the last run saw, holds a position (its open result moves) or has a trade that is not final; the desk writes
     its trades before its figures, so a book whose records do not match the board yet keeps what the last run made of it."""
-    books = {(i, b["mkt"]): b for i, bs in (status.get("books") or {}).items() for b in bs if b.get("segment") == seg and b["mkt"] in LOTS[seg]}
+    india = seg == "in_options"
+    show = (*SHOW, "lots") if india else SHOW
+    books = {(i, b["mkt"]): b for i, bs in (status.get("books") or {}).items() for b in bs if b.get("segment") == seg and (india or b["mkt"] in LOTS[seg])}
     old = {tuple(k.split("|", 1)): v for k, v in (memory.get("books") or {}).items()}
 
     def sign(b):
@@ -113,8 +121,9 @@ def one_lot(status, read, memory, at=0, seg="crypto"):
 
     todo = {k for k, b in books.items() if k not in old or old[k]["sign"] != sign(b) or b.get("open") or any(d[3] for d in old[k]["days"].values())}
     got = {}
-    for t in read(sorted({i for i, _ in todo})) if todo else ():
-        k = (t["acct"], t["mkt"])
+    found = read(sorted({i for i, _ in todo})) if todo else ()
+    for t in one_lot_india.records(found, set(status.get("as_option") or [])) if india else found:
+        k = (t["acct"], t.get("shown") or t["mkt"])
         if k in todo and not t.get("skip"):
             got.setdefault(k, []).append(t)
     keep, off = {}, []
@@ -130,16 +139,16 @@ def one_lot(status, read, memory, at=0, seg="crypto"):
                 keep[k] = old[k]
                 continue
         keep[k] = {"sign": sign(b), "f": [num(f[x]) for x in KEYS], "days": {d: [num(v[0]), v[1], v[2], v[3]] for d, v in f["days"].items()},
-                   "on": [line(t) for t in ts if t.get("open")],
-                   "done": [line(t) for t in sorted((t for t in ts if not t.get("open")), key=lambda t: -(t.get("exit_t") or 0))],
+                   "on": [line(t, show) for t in ts if t.get("open")],
+                   "done": [line(t, show) for t in sorted((t for t in ts if not t.get("open")), key=lambda t: -(t.get("exit_t") or 0))],
                    "fx": max(((t["entry_t"], t["rate"]) for t in ts if t.get("rate")), default=None)}
     fx = max((tuple(v["fx"]) for v in keep.values() if v.get("fx")), default=(0, None))[1]
     dates = sorted({d for v in keep.values() for d in v["days"]})
     place = {d: n for n, d in enumerate(dates)}
     exit_at = SHOW.index("exit_t") + 1
-    out = {"v": 1, "at": int(at), "fx": fx, "lev": LEVERAGE, "keys": KEYS, "dates": dates, "off": off,
+    out = {"v": 1, "at": int(at), "fx": fx, "lev": 1 if india else LEVERAGE, "keys": KEYS, "dates": dates, "off": off,
            "rows": [["|".join(k), *v["f"], [x for d, p in sorted(v["days"].items()) for x in (place[d], *p)]] for k, v in keep.items()],
-           "show": ["key", *SHOW, "net"], "open": [["|".join(k), *x] for k, v in keep.items() for x in v["on"]],
+           "show": ["key", *show, "net"], "open": [["|".join(k), *x] for k, v in keep.items() for x in v["on"]],
            "closed": sorted((["|".join(k), *x] for k, v in keep.items() for x in v["done"][:NEWEST]), key=lambda x: -(x[exit_at] or 0))[:400]}
-    trades = {"v": 1, "at": int(at), "show": [*SHOW, "net"], "books": {"|".join(k): [v["on"], v["done"]] for k, v in keep.items()}}
+    trades = {"v": 1, "at": int(at), "show": [*show, "net"], "books": {"|".join(k): [v["on"], v["done"]] for k, v in keep.items()}}
     return out, trades, {"books": {"|".join(k): v for k, v in keep.items()}}
