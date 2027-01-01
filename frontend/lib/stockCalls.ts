@@ -2,10 +2,11 @@
 //
 // Three sources:
 //   1. /stock-calls/2026.json           every call of 1 January to 24 December 2026, worked out afterwards with the same rules (a fixed file)
-//   2. /api/premium-paper/summary       status.stock_calls: what the server's evening job adds since then (new calls, and how the open ones went on)
+//   2. the paper desk's status          its part stock_calls (boardPack.ts deskPart): what the server's evening job adds since then (new calls, and how the open ones went on)
 //   3. /api/screener/momentum           prices of the Nifty 500 shares during the day; for every other share the last closing price is shown
 // Candles: /stock-calls/2026-candles.json for finished calls of 2026 (read only when a call is opened), status.stock_calls.k for the others.
 
+import { deskPart } from "../app/premium-strategies/boardPack";
 import { apiFetch } from "./api";
 
 export type Horizon = "long" | "short" | "swing";
@@ -68,7 +69,7 @@ export function loadFixed(): Promise<Fixed> {
   return fixedOnce;
 }
 export async function loadLive(): Promise<Live | null> {
-  const s = (await apiFetch("/api/premium-paper/summary"))?.status?.stock_calls;
+  const s = await deskPart("stock_calls");
   return s?.data?.gz ? { ...(await unzip<Live>(s.data)), checked: s.checked, problem: s.problem } : null;
 }
 /** Prices during the day. Only the Nifty 500 is there; without an answer the page simply shows the last closing prices. */

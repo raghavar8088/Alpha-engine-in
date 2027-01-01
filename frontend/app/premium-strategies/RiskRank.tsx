@@ -39,9 +39,10 @@ function inputOf(s: RiskSpec, data: DbdTrade[] | undefined, status: Summary["sta
     // the same sums, already made by day (boardPack.ts)
     let n = 0, win = 0, gw = 0, gl = 0, realised = 0;
     for (const d of ready) { n += d.trades; win += d.wins; gw += d.won; gl += d.lost; realised += d.pnl; }
-    const unrealised = s.book?.unrealised ?? 0, net = s.book?.pnl ?? realised + unrealised;
+    const unrealised = s.mkt ? s.book?.unrealised ?? 0 : a.unrealised, net = s.mkt ? s.book?.pnl ?? realised + unrealised : a.equity - a.capital;
     return { id: s.key, capital, net, realised, unrealised, closed: n, wins: win, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null,
-      days: ready.map((d) => ({ date: d.date, pnl: d.pnl })), sessions, overLimit, reconciled: Math.abs(realised - (net - unrealised)) <= 1, equityOk, feedStale };
+      days: ready.map((d) => ({ date: d.date, pnl: d.pnl })), sessions, overLimit,
+      reconciled: Math.abs(realised - (s.mkt ? net - unrealised : a.realised)) <= 1, equityOk, feedStale };
   }
   // every row from its trades (this market's, or all of the account's), each counted on its own session date
   {

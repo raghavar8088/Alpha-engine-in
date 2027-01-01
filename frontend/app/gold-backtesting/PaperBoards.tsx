@@ -156,7 +156,7 @@ function Compare({ summary, index }: { summary: Summary; index: GbIndex }) {
 }
 
 export default function PaperBoards({ index, start }: { index: GbIndex | null; start?: PaperStudy }) {
-  const { summary, error } = usePaperSummary();
+  const { summary, error } = usePaperSummary("gold");
   return <Boards index={index} start={start} summary={summary} error={error} home={<>the same accounts as on <Link href="/premium-strategies" prefetch={false}>Premium Strategies › Gold</Link></>} />;
 }
 

@@ -1,5 +1,6 @@
 """Writes the ready-made files of the Premium Strategies page (pack.py), one a market tab, into the folder the app already serves the
-studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026).
+studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026). Two parts of the desk's
+status that pages of their own show go into files of their own: o_t994 the stock trade calls, o_t995 the all-time-high shares (1 Jan 2027).
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
@@ -17,6 +18,7 @@ import time
 import pack
 
 NAME = {"indian": "o_t990", "crypto": "o_t991", "gold": "o_t992", "global": "o_t993"}
+PART = {"stock_calls": "o_t994", "ath_stocks": "o_t995"}          # pack.OTHER_MODULES: the pages read only this (boardPack.ts deskPart)
 MEMORY = "fast_board_memory.json.gz"                 # not a name the app hands out
 TRIES, PAUSE = 9, 5
 FIELDS = {"_id": 0, "acct": 1, "mkt": 1, "date": 1, "pnl": 1, "open": 1, "skip": 1, "sealed": 1}
@@ -114,11 +116,17 @@ def run(db, out, full=False, now=time.time, wait=time.sleep):
     if not accounts or not status.get("books"):
         raise SystemExit("the desk's records are empty: the last files stay as they are")
     size = {}
-    for tab, name in NAME.items():
-        raw = json.dumps(pack.pack(tab, accounts, status, days, now()), separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=text)
+
+    def put(what, name, x):
+        raw = json.dumps(x, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=text)
         z = gzip.compress(raw.encode("utf-8"), 6)
         write(os.path.join(out, f"{name}.bin"), z)
-        size[tab] = len(z) // 1000
+        size[what] = len(z) // 1000
+
+    for tab, name in NAME.items():
+        put(tab, name, pack.pack(tab, accounts, status, days, now()))
+    for key, name in PART.items():
+        put(key, name, {"v": 1, "at": int(now()), "part": status.get(key)})
     keep = {"opt": sorted(status.get("as_option") or []), "off": off, "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
     write(os.path.join(out, MEMORY), gzip.compress(json.dumps(keep, separators=(",", ":"), default=text).encode("utf-8"), 1))
     return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {len(off)}, KB {size}, {now() - t0:.1f} s"

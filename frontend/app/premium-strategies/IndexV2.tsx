@@ -675,7 +675,7 @@ export default function IndexV2({ summary, error, inModule = false }: { summary:
 /** Index Option Buying → Version 2: the same board and accounts, with its own read of the paper desk. The board's table
  *  and chip styles live on the Premium Strategies page, so this tab brings its own copy (PsBoardStyles). */
 export function IndexV2Module() {
-  const { summary, error } = usePaperSummary();
+  const { summary, error } = usePaperSummary("indian");
   return (
     <div className="ps-page">
       <PsBoardStyles />

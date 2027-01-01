@@ -332,7 +332,9 @@ Twenty more paper accounts, BT425-01 to BT425-20, made in the same way: the code
 
 The Premium Strategies page used to read every account of the desk and then, for the Rank and the day boxes, the trades of every strategy one by one: 1,854 requests on one tab.
 `board.py` adds those trades up by day once for everybody and writes one gzipped file per market tab (Indian, Crypto, Gold, Forex & US), `o_t990.bin` to `o_t993.bin`, into the
-folder `/api/premium-paper/live-versions` serves. It only reads the desk's records.
+folder `/api/premium-paper/live-versions` serves. It only reads the desk's records. The modules that show a part of this desk (BTC Top Grades, Top Grade NIFTY, Steady NIFTY,
+Gold Backtesting, the Version 2 pages) read their market's file, the All accounts tab all four. Two pages that show one evening job's part of the desk's status have it in a file
+of its own: `o_t994.bin` the stock trade calls, `o_t995.bin` the all-time-high shares.
 
 - **How it runs.** `board.sh` from the server's crontab (`board.cron`): every two minutes, and once a night from all the trades again. One run takes one to six seconds in a small
   container with limits. Between two runs it reads only the trades of the accounts that changed. When an account's days do not add up to its result, the desk is in the middle of a

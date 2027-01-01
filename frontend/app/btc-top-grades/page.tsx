@@ -5,6 +5,6 @@ import { usePaperSummary } from "../premium-strategies/PaperDesk";
 import BtcTopGrades from "./BtcTopGrades";
 
 export default function BtcTopGradesPage() {
-  const { summary, error } = usePaperSummary();
+  const { summary, error } = usePaperSummary("crypto");
   return <BtcTopGrades summary={summary} error={error} />;
 }

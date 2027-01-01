@@ -7,7 +7,7 @@ import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { asShown, setAsOption } from "./asOption";
-import { PACK_TABS, loadPack, packAhead, packGood, packKept, packLate, packNow, packShown, type Pack, type PackTab } from "./boardPack";
+import { PACK_TABS, loadPack, packAhead, packGood, packKept, packLate, packNow, packShown, packedDays, type BoardTab, type Pack } from "./boardPack";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import GroupDays, { type GroupMember } from "./GroupDays";
@@ -19,6 +19,7 @@ import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayCells, DayLegend } from "./dailyStrip";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import { DeltaSubDeskTags, useSubDeskTags } from "../../components/DeltaSubDeskTag";
+import { useDrawnRows } from "../../components/leaderboard/lbRows";
 import { GR246, GR246_NAME } from "./goldOptionR246Start";
 import { GR266, GR266_NAME } from "./goldOptionR266Start";
 import { GR70, GR70_NAME } from "./goldOptionR70Start";
@@ -122,11 +123,12 @@ SOURCE_LABEL.btc_futures_top20_all = "Top 20 BTC Futures, 2,000 rounds";      //
 for (const s of FUT_SETS) SOURCE_LABEL[s.source] = `Top 20 BTC Futures, ${s.rounds} rounds`;      // btcFuturesSets.ts
 
 /** The accounts, kept fresh for the whole page. An empty desk and an unreachable desk must not look the same. */
-/** `tab`: a market tab's board, read from its one ready-made file (boardPack.ts); null: the page's other tabs, which need the whole desk. */
-export function usePaperSummary(tab?: PackTab | null): { summary: Summary | null; error: string | null; keptAt?: number } {
+/** `tab`: the market whose accounts the page shows, read from its one ready-made file (boardPack.ts); "all": every market's, from the four
+ *  files; nothing: the desk's whole answer. `ahead`: the other markets' files too, a moment later (a page with a tab for each). */
+export function usePaperSummary(tab?: BoardTab, ahead = false): { summary: Summary | null; error: string | null; keptAt?: number } {
   const [summary, setSummary] = useState<Summary | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [board, setBoard] = useState<{ tab: PackTab; pack: Pack; late: boolean } | null>(null);
+  const [board, setBoard] = useState<{ tab: BoardTab; pack: Pack; late: boolean } | null>(null);
   const [direct, setDirect] = useState(false);       // there is no file, or its job has stopped: the desk itself is read, as before
   const useFile = !!tab && !direct;
   useEffect(() => {
@@ -153,13 +155,13 @@ export function usePaperSummary(tab?: PackTab | null): { summary: Summary | null
       }
     };
     void read().then(() => {      // the other tabs open at once too: their files are read ahead when this one is on the screen
-      if (live && packNow(tab)) later = window.setTimeout(() => { for (const t of PACK_TABS) if (t !== tab) void packAhead(t).catch(() => undefined); }, 2500);
+      if (ahead && live && packNow(tab)) later = window.setTimeout(() => { for (const t of PACK_TABS) if (t !== tab) void packAhead(t).catch(() => undefined); }, 2500);
     });
     const again = () => { if (!document.hidden && Date.now() - asked > POLL_MS - 5000) void read(); };
     const t = setInterval(again, POLL_MS);
     document.addEventListener("visibilitychange", again);
     return () => { live = false; clearInterval(t); window.clearTimeout(later); document.removeEventListener("visibilitychange", again); };
-  }, [tab]);
+  }, [tab, ahead]);
   const load = useCallback(async () => {
     try {
       const s = (await apiFetch("/api/premium-paper/summary")) as Summary;
@@ -271,7 +273,7 @@ function AccountDetail({ a }: { a: Account }) {
   };
   if (error) return <p className="ps-foot ps-neg">{error}</p>;
   if (!detail) return <p className="ps-foot">Loading this account…</p>;
-  const skipped = Object.entries(a.skipped || {});
+  const skipped = Object.entries(a.skipped || {}), by = detail.by_market ?? [];
   return (
     <div className="pd-detail">
       {detail.leverage != null && (
@@ -295,8 +297,8 @@ function AccountDetail({ a }: { a: Account }) {
           <table className="ps-table">
             <thead><tr><th>Market</th><th>Trades</th><th>P&amp;L</th></tr></thead>
             <tbody>
-              {a.by_market.length === 0 && <tr><td colSpan={3} className="ps-faint">No trades yet on {a.markets.join(", ")}.</td></tr>}
-              {a.by_market.map((m) => (
+              {by.length === 0 && <tr><td colSpan={3} className="ps-faint">No trades yet on {a.markets.join(", ")}.</td></tr>}
+              {by.map((m) => (
                 <tr key={m.market}><td className="ps-name">{m.market}</td><td>{m.trades}</td><td className={tone(m.pnl)}>{inr(m.pnl)}</td></tr>
               ))}
             </tbody>
@@ -398,8 +400,9 @@ export default function PaperDesk({ summary, error, noOpen }: {
   const board = risk.board;
   const ranked = useMemo(() => sortByRisk(rows, board, (a) => a.id), [rows, board]);
   // The desk's daily performance (5 Dec 2026): every account shown (the source chip's), all its markets, added up
-  const members = useMemo<GroupMember[]>(() => rows.map((a) => ({ trades: risk.data?.get(a.id), mkt: null, capital: a.capital || 1000000 })),
+  const members = useMemo<GroupMember[]>(() => rows.map((a) => ({ trades: risk.data?.get(a.id), days: packedDays(a.id, null), mkt: null, capital: a.capital || 1000000 })),
     [rows, risk.data]);
+  const draw = useDrawnRows(ranked.length, source);      // the first ones, the rest as you scroll (lbRows.ts)
   const start = summary?.status?.paper_start;
   const traded = accounts.filter((a) => a.closed + a.open > 0);
   const green = traded.filter((a) => a.equity > a.capital).length;
@@ -463,12 +466,12 @@ export default function PaperDesk({ summary, error, noOpen }: {
         <RiskRankNote board={board} loaded={risk.loaded} total={risk.total} failed={risk.failed}
           scope={source === "all" ? "against every account on the desk (all markets together; each market tab ranks within one market)" : `against the other ${SOURCE_LABEL[source] ?? source} accounts`} />
         <ScrollBox className="ps-scroll">
-          <table className="ps-table pd-table">
+          <table className="ps-table pd-table" {...draw.table}>
             <thead>
               <tr><RiskRankTh /><th>Strategy</th><th>Markets</th><th title="The strategy's own paper account">Capital</th><th>Equity</th><th>P&amp;L</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th><th title="One box per day this strategy closed a trade: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th><th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th><th>Today</th><th>Trades</th><th>Win rate</th><th>Max drawdown</th><th>Open</th></tr>
             </thead>
             <tbody>
-              {ranked.flatMap((a) => {
+              {ranked.slice(0, draw.n).flatMap((a) => {
                 const pnl = a.equity - a.capital;
                 const isOpen = openId === a.id;
                 return [
@@ -512,6 +515,7 @@ export default function PaperDesk({ summary, error, noOpen }: {
             </tbody>
           </table>
         </ScrollBox>
+        {draw.more && <p className="ps-foot" ref={draw.end}>{draw.all ? "More accounts follow as you scroll. " : `${draw.n} of ${ranked.length} accounts drawn; the next ones follow as you scroll. `}<button className="ps-chip" onClick={draw.showAll}>Show all</button></p>}
         <p className="ps-foot"><DayLegend /></p>
         <p className="ps-foot">
           Today&apos;s figures are provisional until the session&apos;s bars are final; trades are then sealed and never rewritten. Dollar markets are converted to rupees at the entry date&apos;s rate.

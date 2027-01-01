@@ -93,6 +93,15 @@ def test_what_a_file_holds(tmp_path):
     assert not [f for f in os.listdir(tmp_path) if f.endswith(".tmp")]
 
 
+def test_the_parts_that_pages_of_their_own_read(tmp_path):
+    d = Desk()
+    d.status["stock_calls"] = {"data": {"gz": "H4sI"}, "checked": "2026-12-31", "problem": None}
+    go(d, tmp_path)
+    assert read(tmp_path, "o_t994") == {"v": 1, "at": 1000, "part": d.status["stock_calls"]}
+    assert read(tmp_path, "o_t995") == {"v": 1, "at": 1000, "part": None}            # the desk has none yet
+    assert "stock_calls" not in read(tmp_path, "o_t990")["status"] and set(board.PART) == set(pack.OTHER_MODULES)
+
+
 def test_only_changed_accounts_are_read_again(tmp_path):
     d = Desk()
     go(d, tmp_path)
@@ -210,5 +219,6 @@ def test_a_broken_memory_is_a_full_read(tmp_path):
 def test_names_the_app_hands_out():
     import re
     ok = re.compile(r"(?:status|[ov]_(?:now|hist|t[0-9]{1,3}))\.bin")      # backend/app/api/routes/premium_paper.py _VERSIONS_FILE
-    assert all(ok.fullmatch(f"{n}.bin") for n in board.NAME.values()) and not ok.fullmatch(board.MEMORY)
+    names = [*board.NAME.values(), *board.PART.values()]
+    assert all(ok.fullmatch(f"{n}.bin") for n in names) and len(set(names)) == len(names) and not ok.fullmatch(board.MEMORY)
     assert set(board.NAME) == set(pack.TABS)

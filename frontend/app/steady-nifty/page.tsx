@@ -14,7 +14,7 @@ import Note from "./Note";
 const Backtest = dynamic(() => import("./Backtest"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the backtest…</p> });
 
 export default function SteadyNiftyPage() {
-  const { summary, error } = usePaperSummary();
+  const { summary, error } = usePaperSummary("indian");
   return (
     <PremiumBoardLayout.Provider value={true}>
       <div className="ps-page">

@@ -38,7 +38,7 @@ import { GR70, GR70_NAME } from "./goldOptionR70Start";
 import { GOB, GOB20, GOB20_IDS, GOB20_NAME } from "./goldOptionTop50Start";
 import { HGG } from "./highGradeGoldData";
 import dynamic from "next/dynamic";
-import { EARLY, type PackTab } from "./boardPack";
+import { EARLY, type BoardTab } from "./boardPack";
 // The YouTube 50 view loads its data (rules and five-year backtests) only when its chip is opened.
 const Gold50 = dynamic(() => import("./Gold50"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 50 strategies…</p> });
 const Gold100 = dynamic(() => import("./Gold100"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the YouTube 100 strategies…</p> });
@@ -252,9 +252,9 @@ export default function PremiumStrategiesPage() {
   };
   const [tradeFilter, setTradeFilter] = useState<string>("ALL");
   const [libSource, setLibSource] = useState<string>("all");
-  // a market tab reads its one ready-made file; the 100-channel Indian list spans every market, so it reads the whole desk, as the other tabs do
-  const fileTab: PackTab | null = tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : null;
-  const { summary, error, keptAt } = usePaperSummary(fileTab);
+  // a market tab reads its one ready-made file; the 100-channel Indian list spans every market, so it reads all four, as the other tabs do
+  const fileTab: BoardTab = tab === "crypto" || tab === "gold" || tab === "global" || (tab === "indian" && indianView !== "india2") ? tab : "all";
+  const { summary, error, keptAt } = usePaperSummary(fileTab, true);
   const iv2Count = (summary?.accounts ?? []).filter((a) => a.source === "youtube_index_v2").length;
   const hgCount = (summary?.accounts ?? []).filter((a) => a.source === HG).length;
   const sitCount = (summary?.accounts ?? []).filter((a) => a.source === SIT).length;

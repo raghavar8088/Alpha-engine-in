@@ -1,11 +1,12 @@
 // All time high stocks trading (27 Dec 2026, the owner's ask): the data of the second tab of /premium-stock-calls. PAPER ONLY, nothing here can place an order.
 //
-// One source: /api/premium-paper/summary, status.ath_stocks:
+// One source: the paper desk's status, its part ath_stocks (boardPack.ts deskPart):
 //   list   every share of NSE's main board within 5% of its all-time high, with the app's three ratings; closing prices in the evening, NSE's prices every 10 minutes during the day
 //   sig    paper swing signals of five all-time-high strategies, made by the server every evening by fixed rules
 // The all-time highs are worked out by the server from the traded highs since the share was listed, corrected for splits and bonus issues.
 // /api/fundamentals/nse-ratings/stock/{symbol} is asked only when one share is opened.
 
+import { deskPart } from "../app/premium-strategies/boardPack";
 import { apiFetch, type GradeKey } from "./api";
 import { COST, day, month, unpack, unzip, type Call, type CallEvent, type CallState, type Packed, type Quotes, type Series } from "./stockCalls";
 
@@ -65,7 +66,7 @@ async function open<T>(what: string, p: Packed): Promise<T> {
 const sector = (s: string | undefined) => (s && s !== "Unclassified" ? s : "");  // the ratings know no sector for the newest listings
 /** null: the server has not sent this part yet. */
 export async function loadAth(): Promise<Ath | null> {
-  const a = (await apiFetch("/api/premium-paper/summary"))?.status?.ath_stocks;
+  const a = await deskPart("ath_stocks");
   if (!a?.list?.gz || !a?.sig?.gz) return null;
   const [L, S] = await Promise.all([open<RawList>("list", a.list), open<RawSignals>("sig", a.sig)]);
   const shares = L.rows.map((r) => {

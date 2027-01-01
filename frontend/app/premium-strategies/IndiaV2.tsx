@@ -560,6 +560,6 @@ export default function IndiaV2({ summary, error, modules }: { summary: Summary 
 
 /** A module page's "Version 2" tab: reads the paper desk itself (the module pages do not poll it). */
 export function IndiaV2Tab({ modules }: { modules: string[] }) {
-  const { summary, error } = usePaperSummary();
+  const { summary, error } = usePaperSummary(modules.includes("gold-desk") ? "gold" : "indian");      // the market its board shows (Segments above)
   return <IndiaV2 summary={summary} error={error} modules={modules} />;
 }

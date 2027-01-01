@@ -18,7 +18,7 @@ import PsBoardStyles from "../../premium-strategies/PsBoardStyles";   // the boa
 const GoldScalp = dynamic(() => import("../../premium-strategies/GoldScalp"), { ssr: false, loading: () => <p style={{ color: "var(--text-muted)", fontSize: 12 }}>Loading the gold scalping list…</p> });
 
 function GoldScalpView() {
-  const { summary, error } = usePaperSummary();
+  const { summary, error } = usePaperSummary("gold");
   return (
     <>
       <Segments market="gold" summary={summary} error={error} lockStudy="youtube_gold_scalp" />
