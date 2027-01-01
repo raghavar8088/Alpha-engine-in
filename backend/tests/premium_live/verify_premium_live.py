@@ -403,7 +403,10 @@ def fresh(mode="live", btc=69000.0, gold=3885.0, follow=True):
                          live_pset01_state=Coll("ss5"), live_pset01_trades=Coll("st5"),   # Premium Strategies Set 01 (5 Dec)
                          live_pgset01_state=Coll("gs6"), live_pgset01_trades=Coll("gt6"),  # its gold book (5 Dec, night)
                          live_pcdesk_state=Coll("ps7"), live_pcdesk_trades=Coll("pt7"),   # the two sub-account desks
-                         live_pgdesk_state=Coll("gs8"), live_pgdesk_trades=Coll("gt8"))   # (8 Dec 2026)
+                         live_pgdesk_state=Coll("gs8"), live_pgdesk_trades=Coll("gt8"),   # (8 Dec 2026)
+                         live_tgcrypto_state=Coll("ts9"), live_tgcrypto_trades=Coll("tt9"),   # the two Telegram desks
+                         live_tggold_state=Coll("ts10"), live_tggold_trades=Coll("tt10"),     # (1 Jan 2027) and what
+                         tg_live_signals=Coll("sg"), tg_live_meta=Coll("sm"))                 # their reader writes
     db.premium_meta.docs.append({"_id": "status", "segments_at": datetime.fromtimestamp(CLOCK[0], UTC).isoformat()})
     M._db = lambda: db
     # the Gold Desk (the gold desk's second source, 18 Nov): empty and running, unless section 31 says otherwise
@@ -1187,7 +1190,7 @@ async def main():
           "book from 28 Nov, the two Premium Strategies Set 01 books from 5 Dec and the two sub-account desks from 8 "
           "Dec)",
           set(r) == {"gold", "crypto", "premium_gold", "premium_btc", "premium_set01", "premium_gold_set01",
-                     "premium_crypto_desk", "premium_gold_desk"}, r)
+                     "premium_crypto_desk", "premium_gold_desk", "tg_crypto", "tg_gold"}, r)
     held = paper(db, "TH-01", "BTCUSD", 1, 69000.0, 68650.0, None)
     heartbeat(db)
     await SW.gated(M.MODULE, M.cycle)
@@ -2344,7 +2347,8 @@ async def main():
           and pg.cid_salt != "" and M.DESKS["gold"].cid_salt == M.DESKS["crypto"].cid_salt == ""
           and [k for k, d in M.DESKS.items() if not d.account] == ["gold", "crypto", "premium_gold", "premium_btc", "premium_set01", "premium_gold_set01"]
           and {k: d.account for k, d in M.DESKS.items() if d.account} == {"premium_crypto_desk": "crypto_sub",
-                                                                         "premium_gold_desk": "gold_sub"},
+                                                                         "premium_gold_desk": "gold_sub",
+                                                                         "tg_crypto": "crypto_sub", "tg_gold": "gold_sub"},
           [p.template for p in pg.picks])
     rec40 = {p.acct: (p.trades, p.sum_r, p.t, p.win) for p in pg.picks}
     check("records at 20:30 IST 24 Nov by the H1 method (re-proven on three frozen H1 records before they were read)",
@@ -3757,7 +3761,8 @@ async def main():
     check("52: the other desks unchanged and first (this book last): their pick counts and order-id salts as before, and "
           "XAUTUSD's safety-stop owner still the gold desk",
           list(M.DESKS) == ["gold", "crypto", "premium_gold", "premium_btc", "premium_set01", "premium_gold_set01",
-                            "premium_crypto_desk", "premium_gold_desk"]      # 8 Dec 2026: the sub-account desks LAST
+                            "premium_crypto_desk", "premium_gold_desk",      # 8 Dec 2026: the sub-account desks LAST
+                            "tg_crypto", "tg_gold"]                          # 1 Jan 2027: the two Telegram desks after them
           and [len(M.DESKS[k].picks) for k in list(M.DESKS)[:5]] == [344, 32, 6, 7, 4]
           and [M.DESKS[k].cid_salt for k in list(M.DESKS)[:5]] == ["", "", "pgold|", "pbtc|", "pset01|"]
           and M._owner("XAUTUSD") == "gold",
@@ -4133,7 +4138,7 @@ async def main():
     check("57: every book's own figures added up (the page's all-desks boxes) count each real trade once - 4 closed, "
           "+1.80, today +1.90, 1 open - while the two sets' strategy-level figures added up would count the shared "
           "TF-01 and TC-11 trades twice (+2.90)",
-          len(all57) == len(M.DESKS) == 8 and own57 == (4, 1.8, 1.9, 1)
+          len(all57) == len(M.DESKS) == 10 and own57 == (4, 1.8, 1.9, 1)
           and round(gl["totals"]["pnl_usd"] + sl["totals"]["pnl_usd"], 4) == 2.9, own57)
     c57 = next(x for x in all57 if x["desk"] == "crypto")
     cl = c57.get("strategy_level") or {}
@@ -4166,7 +4171,8 @@ async def main():
           {p.acct: (p.trades, p.sum_r, p.t, p.win, p.backtest) for p in gs58.picks[20:]})
     check("58: neither is on any other desk; every other desk keeps its strategies",
           not any(k in d.pick for k in new58 for n, d in M.DESKS.items() if n != "premium_gold_set01")
-          and [len(d.picks) for d in M.DESKS.values()] == [344, 32, 6, 7, 4, 22, 6, 12],   # 12: TNU-02 (a6b0f83a)
+          and [len(d.picks) for d in M.DESKS.values()] == [344, 32, 6, 7, 4, 22, 6, 12, 0, 0],   # 12: TNU-02 (a6b0f83a);
+          #                                                 the two Telegram desks start empty (1 Jan 2027)
           [len(d.picks) for d in M.DESKS.values()])
     db = fresh()
     for coll in (db.live_delta_state, db.live_crypto_state):

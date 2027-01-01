@@ -353,7 +353,7 @@ async def main():
                         r"unproven|of|its|the|these|them)\s+)*(?:strateg|templates|picks|rows|lose\b|earn\b|were never)", re.I)
     fixed = {k: " ".join(d.notes) for k, d in V._REAL_DESKS.items()}
     bad = {k: [n for n in names if word(n, t)] + [m.group() for m in counts.finditer(t)] for k, t in fixed.items()}
-    check("the fixed notes name no strategy and count none, on any of the desks", len(fixed) == 8
+    check("the fixed notes name no strategy and count none, on any of the desks", len(fixed) == 10
           and not any(bad.values()) and counts.search("the 210 Factory strategies") and counts.search("Forty-six lose in")
           and counts.search("twenty gold strategies"), {k: v for k, v in bad.items() if v})
     s = await M.status("crypto")

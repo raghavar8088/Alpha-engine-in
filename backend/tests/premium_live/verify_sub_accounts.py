@@ -161,8 +161,9 @@ async def main():
 
     section("S1. The registry: two desks on sub-accounts of their own, last, with the owner's lists; the six as before")
     pc, pg = M.DESKS["premium_crypto_desk"], M.DESKS["premium_gold_desk"]
-    check("the two desks come LAST, after the six on the original account, in their order",
-          list(M.DESKS) == SIX + ["premium_crypto_desk", "premium_gold_desk"], list(M.DESKS))
+    check("the two desks come after the six on the original account, in their order; only the two Telegram desks of 1 Jan "
+          "2027 (verify_telegram_desks.py) come after them",
+          list(M.DESKS) == SIX + ["premium_crypto_desk", "premium_gold_desk", "tg_crypto", "tg_gold"], list(M.DESKS))
     check("their titles are the tabs' names", (pc.title, pg.title) == ("Premium Crypto Desk", "Premium Gold Desk"))
     def same(desk, src, books, part=slice(None)):  # the other desk's own picks, unchanged but for an explicit pick time
         d, s = M.DESKS[desk], M.DESKS[src]
@@ -203,8 +204,9 @@ async def main():
           (M._owner("XAUTUSD"), M._owner("BTCUSD")) == ("gold", "crypto"))
     with M._use("premium_gold_desk"):
         peers_g = [d.key for d in M._peers()]
-    check("the original account's desks: the six, and only they; a sub-account's: its own desk",
-          [d.key for d in M._peers()] == SIX and peers_g == ["premium_gold_desk"], peers_g)
+    check("the original account's desks: the six, and only they; a sub-account's: its own desk, and since 1 Jan 2027 the "
+          "Telegram desk of its market after it",
+          [d.key for d in M._peers()] == SIX and peers_g == ["premium_gold_desk", "tg_gold"], peers_g)
     check("the module's client is one a Delta account; the original account's is the original client (no key file)",
           isinstance(ROUTER, M._AccountClient) and M._client("") is not None
           and getattr(M._client(""), "_secrets_file", "x") is None)

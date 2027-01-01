@@ -441,6 +441,15 @@ that no desk had ever listed was refused. It now takes any of the 546 on a gold 
 ("SF0023|XAUTUSD"): the pick every other Factory strategy is (GOLD_SF, its template its id), its name the Factory
 catalogue's, its record its own closed tab positions now (_sf_new). The rest is every page-added strategy's: the words, ON at
 one lot, the desk's lock, kept over a restart, remove_pick. No strategy joins a desk by itself.
+
+1 JAN 2027: DELTA LIVE TELEGRAM TRADING (the owner: the signals of the Telegram channels they add, as real positions; two
+desks, crypto on the Premium Crypto Desk's sub-account and gold on the Premium Gold Desk's). Two more desks, LAST in DESKS,
+OFF at first and empty: "tg_crypto" and "tg_gold". A channel stands where the others have a strategy (src TELEGRAM); its
+signals come from telegram_delta.py (papers), each target of a signal its own trade. Everything else is the engine's as it
+is. What only these two desks have: the crypto desk's products follow its signals' coins (Desk.coins); a signal is taken
+within 10 minutes of its entry price or left, never past half way to its first target, never across a wide spread; a stop
+is pulled in further on a coin Delta would liquidate earlier; a stop-limit the price jumped past is closed at the market on
+every coin; a silent signal reader closes nothing. No other desk's rules, trades or order ids change.
 """
 
 from __future__ import annotations
@@ -461,6 +470,7 @@ from datetime import datetime, timedelta, timezone
 from statistics import NormalDist
 
 from app.services import delta_rest as DR
+from app.services import telegram_delta as TG
 from app.services.delta_rest import Delta, DeltaError, Product, fmt_tick
 
 logger = logging.getLogger("premium_live")
@@ -593,6 +603,7 @@ NEW_PICKED_AT_8 = "2026-11-28T00:40:00+05:30"  # every other Premium gold book (
 NEW_PICKED_AT_9 = "2026-12-05T17:30:00+05:30"  # Premium Strategies Set 01 (the owner's 5 Dec screenshots): their records as of this time
 NEW_PICKED_AT_10 = "2026-12-05T22:30:00+05:30"  # the gold desk's own Set 01 (5 Dec, night): its twenty records then
 NEW_PICKED_AT_11 = "2026-12-09T23:45:00+05:30"  # two more on the gold Set 01 (9 Dec, night): their records then
+TG_PICKED_AT = "2027-01-01T10:00:00+05:30"     # the two Telegram desks (1 Jan 2027): each channel has its own added_at
 CONFIRM = "REAL MONEY"
 # 8 Dec 2026: the Delta accounts the desks trade (see the module docstring). "" is the account every desk traded until
 # then (a sub-account since 5 Dec: its keys in delta_rest's SECRETS_FILE, or the environment); each other
@@ -1683,6 +1694,7 @@ class Desk:
     cid_salt: str = ""              # hashed into its client order ids: a desk copying another's paper trades needs one
     history_from: str | None = None  # a second book: the desk whose real trades of its strategies its page shows (28 Nov)
     account: str = ""               # the Delta account it trades (8 Dec 2026): "" the original one, else one of ACCOUNTS
+    coins: tuple[str, ...] = ()     # products beside its picks' (1 Jan 2027: the Telegram crypto desk's signals' coins)
 
     @property
     def pick(self) -> dict:
@@ -1690,7 +1702,7 @@ class Desk:
 
     @property
     def products(self) -> list[str]:
-        return sorted({p.product for p in self.picks})
+        return sorted({p.product for p in self.picks} | set(self.coins))
 
 
 DESKS: dict[str, Desk] = {
@@ -1732,6 +1744,14 @@ DESKS: dict[str, Desk] = {
     "premium_gold_desk": Desk("premium_gold_desk", "Premium Gold Desk", PREMIUM_GOLD_DESK_PICKS, "live_pgdesk_state",
                               "live_pgdesk_trades", RISK_USD, DAILY_STOP_USD, SUB_PICKED_AT, PREMIUM_GOLD_DESK_NOTES,
                               GOLD_MAX_LAG_S, follow_all=True, cid_salt="pgdesk|", account="gold_sub"),
+    # 1 Jan 2027: Delta Live Telegram Trading (see the module docstring and telegram_delta.py), LAST on each sub-account, so
+    # its safety stop's owner stays the Premium desk. Their channels are added from the Telegram Signals page.
+    TG.CRYPTO: Desk(TG.CRYPTO, "Telegram Crypto Desk", (), "live_tgcrypto_state", "live_tgcrypto_trades", CRYPTO_RISK_USD,
+                    CRYPTO_DAILY_STOP_USD, TG_PICKED_AT, TG.NOTES[TG.CRYPTO], TG.LATE_S, follow_all=True,
+                    cid_salt="tgcrypto|", account="crypto_sub", coins=("BTCUSD",)),
+    TG.GOLD: Desk(TG.GOLD, "Telegram Gold Desk", (), "live_tggold_state", "live_tggold_trades", RISK_USD, DAILY_STOP_USD,
+                  TG_PICKED_AT, TG.NOTES[TG.GOLD], TG.LATE_S, follow_all=True, cid_salt="tggold|", account="gold_sub",
+                  coins=("XAUTUSD",)),
 }
 if set(DESKS["gold"].products) & set(DESKS["crypto"].products):
     raise RuntimeError("two desks may never trade the same product")
@@ -2251,6 +2271,8 @@ async def _paper_rows(db) -> list[dict]:
             t.update(exit_t=_ts(pos.get("closed_at")), last=pos.get("under_ltp"), unit=unit,
                      r_net=float(pos.get("realized_pnl") or 0.0) / (unit * t["qty"]) if closed and unit and t["qty"] else None)
             rows.append(t)
+    if TG.on(_d().key):                        # the channels' signals, one row each (1 Jan 2027)
+        rows += await TG.rows(db)
     return rows
 
 
@@ -2295,6 +2317,7 @@ async def _paper_view(db, st: dict) -> dict | None:
             x["open"].sort(key=lambda o: -o["entry_t"])
         rows.sort(key=lambda t: -float(t.get("entry_t") or 0))
         latest = rows[:SIGNALS_N]
+        tg = await TG.real(db, [t["_id"] for t in latest]) if TG.on(_d().key) else {}
         real = {d["_id"]: d async for d in _tc(db).find({"_id": {"$in": [t["_id"] for t in latest]}}, _REAL_FIELDS)}
         elsewhere = await _held_elsewhere(db, [t["_id"] for t in latest])   # 5 Dec 2026: held on another book
         since, mode = float(st.get("since") or 0), st.get("mode")
@@ -2302,7 +2325,9 @@ async def _paper_view(db, st: dict) -> dict | None:
         signals = []
         for t in latest:
             et, d = float(t.get("entry_t") or 0), real.get(t["_id"])
-            if d is not None:
+            if t.get("src") == TG.TELEGRAM:
+                desk = TG.decision(t, tg, st, waits, _now())
+            elif d is not None:
                 why = d.get("close_reason") if d.get("status") in ("closed", "closing") else d.get("reason")
                 desk = {"status": d.get("status"), "why": why, "pnl_usd": d.get("pnl_usd"), "mode": d.get("mode"),
                         "unrealised_usd": d.get("unrealised_usd"), "contracts": d.get("contracts")}
@@ -2328,7 +2353,8 @@ async def _paper_view(db, st: dict) -> dict | None:
                             "target": t.get("target"), "open": bool(t.get("open")), "exit": t.get("exit"),
                             "exit_t": t.get("exit_t"), "reason": t.get("reason"),
                             "r": round(float(t["r_net"]), 2) if closed else None,
-                            "r_now": _r_now(t) if t.get("open") else None, "desk": desk})
+                            "r_now": _r_now(t) if t.get("open") else None, "desk": desk,
+                            **({"tg": t["tg"]} if t.get("tg") else {})})
         view = {"per": per, "signals": signals, "at": _now(), "paper_age_s": round(await _desk_age(db), 1), "rs": rs}
         if _h1_picks():
             view["gold_desk_age_s"] = round(await _h1_age(), 1)
@@ -2382,7 +2408,8 @@ async def _record_close(db, t: dict, ex: dict, reason: str, product: Product, ex
     fees = float(t.get("entry_fee") or 0.0) + float(ex["fee"] or 0.0)
     pnl = round(_pnl(t["side"], float(t["fill"]), float(ex["price"]), int(t["contracts"]), product.contract_value, fees)
                 + extra_pnl, 4)
-    await _set_trade(db, t["_id"], status="closed", exit_price=round(float(ex["price"]), 6), exit_fee=round(float(ex["fee"]), 6),
+    await _set_trade(db, t["_id"], status="closed", exit_price=round(float(ex["price"]), 6 if float(ex["price"]) >= 0.01 else 12),
+                     exit_fee=round(float(ex["fee"]), 6),
                      exit_basis=ex["basis"], fees=round(fees, 6), pnl_usd=pnl, r=round(pnl / _trade_risk(t), 3),
                      close_reason=reason, closed_at=_now(), day_closed=_day(), unrealised_usd=0.0,
                      **({"extra_pnl": extra_pnl} if extra_pnl else {}))
@@ -2793,7 +2820,7 @@ async def _manage_own(db, st: dict, t: dict, paper: dict | None, positions: dict
         elif _now() - gone > (MISSING_GRACE_S if first is None else max(MISSING_GRACE_S, first.get("grace_s") or 0)):
             reason = "the paper trade disappeared" if first is None else LANE_ONLY
     elif not paper.get("open"):
-        reason = f"paper exit: {paper.get('reason') or 'closed'}"
+        reason = paper.get("exit_why") or f"paper exit: {paper.get('reason') or 'closed'}"
     elif desk_age > DESK_DEAD_S:
         reason = "the paper desk stopped updating"
     if reason is None:                              # a target (25 Nov) or a stop (28 Nov) this server watches
@@ -2915,7 +2942,7 @@ def _exit_due(t: dict, q: dict, extremes: bool = True) -> str | None:
     if sa and not legs.get("stop_id") and ((long_ and lb <= float(sa)) or (not long_ and ha >= float(sa))):
         return APP_STOP_WHY
     lim = legs.get("stop_limit")
-    if legs.get("stop_id") and lim and t.get("product") in APP_STOP_PRODUCTS:
+    if legs.get("stop_id") and lim and (t.get("product") in APP_STOP_PRODUCTS or TG.is_tg(t["_id"])):
         if (long_ and q["bid"] < float(lim)) or (not long_ and q["ask"] > float(lim)):
             first = _GAP_SEEN.setdefault(_ak(t["_id"]), _now())
             if _now() - first >= GAP_HOLD_S:
@@ -2930,7 +2957,8 @@ async def _app_exit(t: dict, product: Product) -> str | None:
     running): the latest quote, not the extremes (those are the watcher's)."""
     legs = t.get("legs") or {}
     if not (legs.get("target_app") or legs.get("stop_app")
-            or (legs.get("stop_id") and legs.get("stop_limit") and product.symbol in APP_STOP_PRODUCTS)):
+            or (legs.get("stop_id") and legs.get("stop_limit")
+                and (product.symbol in APP_STOP_PRODUCTS or TG.is_tg(t["_id"])))):
         return None
     q = await _quote_now(product)
     if q is None:                                   # no quote this pass: the next pass looks again
@@ -3136,8 +3164,10 @@ async def _resting_stops(db, sym: str) -> int:
 
 def _owner(sym: str) -> str:
     """The desk whose state keeps the product's safety stop: the first desk trading it (on the current desk's account,
-    8 Dec 2026)."""
-    return next(d.key for d in _peers() if sym in d.products)
+    8 Dec 2026). For a product with a safety stop never a Telegram desk (1 Jan 2027): the Premium desk of its account keeps
+    it even with an empty list, so the stop's record never moves between two desks."""
+    k = next(d.key for d in _peers() if sym in d.products)
+    return _lead(_acc()) if TG.on(k) and sym in APP_STOP_PRODUCTS else k
 
 
 async def _hybrid_product(db, sym: str) -> Product | None:
@@ -3948,6 +3978,9 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
     base = {"_id": tid, "acct": pick.acct, "mkt": pick.mkt, "product": pick.product, "name": pick.name, "mode": mode,
             "side": side, "paper_entry": entry, "paper_entry_t": paper.get("entry_t"), "stop": stop, "target": target,
             "setup": paper.get("setup"), "day": _day(), "created_at": _now(), "protect": "own"}
+    tg = paper.get("src") == TG.TELEGRAM              # a part of a Telegram signal (1 Jan 2027)
+    if tg:
+        base["signal"] = paper.get("signal")
 
     async def skip(why: str, **extra) -> str:
         if door is not None:
@@ -3975,7 +4008,10 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
         return await hold("this strategy is switched off: no new real trade until it is switched on")
     lag = _now() - float(paper.get("entry_t") or 0)
     if not paper.get("open"):
-        return await skip("closed on paper before it could be copied")
+        return await skip("over before it could be taken" if tg else "closed on paper before it could be copied")
+    if tg and lag > TG.LATE_S:
+        return await skip(f"not in within {TG.LATE_S // 60} minutes of its entry price"
+                          + (f": {waits[tid]['why']}" if tid in waits else ""))
     if not follow and lag > _d().max_lag_s:
         return await skip(f"seen {lag / 60:.0f} min after its entry (limit {_d().max_lag_s // 60})", lag_s=round(lag))
     guard = follow and stop <= 0 and entry > 0       # no stop on paper: the copy carries a protective one (19 Nov)
@@ -3983,6 +4019,8 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
         return await skip("no stop on the paper trade")
     if not follow and day_pnl <= -_d().daily_stop_usd:    # a follow_all desk has no daily stop (the owner, 19 Nov)
         return await skip(f"daily loss stop reached ({day_pnl:+.2f} USD today)")
+    if tg and desk_age > TG.READER_STALE_S:
+        return await hold("the reader of the channels is silent")
     if desk_age > DESK_STALE_S:
         who = {GOLD_H1: "the Gold Desk", GOLD_SF: "the Gold Desk's Strategy Factory tab"}.get(paper.get("src"),
                                                                                            "the paper desk")
@@ -3997,19 +4035,30 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
         return await hold(f"no quote ({exc})")
     cache[("quote", product.symbol)] = q
     px = q["ask"] if side > 0 else q["bid"]
+    most = MAX_STOP_FRAC
+    if tg:
+        most = TG.stop_share(product.maintenance_pct, LEVERAGE, MAX_STOP_FRAC)
+        if q["ask"] - q["bid"] > TG.SPREAD_MAX * px:
+            return await hold(f"the buyers' price {q['bid']} and the sellers' {q['ask']} are too far apart", price=px)
+        if paper.get("limit") and side * (px - float(paper["limit"])) > 0:
+            return await hold(f"price {px} is already more than half way to the first target", price=px)
     if guard:
-        stop = round(px * (1 - GUARD_STOP_FRAC) if side > 0 else px * (1 + GUARD_STOP_FRAC), 6)
+        stop = round(px * (1 - GUARD_STOP_FRAC) if side > 0 else px * (1 + GUARD_STOP_FRAC), 6 if px >= 0.01 else 12)
         base.update(stop=stop, paper_stop=None, guard_stop=True)
-    elif follow and side * (px - stop) > MAX_STOP_FRAC * px:
+    elif follow and side * (px - stop) > most * px:
         # with no cap on what one contract may lose, the liquidation distance is the limit: pulled in to 7%
         base.update(paper_stop=stop, stop_capped=True)
-        stop = round(px * (1 - MAX_STOP_FRAC) if side > 0 else px * (1 + MAX_STOP_FRAC), 6)
+        stop = round(px * (1 - most) if side > 0 else px * (1 + most), 6 if px >= 0.01 else 12)
         base["stop"] = stop
     lo, hi = (stop, target if target else math.inf) if side > 0 else (target if target else 0.0, stop)
     if follow:
         # however late, however far: only the price must still sit inside both levels, with room for the fill
         pad = max(FOLLOW_PAD_TICKS * product.tick, FOLLOW_PAD_FRAC * abs((px if guard else entry) - stop))
-        if not lo + pad < px < hi - pad:
+        if tg:          # toward its target a signal has its own limit (above): a far stop must not rule out a near target
+            near = FOLLOW_PAD_TICKS * product.tick
+            if not (lo + pad < px < hi - near if side > 0 else lo + near < px < hi - pad):
+                return await hold(f"price {px} is too near the stop loss or the target", price=px)
+        elif not lo + pad < px < hi - pad:
             return await hold(f"price {px} is not inside the stop and the target with room to fill "
                               f"({pad:.2f} from each)", price=px)
     else:
@@ -4023,7 +4072,10 @@ async def _enter(db, st: dict, pick: Pick, paper: dict, products: dict, busy: se
     sizing = _sizing(st)
     one = abs(px - stop) * product.contract_value           # what a single contract loses at the stop
     lots = cfg["contracts"]
-    if sizing == "min":         # the strategy's own lots: one contract (the smallest order) unless the owner chose more
+    if tg:                      # its size was worked out for the whole signal and shared out over the targets
+        lots = by_risk = int(paper.get("contracts") or 0)
+        risk = one * by_risk if by_risk else _risk(st)
+    elif sizing == "min":       # the strategy's own lots: one contract (the smallest order) unless the owner chose more
         #                         (23 Nov); the desk's own risk caps it, except on a follow_all desk (19 Nov)
         if one * lots > _d().risk_usd and not follow:
             what = "one contract" if lots == 1 else f"{lots} contracts"
@@ -4159,6 +4211,8 @@ async def _cycle_one() -> dict:
         open_rows = [t async for t in _tc(db).find({"status": {"$in": list(OPEN_STATUSES)}})]
         if (st["mode"] == "off" or blocked) and not open_rows:
             return out
+        if TG.on(_d().key):
+            await TG.prepare(db, st, open_rows)             # 1 Jan 2027: its signals' coins join its products
         try:
             products = await _products(db, st, {t["product"] for t in open_rows})
         except DeltaError as exc:
@@ -4194,6 +4248,16 @@ async def _cycle_one() -> dict:
                                   "its trades wait")
                 logger.warning("[premium live] the Gold Desk's Strategy Factory positions could not be read", exc_info=True)
 
+        tg_age, tg_ok = float("inf"), True                 # the Telegram channels' signals: the fourth source
+        if TG.on(_d().key):
+            try:
+                paper.update(await TG.papers(db, st, products, since, held))
+                tg_age = await TG.age(db)
+            except Exception as exc:  # noqa: BLE001 - its trades wait for the next good read, never closed for this
+                tg_ok = False
+                out["telegram"] = f"the channels' signals could not be read ({str(exc)[:120]}): its trades wait"
+                logger.warning("[premium live %s] the channels' signals could not be read", _d().key, exc_info=True)
+
         if lane is not None:                                # a row whose signal the lane took is that trade's paper row
             try:
                 await lane.rows(db, paper)
@@ -4202,9 +4266,11 @@ async def _cycle_one() -> dict:
                 logger.warning("[premium live %s] the fast lane's trades could not be read", _d().key, exc_info=True)
 
         def unread(i: str) -> bool:                         # a source that could not be read this pass
-            return (is_h1(i) and not h1_ok) or (is_sf(i) and not sf_ok)
+            return (is_h1(i) and not h1_ok) or (is_sf(i) and not sf_ok) or (TG.is_tg(i) and not tg_ok)
 
         def age_of(i: str, src: str | None = None) -> float:
+            if TG.is_tg(i):                                 # a silent reader opens nothing (src given) and closes nothing
+                return tg_age if src else 0.0
             if is_h1(i) or src == GOLD_H1:
                 return h1_age
             return sf_age if (is_sf(i) or src == GOLD_SF) else desk_age
@@ -4287,6 +4353,8 @@ async def _cycle_one() -> dict:
             pk = _d().pick.get((p["acct"], p["mkt"]))
             if pk is None:                      # a trade from before a re-pick: managed above, never entered again
                 continue
+            if p.get("src") == TG.TELEGRAM:     # the signal's own coin, not the one its desk's lots are counted in
+                pk = dataclass_replace(pk, product=p["product"])
             if st["mode"] == "live" and not books.get(pk.product, False):
                 continue                        # the account does not match the trades yet: wait, undecided
             if st["mode"] == "live" and not lev.get(pk.product, False):
@@ -5185,6 +5253,8 @@ async def _set_pick_one(key, contracts=None, on=None, pin: str | None = None, co
             return {"ok": False, "why": "the lot size must be a whole number of contracts"}
         hi = _lots_max(p.product)
         if not (math.isfinite(n) and n == int(n) and 1 <= n <= hi):
+            if p.src == TG.TELEGRAM:
+                return {"ok": False, "why": f"the lots must be a whole number from 1 to {hi}"}
             return {"ok": False, "why": f"the lot size of a {p.product} strategy must be a whole number from 1 to {hi} "
                                         "contracts"}
         new["contracts"] = int(n)
@@ -5211,7 +5281,11 @@ async def _set_pick_one(key, contracts=None, on=None, pin: str | None = None, co
     at = _now()
     entry = {"key": _pkey(p), "at": at, "from": {"contracts": cur["contracts"], "on": cur["on"]}, "to": dict(new)}
     log = [x for x in (st.get("pick_log") or []) if isinstance(x, dict)][-(PICK_LOG_N - 1):] + [entry]
-    await _set_state(db, **{f"pick_cfg.{_pkey(p)}": {**new, "at": at}, "pick_log": log})
+    stored = {**new, "at": at}
+    if p.src == TG.TELEGRAM:    # when the channel was last switched on: a signal posted before is never traded
+        was = ((st.get("pick_cfg") or {}).get(_pkey(p)) or {}).get("on_at")
+        stored["on_at"] = at if new["on"] and not cur["on"] else was
+    await _set_state(db, **{f"pick_cfg.{_pkey(p)}": stored, "pick_log": log})
     logger.info("[premium live %s] %s: %s -> %s", _d().key, _pkey(p), entry["from"], entry["to"])
     return {"ok": True, "key": _pkey(p), **new, "changed": True}
 
@@ -5315,7 +5389,8 @@ async def _sync_shared_lots_of(db, acct: str) -> dict:
 BOOK_NAMES = {"gold": "the gold desk", "crypto": "the bitcoin desk", "premium_gold": "the Premium Gold book",
               "premium_btc": "the Premium 7 book", "premium_set01": "the bitcoin Set 01",
               "premium_gold_set01": "the gold Set 01", "premium_crypto_desk": "the Premium Crypto Desk",
-              "premium_gold_desk": "the Premium Gold Desk"}
+              "premium_gold_desk": "the Premium Gold Desk", TG.CRYPTO: "the Telegram Crypto Desk",
+              TG.GOLD: "the Telegram Gold Desk"}
 _HELD = ("entering", "open", "closing", "closed")
 
 
@@ -5426,6 +5501,8 @@ def _page_key(key) -> tuple[str, str, str] | None:
 def _page_pick(desk: str, x) -> Pick | None:
     """One stored page-added strategy as its Pick, or None when it is not one this desk can hold (left out, never
     fatal)."""
+    if TG.on(desk):
+        return TG.stored_pick(desk, x)
     if not isinstance(x, dict):
         return None
     try:
@@ -5475,7 +5552,7 @@ async def _load_added(db) -> None:
         n = _DELETES.get(k, 0)
         st = await getattr(db, DESKS[k].state_coll).find_one({"_id": "state"}, {"added_picks": 1, "deleted_picks": 1}) or {}
         if _DELETES.get(k, 0) == n:             # else a delete finished while this was read: the list in memory is newer
-            _apply_added(k, st.get("added_picks") if k in PAGE_DESKS else None, st.get("deleted_picks") or [])
+            _apply_added(k, st.get("added_picks") if k in PAGE_DESKS or TG.on(k) else None, st.get("deleted_picks") or [])
     _ADDED_LOADED["done"] = True
 
 
@@ -5549,6 +5626,8 @@ async def add_pick(desk: str, key, contracts=None, pin: str | None = None, confi
     ("SF0023|XAUTUSD", 24 Dec 2026). Needs confirm=REAL MONEY (and the PIN when one is required): it
     trades real money from the desk's next pass. `contracts`: its lot size (1..LOTS_MAX of its product), else the one it
     has on another desk of the account, else one. `name`: the page's, used only when its paper account has none."""
+    if TG.on(desk):                             # 1 Jan 2027: a Telegram channel, added from the Telegram Signals page
+        return await TG.add(desk, key, contracts, pin, confirm, name)
     if desk not in PAGE_DESKS or desk not in DESKS:
         return {"ok": False, "why": "a strategy is added from the page only to the gold desk or the bitcoin desk (the "
                                     "Main Desk), the Premium Gold Desk or the Premium Crypto Desk"}
@@ -5650,6 +5729,8 @@ async def remove_pick(desk: str, key) -> dict:
     """Take a strategy the page added off a desk (10 Dec 2026): only one the page added (the code's own list stays), and
     only while no trade of it is open on that desk - switch it OFF in the desk's table and let the trade close first.
     It only takes risk away, so neither the words nor the PIN, as switching a strategy off."""
+    if TG.on(desk):
+        return await TG.remove(desk, key)
     if desk not in PAGE_DESKS or desk not in DESKS:
         return {"ok": False, "why": "a strategy is removed from the page only from the gold desk or the bitcoin desk "
                                     "(the Main Desk), the Premium Gold Desk or the Premium Crypto Desk"}
@@ -5891,6 +5972,8 @@ def _now_note() -> list[str]:
     """What is on the desk now, counted from its list (25 Dec 2026): how many strategies, on what, and what their backtests
     said; then the lines of STRATEGY_NOTES for those it lists."""
     picks = _d().picks
+    if TG.on(_d().key):
+        return TG.now_note(len(picks))
     if not picks:
         return ["No strategy is on this desk now. Add one from the Premium Strategies page."]
     n = len(picks)
@@ -5915,7 +5998,7 @@ def _notes() -> list[str]:
 def _added_note() -> list[str]:
     """The desk's notes end with the strategies added from the page, when it has any (10 Dec 2026)."""
     added = [p for p in _d().picks if p.added_at]
-    if not added:
+    if not added or TG.on(_d().key):
         return []
 
     def when(p: Pick) -> str:
@@ -6586,12 +6669,30 @@ async def _status_one() -> dict:
         "signals": None if view is None else view["signals"],
         "paper_view": None if view is None else {k: view[k] for k in ("at", "paper_age_s", "gold_desk_age_s", "factory_age_s")
                                                           if k in view},
-        "quotes": await _prices(db, _d().products), "usd_inr": await _usd_inr(),   # the page's lot conversions (24 Nov)
+        # the page's lot conversions (24 Nov); a Telegram desk's only for what its lots are counted in and what it holds
+        "quotes": await _prices(db, _d().products if not TG.on(_d().key) else sorted(
+            {TG.SIZED_IN[_d().key]} | {t["product"] for t in rows if t.get("status") in HELD})),
+        "usd_inr": await _usd_inr(),
         "protection": await _protection(db),
         "history": None if hist is None else {k: hist.get(k) for k in ("desk", "title", "desks", "results",
                                                                      "trades")},
         "books": await _books_safe(db),        # the account vs every desk's trades: the page's caution (1 Dec 2026)
+        # 1 Jan 2027: a sub-account now has two desks, so its page needs every open trade on it to split Delta's figure
+        **({"account_open": await _account_open(db)} if _acc() else {}),
+        **({"telegram": await TG.view(db)} if TG.on(_d().key) else {}),
     }
+
+
+async def _account_open(db) -> list[dict]:
+    """Every open real trade of the desks on the current desk's Delta account, each naming its desk (the page only)."""
+    out = []
+    for d in _peers():
+        async for t in getattr(db, d.trades_coll).find(
+                {"mode": "live", "status": {"$in": ["open", "closing"]}},
+                {"product": 1, "side": 1, "contracts": 1, "fill": 1, "unrealised_usd": 1, "entry_fee": 1, "mark": 1,
+                 "status": 1, "mode": 1}):
+            out.append({**_clean(t), "desk": d.key})
+    return out
 
 
 SUB_VIEW_TTL_S = 60.0           # a sub-account's own boxes (its user id and wallet) are read at most this often ...

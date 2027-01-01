@@ -170,6 +170,14 @@ async def _start_premium_live() -> None:
         _live_tasks.add(asyncio.create_task(premium_live.watch()))
     except Exception:  # noqa: BLE001
         logger.exception("premium live desk not started")
+    # 1 Jan 2027: the two Telegram desks are live desks like the others (the loop above runs them); this runs their pass at
+    # once when one of their channels' signals reaches its entry price, instead of at the loop's next round
+    try:
+        import asyncio
+        from app.services import telegram_delta
+        _live_tasks.add(asyncio.create_task(telegram_delta.watch()))
+    except Exception:  # noqa: BLE001
+        logger.exception("the Telegram desks' quick look is not started")
     # 30 Dec 2026: the fast lane's door. Every desk's setting is off until the owner changes it: then it only looks at the
     # settings once a minute. A fault there never stops the desks above.
     try:
@@ -295,15 +303,30 @@ async def live_page_picks(_user: dict = Depends(get_current_user)):
     return await premium_live.page_picks()
 
 
+@router.get("/live/telegram")
+async def live_telegram_page(_user: dict = Depends(get_current_user)):
+    """What the Telegram Signals page reads to add a channel to Delta Live Telegram Trading (1 Jan 2027): the two Telegram
+    desks (crypto, gold), each with its switch and the channels it lists (lots, switch), and the reader's pulse. Read only."""
+    from app.services import telegram_delta
+    return await telegram_delta.page()
+
+
+async def _picks_page(desk: str) -> dict:
+    """What the page that added or removed something on `desk` reads back."""
+    from app.services import premium_live, telegram_delta
+    return await (telegram_delta.page() if telegram_delta.on(desk) else premium_live.page_picks())
+
+
 @router.post("/live/desk/{desk}/add-pick")
 async def live_desk_add_pick(desk: str, payload: dict = Body(...), _user: dict = Depends(get_current_user)):
     """A Premium paper book added to a desk from the Premium Strategies page (10 Dec 2026): {"key": "acct|mkt",
-    "confirm": "REAL MONEY", "contracts"?, "pin"?, "name"?}. Real money from the desk's next pass."""
+    "confirm": "REAL MONEY", "contracts"?, "pin"?, "name"?}. Real money from the desk's next pass. On a Telegram desk
+    (1 Jan 2027) a channel, from the Telegram Signals page: {"key": "channel|CRYPTO" or "channel|GOLD", ...}."""
     from app.services import premium_live
     _desk_or_404(desk)
     r = await premium_live.add_pick(desk, payload.get("key"), payload.get("contracts"), payload.get("pin"),
                                     payload.get("confirm"), payload.get("name"))
-    return {**r, "page": await premium_live.page_picks()}
+    return {**r, "page": await _picks_page(desk)}
 
 
 @router.post("/live/desk/{desk}/remove-pick")
@@ -313,7 +336,7 @@ async def live_desk_remove_pick(desk: str, payload: dict = Body(...), _user: dic
     from app.services import premium_live
     _desk_or_404(desk)
     r = await premium_live.remove_pick(desk, payload.get("key"))
-    return {**r, "page": await premium_live.page_picks()}
+    return {**r, "page": await _picks_page(desk)}
 
 
 @router.post("/live/desk/{desk}/delete-picks")
