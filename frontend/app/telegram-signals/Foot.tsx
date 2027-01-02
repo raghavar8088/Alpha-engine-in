@@ -16,8 +16,8 @@ const ALSO: Record<Board, string> = {
   gold: "The gold price can differ from your broker’s by a dollar or two. MCX calls are shown but not followed.",
   crypto: "Prices are those of Binance futures. The brokers’ funding fee is not counted.",
 };
-/** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026; the 200 crypto, 100 gold and 100 option channels added later: 1 Jan 2027) */
-const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40% (−0.84% for the 100 channels added on 1 January 2027)", gold: "−0.01% (−0.04% for the 100 channels added on 1 January 2027)", crypto: "+0.05% (−0.23% and −0.19% for the first and the second 100 channels added on 1 January 2027)" };
+/** what the best third of the first half of the test made on each signal in its second half, after costs (measured 29 Dec 2026; the 300 crypto, 100 gold and 100 option channels added later: 1 and 2 Jan 2027; the crypto channels after those were never in this test) */
+const LATER: Record<Board, string> = { in: "−1.06%", opt: "−1.40% (−0.84% for the 100 channels added on 1 January 2027)", gold: "−0.01% (−0.04% for the 100 channels added on 1 January 2027)", crypto: "+0.05% (−0.23% and −0.19% for the first and the second 100 channels added on 1 January 2027, −0.85% for the next 100)" };
 
 export default function Foot({ board }: { board: Board }) {
   return (
@@ -32,6 +32,7 @@ export default function Foot({ board }: { board: Board }) {
         <li>{ALSO[board]}</li>
         <li>The posts are read by fixed rules. Results, adverts and news are left out, and so are calls whose prices do not fit the market. Several channels copy each other.</li>
         <li>Apart from those you added, the channels with the best past results were chosen. That is no promise: in the test, the best third of the first half made {LATER[board]} on each signal in the second half, after costs.</li>
+        {board === "crypto" && <li>Most of the crypto channels added on 2 January 2027 were not chosen for their results. They were taken because they post signals with a target or a stop loss regularly and passed the checks for fraud and copies. Most of them lose money so far: look at the table before you follow one.</li>}
       </ul>
     </div>
   );
