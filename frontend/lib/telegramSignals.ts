@@ -114,13 +114,14 @@ const plain = (v: number) => String(Number(v.toFixed(2)));
 const span = (a: number[], f: (v: number) => string) => (a.length > 1 && a[1] !== a[0] ? `${f(a[0])} to ${f(a[1])}` : f(a[0]));
 
 export function entryOf(s: Signal): { text: string; small?: string } {
-  if (!s.e) return { text: "Not given", small: s.px ? `${price(s.px, s.m)} on the chart` : undefined };
+  if (!s.e?.length) return { text: "Not given", small: s.px ? `${price(s.px, s.m)} on the chart` : undefined };
   const t = span(s.e, (v) => price(v, s.m));
   return s.ek === "above" ? { text: `Above ${t}` } : s.ek === "below" ? { text: `Below ${t}` } : { text: t, small: s.ek === "cmp" ? "price at that time" : undefined };
 }
 export function targetsOf(s: Signal): string[] {
   if (s.tp?.length) return s.tp.map((v) => price(v, s.m));
-  if (s.tpp) { const sign = s.side === "buy" ? "+" : "−"; return [s.tpp[0] === s.tpp[1] ? `${sign}${plain(s.tpp[0])}%` : `${sign}${plain(s.tpp[0])}% to ${sign}${plain(s.tpp[1])}%`]; }
+  // one percent, from and to, or three and more targets: on 2 Jan 2027 a post with a single one stopped the whole page
+  if (s.tpp?.length) { const pc = (v: number) => `${s.side === "buy" ? "+" : "−"}${plain(v)}%`; return s.tpp.length > 2 ? s.tpp.map(pc) : [span(s.tpp, pc)]; }
   return [];
 }
 export function stopOf(s: Signal): string | null {
