@@ -151,6 +151,13 @@ async function askDesk(t: PageDeskKey, what: "add-pick" | "pick" | "remove-pick"
 const productOf = (picks: PagePicks, mkt: string): string | undefined => picks.markets?.[mkt]
   ?? (picks.desks.option_live && /^NIFTY_[A-Z0-9]+$/.test(mkt) ? "NIFTY" : undefined);
 
+/** The desks of `targets` a strategy trades on now: listed there and ON, as its control says. None for one a desk cannot trade. */
+export function liveDesks(picks: PagePicks | null | undefined, strategyKey: string, mkt: string, targets: PageDeskKey[] | undefined): PageDeskKey[] {
+  if (!picks || !targets || picks.not_added?.[mkt] || picks.not_added_books?.[strategyKey]) return [];
+  const product = productOf(picks, mkt);
+  return !product ? [] : targets.filter((t) => !!picks.desks[t]?.products.includes(product) && !!picks.desks[t]?.picks[strategyKey]?.on);
+}
+
 /** What one trade of a strategy buys on Angel One's desk, and the free cash there: read when its row is opened. */
 type Look = { ok: boolean; why: string | null; kind?: "index" | "contract"; parts?: number; lot_size?: number | null;
   per_lot?: number | null; available?: number | null };
@@ -202,7 +209,7 @@ export function DeltaAddPick({ strategyKey, mkt, name, targets, pagePicks, label
   const isOn = (t: PageDeskKey) => !!pickOf(t)?.on;
   const ticked = (t: PageDeskKey) => draft[t] ?? isOn(t);
   const changes = offered.filter((t) => draft[t] !== undefined && draft[t] !== isOn(t));
-  const onNow = offered.filter(isOn);
+  const onNow = liveDesks(pagePicks, strategyKey, mkt, targets);
   const parts = seen?.parts ?? 1;
   const tradeCost = (n: number) => (seen?.per_lot ? seen.per_lot * parts * n : null);
 

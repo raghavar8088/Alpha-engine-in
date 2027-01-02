@@ -79,7 +79,7 @@ import { packedDays } from "./boardPack";
 import { useDrawnRows } from "../../components/leaderboard/lbRows";
 import { DeltaLiveTag, useDeltaPicks, type DeltaPicks } from "./deltaLiveMark";
 import { DeltaSubDeskTags, useSubDeskTags, type SubDeskTags } from "../../components/DeltaSubDeskTag";
-import { DeltaAddPick, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
+import { DeltaAddPick, liveDesks, usePagePicks, type PageDeskKey, type PagePicks } from "../../components/DeltaAddPick";
 
 type Feed = {
   source?: string; instrument?: string; last_t?: number | null; last_price?: number | null; last_session?: string;
@@ -405,6 +405,11 @@ const ADD_TO: Record<string, PageDeskKey[]> = {
 // 1 Jan 2027: every row of Options & F&O (OptionLiveAdd) has the desk on Angel One instead; what that desk cannot trade
 // says why in place of the button.
 const ADD_TO_OPTION_LIVE: PageDeskKey[] = ["option_live"];
+/** studies whose accounts cannot be added to a real-money desk */
+const NOT_ADDED = new Set<string | undefined>([TPO, TBO, BO117, BO123, GOB, GR70, GR246, GR266, BTF]);
+/** the desks a row can be added to, or undefined: then it has no control */
+const addToOf = (seg: SegId, mkt: string, source?: string): PageDeskKey[] | undefined =>
+  (NOT_ADDED.has(source) || (source && futSet(source)) ? undefined : seg === "in_options" ? ADD_TO_OPTION_LIVE : ADD_TO[mkt]);
 
 /** The strategies of one of the market's boards, in the order the board gives them before they are ranked. */
 export function segRows(books: SegStatus["books"], seg: SegId, byId: Record<string, Account>) {
@@ -512,7 +517,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const own = paperSet(study);
   const btg = !!locked && (study === BTG_NORMAL || study === BTG_TEN || study === BTF20 || !!futs);
   const segTot = status.segments?.[seg];
-  const [filter, setFilter] = useState<"all" | "active" | "idle">("all");
+  const [filter, setFilter] = useState<"all" | "active" | "idle" | "live" | "off">("all");
   const [openKey, setOpenKey] = useState<string | null>(initialOpen ?? null);
   // "View all details": this market's day-by-day P&L of one strategy, over the page (DayByDay.tsx)
   const [pnlOf, setPnlOf] = useState<DbdTarget | null>(null);
@@ -557,7 +562,14 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const members = useMemo<GroupMember[]>(() => inStudy.map((r) => ({
     trades: risk.data?.get(`${r.id}|${r.b.mkt}`), days: packedDays(r.id, r.b.mkt), mkt: r.b.mkt, capital: r.acct?.capital || 1000000,
   })), [inStudy, risk.data]);
-  const picked = inStudy.filter((r) => filter === "all" || (filter === "active" ? ACTIVE.includes(r.b.state) : !ACTIVE.includes(r.b.state)));
+  // Live trading, and the table without it (2 Jan 2027, the owner's ask, as in Telegram signals): the strategies ON a real-money desk now, as
+  // their own control says. Only where a row can be added to such a desk
+  const canLive = useMemo(() => !!pagePicks && inStudy.some((r) => addToOf(seg, r.b.mkt, r.acct?.source)), [pagePicks, inStudy, seg]);
+  const liveNow = useMemo(() => new Set(!canLive ? [] : inStudy
+    .filter((r) => liveDesks(pagePicks, `${r.id}|${r.b.mkt}`, r.b.mkt, addToOf(seg, r.b.mkt, r.acct?.source)).length).map((r) => `${r.id}|${r.b.mkt}`)),
+  [canLive, pagePicks, inStudy, seg]);
+  const picked = inStudy.filter((r) => filter === "all" || (filter === "live" || filter === "off" ? liveNow.has(`${r.id}|${r.b.mkt}`) === (filter === "live")
+    : filter === "active" ? ACTIVE.includes(r.b.state) : !ACTIVE.includes(r.b.state)));
   // the Top 20 BTC Futures keep the order of the search's table, #1 to #20; every other board goes by rank
   const shown = study === BTF20 || futs ? [...picked].sort((a, b) => btfPlace(a.id) - btfPlace(b.id)) : sortByRisk(picked, board, (r) => `${r.id}|${r.b.mkt}`);
   // only the rows near the screen are drawn; the filters, a sort, the tick boxes and the export ask for all of them (lbRows.ts)
@@ -935,12 +947,13 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
 
       <GlassPanel title={locked ? `Strategies · ${studyLabel(study)}` : "Strategies"} note={study === BTF20 || futs ? "in the order of the search's table" : daysFirst ? "ranked" : "ranked · click a row for its trades"}>
         <div className="ps-chips">
-          {(["all", "active", "idle"] as const).map((k) => (
+          {(["all", "active", "idle", ...(canLive || filter === "live" || filter === "off" ? ["live", "off"] : [])] as (typeof filter)[]).map((k) => (
             <button key={k} className={`ps-chip${filter === k ? " on" : ""}`} onClick={() => setFilter(k)}>
-              {k === "all" ? `All · ${inStudy.length}` : k === "active" ? `Live or in a trade · ${active}` : `Not trading now · ${inStudy.length - active}`}
+              {k === "all" ? `All · ${inStudy.length}` : k === "active" ? `Live or in a trade · ${active}` : k === "idle" ? `Not trading now · ${inStudy.length - active}`
+                : k === "live" ? `Live trading · ${liveNow.size}` : `Remove live trading strategies · ${liveNow.size}`}
             </button>
           ))}
-          <span className="sg-states">{states.map(([s, n]) => `${n} ${(STATE[s]?.label ?? s).toLowerCase()}`).join(" · ")}</span>
+          <span className="sg-states">{filter === "off" ? `${liveNow.size} live trading ${liveNow.size === 1 ? "strategy" : "strategies"} removed, ${inStudy.length - liveNow.size} of ${inStudy.length} shown` : states.map(([s, n]) => `${n} ${(STATE[s]?.label ?? s).toLowerCase()}`).join(" · ")}</span>
         </div>
         {inStudy.length === 0 ? (
           <p className="ps-foot">{study === "all" ? "No strategy trades this market." : `No strategy from ${studyLabel(study)} trades this market.`}</p>
@@ -957,7 +970,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                 {shown.slice(0, draw.n).map(({ acct, id, b }) => {
                   const key = `${id}|${b.mkt}`;
                   const isOpen = openKey === key;
-                  const addTo = seg === "in_options" ? ADD_TO_OPTION_LIVE : ADD_TO[b.mkt];
+                  const addTo = addToOf(seg, b.mkt, acct?.source);
                   return (
                     // Premium Strategies (10 Dec 2026, the owner: "disable this feature, not required"): a click on a row or
                     // its name opens nothing there; a book opened from a link (initialOpen) still shows above the table.
@@ -969,7 +982,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
                         tags={<>
                           <DeltaLiveTag listings={deltaPicks?.get(key)} />
                           <DeltaSubDeskTags list={subTags?.book.get(key)} />
-                          {pagePicks && addTo && acct?.source !== TPO && acct?.source !== TBO && acct?.source !== BO117 && acct?.source !== BO123 && acct?.source !== GOB && acct?.source !== GR70 && acct?.source !== GR246 && acct?.source !== GR266 && acct?.source !== BTF && !futSet(acct?.source) && (
+                          {pagePicks && addTo && (
                             <DeltaAddPick strategyKey={key} mkt={b.mkt} name={acct?.name} targets={addTo} pagePicks={pagePicks} />
                           )}
                         </>} />
