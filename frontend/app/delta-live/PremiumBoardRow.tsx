@@ -14,6 +14,7 @@ import { packedDays, type BoardTab } from "../premium-strategies/boardPack";
 import type { RiskBoard } from "../premium-strategies/rankEngine";
 import { istTime } from "../premium-strategies/format";
 import { useRowSeen } from "../premium-strategies/rowSeen";
+import UnderTableStyles from "./UnderTableStyles";
 
 // One read for a whole table: the feed puts it here, the rows take it from here
 type Data = { summary: Summary | null; byId: Record<string, Account>; error: string | null; keptAt?: number; ranks: Partial<Record<SegId, RiskBoard | null>> };
@@ -36,24 +37,7 @@ export function PremiumBoardFeed({ mkts }: { mkts: string }) {
   const segs: SegId[] = [...(ms.some(isGold) ? ["gold" as const] : []), ...(ms.some(isCrypto) ? ["crypto" as const] : [])];
   return (<>
     {summary && segs.map((g) => <SegRank key={g} seg={g} status={summary.status as SegStatus} byId={byId} />)}
-    <PsBoardStyles /><SegStyles /><RiskRankStyles />
-    <style jsx global>{`
-      /* the board's cells inside another table: that table's own rules for its cells are undone here (.pvw repeated: above them) */
-      .pvw.pvw.pvw.pvw .pvw-t { width: auto; min-width: 0; table-layout: auto; border-collapse: collapse; font-size: 12.5px; background: var(--panel);
-        border: 1px solid var(--panel-border); }
-      .pvw.pvw.pvw.pvw .pvw-t th { position: static; text-align: right; vertical-align: middle; white-space: nowrap; padding: 8px 10px; max-width: none; min-width: 0;
-        line-height: normal; font-size: 10.5px; color: var(--text-muted); background: var(--panel); border-bottom: 1px solid var(--panel-border); }
-      .pvw.pvw.pvw.pvw .pvw-t td { text-align: right; vertical-align: top; white-space: nowrap; padding: 8px 10px; max-width: none; min-width: 0; overflow: visible;
-        color: var(--text); background: var(--panel); border-bottom: 0; }
-      .pvw.pvw.pvw.pvw .pvw-t :is(th, td):first-child, .pvw.pvw.pvw.pvw .pvw-t th:is(:nth-child(2), :nth-child(3)) { text-align: left; }
-      .pvw.pvw.pvw.pvw .pvw-t td:nth-child(2) { min-width: 250px; }
-      .pvw.pvw.pvw.pvw .pvw-t td.pd-mkts { max-width: 170px; }
-      .pvw.pvw.pvw.pvw .pvw-t td.sg-status { min-width: 240px; max-width: 420px; }
-      .pvw.pvw.pvw.pvw .pvw-t td.mec-mon { min-width: 318px; }
-      .pvw.pvw.pvw.pvw .pvw-t td.mec-eq { min-width: 150px; }
-      .pvw-say { position: sticky; left: 10px; display: inline-block; padding: 8px 0 6px; font-size: 12px; color: var(--text-muted); }
-      .pvw-say b { color: var(--purple); }
-    `}</style>
+    <PsBoardStyles /><SegStyles /><RiskRankStyles /><UnderTableStyles />
   </>);
 }
 
