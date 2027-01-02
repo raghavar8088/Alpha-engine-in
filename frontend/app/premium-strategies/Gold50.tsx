@@ -327,6 +327,8 @@ const COLS: Col[] = [
   { k: "sharpe", label: "Sharpe", v: (s) => s.bt?.sharpe ?? null, f: (x) => num(x) },
   { k: "sortino", label: "Sortino", v: (s) => s.bt?.sortino ?? null, f: (x) => num(x) },
   { k: "recovery", label: "Recovery", title: "Net profit over the worst fall in rupees", v: (s) => s.bt?.recovery ?? null, f: (x) => num(x) },
+  { k: "oos", label: "Out-of-sample result", title: "Net P&L of the test's trades from the day the video was uploaded: prices its maker had not seen. A dash: no trade after that day, or its test account was already empty", v: (s) => { const p = s.bt?.pub?.after?.pnl; return p == null || Math.abs(p) < 0.5 ? null : p; }, f: inr, t: true },
+  { k: "cons", label: "Consistency", title: "Months in profit, of the months of the test with a result", v: (s) => { const m = s.bt?.monthly?.filter((x) => x[1] !== 0); return m?.length ? (100 * m.filter((x) => x[1] > 0).length) / m.length : null; }, f: (x) => (x == null ? "—" : `${x.toFixed(0)}%`) },
   { k: "cagr", label: "CAGR", v: (s) => s.bt?.cagr ?? null, f: (x) => pct(x), t: true },
   { k: "month", label: "Avg month", v: (s) => s.bt?.avgMonthRet ?? null, f: (x) => pct(x), t: true },
   { k: "days", label: "Trading days", v: (s) => s.bt?.tradingDays ?? null, f: (x) => (x == null ? "—" : String(x)) },

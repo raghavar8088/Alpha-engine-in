@@ -9,11 +9,15 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fast_board"))
 import board  # noqa: E402
+import factors  # noqa: E402
 import pack  # noqa: E402
 
 
 class Rows(list):
     def batch_size(self, _n):
+        return self
+
+    def sort(self, *_a):
         return self
 
 
@@ -24,6 +28,8 @@ class Table:
     def find(self, q, fields):
         ids = q.get("acct", {}).get("$in") if q else None
         if "r_net" in fields:                       # the one-lot tabs' own reading (test_one_lot.py)
+            return Rows([])
+        if q and "$regex" in q.get("acct", {}):     # the versions' accounts (factors.py)
             return Rows([])
         self.log.append(sorted(ids) if ids is not None else "all")
         drop = {k for k, v in fields.items() if v == 0}
@@ -224,3 +230,70 @@ def test_names_the_app_hands_out():
     names = [*board.NAME.values(), *board.PART.values()]
     assert all(ok.fullmatch(f"{n}.bin") for n in names) and len(set(names)) == len(names) and not ok.fullmatch(board.MEMORY)
     assert set(board.NAME) == set(pack.TABS)
+
+
+def test_each_books_squares_and_biggest_winners(tmp_path):
+    d = Desk()
+    for p in (10.0, 20.0, 30.0, 40.0, 60.0, 70.0, -5.0):
+        d.close(p)
+    go(d, tmp_path)
+    p = read(tmp_path, "o_t991")
+    k = p["bookK"].index("mkt") + 1
+    x = {(b[0], b[k]): e for b, e in zip(p["books"], p["x"])}
+    assert x["B", "BTC"] == [2500 + 100 + 400 + 900 + 1600 + 3600 + 4900 + 25, 70, 60, 50, 40, 30] and x["B", "XAU"] == [400]
+    assert len(p["x"]) == len(p["books"])
+
+
+def test_days_kept_from_before_the_two_columns_are_read_again(tmp_path):
+    d = Desk()
+    go(d, tmp_path)
+    path = os.path.join(tmp_path, board.MEMORY)
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        m = json.load(f)
+    for _stamp, mkts in m["acct"].values():
+        for ds in mkts.values():
+            for v in ds.values():
+                del v[7:]
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        json.dump(m, f)
+    go(d, tmp_path)
+    assert d.log == ["all"] and max(len(e) for e in read(tmp_path, "o_t991")["x"]) == 2
+
+
+def cols(rows):
+    """[(account, rupees, held)] as the versions' own job writes them"""
+    return {"a": [r[0] for r in rows], "p": [r[1] for r in rows], "h": [r[2] for r in rows], "skip": [0] * len(rows)}
+
+
+def test_such_days_do_not_come_back_while_the_desk_writes(tmp_path):
+    """The first live run (2 Jan 2027): the trades were ahead of the account's figures, and its days of the last run had no squares."""
+    d = Desk()
+    go(d, tmp_path)
+    path = os.path.join(tmp_path, board.MEMORY)
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        m = json.load(f)
+    for _stamp, mkts in m["acct"].values():
+        for ds in mkts.values():
+            for v in ds.values():
+                del v[7:]
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        json.dump(m, f)
+    d.trades.append({"acct": "B", "mkt": "BTC", "date": "2026-12-29", "pnl": 300.0, "open": False, "sealed": False})
+    assert "do not add up 1" in go(d, tmp_path)
+    assert all(len(e) >= 1 for e in read(tmp_path, "o_t991")["x"])
+
+
+def test_the_versions_finished_trades(tmp_path):
+    put = lambda name, x: board.write(os.path.join(tmp_path, f"{name}.bin"), gzip.compress(json.dumps(x).encode()))  # noqa: E731
+    put("o_t299", {"seal": {"o": "s1", "v": "s1"}, "shards": {"o": 2, "v": 0}})
+    put("o_t297", {"seal": "s1", "trades": [2, 1, 0], "pnl": [70, -5, 0]})
+    put("v_t297", {"seal": "old", "trades": [], "pnl": []})
+    put("o_t200", cols([(0, 100, 60), (0, -30, 60), (0, 500, -1)]))                     # the last one is still open
+    put("o_t201", cols([(1, -5, 60)]))
+    said = factors.write_all(Desk(), str(tmp_path), board.write, 7)
+    assert read(tmp_path, "o_t972") == {"v": 1, "seal": "s1", "x": {"0": [10900, 100], "1": [25]}, "at": 7} and "crypto v waits" in said
+    assert not os.path.isfile(os.path.join(tmp_path, "o_t973.bin"))
+    put("o_t297", {"seal": "s2", "trades": [3, 1, 0], "pnl": [70, -5, 0]})
+    put("o_t299", {"seal": {"o": "s2", "v": "s1"}, "shards": {"o": 2, "v": 0}})          # a trade that is not in the files yet: the old list stays
+    factors.write_all(Desk(), str(tmp_path), board.write, 8)
+    assert read(tmp_path, "o_t972")["seal"] == "s1"

@@ -24,6 +24,8 @@ import { RiskRankNote, RiskRankTd, RiskRankTh } from "./RiskRank";
 import { KITS, type BoardTab, type Kit } from "./btKits";
 import { loadBacktest, loadBtTrades, type BtFile, type BtRecent } from "./btData";
 import { REASON_LABEL, type DbdTrade } from "./dailyPnl";
+import type { FactorCol, Facts } from "./factorMath";
+import { FACTOR_NOTE, FactorTds, FactorThs, factorCsv, factorCsvHeads } from "./factors";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import { MONTHS, inr, istTime, pct, price, rupees, tone } from "./format";
 import { FACTORS, factorValues, rankBoard, riskRow, type RiskBoard, type RiskInput, type RiskRow, type Tier } from "./rankEngine";
@@ -33,6 +35,7 @@ import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE } from "./tradedDays";
 import { OI, OI_FROM, PAPER_FROM, daysTraded, loadPaper, loadPaperRecent, loadPaperTrades, loadTopRecent, loadVerDays, loadVerTrades, loadVersions, paperStatus, verDaysOf, type PaperStatus, type VerRow } from "./verData";
 
 const IN = new Intl.NumberFormat("en-IN");
+const CSV_HAS: FactorCol[] = ["pf", "dd"];      // the CSV file had these already
 const long = (iso: string) => (iso ? `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}` : "");
 const INDEX = new Set(["NIFTY", "BANKNIFTY", "NIFTY_D"]);
 /** Picked because they did best on these same two years: their results here say nothing about the next ones. */
@@ -172,7 +175,7 @@ async function fromPaper(view: View, status: PaperStatus, kit: Kit): Promise<Mod
   const old = before?.set === set ? before.rows : null;
   const rows = f.rows.map((r): Rec => {                             // a row in which nothing happened stays the same one, and is not drawn again
     const o = old?.get(r.key);
-    return o && o.trades === r.trades && o.pnl === r.pnl && o.open === r.open && o.skipped === r.skipped && o.sessions.length === f.days.length ? o : { ...r, sessions: f.days, live: true, kit };
+    return o && o.trades === r.trades && o.pnl === r.pnl && o.open === r.open && o.skipped === r.skipped && o.sessions.length === f.days.length && !o.x === !r.x ? o : { ...r, sessions: f.days, live: true, kit };
   });
   before = { set, rows: new Map(rows.map((r) => [r.key, r])) };
   const load = (r: Rec) => loadPaperTrades(view, r, status, kit), topRecent = () => loadPaperRecent(view, rows.filter((r) => inTop(r.source)), status);
@@ -224,6 +227,9 @@ function useModel(view: View, mode: Mode, kit: Kit) {
   return { m, err, soon };
 }
 
+const NO_OOS: FactorCol[] = ["oos"];      // the versions' test has its own: the months the choice had not seen
+const factsOf = (r: Rec, board: RiskBoard): Facts => ({ closed: r.trades, realised: r.pnl - r.openPnl, net: r.pnl, won: r.won, lost: r.lost, capital: r.capital, days: r.ready ? r.days : null, x: r.x ?? null, weeks: r.weeks,
+  ddPct: board.rows[r.key]?.maxDd ?? null, test: !r.live });
 const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec; board: RiskBoard; study: string; from: string; load: Model["load"]; onOpen: (key: string) => void }) {
   const cell = useRef<HTMLTableCellElement>(null);
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
@@ -231,6 +237,7 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
   const pick = useMemo<RowPick>(() => ({ board: `premium-${r.live ? "paper28" : "backtest"}|${r.kit.tab}${r.what ? "|versions" : ""}`, id: r.key, code: r.id, name: r.what || r.name, market: r.market, capital: r.capital, words: r.live ? PAPER : BACKTEST,
     days: r.ready ? r.days : null, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, load]);
   const c = dayCounts(r.days), k = daysTraded(r), ret = (100 * r.pnl) / r.capital, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0;
+  const f = useMemo(() => factsOf(r, board), [r, board]);
   const days = (more: boolean) => (<>
     {more ? (
       <td ref={cell} className="dst-td" data-lb-days="ready" data-lb-id={r.key} data-lb-name={`${r.id} ${r.name}`} data-lb-cap={String(r.capital)} data-lb-mkt={r.market}>
@@ -276,6 +283,7 @@ const Row = memo(function Row({ r, board, study, from, load, onOpen }: { r: Rec;
       <td>{k ?? "…"}</td>
       <td className={tone(k ? ret : null)}>{k ? pct(ret / k, 3) : k == null ? "…" : "—"}</td>
       <td className={tone(k ? r.pnl : null)}>{k ? inr(r.pnl / k) : k == null ? "…" : "—"}</td>
+      <FactorTds f={f} skip={r.unseen ? NO_OOS : undefined} />
       {days(false)}
     </tr>
   );
@@ -484,14 +492,14 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
     saveCsv(`${top ? "top_grade_" : hasTop(kit) ? "" : `${kit.tab.replace("in_", "")}_`}${vers ? "optimized_versions" : "backtested_results"}${test ? "" : "_paper"}_${rows.length}.csv`, [["Rank", "Tier", "Score (of 100)", "Strategy", "Name", ...(vers ? ["What this version changes"] : []), "Channel", "Study", "Market", "First trade", "Last trade", "Trades",
       ...(vers && test ? [] : ["Win days", "Loss days", "Win days (% of days with a trade)"]), "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]),
       ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days", "Avg daily return (%)", "Avg daily profit (Rs)",
-      "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`), "How it was priced"],
+      "Profit factor", "Deepest fall (%)", ...factorCsvHeads(CSV_HAS), ...months.map((x) => `${x} (Rs)`), "How it was priced"],
       ...rows.map((r) => {
         const q = board.rows[r.key], c = dayCounts(r.days), k = daysTraded(r), sum: Record<string, number> = {};
         r.days.forEach((d) => { sum[d.date.slice(0, 7)] = (sum[d.date.slice(0, 7)] ?? 0) + d.pnl; });
         return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.name, ...(vers ? [r.what] : []), r.channel, label(r.source), r.market, r.first, r.last, r.trades,
           ...(vers && test ? [] : [c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1)]), r.trades ? fix((100 * r.wins) / r.trades, 1) : null, r.pnl, ...(test ? [] : [r.openPnl]),
           ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), r.capital, fix((100 * r.pnl) / r.capital, 3), k, k ? fix((100 * r.pnl) / r.capital / k, 4) : null, k ? fix(r.pnl / k) : null,
-          r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => sum[x] ?? 0), about(r)];
+          r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...factorCsv(factsOf(r, board), CSV_HAS), ...months.map((x) => sum[x] ?? 0), about(r)];
       })]);
   };
   const heads = (more: boolean) => (<>
@@ -591,12 +599,13 @@ function Board({ kit, view, mode, top, study: chosenStudy, setStudy, locked, ord
                 {m.split && <><th title={`Net P&L from ${from} to ${seenTo}: the months the rules were chosen on, so it always looks good`}>Months it was chosen on</th><th className="bt-new" title={`Net P&L from ${newFrom} to ${to}: months the choice had not seen`}>Unseen months</th></>}
                 <th title="The money each account starts with">Capital</th>
                 <th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th>
-                <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th>{heads(false)}</tr></thead>
+                <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th><FactorThs skip={m.split ? NO_OOS : undefined} />{heads(false)}</tr></thead>
               <LongBody rows={shown} of={`${study}|${pick}|${by}|${best}|${at}`}>{(r) => <Row key={r.key} r={r} board={board} study={label(r.source)} from={r.what ? r.id.split("-OPT")[0] : ""} load={m.load} onOpen={open} />}</LongBody>
             </table>
           </ScrollBox>
           {pager}
           <p className="ps-foot"><DayLegend /></p>
+          <p className="ps-foot">{FACTOR_NOTE}</p>
           <p className="ps-foot">
             {hasTop(kit) ? <FootOptions vers={vers} test={test} top={top} />
               : `${kit.size}${vers ? "The arrows and filters over the table work on the rows shown; the boxes above it work on all. " : ""}If an account's money runs out, it stops.`}

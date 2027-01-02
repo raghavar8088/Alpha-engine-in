@@ -10,6 +10,8 @@ TABS = {"indian": ("in_options", "in_equity", "in_equity_daily"), "crypto": ("cr
 SUFFIX = "_IXO"                                      # an index strategy's trade on the real option (asOption.ts)
 LEAVE_ACC = {"by_market", "variants", "curve", "positions"}      # read only by the All accounts tab, which keeps the full answer
 INDIAN_ONLY = ("high_grade", "cupid_share", "strongest_shares", "momentum_nifty500", "stocks_top")
+TOP = 5                                              # the page's "Profit without top 5 trades"
+DAY = 9                                              # values a day of days_of has
 OTHER_MODULES = ("ath_stocks", "stock_calls")         # their own pages read these from their own answer
 
 
@@ -32,8 +34,19 @@ def shown_mkt(mkt, as_option):
     return own if own in as_option else None
 
 
+def biggest(wins):
+    return sorted(wins, reverse=True)[:TOP]
+
+
+def extra(days):
+    """What the days alone cannot say about a book's single trades: [the sum of their squared results, its five biggest winners], for the
+    page's T-stat and its profit without them (2 Jan 2027)."""
+    return [num(sum(d[7] for d in days)), *(num(p) for p in biggest([p for d in days for p in d[8]]))]
+
+
 def days_of(trades, as_option):
-    """{market: {date: [pnl, trades, wins, losses, gross won, gross lost, provisional]}} of the closed trades, as the page groups them."""
+    """{market: {date: [pnl, trades, wins, losses, gross won, gross lost, provisional, sum of the squared
+    results, its biggest winners]}} of the closed trades, as the page groups them."""
     marked = any(str(t.get("mkt")) in as_option or str(t.get("mkt")).endswith(SUFFIX) for t in trades)
     out = {}
     for t in trades:
@@ -43,12 +56,14 @@ def days_of(trades, as_option):
         if m is None:
             continue
         p = t.get("pnl") or 0.0
-        d = out.setdefault(m, {}).setdefault(t["date"], [0.0, 0, 0, 0, 0.0, 0.0, 0])
+        d = out.setdefault(m, {}).setdefault(t["date"], [0.0, 0, 0, 0, 0.0, 0.0, 0, 0.0, []])
         d[0] += p
         d[1] += 1
+        d[7] += p * p
         if p > 0:
             d[2] += 1
             d[4] += p
+            d[8] = biggest(d[8] + [p])
         elif p < 0:
             d[3] += 1
             d[5] -= p
@@ -67,14 +82,15 @@ def pack(tab, accounts, status, days_by_acct, at=0):
     book_k = list(dict.fromkeys(k for _, b in books for k in b))
     dates = sorted({d for i, b in books for d in days_by_acct.get(i, {}).get(b["mkt"], ())})
     place = {d: n for n, d in enumerate(dates)}
-    rows, days = [], []
+    rows, days, more = [], [], []
     for i, b in books:
         rows.append([i, *(num(b.get(k)) for k in book_k)])
         flat = []
         for d, v in sorted(days_by_acct.get(i, {}).get(b["mkt"], {}).items()):
             flat += [place[d], num(v[0]), v[1], v[2], v[3], num(v[4]), num(v[5]), v[6]]
         days.append(flat)
+        more.append(extra(days_by_acct.get(i, {}).get(b["mkt"], {}).values()))
     st = {k: v for k, v in status.items() if k not in ("books", "segments", *OTHER_MODULES) and (tab == "indian" or k not in INDIAN_ONLY)}
     st["segments"] = {s: v for s, v in (status.get("segments") or {}).items() if s in segs}
     return {"v": 1, "tab": tab, "at": int(at), "status": st, "accK": acc_k, "acc": [[num(by_id[i].get(k)) for k in acc_k] for i in ids],
-            "bookK": book_k, "books": rows, "dates": dates, "days": days}
+            "bookK": book_k, "books": rows, "dates": dates, "days": days, "x": more}

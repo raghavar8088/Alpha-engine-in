@@ -2,6 +2,7 @@
 studies' own files from: o_t990.bin Indian Market, o_t991 Crypto, o_t992 Gold, o_t993 Forex & US (30 Dec 2026). Two parts of the desk's
 status that pages of their own show go into files of their own: o_t994 the stock trade calls, o_t995 the all-time-high shares (1 Jan 2027).
 o_t996 and o_t997 are the Crypto tab's trades again at one lot and 10x, o_t998 and o_t999 the Gold tab's, o_t988 and o_t989 the Indian Market's options at one lot without leverage (one_lot.py, 1 Jan 2027).
+o_t970 to o_t979: what the leaderboards' T-stat and "Profit without top 5 trades" need of the versions' accounts (factors.py, 2 Jan 2027).
 
 It only reads the desk's records. A run reads the trades of the accounts that closed one since the last run, or whose newest days are
 still provisional; `full` (once a night, or with no memory of the last run) reads them all. Every book's trades add up to the profit the
@@ -16,6 +17,7 @@ import os
 import sys
 import time
 
+import factors
 import one_lot
 import one_lot_india
 import pack
@@ -66,9 +68,14 @@ def read_days(db, ids, as_option, everything):
     return {i: pack.days_of(ts, as_option) for i, ts in by.items()}
 
 
+def short(books):
+    """Days kept by a run from before a value was added to them: of no use now."""
+    return any(len(d) < pack.DAY for m in books.values() for d in m.values())
+
+
 def keep_days(status, days, old, seen, off):
     """Gives the accounts of `off` whose figures are still those of the last run their days of then. Returns the others."""
-    back = {i: old[i][1] for i in off if i in old and old[i][0] == seen.get(i)}
+    back = {i: old[i][1] for i in off if i in old and old[i][0] == seen.get(i) and not short(old[i][1])}
     bad = off_books(status, back, back)
     days.update({i: d for i, d in back.items() if i not in bad})
     return {i for i in off if i not in back or i in bad}
@@ -82,7 +89,7 @@ def collect(db, memory, wait=time.sleep, full=False):
     days, todo = {}, set()
     for a in accounts:
         was = old.get(a["id"])
-        if not full and was and was[0] == stamp(a) and a["id"] not in known and not any(d[6] for m in was[1].values() for d in m.values()):
+        if not full and was and was[0] == stamp(a) and a["id"] not in known and not short(was[1]) and not any(d[6] for m in was[1].values() for d in m.values()):
             days[a["id"]] = was[1]
         else:
             todo.add(a["id"])
@@ -154,6 +161,7 @@ def run(db, out, full=False, now=time.time, wait=time.sleep):
     keep = {"opt": sorted(status.get("as_option") or []), "off": off, "acct": {a["id"]: [stamp(a), days[a["id"]]] for a in accounts if a["id"] in days}}
     write(os.path.join(out, MEMORY), gzip.compress(json.dumps(keep, separators=(",", ":"), default=text).encode("utf-8"), 1))
     lots = ", ".join(write_one_lot(db, out, status, full, now(), seg) for seg in LOT_FILES)
+    lots += f", {factors.write_all(db, out, write, now())}"
     return f"{len(accounts)} accounts, trades read of {read}, books that do not add up {len(off)}, KB {size}, {lots}, {now() - t0:.1f} s"
 
 

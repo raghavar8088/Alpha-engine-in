@@ -92,7 +92,9 @@ import { lbAttrs } from "../../components/leaderboard/lbRegistry";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { DayBlock, DayCalendar, DayLegend, DayMonthCell, DayStrip, WinLossBar, dayCounts, monthCellKey, type StripDay } from "./dailyStrip";
 import { EquitySpark } from "./EquitySpark";
-import { loadRealTrades, useDeskDays } from "./deltaDays";
+import { loadRealTrades, useDeskDays, useRealExtras } from "./deltaDays";
+import type { Extra, FactorCol, Facts } from "./factorMath";
+import { FactorTds, FactorThs } from "./factors";
 import { dollars } from "./format";
 // 10 Dec 2026 (the owner): the Delta page's Main Desk sets the desks a strategy trades on from its row (addTo)
 import { DeltaAddPick, usePagePicks, type PageDeskKey } from "../../components/DeltaAddPick";
@@ -1195,7 +1197,7 @@ const notCopied = (x: Signal) => ["before", "off", "missed"].includes(x.desk.sta
 
 /** The strategies table's columns after Rank, Strategy, Trading and Lots, in groups (29 Nov 2026, night). */
 type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "tdays" | "inv" | "money" | "invRet" | "results"
-  | "days" | "paperSoFar";
+  | "days" | "paperSoFar" | "factors";
 /** "classic": the order of 21-29 Nov (the Premium Strategies page's copy of the gold desk keeps it). "delta": the owner's
  *  order on the Delta Exchange Live Trading module - Capital invested, Returns, Return % on capital and the real results
  *  first, then the rank's figures and the paper side; a second book's history on its other desk last.
@@ -1206,9 +1208,17 @@ type ColGroup = "exp" | "chance" | "rank2" | "paperNow" | "hist" | "tdays" | "in
  *  ("tdays", on "delta" only). */
 export type ColOrder = "classic" | "delta";
 const COL_ORDER: Record<ColOrder, ColGroup[]> = {
-  classic: ["exp", "chance", "rank2", "paperNow", "hist", "inv", "results", "paperSoFar"],
+  classic: ["exp", "chance", "rank2", "paperNow", "hist", "inv", "results", "factors", "paperSoFar"],
   delta: ["tdays", "inv", "money", "invRet", "results", "days", "exp", "chance", "rank2", "paperNow", "paperSoFar", "hist"],
 };
+
+const NO_PICKS: [string, number][] = [];
+/** The table has these two from before. */
+const FACTORS_HAD: FactorCol[] = ["pf", "t"];
+/** A strategy's real trades for the factor columns, in dollars after Delta's fees. */
+const realFacts = (r: Results | null | undefined, n: number, days: StripDay[] | null, more: { n: number; x: Extra } | undefined): Facts => ({
+  closed: r ? n : 0, realised: r?.net_usd ?? 0, net: r?.net_usd ?? 0, won: r?.won_usd ?? null, lost: r?.lost_usd ?? null, capital: null, days, x: more?.n === n ? more.x : null,
+  ddMoney: Math.abs(r?.max_dd_usd ?? 0), where: "real trades", money: (x) => usd(x, true) });
 
 /** What the page shows, given the desk's status: no state of its own beyond its props (and the trade-log filter). */
 export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, saved, ask, pendingRisk, busy, msg, onToggle,
@@ -1422,6 +1432,9 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
   const isDelta = cols === "delta";
   const closedN = s.picks.reduce((a, p) => a + (p.results?.trades ?? 0), 0);
   const dd = useDeskDays(isDelta ? s.desk : undefined, String(closedN));
+  // the factor columns of the Premium Strategies page's copy (2 Jan 2027, factors.tsx); the Delta module's tables have none
+  const fDays = useDeskDays(isDelta ? undefined : s.desk, String(closedN));
+  const fMore = useRealExtras(isDelta ? undefined : s.desk, isDelta ? NO_PICKS : s.picks.map((p) => [pkey(p), p.results?.trades ?? 0]));
   const showDays = isDelta && !!s.desk && dd.state !== "missing";
   // 25 Dec 2026, night: the strategies as the combined view takes them - each one's real results and days (the ones its row
   // shows) and its open real trades. What is ticked is kept apart (selStore), so a tick does not redraw this table.
@@ -1528,6 +1541,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                   <th title="Days in profit as a share of the days with a closed real trade; the bar shows profit, flat and loss days">Win/Loss %</th>
                 </>
     ) : null,
+    factors: isDelta ? null : <FactorThs skip={FACTORS_HAD} />,
     paperSoFar: hasPaper ? <th className="l">Paper so far</th> : null,
   };
   return (
@@ -1947,6 +1961,7 @@ export function LiveDeltaView({ s, now, pin, setPin, remember, setRemember, save
                   })() : null,
                 // the Delta module: Trading days right after Lots too (7 Dec 2026)
                 tdays: isDelta ? <td>{r && n ? r.days : "—"}</td> : null,
+                factors: isDelta ? null : <FactorTds f={realFacts(r, n, fDays.days ? fDays.days[key] ?? [] : null, fMore[key])} skip={FACTORS_HAD} />,
                 // the Delta module's order (7 Dec 2026): Net P&L, Return %, Avg % / trading day, then Return % on capital
                 money: isDelta ? (
                   <>

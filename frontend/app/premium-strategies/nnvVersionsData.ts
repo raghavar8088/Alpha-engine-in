@@ -6,6 +6,8 @@
 import { apiFetch } from "../../lib/api";
 import { REASON_LABEL, type DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
+import { extraOf, ofRaw, plusTrade, type Extra, type RawFacts } from "./factorMath";
+import { tradeFacts } from "./verData";
 import { NNV_LIST } from "./niftyNewVideosData";
 
 export const PER = 10;                                  // versions of a strategy
@@ -23,6 +25,7 @@ export type NvRow = {
   open: number; openPnl: number;
   seen: { trades: number; pnl: number } | null;         // the months it was chosen on
   unseen: { trades: number; pnl: number } | null;       // the months the choice had not seen
+  x?: Extra; weeks?: [number, number];                  // for the factor columns (factors.tsx): its single trades, its weeks in profit and its weeks; absent: not read
 };
 export type NvTrade = { n: number; id: string; sym: string; side: number; qty: number; entryT: number; exitT: number | null; entry: number; exit: number; pnl: number; why: string };
 /** An original over the two years: trades and rupees, all of it, the months of the choice, the later ones. */
@@ -82,20 +85,22 @@ function blank(x: Index): NvRow[] {
 type Days = [number[], number[], number[], number[]];   // a row's traded days: steps from one to the next, rupees, trades, wins
 const stripOf = (x: Index, [gap, pnl, m, w]: Days): StripDay[] => { let d = 0; return gap.map((g, i) => { d += g; return { date: x.days[d], pnl: pnl[i], trades: m[i], wins: w[i] }; }); };
 export type NvTest = { days: string[]; split: number; rows: NvRow[]; orig: NvOrig[]; effects: NvEffect[] };
+/** Each row's single trades in short, the versions' and then the originals'. */
+const facts = () => file<RawFacts[]>("x").catch(() => null);
 export const loadTest = () => once("test", async (): Promise<NvTest> => {
-  const [x, dy] = await Promise.all([file<Index>("index"), file<Days[]>("days")]);
+  const [x, dy, xs] = await Promise.all([file<Index>("index"), file<Days[]>("days"), facts()]);
   const rows = blank(x).map((r): NvRow => {
     const n = r.n;
     return { ...r, trades: x.trades[n], wins: x.wins[n], pnl: x.pnl[n], won: x.won[n], lost: x.lost[n], first: x.first[n] < 0 ? "" : x.days[x.first[n]], last: x.last[n] < 0 ? "" : x.days[x.last[n]],
-      seen: { trades: x.trades[n] - x.ut[n], pnl: x.pnl[n] - x.up[n] }, unseen: { trades: x.ut[n], pnl: x.up[n] }, days: stripOf(x, dy[n]) };
+      seen: { trades: x.trades[n] - x.ut[n], pnl: x.pnl[n] - x.up[n] }, unseen: { trades: x.ut[n], pnl: x.up[n] }, days: stripOf(x, dy[n]), ...ofRaw(xs?.[n]) };
   });
   return { days: x.days, split: x.split, rows, orig: x.of.map(([trades, pnl, seen, unseenTrades, unseen]) => ({ trades, pnl, seen, unseen, unseenTrades })), effects: x.effects.map(([what, strategies, seen, unseen]) => ({ what, strategies, seen, unseen })) };
 });
 /** The originals over the same two years: a row each, nothing chosen or changed. Their days stand behind the versions' in the file, their trades have the number PER. */
 export const loadOriginals = () => once("originals", async (): Promise<{ days: string[]; rows: NvRow[] }> => {
-  const [x, dy] = await Promise.all([file<Index>("index"), file<Days[]>("days")]), iso = (d: number) => (d < 0 ? "" : x.days[d]);
+  const [x, dy, xs] = await Promise.all([file<Index>("index"), file<Days[]>("days"), facts()]), iso = (d: number) => (d < 0 ? "" : x.days[d]);
   return { days: x.days, rows: x.of.map(([trades, pnl], i): NvRow => ({ key: `${WITH[i].id}|NIFTY_OPT`, id: WITH[i].id, n: i * PER, of: i, what: WITH[i].name, name: WITH[i].name, by: WITH[i].by, trades, wins: x.o.wins[i], pnl,
-    won: x.o.won[i], lost: x.o.lost[i], first: iso(x.o.first[i]), last: iso(x.o.last[i]), days: stripOf(x, dy[x.w.length + i]), open: 0, openPnl: 0, seen: null, unseen: null })) };
+    won: x.o.won[i], lost: x.o.lost[i], first: iso(x.o.first[i]), last: iso(x.o.last[i]), days: stripOf(x, dy[x.w.length + i]), open: 0, openPnl: 0, seen: null, unseen: null, ...ofRaw(xs?.[x.w.length + i]) })) };
 });
 export async function loadTestTrades(r: NvRow, original = false): Promise<DbdTrade[]> {
   const c = await file<Cols>(`t${String(r.of + 1).padStart(3, "0")}`), v = original ? PER : r.n % PER, out: DbdTrade[] = [];
@@ -129,8 +134,8 @@ export async function loadPaper(had?: string): Promise<NvPaper | "same" | null> 
   if (!now) return null;
   const tag = `${now.asof}|${now.seal}|${now.trades}|${now.pnl}`;
   if (tag === had) return "same";
-  const [x, h] = await Promise.all([file<Index>("index"), now.seal ? fresh<Hist>("hist", now.seal) : Promise.resolve(null)]);
-  const rows = blank(x), days = [...(h?.days ?? [])], recent: NvTrade[] = [], positions: NvTrade[] = [];
+  const [x, h, xs] = await Promise.all([file<Index>("index"), now.seal ? fresh<Hist>("hist", now.seal) : Promise.resolve(null), now.seal ? tradeFacts("o_t978", now.seal) : Promise.resolve({} as Record<string, number[]>)]);
+  const rows = blank(x).map((r): NvRow => { const f = xs?.[`${WITH[r.of].id}|${r.n % PER}`]; return { ...r, x: !xs ? undefined : f ? extraOf(f) : { sq: 0, top: [] } }; }), days = [...(h?.days ?? [])], recent: NvTrade[] = [], positions: NvTrade[] = [];
   if (h) {
     rows.forEach((r) => { r.trades = h.trades[r.n]; r.wins = h.wins[r.n]; r.pnl = h.pnl[r.n]; r.won = h.won[r.n]; r.lost = h.lost[r.n]; });
     h.dy.a.forEach((a, i) => { rows[a].days.push({ date: h.days[h.dy.d[i]], pnl: h.dy.p[i], trades: h.dy.n[i], wins: h.dy.w[i] }); });
@@ -142,6 +147,7 @@ export async function loadPaper(had?: string): Promise<NvPaper | "same" | null> 
     r.pnl += t.pnl;
     if (!t.exitT) { r.open += 1; r.openPnl += t.pnl; positions.push(t); return; }
     r.trades += 1; r.wins += t.pnl > 0 ? 1 : 0; r.won += Math.max(t.pnl, 0); r.lost += Math.max(-t.pnl, 0);
+    if (r.x) r.x = plusTrade(r.x, t.pnl);
     const date = istDay(t.entryT), d = r.days[r.days.length - 1];
     if (d?.date === date) { d.pnl += t.pnl; d.trades = (d.trades ?? 0) + 1; d.wins = (d.wins ?? 0) + (t.pnl > 0 ? 1 : 0); } else r.days.push({ date, pnl: t.pnl, trades: 1, wins: t.pnl > 0 ? 1 : 0 });
     recent.push(t);

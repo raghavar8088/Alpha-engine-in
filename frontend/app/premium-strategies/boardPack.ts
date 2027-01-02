@@ -14,6 +14,7 @@
 // 100-channel list) reads the four files together (1 Jan 2027, the owner: "do the same fix on those pages too"). Two pages that only want
 // one evening job's part of the desk's status have that part in a file of its own (deskPart).
 import { apiFetch } from "../../lib/api";
+import type { Extra } from "./factorMath";
 import type { Account, Summary } from "./PaperDesk";
 
 export type PackTab = "indian" | "crypto" | "gold" | "global";
@@ -32,8 +33,9 @@ const urlOf = (tab: PackTab) => fileUrl(FILE[tab]);
 /** One day of one book: its closed trades added up on their session date, as dailyPnl.ts analyse does. */
 export type PackDay = { date: string; pnl: number; trades: number; wins: number; losses: number; won: number; lost: number; provisional: boolean };
 type Raw = { v: number; tab: PackTab; at: number; status: Summary["status"]; accK: string[]; acc: unknown[][]; bookK: string[]; books: unknown[][];
-  dates: string[]; days: number[][] };
-export type Pack = { summary: Summary; at: number; days: Map<string, PackDay[]> };
+  dates: string[]; days: number[][]; x?: number[][] };
+/** `extras`: what a book's days cannot say of its single trades (factors.tsx); empty in a file from before 2 Jan 2027. */
+export type Pack = { summary: Summary; at: number; days: Map<string, PackDay[]>; extras: Map<string, Extra> };
 const minutes = (p: { at: number }) => (Date.now() / 1000 - p.at) / 60;
 /** Too old to pass for the figures of now: the page says of when they are. */
 export const packLate = (p: Pack) => minutes(p) > LATE_MIN;
@@ -45,6 +47,10 @@ export const packShown = (p: Pack | null) => { shown = p; };
  *  trades, as before. */
 export const packedDays = (id: string, mkt: string | null | undefined): PackDay[] | undefined =>
   (!shown ? undefined : mkt ? shown.days.get(`${id}|${mkt}`) : accountDays(shown, id));
+
+/** The same for its sum of squared results and its five biggest winners; undefined: not in the file. */
+export const packedExtra = (id: string, mkt: string | null | undefined): Extra | undefined =>
+  (!shown ? undefined : mkt ? shown.extras.get(`${id}|${mkt}`) : accountExtra(shown, id));
 
 type Books = Record<string, { mkt: string }[]>;
 const booksOf = (p: Pack) => (p.summary.status as { books?: Books }).books ?? {};
@@ -71,11 +77,24 @@ function accountDays(p: Pack, id: string): PackDay[] | undefined {
   return days;
 }
 
+const wholeExtras = new WeakMap<Pack, Map<string, Extra>>();
+function accountExtra(p: Pack, id: string): Extra | undefined {
+  let of = wholeExtras.get(p);
+  if (!of) wholeExtras.set(p, (of = new Map()));
+  const had = of.get(id);
+  if (had) return had;
+  const xs = (booksOf(p)[id] ?? []).map((b) => p.extras.get(`${id}|${b.mkt}`));
+  if (!xs.length || xs.some((x) => !x)) return undefined;
+  const x = { sq: xs.reduce((s, y) => s + y!.sq, 0), top: xs.flatMap((y) => y!.top).sort((a, b) => b - a).slice(0, 5) };
+  of.set(id, x);
+  return x;
+}
+
 let lastAll: { of: Pack[]; pack: Pack } | null = null;
 /** The whole desk from its four files: an account that is in two of them (it trades on both markets) is taken from the first, with its books. */
 function together(of: Pack[]): Pack {
   if (lastAll?.of.every((p, i) => p === of[i])) return lastAll.pack;
-  const accounts: Account[] = [], books: Books = {}, days: Pack["days"] = new Map(), segments: Record<string, unknown> = {};
+  const accounts: Account[] = [], books: Books = {}, days: Pack["days"] = new Map(), extras: Pack["extras"] = new Map(), segments: Record<string, unknown> = {};
   of.forEach((p) => {
     Object.assign(segments, (p.summary.status as { segments?: Record<string, unknown> }).segments);
     const mine = booksOf(p);
@@ -83,11 +102,11 @@ function together(of: Pack[]): Pack {
       if (books[a.id]) return;
       accounts.push(a);
       books[a.id] = mine[a.id] ?? [];
-      books[a.id].forEach((b) => { const k = `${a.id}|${b.mkt}`, ds = p.days.get(k); if (ds) days.set(k, ds); });
+      books[a.id].forEach((b) => { const k = `${a.id}|${b.mkt}`, ds = p.days.get(k), x = p.extras.get(k); if (ds) days.set(k, ds); if (x) extras.set(k, x); });
     });
   });
   const status = Object.assign({}, ...[...of].reverse().map((p) => p.summary.status), { books, segments }) as Summary["status"];
-  const pack = { summary: { accounts, status, configured: true }, at: Math.min(...of.map((p) => p.at)), days };
+  const pack = { summary: { accounts, status, configured: true }, at: Math.min(...of.map((p) => p.at)), days, extras };
   lastAll = { of, pack };
   return pack;
 }
@@ -99,7 +118,7 @@ async function open(buf: ArrayBuffer): Promise<Pack> {
   const raw = (await unzip(buf)) as Raw;
   if (raw.v !== 1) throw new Error("This file is of another version.");
   const accounts = raw.acc.map((r) => { const a: Record<string, unknown> = {}; raw.accK.forEach((k, i) => { a[k] = r[i]; }); return a as unknown as Account; });
-  const books: Record<string, Record<string, unknown>[]> = {}, days: Pack["days"] = new Map();
+  const books: Record<string, Record<string, unknown>[]> = {}, days: Pack["days"] = new Map(), extras: Pack["extras"] = new Map();
   raw.books.forEach((r, n) => {
     const id = r[0] as string, b: Record<string, unknown> = {}, f = raw.days[n], ds: PackDay[] = [];
     raw.bookK.forEach((k, i) => { b[k] = r[i + 1]; });
@@ -108,8 +127,10 @@ async function open(buf: ArrayBuffer): Promise<Pack> {
       ds.push({ date: raw.dates[f[i]], pnl: f[i + 1], trades: f[i + 2], wins: f[i + 3], losses: f[i + 4], won: f[i + 5], lost: f[i + 6], provisional: !!f[i + 7] });
     }
     days.set(`${id}|${b.mkt}`, ds);
+    const x = raw.x?.[n];
+    if (x) extras.set(`${id}|${b.mkt}`, { sq: x[0], top: x.slice(1) });
   });
-  return { summary: { accounts, status: { ...raw.status, books } as Summary["status"], configured: true }, at: raw.at, days };
+  return { summary: { accounts, status: { ...raw.status, books } as Summary["status"], configured: true }, at: raw.at, days, extras };
 }
 
 // ── the last file, kept in this browser ──────────────────────────────────────────────────────────────────────────────────────

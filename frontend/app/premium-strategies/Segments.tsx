@@ -18,6 +18,7 @@ import { ScrollBox } from "../../components/TopScrollbar";
 import { apiFetch } from "../../lib/api";
 import { ago, day, inr, istTime, pct, price, rupees, tone } from "./format";
 import { SOURCE_LABEL, type Account, type Summary } from "./PaperDesk";
+import { FACTOR_NOTE, FactorThs, PaperFactorTds, usePremiumFactors } from "./factors";
 import { RiskRankNote, RiskRankTd, RiskRankTh, sortByRisk, useRiskBoard, type RiskSpec } from "./RiskRank";
 import { DAYS_NOTE, NST_START, startOf, TGN_START, type StartStatus } from "./tradingDays";
 import { AVG_RET_TITLE, AVG_RS_TITLE, TRADED_TITLE, TradedDays, TradedDayTds, timesShown } from "./tradedDays";
@@ -431,6 +432,7 @@ export const segSpecs = (rows: ReturnType<typeof segRows>, status: SegStatus): R
 // ("Premium Strategies View", 1 Jan 2027, the owner's ask; ../delta-live/PremiumBoardRow.tsx): one place for both, so the
 // two pages always show the same columns and figures.
 export function BoardHead({ lev, daysFirst }: { lev?: Lev; daysFirst: boolean }) {
+  const factors = usePremiumFactors();
   // 13 Dec 2026 (the owner: Monthly performance and Equity curve on every strategies table): right after the row's first
   // Daily performance only - on the Premium Strategies page's boards the four day columns show twice (after Trades and
   // near the end), and one calendar and one curve a row is enough
@@ -438,7 +440,7 @@ export function BoardHead({ lev, daysFirst }: { lev?: Lev; daysFirst: boolean })
     <th title="One box per day this strategy closed a trade on this market: the number is the day of the month, boxes read oldest to latest (left to right, then the next row) under each month, the latest day is outlined; the latest 12 show, +N more days shows the rest; green in profit, red in loss, grey flat">Daily performance</th>{more && <><th title={MONTH_HEAD_TITLE}>Monthly performance</th><th title={EQ_HEAD_TITLE}>Equity curve</th></>}<th title="Days in profit, of the days with a closed trade">Win days</th><th title="Days in loss, of the days with a closed trade">Loss days</th><th title="Days in profit as a share of the days with a closed trade; the bar shows profit, flat and loss days">Win/Loss %</th>
   </>);
   return (
-    <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title={AVG_RS_TITLE}>Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
+    <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{daysFirst && dayHeads(true)}<th>Win rate</th><th>P&amp;L</th><th title="The strategy's own paper account">Capital</th><th title="Net P&L after all costs, closed and open, as a share of the capital">Total return</th>{lev && <th title={`The Total return shown, times ${lev.x}: a straight multiple`}>{lev.total}</th>}<th title={TRADED_TITLE}>Trading days</th><th title={AVG_RET_TITLE}>Avg daily return</th>{lev && <th title={`The Avg daily return shown, times ${lev.x}: a straight multiple`}>{lev.dayPct}</th>}<th title={AVG_RS_TITLE}>Avg daily profit</th>{lev && <th title={`The Avg daily profit shown, times ${lev.x}: a straight multiple`}>{lev.dayRs}</th>}{factors && <FactorThs />}{dayHeads(!daysFirst)}<th>Open</th></tr></thead>
   );
 }
 
@@ -452,7 +454,7 @@ export function BoardCells({ seg, acct, id, b, board, lev, daysFirst, isOpen = f
   const key = `${id}|${b.mkt}`;
   // this book alone; capital is the account's
   const cap = acct?.capital || null, ret = cap ? (b.pnl / cap) * 100 : null;
-  const lx = !lev || at10x(acct?.id) ? 1 : lev.x;
+  const lx = !lev || at10x(acct?.id) ? 1 : lev.x, factors = usePremiumFactors();
   const winPct = b.closed ? `${((100 * b.wins) / b.closed).toFixed(1)}%` : "—";
   // this market's trades of the strategy, by their session date (one read, shared by both places)
   const dayCells = (more: boolean) => (
@@ -499,6 +501,7 @@ export function BoardCells({ seg, acct, id, b, board, lev, daysFirst, isOpen = f
     <td className={tone(ret)}>{ret == null ? "N/A" : pct(ret, 3)}</td>
     {lev && <td className={tone(ret)}>{ret == null ? "N/A" : pct(timesShown(ret, lx), 3)}</td>}
     <TradedDayTds id={id} mkt={b.mkt} closed={b.closed} net={b.pnl} capital={cap} lev={lev ? lx : undefined} />
+    {factors && <PaperFactorTds id={id} mkt={b.mkt} closed={b.closed} net={b.pnl} capital={cap} ddPct={board?.rows[key]?.maxDd ?? undefined} />}
     {dayCells(!daysFirst)}
     <td>{b.open || "—"}</td>
   </>);
@@ -584,7 +587,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
   const states = Object.entries(tot?.states ?? {}).sort((a, b) => (STATE[a[0]]?.rank ?? 9) - (STATE[b[0]]?.rank ?? 9));
   const opened = rows.find((r) => `${r.id}|${r.b.mkt}` === openKey) ?? null;
   const lev = study === SIT ? undefined : LEV[seg];      // these ten use no leverage
-  const daysFirst = useContext(PremiumBoardLayout);
+  const daysFirst = useContext(PremiumBoardLayout), usesFactors = usePremiumFactors();
 
   return (
     <div className="sg-seg">
@@ -994,7 +997,7 @@ function SegmentView({ seg, summary, now, study, setStudy, initialOpen, locked, 
           </ScrollBox>
           {draw.more && <p className="ps-foot" ref={draw.end}>{draw.all ? "More strategies follow as you scroll. " : `${draw.n} of ${shown.length} strategies drawn; the next ones follow as you scroll. `}<button className="ps-chip" onClick={draw.showAll}>Show all</button></p>}
           <p className="ps-foot"><DayLegend /></p>
-          <p className="ps-foot">{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}{inStudy.some((r) => at10x(r.acct?.id)) ? " The accounts that already trade at 10x show their own figures in those columns." : ""}</p>
+          <p className="ps-foot">{usesFactors ? `${FACTOR_NOTE} ` : ""}{DAYS_NOTE} A strategy that trades several markets shows each market's share of its account here; its whole account is on the All accounts tab.{lev ? ` ${lev.note}` : ""}{inStudy.some((r) => at10x(r.acct?.id)) ? " The accounts that already trade at 10x show their own figures in those columns." : ""}</p>
         </>)}
       </GlassPanel>
 

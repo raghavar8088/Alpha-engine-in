@@ -11,6 +11,7 @@
 // Paper only: nothing here can place an order.
 import { useMemo, useState, type MouseEvent } from "react";
 import GlassPanel from "../../components/GlassPanel";
+import { usePremiumFactors } from "./factors";
 import type { Account, Summary } from "./PaperDesk";
 import { SEG_PLACE, type SegFocus, type SegId } from "./Segments";
 import ShortlistPaper, { type ShortlistBook } from "./ShortlistPaper";
@@ -333,6 +334,8 @@ const COLS: Col[] = [
   { k: "sharpe", label: "Sharpe", v: (s) => s.bt?.sharpe ?? null, f: (x) => num(x) },
   { k: "sortino", label: "Sortino", v: (s) => s.bt?.sortino ?? null, f: (x) => num(x) },
   { k: "recovery", label: "Recovery", title: "Net profit over the worst fall in rupees", v: (s) => s.bt?.recovery ?? null, f: (x) => num(x) },
+  { k: "oos", label: "Out-of-sample result", title: "Net P&L of the test's trades from the day the video was uploaded: prices its maker had not seen. A dash: no trade after that day, or its test account was already empty", v: (s) => { const p = s.bt?.pub?.after?.pnl; return p == null || Math.abs(p) < 0.5 ? null : p; }, f: inr, t: true },
+  { k: "cons", label: "Consistency", title: "Months in profit, of the months of the test with a result", v: (s) => { const m = s.bt?.monthly?.filter((x) => x[1] !== 0); return m?.length ? (100 * m.filter((x) => x[1] > 0).length) / m.length : null; }, f: (x) => (x == null ? "—" : `${x.toFixed(0)}%`) },
   { k: "cagr", label: "CAGR", v: (s) => s.bt?.cagr ?? null, f: (x) => pct(x), t: true },
   { k: "month", label: "Avg month", v: (s) => s.bt?.avgMonthRet ?? null, f: (x) => pct(x), t: true },
   { k: "days", label: "Trading days", v: (s) => s.bt?.tradingDays ?? null, f: (x) => (x == null ? "—" : String(x)) },
@@ -345,6 +348,8 @@ const COLS: Col[] = [
   { k: "live", label: "Paper return", title: "Forward paper trading since its start", v: (_s, a) => a?.return_pct ?? null, f: (x) => pct(x), t: true },
   { k: "liveN", label: "Paper trades", v: (_s, a) => a?.closed ?? null, f: (x) => (x == null ? "—" : String(x)) },
 ];
+/** The Gold Desk module shows this table too; the two columns of 2 Jan 2027 are for the Premium Strategies page (factors.tsx). */
+const WITHOUT = COLS.filter((c) => c.k !== "oos" && c.k !== "cons");
 
 // ── the owner's list, set by set: every row's outcome ─────────────────────────────────────────────────────────────
 
@@ -423,6 +428,7 @@ function ListTable({ rows, byId, booksById, onOpen, pick }: {
 }
 
 export default function GoldScalp({ summary, onOpen }: { summary: Summary | null; error?: string | null; onOpen?: OpenFn }) {
+  const cols = usePremiumFactors() ? COLS : WITHOUT;
   const byId = useMemo(() => Object.fromEntries((summary?.accounts ?? []).map((a) => [a.id, a])) as Record<string, Account>, [summary]);
   const booksById = ((summary?.status as { books?: Record<string, Book[]> } | undefined)?.books ?? {});
   const ctl = useV2Controls("ygs");
@@ -438,7 +444,7 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
   const winners = G50.filter((s) => (s.bt?.ret ?? 0) > 0).length;
   const tested = G50.filter((s) => s.bt).length;
   const shown = useMemo(() => {
-    const col = COLS.find((c) => c.k === sort.k) ?? COLS[0];
+    const col = cols.find((c) => c.k === sort.k) ?? cols[0];
     const rows = G50.filter((s) => (cat === "all" || s.category === cat) && (!top || (s.rank != null && s.rank <= top)));
     return rows.sort((a, b) => {
       const x = col.v(a, byId[a.id]), y = col.v(b, byId[b.id]);
@@ -498,7 +504,7 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
           <thead>
             <tr>
               <th>Strategy</th>
-              {COLS.map((c) => (
+              {cols.map((c) => (
                 <th key={c.k} title={c.title} aria-sort={sort.k === c.k ? (sort.up ? "ascending" : "descending") : "none"}>
                   <button onClick={() => setSort((s) => ({ k: c.k, up: s.k === c.k ? !s.up : c.k === "rank" }))}>
                     {c.label}{sort.k === c.k ? (sort.up ? " ▲" : " ▼") : ""}
@@ -520,7 +526,7 @@ export default function GoldScalp({ summary, onOpen }: { summary: Summary | null
                     </button>
                     <span className="g50-dim">{`${CATS[s.category] ?? s.category} · ${s.channel}`}</span>
                   </td>
-                  {COLS.map((c) => {
+                  {cols.map((c) => {
                     const v = c.v(s, a);
                     if (c.k === "streak") return <td key={c.k}>{s.bt?.winRow != null ? `${s.bt.winRow} / ${s.bt.lossRow}` : "—"}</td>;
                     return <td key={c.k} className={c.t ? tone(v) : ""}>{c.f(v)}</td>;

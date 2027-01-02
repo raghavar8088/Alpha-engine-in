@@ -4,6 +4,7 @@
 import { REASON_LABEL, type DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
 import { KITS, type Kit } from "./btKits";
+import { ofRaw, type Extra, type RawFacts } from "./factorMath";
 
 export type BtRow = {
   key: string; id: string; mkt: string; market: string; source: string; name: string; channel: string; capital: number;
@@ -11,6 +12,8 @@ export type BtRow = {
   over: number;                   // trades taken past the sizing limits, as the paper desk takes them
   skipped: number; skipWhy: string;
   shard: number; at: number; first: string; last: string; days: StripDay[];
+  /** for the factor columns (factors.tsx): what its single trades say, its weeks in profit and its weeks; absent: not read */
+  x?: Extra; weeks?: [number, number];
 };
 export type BtRecent = { id: string; mkt: string; sym: string; side: number; qty: number; entryT: number; exitT: number; entry: number; exit: number; pnl: number; why: string };
 export type BtFile = { days: string[]; rows: BtRow[]; why: string[]; recent: BtRecent[] };
@@ -48,15 +51,16 @@ export const loadWho = (k: Kit) => once(`${k.tab}|who`, async () => (await loadI
 
 export function loadBacktest(k: Kit = KITS.in_options): Promise<BtFile> {
   return once(`${k.tab}|board`, async () => {
-    const [ix, dy] = await Promise.all([
+    const [ix, dy, xs] = await Promise.all([
       loadIndex(k),
-      read<[number[], number[], number[], number[]][]>("days", k)]);
+      read<[number[], number[], number[], number[]][]>("days", k),
+      read<RawFacts[]>("x", k).catch(() => null)]);
     const rows = ix.rows.map((r, i): BtRow => {
       const [gaps, pnl, n, w] = dy[i];
       let d = 0;
       const days = gaps.map((g, j) => { d += g; return { date: ix.days[d], pnl: pnl[j], trades: n[j], wins: w[j] }; });
       return { key: `${r[0]}|${r[1]}`, id: r[0], mkt: r[1], market: r[2], source: r[3], name: r[4], channel: r[5], capital: r[6], trades: r[7], wins: r[8], pnl: r[9],
-        won: r[10], lost: r[11], over: r[12], skipped: r[13], skipWhy: r[14], shard: r[15], at: r[16], first: r[17], last: r[18], days };
+        won: r[10], lost: r[11], over: r[12], skipped: r[13], skipWhy: r[14], shard: r[15], at: r[16], first: r[17], last: r[18], days, ...ofRaw(xs?.[i]) };
     });
     return { days: ix.days, rows, why: ix.why, recent: ix.recent.map(ofBacktest) };
   });

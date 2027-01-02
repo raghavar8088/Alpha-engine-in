@@ -72,6 +72,12 @@ function tell(id: string) {
   news.add(id);
   if (!telling) telling = window.setTimeout(() => { telling = 0; const ids = [...news]; news.clear(); ids.forEach((x) => readers.get(x)?.forEach((f) => f())); }, Math.max(1000, 2 * readers.size));
 }
+function told(id: string, f: () => void) {
+  let on = readers.get(id);
+  if (!on) readers.set(id, (on = new Set()));
+  on.add(f);
+  return () => { on.delete(f); if (!on.size && readers.get(id) === on) readers.delete(id); };
+}
 const counted = new WeakMap<DbdTrade[], Map<string, number>>();
 /** On how many days the trades last read closed, by their session date as the boxes group them; null: none read yet. */
 function daysRead(id: string, mkt: string | null): number | null {
@@ -91,14 +97,15 @@ function daysRead(id: string, mkt: string | null): number | null {
  *  tables counted the market's days since its start). null while its trades are being read: the rank reads every strategy's, the
  *  rows on screen first, so nothing is read for this. `closed`: the closed trades the page knows it has - none is no day, one is one. */
 export function useTradedDays(id: string, mkt: string | null, closed: number): number | null {
-  const sub = useCallback((f: () => void) => {
-    let on = readers.get(id);
-    if (!on) readers.set(id, (on = new Set()));
-    on.add(f);
-    return () => { on.delete(f); if (!on.size && readers.get(id) === on) readers.delete(id); };
-  }, [id]);
+  const sub = useCallback((f: () => void) => told(id, f), [id]);
   const n = useSyncExternalStore(sub, () => daysRead(id, mkt), () => null);
   return packedDays(id, mkt)?.length ?? n ?? (closed <= 1 ? Math.max(closed, 0) : null);
+}
+
+/** The trades last read of an account, null while there are none: what the factor columns count from when the board has no ready-made file. */
+export function useTradesRead(id: string): DbdTrade[] | null {
+  const sub = useCallback((f: () => void) => told(id, f), [id]);
+  return useSyncExternalStore(sub, () => lastRead.get(id) ?? null, () => null);
 }
 
 /** Every trade of an account, all pages, newest first (as the API sorts them). */

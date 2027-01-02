@@ -8,7 +8,7 @@
 //                                  minutes by premium-paper-service/btc200/desk.py); what it changes and its test are in /yv200/versions.json, read
 //                                  once when the tab opens. The table sorts and filters all of them itself, 100 rows a page.
 // Rules: ./btcYoutube200Data.ts. Paper only: nothing here can place an order.
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, memo, useCallback, useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import GlassPanel from "../../components/GlassPanel";
 import { ScrollBox } from "../../components/TopScrollbar";
 import { PAPER, type RowPick } from "../../components/leaderboard/lbRegistry";
@@ -18,6 +18,9 @@ import type { Account, Summary } from "./PaperDesk";
 import { YV_RULES, YV_VIDEOS, type YvRule } from "./btcYoutube200Data";
 import { YV_START } from "./btcYoutube200Start";
 import { DayStrip, loadTrades, type StripDay } from "./dailyStrip";
+import { extraOf, figuresOf, type FactorCol, type Facts } from "./factorMath";
+import { FACTOR_COLS, FactorTds, factorCsv, factorCsvHeads } from "./factors";
+import { versionSums } from "./verData";
 import { MONTHS, inr, istTime, pct, rupees, tone } from "./format";
 
 const CAPITAL = 1_000_000, PAGE = 100, OF_EACH = 10;
@@ -126,23 +129,35 @@ function Rules({ tests }: { tests: Tests | null }) {
 /** [version, money, return %, closed, won, open side (1, -1, 0), open result, today's result, deepest fall %, last entry, its last days with a result] */
 type Live = [string, number, number, number, number, number, number, number, number, number | null, [string, number][]];
 type Rec = { id: string; of: string; name: string; what: string; chart: string; min: number; text: string; pnl: number; ret: number; trades: number; wins: number; side: number; open: number; today: number;
-  fall: number; days: StripDay[]; seen: Test; unseen: Test };
+  fall: number; days: StripDay[]; seen: Test; unseen: Test; f: Facts };
+/** Its deepest fall and the two years the choice had not seen are columns of their own. */
+const HAS: FactorCol[] = ["dd", "oos"];
+/** {version: [closed trades, rupees won, rupees lost, weeks in profit, weeks, the squares, the biggest winners]} (premium-paper-service/fast_board/factors.py) */
+type Sums = Record<string, number[]>;
+const NO_DAYS: StripDay[] = [];
+function factsOf(id: string, x: Sums | null, trades: number, net: number, fall: number): Facts {
+  const s = x?.[id], won = s?.[1] ?? null, lost = s?.[2] ?? null;
+  return { closed: trades ? s?.[0] ?? trades : 0, realised: (won ?? 0) - (lost ?? 0), net, won, lost, capital: CAPITAL, days: trades ? null : NO_DAYS, x: s ? extraOf(s.slice(5)) : null, weeks: s ? [s[3], s[4]] : undefined, ddPct: fall };
+}
 const NONE: [string, number][] = [];
 
-function versionsOf(tests: Tests, accounts: Account[]): Rec[] {
+function versionsOf(tests: Tests, accounts: Account[], sums: Sums | null): Rec[] {
   const live = new Map<string, Live>();
   accounts.forEach((a) => ((a as Account & { versions?: Live[] }).versions ?? []).forEach((v) => live.set(`${a.id}-${v[0]}`, v)));
   return YV_RULES.flatMap(([of, name]) => (tests.s[of]?.v ?? []).map(([what, chart, seen, unseen], k): Rec => {
     const id = `${of}-V${String(k + 1).padStart(2, "0")}`, v = live.get(id);
     return { id, of, name, what, chart, min: minutes(chart), text: `${id} ${name} ${what}`.toLowerCase(), pnl: v ? v[1] - CAPITAL : 0, ret: v?.[2] ?? 0, trades: v?.[3] ?? 0, wins: v?.[4] ?? 0,
-      side: v?.[5] ?? 0, open: v?.[6] ?? 0, today: v?.[7] ?? 0, fall: v?.[8] ?? 0, days: (v?.[10] ?? NONE).map(([date, pnl]) => ({ date, pnl })), seen, unseen };
+      side: v?.[5] ?? 0, open: v?.[6] ?? 0, today: v?.[7] ?? 0, fall: v?.[8] ?? 0, days: (v?.[10] ?? NONE).map(([date, pnl]) => ({ date, pnl })), seen, unseen, f: factsOf(id, sums, v?.[3] ?? 0, v ? v[1] - CAPITAL : 0, v?.[8] ?? 0) };
   }));
 }
 
-type By = "id" | "pnl" | "today" | "trades" | "win" | "fall" | "seen" | "unseen";
+type New = "exp" | "pf" | "t" | "rdd" | "cons" | "top5";
+type By = "id" | "pnl" | "today" | "trades" | "win" | "fall" | "seen" | "unseen" | New;
 const VALUE: Record<By, (r: Rec) => number | null> = {
   id: () => 0, pnl: (r) => (r.trades || r.side ? r.pnl : null), today: (r) => (r.trades || r.side ? r.today : null), trades: (r) => r.trades, win: (r) => (r.trades ? r.wins / r.trades : null),
   fall: (r) => (r.trades ? r.fall : null), seen: (r) => (r.seen[0] ? r.seen[2] : null), unseen: (r) => (r.unseen[0] ? r.unseen[2] : null),
+  exp: (r) => (r.f.x ? figuresOf(r.f).exp : null), pf: (r) => figuresOf(r.f).pf ?? null, t: (r) => figuresOf(r.f).t ?? null, rdd: (r) => figuresOf(r.f).rdd ?? null, top5: (r) => figuresOf(r.f).top5 ?? null,
+  cons: (r) => { const w = figuresOf(r.f).cons; return w ? w[0] / w[1] : null; },
 };
 type Pick = "all" | "up" | "down" | "open" | "none" | "held";
 const PICKS: [Pick, string, (r: Rec) => boolean][] = [
@@ -174,6 +189,7 @@ const Row = memo(function Row({ r, at, onOpen }: { r: Rec; at: number; onOpen: (
       <td>{r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—"}</td>
       <td>{r.days.length ? <DayStrip days={r.days} capital={CAPITAL} max={7} /> : "—"}</td>
       <td>{r.trades ? `${r.fall.toFixed(1)}%` : "—"}</td>
+      <FactorTds f={r.f} skip={HAS} />
       <td className={tone(r.seen[0] ? r.seen[2] : null)}>{old(r.seen)}</td>
       <td className={`yv-new ${tone(r.unseen[0] ? r.unseen[2] : null)}`}>{old(r.unseen)}</td>
     </tr>
@@ -201,13 +217,19 @@ function Versions({ tests, accounts, err }: { tests: Tests | null; accounts: Acc
   const [page, setPage] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
   const words = useDeferredValue(find);
-  const recs = useMemo(() => (tests ? versionsOf(tests, accounts) : []), [tests, accounts]);
+  const [sums, setSums] = useState<Sums | null>(null);
+  useEffect(() => {                                      // with every new answer of the desk
+    let on = true;
+    versionSums().then((x) => { if (on && x) setSums(x); });
+    return () => { on = false; };
+  }, [accounts]);
+  const recs = useMemo(() => (tests ? versionsOf(tests, accounts, sums) : []), [tests, accounts, sums]);
   const found = useMemo(() => { const w = wordsOf(words); return recs.filter((r) => CHARTS[chart][1](r.min) && w.every((x) => r.text.includes(x))); }, [recs, words, chart]);
   const list = useMemo(() => {
     const v = VALUE[sort.by], fits = PICKS.find((p) => p[0] === pick)![2];
     // no value: always last. Equal: the better one in the unseen years, then its number
     const l = found.filter(fits).map((r) => [v(r), r] as const).sort(([a, p], [b, q]) => (sort.by === "id" ? sort.dir * p.id.localeCompare(q.id)
-      : a === b ? q.unseen[2] - p.unseen[2] || p.id.localeCompare(q.id) : a == null ? 1 : b == null ? -1 : sort.dir * (a - b))).map((x) => x[1]);
+      : a === b ? q.unseen[2] - p.unseen[2] || p.id.localeCompare(q.id) : a == null ? 1 : b == null ? -1 : sort.dir * (a > b ? 1 : -1))).map((x) => x[1]);
     if (!best) return l;
     const had = new Set<string>();
     return l.filter((r) => !had.has(r.of) && had.add(r.of));
@@ -260,9 +282,9 @@ function Versions({ tests, accounts, err }: { tests: Tests | null; accounts: Acc
     </div>
   );
   const seenYears = `${long(tests.chosen[0])} to ${long(tests.chosen[1])}`, newYears = `${long(tests.unseen[0])} to ${long(tests.unseen[1])}`;
-  const download = () => saveCsv(`bitcoin_youtube_versions_${list.length}.csv`, [["Version", "What it changes", "Original", "Original's name", "Chart", "P&L (Rs)", "Of that, still open (Rs)", "Return (%)", "Today (Rs)", "Closed trades", "Win rate (%)", "Deepest fall (%)",
+  const download = () => saveCsv(`bitcoin_youtube_versions_${list.length}.csv`, [["Version", "What it changes", "Original", "Original's name", "Chart", "P&L (Rs)", "Of that, still open (Rs)", "Return (%)", "Today (Rs)", "Closed trades", "Win rate (%)", "Deepest fall (%)", ...factorCsvHeads(HAS),
     "Chosen years: return (%)", "Chosen years: trades", "Chosen years: win rate (%)", "Chosen years: deepest fall (%)", "Unseen years: return (%)", "Unseen years: trades", "Unseen years: win rate (%)", "Unseen years: deepest fall (%)"],
-    ...list.map((r) => [r.id, r.what, r.of, r.name, inWords(r.chart), r.pnl, r.open, r.ret, r.today, r.trades, r.trades ? Number(((100 * r.wins) / r.trades).toFixed(1)) : null, r.trades ? r.fall : null,
+    ...list.map((r) => [r.id, r.what, r.of, r.name, inWords(r.chart), r.pnl, r.open, r.ret, r.today, r.trades, r.trades ? Number(((100 * r.wins) / r.trades).toFixed(1)) : null, r.trades ? r.fall : null, ...factorCsv(r.f, HAS),
       ...[r.seen, r.unseen].flatMap((t) => [t[0] ? t[2] : null, t[0], t[1], t[0] ? t[3] : null])])]);
   return (
     <>
@@ -302,6 +324,7 @@ function Versions({ tests, accounts, err }: { tests: Tests | null; accounts: Acc
                 {head("trades", "Trades", "Closed trades")}{head("win", "Win rate", "Winning trades as a share of its closed trades")}
                 {plain("Last days", "One box for each of the last 7 days on which it closed a trade: the number is the day of the month, green in profit, red in loss")}
                 {head("fall", "Deepest fall", "The largest fall of the account from its highest value, on paper so far")}
+                {FACTOR_COLS.filter(([k]) => !HAS.includes(k)).map(([k, label, say]) => <Fragment key={k}>{head(k as New, label, say)}</Fragment>)}
                 {head("seen", "Years it was chosen on", `Its return ${seenYears} (charts under 5 minutes: from ${long(tests.short[0])}). It was chosen on these years, so they always look good`)}
                 {head("unseen", "Unseen two years", `Its return ${newYears}: the choice had not seen these years`, "yv-new")}
               </tr></thead>

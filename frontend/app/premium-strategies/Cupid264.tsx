@@ -11,6 +11,8 @@ import { RowPickMark } from "../../components/leaderboard/RowPick";
 import { whenDrawn } from "../../components/leaderboard/lbRows";
 import { BACKTEST, setRowDays, type RowPick } from "../../components/leaderboard/lbRegistry";
 import { useWidth } from "./CupidShare";
+import { factsOfTrades, type FactorCol, type Facts } from "./factorMath";
+import { FactorTds, FactorThs } from "./factors";
 import { START, clockAt, endedBy, loadCx, tickTrades, type CxFile, type CxRow, type Kind } from "./cupid264Data";
 import { DayLegend, DayMonthCell, DayStrip, WinLossBar, dayCounts, monthCellKey } from "./dailyStrip";
 import { heldText } from "./DayByDay";
@@ -193,6 +195,7 @@ function Details({ r, f, onClose }: { r: CxRow; f: CxFile; onClose: () => void }
 
 // ── the board ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const NO = <span className="dst-count">—</span>;
+const HAS: FactorCol[] = ["dd"];      // Worst fall is its own column
 const Row = memo(function Row({ r, onOpen }: { r: CxRow; onOpen: (id: string) => void }) {
   const cell = useRef<HTMLTableCellElement>(null);
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
@@ -200,6 +203,7 @@ const Row = memo(function Row({ r, onOpen }: { r: CxRow; onOpen: (id: string) =>
   const n = r.trades, label = `${r.id} ${r.name}`, c = dayCounts(r.days);
   const pick = useMemo<RowPick | null>(() => (r.trades ? { board: "cupid-264", id: r.id, name: r.name, market: "Cupid", capital: START, words: BACKTEST, days: r.days, net: r.pnl, trades: r.trades,
     load: () => Promise.resolve(tickTrades(r)) } : null), [r]);
+  const f = useMemo((): Facts => ({ ...factsOfTrades(tickTrades(r), START, true), net: r.pnl, days: r.days, ddPct: r.fall == null ? null : Math.abs(r.fall) }), [r]);
   const num = (x: number, text: string, big = "") => (n ? <td className={`${big} ${tone(+x.toFixed(1))}`} data-sort={x}>{text}</td> : <td data-sort="">—</td>);
   return (
     <tr className="pd-row sg-still" data-cx={r.id}>
@@ -222,6 +226,7 @@ const Row = memo(function Row({ r, onOpen }: { r: CxRow; onOpen: (id: string) =>
       <td className="dst-num ps-pos">{n ? c.up : "—"}</td>
       <td className="dst-num ps-neg">{n ? c.down : "—"}</td>
       <td>{n ? <WinLossBar days={r.days} /> : "—"}</td>
+      <FactorTds f={f} skip={HAS} />
     </tr>
   );
 });
@@ -372,7 +377,7 @@ export default function Cupid264() {
               <th>Trades</th><th>Win rate</th><th title="Its account's profit or loss after each day, shares still held included">Equity curve</th>
               <th title="One box for each day on which its account changed: the number is the day of the month, green a day in profit, red a day in loss; the latest 12 show, +N more days shows the rest">Daily performance</th>
               <th title="The change of its account on each day of a month; ‹ › for the other months">Monthly performance</th><th title="Days on which its account went up">Win days</th><th title="Days on which its account went down">Loss days</th>
-              <th title="Days up as a share of the days on which its account changed">Win/Loss %</th>
+              <th title="Days up as a share of the days on which its account changed">Win/Loss %</th><FactorThs skip={HAS} />
             </tr></thead>
             <LongBody rows={rows} of={kind}>{(r) => <Row key={r.id} r={r} onOpen={open} />}</LongBody>
           </table>

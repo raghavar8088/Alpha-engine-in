@@ -6,10 +6,11 @@
 // real trade CLOSED, as the desk counts its Trading days, so a strategy's days add up to its Net P&L - and, with
 // ?key=acct|mkt, that strategy's every real trade. A server without the route answers "Not Found": the page then shows
 // the tables as before.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "../../lib/api";
 import type { DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
+import { plusTrade, type Extra } from "./factorMath";
 
 /** One real trade as the server keeps it: `pnl_usd` is after Delta's fees, `fees` those fees, `book` the desk it was on. */
 export type RealTrade = { id: string; acct: string; mkt: string; product?: string; side?: number; contracts?: number | null;
@@ -110,6 +111,33 @@ export async function loadRealRows(desk: string, key: string): Promise<RealTrade
   const r = (await apiFetch(url(desk, key))) as DaysResp;
   if (!Array.isArray(r?.trades)) throw new Error("the server sent no trades");
   return r.trades;
+}
+
+/** What the closed real trades of several strategies say one by one (the column "Profit without top 5 trades", factors.tsx), by key: three strategies at a
+ *  time, only those with more than five trades, and again only when its number of closed trades has changed. Shown some at a time: each change draws the table. */
+export function useRealExtras(desk: string | undefined, picks: [key: string, closed: number][]): Record<string, { n: number; x: Extra }> {
+  const sig = desk ? JSON.stringify([desk, picks.filter(([, n]) => n > 5)]) : "";
+  const [st, setSt] = useState<Record<string, { n: number; x: Extra }>>({});
+  const had = useRef(st);
+  useEffect(() => { had.current = st; }, [st]);
+  useEffect(() => {
+    if (!sig) return;
+    let live = true, got: Record<string, { n: number; x: Extra }> = {};
+    const [of, all] = JSON.parse(sig) as [string, [string, number][]], list = all.filter(([key, n]) => had.current[key]?.n !== n);
+    const show = () => { const now = got; got = {}; if (live && Object.keys(now).length) setSt((o) => ({ ...o, ...now })); };
+    const some = async () => {
+      for (let p = list.shift(); p && live; p = list.shift()) {
+        try {
+          const done = (await loadRealRows(of, p[0])).filter((t) => t.status === "closed");
+          got[p[0]] = { n: done.length, x: done.reduce((s, t) => plusTrade(s, t.pnl_usd ?? 0), { sq: 0, top: [] } as Extra) };
+          if (Object.keys(got).length >= 20) show();
+        } catch { /* its cell keeps waiting; the next closed trade asks again */ }
+      }
+    };
+    Promise.all([some(), some(), some()]).then(show);
+    return () => { live = false; };
+  }, [sig]);
+  return st;
 }
 
 /** A strategy's every real trade on a desk, newest first, as View all details reads trades: a closed one on the IST day

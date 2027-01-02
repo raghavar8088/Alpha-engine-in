@@ -28,6 +28,12 @@ const pc = (n?: number | null, d = 1) => (n == null ? "–" : `${n.toFixed(d)}%`
 const num = (n?: number | null, d = 2) => (n == null ? "–" : n.toFixed(d));
 const tone = (n?: number | null) => (n == null ? "" : n > 0 ? "ws-pos" : n < 0 ? "ws-neg" : "");
 
+/** Of the tested years with a result, those that ended in profit. */
+const yearsUp = (y?: Record<string, number> | null) => {
+  const v = Object.values(y ?? {}).filter((x) => x !== 0), up = v.filter((x) => x > 0).length;
+  return v.length ? `${Math.round((100 * up) / v.length)}% (${up} of ${v.length} years)` : "–";
+};
+
 function StatsRow({ label, s, note }: { label: string; s?: WsStats | null; note?: string }) {
   if (!s) return null;
   if (!s.trades) return (<tr><td>{label}</td><td colSpan={9} className="ws-dim">no trades{note ? ` · ${note}` : ""}</td></tr>);
@@ -183,7 +189,9 @@ export default function WebSources() {
           <table className="ps-table ws-table">
             <thead>
               <tr><th title="For further research: evidence first, then out-of-sample strength, sample size and drawdown - not advertised returns">Rank</th><th>ID</th><th>Strategy</th><th>Source</th><th>Market</th><th>Timeframe</th><th>Status</th>
-                <th>Dev net</th><th>OOS trades</th><th>OOS net</th><th>OOS t</th><th>OOS max DD</th></tr>
+                <th>Dev net</th><th>OOS trades</th><th>OOS net</th><th>OOS t</th><th>OOS max DD</th>
+                <th title="Average net result of one out-of-sample trade, as a share of the $10,000 in it">OOS expectancy</th><th title="Money won by the winning trades ÷ money lost by the losing ones, out of sample">OOS profit factor</th>
+                <th title="Out-of-sample return ÷ its deepest fall. Higher is better">OOS return ÷ max DD</th><th title="Calendar years in profit, of the years tested">Consistency</th></tr>
             </thead>
             <tbody>
               {shown.map((c) => {
@@ -204,6 +212,10 @@ export default function WebSources() {
                     <td className={tone(r?.oos?.net)}>{r?.oos?.trades ? usd(r.oos.net) : "–"}</td>
                     <td>{r?.oos?.trades ? num(r.oos.t_stat) : "–"}</td>
                     <td>{r?.oos?.trades ? pc(r.oos.max_dd_pct) : "–"}</td>
+                    <td className={tone(r?.oos?.exp_pct)}>{r?.oos?.trades ? pc(r.oos.exp_pct, 3) : "–"}</td>
+                    <td>{r?.oos?.trades ? num(r.oos.pf) : "–"}</td>
+                    <td>{r?.oos?.trades && r.oos.ret_pct != null && r.oos.max_dd_pct ? num(r.oos.ret_pct / Math.abs(r.oos.max_dd_pct)) : "–"}</td>
+                    <td>{yearsUp(r?.yearly)}</td>
                   </tr>
                 );
               })}

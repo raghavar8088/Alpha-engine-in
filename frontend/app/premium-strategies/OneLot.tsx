@@ -17,6 +17,8 @@ import type { DbdTrade } from "./dailyPnl";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import DayByDay, { type DbdTarget } from "./DayByDay";
 import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
+import { type FactorCol, type Facts } from "./factorMath";
+import { FactorTds, FactorThs } from "./factors";
 import { dollars, inr, istTime, pct, sign, tone } from "./format";
 import type { Account, Summary } from "./PaperDesk";
 import type { RiskBoard } from "./rankEngine";
@@ -40,14 +42,17 @@ const count = (n: number) => n.toLocaleString("en-IN");
 
 /** One strategy at one lot, in rupees. */
 type Lot = { closed: number; wins: number; net: number; gross: number; cost: number; open: number; openNet: number; held: number; used: number; fall: number;
+  /** money won and lost, the squares and the five biggest winners added up; absent in a file from before 2 Jan 2027 */
+  won?: number; lost?: number; sq?: number; top5?: number;
   all: number; days: StripDay[] };
 type Row = { key: string; id: string; acct: Account | undefined; b: BookRow; lot: Lot };
 
 function lotsOf(f: LotFile): Map<string, Lot> {
-  const at = Object.fromEntries(f.keys.map((k, i) => [k, i + 1])), out = new Map<string, Lot>(), MONEY = ["net", "gross", "cost", "openNet", "held", "used", "fall"];
+  const at = Object.fromEntries(f.keys.map((k, i) => [k, i + 1])), out = new Map<string, Lot>(), MONEY = ["net", "gross", "cost", "openNet", "held", "used", "fall", "won", "lost", "top5"];
   for (const r of f.rows) {
     const x: Record<string, number> = {};
-    for (const k of f.keys) x[k] = (r[at[k]] as number) * (MONEY.includes(k) ? f.fx : 1);
+    for (const k of f.keys) x[k] = (r[at[k]] as number) * (MONEY.includes(k) || k === "sq" ? f.fx : 1);
+    if (x.sq !== undefined) x.sq *= f.fx;                                          // dollars squared: the rate twice
     const flat = r[f.keys.length + 1] as number[], days: StripDay[] = [];
     for (let i = 0; i < flat.length; i += 5) days.push({ date: f.dates[flat[i]], pnl: flat[i + 1] * f.fx, trades: flat[i + 2], wins: flat[i + 3] });
     out.set(r[0] as string, { ...x, all: x.net + x.openNet, days } as Lot);
@@ -69,6 +74,7 @@ async function tradesOf(tab: LotTab, key: string, fx: number): Promise<DbdTrade[
 
 const ret = (v: number, on: number) => (on > 0 ? (100 * v) / on : null);
 
+const HAS: FactorCol[] = ["dd"];      // Biggest fall is its own column
 const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab; r: Row; fx: number; board: RiskBoard | null; onOpen: (r: Row) => void }) {
   const { key, id, acct, b, lot } = r, { days } = lot, traded = lot.closed + lot.open > 0;
   const cell = useRef<HTMLTableCellElement>(null);
@@ -77,6 +83,8 @@ const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab
   useLayoutEffect(() => { setRowDays(cell.current, { days, capital: cap }); }, [days, cap]);
   const pick = useMemo<RowPick>(() => ({ board: TAB[tab].pick, id: key, code: id, name: acct?.name, market: b.market, capital: cap, days, net: lot.net, trades: lot.closed,
     stamp: `${lot.closed}|${lot.open}`, load: () => tradesOf(tab, key, fx) }), [tab, key, id, acct?.name, b.market, cap, days, lot, fx]);
+  const f = useMemo((): Facts => ({ closed: lot.closed, realised: lot.net, net: lot.all, won: lot.won ?? null, lost: lot.lost ?? null, capital: lot.held || null, days, x: lot.sq === undefined ? null : { sq: lot.sq, top: [lot.top5 ?? 0] },
+    ddMoney: lot.fall, money: rs }), [lot, days]);
   const c = dayCounts(days), onHeld = ret(lot.all, lot.held), onUsed = ret(lot.all, lot.used);
   const winPct = lot.closed ? `${((100 * lot.wins) / lot.closed).toFixed(1)}%` : "—";
   const avg = days.length ? lot.all / days.length : null, avgPct = avg == null ? null : ret(avg, lot.held);
@@ -120,6 +128,7 @@ const LotRow = memo(function LotRow({ tab, r, fx, board, onOpen }: { tab: LotTab
       <td>{days.length}</td>
       {td(avgPct, pct(avgPct, 2))}
       {td(avg, rs(avg ?? 0))}
+      <FactorTds f={f} skip={HAS} />
       <td>{lot.open || "—"}</td>
     </tr>
   );
@@ -143,7 +152,7 @@ const Head = ({ india }: { india: boolean }) => (
     <Th t="The money of each of its trades, added up (capital invested)">{india ? "All trades' money added up" : "All margins added up"}</Th>
     <Th t="The deepest fall of the running total from a high point, counted each time a trade closed">Biggest fall</Th>
     <Th t={TRADED_TITLE}>Trading days</Th><Th t="Return % divided by the trading days (arithmetic, not compounded)">Avg daily return</Th>
-    <Th t="Net P&L divided by the trading days">Avg daily profit</Th><th>Open</th>
+    <Th t="Net P&L divided by the trading days">Avg daily profit</Th><FactorThs skip={HAS} /><th>Open</th>
   </tr></thead>
 );
 

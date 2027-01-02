@@ -15,6 +15,7 @@ The Indian Market tab's options go the same way in rupees and without leverage: 
     fall        the deepest fall of the running total of closed trades, in the order they closed
 """
 import one_lot_india
+import pack
 
 # what one lot is, in the record's own units
 LOTS = {"crypto": {"BTCUSD": 0.001, "BTC_SPOT": 0.001, "ETHUSD": 0.01, "BTC_OPT": 1.0},
@@ -77,6 +78,8 @@ def figures(trades):
     on = [t for t in trades if t.get("open")]
     net = run = top = fall = 0.0
     wins = 0
+    won = lost = sq = 0.0
+    winners = []
     days = {}
     for t in done:
         p = net_of(t)
@@ -85,6 +88,11 @@ def figures(trades):
         top = max(top, run)
         fall = max(fall, top - run)
         wins += p > 0
+        won += max(p, 0.0)
+        lost += max(-p, 0.0)
+        sq += p * p
+        if p > 0:
+            winners.append(p)
         d = days.setdefault(t["date"], [0.0, 0, 0, 0])
         d[0] += p
         d[1] += 1
@@ -92,10 +100,11 @@ def figures(trades):
         d[3] |= t.get("sealed") is False
     open_net, gross = sum(map(net_of, on)), sum(map(gross_of, trades))      # before fees, the fees and the margins: open positions too, as the board's P&L
     return {"closed": len(done), "wins": wins, "net": net, "gross": gross, "cost": gross - net - open_net, "open": len(on), "openNet": open_net,
-            "held": most_held(trades), "used": sum(map(margin_of, trades)), "fall": fall, "days": days}
+            "held": most_held(trades), "used": sum(map(margin_of, trades)), "fall": fall, "days": days,
+            "won": won, "lost": lost, "sq": sq, "top5": sum(pack.biggest(winners))}
 
 
-KEYS = ("closed", "wins", "net", "gross", "cost", "open", "openNet", "held", "used", "fall")
+KEYS = ("closed", "wins", "net", "gross", "cost", "open", "openNet", "held", "used", "fall", "won", "lost", "sq", "top5")
 SHOW = ("date", "sym", "side", "entry_t", "exit_t", "entry", "exit", "last", "stop", "target", "reason", "sealed")
 
 
@@ -119,7 +128,7 @@ def one_lot(status, read, memory, at=0, seg="crypto"):
     def sign(b):
         return [b.get("closed"), b.get("open"), round((b.get("pnl") or 0) - (b.get("unrealised") or 0), 2)]
 
-    todo = {k for k, b in books.items() if k not in old or old[k]["sign"] != sign(b) or b.get("open") or any(d[3] for d in old[k]["days"].values())}
+    todo = {k for k, b in books.items() if k not in old or len(old[k]["f"]) != len(KEYS) or old[k]["sign"] != sign(b) or b.get("open") or any(d[3] for d in old[k]["days"].values())}
     got = {}
     found = read(sorted({i for i, _ in todo})) if todo else ()
     for t in one_lot_india.records(found, set(status.get("as_option") or [])) if india else found:
@@ -135,7 +144,7 @@ def one_lot(status, read, memory, at=0, seg="crypto"):
         f = figures(ts)
         if f["closed"] != b.get("closed") or f["open"] != b.get("open"):
             off.append("|".join(k))
-            if k in old:
+            if k in old and len(old[k]["f"]) == len(KEYS):
                 keep[k] = old[k]
                 continue
         keep[k] = {"sign": sign(b), "f": [num(f[x]) for x in KEYS], "days": {d: [num(v[0]), v[1], v[2], v[3]] for d, v in f["days"].items()},

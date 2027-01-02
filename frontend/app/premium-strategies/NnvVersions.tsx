@@ -15,6 +15,8 @@ import { EQ_HEAD_TITLE, MONTH_HEAD_TITLE, MonthEquityTds } from "./EquitySpark";
 import { RiskRankNote, RiskRankTd, RiskRankTh } from "./RiskRank";
 import { DayBlock, DayCalendar, DayLegend, DayStrip, WinLossBar, dayCounts, type StripDay } from "./dailyStrip";
 import type { DbdTrade } from "./dailyPnl";
+import type { FactorCol, Facts } from "./factorMath";
+import { FACTOR_NOTE, FactorTds, FactorThs, factorCsv, factorCsvHeads } from "./factors";
 import { MONTHS, inr, istTime, pct, price, rupees, tone } from "./format";
 import { CAPITAL, MARKET, PER, WITH, loadOriginals, loadPaper, loadPaperTrades, loadTest, loadTestTrades, type NvEffect, type NvOrig, type NvRow, type NvTrade } from "./nnvVersionsData";
 import type { RiskBoard, RiskInput, RiskRow, Tier } from "./rankEngine";
@@ -107,6 +109,10 @@ function useModel(mode: Mode) {
 /** The latest traded days a row's strip shows: twelve, or fewer when they lie in more than four months (each month is a line of its own). */
 const boxes = (days: StripDay[]) => { const m = new Set<string>(); let n = 0; for (const d of days.slice(-12).reverse()) { m.add(d.date.slice(0, 7)); if (m.size > 4) break; n += 1; } return Math.max(n, 1); };
 
+const NO_OOS: FactorCol[] = ["oos"];      // the versions' test has its own: the months the choice had not seen
+const factsOf = (r: NvRow, board: RiskBoard, test: boolean): Facts => ({ closed: r.trades, realised: r.pnl - r.openPnl, net: r.pnl, won: r.won, lost: r.lost, capital: CAPITAL, days: r.days, x: r.x ?? null, weeks: r.weeks,
+  ddPct: board.rows[r.key]?.maxDd ?? null, test: test });
+const CSV_HAS: FactorCol[] = ["pf", "dd"];      // the CSV file had these already
 const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model; test: boolean; orig: boolean; onOpen: (key: string) => void }) {
   const cell = useRef<HTMLTableCellElement>(null), load = m.load;
   const [ref, seen] = useRowSeen<HTMLSpanElement>();
@@ -114,6 +120,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
   const pick = useMemo<RowPick>(() => ({ board: `premium-nnv-versions|${orig ? "originals" : test ? "backtest" : "paper28"}`, id: r.key, code: r.id, name: r.what, market: MARKET, capital: CAPITAL, words: test ? BACKTEST : PAPER,
     days: r.days, net: r.pnl - r.openPnl, trades: r.trades, load: () => load(r) }), [r, test, orig, load]);
   const c = dayCounts(r.days), k = c.n, ret = (100 * r.pnl) / CAPITAL, win = r.trades ? `${((100 * r.wins) / r.trades).toFixed(1)}%` : "—", any = r.trades > 0 || r.open > 0, of = WITH[r.of];
+  const f = useMemo(() => factsOf(r, m.board, test), [r, m.board, test]);
   const strip = r.days.length ? <DayStrip days={r.days} max={boxes(r.days)} capital={CAPITAL} near /> : <span className="dst-count">no trade</span>;
   const days = (more: boolean) => (<>
     {more ? (
@@ -157,6 +164,7 @@ const Row = memo(function Row({ r, m, test, orig, onOpen }: { r: NvRow; m: Model
       <td>{k}</td>
       <td className={tone(k ? ret : null)}>{k ? pct(ret / k, 3) : "—"}</td>
       <td className={tone(k ? r.pnl : null)}>{k ? inr(r.pnl / k) : "—"}</td>
+      <FactorTds f={f} skip={r.unseen ? NO_OOS : undefined} />
       {days(false)}
     </tr>
   );
@@ -288,13 +296,13 @@ function Board({ mode }: { mode: Mode }) {
     const months = [...new Set(m.days.map((d) => d.slice(0, 7)))];
     saveCsv(`nifty_new_videos_${orig ? "originals" : test ? "versions" : "versions_paper"}_${list.length}.csv`, [["Rank", "Tier", "Score (of 100)", orig ? "Strategy" : "Version", orig ? "Name" : "What it changes", "Original", "Original's name", "Channel", "Market", "First trade", "Last trade", "Trades", "Win days", "Loss days", "Win days (% of days with a trade)",
       "Win rate (% of trades)", "P&L (Rs)", ...(test ? [] : ["Of that, still open (Rs)"]), ...(m.split ? [`P&L until ${seenTo}, the months it was chosen on (Rs)`, `P&L from ${newFrom}, months the choice had not seen (Rs)`] : []), "Capital (Rs)", "Total return (%)", "Trading days",
-      "Avg daily return (%)", "Avg daily profit (Rs)", "Profit factor", "Deepest fall (%)", ...months.map((x) => `${x} (Rs)`)],
+      "Avg daily return (%)", "Avg daily profit (Rs)", "Profit factor", "Deepest fall (%)", ...factorCsvHeads(CSV_HAS), ...months.map((x) => `${x} (Rs)`)],
       ...list.map((r) => {
         const q = board.rows[r.key], c = dayCounts(r.days), k = c.n, sum: Record<string, number> = {};
         r.days.forEach((d) => { sum[d.date.slice(0, 7)] = (sum[d.date.slice(0, 7)] ?? 0) + d.pnl; });
         return [q?.rank ?? null, q?.tier ?? "", q?.score == null ? null : fix(q.score, 1), r.id, r.what, WITH[r.of].id, r.name, r.by, MARKET, r.first, r.last, r.trades, c.up, c.down, c.winPct == null ? null : fix(c.winPct, 1),
           r.trades ? fix((100 * r.wins) / r.trades, 1) : null, Math.round(r.pnl), ...(test ? [] : [Math.round(r.openPnl)]), ...(m.split ? [r.seen?.pnl ?? null, r.unseen?.pnl ?? null] : []), CAPITAL, fix((100 * r.pnl) / CAPITAL, 3), k,
-          k ? fix((100 * r.pnl) / CAPITAL / k, 4) : null, k ? fix(r.pnl / k) : null, r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...months.map((x) => Math.round(sum[x] ?? 0))];
+          k ? fix((100 * r.pnl) / CAPITAL / k, 4) : null, k ? fix(r.pnl / k) : null, r.lost ? fix(r.won / r.lost) : null, q?.maxDd == null ? null : fix(q.maxDd), ...factorCsv(factsOf(r, board, test), CSV_HAS), ...months.map((x) => Math.round(sum[x] ?? 0))];
       })]);
   };
   const heads = (more: boolean) => (<>
@@ -370,12 +378,13 @@ function Board({ mode }: { mode: Mode }) {
               <thead><tr><RiskRankTh /><th>Strategy</th><th>Market</th><th>Status</th><th>Trades</th>{heads(true)}<th>Win rate</th><th>P&amp;L</th>
                 {m.split && <><th title={`Net P&L from ${from} to ${seenTo}: the months the changes were chosen on, so it always looks good`}>Months it was chosen on</th><th className="nvv-new" title={`Net P&L from ${newFrom} to ${to}: months the choice had not seen`}>Unseen months</th></>}
                 <th title="The money each account starts with">Capital</th><th title="Net P&L after all costs, as a share of the capital">Total return</th><th title={TRADED_TITLE}>Trading days</th>
-                <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th>{heads(false)}</tr></thead>
+                <th title={AVG_RET_TITLE}>Avg daily return</th><th title={AVG_RS_TITLE}>Avg daily profit</th><FactorThs skip={m.split ? NO_OOS : undefined} />{heads(false)}</tr></thead>
               <LongBody rows={cut}>{(r) => <Row key={r.key} r={r} m={m} test={test} orig={orig} onOpen={open} />}</LongBody>
             </table>
           </ScrollBox>
           {pager}
           <p className="ps-foot"><DayLegend /></p>
+          <p className="ps-foot">{FACTOR_NOTE}</p>
           <p className="ps-foot">
             {`Each account holds ${rupees(CAPITAL)} and trades one lot (65), or two or three where ${orig ? "it is sold" : "the original sells"} in parts, so the returns in percent are small. The arrows and filters over the table work on the rows shown; the boxes above it work on all. `}
             {test ? "Prices are saved one-minute option prices with a measured bid-ask gap" : "Bought at the recorded ask and sold at the recorded bid"}{", after Angel One's charges."}

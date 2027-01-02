@@ -7,6 +7,7 @@ import { istDay, loadWho, ofBacktest, once, read, reasonOf, unzip, type BtRecent
 import { KITS, type Kit } from "./btKits";
 import type { DbdTrade } from "./dailyPnl";
 import type { StripDay } from "./dailyStrip";
+import { extraOf, ofRaw, plusTrade, type RawFacts } from "./factorMath";
 import { evidence, type RiskBoard, type RiskRow, type Tier } from "./rankEngine";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -42,14 +43,14 @@ export const OI = new Set(["NJO-01", "DHT-02", "KSA-01", "E2C-03", "NMN-03", "SK
 /** The versions' two years: every figure at once, the days of the rows on screen when they are asked for (loadVerDays). */
 export function loadVersions(k: Kit = KITS.in_options): Promise<VerFile> {
   return once(`${k.tab}|versions`, async () => {
-    const [who, x, dn] = await Promise.all([loadWho(k), loadVerIndex(k), read<number[]>("v_dn", k).catch(() => null)]);
+    const [who, x, dn, xs] = await Promise.all([loadWho(k), loadVerIndex(k), read<number[]>("v_dn", k).catch(() => null), read<RawFacts[]>("v_x", k).catch(() => null)]);
     const late = x.days.filter((d) => d >= OI_FROM).length;
     const day = (i: number) => (i < 0 ? "" : x.days[i]);
     const rows = x.f.map((_, n): VerRow => {
       const of = Math.floor(n / 10), w = who[of];
       return { ...w, id: verId(w, n), key: `${verId(w, n)}|${w.mkt}`, n, of, what: what(x, n), trades: x.trades[n], wins: x.wins[n], pnl: x.pnl[n], won: x.won[n], lost: x.lost[n], over: x.over[n],
         skipped: x.skipped[n], skipWhy: x.skipped[n] ? "account empty" : "", shard: of % x.shards, at: Math.floor(of / x.shards), first: day(x.first[n]), last: day(x.last[n]), days: [], ready: false, dn: dn?.[n],
-        open: 0, openPnl: 0, seen: { trades: x.trades[n] - x.ut[n], pnl: x.pnl[n] - x.up[n] }, unseen: { trades: x.ut[n], wins: x.uw[n], pnl: x.up[n] } };
+        open: 0, openPnl: 0, seen: { trades: x.trades[n] - x.ut[n], pnl: x.pnl[n] - x.up[n] }, unseen: { trades: x.ut[n], wins: x.uw[n], pnl: x.up[n] }, ...ofRaw(xs?.[n]) };
     });
     const board: RiskBoard = { rows: {}, order: [], counts: x.counts, n: rows.length, srBenchmark: x.bench, trials: x.trials };
     for (const r of rows) board.rows[r.key] = light(r.key, x.rank[r.n], x.tier[r.n] as Tier, x.score[r.n], r.trades, OI.has(who[r.of].id) ? late : x.days.length, x.dd[r.n]);
@@ -159,6 +160,17 @@ async function fresh<T>(name: string, tag: string): Promise<T | null> {
   if (data) held.set(name, { tag, data });
   return data;
 }
+/** What the finished trades say beyond their days, {account: [squares, biggest winners]}, one file a list (premium-paper-service/fast_board/factors.py). null: not there,
+ *  or not yet made from the same finished days as the list. */
+export async function tradeFacts(name: string, seal: string): Promise<Record<string, number[]> | null> {
+  const f = await fresh<{ seal: string; x: Record<string, number[]> }>(name, seal).catch(() => null);
+  if (f?.seal === seal) return f.x;
+  held.delete(name);
+  return null;
+}
+/** The YV versions' trades added up, as the server has them now (the job writes it anew with every run). */
+export const versionSums = () => live<{ x: Record<string, number[]> }>("o_t979").then((f) => f?.x ?? null, () => null);
+const FACTS: Record<Kit["tab"], [string, string]> = { in_options: ["o_t970", "o_t971"], crypto: ["o_t972", "o_t973"], gold: ["o_t974", "o_t975"], in_equity: ["o_t976", "o_t977"] };
 export const paperStatus = (k: Kit = KITS.in_options) => live<PaperStatus>(k.file("status"));
 
 const trade = (c: Cols, i: number) => ({ sym: c.sym[c.s[i]], side: c.sd[i], qty: c.q[i], entryT: c.t0 + c.t[i], exitT: c.h[i] < 0 ? 0 : c.t0 + c.t[i] + c.h[i], entry: c.en[i] / 100, exit: c.ex[i] / 100, pnl: c.p[i],
@@ -166,12 +178,13 @@ const trade = (c: Cols, i: number) => ({ sym: c.sym[c.s[i]], side: c.sd[i], qty:
 
 /** One set's accounts as the job's files have them now. set "o": the strategies of the backtest; "v": their versions. */
 export async function loadPaper(set: "o" | "v", status: PaperStatus, k: Kit = KITS.in_options): Promise<PaperFile> {
-  const [who, x, h, now] = await Promise.all([loadWho(k), set === "v" ? loadVerIndex(k) : null, fresh<Hist>(k.file(`${set}_hist`), status.seal[set] ?? ""), fresh<{ asof: number; trades: Cols }>(k.file(`${set}_now`), String(status.asof))]);
+  const [who, x, h, now, xs] = await Promise.all([loadWho(k), set === "v" ? loadVerIndex(k) : null, fresh<Hist>(k.file(`${set}_hist`), status.seal[set] ?? ""), fresh<{ asof: number; trades: Cols }>(k.file(`${set}_now`), String(status.asof)),
+    tradeFacts(FACTS[k.tab][set === "v" ? 1 : 0], status.seal[set] ?? "")]);
   const N = who.length * (set === "v" ? 10 : 1), days = status.days, shards = status.shards[set];
   const rows = Array.from({ length: N }, (_, n): VerRow => {
     const of = set === "v" ? Math.floor(n / 10) : n, w = who[of], id = x ? verId(w, n) : w.id, g = (k: "trades" | "wins" | "pnl" | "won" | "lost" | "over" | "skipped") => h?.[k][n] ?? 0;
     return { ...w, id, key: `${id}|${w.mkt}`, n, of, what: x ? what(x, n) : "", trades: g("trades"), wins: g("wins"), pnl: g("pnl"), won: g("won"), lost: g("lost"), over: g("over"), skipped: g("skipped"), skipWhy: "",
-      shard: Math.floor((n * shards) / N), at: 0, first: "", last: "", days: [], ready: true, open: 0, openPnl: 0, seen: null, unseen: null };
+      shard: Math.floor((n * shards) / N), at: 0, first: "", last: "", days: [], ready: true, open: 0, openPnl: 0, seen: null, unseen: null, x: !xs ? undefined : xs[n] ? extraOf(xs[n]) : { sq: 0, top: [] } };
   });
   h?.dy.a.forEach((a, i) => { rows[a].days.push({ date: h.days[h.dy.d[i]], pnl: h.dy.p[i], trades: h.dy.n[i], wins: h.dy.w[i] }); });
   const recent: (BtRecent & { n: number })[] = [], positions: BtRecent[] = [];
@@ -183,6 +196,7 @@ export async function loadPaper(set: "o" | "v", status: PaperStatus, k: Kit = KI
     const row = { id: r.id, mkt: r.mkt, ...t };
     if (!t.exitT) { r.open += 1; r.openPnl += t.pnl; positions.push(row); return; }
     r.trades += 1; r.wins += t.pnl > 0 ? 1 : 0; r.won += Math.max(t.pnl, 0); r.lost += Math.max(-t.pnl, 0);
+    if (r.x) r.x = plusTrade(r.x, t.pnl);
     const date = istDay(t.entryT), d = r.days.find((y) => y.date === date);
     if (d) { d.pnl += t.pnl; d.trades! += 1; d.wins! += t.pnl > 0 ? 1 : 0; } else { r.days.push({ date, pnl: t.pnl, trades: 1, wins: t.pnl > 0 ? 1 : 0 }); }
     recent.push({ ...row, n: a });
