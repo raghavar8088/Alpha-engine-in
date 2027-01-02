@@ -80,7 +80,8 @@ function download(r: Row) {
   window.setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-/** "off" (2 Jan 2027, the owner's ask): the table without the channels already added to live trading, so the rest can be checked */
+/** "off" (2 Jan 2027, the owner's ask): the table without the channels already added to live trading, so the rest can be checked; its button
+ *  names how many it removes, the same number as "Live trading" (not how many stay: that read as if so many were removed) */
 type Filter = "all" | "trade" | "none" | "live" | "off";
 
 export default function ChannelBoard({ board: market, rows: input, days, at }: { board: Board; rows: { c: Channel; list: Signal[] }[]; days: number; at: string }) {
@@ -113,10 +114,10 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
       <PsBoardStyles />
       <div className="ps-chips">
         {([["all", `All · ${rows.length}`], ["trade", `In a trade · ${inTrade}`], ["none", `No open trade · ${rows.length - inTrade}`],
-          ...(onLive || filter === "live" || filter === "off" ? [["live", `Live trading · ${onLive}`], ["off", `Remove live trading strategies · ${rows.length - onLive}`]] : [])] as [Filter, string][]).map(([k, t]) => (
+          ...(onLive || filter === "live" || filter === "off" ? [["live", `Live trading · ${onLive}`], ["off", `Remove live trading channels · ${onLive}`]] : [])] as [Filter, string][]).map(([k, t]) => (
           <button key={k} type="button" className={`ps-chip${filter === k ? " on" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{t}</button>
         ))}
-        <span className="sg-states">{states}</span>
+        <span className="sg-states">{filter === "off" ? `${plural(onLive, "live trading channel")} removed, ${rows.length - onLive} of ${rows.length} shown` : states}</span>
       </div>
       <RiskRankNote board={board} loaded={rows.length} total={rows.length} failed={0} scope="on their paper trades" ids={filter === "all" ? undefined : shown.map((r) => r.c.u)}
         foot={<p className="ps-foot">Only signals of the last {days} days are on this page, so no channel can reach the {QUAL.sessions} sessions the rules ask for: every channel stays U, D or F, and the score only orders them. Returns use the most money a channel&apos;s trades held at one time.</p>} />
