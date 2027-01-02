@@ -80,7 +80,8 @@ function download(r: Row) {
   window.setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-type Filter = "all" | "trade" | "none" | "live";
+/** "off" (2 Jan 2027, the owner's ask): the table without the channels already added to live trading, so the rest can be checked */
+type Filter = "all" | "trade" | "none" | "live" | "off";
 
 export default function ChannelBoard({ board: market, rows: input, days, at }: { board: Board; rows: { c: Channel; list: Signal[] }[]; days: number; at: string }) {
   const [filter, setFilter] = useState<Filter>("all"), [open, setOpen] = useState<{ u: string } | null>(null);
@@ -94,7 +95,7 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
       days: r.days.map((d) => ({ date: d.date, pnl: d.pnl })), sessions, overLimit: 0, reconciled: true, equityOk: null, feedStale: !!r.c.err })), now) : null;
   }, [rows, start, label, now]);
   const inTrade = rows.filter((r) => r.open).length, onLive = rows.filter((r) => onDesk(desks, live, r.c.u)).length;
-  const shown = sortByRisk(rows.filter((r) => filter === "all" || (filter === "live" ? onDesk(desks, live, r.c.u) : filter === "trade" ? r.open > 0 : !r.open)), board, (r) => r.c.u);
+  const shown = sortByRisk(rows.filter((r) => filter === "all" || (filter === "live" ? onDesk(desks, live, r.c.u) : filter === "off" ? !onDesk(desks, live, r.c.u) : filter === "trade" ? r.open > 0 : !r.open)), board, (r) => r.c.u);
   const states = (Object.keys(STATE) as St[]).map((s) => [s, rows.filter((r) => r.st === s).length] as const).filter(([, n]) => n).map(([s, n]) => `${n} ${STATE[s].label.toLowerCase()}`).join(" · ");
   const close = useCallback(() => setOpen(null), []);
   const picked = open ? rows.find((r) => r.c.u === open.u) : undefined;
@@ -112,7 +113,7 @@ export default function ChannelBoard({ board: market, rows: input, days, at }: {
       <PsBoardStyles />
       <div className="ps-chips">
         {([["all", `All · ${rows.length}`], ["trade", `In a trade · ${inTrade}`], ["none", `No open trade · ${rows.length - inTrade}`],
-          ...(onLive || filter === "live" ? [["live", `Live trading · ${onLive}`]] : [])] as [Filter, string][]).map(([k, t]) => (
+          ...(onLive || filter === "live" || filter === "off" ? [["live", `Live trading · ${onLive}`], ["off", `Remove live trading strategies · ${rows.length - onLive}`]] : [])] as [Filter, string][]).map(([k, t]) => (
           <button key={k} type="button" className={`ps-chip${filter === k ? " on" : ""}`} aria-pressed={filter === k} onClick={() => setFilter(k)}>{t}</button>
         ))}
         <span className="sg-states">{states}</span>
